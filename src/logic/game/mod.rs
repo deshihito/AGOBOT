@@ -1,4 +1,10 @@
 pub mod dice;
 pub mod highlow;
+pub mod insider;
 pub mod janken;
+pub mod justone;
+pub mod liequiz;
+pub mod loveletter;
+pub mod onenight;
+pub mod thirtyone;
 pub mod twochoice;
