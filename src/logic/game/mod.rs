@@ -44,6 +44,7 @@ pub mod shogi;
 pub mod sokunuke_rta;
 pub mod sudoku;
 pub mod thirtyone;
+pub mod trpg;
 pub mod twochoice;
 pub mod uno;
 pub mod wirecut;
