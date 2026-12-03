@@ -134,11 +134,11 @@
 | 🔶 | game/babanuki | 471 | ランダム/ゲームロジック |
 | 🔶 | general/wallet | 468 |  |
 | 🔶 | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
-| 🔶 | game/janken | 448 | DB/ファイル永続化、ランダム/ゲームロジック |
+| ✅ | game/janken | 448 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/shiritori | 447 | ランダム/ゲームロジック |
 | 🔶 | support/panel | 447 | 、View多(33) |
 | 🔶 | support/usage_stats | 445 | DB/ファイル永続化 |
-| 🔶 | game/shinkei | 444 | ランダム/ゲームロジック |
+| ✅ | game/shinkei | 444 | ランダム/ゲームロジック |
 | 🔶 | general/commentgacha | 431 | ランダム/ゲームロジック |
 | 🔶 | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
@@ -178,7 +178,7 @@
 | 🔶 | support/guild_registry | 208 | DB/ファイル永続化 |
 | 🔶 | vc/voice_restore | 201 | DB/ファイル永続化 |
 | ✅ | game/twochoice | 190 | ランダム/ゲームロジック |
-| 🔶 | game/guess | 189 | ランダム/ゲームロジック |
+| ✅ | game/guess | 189 | ランダム/ゲームロジック |
 | 🔶 | support/commentgacha | 187 |  |
 | 🔶 | general/translation | 181 |  |
 | 🔶 | support/bot_control | 173 |  |
@@ -225,3 +225,4 @@
 - general/exp: Python の round() は banker's rounding（62.5→62）のため py_round で再現
 - general/judgement: 配線済みだが分類エンジン(Needle)未移植のため利用不可メッセージを返す（Python版の NEEDLE_AVAILABLE=False と同挙動）
 - general/mood: 配線済みだが Groq API 呼び出し（HTTPクライアント依存追加）が未実装でエラー文を返す
+- 配線済みゲームの残高は当面 LocalWallet（data/wallet_local.json）で代替。実 wallet（Supabase users＋CAS）の配線時に差し替え
