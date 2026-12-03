@@ -6,5 +6,6 @@ pub mod ngword;
 pub mod person_analysis;
 pub mod quest;
 pub mod server_analytics;
+pub mod server_assist;
 pub mod sticky;
 pub mod usage_stats;
