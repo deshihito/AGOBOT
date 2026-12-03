@@ -19,6 +19,7 @@ pub mod hoshi;
 pub mod insider;
 pub mod ito;
 pub mod janken;
+pub mod jinrou;
 pub mod justone;
 pub mod koikoi;
 pub mod liequiz;
