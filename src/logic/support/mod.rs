@@ -1,3 +1,9 @@
+pub mod earthquake;
+pub mod globalchat;
+pub mod honeypot;
+pub mod localization;
+pub mod ngword;
 pub mod person_analysis;
 pub mod server_analytics;
+pub mod sticky;
 pub mod usage_stats;
