@@ -4,10 +4,15 @@ pub mod game;
 pub mod general;
 
 use std::collections::HashSet;
-use std::sync::Mutex;
+use std::sync::atomic::AtomicBool;
+use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
+use crate::logic::game::hub::party_ranking::PartyRanking;
+use crate::logic::game::hub::prison::PrisonStore;
+use crate::logic::game::hub::records::GameRecordsStore;
 use crate::logic::general::omikuji::CooldownTracker;
+use crate::shared::json_store::{DirtyFlush, JsonStore};
 
 /// Bot 全体で共有する配線側の状態。
 /// ロジック本体は持たず、クールダウンや開催中チャンネルの管理だけを行う。
@@ -18,6 +23,28 @@ pub struct Data {
     pub omikuji_cooldowns: Mutex<CooldownTracker>,
     /// 価値観ゲージを開催中のチャンネル ID（元: Gauge.channels のキー）。
     pub gauge_active_channels: Mutex<HashSet<u64>>,
+    /// 配線層の残高ストア（元: WalletCog / users テーブル。実 DB は TODO）。
+    pub wallet: Arc<crate::features::game::wallet::LocalWallet>,
+    /// ゲーム記録の集計ストア（元: core/game/hub/game_records.py）。
+    /// TODO: 保存（to_json 未移植）のため現状はメモリ上のみ。再起動で消える。
+    pub game_records: Mutex<GameRecordsStore>,
+    /// パーティーランキングの集計（元: core/game/hub/party_ranking.py）。
+    /// リモート未接続（メモリ集計のみ）で動かす。
+    pub party_ranking: Mutex<PartyRanking>,
+    /// 牢獄ストア（元: core/game/hub/prison.py）。逮捕の発生源は別機能側。
+    pub prison: Mutex<PrisonStore>,
+    /// じゃんけんの賭け金預かり台帳（元: EscrowLedger）。
+    pub janken_escrow: Mutex<crate::features::game::janken::EscrowLedger>,
+    /// じゃんけんの起動時返金を済ませたか（元: Janken._refunded）。
+    pub janken_refunded: AtomicBool,
+    /// 対局復旧スナップショットの保存先（元: core/game/hub/game_restore.py）。
+    pub game_restore: Mutex<JsonStore>,
+    /// じゃんけんを開催中のチャンネル ID（元: Janken.games のキー）。
+    pub janken_active_channels: Mutex<HashSet<u64>>,
+    /// 神経衰弱を開催中のチャンネル ID（元: Shinkei.games のキー）。
+    pub shinkei_active_channels: Mutex<HashSet<u64>>,
+    /// 究極の二択を開催中のチャンネル ID（元: TwoChoice.active）。
+    pub twochoice_active_channels: Mutex<HashSet<u64>>,
 }
 
 impl Default for Data {
@@ -32,6 +59,26 @@ impl Data {
             started_at: Instant::now(),
             omikuji_cooldowns: Mutex::new(CooldownTracker::new()),
             gauge_active_channels: Mutex::new(HashSet::new()),
+            wallet: Arc::new(crate::features::game::wallet::LocalWallet::load_default()),
+            game_records: Mutex::new(GameRecordsStore::new()),
+            party_ranking: Mutex::new({
+                // Python 版は各 Cog の import 時に register される。
+                let mut ranking = PartyRanking::new(false);
+                ranking.register(crate::features::game::janken::GAME_ID);
+                ranking.register(crate::features::game::shinkei::GAME_ID);
+                ranking
+            }),
+            prison: Mutex::new(PrisonStore::new()),
+            janken_escrow: Mutex::new(crate::features::game::janken::EscrowLedger::load()),
+            janken_refunded: AtomicBool::new(false),
+            game_restore: Mutex::new(JsonStore::load_with(
+                crate::features::game::data_file("game_restore.json"),
+                // game_restore のフラッシュ設定（5件 / 10秒）。
+                DirtyFlush::new(5, std::time::Duration::from_secs(10)),
+            )),
+            janken_active_channels: Mutex::new(HashSet::new()),
+            shinkei_active_channels: Mutex::new(HashSet::new()),
+            twochoice_active_channels: Mutex::new(HashSet::new()),
         }
     }
 
