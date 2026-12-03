@@ -64,14 +64,72 @@ async fn event_handler(
     _framework: poise::FrameworkContext<'_, Data, Error>,
     data: &Data,
 ) -> Result<(), Error> {
-    if let serenity::FullEvent::Message { new_message } = event {
-        if !new_message.author.bot {
-            // ダイスは通常メッセージ監視型。失敗しても他の処理を止めない。
-            let _ = handle_dice_message(ctx, new_message).await;
-            // おみくじも通常メッセージ監視型（「おみくじ」を含む発言で発動）。
-            let _ =
-                agobot::features::general::omikuji::handle_message(ctx, new_message, data).await;
+    match event {
+        serenity::FullEvent::Message { new_message } => {
+            if !new_message.author.bot {
+                // ダイスは通常メッセージ監視型。失敗しても他の処理を止めない。
+                let _ = handle_dice_message(ctx, new_message).await;
+                // おみくじも通常メッセージ監視型（「おみくじ」を含む発言で発動）。
+                let _ = agobot::features::general::omikuji::handle_message(ctx, new_message, data)
+                    .await;
+            }
         }
+        // サーバーアシストの永続 View 相当（custom_id で振り分け）
+        serenity::FullEvent::InteractionCreate { interaction } => {
+            use agobot::features::support;
+            match interaction {
+                serenity::Interaction::Component(component) => {
+                    support::handle_component(ctx, data, component).await;
+                }
+                serenity::Interaction::Modal(modal) => {
+                    support::handle_modal(ctx, data, modal).await;
+                }
+                _ => {}
+            }
+        }
+        // Starboard（リアクション監視・元メッセージ削除時の転載削除）
+        serenity::FullEvent::ReactionAdd { add_reaction } => {
+            let _ = agobot::features::support::starboard::handle_reaction(ctx, data, add_reaction)
+                .await;
+        }
+        serenity::FullEvent::ReactionRemove { removed_reaction } => {
+            let _ =
+                agobot::features::support::starboard::handle_reaction(ctx, data, removed_reaction)
+                    .await;
+        }
+        serenity::FullEvent::MessageDelete {
+            deleted_message_id,
+            guild_id: Some(guild_id),
+            ..
+        } => {
+            let _ = agobot::features::support::starboard::handle_message_delete(
+                ctx,
+                data,
+                guild_id.get(),
+                deleted_message_id.get(),
+            )
+            .await;
+        }
+        // 参加/退出メッセージ（welcome）
+        serenity::FullEvent::GuildMemberAddition { new_member } => {
+            let _ =
+                agobot::features::support::welcome::handle_member_join(ctx, data, new_member).await;
+        }
+        serenity::FullEvent::GuildMemberRemoval {
+            guild_id,
+            user,
+            member_data_if_available,
+        } => {
+            let _ = agobot::features::support::welcome::handle_member_remove(
+                ctx,
+                data,
+                *guild_id,
+                user,
+                member_data_if_available.as_ref(),
+            )
+            .await;
+        }
+        _ => {}
     }
     Ok(())
 }
@@ -82,7 +140,10 @@ async fn main() -> Result<(), Error> {
     let token = std::env::var("DISCORD_TOKEN").expect("DISCORD_TOKEN is required");
     let intents = serenity::GatewayIntents::non_privileged()
         | serenity::GatewayIntents::MESSAGE_CONTENT
-        | serenity::GatewayIntents::GUILD_VOICE_STATES;
+        | serenity::GatewayIntents::GUILD_VOICE_STATES
+        // 参加/退出メッセージ（welcome）に必要。Discord 開発者ポータル側で
+        // Server Members Intent の有効化も必要。
+        | serenity::GatewayIntents::GUILD_MEMBERS;
 
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {

@@ -2,6 +2,7 @@
 //! 配置は src/logic と同じカテゴリ分け。ロジックは呼ばずに持たない。
 pub mod game;
 pub mod general;
+pub mod support;
 
 use std::collections::HashSet;
 use std::sync::Mutex;
@@ -18,6 +19,10 @@ pub struct Data {
     pub omikuji_cooldowns: Mutex<CooldownTracker>,
     /// 価値観ゲージを開催中のチャンネル ID（元: Gauge.channels のキー）。
     pub gauge_active_channels: Mutex<HashSet<u64>>,
+    /// サーバーアシストの設定ストア（guild_settings を shared KV で保持）。
+    pub guild_settings: support::GuildSettingsStore,
+    /// サーバーアシストの実行時状態（エントリ保存・クールダウン・ロック）。
+    pub assist: support::AssistState,
 }
 
 impl Default for Data {
@@ -32,6 +37,8 @@ impl Data {
             started_at: Instant::now(),
             omikuji_cooldowns: Mutex::new(CooldownTracker::new()),
             gauge_active_channels: Mutex::new(HashSet::new()),
+            guild_settings: support::GuildSettingsStore::new(),
+            assist: support::AssistState::new(),
         }
     }
 
