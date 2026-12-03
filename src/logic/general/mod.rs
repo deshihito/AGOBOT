@@ -7,6 +7,7 @@ pub mod ggrks;
 pub mod items;
 pub mod judgement;
 pub mod market;
+pub mod miq;
 pub mod money_panel;
 pub mod mood;
 pub mod news;
