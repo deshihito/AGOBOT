@@ -2,6 +2,7 @@
 //! 配置は src/logic と同じカテゴリ分け。ロジックは呼ばずに持たない。
 pub mod game;
 pub mod general;
+pub mod support;
 
 use std::collections::HashSet;
 use std::sync::atomic::AtomicBool;
@@ -45,6 +46,10 @@ pub struct Data {
     pub shinkei_active_channels: Mutex<HashSet<u64>>,
     /// 究極の二択を開催中のチャンネル ID（元: TwoChoice.active）。
     pub twochoice_active_channels: Mutex<HashSet<u64>>,
+    /// サーバーアシストの設定ストア（guild_settings を shared KV で保持）。
+    pub guild_settings: support::GuildSettingsStore,
+    /// サーバーアシストの実行時状態（エントリ保存・クールダウン・ロック）。
+    pub assist: support::AssistState,
 }
 
 impl Default for Data {
@@ -79,6 +84,8 @@ impl Data {
             janken_active_channels: Mutex::new(HashSet::new()),
             shinkei_active_channels: Mutex::new(HashSet::new()),
             twochoice_active_channels: Mutex::new(HashSet::new()),
+            guild_settings: support::GuildSettingsStore::new(),
+            assist: support::AssistState::new(),
         }
     }
 
