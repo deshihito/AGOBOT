@@ -1,3 +1,5 @@
+pub mod ai;
+pub mod ai_ui;
 pub mod circulation;
 pub mod commentgacha;
 pub mod exp;
@@ -19,4 +21,5 @@ pub mod role_shop;
 pub mod server_ranking;
 pub mod story54;
 pub mod weather;
+pub mod web_search;
 pub mod workshop;
