@@ -14,9 +14,9 @@
 | ⬜ | vc/voicechanger | 789 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、音声/Opus/FFmpeg連携 |
 | ⬜ | vc/tts | 619 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、AIプロバイダ連携、DB/ファイル永続化、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携 |
 | ⬜ | vc/karaoke | 611 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、外部API/フィード、音声/Opus/FFmpeg連携 |
-| ⬜ | vc/voice_session | 509 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、音声/Opus/FFmpeg連携 |
-| ⬜ | vc/trigger | 488 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(30) |
-| ⬜ | vc/radio | 449 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、音声/Opus/FFmpeg連携 |
+| 🔶 | vc/voice_session | 509 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、音声/Opus/FFmpeg連携 |
+| 🔶 | vc/trigger | 488 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(30) |
+| 🔶 | vc/radio | 449 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、音声/Opus/FFmpeg連携 |
 
 ## Tier A（6件）
 
@@ -42,7 +42,7 @@
 | 🔶 | game/seizon | 1,209 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部API/フィード |
 | 🔶 | support/earthquake | 999 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(23) |
 | 🔶 | support/quest | 962 | AIプロバイダ連携、ランダム/ゲームロジック、外部API/フィード、View多(30) |
-| ⬜ | vc/hub | 591 | 外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(23) |
+| 🔶 | vc/hub | 591 | 外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(23) |
 
 ## Tier C（62件）
 
@@ -81,7 +81,7 @@
 | 🔶 | game/othello | 472 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/hanabi | 444 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | 🔶 | support/panel_v2 | 439 | 、View多(51) |
-| ⬜ | vc/saito | 426 | 音声/Opus/FFmpeg連携 |
+| 🔶 | vc/saito | 426 | 音声/Opus/FFmpeg連携 |
 | 🔶 | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
@@ -91,7 +91,7 @@
 | 🔶 | game/nonogram | 322 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | support/bot_status | 298 | DB/ファイル永続化、画像描画(Pillow) |
-| ⬜ | vc/voice_media | 257 | 音声/Opus/FFmpeg連携 |
+| 🔶 | vc/voice_media | 257 | 音声/Opus/FFmpeg連携 |
 | 🔶 | general/ai_ui | 241 | AIプロバイダ連携 |
 | 🔶 | general/web_search | 241 | スクレイピング/HTML解析、外部API/フィード |
 | 🔶 | support/allstats | 237 | 外部プロセス起動 |
@@ -99,17 +99,17 @@
 | ⬜ | support/panel_recovery | 234 | AIプロバイダ連携、View多(25) |
 | ⬜ | support/api_client | 232 | DB/ファイル永続化、外部API/フィード |
 | 🔶 | general/common | 219 | AIプロバイダ連携、ランダム/ゲームロジック |
-| ⬜ | vc/common | 214 | 外部API/フィード、外部プロセス起動 |
+| 🔶 | vc/common | 214 | 外部API/フィード、外部プロセス起動 |
 | ⬜ | support/terminal | 208 | 外部プロセス起動 |
 | 🔶 | general/story54 | 167 | 画像描画(Pillow) |
-| ⬜ | vc/match_image | 167 | 画像描画(Pillow)、外部API/フィード |
+| 🔶 | vc/match_image | 167 | 画像描画(Pillow)、外部API/フィード |
 | 🔶 | general/imakita | 151 | AIプロバイダ連携 |
 | 🔶 | general/shortcut_settings | 128 | AIプロバイダ連携 |
 | ⬜ | support/legacy | 127 | 音声/Opus/FFmpeg連携 |
 | ✅ | game/dice | 86 | AIプロバイダ連携、ランダム/ゲームロジック |
 | 🔶 | general/d1_test | 69 | 外部API/フィード、外部プロセス起動 |
 | 🔶 | general/mood | 60 | AIプロバイダ連携 |
-| ⬜ | vc/voice_entry | 42 | 外部API/フィード、外部プロセス起動 |
+| 🔶 | vc/voice_entry | 42 | 外部API/フィード、外部プロセス起動 |
 
 ## Tier D（96件）
 
