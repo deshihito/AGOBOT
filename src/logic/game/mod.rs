@@ -1,4 +1,10 @@
+pub mod connect4;
 pub mod dice;
+pub mod game2048;
+pub mod gomoku;
 pub mod highlow;
 pub mod janken;
+pub mod minesweeper;
+pub mod othello;
+pub mod sudoku;
 pub mod twochoice;
