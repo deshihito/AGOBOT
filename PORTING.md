@@ -52,8 +52,8 @@
 | ⬜ | general/items | 1,495 | DB/ファイル永続化、ランダム/ゲームロジック、View多(22) |
 | ⬜ | general/workshop | 1,467 | DB/ファイル永続化、ランダム/ゲームロジック、View多(28) |
 | ⬜ | support/server_analytics | 1,346 | DB/ファイル永続化、画像描画(Pillow) |
-| ⬜ | game/uno | 1,339 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
-| ⬜ | game/shogi | 1,301 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/uno | 1,339 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
+| 🔶 | game/shogi | 1,301 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/market | 1,277 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/money_panel | 1,174 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ⬜ | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
@@ -63,14 +63,14 @@
 | 🔶 | general/omikuji | 995 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | support/ticket | 908 | 、View多(77) |
 | ⬜ | support/auth_panel | 895 | 、View多(49) |
-| ⬜ | game/poker | 892 | DB/ファイル永続化、ランダム/ゲームロジック |
+| 🔶 | game/poker | 892 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ⬜ | general/role_shop | 868 | DB/ファイル永続化、View多(35) |
 | ⬜ | general/entry | 823 | ランダム/ゲームロジック、View多(24) |
 | ⬜ | support/roles | 823 | 、View多(44) |
 | ⬜ | general/news | 796 | 外部API/フィード |
 | 🔶 | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
 | ⬜ | support/entry | 742 | 外部API/フィード |
-| ⬜ | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | game/gacha | 718 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ⬜ | game/sokunuke_rta | 627 | 音声/Opus/FFmpeg連携 |
 | ⬜ | support/server_setup | 606 | DB/ファイル永続化、View多(26) |
@@ -116,7 +116,7 @@
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
 | ⬜ | general/action_registry | 685 |  |
-| ⬜ | game/daifugo | 638 | ランダム/ゲームロジック |
+| 🔶 | game/daifugo | 638 | ランダム/ゲームロジック |
 | 🔶 | game/nyokki | 638 | ランダム/ゲームロジック |
 | ⬜ | support/worldbox | 632 | DB/ファイル永続化 |
 | ⬜ | support/storage | 608 | DB/ファイル永続化 |
