@@ -1,5 +1,7 @@
 pub mod babanuki;
+pub mod chess;
 pub mod connect4;
+pub mod daifugo;
 pub mod dice;
 pub mod game2048;
 pub mod gomoku;
@@ -16,7 +18,10 @@ pub mod majority;
 pub mod minesweeper;
 pub mod onenight;
 pub mod othello;
+pub mod poker;
+pub mod shogi;
 pub mod sudoku;
 pub mod thirtyone;
 pub mod twochoice;
+pub mod uno;
 pub mod wordle;
