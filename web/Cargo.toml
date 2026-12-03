@@ -1,0 +1,26 @@
+# agobot-web — AGO BOT Web サーバーの Rust 移植（Axum）
+#
+# 原本: deshihito/BOT の web/（Next.js、app/ + lib/）
+# ルートクレート（Bot 本体）とは意図的に独立させている:
+# Bot は Pi 向け単体バイナリで依存を絞る必要があり、Web は axum/tower-http 等の
+# 別依存を持つ。ワークスペース化するとルート側のビルド・ロックファイルまで
+# 巻き込むため、こちらは独自の Cargo.toml / Cargo.lock で完結させる。
+[package]
+name = "agobot-web"
+version = "0.1.0"
+edition = "2021"
+description = "AGO BOT web server — Rust (Axum) rewrite of BOT web/ (Next.js)"
+license = "MIT"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+opt-level = 3
