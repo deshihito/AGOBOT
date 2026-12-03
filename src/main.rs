@@ -5,9 +5,7 @@
 
 use poise::serenity_prelude as serenity;
 
-struct Data {}
-type Error = Box<dyn std::error::Error + Send + Sync>;
-type Context<'a> = poise::Context<'a, Data, Error>;
+use agobot::features::{Context, Data, Error};
 
 /// Bot が応答するかどうかを返す疎通確認
 #[poise::command(slash_command, prefix_command)]
@@ -64,12 +62,15 @@ async fn event_handler(
     ctx: &serenity::Context,
     event: &serenity::FullEvent,
     _framework: poise::FrameworkContext<'_, Data, Error>,
-    _data: &Data,
+    data: &Data,
 ) -> Result<(), Error> {
     if let serenity::FullEvent::Message { new_message } = event {
         if !new_message.author.bot {
             // ダイスは通常メッセージ監視型。失敗しても他の処理を止めない。
             let _ = handle_dice_message(ctx, new_message).await;
+            // おみくじも通常メッセージ監視型（「おみくじ」を含む発言で発動）。
+            let _ =
+                agobot::features::general::omikuji::handle_message(ctx, new_message, data).await;
         }
     }
     Ok(())
@@ -85,7 +86,16 @@ async fn main() -> Result<(), Error> {
 
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {
-            commands: vec![ping()],
+            commands: {
+                let mut commands = vec![ping()];
+                commands.extend(agobot::features::general::commands());
+                commands
+            },
+            // Python 版 config.PREFIX = "!"（プレフィックスコマンド用）
+            prefix_options: poise::PrefixFrameworkOptions {
+                prefix: Some("!".into()),
+                ..Default::default()
+            },
             event_handler: |ctx, event, framework, data| {
                 Box::pin(event_handler(ctx, event, framework, data))
             },
@@ -95,7 +105,7 @@ async fn main() -> Result<(), Error> {
             Box::pin(async move {
                 tracing::info!("logged in as {}", ready.user.name);
                 poise::builtins::register_globally(ctx, &framework.options().commands).await?;
-                Ok(Data {})
+                Ok(Data::new())
             })
         })
         .build();
