@@ -13,6 +13,26 @@
 //! - この mod.rs 自体: 共有部品（`as_int` / `format_template` /
 //!   `has_manage_permission` / `can_assign_roles`）
 //!
+//! 後半バッチで移植した範囲:
+//! - `invites`: 招待トラッカーの設定正規化・使用済み招待の特定
+//! - `serverlog`: サーバーログの設定正規化・記録対象の判定
+//! - `stats`: サーバー統計の設定正規化・集計・チャンネル改名の間隔判定
+//! - `suggestions`: 提案の設定正規化・投票の適用・埋め込み文面
+//! - `starboard`: スターボードの設定正規化・リアクション集計・埋め込み文面
+//! - `reactionroles`: リアクションロールの設定正規化・対応表パース
+//! - `warnings`: 警告の設定正規化・処分の段階判定・警告履歴の記録
+//! - `applications`: 応募の設定正規化・状態ラベル・埋め込み文面
+//! - `webhookbuilder`: Webhook 投稿の設定正規化・ユーザー名サニタイズ
+//! - `tempvoice`: 一時VCの設定正規化・チャンネル名生成・改名クレーム管理
+//! - `automod`: 自動モデレーションの設定正規化・違反検出・スパム追跡
+//! - `customreplies`: 自動返信の設定正規化・トリガー照合・応答選択
+//! - `embedbuilder`: 埋め込みビルダーのテンプレート正規化・色パース・構築
+//! - `events`: イベントの設定正規化・開始時刻パース・出欠集計・埋め込み文面
+//! - `shiritori_resident`: 常駐しりとりの状態正規化・チェーン適用
+//! - `timed`: タイマー告知の時刻パース・スケジュール/リマインダー正規化・送信判定
+//! - `luna_ai`: 常駐AIの設定正規化・人格検証・応答可否判定・文脈整形・
+//!   RAG検索・出力サニタイズ・応答分割（LLM実行は対象外）
+//!
 //! 対象外: Discord 配線（View/Modal/イベントハンドラ）、設定の DB 実保存
 //! （guild_settings ストア）、KVStore への実保存、画像描画。
 //! 各 feature の `settings` は保存済みの生 dict（JSON）を受けて Python 版と
@@ -29,12 +49,29 @@
 //! - 文字列の切り捨ては Python のスライスに合わせ文字数単位。
 //!   `str.strip()` は Rust の `trim()` で近似（どちらも Unicode 空白）。
 
+pub mod applications;
+pub mod automod;
 pub mod autoreact;
 pub mod autorole;
 pub mod autothread;
+pub mod customreplies;
+pub mod embedbuilder;
+pub mod events;
+pub mod invites;
 pub mod leveling;
+pub mod luna_ai;
 pub mod polls;
+pub mod reactionroles;
+pub mod serverlog;
+pub mod shiritori_resident;
+pub mod starboard;
+pub mod stats;
 pub mod stickyroles;
+pub mod suggestions;
+pub mod tempvoice;
+pub mod timed;
+pub mod warnings;
+pub mod webhookbuilder;
 pub mod welcome;
 
 use std::collections::{HashSet, VecDeque};
