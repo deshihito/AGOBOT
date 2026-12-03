@@ -120,7 +120,7 @@
 | ⬜ | game/nyokki | 638 | ランダム/ゲームロジック |
 | ⬜ | support/worldbox | 632 | DB/ファイル永続化 |
 | ⬜ | support/storage | 608 | DB/ファイル永続化 |
-| ⬜ | game/loveletter | 554 | ランダム/ゲームロジック |
+| 🔶 | game/loveletter | 554 | ランダム/ゲームロジック |
 | ⬜ | support/bot_fixer | 540 | 、View多(38) |
 | ⬜ | support/common | 538 | ランダム/ゲームロジック、外部API/フィード |
 | ⬜ | support/globalchat | 528 | DB/ファイル永続化 |
@@ -147,14 +147,14 @@
 | ⬜ | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ⬜ | game/wordle | 390 | ランダム/ゲームロジック |
 | ⬜ | game/liardice | 385 | ランダム/ゲームロジック |
-| ⬜ | game/onenight | 382 | ランダム/ゲームロジック |
+| 🔶 | game/onenight | 382 | ランダム/ゲームロジック |
 | ⬜ | support/localization | 381 |  |
-| ⬜ | game/liequiz | 376 | ランダム/ゲームロジック |
+| 🔶 | game/liequiz | 376 | ランダム/ゲームロジック |
 | ⬜ | game/quiz | 367 | ランダム/ゲームロジック |
-| ⬜ | game/justone | 353 | ランダム/ゲームロジック |
+| 🔶 | game/justone | 353 | ランダム/ゲームロジック |
 | ⬜ | game/wordwolf | 352 | ランダム/ゲームロジック |
 | ⬜ | general/panel | 342 |  |
-| ⬜ | game/insider | 331 | ランダム/ゲームロジック |
+| 🔶 | game/insider | 331 | ランダム/ゲームロジック |
 | ⬜ | support/muted | 322 | DB/ファイル永続化 |
 | ⬜ | support/daily_report | 307 | DB/ファイル永続化 |
 | ⬜ | vc/auto_start | 307 |  |
@@ -173,7 +173,7 @@
 | ⬜ | support/binjou | 244 | 、View多(20) |
 | ⬜ | support/errorhandler | 236 |  |
 | ⬜ | support/ngword | 229 | ランダム/ゲームロジック |
-| ⬜ | game/thirtyone | 225 |  |
+| 🔶 | game/thirtyone | 225 |  |
 | ⬜ | support/auth | 223 |  |
 | ⬜ | support/guild_registry | 208 | DB/ファイル永続化 |
 | ⬜ | vc/voice_restore | 201 | DB/ファイル永続化 |
@@ -217,3 +217,5 @@
 
 ## 既知の差分
 - game/janken: 純粋判定のみ移植済み。賭け金預かり（escrow）・募集フロー・経済連携は未移植
+- normalize（liequiz/justone/insider）: Python版は unicodedata の完全なNFKC。Rust版は全角英数→半角・半角カナ→全角カナ・濁点合成・空白除去・小文字化の範囲を自前実装で再現（互換文字の一部は未対応）
+- game/loveletter: 原本ヘッダ説明は「王子×2」だが CARD_INFO 実体は1枚（計16枚）。実体を正とした
