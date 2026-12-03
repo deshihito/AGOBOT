@@ -1,4 +1,5 @@
 pub mod circulation;
+pub mod commentgacha;
 pub mod exp;
 pub mod garden;
 pub mod gauge;
@@ -8,9 +9,11 @@ pub mod judgement;
 pub mod market;
 pub mod money_panel;
 pub mod mood;
+pub mod news;
 pub mod omikuji;
 pub mod quick;
 pub mod role_shop;
 pub mod server_ranking;
 pub mod story54;
+pub mod weather;
 pub mod workshop;
