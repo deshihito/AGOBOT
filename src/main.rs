@@ -1,0 +1,108 @@
+//! AGO BOT (Rust) — deshihito/BOT の Rust 移植
+//!
+//! 起動: `DISCORD_TOKEN` を環境変数に設定して `agobot` を実行する。
+//! 移植状況は PORTING.md が正。
+
+use poise::serenity_prelude as serenity;
+
+struct Data {}
+type Error = Box<dyn std::error::Error + Send + Sync>;
+type Context<'a> = poise::Context<'a, Data, Error>;
+
+/// Bot が応答するかどうかを返す疎通確認
+#[poise::command(slash_command, prefix_command)]
+async fn ping(ctx: Context<'_>) -> Result<(), Error> {
+    ctx.say("pong").await?;
+    Ok(())
+}
+
+/// ダイス表記メッセージへの応答（元: DiceCog の on_message リスナー）
+async fn handle_dice_message(
+    ctx: &serenity::Context,
+    msg: &serenity::Message,
+) -> Result<(), Error> {
+    use agobot::logic::game::dice::{
+        execute_roll, parse_dice_message, Sides, MAX_DICE_COUNT, MAX_SIDES_DIGITS,
+    };
+    let Some(parsed) = parse_dice_message(&msg.content) else {
+        return Ok(());
+    };
+    if parsed.sides == Sides::Invalid {
+        msg.reply(
+            ctx,
+            format!(
+                "🎲 ダイス個数は1〜{MAX_DICE_COUNT}個、面数は1以上{MAX_SIDES_DIGITS}桁以内で指定してください。"
+            ),
+        )
+        .await?;
+        return Ok(());
+    }
+    // ThreadRng は Send でないため、await の前に落とす
+    let out = {
+        let mut rng = rand::thread_rng();
+        execute_roll(&parsed, &mut rng)
+    };
+    let notation = format!("{}{}{}", parsed.count, parsed.operator, out.notation_sides);
+    let detail = if parsed.count > 1 {
+        format!("（内訳: {}）", out.rolls.join(", "))
+    } else {
+        String::new()
+    };
+    let modifier = if parsed.int8 { " int8" } else { "" };
+    msg.reply(
+        ctx,
+        format!(
+            "🎲 `{notation}{modifier}` → **{}**{detail}",
+            out.display_total
+        ),
+    )
+    .await?;
+    Ok(())
+}
+
+async fn event_handler(
+    ctx: &serenity::Context,
+    event: &serenity::FullEvent,
+    _framework: poise::FrameworkContext<'_, Data, Error>,
+    _data: &Data,
+) -> Result<(), Error> {
+    if let serenity::FullEvent::Message { new_message } = event {
+        if !new_message.author.bot {
+            // ダイスは通常メッセージ監視型。失敗しても他の処理を止めない。
+            let _ = handle_dice_message(ctx, new_message).await;
+        }
+    }
+    Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Error> {
+    tracing_subscriber::fmt::init();
+    let token = std::env::var("DISCORD_TOKEN").expect("DISCORD_TOKEN is required");
+    let intents = serenity::GatewayIntents::non_privileged()
+        | serenity::GatewayIntents::MESSAGE_CONTENT
+        | serenity::GatewayIntents::GUILD_VOICE_STATES;
+
+    let framework = poise::Framework::builder()
+        .options(poise::FrameworkOptions {
+            commands: vec![ping()],
+            event_handler: |ctx, event, framework, data| {
+                Box::pin(event_handler(ctx, event, framework, data))
+            },
+            ..Default::default()
+        })
+        .setup(|ctx, ready, framework| {
+            Box::pin(async move {
+                tracing::info!("logged in as {}", ready.user.name);
+                poise::builtins::register_globally(ctx, &framework.options().commands).await?;
+                Ok(Data {})
+            })
+        })
+        .build();
+
+    let client = serenity::ClientBuilder::new(token, intents)
+        .framework(framework)
+        .await;
+    client.unwrap().start().await?;
+    Ok(())
+}
