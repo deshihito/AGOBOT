@@ -56,7 +56,7 @@
 | 🔶 | game/shogi | 1,301 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/market | 1,277 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/money_panel | 1,174 | DB/ファイル永続化、ランダム/ゲームロジック |
-| ⬜ | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
+| 🔶 | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
 | ⬜ | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | help/help | 1,116 | 、View多(37) |
 | ⬜ | support/person_analysis | 1,089 | DB/ファイル永続化、画像描画(Pillow) |
@@ -71,7 +71,7 @@
 | 🔶 | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
 | ⬜ | support/entry | 742 | 外部API/フィード |
 | 🔶 | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| ⬜ | game/gacha | 718 | DB/ファイル永続化、ランダム/ゲームロジック |
+| 🔶 | game/gacha | 718 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ⬜ | game/sokunuke_rta | 627 | 音声/Opus/FFmpeg連携 |
 | ⬜ | support/server_setup | 606 | DB/ファイル永続化、View多(26) |
 | 🔶 | game/gomoku | 538 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -85,11 +85,11 @@
 | 🔶 | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
-| ⬜ | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
+| 🔶 | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
 | 🔶 | game/minesweeper | 363 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/ruins | 355 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | game/nonogram | 322 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| ⬜ | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | support/bot_status | 298 | DB/ファイル永続化、画像描画(Pillow) |
 | ⬜ | vc/voice_media | 257 | 音声/Opus/FFmpeg連携 |
 | ⬜ | general/ai_ui | 241 | AIプロバイダ連携 |
@@ -140,11 +140,11 @@
 | ⬜ | support/usage_stats | 445 | DB/ファイル永続化 |
 | 🔶 | game/shinkei | 444 | ランダム/ゲームロジック |
 | ⬜ | general/commentgacha | 431 | ランダム/ゲームロジック |
-| ⬜ | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
+| 🔶 | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
 | ⬜ | game/codenames | 412 | ランダム/ゲームロジック |
 | ⬜ | general/bg_cutout | 397 | DB/ファイル永続化 |
-| ⬜ | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
+| 🔶 | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/wordle | 390 | ランダム/ゲームロジック |
 | ⬜ | game/liardice | 385 | ランダム/ゲームロジック |
 | 🔶 | game/onenight | 382 | ランダム/ゲームロジック |
