@@ -1,3 +1,4 @@
+pub mod circulation;
 pub mod exp;
 pub mod garden;
 pub mod gauge;
