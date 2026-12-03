@@ -3,3 +3,4 @@
 //! バイナリ（main.rs）は起動だけを担う。
 pub mod features;
 pub mod logic;
+pub mod shared;
