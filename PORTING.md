@@ -84,11 +84,11 @@
 | ⬜ | vc/saito | 426 | 音声/Opus/FFmpeg連携 |
 | 🔶 | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| ⬜ | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
+| 🔶 | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
 | 🔶 | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
 | 🔶 | game/minesweeper | 363 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/ruins | 355 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| ⬜ | game/nonogram | 322 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/nonogram | 322 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | support/bot_status | 298 | DB/ファイル永続化、画像描画(Pillow) |
 | ⬜ | vc/voice_media | 257 | 音声/Opus/FFmpeg連携 |
@@ -103,7 +103,7 @@
 | ⬜ | support/terminal | 208 | 外部プロセス起動 |
 | 🔶 | general/story54 | 167 | 画像描画(Pillow) |
 | ⬜ | vc/match_image | 167 | 画像描画(Pillow)、外部API/フィード |
-| ⬜ | general/imakita | 151 | AIプロバイダ連携 |
+| 🔶 | general/imakita | 151 | AIプロバイダ連携 |
 | ⬜ | general/shortcut_settings | 128 | AIプロバイダ連携 |
 | ⬜ | support/legacy | 127 | 音声/Opus/FFmpeg連携 |
 | ✅ | game/dice | 86 | AIプロバイダ連携、ランダム/ゲームロジック |
@@ -129,7 +129,7 @@
 | 🔶 | game/hoshi | 495 | ランダム/ゲームロジック、View多(21) |
 | 🔶 | game/nurupo_rta | 490 |  |
 | 🔶 | game/cipher | 489 | ランダム/ゲームロジック、View多(20) |
-| ⬜ | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
+| 🔶 | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
 | 🔶 | general/server_ranking | 472 |  |
 | 🔶 | game/babanuki | 471 | ランダム/ゲームロジック |
 | ⬜ | general/wallet | 468 |  |
@@ -142,11 +142,11 @@
 | 🔶 | general/commentgacha | 431 | ランダム/ゲームロジック |
 | 🔶 | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
-| ⬜ | game/codenames | 412 | ランダム/ゲームロジック |
+| 🔶 | game/codenames | 412 | ランダム/ゲームロジック |
 | ⬜ | general/bg_cutout | 397 | DB/ファイル永続化 |
 | 🔶 | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/wordle | 390 | ランダム/ゲームロジック |
-| ⬜ | game/liardice | 385 | ランダム/ゲームロジック |
+| 🔶 | game/liardice | 385 | ランダム/ゲームロジック |
 | 🔶 | game/onenight | 382 | ランダム/ゲームロジック |
 | 🔶 | support/localization | 381 |  |
 | 🔶 | game/liequiz | 376 | ランダム/ゲームロジック |
