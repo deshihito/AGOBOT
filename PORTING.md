@@ -185,32 +185,32 @@
 | ⬜ | support/messages | 173 |  |
 | ⬜ | vc/voice_recv_patch | 169 |  |
 | ⬜ | support/auto_defer | 168 |  |
-| ⬜ | general/action_usage | 165 |  |
-| ⬜ | support/log_viewer | 158 |  |
-| ⬜ | support/vc_auto_start | 157 |  |
+| 🔶 | general/action_usage | 165 |  |
+| 🔶 | support/log_viewer | 158 |  |
+| 🔶 | support/vc_auto_start | 157 |  |
 | ⬜ | vc/vc_feature_restore | 142 |  |
-| ⬜ | support/data_paths | 134 |  |
-| ⬜ | general/user_names | 131 |  |
-| ⬜ | general/judge_comment | 123 | 外部API/フィード |
+| 🔶 | support/data_paths | 134 |  |
+| 🔶 | general/user_names | 131 |  |
+| 🔶 | general/judge_comment | 123 | 外部API/フィード |
 | 🔶 | game/flash | 114 | ランダム/ゲームロジック |
-| ⬜ | general/optout_ui | 111 |  |
-| ⬜ | support/voice_trigger | 105 |  |
-| ⬜ | support/autoreact | 103 |  |
-| ⬜ | general/whisper | 90 |  |
+| 🔶 | general/optout_ui | 111 |  |
+| 🔶 | support/voice_trigger | 105 |  |
+| 🔶 | support/autoreact | 103 |  |
+| 🔶 | general/whisper | 90 |  |
 | ⬜ | general/translation_settings | 86 |  |
-| ⬜ | general/optout | 83 |  |
-| ⬜ | support/emojis | 78 | ランダム/ゲームロジック |
-| ⬜ | general/attachment_wait | 73 |  |
-| ⬜ | support/clear | 62 |  |
+| 🔶 | general/optout | 83 |  |
+| 🔶 | support/emojis | 78 | ランダム/ゲームロジック |
+| 🔶 | general/attachment_wait | 73 |  |
+| 🔶 | support/clear | 62 |  |
 | ⬜ | general/libretranslate | 53 | 外部API/フィード |
-| ⬜ | general/economy_helpers | 52 |  |
-| ⬜ | support/public_share | 47 |  |
-| ⬜ | general/prompt_view | 44 |  |
-| ⬜ | support/stat | 38 |  |
+| 🔶 | general/economy_helpers | 52 |  |
+| 🔶 | support/public_share | 47 |  |
+| 🔶 | general/prompt_view | 44 |  |
+| 🔶 | support/stat | 38 |  |
 | ⬜ | vc/vosk_model | 38 |  |
-| ⬜ | support/api_retry | 28 |  |
+| 🔶 | support/api_retry | 28 |  |
 | 🔶 | general/ggrks | 27 |  |
-| ⬜ | support/embeds | 19 |  |
+| 🔶 | support/embeds | 19 |  |
 
 ## 着手順
 共通基盤 → D → C → B → A → S（音声は最後。Songbird 構造が別物のため）
