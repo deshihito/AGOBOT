@@ -7,13 +7,13 @@
 
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
-| ⬜ | vc/music | 5,560 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、AIプロバイダ連携、DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部プロセス起動、音声/Opus/FFmpeg連携、大規模(5560行)、View多(110) |
-| ⬜ | vc/globalvc | 2,566 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、音声/Opus/FFmpeg連携、大規模(2566行)、View多(34) |
-| ⬜ | vc/rec | 1,296 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、DB/ファイル永続化、画像描画(Pillow)、外部プロセス起動、音声/Opus/FFmpeg連携 |
-| ⬜ | vc/transcription | 964 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、AIプロバイダ連携、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、音声/Opus/FFmpeg連携 |
-| ⬜ | vc/voicechanger | 789 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、音声/Opus/FFmpeg連携 |
-| ⬜ | vc/tts | 619 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、AIプロバイダ連携、DB/ファイル永続化、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携 |
-| ⬜ | vc/karaoke | 611 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、外部API/フィード、音声/Opus/FFmpeg連携 |
+| 🔶 | vc/music | 5,560 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、AIプロバイダ連携、DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部プロセス起動、音声/Opus/FFmpeg連携、大規模(5560行)、View多(110) |
+| 🔶 | vc/globalvc | 2,566 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、音声/Opus/FFmpeg連携、大規模(2566行)、View多(34) |
+| 🔶 | vc/rec | 1,296 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、DB/ファイル永続化、画像描画(Pillow)、外部プロセス起動、音声/Opus/FFmpeg連携 |
+| 🔶 | vc/transcription | 964 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、AIプロバイダ連携、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、音声/Opus/FFmpeg連携 |
+| 🔶 | vc/voicechanger | 789 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、音声/Opus/FFmpeg連携 |
+| 🔶 | vc/tts | 619 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、AIプロバイダ連携、DB/ファイル永続化、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携 |
+| 🔶 | vc/karaoke | 611 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、外部API/フィード、音声/Opus/FFmpeg連携 |
 | 🔶 | vc/voice_session | 509 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、音声/Opus/FFmpeg連携 |
 | 🔶 | vc/trigger | 488 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(30) |
 | 🔶 | vc/radio | 449 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、音声/Opus/FFmpeg連携 |
@@ -157,7 +157,7 @@
 | 🔶 | game/insider | 331 | ランダム/ゲームロジック |
 | 🔶 | support/muted | 322 | DB/ファイル永続化 |
 | 🔶 | support/daily_report | 307 | DB/ファイル永続化 |
-| ⬜ | vc/auto_start | 307 |  |
+| 🔶 | vc/auto_start | 307 |  |
 | 🔶 | support/sticky | 304 |  |
 | ✅ | game/highlow | 300 | ランダム/ゲームロジック |
 | 🔶 | support/guild_settings | 293 | DB/ファイル永続化 |
@@ -176,19 +176,19 @@
 | 🔶 | game/thirtyone | 225 |  |
 | 🔶 | support/auth | 223 |  |
 | 🔶 | support/guild_registry | 208 | DB/ファイル永続化 |
-| ⬜ | vc/voice_restore | 201 | DB/ファイル永続化 |
+| 🔶 | vc/voice_restore | 201 | DB/ファイル永続化 |
 | ✅ | game/twochoice | 190 | ランダム/ゲームロジック |
 | 🔶 | game/guess | 189 | ランダム/ゲームロジック |
 | 🔶 | support/commentgacha | 187 |  |
 | 🔶 | general/translation | 181 |  |
 | 🔶 | support/bot_control | 173 |  |
 | 🔶 | support/messages | 173 |  |
-| ⬜ | vc/voice_recv_patch | 169 |  |
+| 🔶 | vc/voice_recv_patch | 169 |  |
 | 🔶 | support/auto_defer | 168 |  |
 | 🔶 | general/action_usage | 165 |  |
 | 🔶 | support/log_viewer | 158 |  |
 | 🔶 | support/vc_auto_start | 157 |  |
-| ⬜ | vc/vc_feature_restore | 142 |  |
+| 🔶 | vc/vc_feature_restore | 142 |  |
 | 🔶 | support/data_paths | 134 |  |
 | 🔶 | general/user_names | 131 |  |
 | 🔶 | general/judge_comment | 123 | 外部API/フィード |
@@ -207,7 +207,7 @@
 | 🔶 | support/public_share | 47 |  |
 | 🔶 | general/prompt_view | 44 |  |
 | 🔶 | support/stat | 38 |  |
-| ⬜ | vc/vosk_model | 38 |  |
+| 🔶 | vc/vosk_model | 38 |  |
 | 🔶 | support/api_retry | 28 |  |
 | 🔶 | general/ggrks | 27 |  |
 | 🔶 | support/embeds | 19 |  |
