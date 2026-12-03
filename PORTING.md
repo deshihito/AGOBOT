@@ -37,11 +37,11 @@
 | 🔶 | general/exp | 1,783 | DB/ファイル永続化、画像描画(Pillow)、大規模(1783行) |
 | 🔶 | game/trpg | 1,420 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、外部API/フィード、View多(51) |
 | ⬜ | support/sns | 1,419 | AIプロバイダ連携、外部API/フィード、View多(47) |
-| ⬜ | general/weather | 1,335 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(25) |
+| 🔶 | general/weather | 1,335 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(25) |
 | 🔶 | game/zeta | 1,242 | AIプロバイダ連携、DB/ファイル永続化、View多(79) |
 | 🔶 | game/seizon | 1,209 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部API/フィード |
 | 🔶 | support/earthquake | 999 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(23) |
-| ⬜ | support/quest | 962 | AIプロバイダ連携、ランダム/ゲームロジック、外部API/フィード、View多(30) |
+| 🔶 | support/quest | 962 | AIプロバイダ連携、ランダム/ゲームロジック、外部API/フィード、View多(30) |
 | ⬜ | vc/hub | 591 | 外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(23) |
 
 ## Tier C（62件）
@@ -67,7 +67,7 @@
 | 🔶 | general/role_shop | 868 | DB/ファイル永続化、View多(35) |
 | ⬜ | general/entry | 823 | ランダム/ゲームロジック、View多(24) |
 | ⬜ | support/roles | 823 | 、View多(44) |
-| ⬜ | general/news | 796 | 外部API/フィード |
+| 🔶 | general/news | 796 | 外部API/フィード |
 | 🔶 | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
 | ⬜ | support/entry | 742 | 外部API/フィード |
 | 🔶 | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -139,7 +139,7 @@
 | ⬜ | support/panel | 447 | 、View多(33) |
 | 🔶 | support/usage_stats | 445 | DB/ファイル永続化 |
 | 🔶 | game/shinkei | 444 | ランダム/ゲームロジック |
-| ⬜ | general/commentgacha | 431 | ランダム/ゲームロジック |
+| 🔶 | general/commentgacha | 431 | ランダム/ゲームロジック |
 | 🔶 | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
 | ⬜ | game/codenames | 412 | ランダム/ゲームロジック |
