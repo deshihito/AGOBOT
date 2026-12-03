@@ -60,7 +60,7 @@
 | ⬜ | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | help/help | 1,116 | 、View多(37) |
 | ⬜ | support/person_analysis | 1,089 | DB/ファイル永続化、画像描画(Pillow) |
-| ⬜ | general/omikuji | 995 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | general/omikuji | 995 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | support/ticket | 908 | 、View多(77) |
 | ⬜ | support/auth_panel | 895 | 、View多(49) |
 | ⬜ | game/poker | 892 | DB/ファイル永続化、ランダム/ゲームロジック |
@@ -82,7 +82,7 @@
 | 🔶 | game/hanabi | 444 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | ⬜ | support/panel_v2 | 439 | 、View多(51) |
 | ⬜ | vc/saito | 426 | 音声/Opus/FFmpeg連携 |
-| ⬜ | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
 | ⬜ | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
@@ -101,14 +101,14 @@
 | ⬜ | general/common | 219 | AIプロバイダ連携、ランダム/ゲームロジック |
 | ⬜ | vc/common | 214 | 外部API/フィード、外部プロセス起動 |
 | ⬜ | support/terminal | 208 | 外部プロセス起動 |
-| ⬜ | general/story54 | 167 | 画像描画(Pillow) |
+| 🔶 | general/story54 | 167 | 画像描画(Pillow) |
 | ⬜ | vc/match_image | 167 | 画像描画(Pillow)、外部API/フィード |
 | ⬜ | general/imakita | 151 | AIプロバイダ連携 |
 | ⬜ | general/shortcut_settings | 128 | AIプロバイダ連携 |
 | ⬜ | support/legacy | 127 | 音声/Opus/FFmpeg連携 |
 | ✅ | game/dice | 86 | AIプロバイダ連携、ランダム/ゲームロジック |
 | ⬜ | general/d1_test | 69 | 外部API/フィード、外部プロセス起動 |
-| ⬜ | general/mood | 60 | AIプロバイダ連携 |
+| 🔶 | general/mood | 60 | AIプロバイダ連携 |
 | ⬜ | vc/voice_entry | 42 | 外部API/フィード、外部プロセス起動 |
 
 ## Tier D（96件）
@@ -169,7 +169,7 @@
 | ⬜ | general/quick | 259 |  |
 | ⬜ | support/levelup | 256 |  |
 | ⬜ | support/status_updater | 253 |  |
-| ⬜ | general/judgement | 249 | ランダム/ゲームロジック |
+| 🔶 | general/judgement | 249 | ランダム/ゲームロジック |
 | ⬜ | support/binjou | 244 | 、View多(20) |
 | ⬜ | support/errorhandler | 236 |  |
 | ⬜ | support/ngword | 229 | ランダム/ゲームロジック |
@@ -209,7 +209,7 @@
 | ⬜ | support/stat | 38 |  |
 | ⬜ | vc/vosk_model | 38 |  |
 | ⬜ | support/api_retry | 28 |  |
-| ⬜ | general/ggrks | 27 |  |
+| 🔶 | general/ggrks | 27 |  |
 | ⬜ | support/embeds | 19 |  |
 
 ## 着手順
@@ -221,3 +221,4 @@
 - game/loveletter: 原本ヘッダ説明は「王子×2」だが CARD_INFO 実体は1枚（計16枚）。実体を正とした
 - game/sudoku: daily_seed の値はPython版と一致するが、乱数生成器の違いで生成盤面は一致しない（Rust版同士では決定的）
 - game/wordle: デイリー答えは CPython互換MT19937を実装して Python版と一致をテストで固定済み。単語リスト（Assets）は未配置のため検証は引数渡し
+- general/omikuji: 決定的抽選（ギルド×ユーザー×JST日付シード）は CPython互換MT19937＋SHA-512シード手順を自前実装し、Python版と同日の結果が一致することをオラクルで固定済み
