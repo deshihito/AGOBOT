@@ -40,7 +40,7 @@
 | ⬜ | general/weather | 1,335 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(25) |
 | ⬜ | game/zeta | 1,242 | AIプロバイダ連携、DB/ファイル永続化、View多(79) |
 | ⬜ | game/seizon | 1,209 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部API/フィード |
-| ⬜ | support/earthquake | 999 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(23) |
+| 🔶 | support/earthquake | 999 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(23) |
 | ⬜ | support/quest | 962 | AIプロバイダ連携、ランダム/ゲームロジック、外部API/フィード、View多(30) |
 | ⬜ | vc/hub | 591 | 外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(23) |
 
@@ -123,7 +123,7 @@
 | 🔶 | game/loveletter | 554 | ランダム/ゲームロジック |
 | ⬜ | support/bot_fixer | 540 | 、View多(38) |
 | ⬜ | support/common | 538 | ランダム/ゲームロジック、外部API/フィード |
-| ⬜ | support/globalchat | 528 | DB/ファイル永続化 |
+| 🔶 | support/globalchat | 528 | DB/ファイル永続化 |
 | ⬜ | support/logs | 522 |  |
 | ⬜ | support/public_ranking | 499 | DB/ファイル永続化 |
 | 🔶 | game/hoshi | 495 | ランダム/ゲームロジック、View多(21) |
@@ -148,7 +148,7 @@
 | 🔶 | game/wordle | 390 | ランダム/ゲームロジック |
 | ⬜ | game/liardice | 385 | ランダム/ゲームロジック |
 | 🔶 | game/onenight | 382 | ランダム/ゲームロジック |
-| ⬜ | support/localization | 381 |  |
+| 🔶 | support/localization | 381 |  |
 | 🔶 | game/liequiz | 376 | ランダム/ゲームロジック |
 | 🔶 | game/quiz | 367 | ランダム/ゲームロジック |
 | 🔶 | game/justone | 353 | ランダム/ゲームロジック |
@@ -158,13 +158,13 @@
 | ⬜ | support/muted | 322 | DB/ファイル永続化 |
 | ⬜ | support/daily_report | 307 | DB/ファイル永続化 |
 | ⬜ | vc/auto_start | 307 |  |
-| ⬜ | support/sticky | 304 |  |
+| 🔶 | support/sticky | 304 |  |
 | ✅ | game/highlow | 300 | ランダム/ゲームロジック |
 | ⬜ | support/guild_settings | 293 | DB/ファイル永続化 |
 | 🔶 | game/majority | 287 | ランダム/ゲームロジック |
 | ⬜ | general/fast_html | 283 | DB/ファイル永続化 |
 | 🔶 | game/ito | 277 | ランダム/ゲームロジック |
-| ⬜ | support/honeypot | 269 |  |
+| 🔶 | support/honeypot | 269 |  |
 | ⬜ | support/command_control | 266 |  |
 | 🔶 | general/quick | 259 |  |
 | ⬜ | support/levelup | 256 |  |
@@ -172,7 +172,7 @@
 | 🔶 | general/judgement | 249 | ランダム/ゲームロジック |
 | ⬜ | support/binjou | 244 | 、View多(20) |
 | ⬜ | support/errorhandler | 236 |  |
-| ⬜ | support/ngword | 229 | ランダム/ゲームロジック |
+| 🔶 | support/ngword | 229 | ランダム/ゲームロジック |
 | 🔶 | game/thirtyone | 225 |  |
 | ⬜ | support/auth | 223 |  |
 | ⬜ | support/guild_registry | 208 | DB/ファイル永続化 |
