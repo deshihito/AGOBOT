@@ -9,6 +9,7 @@ pub mod items;
 pub mod judgement;
 pub mod market;
 pub mod meme;
+pub mod miq;
 pub mod money_panel;
 pub mod mood;
 pub mod news;
