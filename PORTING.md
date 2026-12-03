@@ -34,7 +34,7 @@
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
 | ⬜ | general/circulation | 3,698 | DB/ファイル永続化、ランダム/ゲームロジック、大規模(3698行)、View多(26) |
-| ⬜ | general/exp | 1,783 | DB/ファイル永続化、画像描画(Pillow)、大規模(1783行) |
+| 🔶 | general/exp | 1,783 | DB/ファイル永続化、画像描画(Pillow)、大規模(1783行) |
 | ⬜ | game/trpg | 1,420 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、外部API/フィード、View多(51) |
 | ⬜ | support/sns | 1,419 | AIプロバイダ連携、外部API/フィード、View多(47) |
 | ⬜ | general/weather | 1,335 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(25) |
@@ -51,7 +51,7 @@
 | ⬜ | game/rta | 2,136 | 大規模(2136行) |
 | ⬜ | general/items | 1,495 | DB/ファイル永続化、ランダム/ゲームロジック、View多(22) |
 | ⬜ | general/workshop | 1,467 | DB/ファイル永続化、ランダム/ゲームロジック、View多(28) |
-| ⬜ | support/server_analytics | 1,346 | DB/ファイル永続化、画像描画(Pillow) |
+| 🔶 | support/server_analytics | 1,346 | DB/ファイル永続化、画像描画(Pillow) |
 | 🔶 | game/uno | 1,339 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | 🔶 | game/shogi | 1,301 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/market | 1,277 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
@@ -59,7 +59,7 @@
 | 🔶 | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
 | ⬜ | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | help/help | 1,116 | 、View多(37) |
-| ⬜ | support/person_analysis | 1,089 | DB/ファイル永続化、画像描画(Pillow) |
+| 🔶 | support/person_analysis | 1,089 | DB/ファイル永続化、画像描画(Pillow) |
 | 🔶 | general/omikuji | 995 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | support/ticket | 908 | 、View多(77) |
 | ⬜ | support/auth_panel | 895 | 、View多(49) |
@@ -130,14 +130,14 @@
 | ⬜ | game/nurupo_rta | 490 |  |
 | 🔶 | game/cipher | 489 | ランダム/ゲームロジック、View多(20) |
 | ⬜ | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
-| ⬜ | general/server_ranking | 472 |  |
+| 🔶 | general/server_ranking | 472 |  |
 | 🔶 | game/babanuki | 471 | ランダム/ゲームロジック |
 | ⬜ | general/wallet | 468 |  |
 | 🔶 | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
 | 🔶 | game/janken | 448 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/shiritori | 447 | ランダム/ゲームロジック |
 | ⬜ | support/panel | 447 | 、View多(33) |
-| ⬜ | support/usage_stats | 445 | DB/ファイル永続化 |
+| 🔶 | support/usage_stats | 445 | DB/ファイル永続化 |
 | 🔶 | game/shinkei | 444 | ランダム/ゲームロジック |
 | ⬜ | general/commentgacha | 431 | ランダム/ゲームロジック |
 | 🔶 | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
@@ -166,7 +166,7 @@
 | 🔶 | game/ito | 277 | ランダム/ゲームロジック |
 | ⬜ | support/honeypot | 269 |  |
 | ⬜ | support/command_control | 266 |  |
-| ⬜ | general/quick | 259 |  |
+| 🔶 | general/quick | 259 |  |
 | ⬜ | support/levelup | 256 |  |
 | ⬜ | support/status_updater | 253 |  |
 | 🔶 | general/judgement | 249 | ランダム/ゲームロジック |
@@ -222,3 +222,4 @@
 - game/sudoku: daily_seed の値はPython版と一致するが、乱数生成器の違いで生成盤面は一致しない（Rust版同士では決定的）
 - game/wordle: デイリー答えは CPython互換MT19937を実装して Python版と一致をテストで固定済み。単語リスト（Assets）は未配置のため検証は引数渡し
 - general/omikuji: 決定的抽選（ギルド×ユーザー×JST日付シード）は CPython互換MT19937＋SHA-512シード手順を自前実装し、Python版と同日の結果が一致することをオラクルで固定済み
+- general/exp: Python の round() は banker's rounding（62.5→62）のため py_round で再現
