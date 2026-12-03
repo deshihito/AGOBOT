@@ -160,31 +160,31 @@
 | ⬜ | vc/auto_start | 307 |  |
 | 🔶 | support/sticky | 304 |  |
 | ✅ | game/highlow | 300 | ランダム/ゲームロジック |
-| ⬜ | support/guild_settings | 293 | DB/ファイル永続化 |
+| 🔶 | support/guild_settings | 293 | DB/ファイル永続化 |
 | 🔶 | game/majority | 287 | ランダム/ゲームロジック |
-| ⬜ | general/fast_html | 283 | DB/ファイル永続化 |
+| 🔶 | general/fast_html | 283 | DB/ファイル永続化 |
 | 🔶 | game/ito | 277 | ランダム/ゲームロジック |
 | 🔶 | support/honeypot | 269 |  |
-| ⬜ | support/command_control | 266 |  |
+| 🔶 | support/command_control | 266 |  |
 | 🔶 | general/quick | 259 |  |
-| ⬜ | support/levelup | 256 |  |
-| ⬜ | support/status_updater | 253 |  |
+| 🔶 | support/levelup | 256 |  |
+| 🔶 | support/status_updater | 253 |  |
 | 🔶 | general/judgement | 249 | ランダム/ゲームロジック |
-| ⬜ | support/binjou | 244 | 、View多(20) |
-| ⬜ | support/errorhandler | 236 |  |
+| 🔶 | support/binjou | 244 | 、View多(20) |
+| 🔶 | support/errorhandler | 236 |  |
 | 🔶 | support/ngword | 229 | ランダム/ゲームロジック |
 | 🔶 | game/thirtyone | 225 |  |
-| ⬜ | support/auth | 223 |  |
-| ⬜ | support/guild_registry | 208 | DB/ファイル永続化 |
+| 🔶 | support/auth | 223 |  |
+| 🔶 | support/guild_registry | 208 | DB/ファイル永続化 |
 | ⬜ | vc/voice_restore | 201 | DB/ファイル永続化 |
 | ✅ | game/twochoice | 190 | ランダム/ゲームロジック |
 | 🔶 | game/guess | 189 | ランダム/ゲームロジック |
-| ⬜ | support/commentgacha | 187 |  |
-| ⬜ | general/translation | 181 |  |
-| ⬜ | support/bot_control | 173 |  |
-| ⬜ | support/messages | 173 |  |
+| 🔶 | support/commentgacha | 187 |  |
+| 🔶 | general/translation | 181 |  |
+| 🔶 | support/bot_control | 173 |  |
+| 🔶 | support/messages | 173 |  |
 | ⬜ | vc/voice_recv_patch | 169 |  |
-| ⬜ | support/auto_defer | 168 |  |
+| 🔶 | support/auto_defer | 168 |  |
 | 🔶 | general/action_usage | 165 |  |
 | 🔶 | support/log_viewer | 158 |  |
 | 🔶 | support/vc_auto_start | 157 |  |
@@ -197,12 +197,12 @@
 | 🔶 | support/voice_trigger | 105 |  |
 | 🔶 | support/autoreact | 103 |  |
 | 🔶 | general/whisper | 90 |  |
-| ⬜ | general/translation_settings | 86 |  |
+| 🔶 | general/translation_settings | 86 |  |
 | 🔶 | general/optout | 83 |  |
 | 🔶 | support/emojis | 78 | ランダム/ゲームロジック |
 | 🔶 | general/attachment_wait | 73 |  |
 | 🔶 | support/clear | 62 |  |
-| ⬜ | general/libretranslate | 53 | 外部API/フィード |
+| 🔶 | general/libretranslate | 53 | 外部API/フィード |
 | 🔶 | general/economy_helpers | 52 |  |
 | 🔶 | support/public_share | 47 |  |
 | 🔶 | general/prompt_view | 44 |  |
