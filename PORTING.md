@@ -133,12 +133,12 @@
 | ⬜ | general/server_ranking | 472 |  |
 | 🔶 | game/babanuki | 471 | ランダム/ゲームロジック |
 | ⬜ | general/wallet | 468 |  |
-| ⬜ | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
+| 🔶 | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
 | 🔶 | game/janken | 448 | DB/ファイル永続化、ランダム/ゲームロジック |
-| ⬜ | game/shiritori | 447 | ランダム/ゲームロジック |
+| 🔶 | game/shiritori | 447 | ランダム/ゲームロジック |
 | ⬜ | support/panel | 447 | 、View多(33) |
 | ⬜ | support/usage_stats | 445 | DB/ファイル永続化 |
-| ⬜ | game/shinkei | 444 | ランダム/ゲームロジック |
+| 🔶 | game/shinkei | 444 | ランダム/ゲームロジック |
 | ⬜ | general/commentgacha | 431 | ランダム/ゲームロジック |
 | ⬜ | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
@@ -150,9 +150,9 @@
 | 🔶 | game/onenight | 382 | ランダム/ゲームロジック |
 | ⬜ | support/localization | 381 |  |
 | 🔶 | game/liequiz | 376 | ランダム/ゲームロジック |
-| ⬜ | game/quiz | 367 | ランダム/ゲームロジック |
+| 🔶 | game/quiz | 367 | ランダム/ゲームロジック |
 | 🔶 | game/justone | 353 | ランダム/ゲームロジック |
-| ⬜ | game/wordwolf | 352 | ランダム/ゲームロジック |
+| 🔶 | game/wordwolf | 352 | ランダム/ゲームロジック |
 | ⬜ | general/panel | 342 |  |
 | 🔶 | game/insider | 331 | ランダム/ゲームロジック |
 | ⬜ | support/muted | 322 | DB/ファイル永続化 |
@@ -178,7 +178,7 @@
 | ⬜ | support/guild_registry | 208 | DB/ファイル永続化 |
 | ⬜ | vc/voice_restore | 201 | DB/ファイル永続化 |
 | ✅ | game/twochoice | 190 | ランダム/ゲームロジック |
-| ⬜ | game/guess | 189 | ランダム/ゲームロジック |
+| 🔶 | game/guess | 189 | ランダム/ゲームロジック |
 | ⬜ | support/commentgacha | 187 |  |
 | ⬜ | general/translation | 181 |  |
 | ⬜ | support/bot_control | 173 |  |
