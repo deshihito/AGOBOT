@@ -1,4 +1,10 @@
+pub mod babanuki;
 pub mod dice;
+pub mod hanabi;
 pub mod highlow;
+pub mod ito;
 pub mod janken;
+pub mod koikoi;
+pub mod majority;
 pub mod twochoice;
+pub mod wordle;

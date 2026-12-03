@@ -9,6 +9,7 @@ license = "MIT"
 poise = "0.6"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
 rand = "0.8"
+unicode-normalization = "0.1"
 tracing = "0.1"
 tracing-subscriber = "0.3"
 
