@@ -68,25 +68,25 @@
 | ⬜ | general/entry | 823 | ランダム/ゲームロジック、View多(24) |
 | ⬜ | support/roles | 823 | 、View多(44) |
 | ⬜ | general/news | 796 | 外部API/フィード |
-| ⬜ | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
+| 🔶 | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
 | ⬜ | support/entry | 742 | 外部API/フィード |
 | ⬜ | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | game/gacha | 718 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ⬜ | game/sokunuke_rta | 627 | 音声/Opus/FFmpeg連携 |
 | ⬜ | support/server_setup | 606 | DB/ファイル永続化、View多(26) |
-| ⬜ | game/gomoku | 538 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/gomoku | 538 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | game/wirecut | 529 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(23) |
-| ⬜ | game/connect4 | 511 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/connect4 | 511 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/shortcuts | 501 | 、View多(50) |
-| ⬜ | game/othello | 472 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| ⬜ | game/hanabi | 444 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
+| 🔶 | game/othello | 472 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/hanabi | 444 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | ⬜ | support/panel_v2 | 439 | 、View多(51) |
 | ⬜ | vc/saito | 426 | 音声/Opus/FFmpeg連携 |
 | ⬜ | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| ⬜ | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
 | ⬜ | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
-| ⬜ | game/minesweeper | 363 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/minesweeper | 363 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | game/ruins | 355 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | game/nonogram | 322 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -95,7 +95,7 @@
 | ⬜ | general/ai_ui | 241 | AIプロバイダ連携 |
 | ⬜ | general/web_search | 241 | スクレイピング/HTML解析、外部API/フィード |
 | ⬜ | support/allstats | 237 | 外部プロセス起動 |
-| ⬜ | game/game2048 | 234 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/game2048 | 234 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | support/panel_recovery | 234 | AIプロバイダ連携、View多(25) |
 | ⬜ | support/api_client | 232 | DB/ファイル永続化、外部API/フィード |
 | ⬜ | general/common | 219 | AIプロバイダ連携、ランダム/ゲームロジック |
@@ -131,7 +131,7 @@
 | ⬜ | game/cipher | 489 | ランダム/ゲームロジック、View多(20) |
 | ⬜ | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
 | ⬜ | general/server_ranking | 472 |  |
-| ⬜ | game/babanuki | 471 | ランダム/ゲームロジック |
+| 🔶 | game/babanuki | 471 | ランダム/ゲームロジック |
 | ⬜ | general/wallet | 468 |  |
 | ⬜ | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
 | 🔶 | game/janken | 448 | DB/ファイル永続化、ランダム/ゲームロジック |
@@ -145,7 +145,7 @@
 | ⬜ | game/codenames | 412 | ランダム/ゲームロジック |
 | ⬜ | general/bg_cutout | 397 | DB/ファイル永続化 |
 | ⬜ | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
-| ⬜ | game/wordle | 390 | ランダム/ゲームロジック |
+| 🔶 | game/wordle | 390 | ランダム/ゲームロジック |
 | ⬜ | game/liardice | 385 | ランダム/ゲームロジック |
 | 🔶 | game/onenight | 382 | ランダム/ゲームロジック |
 | ⬜ | support/localization | 381 |  |
@@ -161,9 +161,9 @@
 | ⬜ | support/sticky | 304 |  |
 | ✅ | game/highlow | 300 | ランダム/ゲームロジック |
 | ⬜ | support/guild_settings | 293 | DB/ファイル永続化 |
-| ⬜ | game/majority | 287 | ランダム/ゲームロジック |
+| 🔶 | game/majority | 287 | ランダム/ゲームロジック |
 | ⬜ | general/fast_html | 283 | DB/ファイル永続化 |
-| ⬜ | game/ito | 277 | ランダム/ゲームロジック |
+| 🔶 | game/ito | 277 | ランダム/ゲームロジック |
 | ⬜ | support/honeypot | 269 |  |
 | ⬜ | support/command_control | 266 |  |
 | ⬜ | general/quick | 259 |  |
@@ -219,3 +219,5 @@
 - game/janken: 純粋判定のみ移植済み。賭け金預かり（escrow）・募集フロー・経済連携は未移植
 - normalize（liequiz/justone/insider）: Python版は unicodedata の完全なNFKC。Rust版は全角英数→半角・半角カナ→全角カナ・濁点合成・空白除去・小文字化の範囲を自前実装で再現（互換文字の一部は未対応）
 - game/loveletter: 原本ヘッダ説明は「王子×2」だが CARD_INFO 実体は1枚（計16枚）。実体を正とした
+- game/sudoku: daily_seed の値はPython版と一致するが、乱数生成器の違いで生成盤面は一致しない（Rust版同士では決定的）
+- game/wordle: デイリー答えは CPython互換MT19937を実装して Python版と一致をテストで固定済み。単語リスト（Assets）は未配置のため検証は引数渡し
