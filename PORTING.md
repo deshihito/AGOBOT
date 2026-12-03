@@ -60,7 +60,7 @@
 | 🔶 | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | help/help | 1,116 | 、View多(37) |
 | 🔶 | support/person_analysis | 1,089 | DB/ファイル永続化、画像描画(Pillow) |
-| 🔶 | general/omikuji | 995 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
+| ✅ | general/omikuji | 995 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | support/ticket | 908 | 、View多(77) |
 | 🔶 | support/auth_panel | 895 | 、View多(49) |
 | 🔶 | game/poker | 892 | DB/ファイル永続化、ランダム/ゲームロジック |
@@ -82,7 +82,7 @@
 | 🔶 | game/hanabi | 444 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | 🔶 | support/panel_v2 | 439 | 、View多(51) |
 | 🔶 | vc/saito | 426 | 音声/Opus/FFmpeg連携 |
-| 🔶 | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| ✅ | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
 | 🔶 | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
@@ -101,7 +101,7 @@
 | 🔶 | general/common | 219 | AIプロバイダ連携、ランダム/ゲームロジック |
 | 🔶 | vc/common | 214 | 外部API/フィード、外部プロセス起動 |
 | 🔶 | support/terminal | 208 | 外部プロセス起動 |
-| 🔶 | general/story54 | 167 | 画像描画(Pillow) |
+| ✅ | general/story54 | 167 | 画像描画(Pillow) |
 | 🔶 | vc/match_image | 167 | 画像描画(Pillow)、外部API/フィード |
 | 🔶 | general/imakita | 151 | AIプロバイダ連携 |
 | 🔶 | general/shortcut_settings | 128 | AIプロバイダ連携 |
@@ -209,7 +209,7 @@
 | 🔶 | support/stat | 38 |  |
 | 🔶 | vc/vosk_model | 38 |  |
 | 🔶 | support/api_retry | 28 |  |
-| 🔶 | general/ggrks | 27 |  |
+| ✅ | general/ggrks | 27 |  |
 | 🔶 | support/embeds | 19 |  |
 
 ## 着手順
@@ -223,3 +223,5 @@
 - game/wordle: デイリー答えは CPython互換MT19937を実装して Python版と一致をテストで固定済み。単語リスト（Assets）は未配置のため検証は引数渡し
 - general/omikuji: 決定的抽選（ギルド×ユーザー×JST日付シード）は CPython互換MT19937＋SHA-512シード手順を自前実装し、Python版と同日の結果が一致することをオラクルで固定済み
 - general/exp: Python の round() は banker's rounding（62.5→62）のため py_round で再現
+- general/judgement: 配線済みだが分類エンジン(Needle)未移植のため利用不可メッセージを返す（Python版の NEEDLE_AVAILABLE=False と同挙動）
+- general/mood: 配線済みだが Groq API 呼び出し（HTTPクライアント依存追加）が未実装でエラー文を返す
