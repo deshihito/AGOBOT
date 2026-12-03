@@ -9,6 +9,7 @@ pub mod dice;
 pub mod doubt;
 pub mod flash;
 pub mod gacha;
+pub mod gambling;
 pub mod game2048;
 pub mod giveaway;
 pub mod gomoku;
