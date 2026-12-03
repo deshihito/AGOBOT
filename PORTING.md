@@ -27,7 +27,7 @@
 | 🔶 | general/miq | 4,664 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、大規模(4664行)、View多(40) |
 | 🔶 | game/jinrou | 3,796 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、大規模(3796行)、View多(84) |
 | 🔶 | game/gambling | 3,177 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、大規模(3177行)、View多(80) |
-| ⬜ | general/ai | 3,090 | AIプロバイダ連携、スクレイピング/HTML解析、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、大規模(3090行) |
+| 🔶 | general/ai | 3,090 | AIプロバイダ連携、スクレイピング/HTML解析、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、大規模(3090行) |
 
 ## Tier B（10件）
 
@@ -92,8 +92,8 @@
 | 🔶 | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | support/bot_status | 298 | DB/ファイル永続化、画像描画(Pillow) |
 | ⬜ | vc/voice_media | 257 | 音声/Opus/FFmpeg連携 |
-| ⬜ | general/ai_ui | 241 | AIプロバイダ連携 |
-| ⬜ | general/web_search | 241 | スクレイピング/HTML解析、外部API/フィード |
+| 🔶 | general/ai_ui | 241 | AIプロバイダ連携 |
+| 🔶 | general/web_search | 241 | スクレイピング/HTML解析、外部API/フィード |
 | ⬜ | support/allstats | 237 | 外部プロセス起動 |
 | 🔶 | game/game2048 | 234 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | support/panel_recovery | 234 | AIプロバイダ連携、View多(25) |
