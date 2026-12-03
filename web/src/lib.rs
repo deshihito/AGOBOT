@@ -5,11 +5,14 @@
 //! - 静的資産（原本 web/public 相当）の配信
 //! - /api の受け口と JSON レスポンス共通部（api::respond）
 //! - 実装済み API: /api/health、/api/build-status
+//! - weblib: 原本 web/lib/ の純粋ロジック移植（site / games-catalog /
+//!   hoyo-random / catalog / bgcut）
 //!
 //! ページ本体・残りの API・クライアント WASM は後続バッチで足す。
 
 pub mod api;
 pub mod config;
+pub mod weblib;
 
 use std::sync::Arc;
 
