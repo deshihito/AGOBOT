@@ -1,6 +1,9 @@
+pub mod exp;
 pub mod gauge;
 pub mod ggrks;
 pub mod judgement;
 pub mod mood;
 pub mod omikuji;
+pub mod quick;
+pub mod server_ranking;
 pub mod story54;
