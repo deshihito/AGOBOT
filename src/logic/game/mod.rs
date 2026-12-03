@@ -17,6 +17,7 @@ pub mod guess;
 pub mod hanabi;
 pub mod highlow;
 pub mod hoshi;
+pub mod hub;
 pub mod insider;
 pub mod ito;
 pub mod janken;
