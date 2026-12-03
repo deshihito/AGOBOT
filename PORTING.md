@@ -38,8 +38,8 @@
 | ⬜ | game/trpg | 1,420 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、外部API/フィード、View多(51) |
 | ⬜ | support/sns | 1,419 | AIプロバイダ連携、外部API/フィード、View多(47) |
 | ⬜ | general/weather | 1,335 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(25) |
-| ⬜ | game/zeta | 1,242 | AIプロバイダ連携、DB/ファイル永続化、View多(79) |
-| ⬜ | game/seizon | 1,209 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部API/フィード |
+| 🔶 | game/zeta | 1,242 | AIプロバイダ連携、DB/ファイル永続化、View多(79) |
+| 🔶 | game/seizon | 1,209 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部API/フィード |
 | 🔶 | support/earthquake | 999 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(23) |
 | ⬜ | support/quest | 962 | AIプロバイダ連携、ランダム/ゲームロジック、外部API/フィード、View多(30) |
 | ⬜ | vc/hub | 591 | 外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(23) |
@@ -48,7 +48,7 @@
 
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
-| ⬜ | game/rta | 2,136 | 大規模(2136行) |
+| 🔶 | game/rta | 2,136 | 大規模(2136行) |
 | 🔶 | general/items | 1,495 | DB/ファイル永続化、ランダム/ゲームロジック、View多(22) |
 | 🔶 | general/workshop | 1,467 | DB/ファイル永続化、ランダム/ゲームロジック、View多(28) |
 | 🔶 | support/server_analytics | 1,346 | DB/ファイル永続化、画像描画(Pillow) |
@@ -72,7 +72,7 @@
 | ⬜ | support/entry | 742 | 外部API/フィード |
 | 🔶 | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/gacha | 718 | DB/ファイル永続化、ランダム/ゲームロジック |
-| ⬜ | game/sokunuke_rta | 627 | 音声/Opus/FFmpeg連携 |
+| 🔶 | game/sokunuke_rta | 627 | 音声/Opus/FFmpeg連携 |
 | ⬜ | support/server_setup | 606 | DB/ファイル永続化、View多(26) |
 | 🔶 | game/gomoku | 538 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/wirecut | 529 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(23) |
@@ -127,7 +127,7 @@
 | ⬜ | support/logs | 522 |  |
 | ⬜ | support/public_ranking | 499 | DB/ファイル永続化 |
 | 🔶 | game/hoshi | 495 | ランダム/ゲームロジック、View多(21) |
-| ⬜ | game/nurupo_rta | 490 |  |
+| 🔶 | game/nurupo_rta | 490 |  |
 | 🔶 | game/cipher | 489 | ランダム/ゲームロジック、View多(20) |
 | ⬜ | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
 | 🔶 | general/server_ranking | 472 |  |
@@ -192,7 +192,7 @@
 | ⬜ | support/data_paths | 134 |  |
 | ⬜ | general/user_names | 131 |  |
 | ⬜ | general/judge_comment | 123 | 外部API/フィード |
-| ⬜ | game/flash | 114 | ランダム/ゲームロジック |
+| 🔶 | game/flash | 114 | ランダム/ゲームロジック |
 | ⬜ | general/optout_ui | 111 |  |
 | ⬜ | support/voice_trigger | 105 |  |
 | ⬜ | support/autoreact | 103 |  |
