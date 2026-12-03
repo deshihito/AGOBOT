@@ -75,7 +75,7 @@
 | ⬜ | game/sokunuke_rta | 627 | 音声/Opus/FFmpeg連携 |
 | ⬜ | support/server_setup | 606 | DB/ファイル永続化、View多(26) |
 | 🔶 | game/gomoku | 538 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| ⬜ | game/wirecut | 529 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(23) |
+| 🔶 | game/wirecut | 529 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(23) |
 | 🔶 | game/connect4 | 511 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | general/shortcuts | 501 | 、View多(50) |
 | 🔶 | game/othello | 472 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -87,7 +87,7 @@
 | ⬜ | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
 | ⬜ | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
 | 🔶 | game/minesweeper | 363 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| ⬜ | game/ruins | 355 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| 🔶 | game/ruins | 355 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | game/nonogram | 322 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ⬜ | support/bot_status | 298 | DB/ファイル永続化、画像描画(Pillow) |
@@ -117,7 +117,7 @@
 |---|---|---:|---|
 | ⬜ | general/action_registry | 685 |  |
 | ⬜ | game/daifugo | 638 | ランダム/ゲームロジック |
-| ⬜ | game/nyokki | 638 | ランダム/ゲームロジック |
+| 🔶 | game/nyokki | 638 | ランダム/ゲームロジック |
 | ⬜ | support/worldbox | 632 | DB/ファイル永続化 |
 | ⬜ | support/storage | 608 | DB/ファイル永続化 |
 | 🔶 | game/loveletter | 554 | ランダム/ゲームロジック |
@@ -126,9 +126,9 @@
 | ⬜ | support/globalchat | 528 | DB/ファイル永続化 |
 | ⬜ | support/logs | 522 |  |
 | ⬜ | support/public_ranking | 499 | DB/ファイル永続化 |
-| ⬜ | game/hoshi | 495 | ランダム/ゲームロジック、View多(21) |
+| 🔶 | game/hoshi | 495 | ランダム/ゲームロジック、View多(21) |
 | ⬜ | game/nurupo_rta | 490 |  |
-| ⬜ | game/cipher | 489 | ランダム/ゲームロジック、View多(20) |
+| 🔶 | game/cipher | 489 | ランダム/ゲームロジック、View多(20) |
 | ⬜ | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
 | ⬜ | general/server_ranking | 472 |  |
 | 🔶 | game/babanuki | 471 | ランダム/ゲームロジック |
@@ -141,7 +141,7 @@
 | ⬜ | game/shinkei | 444 | ランダム/ゲームロジック |
 | ⬜ | general/commentgacha | 431 | ランダム/ゲームロジック |
 | ⬜ | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
-| ⬜ | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
+| 🔶 | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
 | ⬜ | game/codenames | 412 | ランダム/ゲームロジック |
 | ⬜ | general/bg_cutout | 397 | DB/ファイル永続化 |
 | ⬜ | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
