@@ -302,6 +302,11 @@ fn clear_snapshot(data: &Data, channel_id: u64) {
 /// 神経衰弱の募集と対戦を進行します（元: Shinkei.start_recruit）
 #[poise::command(slash_command, rename = "shinkei")]
 pub async fn shinkei(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().shinkei_active_channels.lock().unwrap();
@@ -696,6 +701,322 @@ async fn finish(
         )
         .await?;
     clear_snapshot(ctx.data(), channel_id.get());
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------
+// 再起動復旧（元: game_restore.restore_after_restart の shinkei 分）
+// ---------------------------------------------------------------------------
+
+/// 復旧した神経衰弱セッション。対話は hub のステップ駆動で進める
+/// （再起動前のコレクタループは残っていないため）。
+pub struct RestoredShinkei {
+    pub game: ShinkeiGame,
+    pub guild_id: u64,
+    pub host_id: u64,
+    pub names: HashMap<u64, String>,
+    pub panel: Message,
+    /// 外した 2 枚を見せている最中（裏返し待ち）。
+    pub miss_pending: bool,
+}
+
+/// 復旧ステップの結果。
+pub enum RestoredStep {
+    /// 継続（手番の途中）。
+    Active,
+    /// 外して 2 枚を見せている。呼び出し側が遅延タスクで
+    /// [`restored_miss_refresh`] を呼ぶ。
+    MissPending,
+    /// 終了した（記録と片付けまで済み）。
+    Finished,
+}
+
+/// 保存 state から対局を組み直す（元: restore の state 検証）。
+/// 形式は [`save_snapshot`] が書く state そのもの。
+pub fn session_from_state(state: &Json) -> Option<(ShinkeiGame, u64, HashMap<u64, String>)> {
+    let host_id = j_int(state.get("host_id"))? as u64;
+    let mut players = Vec::new();
+    let mut names = HashMap::new();
+    for entry in j_arr(state.get("players"))? {
+        let pair = j_arr(Some(entry))?;
+        let uid = j_int(pair.first())? as u64;
+        let name = pair
+            .get(1)
+            .and_then(|m| j_str(m.get("name")))
+            .unwrap_or("")
+            .to_string();
+        players.push(uid);
+        names.insert(uid, name);
+    }
+    if players.len() < 2 || players.len() > MAX_PLAYERS {
+        return None;
+    }
+    let cards: Vec<char> = j_arr(state.get("cards"))?
+        .iter()
+        .map(|c| j_str(Some(c)).and_then(|s| s.chars().next()))
+        .collect::<Option<Vec<_>>>()?;
+    if cards.len() != PAIRS * 2 {
+        return None;
+    }
+    let pair_list = |key: &str| -> Option<Vec<(i64, i64)>> {
+        j_arr(state.get(key))?
+            .iter()
+            .map(|pair| {
+                let a = j_arr(Some(pair))?;
+                Some((j_int(a.first())?, j_int(a.get(1))?))
+            })
+            .collect()
+    };
+    let matched: HashMap<usize, u64> = pair_list("matched")?
+        .into_iter()
+        .map(|(i, u)| (i as usize, u as u64))
+        .collect();
+    let scores: HashMap<u64, i64> = pair_list("scores")?
+        .into_iter()
+        .map(|(u, s)| (u as u64, s))
+        .collect();
+    let turn_index = j_int(state.get("turn_index"))? as usize;
+    let game = ShinkeiGame {
+        players,
+        cards,
+        matched,
+        face_up: Vec::new(),
+        scores,
+        turn_index,
+        phase: Phase::Playing,
+        turn_done: false,
+    };
+    Some((game, host_id, names))
+}
+
+fn j_int(v: Option<&Json>) -> Option<i64> {
+    match v {
+        Some(Json::Int(n)) => Some(*n),
+        Some(Json::Num(n)) => Some(*n as i64),
+        _ => None,
+    }
+}
+
+fn j_str(v: Option<&Json>) -> Option<&str> {
+    match v {
+        Some(Json::Str(s)) => Some(s.as_str()),
+        _ => None,
+    }
+}
+
+fn j_arr(v: Option<&Json>) -> Option<&Vec<Json>> {
+    match v {
+        Some(Json::Arr(items)) => Some(items),
+        _ => None,
+    }
+}
+
+/// 復旧開始: 盤面パネルを出し直す（元: restore_session の shinkei 分）。
+pub async fn restore_start(
+    http: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    channel_id: u64,
+    state: &Json,
+) -> Result<Option<RestoredShinkei>, Error> {
+    let Some((game, host_id, names)) = session_from_state(state) else {
+        return Ok(None);
+    };
+    let order = mentions(game.order());
+    let panel = serenity::ChannelId::new(channel_id)
+        .send_message(
+            http,
+            CreateMessage::new()
+                .embed(board_embed(&game, &format!("順番: {order}")))
+                .components(board_components(&game, channel_id)),
+        )
+        .await?;
+    save_snapshot(
+        data,
+        &game,
+        guild_id,
+        channel_id,
+        host_id,
+        &names,
+        Some(panel.id.get()),
+    );
+    Ok(Some(RestoredShinkei {
+        game,
+        guild_id,
+        host_id,
+        names,
+        panel,
+        miss_pending: false,
+    }))
+}
+
+/// 復旧セッションへの1インタラクション（元: play_turn の対話側）。
+pub async fn restore_step(
+    http: &serenity::Context,
+    data: &Data,
+    session: &mut RestoredShinkei,
+    interaction: &ComponentInteraction,
+) -> Result<RestoredStep, Error> {
+    let channel_id = session.panel.channel_id.get();
+    let game = &mut session.game;
+    if game.phase != Phase::Playing {
+        respond_ephemeral(http, interaction, "このゲームは終わりました。").await?;
+        return Ok(RestoredStep::Active);
+    }
+    if session.miss_pending || game.turn_done || game.face_up.len() >= 2 {
+        respond_ephemeral(
+            http,
+            interaction,
+            "カードを戻しています。少し待ってください。",
+        )
+        .await?;
+        return Ok(RestoredStep::Active);
+    }
+    let uid = game.current().unwrap_or(0);
+    if interaction.user.id.get() != uid {
+        respond_ephemeral(http, interaction, "あなたの番ではありません。").await?;
+        return Ok(RestoredStep::Active);
+    }
+    let Some(index) = parse_card_index(&interaction.data.custom_id, channel_id) else {
+        return Ok(RestoredStep::Active);
+    };
+    match game.flip(uid, index) {
+        FlipResult::Invalid => {
+            respond_ephemeral(http, interaction, "そのカードはめくれません。").await?;
+            Ok(RestoredStep::Active)
+        }
+        FlipResult::First => {
+            update_board(interaction, http, game, channel_id, "").await?;
+            Ok(RestoredStep::Active)
+        }
+        FlipResult::Match => {
+            save_snapshot(
+                data,
+                game,
+                session.guild_id,
+                channel_id,
+                session.host_id,
+                &session.names,
+                Some(session.panel.id.get()),
+            );
+            update_board(
+                interaction,
+                http,
+                game,
+                channel_id,
+                "そろいました！ もう一度めくれます。",
+            )
+            .await?;
+            if game.finished() {
+                game.turn_done = true;
+                finish_restored(http, data, session).await?;
+                return Ok(RestoredStep::Finished);
+            }
+            Ok(RestoredStep::Active)
+        }
+        FlipResult::Miss => {
+            game.turn_done = true;
+            save_snapshot(
+                data,
+                game,
+                session.guild_id,
+                channel_id,
+                session.host_id,
+                &session.names,
+                Some(session.panel.id.get()),
+            );
+            session.miss_pending = true;
+            update_board(
+                interaction,
+                http,
+                game,
+                channel_id,
+                "残念、そろいませんでした。",
+            )
+            .await?;
+            Ok(RestoredStep::MissPending)
+        }
+    }
+}
+
+/// 外した 2 枚を裏返して次の手番へ（呼び出し側が遅延実行する）。
+pub async fn restored_miss_refresh(
+    http: &serenity::Context,
+    session: &mut RestoredShinkei,
+) -> Result<(), Error> {
+    if !session.miss_pending {
+        return Ok(());
+    }
+    session.miss_pending = false;
+    session.game.next_turn();
+    session.game.turn_done = false;
+    refresh(http, &mut session.panel, &session.game, "").await
+}
+
+/// 復旧セッションの終了処理（[`finish`] の Data 駆動版）。
+async fn finish_restored(
+    http: &serenity::Context,
+    data: &Data,
+    session: &mut RestoredShinkei,
+) -> Result<(), Error> {
+    let channel_id = session.panel.channel_id;
+    let game = &mut session.game;
+    game.phase = Phase::Done;
+    game.face_up.clear();
+    let winners = game.winners();
+    if game.players.len() >= 2 {
+        let month = current_month_key();
+        let mut ranking = data.party_ranking.lock().unwrap();
+        for &winner in &winners {
+            ranking.record_win(session.guild_id as i64, winner as i64, GAME_ID, &month);
+        }
+    }
+    session
+        .panel
+        .edit(
+            http,
+            EditMessage::new()
+                .embed(CreateEmbed::new().title("神経衰弱").description(format!(
+                    "{}\n\n{}",
+                    board_text(game, ""),
+                    grid_text(game)
+                )))
+                .components(vec![]),
+        )
+        .await?;
+    let winner_text = if !winners.is_empty() {
+        if game.players.len() < 2 {
+            "全部そろいました！（ひとり遊びはランキングに数えません）".to_string()
+        } else {
+            format!(
+                "勝者: {}",
+                winners
+                    .iter()
+                    .map(|u| format!("<@{u}>"))
+                    .collect::<Vec<_>>()
+                    .join("、")
+            )
+        }
+    } else {
+        "勝者なし".to_string()
+    };
+    let scores = truncate_chars(&score_text(game), 1024);
+    channel_id
+        .send_message(
+            http,
+            CreateMessage::new().embed(CreateEmbed::new().title("神経衰弱 終了").description(
+                format!(
+                    "{winner_text}\n\n## 結果\n{}",
+                    if scores.is_empty() {
+                        "（なし）".to_string()
+                    } else {
+                        scores
+                    }
+                ),
+            )),
+        )
+        .await?;
+    clear_snapshot(data, channel_id.get());
     Ok(())
 }
 

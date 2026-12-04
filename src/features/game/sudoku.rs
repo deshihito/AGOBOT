@@ -403,6 +403,11 @@ fn mode_components() -> Vec<CreateActionRow> {
 /// 数独を進行します（元: Sudoku.start_recruit）
 #[poise::command(slash_command, rename = "sudoku")]
 pub async fn sudoku(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let http = ctx.serenity_context();
     let shard = ctx.serenity_context().shard.clone();
     let channel_id = ctx.channel_id();

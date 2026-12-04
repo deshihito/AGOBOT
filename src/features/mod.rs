@@ -4,7 +4,7 @@ pub mod game;
 pub mod general;
 pub mod support;
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
@@ -82,6 +82,9 @@ pub struct Data {
     /// パーティゲームを開催中の (チャンネル ID, ゲーム ID)（バッチ AN）。
     /// 元: 各 Party Cog の channels dict。
     pub party_active_channels: Mutex<HashSet<(u64, &'static str)>>,
+    /// 再起動復旧したセッション（バッチ AR）。キーはチャンネル ID。
+    /// 対話は hub のステップ駆動で受ける。
+    pub restored_games: Mutex<HashMap<u64, crate::features::game::hub::RestoredSlot>>,
 }
 
 impl Default for Data {
@@ -116,7 +119,7 @@ impl Data {
                 ranking.register(crate::features::game::quiz::GAME_ID);
                 ranking
             }),
-            prison: Mutex::new(PrisonStore::new()),
+            prison: Mutex::new(load_prison_store()),
             janken_escrow: Mutex::new(crate::features::game::janken::EscrowLedger::load()),
             janken_refunded: AtomicBool::new(false),
             game_restore: Mutex::new(JsonStore::load_with(
@@ -144,6 +147,7 @@ impl Data {
             uno_active_channels: Mutex::new(HashSet::new()),
             daifugo_active_channels: Mutex::new(HashSet::new()),
             party_active_channels: Mutex::new(HashSet::new()),
+            restored_games: Mutex::new(HashMap::new()),
         }
     }
 
@@ -151,6 +155,12 @@ impl Data {
     pub fn monotonic_now(&self) -> f64 {
         self.started_at.elapsed().as_secs_f64()
     }
+}
+
+/// 逮捕ストアを data/prison.json から読む（元: prison.PrisonStore._load）。
+/// 実装は hub 側（Json 型の変換を含む）。保存も hub の save_prison が担う。
+fn load_prison_store() -> PrisonStore {
+    crate::features::game::hub::load_prison_store()
 }
 
 /// 配線層共通のエラー型。

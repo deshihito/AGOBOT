@@ -76,6 +76,11 @@ fn panel_components(game: &MendouGame) -> Vec<CreateActionRow> {
 /// めんどうの募集と対戦を進行します（元: Mendou.start_recruit）
 #[poise::command(slash_command, rename = "mendou")]
 pub async fn mendou(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().mendou_active_channels.lock().unwrap();

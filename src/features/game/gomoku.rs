@@ -373,6 +373,20 @@ pub async fn gomoku(
     #[description = "CPU対戦にするかどうか"] cpu: Option<bool>,
     #[description = "CPUの難易度（1〜10、既定5）"] difficulty: Option<i64>,
 ) -> Result<(), Error> {
+    start_from_hub(
+        ctx,
+        cpu.unwrap_or(false),
+        difficulty.unwrap_or(5).clamp(1, 10),
+    )
+    .await
+}
+
+/// ハブからの開始（元: start_recruit）
+pub async fn start_from_hub(
+    ctx: Context<'_>,
+    cpu_mode: bool,
+    difficulty: i64,
+) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().gomoku_active_channels.lock().unwrap();
@@ -387,8 +401,7 @@ pub async fn gomoku(
         .await?;
         return Ok(());
     }
-    let difficulty = difficulty.unwrap_or(5).clamp(1, 10);
-    let result = run_recruit(ctx, cpu.unwrap_or(false), difficulty).await;
+    let result = run_recruit(ctx, cpu_mode, difficulty).await;
     ctx.data()
         .gomoku_active_channels
         .lock()
@@ -638,6 +651,256 @@ async fn take_turn(
         }
         let _ = defer_update(http, &interaction).await;
     }
+}
+
+// ---------------------------------------------------------------------------
+// 再起動復旧（元: game_restore.restore_after_restart の gomoku 分）
+// ---------------------------------------------------------------------------
+
+/// 保存 state から対局を組み直す（形式は [`state_json`] と対）。
+pub fn session_from_state(state: &Json) -> Option<Session> {
+    let players = state.get("players")?;
+    let member = |v: &Json| -> Option<(u64, String)> {
+        Some((
+            j_int(v.get("id"))? as u64,
+            j_str(v.get("name"))?.to_string(),
+        ))
+    };
+    let (black, black_name) = member(players.get("black")?)?;
+    let (white, white_name) = match players.get("white")? {
+        Json::Null => (None, String::new()),
+        v => {
+            let (id, name) = member(v)?;
+            (Some(id), name)
+        }
+    };
+    let mut names = HashMap::new();
+    names.insert(black, black_name);
+    if let Some(w) = white {
+        names.insert(w, white_name);
+    }
+    let mut board = new_board();
+    for (r, row) in j_arr(state.get("board"))?.iter().enumerate() {
+        for (c, ch) in j_str(Some(row))?.chars().enumerate() {
+            board[r][c] = match ch {
+                '●' => Stone::Black,
+                '○' => Stone::White,
+                _ => Stone::Empty,
+            };
+        }
+    }
+    let turn = if j_str(state.get("turn"))? == "○" {
+        Stone::White
+    } else {
+        Stone::Black
+    };
+    let last_move = match state.get("last_move")? {
+        Json::Null => None,
+        v => {
+            let a = j_arr(Some(v))?;
+            Some((j_int(a.first())? as usize, j_int(a.get(1))? as usize))
+        }
+    };
+    Some(Session {
+        board,
+        black,
+        white,
+        turn,
+        last_move,
+        difficulty: j_int(state.get("difficulty"))?,
+        host_id: j_int(state.get("host_id"))? as u64,
+        names,
+    })
+}
+
+fn j_int(v: Option<&Json>) -> Option<i64> {
+    match v {
+        Some(Json::Int(n)) => Some(*n),
+        Some(Json::Num(n)) => Some(*n as i64),
+        _ => None,
+    }
+}
+
+fn j_str(v: Option<&Json>) -> Option<&str> {
+    match v {
+        Some(Json::Str(s)) => Some(s.as_str()),
+        _ => None,
+    }
+}
+
+fn j_arr(v: Option<&Json>) -> Option<&Vec<Json>> {
+    match v {
+        Some(Json::Arr(items)) => Some(items),
+        _ => None,
+    }
+}
+
+/// 復旧した五目並べセッション。対話は hub のステップ駆動で進める。
+pub struct RestoredGomoku {
+    pub session: Session,
+    pub guild_id: u64,
+    pub panel: Message,
+    pub sel_x: Option<usize>,
+    pub sel_y: Option<usize>,
+    font: Option<TextFont>,
+}
+
+impl RestoredGomoku {
+    fn board_png(&self) -> Vec<u8> {
+        render_board(
+            &self.session.board,
+            self.session.last_move,
+            self.font.as_ref(),
+        )
+    }
+}
+
+/// 復旧開始: 盤面パネルを出し直して手番を進める。
+pub async fn restore_start(
+    http: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    channel_id: u64,
+    state: &Json,
+) -> Result<Option<RestoredGomoku>, Error> {
+    let Some(session) = session_from_state(state) else {
+        return Ok(None);
+    };
+    let font = load_board_font();
+    let panel = serenity::ChannelId::new(channel_id)
+        .send_message(
+            http,
+            CreateMessage::new()
+                .embed(panel_embed(&turn_body(&session), None))
+                .components(move_components())
+                .add_file(board_attachment(
+                    render_board(&session.board, session.last_move, font.as_ref()),
+                    BOARD_FILE,
+                )),
+        )
+        .await?;
+    let mut restored = RestoredGomoku {
+        session,
+        guild_id,
+        panel,
+        sel_x: None,
+        sel_y: None,
+        font,
+    };
+    restore_advance(http, data, &mut restored).await?;
+    Ok(Some(restored))
+}
+
+/// 終了表示にしてスナップショットを消す（run_game の後段）。
+async fn restore_finish(
+    http: &serenity::Context,
+    data: &Data,
+    restored: &mut RestoredGomoku,
+) -> Result<(), Error> {
+    let outcome = outcome_text(data, restored.guild_id, &restored.session);
+    let png = restored.board_png();
+    edit_board_panel(
+        http,
+        &mut restored.panel,
+        panel_embed(&outcome, Some("五目並べ 終了")),
+        vec![],
+        Some(board_attachment(png, BOARD_FILE)),
+    )
+    .await?;
+    clear_session(data, GAME_ID, restored.panel.channel_id.get());
+    Ok(())
+}
+
+/// 手番を進められるだけ進める（CPU 手番・終了判定）。
+/// true = 人間の手番待ちで継続、false = 終了した。
+async fn restore_advance(
+    http: &serenity::Context,
+    data: &Data,
+    restored: &mut RestoredGomoku,
+) -> Result<bool, Error> {
+    let channel_id = restored.panel.channel_id.get();
+    loop {
+        if winner(&restored.session.board).is_some() || is_full(&restored.session.board) {
+            restore_finish(http, data, restored).await?;
+            return Ok(false);
+        }
+        save_session(
+            data,
+            GAME_ID,
+            channel_id,
+            restored.guild_id,
+            state_json(&restored.session),
+        );
+        if restored.session.turn == Stone::White && restored.session.cpu_mode() {
+            let Some(mv) = cpu_move(&restored.session.board, restored.session.difficulty) else {
+                restore_finish(http, data, restored).await?;
+                return Ok(false);
+            };
+            restored.session.board[mv.0][mv.1] = Stone::White;
+            restored.session.last_move = Some(mv);
+            restored.session.turn = Stone::Black;
+            continue;
+        }
+        let png = restored.board_png();
+        edit_board_panel(
+            http,
+            &mut restored.panel,
+            panel_embed(&turn_body(&restored.session), None),
+            move_components(),
+            Some(board_attachment(png, BOARD_FILE)),
+        )
+        .await?;
+        return Ok(true);
+    }
+}
+
+/// 復旧セッションへの1インタラクション（take_turn の対話側）。
+/// true = 継続、false = 終了した。
+pub async fn restore_step(
+    http: &serenity::Context,
+    data: &Data,
+    restored: &mut RestoredGomoku,
+    interaction: &ComponentInteraction,
+) -> Result<bool, Error> {
+    let uid = restored.session.current_user().unwrap_or(0);
+    if interaction.user.id.get() != uid {
+        respond_ephemeral(http, interaction, ONLY_CURRENT).await?;
+        return Ok(true);
+    }
+    let is_x = interaction.data.custom_id == "gomoku:x";
+    let is_y = interaction.data.custom_id == "gomoku:y";
+    if !is_x && !is_y {
+        defer_update(http, interaction).await?;
+        return Ok(true);
+    }
+    let value = select_value(interaction).and_then(|v| v.parse::<usize>().ok());
+    defer_update(http, interaction).await?;
+    let Some(value) = value else {
+        return Ok(true);
+    };
+    if is_x {
+        restored.sel_x = Some(value);
+    } else {
+        restored.sel_y = Some(value);
+    }
+    let (Some(x), Some(y)) = (restored.sel_x, restored.sel_y) else {
+        return Ok(true);
+    };
+    if restored.session.board[y][x] != Stone::Empty {
+        respond_ephemeral(
+            http,
+            interaction,
+            "そのマスには既に石があります。別のマスを選んでください。",
+        )
+        .await?;
+        return Ok(true);
+    }
+    restored.sel_x = None;
+    restored.sel_y = None;
+    restored.session.board[y][x] = restored.session.turn;
+    restored.session.last_move = Some((y, x));
+    restored.session.turn = restored.session.turn.opponent();
+    restore_advance(http, data, restored).await
 }
 
 #[cfg(test)]

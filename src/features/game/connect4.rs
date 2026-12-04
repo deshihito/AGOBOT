@@ -350,6 +350,20 @@ pub async fn connect4(
     #[description = "CPU対戦にするかどうか"] cpu: Option<bool>,
     #[description = "CPUの難易度（1〜10、既定5）"] difficulty: Option<i64>,
 ) -> Result<(), Error> {
+    start_from_hub(
+        ctx,
+        cpu.unwrap_or(false),
+        difficulty.unwrap_or(5).clamp(1, 10),
+    )
+    .await
+}
+
+/// ハブからの開始（元: start_recruit）
+pub async fn start_from_hub(
+    ctx: Context<'_>,
+    cpu_mode: bool,
+    difficulty: i64,
+) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().connect4_active_channels.lock().unwrap();
@@ -364,8 +378,7 @@ pub async fn connect4(
         .await?;
         return Ok(());
     }
-    let difficulty = difficulty.unwrap_or(5).clamp(1, 10);
-    let result = run_recruit(ctx, cpu.unwrap_or(false), difficulty).await;
+    let result = run_recruit(ctx, cpu_mode, difficulty).await;
     ctx.data()
         .connect4_active_channels
         .lock()
@@ -603,6 +616,240 @@ async fn take_turn(
             }
         }
     }
+}
+
+// ---------------------------------------------------------------------------
+// 再起動復旧（元: game_restore.restore_after_restart の connect4 分）
+// ---------------------------------------------------------------------------
+
+/// 保存 state から対局を組み直す（形式は [`state_json`] と対）。
+pub fn session_from_state(state: &Json) -> Option<Session> {
+    let players = state.get("players")?;
+    let member = |v: &Json| -> Option<(u64, String)> {
+        Some((
+            j_int(v.get("id"))? as u64,
+            j_str(v.get("name"))?.to_string(),
+        ))
+    };
+    let (red, red_name) = member(players.get("red")?)?;
+    let (yellow, yellow_name) = match players.get("yellow")? {
+        Json::Null => (None, String::new()),
+        v => {
+            let (id, name) = member(v)?;
+            (Some(id), name)
+        }
+    };
+    let mut names = HashMap::new();
+    names.insert(red, red_name);
+    if let Some(y) = yellow {
+        names.insert(y, yellow_name);
+    }
+    let mut board = new_board();
+    for (r, row) in j_arr(state.get("board"))?.iter().enumerate() {
+        for (c, ch) in j_str(Some(row))?.chars().enumerate() {
+            board[r][c] = match ch {
+                'R' => Cell::Red,
+                'Y' => Cell::Yellow,
+                _ => Cell::Empty,
+            };
+        }
+    }
+    let turn = if j_str(state.get("turn"))? == "yellow" {
+        Cell::Yellow
+    } else {
+        Cell::Red
+    };
+    let last_move = match state.get("last_move")? {
+        Json::Null => None,
+        v => {
+            let a = j_arr(Some(v))?;
+            Some((j_int(a.first())? as usize, j_int(a.get(1))? as usize))
+        }
+    };
+    Some(Session {
+        board,
+        red,
+        yellow,
+        turn,
+        last_move,
+        difficulty: j_int(state.get("difficulty"))?,
+        host_id: j_int(state.get("host_id"))? as u64,
+        names,
+    })
+}
+
+fn j_int(v: Option<&Json>) -> Option<i64> {
+    match v {
+        Some(Json::Int(n)) => Some(*n),
+        Some(Json::Num(n)) => Some(*n as i64),
+        _ => None,
+    }
+}
+
+fn j_str(v: Option<&Json>) -> Option<&str> {
+    match v {
+        Some(Json::Str(s)) => Some(s.as_str()),
+        _ => None,
+    }
+}
+
+fn j_arr(v: Option<&Json>) -> Option<&Vec<Json>> {
+    match v {
+        Some(Json::Arr(items)) => Some(items),
+        _ => None,
+    }
+}
+
+/// 復旧した四目並べセッション。対話は hub のステップ駆動で進める。
+pub struct RestoredConnect4 {
+    pub session: Session,
+    pub guild_id: u64,
+    pub panel: Message,
+    font: Option<TextFont>,
+}
+
+impl RestoredConnect4 {
+    fn board_png(&self) -> Vec<u8> {
+        render_board(
+            &self.session.board,
+            self.session.last_move,
+            self.font.as_ref(),
+        )
+    }
+}
+
+/// 復旧開始: 盤面パネルを出し直して手番を進める。
+pub async fn restore_start(
+    http: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    channel_id: u64,
+    state: &Json,
+) -> Result<Option<RestoredConnect4>, Error> {
+    let Some(session) = session_from_state(state) else {
+        return Ok(None);
+    };
+    let font = load_board_font();
+    let panel = serenity::ChannelId::new(channel_id)
+        .send_message(
+            http,
+            CreateMessage::new()
+                .embed(panel_embed(&turn_body(&session), None))
+                .components(move_components(&session.board))
+                .add_file(board_attachment(
+                    render_board(&session.board, session.last_move, font.as_ref()),
+                    BOARD_FILE,
+                )),
+        )
+        .await?;
+    let mut restored = RestoredConnect4 {
+        session,
+        guild_id,
+        panel,
+        font,
+    };
+    restore_advance(http, data, &mut restored).await?;
+    Ok(Some(restored))
+}
+
+/// 終了表示にしてスナップショットを消す（run_game の後段）。
+async fn restore_finish(
+    http: &serenity::Context,
+    data: &Data,
+    restored: &mut RestoredConnect4,
+) -> Result<(), Error> {
+    let outcome = outcome_text(data, restored.guild_id, &restored.session);
+    let png = restored.board_png();
+    edit_board_panel(
+        http,
+        &mut restored.panel,
+        panel_embed(&outcome, Some("四目並べ 終了")),
+        vec![],
+        Some(board_attachment(png, BOARD_FILE)),
+    )
+    .await?;
+    clear_session(data, GAME_ID, restored.panel.channel_id.get());
+    Ok(())
+}
+
+/// 手番を進められるだけ進める（CPU 手番・終了判定）。
+/// true = 人間の手番待ちで継続、false = 終了した。
+async fn restore_advance(
+    http: &serenity::Context,
+    data: &Data,
+    restored: &mut RestoredConnect4,
+) -> Result<bool, Error> {
+    let channel_id = restored.panel.channel_id.get();
+    loop {
+        if winner(&restored.session.board).is_some() || is_full(&restored.session.board) {
+            restore_finish(http, data, restored).await?;
+            return Ok(false);
+        }
+        save_session(
+            data,
+            GAME_ID,
+            channel_id,
+            restored.guild_id,
+            state_json(&restored.session),
+        );
+        if restored.session.turn == Cell::Yellow && restored.session.cpu_mode() {
+            let Some(col) = choose_ai_move_with_depth(
+                &restored.session.board,
+                Cell::Yellow,
+                cpu_depth(restored.session.difficulty),
+            ) else {
+                restore_finish(http, data, restored).await?;
+                return Ok(false);
+            };
+            let row = drop_row(&restored.session.board, col);
+            drop(&mut restored.session.board, col, Cell::Yellow);
+            restored.session.last_move = row.map(|r| (r, col));
+            restored.session.turn = Cell::Red;
+            continue;
+        }
+        let png = restored.board_png();
+        edit_board_panel(
+            http,
+            &mut restored.panel,
+            panel_embed(&turn_body(&restored.session), None),
+            move_components(&restored.session.board),
+            Some(board_attachment(png, BOARD_FILE)),
+        )
+        .await?;
+        return Ok(true);
+    }
+}
+
+/// 復旧セッションへの1インタラクション（take_turn の対話側）。
+/// true = 継続、false = 終了した。
+pub async fn restore_step(
+    http: &serenity::Context,
+    data: &Data,
+    restored: &mut RestoredConnect4,
+    interaction: &ComponentInteraction,
+) -> Result<bool, Error> {
+    let uid = restored.session.current_user().unwrap_or(0);
+    if interaction.user.id.get() != uid {
+        respond_ephemeral(http, interaction, ONLY_CURRENT).await?;
+        return Ok(true);
+    }
+    if interaction.data.custom_id != "connect4:col" {
+        defer_update(http, interaction).await?;
+        return Ok(true);
+    }
+    let col = select_value(interaction).and_then(|v| v.parse::<usize>().ok());
+    defer_update(http, interaction).await?;
+    let Some(col) = col else {
+        return Ok(true);
+    };
+    if drop_row(&restored.session.board, col).is_none() {
+        return Ok(true);
+    }
+    let row = drop_row(&restored.session.board, col);
+    drop(&mut restored.session.board, col, restored.session.turn);
+    restored.session.last_move = row.map(|r| (r, col));
+    restored.session.turn = restored.session.turn.opponent();
+    restore_advance(http, data, restored).await
 }
 
 #[cfg(test)]

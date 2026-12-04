@@ -138,6 +138,11 @@ fn panel_components(game: &HanabiGame) -> Vec<CreateActionRow> {
 /// 花火大会の募集と対戦を進行します（元: Hanabi.start_recruit）
 #[poise::command(slash_command, rename = "hanabi")]
 pub async fn hanabi(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().hanabi_active_channels.lock().unwrap();

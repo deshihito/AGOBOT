@@ -63,6 +63,11 @@ pub async fn onenight(ctx: Context<'_>) -> Result<(), Error> {
     run_guarded(ctx, GAME_ID, run_session(ctx)).await
 }
 
+/// ハブからの開始（元: OneNight.start_recruit）
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
+    run_guarded(ctx, GAME_ID, run_session(ctx)).await
+}
+
 /// 本人限定のボタンコレクタ（ephemeral にはコレクタが張れないため、
 /// shard 全体から custom_id 接頭辞＋押した本人で絞る）。
 async fn await_own_button(

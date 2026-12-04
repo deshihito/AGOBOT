@@ -112,6 +112,11 @@ fn draw_components(game: &BabanukiGame) -> Vec<CreateActionRow> {
 /// ババ抜きの募集と対戦を進行します（元: Babanuki.start_recruit）
 #[poise::command(slash_command, rename = "babanuki")]
 pub async fn babanuki(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().babanuki_active_channels.lock().unwrap();
