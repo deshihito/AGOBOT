@@ -97,7 +97,7 @@
 | ✅ | support/allstats | 237 | 外部プロセス起動 |
 | ✅ | game/game2048 | 234 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | support/panel_recovery | 234 | AIプロバイダ連携、View多(25) |
-| 🔶 | support/api_client | 232 | DB/ファイル永続化、外部API/フィード |
+| ✅ | support/api_client | 232 | DB/ファイル永続化、外部API/フィード |
 | 🔶 | general/common | 219 | AIプロバイダ連携、ランダム/ゲームロジック |
 | 🔶 | vc/common | 214 | 外部API/フィード、外部プロセス起動 |
 | ✅ | support/terminal | 208 | 外部プロセス起動 |
@@ -132,7 +132,7 @@
 | ✅ | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
 | ✅ | general/server_ranking | 472 |  |
 | ✅ | game/babanuki | 471 | ランダム/ゲームロジック |
-| 🔶 | general/wallet | 468 |  |
+| ✅ | general/wallet | 468 |  |
 | ✅ | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
 | ✅ | game/janken | 448 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | game/shiritori | 447 | ランダム/ゲームロジック |
