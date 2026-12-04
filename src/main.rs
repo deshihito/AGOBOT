@@ -185,6 +185,7 @@ async fn main() -> Result<(), Error> {
                 let mut commands = vec![ping()];
                 commands.extend(agobot::features::general::commands());
                 commands.extend(agobot::features::game::commands());
+                commands.extend(agobot::features::support::commands());
                 commands
             },
             // Python 版 config.PREFIX = "!"（プレフィックスコマンド用）

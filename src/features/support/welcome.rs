@@ -396,6 +396,26 @@ pub async fn handle_member_join(
     Ok(())
 }
 
+/// 設定画面の「テスト送信」（Python 版 SettingsView のテスト送信）。
+/// 参加メッセージを押したメンバー宛てに送る。送信できたら true。
+pub async fn send_test(
+    http: &serenity::Context,
+    data: &Data,
+    guild_id: GuildId,
+    member: &Member,
+) -> Result<bool, Error> {
+    let current = settings(data, guild_id.get() as i64);
+    send(
+        http,
+        guild_id,
+        &member.user,
+        Some(member),
+        MessageKind::Welcome,
+        &current,
+    )
+    .await
+}
+
 /// メンバー退出（Python 版 on_member_remove）。
 /// member_data_if_available が無い場合はニックなしで処理する。
 pub async fn handle_member_remove(
