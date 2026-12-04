@@ -88,14 +88,37 @@ async fn event_handler(
                 let _ =
                     agobot::features::general::miq::handle_message(ctx, new_message, data).await;
             }
+            // サーバーアシストのイベント実行部（バッチ BA）。Bot 投稿への
+            // 判定は各機能側で行うため、上の Bot 除外ブロックの外で呼ぶ
+            // （Python 版 ServerAssistCog の on_message 相当）。
+            if new_message.guild_id.is_some() {
+                let _ =
+                    agobot::features::support::autoreact::handle_message(ctx, data, new_message)
+                        .await;
+                let _ =
+                    agobot::features::support::autothread::handle_message(ctx, data, new_message)
+                        .await;
+                let _ = agobot::features::support::automod::handle_message(ctx, data, new_message)
+                    .await;
+                let _ = agobot::features::support::luna_ai::handle_message(ctx, data, new_message)
+                    .await;
+            }
         }
         // EXP: VC 入退室で滞在 EXP を精算する（バッチ AU）。
+        // 一時VCの作成・削除も同じイベントで処理する（バッチ BA）。
         serenity::FullEvent::VoiceStateUpdate { old, new } => {
             let _ = agobot::features::general::exp::handle_voice_state_update(
                 ctx,
                 old.as_ref(),
                 new,
                 data,
+            )
+            .await;
+            agobot::features::support::tempvoice::handle_voice_state_update(
+                ctx,
+                data,
+                old.as_ref(),
+                new,
             )
             .await;
         }
@@ -151,10 +174,12 @@ async fn event_handler(
             )
             .await;
         }
-        // 参加/退出メッセージ（welcome）
+        // 参加/退出メッセージ（welcome）と自動ロール・ロール復元（バッチ BA）
         serenity::FullEvent::GuildMemberAddition { new_member } => {
             let _ =
                 agobot::features::support::welcome::handle_member_join(ctx, data, new_member).await;
+            agobot::features::support::autorole::handle_member_join(ctx, data, new_member).await;
+            agobot::features::support::stickyroles::handle_member_join(ctx, data, new_member).await;
         }
         serenity::FullEvent::GuildMemberRemoval {
             guild_id,
@@ -162,6 +187,14 @@ async fn event_handler(
             member_data_if_available,
         } => {
             let _ = agobot::features::support::welcome::handle_member_remove(
+                ctx,
+                data,
+                *guild_id,
+                user,
+                member_data_if_available.as_ref(),
+            )
+            .await;
+            agobot::features::support::stickyroles::handle_member_remove(
                 ctx,
                 data,
                 *guild_id,
@@ -218,6 +251,11 @@ async fn main() -> Result<(), Error> {
                 agobot::features::general::exp::spawn_vc_tick(
                     ctx.clone(),
                     data.exp.clone(),
+                    data.guild_settings.clone(),
+                );
+                // サーバースタッツの定期更新（10分間隔、バッチ BA）。
+                agobot::features::support::stats::spawn_driver(
+                    ctx.clone(),
                     data.guild_settings.clone(),
                 );
                 Ok(data)

@@ -25,12 +25,20 @@
 //!   （AGOBOT の既定方針。panel_v2 の見た目は再現しない）。
 
 pub mod applications;
+pub mod automod;
+pub mod autoreact;
+pub mod autorole;
+pub mod autothread;
 pub mod events;
+pub mod luna_ai;
 pub mod panel;
 pub mod polls;
 pub mod settings;
 pub mod starboard;
+pub mod stats;
+pub mod stickyroles;
 pub mod suggestions;
+pub mod tempvoice;
 pub mod warnings;
 pub mod welcome;
 
@@ -303,6 +311,16 @@ impl EntryStore {
         }
         removed
     }
+
+    /// 全エントリのスナップショット（キーと値）。
+    /// Python 版の `_cache` 全走査（tempvoice の所有者検索等）用。
+    pub fn snapshot(&self) -> Vec<(String, CommonJson)> {
+        let mut inner = self.inner.lock().unwrap();
+        Self::ensure_cache(&mut inner)
+            .iter()
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect()
+    }
 }
 
 // ---------------------------------------------------------------------
@@ -346,6 +364,24 @@ pub struct AssistState {
     /// 埋め込みビルダーで最後に作成した下書き（(guild_id, user_id)）。
     pub embed_last_specs:
         Mutex<HashMap<(i64, i64), crate::logic::support::server_assist::embedbuilder::EmbedSpec>>,
+    /// ロール復元の保存先（namespace は Python 版と同一、バッチ BA）。
+    pub stickyroles_entries: EntryStore,
+    /// 一時VCの保存先（namespace は Python 版と同一、バッチ BA）。
+    pub tempvoice_entries: EntryStore,
+    /// 自動リアクションの既読セット（Python 版 autoreact._seen）。
+    pub autoreact_seen: Mutex<crate::logic::support::server_assist::SeenSet>,
+    /// 自動スレッドの既読セット（Python 版 autothread._seen）。
+    pub autothread_seen: Mutex<crate::logic::support::server_assist::SeenSet>,
+    /// 自動リアクションの実行中タスク数（Python 版 autoreact._tasks の長さ）。
+    pub autoreact_pending: Arc<std::sync::atomic::AtomicUsize>,
+    /// 自動スレッドの実行中タスク数（Python 版 autothread._tasks の長さ）。
+    pub autothread_pending: Arc<std::sync::atomic::AtomicUsize>,
+    /// AutoMod の連投・横断検知の状態（Python 版のモジュール global）。
+    pub automod_trackers: Mutex<automod::AutoModTrackers>,
+    /// 一時VCのチャンネル編集枠（Python 版 _channel_edit_claims）。
+    pub tempvoice_claims: Mutex<crate::logic::support::server_assist::tempvoice::ChannelEditClaims>,
+    /// Luna AI 常駐AIの実行時状態（ランタイム・Webhook・DB接続）。
+    pub luna: Arc<luna_ai::LunaState>,
     locks: Mutex<HashMap<String, Arc<tokio::sync::Mutex<()>>>>,
 }
 
@@ -376,6 +412,23 @@ impl AssistState {
             ui_states: Mutex::new(HashMap::new()),
             pending_warn: Mutex::new(HashMap::new()),
             embed_last_specs: Mutex::new(HashMap::new()),
+            stickyroles_entries: EntryStore::new(
+                crate::logic::support::server_assist::stickyroles::STORE_NAMESPACE,
+            ),
+            tempvoice_entries: EntryStore::new("server_assist_tempvoice"),
+            autoreact_seen: Mutex::new(
+                crate::logic::support::server_assist::autoreact::new_seen_set(),
+            ),
+            autothread_seen: Mutex::new(
+                crate::logic::support::server_assist::autothread::new_seen_set(),
+            ),
+            autoreact_pending: Arc::new(std::sync::atomic::AtomicUsize::new(0)),
+            autothread_pending: Arc::new(std::sync::atomic::AtomicUsize::new(0)),
+            automod_trackers: Mutex::new(automod::AutoModTrackers::new()),
+            tempvoice_claims: Mutex::new(
+                crate::logic::support::server_assist::tempvoice::ChannelEditClaims::new(),
+            ),
+            luna: Arc::new(luna_ai::LunaState::new()),
             locks: Mutex::new(HashMap::new()),
         }
     }
@@ -451,6 +504,10 @@ pub async fn handle_component(
         Some(warnings::handle_component(ctx, data, interaction).await)
     } else if custom_id == "support:tempvoice_panel:settings" {
         Some(panel::handle_tempvoice_guide(ctx, data, interaction).await)
+    } else if let Some(action) = custom_id.strip_prefix("assist:tempvoice:") {
+        // 一時VCの操作パネル（バッチ BA）。custom_id は Python 版と同一。
+        let action = action.to_string();
+        Some(tempvoice::handle_action(ctx, data, interaction, &action).await)
     } else {
         None
     };
@@ -500,6 +557,9 @@ pub async fn handle_modal(ctx: &serenity::Context, data: &Data, interaction: &Mo
         Some(applications::handle_create_submit(ctx, data, interaction).await)
     } else if custom_id == warnings::REASON_MODAL_ID {
         Some(warnings::handle_reason_submit(ctx, data, interaction).await)
+    } else if custom_id.starts_with("assist:tempvoice:") {
+        // 一時VCの名前変更／人数制限モーダル（バッチ BA）。
+        Some(tempvoice::handle_modal(ctx, data, interaction).await)
     } else {
         None
     };
@@ -674,6 +734,53 @@ pub async fn defer_modal(
         )
         .await?;
     Ok(())
+}
+
+/// serenity のロールをロジック層の RoleInfo に写す。
+/// is_default は @everyone（ロール ID == ギルド ID）かどうか。
+pub fn role_info(
+    guild_id: i64,
+    role: &serenity::Role,
+) -> crate::logic::support::server_assist::RoleInfo {
+    crate::logic::support::server_assist::RoleInfo {
+        id: role.id.get() as i64,
+        position: i32::from(role.position),
+        is_default: role.id.get() as i64 == guild_id,
+        managed: role.managed,
+    }
+}
+
+/// ギルドのロール表と Bot の最上位ロールの position をキャッシュから取る
+/// （バッチ BA のイベント実行部用）。Bot のメンバーがキャッシュに
+/// 無ければ最上位は None（Python 版で guild.me が引けない場合に相当し、
+/// ロジック側は序列で落とさなくなる）。
+pub fn guild_role_infos(
+    guild: &serenity::Guild,
+    bot_user_id: serenity::UserId,
+) -> (
+    Vec<crate::logic::support::server_assist::RoleInfo>,
+    Option<i32>,
+) {
+    let guild_id = guild.id.get() as i64;
+    let roles: Vec<crate::logic::support::server_assist::RoleInfo> = guild
+        .roles
+        .values()
+        .map(|role| role_info(guild_id, role))
+        .collect();
+    let top = guild.members.get(&bot_user_id).map(|member| {
+        let mut top = guild
+            .roles
+            .get(&serenity::RoleId::new(guild.id.get()))
+            .map(|role| i32::from(role.position))
+            .unwrap_or(0);
+        for role_id in &member.roles {
+            if let Some(role) = guild.roles.get(role_id) {
+                top = top.max(i32::from(role.position));
+            }
+        }
+        top
+    });
+    (roles, top)
 }
 
 /// HTTP エラーが 404（Not Found）かどうか。

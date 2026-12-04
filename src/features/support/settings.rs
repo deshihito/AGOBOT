@@ -3845,12 +3845,12 @@ async fn handle_action(
         // ---- luna_ai ----
         ("luna_ai", "reset") => {
             let s = luna_ai::normalize_settings(&raw_section(data, gid, key));
-            if s.channel_id.is_none() {
+            let Some(channel_id) = s.channel_id else {
                 return super::respond_ephemeral(ctx, interaction, "設置チャンネルが未設定です。")
                     .await;
-            }
-            // 会話ストアの実体は Luna 実行基盤側（未配線）のため、
-            // ここでは保存済み設定に触れず通知だけを行う。
+            };
+            // 会話リセットの実処理（バッチ BA）: ランタイム・ターン・記憶を消す。
+            super::luna_ai::reset_conversation(data, gid, channel_id).await;
             refresh(
                 ctx,
                 data,
@@ -3897,6 +3897,8 @@ async fn handle_action(
             open_modal(ctx, interaction, modal).await
         }
         ("luna_ai", "delete_persona") => {
+            // その人格の記憶も一緒に消す（バッチ BA。Python 版 delete_custom_persona）。
+            super::luna_ai::clear_persona_memory(data, gid).await;
             save_one(data, gid, key, "custom", Some(Json::Null));
             refresh(
                 ctx,
