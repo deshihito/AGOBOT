@@ -35,10 +35,10 @@
 |---|---|---:|---|
 | 🔶 | general/circulation | 3,698 | DB/ファイル永続化、ランダム/ゲームロジック、大規模(3698行)、View多(26) |
 | ✅ | general/exp | 1,783 | DB/ファイル永続化、画像描画(Pillow)、大規模(1783行) |
-| 🔶 | game/trpg | 1,420 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、外部API/フィード、View多(51) |
+| ✅ | game/trpg | 1,420 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、外部API/フィード、View多(51) |
 | 🔶 | support/sns | 1,419 | AIプロバイダ連携、外部API/フィード、View多(47) |
 | 🔶 | general/weather | 1,335 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(25) |
-| 🔶 | game/zeta | 1,242 | AIプロバイダ連携、DB/ファイル永続化、View多(79) |
+| ✅ | game/zeta | 1,242 | AIプロバイダ連携、DB/ファイル永続化、View多(79) |
 | 🔶 | game/seizon | 1,209 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部API/フィード |
 | 🔶 | support/earthquake | 999 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(23) |
 | 🔶 | support/quest | 962 | AIプロバイダ連携、ランダム/ゲームロジック、外部API/フィード、View多(30) |
@@ -48,7 +48,7 @@
 
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
-| 🔶 | game/rta | 2,136 | 大規模(2136行) |
+| ✅ | game/rta | 2,136 | 大規模(2136行) |
 | ✅ | general/items | 1,495 | DB/ファイル永続化、ランダム/ゲームロジック、View多(22) |
 | ✅ | general/workshop | 1,467 | DB/ファイル永続化、ランダム/ゲームロジック、View多(28) |
 | 🔶 | support/server_analytics | 1,346 | DB/ファイル永続化、画像描画(Pillow) |
@@ -56,7 +56,7 @@
 | ✅ | game/shogi | 1,301 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | general/market | 1,277 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | general/money_panel | 1,174 | DB/ファイル永続化、ランダム/ゲームロジック |
-| 🔶 | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
+| ✅ | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
 | 🔶 | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | help/help | 1,116 | 、View多(37) |
 | 🔶 | support/person_analysis | 1,089 | DB/ファイル永続化、画像描画(Pillow) |
@@ -71,7 +71,7 @@
 | ✅ | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
 | 🔶 | support/entry | 742 | 外部API/フィード |
 | ✅ | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| 🔶 | game/gacha | 718 | DB/ファイル永続化、ランダム/ゲームロジック |
+| ✅ | game/gacha | 718 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/sokunuke_rta | 627 | 音声/Opus/FFmpeg連携 |
 | 🔶 | support/server_setup | 606 | DB/ファイル永続化、View多(26) |
 | ✅ | game/gomoku | 538 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -89,7 +89,7 @@
 | ✅ | game/minesweeper | 363 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/ruins | 355 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/nonogram | 322 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| 🔶 | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
+| ✅ | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | support/bot_status | 298 | DB/ファイル永続化、画像描画(Pillow) |
 | 🔶 | vc/voice_media | 257 | 音声/Opus/FFmpeg連携 |
 | 🔶 | general/ai_ui | 241 | AIプロバイダ連携 |
@@ -140,7 +140,7 @@
 | 🔶 | support/usage_stats | 445 | DB/ファイル永続化 |
 | ✅ | game/shinkei | 444 | ランダム/ゲームロジック |
 | 🔶 | general/commentgacha | 431 | ランダム/ゲームロジック |
-| 🔶 | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
+| ✅ | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
 | ✅ | game/codenames | 412 | ランダム/ゲームロジック |
 | 🔶 | general/bg_cutout | 397 | DB/ファイル永続化 |
