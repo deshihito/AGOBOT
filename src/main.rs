@@ -78,7 +78,20 @@ async fn event_handler(
                 let _ =
                     agobot::features::game::shiritori::handle_message(ctx, new_message, data).await;
                 let _ = agobot::features::game::flash::handle_message(ctx, new_message, data).await;
+                // EXP: ギルド内メッセージでチャット EXP を付与する（バッチ AU）。
+                let _ =
+                    agobot::features::general::exp::handle_message(ctx, new_message, data).await;
             }
+        }
+        // EXP: VC 入退室で滞在 EXP を精算する（バッチ AU）。
+        serenity::FullEvent::VoiceStateUpdate { old, new } => {
+            let _ = agobot::features::general::exp::handle_voice_state_update(
+                ctx,
+                old.as_ref(),
+                new,
+                data,
+            )
+            .await;
         }
         // サーバーアシストの永続 View 相当（custom_id で振り分け）
         serenity::FullEvent::InteractionCreate { interaction } => {
@@ -184,6 +197,14 @@ async fn main() -> Result<(), Error> {
                 let data = Data::new();
                 // 再起動で止まっていた対局の復旧（元: game_restore）。
                 agobot::features::game::hub::restore_on_startup(ctx, &data).await;
+                // 経済系の定期処理（バッチ AU）: 市場の価格 tick と
+                // EXP の VC tick（Python 版の tasks.loop 相当）。
+                agobot::features::general::market::spawn_tick(data.market.clone());
+                agobot::features::general::exp::spawn_vc_tick(
+                    ctx.clone(),
+                    data.exp.clone(),
+                    data.guild_settings.clone(),
+                );
                 Ok(data)
             })
         })

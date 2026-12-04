@@ -522,6 +522,12 @@ impl GamblingFeature {
         }
     }
 
+    /// 他機能からの還流（市場手数料の消却分など。Python 版では
+    /// economy_store が共有単一ストアのため、ここ経由で同じプールへ入れる）。
+    pub fn recycle_external_loss(&mut self, amount: i64) {
+        self.recycle(amount);
+    }
+
     /// 経済系の損失を採掘プール／国庫へ還流する（best-effort）。
     fn recycle(&mut self, amount: i64) {
         if amount <= 0 {
