@@ -152,6 +152,14 @@ impl GuildSettingsStore {
         }
     }
 
+    /// セクション名をそのまま使う設定取得（general 側のセクション用。
+    /// Python 版 guild_settings ストアの get(guild_id, section) 相当で、
+    /// levelup_notify のように assist_ 接頭辞を持たないセクションを読む）。
+    pub fn get_raw_section(&self, guild_id: i64, section_name: &str) -> CommonJson {
+        let inner = self.inner.lock().unwrap();
+        inner.state.get(guild_id, section_name)
+    }
+
     /// 機能キー（polls 等）の設定セクションを server_assist 用 Json で返す。
     pub fn get_section(&self, guild_id: i64, key: &str) -> AssistJson {
         let inner = self.inner.lock().unwrap();

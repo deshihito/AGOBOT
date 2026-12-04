@@ -34,7 +34,7 @@
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
 | 🔶 | general/circulation | 3,698 | DB/ファイル永続化、ランダム/ゲームロジック、大規模(3698行)、View多(26) |
-| 🔶 | general/exp | 1,783 | DB/ファイル永続化、画像描画(Pillow)、大規模(1783行) |
+| ✅ | general/exp | 1,783 | DB/ファイル永続化、画像描画(Pillow)、大規模(1783行) |
 | 🔶 | game/trpg | 1,420 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、外部API/フィード、View多(51) |
 | 🔶 | support/sns | 1,419 | AIプロバイダ連携、外部API/フィード、View多(47) |
 | 🔶 | general/weather | 1,335 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(25) |
@@ -49,12 +49,12 @@
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
 | 🔶 | game/rta | 2,136 | 大規模(2136行) |
-| 🔶 | general/items | 1,495 | DB/ファイル永続化、ランダム/ゲームロジック、View多(22) |
-| 🔶 | general/workshop | 1,467 | DB/ファイル永続化、ランダム/ゲームロジック、View多(28) |
+| ✅ | general/items | 1,495 | DB/ファイル永続化、ランダム/ゲームロジック、View多(22) |
+| ✅ | general/workshop | 1,467 | DB/ファイル永続化、ランダム/ゲームロジック、View多(28) |
 | 🔶 | support/server_analytics | 1,346 | DB/ファイル永続化、画像描画(Pillow) |
 | ✅ | game/uno | 1,339 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | ✅ | game/shogi | 1,301 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| 🔶 | general/market | 1,277 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
+| ✅ | general/market | 1,277 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | general/money_panel | 1,174 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
 | 🔶 | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |

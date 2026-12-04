@@ -48,7 +48,8 @@ pub struct Data {
     /// 究極の二択を開催中のチャンネル ID（元: TwoChoice.active）。
     pub twochoice_active_channels: Mutex<HashSet<u64>>,
     /// サーバーアシストの設定ストア（guild_settings を shared KV で保持）。
-    pub guild_settings: support::GuildSettingsStore,
+    /// EXP の VC tick タスクとも共有するため Arc（メソッド呼び出しは従来どおり）。
+    pub guild_settings: Arc<support::GuildSettingsStore>,
     /// サーバーアシストの実行時状態（エントリ保存・クールダウン・ロック）。
     pub assist: support::AssistState,
     /// ギャンブル配線（slot/double/blackjack/bj_duel/dice、バッチ AL）。
@@ -103,6 +104,18 @@ pub struct Data {
     pub jinrou_sessions: Mutex<HashMap<u64, Arc<crate::features::game::jinrou::JinrouSession>>>,
     /// 人狼のレート台帳（元: jinrou_ratings テーブル。ローカル JSON で代替）。
     pub jinrou_ratings: Mutex<crate::features::game::jinrou::JinrouRatings>,
+    /// アイテム所持ストア（元: ItemsCog.store、バッチ AU）。
+    pub items: Mutex<crate::features::general::items::ItemsFeature>,
+    /// 工房ストア（元: WorkshopCog.workshop_store、バッチ AU）。
+    pub workshop: Mutex<crate::features::general::workshop::WorkshopFeature>,
+    /// マーケット（元: MarketCog.store、バッチ AU）。tick タスクと共有するため Arc。
+    pub market: Arc<Mutex<crate::features::general::market::MarketFeature>>,
+    /// 盗みの状態ストア（元: CirculationCog.steal_store、バッチ AU）。
+    pub steal: Mutex<crate::features::general::circulation::StealFeature>,
+    /// スターター／デイリーの受け取り記録（元: MoneyPanelCog の各ストア、バッチ AU）。
+    pub money: Mutex<crate::features::general::money_panel::ClaimStores>,
+    /// EXP ストア（元: exp の共有データ、バッチ AU）。VC tick タスクと共有するため Arc。
+    pub exp: Arc<Mutex<crate::features::general::exp::ExpFeature>>,
 }
 
 impl Default for Data {
@@ -157,7 +170,7 @@ impl Data {
             janken_active_channels: Mutex::new(HashSet::new()),
             shinkei_active_channels: Mutex::new(HashSet::new()),
             twochoice_active_channels: Mutex::new(HashSet::new()),
-            guild_settings: support::GuildSettingsStore::new(),
+            guild_settings: Arc::new(support::GuildSettingsStore::new()),
             assist: support::AssistState::new(),
             gambling: Mutex::new(crate::features::game::gambling::GamblingFeature::load_default()),
             elo: Mutex::new(EloStore::new()),
@@ -183,6 +196,18 @@ impl Data {
             poker_active_channels: Mutex::new(HashSet::new()),
             jinrou_sessions: Mutex::new(HashMap::new()),
             jinrou_ratings: Mutex::new(crate::features::game::jinrou::JinrouRatings::load()),
+            items: Mutex::new(crate::features::general::items::ItemsFeature::load_default()),
+            workshop: Mutex::new(
+                crate::features::general::workshop::WorkshopFeature::load_default(),
+            ),
+            market: Arc::new(Mutex::new(
+                crate::features::general::market::MarketFeature::load_default(),
+            )),
+            steal: Mutex::new(crate::features::general::circulation::StealFeature::load_default()),
+            money: Mutex::new(crate::features::general::money_panel::ClaimStores::load_default()),
+            exp: Arc::new(Mutex::new(
+                crate::features::general::exp::ExpFeature::load_default(),
+            )),
         }
     }
 
