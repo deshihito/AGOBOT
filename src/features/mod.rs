@@ -85,6 +85,19 @@ pub struct Data {
     /// 再起動復旧したセッション（バッチ AR）。キーはチャンネル ID。
     /// 対話は hub のステップ駆動で受ける。
     pub restored_games: Mutex<HashMap<u64, crate::features::game::hub::RestoredSlot>>,
+    /// フラッシュ暗算の回答待ち（元: Flash Cog の保留状態。バッチ AQ）。
+    pub flash_pending: crate::features::game::flash::FlashPending,
+    /// しりとりの開催中ゲーム（元: Shiritori Cog のチャンネル別ゲーム）。
+    pub shiritori_games:
+        Mutex<HashMap<u64, Arc<Mutex<crate::logic::game::shiritori::ShiritoriGame>>>>,
+    /// ニョッキの開催中マッチ（元: Nyokki Cog のセッション）。
+    pub nyokki_matches: Mutex<HashMap<u64, Arc<Mutex<crate::features::game::nyokki::NyokkiMatch>>>>,
+    /// ポーカーのチップ台帳（元: ChipCustodyStore）。
+    pub poker_custody: Mutex<crate::features::game::poker::ChipCustodyStore>,
+    /// ポーカーの起動時返金を済ませたか（元: Poker._refunded）。
+    pub poker_refunded: AtomicBool,
+    /// ポーカーを開催中のチャンネル ID（元: Poker.games のキー）。
+    pub poker_active_channels: Mutex<HashSet<u64>>,
 }
 
 impl Default for Data {
@@ -117,6 +130,14 @@ impl Data {
                 ranking.register(crate::features::game::loveletter::GAME_ID);
                 ranking.register(crate::features::game::wordwolf::GAME_ID);
                 ranking.register(crate::features::game::quiz::GAME_ID);
+                ranking.register(crate::features::game::poker::GAME_ID);
+                ranking.register(crate::features::game::shogi::GAME_ID);
+                ranking.register(crate::features::game::chess::GAME_ID);
+                ranking.register(crate::features::game::wordle::GAME_ID);
+                ranking.register(crate::features::game::cipher::GAME_ID);
+                ranking.register(crate::features::game::hoshi::GAME_ID);
+                ranking.register(crate::features::game::ruins::GAME_ID);
+                ranking.register(crate::features::game::shiritori::GAME_ID);
                 ranking
             }),
             prison: Mutex::new(load_prison_store()),
@@ -148,6 +169,12 @@ impl Data {
             daifugo_active_channels: Mutex::new(HashSet::new()),
             party_active_channels: Mutex::new(HashSet::new()),
             restored_games: Mutex::new(HashMap::new()),
+            flash_pending: Mutex::new(HashMap::new()),
+            shiritori_games: Mutex::new(HashMap::new()),
+            nyokki_matches: Mutex::new(HashMap::new()),
+            poker_custody: Mutex::new(crate::features::game::poker::ChipCustodyStore::load()),
+            poker_refunded: AtomicBool::new(false),
+            poker_active_channels: Mutex::new(HashSet::new()),
         }
     }
 

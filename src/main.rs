@@ -72,6 +72,12 @@ async fn event_handler(
                 // おみくじも通常メッセージ監視型（「おみくじ」を含む発言で発動）。
                 let _ = agobot::features::general::omikuji::handle_message(ctx, new_message, data)
                     .await;
+                // ニョッキ／しりとり／フラッシュ暗算も通常メッセージ監視型（バッチ AQ）。
+                let _ =
+                    agobot::features::game::nyokki::handle_message(ctx, new_message, data).await;
+                let _ =
+                    agobot::features::game::shiritori::handle_message(ctx, new_message, data).await;
+                let _ = agobot::features::game::flash::handle_message(ctx, new_message, data).await;
             }
         }
         // サーバーアシストの永続 View 相当（custom_id で振り分け）
