@@ -14,7 +14,8 @@ use poise::futures_util::StreamExt;
 use poise::serenity_prelude as serenity;
 use serenity::{
     ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
-    CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage,
+    CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage, CreateModal,
+    Message, ModalInteraction,
 };
 
 use crate::features::Error;
@@ -83,6 +84,52 @@ fn lobby_components() -> Vec<CreateActionRow> {
 
 fn lobby_embed(title: &str, body: &str) -> CreateEmbed {
     CreateEmbed::new().title(title).description(body)
+}
+
+/// ボタン押下からモーダルを開き、送信を待つ（gambling の prompt_modal と同型）。
+/// custom_id が一致し、本人が送ったものだけを返す。
+pub async fn prompt_modal(
+    http: &serenity::Context,
+    shard: &serenity::ShardMessenger,
+    interaction: &ComponentInteraction,
+    modal: CreateModal,
+    custom_id: &str,
+    owner_id: u64,
+    timeout: Duration,
+) -> Option<ModalInteraction> {
+    interaction
+        .create_response(http, CreateInteractionResponse::Modal(modal))
+        .await
+        .ok()?;
+    let custom_id = custom_id.to_string();
+    serenity::collector::ModalInteractionCollector::new(shard)
+        .author_id(serenity::UserId::new(owner_id))
+        .timeout(timeout)
+        .filter(move |submit| submit.data.custom_id == custom_id)
+        .await
+}
+
+/// ボタン押下へ ephemeral メッセージ（コンポーネント付き）で応答し、
+/// そのメッセージを返す。以後の操作はこのメッセージへの
+/// await_component_interactions で受ける（手札など本人だけが見える操作用）。
+pub async fn start_ephemeral(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    content: &str,
+    components: Vec<CreateActionRow>,
+) -> Result<Message, Error> {
+    interaction
+        .create_response(
+            http,
+            CreateInteractionResponse::Message(
+                CreateInteractionResponseMessage::new()
+                    .content(content)
+                    .components(components)
+                    .ephemeral(true),
+            ),
+        )
+        .await?;
+    Ok(interaction.get_response(http).await?)
 }
 
 /// 募集ロビーを表示し、開始・中止・時間切れまで進行する。
