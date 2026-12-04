@@ -877,6 +877,19 @@ fn prefs_of(data: &Data, user_id: u64) -> MiqPrefs {
     data.miq.lock().unwrap().store.prefs(user_id)
 }
 
+/// オプトアウト設定パネル用: MIQ 引用拒否の現在値（バッチ BI）。
+pub fn refuse_of(data: &Data, user_id: u64) -> bool {
+    prefs_of(data, user_id).refuse
+}
+
+/// オプトアウト設定パネル用: MIQ 引用拒否の保存。成功で true（バッチ BI）。
+pub fn set_refuse(data: &Data, user_id: u64, value: bool) -> bool {
+    let mut feature = data.miq.lock().unwrap();
+    let mut prefs = feature.store.prefs(user_id);
+    prefs.refuse = value;
+    feature.store.save_prefs(user_id, &prefs)
+}
+
 fn is_refusing(data: &Data, user_id: Option<u64>) -> bool {
     data.miq.lock().unwrap().store.is_refusing(user_id)
 }

@@ -2,6 +2,9 @@
 //! 配置は src/logic と同じカテゴリ分け。ロジックは呼ばずに持たない。
 pub mod game;
 pub mod general;
+// poise の prefix 引数パーサ生成コードが unreachable_code を出すため許可
+#[allow(unreachable_code)]
+pub mod help;
 pub mod support;
 pub mod vc;
 
@@ -165,6 +168,10 @@ pub struct Data {
     pub meme: Mutex<crate::features::general::meme::MemeFeature>,
     /// 生存確認（fujo）のストア（元: SeizonCog、バッチ BF）。タスクと共有するため Arc。
     pub seizon: Arc<Mutex<crate::features::general::seizon::SeizonFeature>>,
+    /// /help の実行時状態（元: HelpCog、バッチ BI）。
+    pub help: crate::features::help::HelpFeature,
+    /// /help のカタログ（起動時に setup で1回だけ入れる、バッチ BI）。
+    pub help_catalog: std::sync::OnceLock<crate::logic::help::help::Catalog>,
 }
 
 impl Default for Data {
@@ -292,6 +299,8 @@ impl Data {
                 crate::features::general::seizon::SeizonFeature::load_default(),
             )),
             support_ops: Arc::new(support::ops_state::SupportOpsState::new()),
+            help: crate::features::help::HelpFeature::new(),
+            help_catalog: std::sync::OnceLock::new(),
         }
     }
 

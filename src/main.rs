@@ -126,7 +126,10 @@ async fn event_handler(
                 agobot::features::vc::trigger::handle_message(ctx, new_message, data).await;
                 agobot::features::vc::saito::handle_message(ctx, new_message, data).await;
                 agobot::features::vc::globalvc::handle_message(ctx, new_message, data).await;
-
+                // JudgeComment: リプライ＋Bot メンション＋評価軸で
+                // リプライ先を d1-omni で評価する（バッチ BI）。
+                agobot::features::general::judge_comment::handle_message(ctx, data, new_message)
+                    .await;
             }
             // サーバーアシストのイベント実行部（バッチ BA）。Bot 投稿への
             // 判定は各機能側で行うため、上の Bot 除外ブロックの外で呼ぶ
@@ -193,6 +196,51 @@ async fn event_handler(
                 new,
             )
             .await;
+            // VC 入退室ログ（バッチ BI、元: logs.py）。
+            agobot::features::support::logs::handle_voice_state_update(
+                ctx,
+                data,
+                old.as_ref(),
+                new,
+            )
+            .await;
+        }
+        // メッセージ編集ログ（バッチ BI、元: logs.py）。
+        serenity::FullEvent::MessageUpdate {
+            old_if_available,
+            new,
+            event,
+        } => {
+            agobot::features::support::logs::handle_message_update(
+                ctx,
+                data,
+                old_if_available.as_ref(),
+                new.as_ref(),
+                event,
+            )
+            .await;
+        }
+        // タイムアウトのモデレーションログ（バッチ BI、元: logs.py）。
+        serenity::FullEvent::GuildMemberUpdate {
+            old_if_available,
+            new,
+            ..
+        } => {
+            agobot::features::support::logs::handle_member_update(
+                ctx,
+                data,
+                old_if_available.as_ref(),
+                new.as_ref(),
+            )
+            .await;
+        }
+        // BAN のモデレーションログ（バッチ BI、元: logs.py）。
+        serenity::FullEvent::GuildBanAddition {
+            guild_id,
+            banned_user,
+        } => {
+            agobot::features::support::logs::handle_ban_addition(ctx, data, *guild_id, banned_user)
+                .await;
         }
         // サーバーアシストの永続 View 相当（custom_id で振り分け）
         serenity::FullEvent::InteractionCreate { interaction } => {
@@ -247,6 +295,9 @@ async fn event_handler(
                             ctx, data, component,
                         )
                         .await;
+                    } else if component.data.custom_id.starts_with("panel:help:") {
+                        // /help パネルのボタン/セレクト（バッチ BI）。
+                        agobot::features::help::handle_component(ctx, data, component).await;
                     } else {
                         support::handle_component(ctx, data, component).await;
                     }
@@ -342,6 +393,9 @@ async fn event_handler(
                 &display_name,
             )
             .await;
+            // キックのモデレーションログ（バッチ BI、元: logs.py）。
+            agobot::features::support::logs::handle_member_removal(ctx, data, *guild_id, user)
+                .await;
         }
         // サーバー参加時の導入メッセージ（バッチ BG）。
         serenity::FullEvent::GuildCreate {
@@ -383,6 +437,7 @@ async fn main() -> Result<(), Error> {
                 commands.extend(agobot::features::game::commands());
                 commands.extend(agobot::features::support::commands());
                 commands.extend(agobot::features::vc::commands());
+                commands.extend(agobot::features::help::commands());
                 commands
             },
             // Python 版 config.PREFIX = "!"（プレフィックスコマンド用）
@@ -393,6 +448,8 @@ async fn main() -> Result<(), Error> {
             event_handler: |ctx, event, framework, data| {
                 Box::pin(event_handler(ctx, event, framework, data))
             },
+            // コマンドエラーの一括処理（バッチ BI、元: errorhandler）。
+            on_error: |error| Box::pin(agobot::features::support::errorhandler::on_error(error)),
             ..Default::default()
         })
         .setup(|ctx, ready, framework| {
@@ -400,6 +457,8 @@ async fn main() -> Result<(), Error> {
                 tracing::info!("logged in as {}", ready.user.name);
                 poise::builtins::register_globally(ctx, &framework.options().commands).await?;
                 let data = Data::new();
+                // /help のカタログを登録コマンドから組み立てる（バッチ BI）。
+                agobot::features::help::install_catalog(&data, &framework.options().commands);
                 // 再起動で止まっていた対局の復旧（元: game_restore）。
                 agobot::features::game::hub::restore_on_startup(ctx, &data).await;
                 // 抽選の再スケジュールと TRPG セッション復旧（バッチ BE）。

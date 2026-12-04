@@ -232,6 +232,21 @@ impl Wallet {
         }
     }
 
+    /// 全ユーザーの残高一覧（ランキング用、バッチ BI）。
+    pub fn all_balances(&self) -> Vec<(u64, i64)> {
+        let guard = self.store.lock().unwrap();
+        match guard.state() {
+            Json::Obj(pairs) => pairs
+                .iter()
+                .filter_map(|(key, value)| {
+                    let user_id: u64 = key.parse().ok()?;
+                    json_i64(value).map(|balance| (user_id, balance))
+                })
+                .collect(),
+            _ => Vec::new(),
+        }
+    }
+
     /// WalletCog._change_balance 相当（create_with なし）。
     /// Python 版どおり、行が無いユーザーへの加算は Failed になる。
     pub fn change_balance(&self, user_id: u64, delta: i64, require_funds: bool) -> ChangeOutcome {
