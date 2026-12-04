@@ -33,6 +33,7 @@ dependencies = [
  "imageproc",
  "poise",
  "rand 0.8.8",
+ "reqwest",
  "tokio",
  "tracing",
  "tracing-subscriber",

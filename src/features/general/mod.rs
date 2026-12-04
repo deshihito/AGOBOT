@@ -11,6 +11,7 @@ pub mod ggrks;
 pub mod items;
 pub mod judgement;
 pub mod market;
+pub mod miq;
 pub mod money_panel;
 pub mod mood;
 pub mod omikuji;
@@ -38,5 +39,9 @@ pub fn commands() -> Vec<poise::Command<Data, Error>> {
         money_panel::money(),
         exp::exp(),
         exp::exp_ranking(),
+        miq::miq_context(),
+        miq::miq_create(),
+        miq::miq_settings(),
+        miq::miq_refuse(),
     ]
 }

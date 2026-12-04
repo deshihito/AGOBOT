@@ -116,6 +116,8 @@ pub struct Data {
     pub money: Mutex<crate::features::general::money_panel::ClaimStores>,
     /// EXP ストア（元: exp の共有データ、バッチ AU）。VC tick タスクと共有するため Arc。
     pub exp: Arc<Mutex<crate::features::general::exp::ExpFeature>>,
+    /// MIQ (引用画像) の実行時状態（元: core/general/miq/、バッチ AW）。
+    pub miq: Mutex<crate::features::general::miq::MiqFeature>,
 }
 
 impl Default for Data {
@@ -208,6 +210,7 @@ impl Data {
             exp: Arc::new(Mutex::new(
                 crate::features::general::exp::ExpFeature::load_default(),
             )),
+            miq: Mutex::new(crate::features::general::miq::MiqFeature::load_default()),
         }
     }
 
