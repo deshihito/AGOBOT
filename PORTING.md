@@ -120,7 +120,7 @@
 | 🔶 | game/nyokki | 638 | ランダム/ゲームロジック |
 | 🔶 | support/worldbox | 632 | DB/ファイル永続化 |
 | 🔶 | support/storage | 608 | DB/ファイル永続化 |
-| 🔶 | game/loveletter | 554 | ランダム/ゲームロジック |
+| ✅ | game/loveletter | 554 | ランダム/ゲームロジック |
 | 🔶 | support/bot_fixer | 540 | 、View多(38) |
 | 🔶 | support/common | 538 | ランダム/ゲームロジック、外部API/フィード |
 | 🔶 | support/globalchat | 528 | DB/ファイル永続化 |
@@ -147,23 +147,23 @@
 | 🔶 | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/wordle | 390 | ランダム/ゲームロジック |
 | ✅ | game/liardice | 385 | ランダム/ゲームロジック |
-| 🔶 | game/onenight | 382 | ランダム/ゲームロジック |
+| ✅ | game/onenight | 382 | ランダム/ゲームロジック |
 | 🔶 | support/localization | 381 |  |
-| 🔶 | game/liequiz | 376 | ランダム/ゲームロジック |
-| 🔶 | game/quiz | 367 | ランダム/ゲームロジック |
-| 🔶 | game/justone | 353 | ランダム/ゲームロジック |
-| 🔶 | game/wordwolf | 352 | ランダム/ゲームロジック |
+| ✅ | game/liequiz | 376 | ランダム/ゲームロジック |
+| ✅ | game/quiz | 367 | ランダム/ゲームロジック |
+| ✅ | game/justone | 353 | ランダム/ゲームロジック |
+| ✅ | game/wordwolf | 352 | ランダム/ゲームロジック |
 | 🔶 | general/panel | 342 |  |
-| 🔶 | game/insider | 331 | ランダム/ゲームロジック |
+| ✅ | game/insider | 331 | ランダム/ゲームロジック |
 | 🔶 | support/muted | 322 | DB/ファイル永続化 |
 | 🔶 | support/daily_report | 307 | DB/ファイル永続化 |
 | 🔶 | vc/auto_start | 307 |  |
 | 🔶 | support/sticky | 304 |  |
 | ✅ | game/highlow | 300 | ランダム/ゲームロジック |
 | 🔶 | support/guild_settings | 293 | DB/ファイル永続化 |
-| 🔶 | game/majority | 287 | ランダム/ゲームロジック |
+| ✅ | game/majority | 287 | ランダム/ゲームロジック |
 | 🔶 | general/fast_html | 283 | DB/ファイル永続化 |
-| 🔶 | game/ito | 277 | ランダム/ゲームロジック |
+| ✅ | game/ito | 277 | ランダム/ゲームロジック |
 | 🔶 | support/honeypot | 269 |  |
 | 🔶 | support/command_control | 266 |  |
 | 🔶 | general/quick | 259 |  |
@@ -173,7 +173,7 @@
 | 🔶 | support/binjou | 244 | 、View多(20) |
 | 🔶 | support/errorhandler | 236 |  |
 | 🔶 | support/ngword | 229 | ランダム/ゲームロジック |
-| 🔶 | game/thirtyone | 225 |  |
+| ✅ | game/thirtyone | 225 |  |
 | 🔶 | support/auth | 223 |  |
 | 🔶 | support/guild_registry | 208 | DB/ファイル永続化 |
 | 🔶 | vc/voice_restore | 201 | DB/ファイル永続化 |
