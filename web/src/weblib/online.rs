@@ -4,18 +4,41 @@
 //! ゲーム固有の状態・アクション・ビューはすべて JSON 化可能な値
 //! （serde_json::Value）で受け渡す。乱数は 0.0〜1.0 の一様乱数を注入する。
 //!
-//! 本バッチで移植済みのゲームは reversi / connect4 の2本。
-//! 原本レジストリの残り24本（battleship, daifugo, werewolf, babanuki,
-//! territory, speed, quizbattle, wordwolf, drawguess, bombpass, shiritori,
-//! majority, texas, nanja, liarsdice, countdown, cheat, hagetaka, burst,
-//! stopbattle, calcrace, musicalchairs, wordbasket, typerace）は未移植で、
-//! get_online_game は None を返す（ルート側は 404「ゲームが見つかりません。」）。
+//! 原本レジストリの全26本を移植済み（reversi, connect4, battleship,
+//! daifugo, werewolf, babanuki, territory, speed, quizbattle, wordwolf,
+//! drawguess, bombpass, shiritori, majority, texas, nanja, liarsdice,
+//! countdown, cheat, hagetaka, burst, stopbattle, calcrace,
+//! musicalchairs, wordbasket, typerace）。
 
 use serde::Serialize;
 use serde_json::Value;
 
+pub mod babanuki;
+pub mod battleship;
+pub mod bombpass;
+pub mod burst;
+pub mod calcrace;
+pub mod cheat;
 pub mod connect4;
+pub mod countdown;
+pub mod daifugo;
+pub mod drawguess;
+pub mod hagetaka;
+pub mod liarsdice;
+pub mod majority;
+pub mod musicalchairs;
+pub mod nanja;
+pub mod quizbattle;
 pub mod reversi;
+pub mod shiritori;
+pub mod speed;
+pub mod stopbattle;
+pub mod territory;
+pub mod texas;
+pub mod typerace;
+pub mod werewolf;
+pub mod wordbasket;
+pub mod wordwolf;
 
 /// 注入用乱数（Math.random 相当: 0.0 以上 1.0 未満）。
 pub type Rng<'a> = &'a mut (dyn FnMut() -> f64 + Send + 'a);
@@ -81,12 +104,63 @@ pub fn get_online_game(id: &str) -> Option<&'static dyn OnlineGame> {
     match id {
         "reversi" => Some(&reversi::REVERSI),
         "connect4" => Some(&connect4::CONNECT4),
+        "battleship" => Some(&battleship::BATTLESHIP),
+        "daifugo" => Some(&daifugo::DAIFUGO),
+        "werewolf" => Some(&werewolf::WEREWOLF),
+        "babanuki" => Some(&babanuki::BABANUKI),
+        "territory" => Some(&territory::TERRITORY),
+        "speed" => Some(&speed::SPEED),
+        "quizbattle" => Some(&quizbattle::QUIZBATTLE),
+        "wordwolf" => Some(&wordwolf::WORDWOLF),
+        "drawguess" => Some(&drawguess::DRAWGUESS),
+        "bombpass" => Some(&bombpass::BOMBPASS),
+        "shiritori" => Some(&shiritori::SHIRITORI),
+        "majority" => Some(&majority::MAJORITY),
+        "texas" => Some(&texas::TEXAS),
+        "nanja" => Some(&nanja::NANJA),
+        "liarsdice" => Some(&liarsdice::LIARSDICE),
+        "countdown" => Some(&countdown::COUNTDOWN),
+        "cheat" => Some(&cheat::CHEAT),
+        "hagetaka" => Some(&hagetaka::HAGETAKA),
+        "burst" => Some(&burst::BURST),
+        "stopbattle" => Some(&stopbattle::STOPBATTLE),
+        "calcrace" => Some(&calcrace::CALCRACE),
+        "musicalchairs" => Some(&musicalchairs::MUSICALCHAIRS),
+        "wordbasket" => Some(&wordbasket::WORDBASKET),
+        "typerace" => Some(&typerace::TYPERACE),
         _ => None,
     }
 }
 
 pub fn list_online_games() -> Vec<&'static dyn OnlineGame> {
-    vec![&reversi::REVERSI, &connect4::CONNECT4]
+    vec![
+        &reversi::REVERSI,
+        &connect4::CONNECT4,
+        &battleship::BATTLESHIP,
+        &daifugo::DAIFUGO,
+        &werewolf::WEREWOLF,
+        &babanuki::BABANUKI,
+        &territory::TERRITORY,
+        &speed::SPEED,
+        &quizbattle::QUIZBATTLE,
+        &wordwolf::WORDWOLF,
+        &drawguess::DRAWGUESS,
+        &bombpass::BOMBPASS,
+        &shiritori::SHIRITORI,
+        &majority::MAJORITY,
+        &texas::TEXAS,
+        &nanja::NANJA,
+        &liarsdice::LIARSDICE,
+        &countdown::COUNTDOWN,
+        &cheat::CHEAT,
+        &hagetaka::HAGETAKA,
+        &burst::BURST,
+        &stopbattle::STOPBATTLE,
+        &calcrace::CALCRACE,
+        &musicalchairs::MUSICALCHAIRS,
+        &wordbasket::WORDBASKET,
+        &typerace::TYPERACE,
+    ]
 }
 
 #[cfg(test)]
@@ -97,7 +171,8 @@ mod tests {
     fn registry_has_ported_games() {
         assert!(get_online_game("reversi").is_some());
         assert!(get_online_game("connect4").is_some());
-        assert!(get_online_game("werewolf").is_none());
-        assert_eq!(list_online_games().len(), 2);
+        assert!(get_online_game("werewolf").is_some());
+        assert!(get_online_game("nosuchgame").is_none());
+        assert_eq!(list_online_games().len(), 26);
     }
 }

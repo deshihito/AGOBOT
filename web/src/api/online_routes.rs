@@ -528,7 +528,7 @@ mod tests {
         let (status, body) = call(
             app.clone(),
             Method::POST,
-            "/api/online/werewolf/rooms",
+            "/api/online/nosuchgame/rooms",
             None,
             Some(json!({ "displayName": "ホスト" })),
         )
@@ -539,7 +539,7 @@ mod tests {
         let (status, body) = call(
             app.clone(),
             Method::GET,
-            "/api/online/werewolf/rooms/public",
+            "/api/online/nosuchgame/rooms/public",
             None,
             None,
         )
