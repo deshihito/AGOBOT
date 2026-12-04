@@ -123,6 +123,29 @@ pub struct Data {
     pub miq: Mutex<crate::features::general::miq::MiqFeature>,
     /// VC 配線（Songbird 実行部、バッチ AZ）。タスクと共有するため Arc。
     pub vc: Arc<vc::VcState>,
+    /// 採掘ストア（元: MiningCog、バッチ BE）。
+    pub mining: Mutex<crate::features::general::mining::MiningFeature>,
+    /// 宝くじストア（元: LotteryCog、バッチ BE）。
+    pub lottery: Mutex<crate::features::general::lottery::LotteryFeature>,
+    /// ガチャストア（元: GachaCog、バッチ BE）。
+    pub gacha: Mutex<crate::features::game::gacha::GachaFeature>,
+    /// クランストア（元: ClanCog、バッチ BE）。
+    pub clan: Mutex<crate::features::game::clan::ClanFeature>,
+    /// 抽選（giveaway）ストア（元: GiveawayCog、バッチ BE）。タイマーと共有するため Arc。
+    pub giveaway: Arc<Mutex<crate::features::game::giveaway::GiveawayFeature>>,
+    /// ビンゴ進行中セッション（チャンネル単位、バッチ BE）。
+    pub bingo_sessions: Mutex<HashMap<u64, Arc<Mutex<crate::logic::game::bingo::BingoSession>>>>,
+    /// NG ワード進行中セッション（チャンネル単位、バッチ BE）。
+    pub ngword_games: Mutex<HashMap<u64, Arc<Mutex<crate::features::game::ngword::NgSession>>>>,
+    /// ZetaModoki の状態（元: ZetaModoki Cog、バッチ BE）。
+    pub zeta: Mutex<crate::features::game::zeta::ZetaFeature>,
+    /// TRPG のキャラシートストア（元: trpg.store、バッチ BE）。
+    pub trpg: Mutex<crate::features::game::trpg::TrpgFeature>,
+    /// TRPG 進行中セッション（スレッド/チャンネル単位、バッチ BE）。
+    pub trpg_sessions:
+        Mutex<HashMap<u64, Arc<Mutex<crate::logic::game::trpg::session::TrpgSession>>>>,
+    /// RTA 系ストア（bump RTA / ぬるぽ pending、バッチ BE）。
+    pub rta: Mutex<crate::features::game::rta::RtaFeature>,
 }
 
 impl Default for Data {
@@ -164,6 +187,8 @@ impl Data {
                 ranking.register(crate::features::game::ruins::GAME_ID);
                 ranking.register(crate::features::game::shiritori::GAME_ID);
                 ranking.register(crate::features::game::jinrou::GAME_ID);
+                ranking.register(crate::features::game::bingo::GAME_ID);
+                ranking.register(crate::features::game::ngword::GAME_ID);
                 ranking
             }),
             prison: Mutex::new(load_prison_store()),
@@ -218,6 +243,19 @@ impl Data {
             ai: crate::features::general::ai::AiFeature::load_default(),
             miq: Mutex::new(crate::features::general::miq::MiqFeature::load_default()),
             vc: Arc::new(vc::VcState::new()),
+            mining: Mutex::new(crate::features::general::mining::MiningFeature::load_default()),
+            lottery: Mutex::new(crate::features::general::lottery::LotteryFeature::load_default()),
+            gacha: Mutex::new(crate::features::game::gacha::GachaFeature::load_default()),
+            clan: Mutex::new(crate::features::game::clan::ClanFeature::load_default()),
+            giveaway: Arc::new(Mutex::new(
+                crate::features::game::giveaway::GiveawayFeature::load_default(),
+            )),
+            bingo_sessions: Mutex::new(HashMap::new()),
+            ngword_games: Mutex::new(HashMap::new()),
+            zeta: Mutex::new(crate::features::game::zeta::ZetaFeature::load_default()),
+            trpg: Mutex::new(crate::features::game::trpg::TrpgFeature::load_default()),
+            trpg_sessions: Mutex::new(HashMap::new()),
+            rta: Mutex::new(crate::features::game::rta::RtaFeature::load_default()),
         }
     }
 

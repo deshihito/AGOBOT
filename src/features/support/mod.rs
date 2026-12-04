@@ -226,6 +226,56 @@ impl GuildSettingsStore {
         }
         to_assist(&section_json)
     }
+
+    /// セクション名をそのまま使う設定更新（general 側のセクション用。
+    /// nurupo_rta / sokunuke_rta のように assist_ 接頭辞を持たないセクションを
+    /// 書く）。戻り値は保存後のセクション。
+    pub fn update_raw_section(
+        &self,
+        guild_id: i64,
+        section_name: &str,
+        values: &[(String, Option<CommonJson>)],
+        now: f64,
+    ) -> CommonJson {
+        self.ensure_loaded(now);
+        let mut inner = self.inner.lock().unwrap();
+        let guild_key = guild_id.to_string();
+        let latest = match inner.kv.load_one(&guild_key) {
+            Ok(Some(value @ CommonJson::Obj(_))) => value,
+            Ok(_) => CommonJson::Obj(Vec::new()),
+            Err(_) => inner
+                .state
+                .data
+                .get(&guild_key)
+                .cloned()
+                .unwrap_or(CommonJson::Obj(Vec::new())),
+        };
+        let (effect, section_json) = apply_update(&latest, section_name, values);
+        match &effect {
+            UpdateEffect::SetGuild(guild) => {
+                set_common_field(&mut inner.state.data, &guild_key, guild.clone());
+            }
+            UpdateEffect::DeleteGuild => {
+                if let CommonJson::Obj(pairs) = &mut inner.state.data {
+                    pairs.retain(|(k, _)| k != &guild_key);
+                }
+            }
+        }
+        let result = match effect {
+            UpdateEffect::SetGuild(guild) => inner.kv.set(&guild_key, guild),
+            UpdateEffect::DeleteGuild => inner.kv.delete(&guild_key),
+        };
+        if let Err(error) = result {
+            tracing::error!("サーバー設定を保存できませんでした: {error}");
+        }
+        section_json
+    }
+
+    /// 全ギルドの raw セクション一覧（ギルド ID 文字列 → セクション）。
+    pub fn all_raw_sections(&self, section_name: &str) -> Vec<(String, CommonJson)> {
+        let inner = self.inner.lock().unwrap();
+        inner.state.all_sections(section_name)
+    }
 }
 
 fn set_common_field(value: &mut CommonJson, key: &str, new_value: CommonJson) {

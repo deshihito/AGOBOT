@@ -1486,7 +1486,7 @@ fn register_output(data: &Data, message_id: u64, output: MiqOutput) {
     feature.outputs.insert(message_id, output);
 }
 
-fn register_panel(data: &Data, message_id: u64, user_id: u64, kind: PanelKind) {
+pub(crate) fn register_panel(data: &Data, message_id: u64, user_id: u64, kind: PanelKind) {
     let mut feature = data.miq.lock().unwrap();
     feature
         .panels
@@ -1751,6 +1751,125 @@ pub async fn miq_create(ctx: Context<'_>) -> Result<(), Error> {
     Ok(())
 }
 
+/// /general dispatch 用: コンポーネント起点で MIQ 作成モーダルを開く
+/// （miq_create スラッシュと同じ後処理）。
+pub async fn open_create_modal(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &serenity::ComponentInteraction,
+) -> Result<(), Error> {
+    let shard = http.shard.clone();
+    let author = interaction.user.id;
+    let modal = CreateModal::new("miq:create", "MIQ（メッセージ画像化）").components(vec![
+        CreateActionRow::InputText(
+            CreateInputText::new(InputTextStyle::Paragraph, "画像化するテキスト", "text")
+                .max_length(400)
+                .placeholder("例: その発言、画像に残しておきます"),
+        ),
+    ]);
+    interaction
+        .create_response(http, CreateInteractionResponse::Modal(modal))
+        .await?;
+    let submit = serenity::collector::ModalInteractionCollector::new(&shard)
+        .author_id(author)
+        .timeout(Duration::from_secs(300))
+        .filter(|i| i.data.custom_id == "miq:create")
+        .await;
+    let Some(submit) = submit else {
+        return Ok(());
+    };
+    let raw = modal_field(&submit, "text");
+    let text = raw.trim();
+    if text.is_empty() {
+        submit
+            .create_response(
+                http,
+                CreateInteractionResponse::Message(
+                    CreateInteractionResponseMessage::new()
+                        .content("テキストを入力してください。")
+                        .ephemeral(true),
+                ),
+            )
+            .await?;
+        return Ok(());
+    }
+    let user = &submit.user;
+    let user_id = user.id.get();
+    let cleaned = clean_text(Some(text));
+    if cleaned.is_empty() {
+        submit
+            .create_response(
+                http,
+                CreateInteractionResponse::Message(
+                    CreateInteractionResponseMessage::new()
+                        .content("文字のあるテキストを入力してください。")
+                        .ephemeral(true),
+                ),
+            )
+            .await?;
+        return Ok(());
+    }
+    if !cooldown_ok(data, user_id) {
+        submit
+            .create_response(
+                http,
+                CreateInteractionResponse::Message(
+                    CreateInteractionResponseMessage::new()
+                        .content("少し待ってからもう一度お試しください。")
+                        .ephemeral(true),
+                ),
+            )
+            .await?;
+        return Ok(());
+    }
+    submit
+        .create_response(
+            http,
+            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
+        )
+        .await?;
+    let prefs = prefs_of(data, user_id);
+    let member = submit.member.as_ref();
+    let info = AuthorInfo {
+        display_name: user_display_name(user, member.and_then(|m| m.nick.as_deref())),
+        username: user.name.clone(),
+        member_avatar: member.and_then(|m| m.avatar).map(|h| h.to_string()),
+        guild_id: submit.guild_id.map(|g| g.get()),
+        user: user.clone(),
+    };
+    let file = build_file(
+        data,
+        &info,
+        &cleaned,
+        &prefs,
+        bot_name(http).as_deref(),
+        None,
+    )
+    .await;
+    match file {
+        None => {
+            submit
+                .create_followup(
+                    http,
+                    serenity::CreateInteractionResponseFollowup::new()
+                        .content("引用画像を作れませんでした。時間をおいて再試行してください。"),
+                )
+                .await?;
+        }
+        Some(file) => {
+            submit
+                .create_followup(
+                    http,
+                    serenity::CreateInteractionResponseFollowup::new().add_file(
+                        CreateAttachment::bytes(file.bytes, file.filename.to_string()),
+                    ),
+                )
+                .await?;
+        }
+    }
+    Ok(())
+}
+
 /// モーダルの入力欄の値を取り出す。
 fn modal_field(submit: &serenity::ModalInteraction, custom_id: &str) -> String {
     for row in &submit.data.components {
@@ -1763,6 +1882,19 @@ fn modal_field(submit: &serenity::ModalInteraction, custom_id: &str) -> String {
         }
     }
     String::new()
+}
+
+/// /general dispatch 用: 設定パネルの (Embed, 部品) を組み立てる。
+pub fn settings_panel_for(data: &Data, user_id: u64) -> (CreateEmbed, Vec<CreateActionRow>) {
+    let prefs = prefs_of(data, user_id);
+    let fonts = data.miq.lock().unwrap().font_options();
+    settings_panel(&prefs, &fonts)
+}
+
+/// /general dispatch 用: 引用拒否パネルの (Embed, 部品) を組み立てる。
+pub fn refuse_panel_for(data: &Data, user_id: u64) -> (CreateEmbed, Vec<CreateActionRow>) {
+    let prefs = prefs_of(data, user_id);
+    refuse_panel(&prefs)
 }
 
 /// MIQ設定パネルを開く (general:miq_settings の代替入口、ephemeral)。

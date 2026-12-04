@@ -6,16 +6,20 @@
 //! から同じ進行を起動する形にしている（ハブ配線時に差し替える）。
 
 pub mod babanuki;
+pub mod bingo;
 pub mod board;
 pub mod chess;
 pub mod cipher;
+pub mod clan;
 pub mod codenames;
 pub mod connect4;
 pub mod daifugo;
 pub mod doubt;
 pub mod flash;
+pub mod gacha;
 pub mod gambling;
 pub mod game2048;
+pub mod giveaway;
 pub mod gomoku;
 pub mod guess;
 pub mod hanabi;
@@ -36,6 +40,7 @@ pub mod loveletter;
 pub mod majority;
 pub mod mendou;
 pub mod minesweeper;
+pub mod ngword;
 pub mod nonogram;
 pub mod nyokki;
 pub mod onenight;
@@ -43,12 +48,14 @@ pub mod othello;
 pub mod party;
 pub mod poker;
 pub mod quiz;
+pub mod rta;
 pub mod ruins;
 pub mod shinkei;
 pub mod shiritori;
 pub mod shogi;
 pub mod sudoku;
 pub mod thirtyone;
+pub mod trpg;
 pub mod twochoice;
 pub mod uno;
 pub mod wallet;
@@ -56,6 +63,7 @@ pub mod wirecut;
 pub mod wordle;
 pub mod wordwolf;
 pub mod yotsuba;
+pub mod zeta;
 
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -66,6 +74,11 @@ use crate::features::{Data, Error};
 pub fn commands() -> Vec<poise::Command<Data, Error>> {
     vec![
         hub::game(),
+        giveaway::giveaway_command(),
+        bingo::bingo(),
+        ngword::ngword(),
+        trpg::trpg(),
+        rta::bumprta(),
         janken::janken(),
         jinrou::jinrou(),
         highlow::highlow(),

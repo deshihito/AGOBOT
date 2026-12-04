@@ -1,0 +1,643 @@
+//! 宝くじ配線（原本: src/core/game/lottery.py +
+//! src/core/general/circulation/cog.py の show_lottery / open_lottery_buy /
+//! execute_lottery_buy / settle_lottery / LotteryView / BuyLotteryView）。
+//!
+//! 状態は lottery.json に Python 版と同形式で保存する
+//! （closes_at / drawn_at は ISO 8601 文字列、内部では i64 epoch）。
+//! Python 版のパネル画像（PNG）はテキスト Embed で代替する。
+//! 前回結果の当選者名は Python 版がユーザー名テキストだが、AGOBOT には
+//! 名前キャッシュが無いためメンションで代替する。
+//!
+//! TODO: 取引履歴（lottery_prize / lottery_buy）は DB 依存のため未記録。
+
+use std::path::PathBuf;
+use std::time::Duration;
+
+use poise::serenity_prelude as serenity;
+use rand::rngs::StdRng;
+use rand::SeedableRng;
+use serenity::{
+    ButtonStyle, CreateActionRow, CreateButton, CreateEmbed, CreateInteractionResponse,
+    CreateInteractionResponseMessage, CreateSelectMenu, CreateSelectMenuKind,
+    CreateSelectMenuOption, Message,
+};
+
+use super::econ::{
+    civil_from_days, disable_components, epoch_from_iso, followup_text, iso_from_epoch,
+    jst_day_number, now_secs, wait_owner_action,
+};
+use crate::features::game::lobby::respond_ephemeral;
+use crate::features::game::prison_block;
+use crate::features::{Context, Data, Error};
+use crate::logic::game::lottery::{
+    LotteryResult, LotteryRound, LotteryState, LotteryWinner, MAX_TICKETS_PER_USER, TICKET_PRICE,
+};
+use crate::logic::general::wallet::{fmt_thousands, ChangeOutcome, NEW_USER_BALANCE};
+use crate::logic::support::common::Json;
+use crate::logic::support::messages::circulation_action_failed;
+use crate::shared::json_store::{DirtyFlush, JsonStore};
+
+use super::mining::MINING_COLOR;
+
+const PANEL_TIMEOUT: Duration = Duration::from_secs(180);
+const LOTTERY_FOOTER: &str = "チケットは1枚 100 AGO、1人10枚まで。抽選は毎日21:00 です。";
+
+/// 宝くじの状態ストア。
+pub struct LotteryFeature {
+    file: JsonStore,
+    pub state: LotteryState,
+    rng: StdRng,
+}
+
+fn as_i64(value: Option<&Json>) -> i64 {
+    match value {
+        Some(Json::Int(n)) => *n,
+        Some(Json::Num(n)) => *n as i64,
+        _ => 0,
+    }
+}
+
+fn epoch_or(value: Option<&Json>, default: i64) -> i64 {
+    match value {
+        Some(Json::Str(text)) => epoch_from_iso(text).map(|v| v as i64).unwrap_or(default),
+        Some(Json::Int(n)) => *n,
+        Some(Json::Num(n)) => *n as i64,
+        _ => default,
+    }
+}
+
+fn round_to_json(round: &LotteryRound) -> Json {
+    let tickets: Vec<(String, Json)> = round
+        .tickets
+        .iter()
+        .map(|(uid, count)| (uid.clone(), Json::Int(*count)))
+        .collect();
+    Json::Obj(vec![
+        ("id".to_string(), Json::Int(round.id)),
+        ("pool".to_string(), Json::Int(round.pool)),
+        ("tickets".to_string(), Json::Obj(tickets)),
+        (
+            "closes_at".to_string(),
+            Json::Str(iso_from_epoch(round.closes_at as f64)),
+        ),
+        ("boost".to_string(), Json::Int(round.boost)),
+    ])
+}
+
+fn result_to_json(result: &LotteryResult) -> Json {
+    let winners: Vec<Json> = result
+        .winners
+        .iter()
+        .map(|winner| {
+            Json::Obj(vec![
+                ("user_id".to_string(), Json::Str(winner.user_id.clone())),
+                ("tickets".to_string(), Json::Int(winner.tickets)),
+                ("prize".to_string(), Json::Int(winner.prize)),
+            ])
+        })
+        .collect();
+    Json::Obj(vec![
+        ("round_id".to_string(), Json::Int(result.round_id)),
+        (
+            "drawn_at".to_string(),
+            Json::Str(iso_from_epoch(result.drawn_at as f64)),
+        ),
+        ("pool".to_string(), Json::Int(result.pool)),
+        ("payout".to_string(), Json::Int(result.payout)),
+        ("burned".to_string(), Json::Int(result.burned)),
+        ("carryover".to_string(), Json::Int(result.carryover)),
+        ("boost".to_string(), Json::Int(result.boost)),
+        ("winners".to_string(), Json::Arr(winners)),
+    ])
+}
+
+fn round_from_json(value: &Json) -> Option<LotteryRound> {
+    let mut tickets = std::collections::HashMap::new();
+    if let Some(Json::Obj(pairs)) = value.get("tickets") {
+        for (uid, count) in pairs {
+            tickets.insert(uid.clone(), as_i64(Some(count)));
+        }
+    }
+    Some(LotteryRound {
+        id: as_i64(value.get("id")),
+        pool: as_i64(value.get("pool")),
+        tickets,
+        closes_at: epoch_or(value.get("closes_at"), 0),
+        boost: as_i64(value.get("boost")),
+    })
+}
+
+fn result_from_json(value: &Json) -> LotteryResult {
+    let winners = match value.get("winners") {
+        Some(Json::Arr(items)) => items
+            .iter()
+            .map(|winner| LotteryWinner {
+                user_id: match winner.get("user_id") {
+                    Some(Json::Str(text)) => text.clone(),
+                    Some(Json::Int(n)) => n.to_string(),
+                    _ => String::new(),
+                },
+                tickets: as_i64(winner.get("tickets")),
+                prize: as_i64(winner.get("prize")),
+            })
+            .collect(),
+        _ => Vec::new(),
+    };
+    LotteryResult {
+        round_id: as_i64(value.get("round_id")),
+        drawn_at: epoch_or(value.get("drawn_at"), 0),
+        pool: as_i64(value.get("pool")),
+        payout: as_i64(value.get("payout")),
+        burned: as_i64(value.get("burned")),
+        carryover: as_i64(value.get("carryover")),
+        boost: as_i64(value.get("boost")),
+        winners,
+    }
+}
+
+impl LotteryFeature {
+    pub fn load_default() -> Self {
+        let path = std::env::var("LOTTERY_DATA_PATH")
+            .map(PathBuf::from)
+            .unwrap_or_else(|_| PathBuf::from("data/lottery.json"));
+        Self::load_from(path, StdRng::from_entropy())
+    }
+
+    pub fn load_from(path: PathBuf, rng: StdRng) -> Self {
+        let file = JsonStore::load_with(path, DirtyFlush::new(1, Duration::from_secs(0)));
+        let mut state = LotteryState::default();
+        if let Some(round) = file.state().get("round") {
+            if !matches!(round, Json::Null) {
+                state.round = round_from_json(round);
+            }
+        }
+        if let Some(Json::Arr(items)) = file.state().get("history") {
+            state.history = items.iter().map(result_from_json).collect();
+        }
+        Self { file, state, rng }
+    }
+
+    /// 締切確定（state と rng の同時借用を impl 内に閉じる）。
+    fn settle_with_rng(&mut self, now: i64) -> Option<LotteryResult> {
+        self.state.settle_if_due(now, &mut self.rng)
+    }
+
+    fn sync(&mut self) {
+        let round = match &self.state.round {
+            Some(round) => round_to_json(round),
+            None => Json::Null,
+        };
+        let history: Vec<Json> = self.state.history.iter().map(result_to_json).collect();
+        let root = Json::Obj(vec![
+            ("round".to_string(), round),
+            ("history".to_string(), Json::Arr(history)),
+        ]);
+        self.file.update(|slot| *slot = root);
+        self.file.flush();
+    }
+}
+
+/// 締切を過ぎた回があれば確定し、当選者へ賞金を払う（Python 版 settle_lottery）。
+/// 国庫の出口（週次還流・宝くじブースト）もこの入口で lazy に進める。
+pub fn settle_lottery(data: &Data) -> Option<LotteryResult> {
+    let now = now_secs();
+    let result = {
+        let mut lottery = data.lottery.lock().unwrap();
+        let result = lottery.settle_with_rng(now);
+        // 国庫の出口（週次還流＋ブーストの現行ラウンドへの上乗せ）。
+        {
+            let mut gambling = data.gambling.lock().unwrap();
+            gambling.pool_weekly_release(jst_day_number(now as f64));
+            let boost = gambling.pool_take_lottery_boost();
+            if boost > 0 {
+                lottery.state.add_to_pool(boost, now);
+            }
+        }
+        lottery.sync();
+        result
+    };
+    let result = result?;
+    for winner in &result.winners {
+        if winner.prize <= 0 {
+            continue;
+        }
+        let Ok(winner_id) = winner.user_id.parse::<u64>() else {
+            continue;
+        };
+        match data.wallet.change_balance_with(
+            winner_id,
+            winner.prize,
+            false,
+            Some(NEW_USER_BALANCE),
+        ) {
+            ChangeOutcome::Updated(_) => {}
+            _ => {
+                tracing::error!(
+                    "lottery: 宝くじ賞金の支払いに失敗しました。手動で払ってください: round={} user={} prize={}",
+                    result.round_id,
+                    winner.user_id,
+                    winner.prize
+                );
+            }
+        }
+    }
+    if result.burned > 0 {
+        data.gambling
+            .lock()
+            .unwrap()
+            .recycle_external_loss(result.burned);
+    }
+    Some(result)
+}
+
+/// 宝くじを買う（Python 版 execute_lottery_buy）。結果文を返す。
+pub fn execute_lottery_buy(data: &Data, user_id: u64, count: i64) -> String {
+    let uid = user_id.to_string();
+    if let Some(message) = prison_block(data, user_id) {
+        return circulation_action_failed(&message);
+    }
+    settle_lottery(data);
+    let now = now_secs();
+    if count <= 0 {
+        return circulation_action_failed("購入枚数は1枚以上で指定してください。");
+    }
+    {
+        let mut lottery = data.lottery.lock().unwrap();
+        if count > lottery.state.remaining_allowance(&uid, now) {
+            let owned = lottery.state.tickets_of(&uid, now);
+            return circulation_action_failed(&format!(
+                "チケットは1人{MAX_TICKETS_PER_USER}枚までです（現在 {owned} 枚購入済み）。"
+            ));
+        }
+    }
+    let total = TICKET_PRICE * count;
+    let balance = match data.wallet.change_balance(user_id, -total, true) {
+        ChangeOutcome::Updated(balance) => balance,
+        ChangeOutcome::Insufficient => {
+            return circulation_action_failed("コインが不足しています。");
+        }
+        ChangeOutcome::Failed => {
+            return circulation_action_failed(
+                "コインの更新に失敗しました。時間をおいて再試行してください。",
+            );
+        }
+    };
+    let owned = {
+        let mut lottery = data.lottery.lock().unwrap();
+        let result = lottery.state.add_tickets(&uid, count, now);
+        lottery.sync();
+        match result {
+            Ok(owned) => owned,
+            Err(error) => {
+                // debit 済みなので返金する（失敗時は重大ログ＋運営連絡の文言）。
+                match data.wallet.change_balance(user_id, total, false) {
+                    ChangeOutcome::Updated(_) => return circulation_action_failed(&error),
+                    _ => {
+                        tracing::error!(
+                            "lottery: 購入失敗時の返金に失敗しました。手動で返金してください: user={user_id} amount={total}"
+                        );
+                        return circulation_action_failed(&format!(
+                            "{error} コインの返金にも失敗しました。運営へ連絡してください。"
+                        ));
+                    }
+                }
+            }
+        }
+    };
+    let pool = {
+        let mut lottery = data.lottery.lock().unwrap();
+        lottery.state.current_round(now).pool
+    };
+    format!(
+        "🎟️ **チケットを {count} 枚購入しました**（合計 {owned} 枚）\n\
+         {} AGO ／ 賞金プール: {} AGO\n\
+         コイン残高: {} AGO",
+        fmt_thousands(total),
+        fmt_thousands(pool),
+        fmt_thousands(balance)
+    )
+}
+
+/// 購入枚数セレクトの選択肢（Python 版 BuyLotteryView と同じ和集合）。
+pub fn buy_counts(allowance: i64) -> Vec<i64> {
+    let mut counts: Vec<i64> = [1, 2, 3, 5, 10]
+        .into_iter()
+        .filter(|count| *count <= allowance)
+        .collect();
+    if allowance > 0 && !counts.contains(&allowance) {
+        counts.push(allowance);
+    }
+    counts.sort_unstable();
+    counts.retain(|count| *count > 0);
+    counts
+}
+
+fn buy_components(allowance: i64) -> Vec<CreateActionRow> {
+    let options: Vec<CreateSelectMenuOption> = buy_counts(allowance)
+        .iter()
+        .map(|count| {
+            CreateSelectMenuOption::new(
+                format!("{count} 枚（{} AGO）", fmt_thousands(count * TICKET_PRICE)),
+                count.to_string(),
+            )
+        })
+        .collect();
+    vec![CreateActionRow::SelectMenu(
+        CreateSelectMenu::new("lottery:count", CreateSelectMenuKind::String { options })
+            .placeholder("購入する枚数を選ぶ"),
+    )]
+}
+
+/// 宝くじパネルの Embed（Python 版 _lottery_embed のテキスト版）。
+pub fn lottery_embed(data: &Data, user_id: u64) -> CreateEmbed {
+    let uid = user_id.to_string();
+    let now = now_secs();
+    let (round, tickets, last) = {
+        let mut lottery = data.lottery.lock().unwrap();
+        let round = lottery.state.current_round(now);
+        let tickets = lottery.state.tickets_of(&uid, now);
+        let last = lottery.state.last_result().cloned();
+        (round, tickets, last)
+    };
+    let (_, month, day) = civil_from_days(jst_day_number(round.closes_at as f64));
+    let jst_secs = (round.closes_at + 9 * 3600).rem_euclid(86_400);
+    let closes = format!(
+        "{month:02}/{day:02} {:02}:{:02}",
+        jst_secs / 3600,
+        (jst_secs % 3600) / 60
+    );
+    let mut embed = CreateEmbed::new()
+        .title("宝くじ")
+        .colour(MINING_COLOR)
+        .field(
+            format!("第{}回 賞金プール", round.id),
+            format!("**{} AGO**", fmt_thousands(round.pool)),
+            true,
+        )
+        .field("締切", closes, true)
+        .field(
+            "あなたのチケット",
+            format!("{tickets} / {MAX_TICKETS_PER_USER} 枚"),
+            true,
+        )
+        .footer(serenity::CreateEmbedFooter::new(LOTTERY_FOOTER));
+    if let Some(last) = last {
+        let mut lines: Vec<String> = Vec::new();
+        if last.winners.is_empty() {
+            lines.push("購入がなかったため、プールは次回へ繰り越しました".to_string());
+        } else {
+            for winner in &last.winners {
+                lines.push(format!(
+                    "・<@{}> — **{} AGO**（{}枚）",
+                    winner.user_id,
+                    fmt_thousands(winner.prize),
+                    winner.tickets
+                ));
+            }
+        }
+        if last.boost > 0 {
+            lines.push("🪙 国庫からの放出で賞金が上乗せされました".to_string());
+        }
+        embed = embed.field(
+            format!("前回（第{}回）の結果", last.round_id),
+            lines.join("\n"),
+            false,
+        );
+    }
+    embed
+}
+
+pub fn lottery_components() -> Vec<CreateActionRow> {
+    vec![CreateActionRow::Buttons(vec![
+        CreateButton::new("lottery:refresh")
+            .label("更新")
+            .style(ButtonStyle::Secondary),
+        CreateButton::new("lottery:buy")
+            .label("宝くじを買う")
+            .style(ButtonStyle::Success),
+    ])]
+}
+
+/// 宝くじパネルを進行する（Python 版 LotteryView + BuyLotteryView）。
+pub async fn drive_lottery_panel(
+    ctx: &Context<'_>,
+    data: &Data,
+    message: Message,
+    owner: u64,
+) -> Result<(), Error> {
+    let http = ctx.serenity_context();
+    let shard = ctx.serenity_context().shard.clone();
+    let channel_id = message.channel_id;
+    loop {
+        let Some(interaction) =
+            wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
+        else {
+            disable_components(http, &message).await;
+            return Ok(());
+        };
+        match interaction.data.custom_id.as_str() {
+            "lottery:refresh" => {
+                interaction
+                    .create_response(
+                        http,
+                        CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
+                    )
+                    .await?;
+                settle_lottery(data);
+                let _ = channel_id
+                    .edit_message(
+                        http,
+                        message.id,
+                        serenity::EditMessage::new()
+                            .embed(lottery_embed(data, owner))
+                            .components(lottery_components()),
+                    )
+                    .await;
+            }
+            "lottery:buy" => {
+                interaction
+                    .create_response(
+                        http,
+                        CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
+                    )
+                    .await?;
+                settle_lottery(data);
+                let allowance = {
+                    let mut lottery = data.lottery.lock().unwrap();
+                    lottery
+                        .state
+                        .remaining_allowance(&owner.to_string(), now_secs())
+                };
+                if allowance <= 0 {
+                    let _ = interaction
+                        .create_followup(
+                            http,
+                            serenity::CreateInteractionResponseFollowup::new()
+                                .content(circulation_action_failed(&format!(
+                                    "チケットは1人{MAX_TICKETS_PER_USER}枚までです。"
+                                )))
+                                .ephemeral(true),
+                        )
+                        .await;
+                    continue;
+                }
+                let Ok(buy_message) = channel_id
+                    .send_message(
+                        http,
+                        serenity::CreateMessage::new()
+                            .embed(
+                                CreateEmbed::new()
+                                    .title("宝くじを買う")
+                                    .colour(MINING_COLOR),
+                            )
+                            .components(buy_components(allowance)),
+                    )
+                    .await
+                else {
+                    continue;
+                };
+                drive_buy_panel(ctx, data, buy_message, owner).await?;
+                let _ = channel_id
+                    .edit_message(
+                        http,
+                        message.id,
+                        serenity::EditMessage::new()
+                            .embed(lottery_embed(data, owner))
+                            .components(lottery_components()),
+                    )
+                    .await;
+            }
+            _ => {}
+        }
+    }
+}
+
+/// 購入パネル（枚数セレクト）を進行する。
+async fn drive_buy_panel(
+    ctx: &Context<'_>,
+    data: &Data,
+    message: Message,
+    owner: u64,
+) -> Result<(), Error> {
+    let http = ctx.serenity_context();
+    let shard = ctx.serenity_context().shard.clone();
+    loop {
+        let Some(interaction) =
+            wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
+        else {
+            disable_components(http, &message).await;
+            return Ok(());
+        };
+        if interaction.data.custom_id != "lottery:count" {
+            continue;
+        }
+        let count = match &interaction.data.kind {
+            serenity::ComponentInteractionDataKind::StringSelect { values } => values
+                .first()
+                .and_then(|value| value.parse::<i64>().ok())
+                .unwrap_or(0),
+            _ => 0,
+        };
+        interaction
+            .create_response(
+                http,
+                CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
+            )
+            .await?;
+        let text = execute_lottery_buy(data, owner, count);
+        followup_text(http, &interaction, &text).await?;
+        let allowance = {
+            let mut lottery = data.lottery.lock().unwrap();
+            lottery
+                .state
+                .remaining_allowance(&owner.to_string(), now_secs())
+        };
+        if allowance <= 0 {
+            disable_components(http, &message).await;
+            return Ok(());
+        }
+        let _ = message
+            .channel_id
+            .edit_message(
+                http,
+                message.id,
+                serenity::EditMessage::new().components(buy_components(allowance)),
+            )
+            .await;
+    }
+}
+
+/// /general・マネーパネルから宝くじ購入だけを直接開く入口。
+pub async fn open_buy_panel(
+    ctx: &Context<'_>,
+    data: &Data,
+    interaction: &serenity::ComponentInteraction,
+    owner: u64,
+) -> Result<(), Error> {
+    let http = ctx.serenity_context();
+    settle_lottery(data);
+    let allowance = {
+        let mut lottery = data.lottery.lock().unwrap();
+        lottery
+            .state
+            .remaining_allowance(&owner.to_string(), now_secs())
+    };
+    if allowance <= 0 {
+        respond_ephemeral(
+            http,
+            interaction,
+            &circulation_action_failed(&format!("チケットは1人{MAX_TICKETS_PER_USER}枚までです。")),
+        )
+        .await?;
+        return Ok(());
+    }
+    interaction
+        .create_response(
+            http,
+            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
+        )
+        .await?;
+    let buy_message = ctx
+        .channel_id()
+        .send_message(
+            http,
+            serenity::CreateMessage::new()
+                .embed(
+                    CreateEmbed::new()
+                        .title("宝くじを買う")
+                        .colour(MINING_COLOR),
+                )
+                .components(buy_components(allowance)),
+        )
+        .await?;
+    drive_buy_panel(ctx, data, buy_message, owner).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn buy_counts_matches_python_union() {
+        assert_eq!(buy_counts(0), Vec::<i64>::new());
+        assert_eq!(buy_counts(1), vec![1]);
+        assert_eq!(buy_counts(4), vec![1, 2, 3, 4]);
+        assert_eq!(buy_counts(7), vec![1, 2, 3, 5, 7]);
+        assert_eq!(buy_counts(10), vec![1, 2, 3, 5, 10]);
+    }
+
+    #[test]
+    fn lottery_state_roundtrip() {
+        let path =
+            std::env::temp_dir().join(format!("agobot-lottery-test-{}.json", std::process::id()));
+        let _ = std::fs::remove_file(&path);
+        let mut feature = LotteryFeature::load_from(path.clone(), StdRng::seed_from_u64(3));
+        feature.state.add_tickets("42", 3, 1_700_000_000).unwrap();
+        feature.sync();
+        let reloaded = LotteryFeature::load_from(path.clone(), StdRng::seed_from_u64(3));
+        let round = reloaded.state.round.as_ref().unwrap();
+        assert_eq!(round.tickets["42"], 3);
+        assert_eq!(round.pool, 3 * TICKET_PRICE);
+        let _ = std::fs::remove_file(&path);
+    }
+}

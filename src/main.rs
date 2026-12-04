@@ -81,6 +81,10 @@ async fn event_handler(
                 // 人狼の発言制限・議長の合図（バッチ AT）。
                 let _ =
                     agobot::features::game::jinrou::handle_message(ctx, new_message, data).await;
+                // NG ワードの脱落判定・TRPG の宣言収集（バッチ BE）。
+                let _ =
+                    agobot::features::game::ngword::handle_message(ctx, new_message, data).await;
+                let _ = agobot::features::game::trpg::handle_message(ctx, new_message, data).await;
                 // EXP: ギルド内メッセージでチャット EXP を付与する（バッチ AU）。
                 let _ =
                     agobot::features::general::exp::handle_message(ctx, new_message, data).await;
@@ -94,6 +98,9 @@ async fn event_handler(
             // 判定は各機能側で行うため、上の Bot 除外ブロックの外で呼ぶ
             // （Python 版 ServerAssistCog の on_message 相当）。
             if new_message.guild_id.is_some() {
+                // RTA 系（bump 検知はサービス Bot の投稿が対象、ぬるぽは
+                // 非 Bot のみ内部で判定。バッチ BE）。
+                agobot::features::game::rta::handle_message(ctx, new_message, data).await;
                 let _ =
                     agobot::features::support::autoreact::handle_message(ctx, data, new_message)
                         .await;
@@ -147,12 +154,38 @@ async fn event_handler(
                         // MIQ の永続コンポーネント（出力操作・設定パネル）。
                         agobot::features::general::miq::handle_component(ctx, data, component)
                             .await;
+                    } else if component.data.custom_id.starts_with("giveaway:") {
+                        // 抽選の永続ボタン（参加・管理、バッチ BE）。
+                        let _ = agobot::features::game::giveaway::handle_component(
+                            ctx, data, component,
+                        )
+                        .await;
+                    } else if component.data.custom_id == "bingo:check" {
+                        let _ =
+                            agobot::features::game::bingo::handle_component(ctx, data, component)
+                                .await;
+                    } else if component.data.custom_id == "ngword:peek" {
+                        let _ =
+                            agobot::features::game::ngword::handle_component(ctx, data, component)
+                                .await;
+                    } else if component.data.custom_id.starts_with("trpg:") {
+                        // TRPG の GM パネル（永続ボタン、バッチ BE）。
+                        agobot::features::game::trpg::handle_component(ctx, data, component).await;
+                    } else if component.data.custom_id.starts_with("zeta:") {
+                        // ZetaModoki の永続ボタン（返信・再試行・削除、バッチ BE）。
+                        let _ =
+                            agobot::features::game::zeta::handle_component(ctx, data, component)
+                                .await;
                     } else {
                         support::handle_component(ctx, data, component).await;
                     }
                 }
                 serenity::Interaction::Modal(modal) => {
-                    support::handle_modal(ctx, data, modal).await;
+                    if modal.data.custom_id.starts_with("zeta:") {
+                        let _ = agobot::features::game::zeta::handle_modal(ctx, data, modal).await;
+                    } else {
+                        support::handle_modal(ctx, data, modal).await;
+                    }
                 }
                 _ => {}
             }
@@ -186,6 +219,13 @@ async fn event_handler(
                 agobot::features::support::welcome::handle_member_join(ctx, data, new_member).await;
             agobot::features::support::autorole::handle_member_join(ctx, data, new_member).await;
             agobot::features::support::stickyroles::handle_member_join(ctx, data, new_member).await;
+            // 即抜け RTA の参加時刻記録（バッチ BE）。
+            agobot::features::game::rta::on_member_join(
+                data,
+                new_member.guild_id.get(),
+                new_member.user.id.get(),
+                new_member.user.bot,
+            );
         }
         serenity::FullEvent::GuildMemberRemoval {
             guild_id,
@@ -206,6 +246,20 @@ async fn event_handler(
                 *guild_id,
                 user,
                 member_data_if_available.as_ref(),
+            )
+            .await;
+            // 即抜け RTA の計測・告知（バッチ BE）。
+            let display_name = member_data_if_available
+                .as_ref()
+                .and_then(|member| member.nick.clone())
+                .unwrap_or_else(|| user.name.clone());
+            agobot::features::game::rta::on_member_leave(
+                ctx,
+                data,
+                guild_id.get(),
+                user.id.get(),
+                user.bot,
+                &display_name,
             )
             .await;
         }
@@ -252,6 +306,9 @@ async fn main() -> Result<(), Error> {
                 let data = Data::new();
                 // 再起動で止まっていた対局の復旧（元: game_restore）。
                 agobot::features::game::hub::restore_on_startup(ctx, &data).await;
+                // 抽選の再スケジュールと TRPG セッション復旧（バッチ BE）。
+                agobot::features::game::giveaway::resume(ctx.clone(), &data);
+                agobot::features::game::trpg::restore_sessions(ctx, &data).await;
                 // 経済系の定期処理（バッチ AU）: 市場の価格 tick と
                 // EXP の VC tick（Python 版の tasks.loop 相当）。
                 agobot::features::general::market::spawn_tick(data.market.clone());

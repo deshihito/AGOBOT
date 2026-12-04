@@ -1014,6 +1014,7 @@ fn is_wired(game_id: &str) -> bool {
     matches!(
         game_id,
         "babanuki"
+            | "bingo"
             | "codenames"
             | "connect4"
             | "daifugo"
@@ -1035,12 +1036,14 @@ fn is_wired(game_id: &str) -> bool {
             | "majority"
             | "mendou"
             | "minesweeper"
+            | "ngword"
             | "onenight"
             | "othello"
             | "quiz"
             | "shinkei"
             | "sudoku"
             | "thirtyone"
+            | "trpg"
             | "twochoice"
             | "uno"
             | "wordwolf"
@@ -1057,6 +1060,7 @@ async fn dispatch_start(
     let difficulty = options.board_difficulty;
     match game_id {
         "babanuki" => super::babanuki::start_from_hub(ctx).await,
+        "bingo" => super::bingo::start_from_hub(ctx).await,
         "codenames" => super::codenames::start_from_hub(ctx).await,
         "connect4" => super::connect4::start_from_hub(ctx, cpu, difficulty).await,
         "daifugo" => super::daifugo::start_from_hub(ctx).await,
@@ -1077,12 +1081,14 @@ async fn dispatch_start(
         "majority" => super::majority::start_from_hub(ctx).await,
         "mendou" => super::mendou::start_from_hub(ctx).await,
         "minesweeper" => super::minesweeper::start_from_hub(ctx).await,
+        "ngword" => super::ngword::start_from_hub(ctx, options.ng_minutes, &options.ng_mode).await,
         "onenight" => super::onenight::start_from_hub(ctx).await,
         "othello" => super::othello::start_from_hub(ctx, cpu, difficulty).await,
         "quiz" => super::quiz::start_from_hub(ctx).await,
         "shinkei" => super::shinkei::start_from_hub(ctx).await,
         "sudoku" => super::sudoku::start_from_hub(ctx).await,
         "thirtyone" => super::thirtyone::start_from_hub(ctx).await,
+        "trpg" => super::trpg::start_from_hub(ctx).await,
         "twochoice" => super::twochoice::start_from_hub(ctx).await,
         "uno" => super::uno::start_from_hub(ctx).await,
         "wordwolf" => super::wordwolf::start_from_hub(ctx).await,
