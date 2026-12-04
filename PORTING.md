@@ -27,7 +27,7 @@
 | 🔶 | general/miq | 4,664 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、大規模(4664行)、View多(40) |
 | ✅ | game/jinrou | 3,796 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、大規模(3796行)、View多(84) |
 | ✅ | game/gambling | 3,177 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、大規模(3177行)、View多(80) |
-| 🔶 | general/ai | 3,090 | AIプロバイダ連携、スクレイピング/HTML解析、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、大規模(3090行) |
+| ✅ | general/ai | 3,090 | AIプロバイダ連携、スクレイピング/HTML解析、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、大規模(3090行) |
 
 ## Tier B（10件）
 
@@ -108,7 +108,7 @@
 | 🔶 | support/legacy | 127 | 音声/Opus/FFmpeg連携 |
 | ✅ | game/dice | 86 | AIプロバイダ連携、ランダム/ゲームロジック |
 | 🔶 | general/d1_test | 69 | 外部API/フィード、外部プロセス起動 |
-| 🔶 | general/mood | 60 | AIプロバイダ連携 |
+| ✅ | general/mood | 60 | AIプロバイダ連携 |
 | 🔶 | vc/voice_entry | 42 | 外部API/フィード、外部プロセス起動 |
 
 ## Tier D（96件）
@@ -169,7 +169,7 @@
 | 🔶 | general/quick | 259 |  |
 | 🔶 | support/levelup | 256 |  |
 | 🔶 | support/status_updater | 253 |  |
-| 🔶 | general/judgement | 249 | ランダム/ゲームロジック |
+| ✅ | general/judgement | 249 | ランダム/ゲームロジック |
 | 🔶 | support/binjou | 244 | 、View多(20) |
 | 🔶 | support/errorhandler | 236 |  |
 | 🔶 | support/ngword | 229 | ランダム/ゲームロジック |
