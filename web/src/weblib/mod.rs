@@ -5,6 +5,7 @@
 //! 経由して使う。モジュール名は原本ファイル名に対応させる
 //! （site.ts → site、games-catalog.ts → games_catalog など）。
 
+pub mod ads_core;
 pub mod bgcut;
 pub mod bgcut_core;
 pub mod bgcut_token;

@@ -24,6 +24,15 @@ pub fn ok_json(value: Value) -> Response {
     response
 }
 
+/// ステータス指定の成功レスポンス（JSON ＋ no-store）。
+pub fn json_with_status(status: StatusCode, value: Value) -> Response {
+    let mut response = (status, Json(value)).into_response();
+    response
+        .headers_mut()
+        .insert(header::CACHE_CONTROL, NO_STORE);
+    response
+}
+
 /// エラーレスポンス。原本の `{ error: message }` 形式。
 pub fn error_json(status: StatusCode, message: &str) -> Response {
     let mut response = (status, Json(json!({ "error": message }))).into_response();

@@ -17,6 +17,7 @@
 pub mod api;
 pub mod auth;
 pub mod config;
+pub mod dashboard;
 pub mod db;
 pub mod weblib;
 
@@ -36,6 +37,8 @@ pub struct AppState {
     pub config: Config,
     /// BOT 自前 API クライアント（env 未設定なら None）。
     pub bot_api: Option<BotApiClient>,
+    /// ダッシュボード文脈サービス（ギルド一覧キャッシュを持つ）。
+    pub dashboard: dashboard::DashboardService,
 }
 
 const NOT_FOUND_HTML: &str = "<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">\
@@ -45,7 +48,11 @@ const NOT_FOUND_HTML: &str = "<!doctype html><html lang=\"ja\"><head><meta chars
 /// テストからも起動できるよう、Router の構築を main から分離する。
 pub fn app(config: Config) -> Router {
     let bot_api = BotApiClient::from_config(&config);
-    let state = Arc::new(AppState { config, bot_api });
+    let state = Arc::new(AppState {
+        config,
+        bot_api,
+        dashboard: dashboard::DashboardService::default(),
+    });
     let static_dir = state.config.static_dir.clone();
     Router::new()
         .nest("/api", api::api_router())

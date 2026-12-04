@@ -2,21 +2,26 @@
 //!
 //! 原本: deshihito/BOT web/app/api/ 配下の route.ts 群（91本）。
 //! 実装済み: health、build-status、auth/*（Discord OAuth 開始/コールバック・
-//! me・logout）、bgcut/result。残りは各グループの移植バッチがこの Router へ
-//! 足していく。未移植パスは JSON の 404 を返す（原本 Next の 404 HTML とは
-//! 意図的に変えている: API の受け口のため）。
+//! me・logout）、bgcut/result、dashboard/guilds/{guildId}、dashboard/ads 系
+//! （ads 一覧/申請/編集、admin/ads 審査）。残りは各グループの移植バッチが
+//! この Router へ足していく。未移植パスは JSON の 404 を返す（原本 Next の
+//! 404 HTML とは意図的に変えている: API の受け口のため）。
 
+pub mod ads_routes;
 pub mod auth_routes;
 pub mod bgcut_result;
 pub mod build_status;
+pub mod dashboard_routes;
 pub mod request;
 pub mod respond;
+#[cfg(test)]
+pub mod test_support;
 
 use std::sync::Arc;
 
 use axum::extract::State;
 use axum::response::Response;
-use axum::routing::{get, post};
+use axum::routing::{get, patch, post};
 use axum::Router;
 use serde_json::json;
 
@@ -44,5 +49,16 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .route("/auth/me", get(auth_routes::auth_me))
         .route("/auth/logout", post(auth_routes::auth_logout))
         .route("/bgcut/result", post(bgcut_result::post_bgcut_result))
+        .route(
+            "/dashboard/guilds/{guildId}",
+            get(dashboard_routes::get_guild_settings).put(dashboard_routes::put_guild_settings),
+        )
+        .route(
+            "/dashboard/ads",
+            get(ads_routes::get_ads).post(ads_routes::post_ads),
+        )
+        .route("/dashboard/ads/{id}", patch(ads_routes::patch_ad))
+        .route("/dashboard/admin/ads", get(ads_routes::get_admin_ads))
+        .route("/dashboard/admin/ads/{id}", post(ads_routes::post_admin_ad))
         .fallback(|| async { respond::api_not_found() })
 }

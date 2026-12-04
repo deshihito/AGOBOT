@@ -30,6 +30,9 @@ pub struct Config {
     pub discord_redirect_uri: Option<String>,
     /// セッション署名鍵の上書き（原本: DISCORD_SESSION_SECRET）。
     pub discord_session_secret: Option<String>,
+    /// 広告審査オーナーの Discord ID（原本: OWNER_DISCORD_ID、lib/ads.ts）。
+    /// 数字のみのときだけ有効として扱うのは利用側（owner_discord_id）。
+    pub owner_discord_id: Option<String>,
 }
 
 impl Default for Config {
@@ -45,6 +48,7 @@ impl Default for Config {
             discord_client_secret: None,
             discord_redirect_uri: None,
             discord_session_secret: None,
+            owner_discord_id: None,
         }
     }
 }
@@ -120,6 +124,9 @@ impl Config {
                 }
                 "DISCORD_SESSION_SECRET" if !value.is_empty() => {
                     config.discord_session_secret = Some(value.to_string());
+                }
+                "OWNER_DISCORD_ID" if !value.is_empty() => {
+                    config.owner_discord_id = Some(value.to_string());
                 }
                 _ => {}
             }

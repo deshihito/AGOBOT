@@ -11,6 +11,7 @@ use crate::db::bot_api::BotApiClient;
 pub const WEB_SESSIONS_NAMESPACE: &str = "web_sessions";
 pub const GUILD_SETTINGS_NAMESPACE: &str = "guild_settings";
 pub const GUILD_REGISTRY_NAMESPACE: &str = "guild_registry";
+pub const PARTNER_ADS_NAMESPACE: &str = "partner_ads";
 
 const SESSION_TTL_MS: i64 = 60 * 60 * 24 * 7 * 1000;
 
