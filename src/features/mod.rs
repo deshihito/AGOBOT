@@ -26,8 +26,9 @@ pub struct Data {
     pub omikuji_cooldowns: Mutex<CooldownTracker>,
     /// 価値観ゲージを開催中のチャンネル ID（元: Gauge.channels のキー）。
     pub gauge_active_channels: Mutex<HashSet<u64>>,
-    /// 配線層の残高ストア（元: WalletCog / users テーブル。実 DB は TODO）。
-    pub wallet: Arc<crate::features::game::wallet::LocalWallet>,
+    /// 配線層の残高ストア（元: WalletCog / users テーブル）。
+    /// env で BOT 自前 API が設定されていれば遠隔、無ければローカル台帳。
+    pub wallet: Arc<crate::features::game::wallet::Wallet>,
     /// ゲーム記録の集計ストア（元: core/game/hub/game_records.py）。
     /// TODO: 保存（to_json 未移植）のため現状はメモリ上のみ。再起動で消える。
     pub game_records: Mutex<GameRecordsStore>,
@@ -178,7 +179,7 @@ impl Data {
             started_at: Instant::now(),
             omikuji_cooldowns: Mutex::new(CooldownTracker::new()),
             gauge_active_channels: Mutex::new(HashSet::new()),
-            wallet: Arc::new(crate::features::game::wallet::LocalWallet::load_default()),
+            wallet: Arc::new(crate::features::game::wallet::Wallet::load_default()),
             game_records: Mutex::new(GameRecordsStore::new()),
             party_ranking: Mutex::new({
                 // Python 版は各 Cog の import 時に register される。
