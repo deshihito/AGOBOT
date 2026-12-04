@@ -33,7 +33,7 @@
 
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
-| 🔶 | general/circulation | 3,698 | DB/ファイル永続化、ランダム/ゲームロジック、大規模(3698行)、View多(26) |
+| ✅ | general/circulation | 3,698 | DB/ファイル永続化、ランダム/ゲームロジック、大規模(3698行)、View多(26) |
 | ✅ | general/exp | 1,783 | DB/ファイル永続化、画像描画(Pillow)、大規模(1783行) |
 | ✅ | game/trpg | 1,420 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、外部API/フィード、View多(51) |
 | 🔶 | support/sns | 1,419 | AIプロバイダ連携、外部API/フィード、View多(47) |
@@ -55,7 +55,7 @@
 | ✅ | game/uno | 1,339 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | ✅ | game/shogi | 1,301 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | general/market | 1,277 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
-| 🔶 | general/money_panel | 1,174 | DB/ファイル永続化、ランダム/ゲームロジック |
+| ✅ | general/money_panel | 1,174 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
 | 🔶 | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | help/help | 1,116 | 、View多(37) |
@@ -85,7 +85,7 @@
 | ✅ | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
-| 🔶 | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
+| ✅ | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
 | ✅ | game/minesweeper | 363 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/ruins | 355 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/nonogram | 322 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -144,7 +144,7 @@
 | ✅ | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
 | ✅ | game/codenames | 412 | ランダム/ゲームロジック |
 | 🔶 | general/bg_cutout | 397 | DB/ファイル永続化 |
-| 🔶 | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
+| ✅ | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | game/wordle | 390 | ランダム/ゲームロジック |
 | ✅ | game/liardice | 385 | ランダム/ゲームロジック |
 | ✅ | game/onenight | 382 | ランダム/ゲームロジック |
@@ -153,7 +153,7 @@
 | ✅ | game/quiz | 367 | ランダム/ゲームロジック |
 | ✅ | game/justone | 353 | ランダム/ゲームロジック |
 | ✅ | game/wordwolf | 352 | ランダム/ゲームロジック |
-| 🔶 | general/panel | 342 |  |
+| ✅ | general/panel | 342 |  |
 | ✅ | game/insider | 331 | ランダム/ゲームロジック |
 | 🔶 | support/muted | 322 | DB/ファイル永続化 |
 | 🔶 | support/daily_report | 307 | DB/ファイル永続化 |
