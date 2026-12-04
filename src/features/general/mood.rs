@@ -4,15 +4,14 @@
 //! Python 版はプレフィックスコマンド `!mood`。そのチャンネルの過去21日・
 //! 最大1000件の発言を集め、Groq（llama-3.3-70b-versatile）に要約させる。
 //!
-//! TODO(未移植への依存): Groq API 呼び出しには汎用 HTTP クライアントが
-//! 必要だが、依存追加はしない方針のため `analyze` は未実装（None）。
-//! その場合は Python 版の例外時と同じ ERROR_MESSAGE を返す。
-//! 履歴収集・対象抽出・プロンプト構築・分割送信は配線済みで、
-//! `analyze` を実装すればそのまま動く。
+//! Groq 呼び出しはバッチ AY で `shared/http` 基盤の上に接続済み
+//! （groq SDK の Chat Completions を HTTP で直接呼ぶ）。失敗時は
+//! Python 版の例外時と同じ ERROR_MESSAGE を返す。
 
 use poise::serenity_prelude as serenity;
 use serenity::{GetMessages, MessageId};
 
+use crate::features::general::ai_client::AiClients;
 use crate::features::{Context, Error};
 use crate::logic::general::mood::{
     build_prompt, chunk_response, collect_targets, ERROR_MESSAGE, HISTORY_DAYS, HISTORY_LIMIT,
@@ -38,9 +37,9 @@ fn message_id_days_ago(days: u32) -> MessageId {
 }
 
 /// 分析本体（Python 版の Groq chat.completions.create）。
-/// TODO: HTTP クライアント依存の追加待ち。現状は常に None（= エラー扱い）。
-async fn analyze(_prompt: &str) -> Option<String> {
-    None
+/// キー未設定・通信失敗・応答不正は None（= エラー扱い）。
+async fn analyze(clients: &AiClients, prompt: &str) -> Option<String> {
+    clients.groq_chat(prompt).await
 }
 
 /// チャンネルの発言履歴を新しい順に最大 HISTORY_LIMIT 件まで集める。
@@ -89,7 +88,7 @@ pub async fn mood(ctx: Context<'_>) -> Result<(), Error> {
     }
 
     let prompt = build_prompt(&targets);
-    match analyze(&prompt).await {
+    match analyze(&ctx.data().ai.clients, &prompt).await {
         Some(text) => {
             for chunk in chunk_response(&text) {
                 ctx.say(chunk).await?;

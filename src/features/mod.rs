@@ -116,6 +116,8 @@ pub struct Data {
     pub money: Mutex<crate::features::general::money_panel::ClaimStores>,
     /// EXP ストア（元: exp の共有データ、バッチ AU）。VC tick タスクと共有するため Arc。
     pub exp: Arc<Mutex<crate::features::general::exp::ExpFeature>>,
+    /// AI 配線（!ai / judgement / mood の実行層・設定ストア、バッチ AY）。
+    pub ai: crate::features::general::ai::AiFeature,
 }
 
 impl Default for Data {
@@ -208,6 +210,7 @@ impl Data {
             exp: Arc::new(Mutex::new(
                 crate::features::general::exp::ExpFeature::load_default(),
             )),
+            ai: crate::features::general::ai::AiFeature::load_default(),
         }
     }
 

@@ -1,6 +1,9 @@
 //! general カテゴリの Discord 配線。
 //! 元: core/general/ 配下の各 Cog。ロジックは src/logic/general/ を使う。
 
+#[allow(unreachable_code)]
+pub mod ai;
+pub mod ai_client;
 pub mod circulation;
 pub mod econ;
 pub mod exp;
@@ -23,6 +26,7 @@ use crate::features::{Data, Error};
 /// general カテゴリの poise コマンド一覧（main.rs の登録用）。
 pub fn commands() -> Vec<poise::Command<Data, Error>> {
     vec![
+        ai::ai_command(),
         omikuji::omikuji(),
         ggrks::ggrks(),
         judgement::judgement(),

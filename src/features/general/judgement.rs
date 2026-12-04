@@ -7,20 +7,27 @@
 //! テキストチャンネルから対象の発言を収集（最大500件）→ 30件サンプル →
 //! 分類 → 平均スコアを Embed で返す。
 //!
-//! TODO(未移植への依存): 分類エンジン（Needle、外部ライブラリ）は未移植。
-//! そのため現状は Python 版の NEEDLE_AVAILABLE=False と同じく
-//! 「判定エンジンが読み込まれていないため、この機能は現在利用できません。」
-//! を返して終わる。エンジンが使えるようになったら `rate_messages` を
-//! 実装するだけで、収集・集計・Embed 構築はそのまま動く。
+//! 分類エンジンについて: Python 版の Needle は HTTP サービスではなく
+//! ローカルライブラリ（`needle.extract`、重み needle3.cact をローカル
+//! 実行）で、接続先 URL は存在しない。Rust からは直接呼べないため、
+//! バッチ AY で「Needle 相当の分類」を HTTP（OpenAI 互換 Chat
+//! Completions）経由の LLM 分類に接続した。スキーマ（rate_message の
+//! doc / level 説明文と enum の5段階）は原本どおりプロンプト化し、
+//! 応答 JSON の level をスコア化する。エンジンが使えない（ルーター
+//! 未設定かつ DeepAI Code キー無し）場合は Python 版の
+//! NEEDLE_AVAILABLE=False と同じ利用不可メッセージを返す。
 
 use poise::serenity_prelude as serenity;
 use rand::seq::SliceRandom;
 use serenity::{CreateEmbed, GetMessages, Permissions};
 
+use crate::features::general::ai_client::{real_env, AiClients, AiFailure};
 use crate::features::{Context, Error};
+use crate::logic::general::ai::{cog as ai_cog, deepai_code, provider_router, Json};
 use crate::logic::general::judgement::{
-    average_score, clean_message, gradient_color, judge_type, sample_count, status_label,
-    JudgeType, HISTORY_PER_CHANNEL, MAX_MESSAGES,
+    average_score, clean_message, gradient_color, judge_type, level_score,
+    rating_level_description, rating_tool_doc, sample_count, status_label, JudgeType,
+    HISTORY_PER_CHANNEL, MAX_MESSAGES,
 };
 
 /// 判定項目の選択肢（ロジック側 JUDGE_TYPES のキーと対応）。
@@ -57,18 +64,94 @@ impl JudgeKind {
     }
 }
 
-/// 分類エンジンが利用可能か（Python 版 `NEEDLE_AVAILABLE`）。
-/// TODO: Needle エンジン未移植のため常に false。
+/// 分類エンジンが利用可能か（Python 版 `NEEDLE_AVAILABLE` 相当）。
+/// HTTP 分類の経路（自動ルーター、または DeepAI Code）が1つでも
+/// 設定されていれば利用可能とする。
 fn engine_available() -> bool {
-    false
+    provider_router::enabled(&real_env) || !deepai_code::api_key(&real_env).is_empty()
+}
+
+/// 分類呼び出しの直列化ロック（Python 版 JudgeCog._lock 相当。
+/// Needle のエンジンが同時実行を想定しないためのもの）。
+fn rate_lock() -> &'static tokio::sync::Mutex<()> {
+    static LOCK: std::sync::OnceLock<tokio::sync::Mutex<()>> = std::sync::OnceLock::new();
+    LOCK.get_or_init(|| tokio::sync::Mutex::new(()))
+}
+
+/// 応答テキストから分類レベルを取り出す。JSON の level を優先し、
+/// 読めなければレベル名の出現で救済する。無ければ None（= 何も
+/// マッチしなかった発言として除外、Python 版 needle の None 相当）。
+pub fn parse_level(text: &str) -> Option<&'static str> {
+    if let Some(object) = ai_cog::first_json_object(text) {
+        if let Some(Json::Str(level)) = object.get("level") {
+            if let Some(found) = crate::logic::general::judgement::LEVELS
+                .iter()
+                .find(|candidate| **candidate == level.trim())
+            {
+                return Some(found);
+            }
+        }
+    }
+    // "low" / "high" が very_low / very_high の部分文字列になるため長い方から探す
+    for candidate in ["very_high", "very_low", "medium", "high", "low"] {
+        if text.contains(candidate) {
+            return crate::logic::general::judgement::LEVELS
+                .iter()
+                .find(|level| **level == candidate)
+                .copied();
+        }
+    }
+    None
+}
+
+/// 1件の発言を HTTP 経由で分類する（Needle 相当）。
+/// 経路は自動ルーター優先、無ければ DeepAI Code の既定モデル。
+async fn classify_one(clients: &AiClients, info: &JudgeType, message: &str) -> Option<f64> {
+    let system = format!(
+        "{}\n{}\n出力は次の形式のJSONのみ（説明文やコードフェンスは付けない）: {{\"level\": \"very_low|low|medium|high|very_high\"}}",
+        rating_tool_doc(info),
+        rating_level_description(info)
+    );
+    let messages = vec![
+        crate::logic::general::ai::obj(vec![
+            ("role", Json::Str("system".to_string())),
+            ("content", Json::Str(system)),
+        ]),
+        crate::logic::general::ai::obj(vec![
+            ("role", Json::Str("user".to_string())),
+            ("content", Json::Str(message.to_string())),
+        ]),
+    ];
+    let text = if provider_router::enabled(&real_env) {
+        clients
+            .router_chat(&messages, 64)
+            .await
+            .map(|answer| answer.text)
+    } else {
+        clients
+            .deepai_chat(
+                &deepai_code::default_prefixed_model(&real_env),
+                &messages,
+                None,
+            )
+            .await
+    };
+    match text {
+        Ok(text) => parse_level(&text).and_then(level_score),
+        Err(AiFailure::Failed) | Err(_) => None,
+    }
 }
 
 /// メッセージ列を分類して 0-100 のスコア列を返す（Python 版 `_rate_messages`）。
 /// None は「何もマッチしなかった」発言で、埋めずに除外するのが Python 版の仕様。
-/// TODO: Needle エンジン未移植。現状は engine_available() が false のため
-/// この関数は呼ばれない。
-fn rate_messages(_info: &JudgeType, _messages: &[String]) -> Vec<f64> {
-    Vec::new()
+async fn rate_messages(clients: &AiClients, info: &JudgeType, messages: &[String]) -> Vec<f64> {
+    let mut scores = Vec::new();
+    for message in messages {
+        if let Some(score) = classify_one(clients, info, message).await {
+            scores.push(score);
+        }
+    }
+    scores
 }
 
 /// 結果 Embed の中身。Python 版 judge の Embed 構築部分に対応し、
@@ -169,7 +252,7 @@ async fn collect_messages(
     Ok(collected)
 }
 
-/// メンバーの発言傾向を判定します（現在は判定エンジン未移植のため利用不可）
+/// メンバーの発言傾向を判定します
 #[poise::command(slash_command, rename = "judgement")]
 pub async fn judgement(
     ctx: Context<'_>,
@@ -210,7 +293,10 @@ pub async fn judgement(
         pool
     };
 
-    let scores = rate_messages(info, &samples);
+    let scores = {
+        let _guard = rate_lock().lock().await;
+        rate_messages(&ctx.data().ai.clients, info, &samples).await
+    };
     let Some(score) = average_score(&scores) else {
         ctx.say(format!(
             "<@{}> 氏の発言から判定できるメッセージがありませんでした。",
@@ -250,6 +336,16 @@ mod tests {
         ] {
             assert!(judge_type(kind.key()).is_some());
         }
+    }
+
+    #[test]
+    fn parse_level_from_json_and_text() {
+        assert_eq!(parse_level(r#"{"level": "high"}"#), Some("high"));
+        assert_eq!(parse_level(r#"{"level": "very_low"}"#), Some("very_low"));
+        assert_eq!(parse_level("判定は medium です"), Some("medium"));
+        assert_eq!(parse_level("very_high に該当"), Some("very_high"));
+        assert_eq!(parse_level("分かりません"), None);
+        assert_eq!(parse_level(r#"{"level": "unknown"}"#), None);
     }
 
     #[test]
