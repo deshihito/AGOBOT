@@ -146,6 +146,22 @@ pub struct Data {
         Mutex<HashMap<u64, Arc<Mutex<crate::logic::game::trpg::session::TrpgSession>>>>,
     /// RTA 系ストア（bump RTA / ぬるぽ pending、バッチ BE）。
     pub rta: Mutex<crate::features::game::rta::RtaFeature>,
+    /// 天気の実行時状態（元: WeatherCog、バッチ BF）。タスクと共有するため Arc。
+    pub weather: Arc<Mutex<crate::features::general::weather::WeatherFeature>>,
+    /// ニュース通知の実行時状態（元: NewsCog、バッチ BF）。タスクと共有するため Arc。
+    pub news: Arc<Mutex<crate::features::general::news::NewsFeature>>,
+    /// 植物栽培ストア（元: GardenCog.store、バッチ BF）。
+    pub garden: Mutex<crate::features::general::garden::GardenFeature>,
+    /// ロールショップの期限ストア（元: RoleShopCog.store、バッチ BF）。
+    pub role_shop: Mutex<crate::features::general::role_shop::RoleShopFeature>,
+    /// fastHTML の実行時状態（元: FastHtmlCog、バッチ BF）。
+    pub fast_html: Mutex<crate::features::general::fast_html::FastHtmlFeature>,
+    /// 背景透過の実行時状態（元: BgCutoutCog、バッチ BF）。
+    pub bg_cutout: Mutex<crate::features::general::bg_cutout::BgCutoutFeature>,
+    /// meme の実行時状態（元: MemeCog、バッチ BF）。
+    pub meme: Mutex<crate::features::general::meme::MemeFeature>,
+    /// 生存確認（fujo）のストア（元: SeizonCog、バッチ BF）。タスクと共有するため Arc。
+    pub seizon: Arc<Mutex<crate::features::general::seizon::SeizonFeature>>,
 }
 
 impl Default for Data {
@@ -256,6 +272,22 @@ impl Data {
             trpg: Mutex::new(crate::features::game::trpg::TrpgFeature::load_default()),
             trpg_sessions: Mutex::new(HashMap::new()),
             rta: Mutex::new(crate::features::game::rta::RtaFeature::load_default()),
+            weather: Arc::new(Mutex::new(
+                crate::features::general::weather::WeatherFeature::load_default(),
+            )),
+            news: Arc::new(Mutex::new(
+                crate::features::general::news::NewsFeature::load_default(),
+            )),
+            garden: Mutex::new(crate::features::general::garden::GardenFeature::load_default()),
+            role_shop: Mutex::new(
+                crate::features::general::role_shop::RoleShopFeature::load_default(),
+            ),
+            fast_html: Mutex::new(crate::features::general::fast_html::FastHtmlFeature::new()),
+            bg_cutout: Mutex::new(crate::features::general::bg_cutout::BgCutoutFeature::new()),
+            meme: Mutex::new(crate::features::general::meme::MemeFeature::new()),
+            seizon: Arc::new(Mutex::new(
+                crate::features::general::seizon::SeizonFeature::load_default(),
+            )),
         }
     }
 

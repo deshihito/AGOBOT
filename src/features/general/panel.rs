@@ -3,8 +3,9 @@
 //!
 //! ジャンルセレクト＋アクションセレクト（25件ページング）の統合パネル。
 //! dispatch は原本の分岐順に倣い、各機能の既存パネル/実行関数へ接続する。
-//! 未配線の値（weather / garden / fujo_* / role_shop* / 翻訳・AI 既定設定 /
-//! ランキング系 / meme 系 / fast_html / bg_cutout 等）は
+//! weather / garden / fujo_* / role_shop* / translation_settings /
+//! server_ranking / shortcut_manage / meme 系 / fast_html / bg_cutout は
+//! バッチ BF で接続済み。未配線の値は
 //! 「この機能は現在利用できません。」を返す。ギャンブル系も入口が
 //! poise Context 前提のパネルとは別形態のため据え置き（/game で利用可能）。
 
@@ -19,7 +20,10 @@ use serenity::{
 };
 
 use super::econ::{disable_components, now_secs, wait_owner_action};
-use super::{ai, circulation, exp, items, market, miq, money_panel, omikuji, pay, workshop};
+use super::{
+    ai, bg_cutout, circulation, exp, fast_html, garden, items, market, meme, miq, money_panel,
+    omikuji, pay, role_shop, seizon, server_ranking, shortcuts, translation, weather, workshop,
+};
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::game::party::{modal_field, prompt_modal};
 use crate::features::game::{clan, gacha, hub, prison_block, rta, zeta};
@@ -696,6 +700,43 @@ async fn dispatch(
                 rta::BoardScope::Local,
             )
             .await;
+        }
+        // ---- バッチ BF で接続した各機能（入口側で応答する） ----
+        "weather" => {
+            weather::open_panel(ctx, data, interaction, owner).await?;
+        }
+        "garden" => {
+            garden::open_panel(ctx, data, interaction, owner).await?;
+        }
+        "role_shop" => {
+            role_shop::open_panel(ctx, data, interaction, owner).await?;
+        }
+        "role_shop_manage" => {
+            role_shop::open_manage_panel(ctx, data, interaction, owner).await?;
+        }
+        "fast_html" => {
+            fast_html::open_panel(ctx, data, interaction, owner).await?;
+        }
+        "bg_cutout" => {
+            bg_cutout::open_panel(ctx, data, interaction, owner).await?;
+        }
+        "meme_create" => {
+            meme::open_panel(ctx, data, interaction, owner).await?;
+        }
+        "meme_help" => {
+            meme::open_help_panel(ctx, data, interaction, owner).await?;
+        }
+        "translation_settings" => {
+            translation::open_panel(ctx, data, interaction, owner).await?;
+        }
+        "server_ranking" => {
+            server_ranking::open_panel(ctx, data, interaction, owner).await?;
+        }
+        "shortcut_manage" => {
+            shortcuts::open_panel(ctx, data, interaction, owner).await?;
+        }
+        v if v.starts_with("fujo_") => {
+            seizon::open_panel_for(ctx, data, interaction, owner, v).await?;
         }
         _ => {
             if let Some((slowest, scope)) = rta_preset(value) {

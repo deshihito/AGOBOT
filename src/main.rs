@@ -93,6 +93,20 @@ async fn event_handler(
                     agobot::features::general::miq::handle_message(ctx, new_message, data).await;
                 // TTS: 読み上げ対象チャンネルの発言を自動で読み上げる（バッチ AZ）。
                 agobot::features::vc::tts::handle_message(ctx, new_message, data).await;
+                // 自動翻訳・今北産業・コメントガチャ・ショートカット・
+                // 生存確認（fujo）の発言監視（バッチ BF）。
+                let _ =
+                    agobot::features::general::translation::handle_message(ctx, new_message, data)
+                        .await;
+                let _ = agobot::features::general::imakita::handle_message(ctx, new_message, data)
+                    .await;
+                let _ =
+                    agobot::features::general::commentgacha::handle_message(ctx, new_message, data)
+                        .await;
+                let _ =
+                    agobot::features::general::shortcuts::handle_message(ctx, new_message, data)
+                        .await;
+                agobot::features::general::seizon::handle_message(ctx, new_message, data).await;
             }
             // サーバーアシストのイベント実行部（バッチ BA）。Bot 投稿への
             // 判定は各機能側で行うため、上の Bot 除外ブロックの外で呼ぶ
@@ -117,6 +131,14 @@ async fn event_handler(
         // 一時VCの作成・削除も同じイベントで処理する（バッチ BA）。
         serenity::FullEvent::VoiceStateUpdate { old, new } => {
             let _ = agobot::features::general::exp::handle_voice_state_update(
+                ctx,
+                old.as_ref(),
+                new,
+                data,
+            )
+            .await;
+            // 生存確認（fujo）の VC 滞在記録（バッチ BF）。
+            agobot::features::general::seizon::handle_voice_state_update(
                 ctx,
                 old.as_ref(),
                 new,
@@ -176,6 +198,18 @@ async fn event_handler(
                         let _ =
                             agobot::features::game::zeta::handle_component(ctx, data, component)
                                 .await;
+                    } else if component.data.custom_id == "whisper_button_panel" {
+                        // 匿名のつぶやきパネルのボタン（バッチ BF）。
+                        let _ = agobot::features::general::whisper::handle_component(
+                            ctx, data, component,
+                        )
+                        .await;
+                    } else if component.data.custom_id.starts_with("fast_html:") {
+                        // fastHTML 結果の無効化ボタン（バッチ BF）。
+                        agobot::features::general::fast_html::handle_component(
+                            ctx, data, component,
+                        )
+                        .await;
                     } else {
                         support::handle_component(ctx, data, component).await;
                     }
@@ -322,6 +356,20 @@ async fn main() -> Result<(), Error> {
                     ctx.clone(),
                     data.guild_settings.clone(),
                 );
+                // 天気の定期投稿・ニュース通知ポーリング・背景透過の結果
+                // ポーリング・生存確認（fujo）の定期チェック（バッチ BF）。
+                agobot::features::general::weather::spawn_tasks(
+                    ctx.clone(),
+                    data.weather.clone(),
+                    data.guild_settings.clone(),
+                );
+                agobot::features::general::news::spawn_tasks(
+                    ctx.clone(),
+                    data.news.clone(),
+                    data.guild_settings.clone(),
+                );
+                agobot::features::general::bg_cutout::spawn_result_poll(ctx.clone());
+                agobot::features::general::seizon::spawn_checks(ctx.clone(), data.seizon.clone());
                 Ok(data)
             })
         })
