@@ -50,6 +50,8 @@ pub struct Data {
     pub guild_settings: support::GuildSettingsStore,
     /// サーバーアシストの実行時状態（エントリ保存・クールダウン・ロック）。
     pub assist: support::AssistState,
+    /// ギャンブル配線（slot/double/blackjack/bj_duel/dice、バッチ AL）。
+    pub gambling: Mutex<crate::features::game::gambling::GamblingFeature>,
 }
 
 impl Default for Data {
@@ -86,6 +88,7 @@ impl Data {
             twochoice_active_channels: Mutex::new(HashSet::new()),
             guild_settings: support::GuildSettingsStore::new(),
             assist: support::AssistState::new(),
+            gambling: Mutex::new(crate::features::game::gambling::GamblingFeature::load_default()),
         }
     }
 

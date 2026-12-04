@@ -5,6 +5,7 @@
 //! 起動する。AGOBOT ではハブ未配線のため、各ゲームのスラッシュコマンド
 //! から同じ進行を起動する形にしている（ハブ配線時に差し替える）。
 
+pub mod gambling;
 pub mod guess;
 pub mod highlow;
 pub mod janken;
@@ -25,6 +26,11 @@ pub fn commands() -> Vec<poise::Command<Data, Error>> {
         highlow::highlow(),
         twochoice::twochoice(),
         guess::guess(),
+        gambling::slot(),
+        gambling::double_up(),
+        gambling::blackjack(),
+        gambling::gamble_dice(),
+        gambling::bj_duel(),
         shinkei::shinkei(),
     ]
 }
