@@ -1,17 +1,23 @@
 //! agobot-web — AGO BOT Web サーバーの Rust（Axum）移植の土台。
 //!
 //! 原本: deshihito/BOT web/（Next.js）。移植台帳はリポ直下の PORTING-WEB.md。
-//! このクレートの担当範囲（バッチAF）:
+//! このクレートの担当範囲:
 //! - 静的資産（原本 web/public 相当）の配信
 //! - /api の受け口と JSON レスポンス共通部（api::respond）
-//! - 実装済み API: /api/health、/api/build-status
+//! - 実装済み API: /api/health、/api/build-status、/api/auth/*（Discord OAuth
+//!   開始/コールバック・me・logout）、/api/bgcut/result
+//! - db: BOT 自前 API（/v1/query・/v1/rpc）クライアント（原本 lib/bot-api.ts）
+//! - auth: セッション Cookie（原本 lib/auth.ts）とサーバー側セッション
+//!   レコード（原本 lib/dashboard.ts）
 //! - weblib: 原本 web/lib/ の純粋ロジック移植（site / games-catalog /
-//!   hoyo-random / catalog / bgcut）
+//!   hoyo-random / catalog / bgcut / dashboard-core の整数境界）
 //!
 //! ページ本体・残りの API・クライアント WASM は後続バッチで足す。
 
 pub mod api;
+pub mod auth;
 pub mod config;
+pub mod db;
 pub mod weblib;
 
 use std::sync::Arc;
@@ -23,10 +29,13 @@ use tower::service_fn;
 use tower_http::services::ServeDir;
 
 use config::Config;
+use db::bot_api::BotApiClient;
 
 /// サーバー全体の共有状態。
 pub struct AppState {
     pub config: Config,
+    /// BOT 自前 API クライアント（env 未設定なら None）。
+    pub bot_api: Option<BotApiClient>,
 }
 
 const NOT_FOUND_HTML: &str = "<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">\
@@ -35,7 +44,8 @@ const NOT_FOUND_HTML: &str = "<!doctype html><html lang=\"ja\"><head><meta chars
 
 /// テストからも起動できるよう、Router の構築を main から分離する。
 pub fn app(config: Config) -> Router {
-    let state = Arc::new(AppState { config });
+    let bot_api = BotApiClient::from_config(&config);
+    let state = Arc::new(AppState { config, bot_api });
     let static_dir = state.config.static_dir.clone();
     Router::new()
         .nest("/api", api::api_router())

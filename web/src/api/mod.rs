@@ -1,18 +1,22 @@
 //! /api ルーティング骨格。
 //!
 //! 原本: deshihito/BOT web/app/api/ 配下の route.ts 群（91本）。
-//! ここでは土台として health と build-status のみ実装し、残りは各グループの
-//! 移植バッチがこの Router へ足していく。未移植パスは JSON の 404 を返す
-//! （原本 Next の 404 HTML とは意図的に変えている: API の受け口のため）。
+//! 実装済み: health、build-status、auth/*（Discord OAuth 開始/コールバック・
+//! me・logout）、bgcut/result。残りは各グループの移植バッチがこの Router へ
+//! 足していく。未移植パスは JSON の 404 を返す（原本 Next の 404 HTML とは
+//! 意図的に変えている: API の受け口のため）。
 
+pub mod auth_routes;
+pub mod bgcut_result;
 pub mod build_status;
+pub mod request;
 pub mod respond;
 
 use std::sync::Arc;
 
 use axum::extract::State;
 use axum::response::Response;
-use axum::routing::get;
+use axum::routing::{get, post};
 use axum::Router;
 use serde_json::json;
 
@@ -32,5 +36,13 @@ pub fn api_router() -> Router<Arc<AppState>> {
     Router::new()
         .route("/health", get(health))
         .route("/build-status", get(build_status))
+        .route(
+            "/auth/discord/authorize",
+            get(auth_routes::discord_authorize),
+        )
+        .route("/auth/discord/callback", get(auth_routes::discord_callback))
+        .route("/auth/me", get(auth_routes::auth_me))
+        .route("/auth/logout", post(auth_routes::auth_logout))
+        .route("/bgcut/result", post(bgcut_result::post_bgcut_result))
         .fallback(|| async { respond::api_not_found() })
 }
