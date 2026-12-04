@@ -1,6 +1,8 @@
 //! support カテゴリの Discord 配線。
-//! 元: core/support/ 配下の各 Cog。本バッチでは server_assist の
-//! polls / starboard / suggestions / welcome を配線する。
+//! 元: core/support/ 配下の各 Cog。server_assist の
+//! polls / starboard / suggestions / welcome に加え、本バッチ（AX）で
+//! /support パネル本体（`panel`）と全機能の設定画面（`settings`）、
+//! events / applications / warnings のパネル・応募・警告フローを配線する。
 //!
 //! Python 版との対応:
 //! - 永続 View（discord.py の bot.add_view で custom_id 固定で登録）は、
@@ -13,18 +15,23 @@
 //!   （server_assist_polls 等）＋メモリキャッシュ（`EntryStore`）。
 //!
 //! TODO(未配線):
-//! - 各機能の設定画面（AssistFeatureView 相当: チャンネル選択・
-//!   トグル・パネル送信ボタン）は /support パネル側の配線待ち。
-//!   パネル本体（Embed＋作成ボタン）は各機能モジュールの
-//!   `panel_embed` / `panel_components` として用意してあるので、
-//!   設定画面側からそのまま投稿できる。
 //! - guild_settings の遠隔バックエンド（自前API）は shared KV の
 //!   KvBackend 実装待ち。現在はローカルファイル（bot_kv.json）で
 //!   Python 版と同じ形式・意味論で読み書きする。
+//! - /support パネルの「よく使う／最近」履歴セレクトとジャンルワープは
+//!   利用履歴（action_usage）・他ルートパネルの配線待ちのため未実装
+//!   （Python 版も履歴が無いときはセレクト自体を出さない）。
+//! - パネルは Components V2 ではなく Embed＋ボタン/セレクトで送る
+//!   （AGOBOT の既定方針。panel_v2 の見た目は再現しない）。
 
+pub mod applications;
+pub mod events;
+pub mod panel;
 pub mod polls;
+pub mod settings;
 pub mod starboard;
 pub mod suggestions;
+pub mod warnings;
 pub mod welcome;
 
 use std::collections::HashMap;
@@ -308,12 +315,37 @@ pub struct AssistState {
     pub polls_entries: EntryStore,
     pub suggestions_entries: EntryStore,
     pub starboard_entries: EntryStore,
+    /// イベントのエントリ保存（namespace は Python 版と同一）。
+    pub events_entries: EntryStore,
+    /// 応募フォームのエントリ保存。
+    pub applications_entries: EntryStore,
+    /// 警告履歴の保存（キーは warnings::cache_key）。
+    pub warnings_entries: EntryStore,
     /// 投票作成クールダウン（(guild_id, user_id) → 最終作成時刻）。
     pub poll_create_cooldowns: Mutex<CooldownMap<(i64, i64)>>,
     /// 投票クールダウン（(message_id, user_id)）。
     pub poll_vote_cooldowns: Mutex<CooldownMap<(i64, i64)>>,
     /// 投票の表示更新クールダウン（message_id）。
     pub poll_refresh_cooldowns: Mutex<CooldownMap<i64>>,
+    /// イベント作成クールダウン（(guild_id, user_id)）。
+    pub event_create_cooldowns: Mutex<CooldownMap<(i64, i64)>>,
+    /// イベント回答クールダウン（(message_id, user_id)）。
+    pub event_rsvp_cooldowns: Mutex<CooldownMap<(i64, i64)>>,
+    /// 応募クールダウン（(guild_id, user_id)）。
+    pub application_cooldowns: Mutex<CooldownMap<(i64, i64)>>,
+    /// 警告クールダウン（(guild_id, moderator_id, target_id)）。
+    pub warn_cooldowns: Mutex<CooldownMap<(i64, i64, i64)>>,
+    /// 埋め込みビルダーの投稿クールダウン（(guild_id, user_id)）。
+    pub embed_post_cooldowns: Mutex<CooldownMap<(i64, i64)>>,
+    /// Webhookビルダーの投稿クールダウン（(guild_id, user_id)）。
+    pub webhook_post_cooldowns: Mutex<CooldownMap<(i64, i64)>>,
+    /// /support パネルと設定画面の表示状態（メッセージ ID ごと）。
+    pub ui_states: Mutex<HashMap<u64, panel::PanelUiState>>,
+    /// 警告モーダル待ちの対象（(guild_id, moderator_id) → (対象ID, 対象名)）。
+    pub pending_warn: Mutex<HashMap<(i64, i64), (i64, String)>>,
+    /// 埋め込みビルダーで最後に作成した下書き（(guild_id, user_id)）。
+    pub embed_last_specs:
+        Mutex<HashMap<(i64, i64), crate::logic::support::server_assist::embedbuilder::EmbedSpec>>,
     locks: Mutex<HashMap<String, Arc<tokio::sync::Mutex<()>>>>,
 }
 
@@ -329,9 +361,21 @@ impl AssistState {
             polls_entries: EntryStore::new("server_assist_polls"),
             suggestions_entries: EntryStore::new("server_assist_suggestions"),
             starboard_entries: EntryStore::new("server_assist_starboard"),
+            events_entries: EntryStore::new("server_assist_events"),
+            applications_entries: EntryStore::new("server_assist_applications"),
+            warnings_entries: EntryStore::new("server_assist_warnings"),
             poll_create_cooldowns: Mutex::new(CooldownMap::new()),
             poll_vote_cooldowns: Mutex::new(CooldownMap::new()),
             poll_refresh_cooldowns: Mutex::new(CooldownMap::new()),
+            event_create_cooldowns: Mutex::new(CooldownMap::new()),
+            event_rsvp_cooldowns: Mutex::new(CooldownMap::new()),
+            application_cooldowns: Mutex::new(CooldownMap::new()),
+            warn_cooldowns: Mutex::new(CooldownMap::new()),
+            embed_post_cooldowns: Mutex::new(CooldownMap::new()),
+            webhook_post_cooldowns: Mutex::new(CooldownMap::new()),
+            ui_states: Mutex::new(HashMap::new()),
+            pending_warn: Mutex::new(HashMap::new()),
+            embed_last_specs: Mutex::new(HashMap::new()),
             locks: Mutex::new(HashMap::new()),
         }
     }
@@ -393,7 +437,32 @@ pub async fn handle_component(
     data: &Data,
     interaction: &ComponentInteraction,
 ) {
-    let result = match interaction.data.custom_id.as_str() {
+    let custom_id = interaction.data.custom_id.as_str();
+    // /support パネルと設定画面（バッチ AX）。custom_id の接頭辞で振り分ける。
+    let prefixed = if custom_id.starts_with("panel:support:") {
+        Some(panel::handle_component(ctx, data, interaction).await)
+    } else if custom_id.starts_with("assist:cfg:") || custom_id == "assist:cfg:back" {
+        Some(settings::handle_component(ctx, data, interaction).await)
+    } else if custom_id.starts_with("assist:event:") {
+        Some(events::handle_component(ctx, data, interaction).await)
+    } else if custom_id.starts_with("assist:application:") {
+        Some(applications::handle_component(ctx, data, interaction).await)
+    } else if custom_id.starts_with("assist:warn:") {
+        Some(warnings::handle_component(ctx, data, interaction).await)
+    } else if custom_id == "support:tempvoice_panel:settings" {
+        Some(panel::handle_tempvoice_guide(ctx, data, interaction).await)
+    } else {
+        None
+    };
+    if let Some(result) = prefixed {
+        if let Err(error) = result {
+            tracing::error!(
+                "server_assist のコンポーネント処理に失敗しました ({custom_id}): {error}"
+            );
+        }
+        return;
+    }
+    let result = match custom_id {
         "assist:poll:create" => polls::handle_create_component(ctx, data, interaction).await,
         "assist:poll:vote" => {
             let values: Vec<String> = match &interaction.data.kind {
@@ -421,7 +490,26 @@ pub async fn handle_component(
 
 /// モーダル送信の振り分け。
 pub async fn handle_modal(ctx: &serenity::Context, data: &Data, interaction: &ModalInteraction) {
-    let result = match interaction.data.custom_id.as_str() {
+    let custom_id = interaction.data.custom_id.as_str();
+    // 設定画面・イベント・応募・警告のモーダル（バッチ AX）。
+    let prefixed = if custom_id.starts_with("assist:cfgm:") {
+        Some(settings::handle_modal(ctx, data, interaction).await)
+    } else if custom_id == events::CREATE_MODAL_ID {
+        Some(events::handle_create_submit(ctx, data, interaction).await)
+    } else if custom_id == applications::CREATE_MODAL_ID {
+        Some(applications::handle_create_submit(ctx, data, interaction).await)
+    } else if custom_id == warnings::REASON_MODAL_ID {
+        Some(warnings::handle_reason_submit(ctx, data, interaction).await)
+    } else {
+        None
+    };
+    if let Some(result) = prefixed {
+        if let Err(error) = result {
+            tracing::error!("server_assist のモーダル処理に失敗しました ({custom_id}): {error}");
+        }
+        return;
+    }
+    let result = match custom_id {
         "assist:poll:create_modal" => polls::handle_create_submit(ctx, data, interaction).await,
         "assist:suggestion:create_modal" => {
             suggestions::handle_create_submit(ctx, data, interaction).await
@@ -448,6 +536,144 @@ pub fn modal_value(interaction: &ModalInteraction, custom_id: &str) -> String {
         }
     }
     String::new()
+}
+
+/// support カテゴリの poise コマンド一覧（main.rs の登録用）。
+pub fn commands() -> Vec<poise::Command<Data, Error>> {
+    vec![panel::support()]
+}
+
+// ---------------------------------------------------------------------
+// パネル／設定画面の共有ヘルパー（バッチ AX）
+// ---------------------------------------------------------------------
+
+/// メンバーのギルド権限フラグ（/support の権限判定用）。
+/// DM 等でメンバー情報が無い場合は全て false。
+pub fn support_permissions(
+    member: Option<&serenity::Member>,
+) -> crate::logic::support::entry::SupportPermissions {
+    let perms = member.and_then(|m| m.permissions);
+    match perms {
+        Some(p) => crate::logic::support::entry::SupportPermissions {
+            administrator: p.administrator(),
+            manage_guild: p.manage_guild(),
+            manage_roles: p.manage_roles(),
+            manage_channels: p.manage_channels(),
+            manage_messages: p.manage_messages(),
+        },
+        None => crate::logic::support::entry::SupportPermissions::default(),
+    }
+}
+
+/// 設定画面の操作権限（Python 版 has_manage_permission）。
+pub fn can_manage_member(member: Option<&serenity::Member>) -> bool {
+    let perms = support_permissions(member);
+    crate::logic::support::server_assist::has_manage_permission(
+        perms.administrator,
+        perms.manage_guild,
+    )
+}
+
+/// ランダムな16進 ID（Python 版 uuid4().hex の切り出し相当）。
+pub fn gen_id(hex_len: usize) -> String {
+    use rand::Rng;
+    let mut rng = rand::thread_rng();
+    (0..hex_len)
+        .map(|_| {
+            let v: u8 = rng.gen_range(0..16);
+            char::from_digit(v as u32, 16).unwrap_or('0')
+        })
+        .collect()
+}
+
+/// コンポーネント応答を遅延させる（Python 版 interaction.response.defer）。
+/// ephemeral=true のときフォローアップも ephemeral になる。
+pub async fn defer_component(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    ephemeral: bool,
+) -> Result<(), Error> {
+    interaction
+        .create_response(
+            http,
+            serenity::CreateInteractionResponse::Defer(
+                serenity::CreateInteractionResponseMessage::new().ephemeral(ephemeral),
+            ),
+        )
+        .await?;
+    Ok(())
+}
+
+/// コンポーネントのフォローアップ（ephemeral 指定つき）。
+pub async fn followup_component(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    content: &str,
+    ephemeral: bool,
+) -> Result<(), Error> {
+    interaction
+        .create_followup(
+            http,
+            serenity::CreateInteractionResponseFollowup::new()
+                .content(content)
+                .ephemeral(ephemeral),
+        )
+        .await?;
+    Ok(())
+}
+
+/// モーダル操作への ephemeral テキスト応答。
+pub async fn respond_ephemeral_modal(
+    http: &serenity::Context,
+    interaction: &ModalInteraction,
+    content: &str,
+) -> Result<(), Error> {
+    interaction
+        .create_response(
+            http,
+            serenity::CreateInteractionResponse::Message(
+                serenity::CreateInteractionResponseMessage::new()
+                    .content(content)
+                    .ephemeral(true),
+            ),
+        )
+        .await?;
+    Ok(())
+}
+
+/// モーダルのフォローアップ（ephemeral 指定つき）。
+pub async fn followup_modal(
+    http: &serenity::Context,
+    interaction: &ModalInteraction,
+    content: &str,
+    ephemeral: bool,
+) -> Result<(), Error> {
+    interaction
+        .create_followup(
+            http,
+            serenity::CreateInteractionResponseFollowup::new()
+                .content(content)
+                .ephemeral(ephemeral),
+        )
+        .await?;
+    Ok(())
+}
+
+/// モーダル応答を遅延させる。
+pub async fn defer_modal(
+    http: &serenity::Context,
+    interaction: &ModalInteraction,
+    ephemeral: bool,
+) -> Result<(), Error> {
+    interaction
+        .create_response(
+            http,
+            serenity::CreateInteractionResponse::Defer(
+                serenity::CreateInteractionResponseMessage::new().ephemeral(ephemeral),
+            ),
+        )
+        .await?;
+    Ok(())
 }
 
 /// HTTP エラーが 404（Not Found）かどうか。
