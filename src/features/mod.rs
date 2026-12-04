@@ -98,6 +98,11 @@ pub struct Data {
     pub poker_refunded: AtomicBool,
     /// ポーカーを開催中のチャンネル ID（元: Poker.games のキー）。
     pub poker_active_channels: Mutex<HashSet<u64>>,
+    /// 人狼の開催中セッション（元: JinrouCog.games。バッチ AT）。
+    /// 発言制限・役職確認・強制終了はこの索引経由でセッションを引く。
+    pub jinrou_sessions: Mutex<HashMap<u64, Arc<crate::features::game::jinrou::JinrouSession>>>,
+    /// 人狼のレート台帳（元: jinrou_ratings テーブル。ローカル JSON で代替）。
+    pub jinrou_ratings: Mutex<crate::features::game::jinrou::JinrouRatings>,
 }
 
 impl Default for Data {
@@ -138,6 +143,7 @@ impl Data {
                 ranking.register(crate::features::game::hoshi::GAME_ID);
                 ranking.register(crate::features::game::ruins::GAME_ID);
                 ranking.register(crate::features::game::shiritori::GAME_ID);
+                ranking.register(crate::features::game::jinrou::GAME_ID);
                 ranking
             }),
             prison: Mutex::new(load_prison_store()),
@@ -175,6 +181,8 @@ impl Data {
             poker_custody: Mutex::new(crate::features::game::poker::ChipCustodyStore::load()),
             poker_refunded: AtomicBool::new(false),
             poker_active_channels: Mutex::new(HashSet::new()),
+            jinrou_sessions: Mutex::new(HashMap::new()),
+            jinrou_ratings: Mutex::new(crate::features::game::jinrou::JinrouRatings::load()),
         }
     }
 

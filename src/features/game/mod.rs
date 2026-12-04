@@ -20,12 +20,13 @@ pub mod gomoku;
 pub mod guess;
 pub mod hanabi;
 pub mod highlow;
+pub mod hoshi;
 pub mod hub;
 pub mod hub_guides;
-pub mod hoshi;
 pub mod insider;
 pub mod ito;
 pub mod janken;
+pub mod jinrou;
 pub mod justone;
 pub mod koikoi;
 pub mod liardice;
@@ -66,6 +67,7 @@ pub fn commands() -> Vec<poise::Command<Data, Error>> {
     vec![
         hub::game(),
         janken::janken(),
+        jinrou::jinrou(),
         highlow::highlow(),
         twochoice::twochoice(),
         guess::guess(),
