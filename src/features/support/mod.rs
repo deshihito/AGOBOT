@@ -30,9 +30,14 @@ pub mod autoreact;
 pub mod autorole;
 pub mod autothread;
 pub mod events;
+pub mod guard;
 pub mod luna_ai;
+pub mod ops;
+pub mod ops_state;
 pub mod panel;
+pub mod panels2;
 pub mod polls;
+pub mod runtime;
 pub mod settings;
 pub mod starboard;
 pub mod stats;
@@ -558,6 +563,24 @@ pub async fn handle_component(
         // 一時VCの操作パネル（バッチ BA）。custom_id は Python 版と同一。
         let action = action.to_string();
         Some(tempvoice::handle_action(ctx, data, interaction, &action).await)
+    } else if custom_id.starts_with("terminal_send_button_") {
+        // ターミナルの送信ボタン（バッチ BG）。
+        Some(ops::handle_terminal_component(ctx, interaction).await)
+    } else if custom_id.starts_with("support2:")
+        || custom_id.starts_with("support_ticket:")
+        || custom_id == "auth_panel:start"
+        || custom_id == "role_panel:assign"
+        || custom_id.starts_with("welcome:")
+        || custom_id.starts_with("panel:")
+    {
+        // 設定画面群・チケット・認証・ロールパネル・導入メッセージと
+        // panel_recovery のフォールバック（バッチ BG）。
+        // 対象外（false）の場合は従来の処理へ落とす。
+        match panels2::handle_component(ctx, data, interaction).await {
+            Ok(true) => Some(Ok(())),
+            Ok(false) => None,
+            Err(error) => Some(Err(error)),
+        }
     } else {
         None
     };
@@ -610,6 +633,16 @@ pub async fn handle_modal(ctx: &serenity::Context, data: &Data, interaction: &Mo
     } else if custom_id.starts_with("assist:tempvoice:") {
         // 一時VCの名前変更／人数制限モーダル（バッチ BA）。
         Some(tempvoice::handle_modal(ctx, data, interaction).await)
+    } else if custom_id.starts_with("terminal:modal:") {
+        // ターミナルのコマンド入力モーダル（バッチ BG）。
+        Some(ops::handle_terminal_modal(ctx, data, interaction).await)
+    } else if custom_id.starts_with("support2m:") || custom_id == "auth_panel:form" {
+        // 設定画面群のモーダル（バッチ BG）。対象外は従来処理へ。
+        match panels2::handle_modal(ctx, data, interaction).await {
+            Ok(true) => Some(Ok(())),
+            Ok(false) => None,
+            Err(error) => Some(Err(error)),
+        }
     } else {
         None
     };
@@ -650,7 +683,15 @@ pub fn modal_value(interaction: &ModalInteraction, custom_id: &str) -> String {
 
 /// support カテゴリの poise コマンド一覧（main.rs の登録用）。
 pub fn commands() -> Vec<poise::Command<Data, Error>> {
-    vec![panel::support()]
+    vec![
+        panel::support(),
+        ops::terminal(),
+        ops::guild(),
+        ops::all_stats(),
+        ops::logs(),
+        ops::clear(),
+        ops::wbstate(),
+    ]
 }
 
 // ---------------------------------------------------------------------

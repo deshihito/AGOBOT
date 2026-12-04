@@ -53,6 +53,8 @@ pub struct Data {
     pub guild_settings: Arc<support::GuildSettingsStore>,
     /// サーバーアシストの実行時状態（エントリ保存・クールダウン・ロック）。
     pub assist: support::AssistState,
+    /// support 基盤・運用系の集約状態（バッチ BG）。
+    pub support_ops: Arc<support::ops_state::SupportOpsState>,
     /// ギャンブル配線（slot/double/blackjack/bj_duel/dice、バッチ AL）。
     pub gambling: Mutex<crate::features::game::gambling::GamblingFeature>,
     /// 対戦ゲームの Elo レート（元: core/game/hub/elo.py）。リモート未接続。
@@ -288,6 +290,7 @@ impl Data {
             seizon: Arc::new(Mutex::new(
                 crate::features::general::seizon::SeizonFeature::load_default(),
             )),
+            support_ops: Arc::new(support::ops_state::SupportOpsState::new()),
         }
     }
 

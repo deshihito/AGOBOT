@@ -237,6 +237,22 @@ async fn dispatch(
         return super::respond_ephemeral(ctx, interaction, &message).await;
     }
 
+    // command_control のガード（Python 版 dispatch の guard 呼び出し）。
+    let action_id = format!("support:{selected}");
+    if !super::guard::guard_component(ctx, data, interaction, &action_id).await {
+        return Ok(());
+    }
+    // 利用履歴の記録（Python 版 _record_dispatch_history 相当）。
+    {
+        let mut usage = data.support_ops.usage.lock().unwrap();
+        usage.record_action(&action_id, super::ops_state::now_unix());
+    }
+
+    // バッチ BG の設定画面群（別メッセージの ephemeral で開く）。
+    if super::panels2::dispatch(ctx, data, interaction, selected).await? {
+        return Ok(());
+    }
+
     // preset 入口（汎用 assist_ 分岐より前に処理する）。
     if let Some((key, _preset, notice)) = assist_preset(selected) {
         return settings::open_feature(

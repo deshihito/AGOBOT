@@ -70,8 +70,22 @@ async fn event_handler(
                 // ダイスは通常メッセージ監視型。失敗しても他の処理を止めない。
                 let _ = handle_dice_message(ctx, new_message).await;
                 // おみくじも通常メッセージ監視型（「おみくじ」を含む発言で発動）。
-                let _ = agobot::features::general::omikuji::handle_message(ctx, new_message, data)
-                    .await;
+                // command_control のメッセージガード（バッチ BG）を通す。
+                let omikuji_member = new_message
+                    .guild_id
+                    .and_then(|gid| ctx.cache.guild(gid))
+                    .and_then(|guild| guild.members.get(&new_message.author.id).cloned());
+                if agobot::features::support::guard::guard_message(
+                    data,
+                    new_message.guild_id.map(|gid| gid.get() as i64),
+                    new_message.author.id.get(),
+                    omikuji_member.as_ref(),
+                    "general:omikuji",
+                ) {
+                    let _ =
+                        agobot::features::general::omikuji::handle_message(ctx, new_message, data)
+                            .await;
+                }
                 // ニョッキ／しりとり／フラッシュ暗算も通常メッセージ監視型（バッチ AQ）。
                 let _ =
                     agobot::features::game::nyokki::handle_message(ctx, new_message, data).await;
@@ -131,6 +145,10 @@ async fn event_handler(
                     .await;
                 let _ = agobot::features::support::luna_ai::handle_message(ctx, data, new_message)
                     .await;
+                // support 基盤・運用系の執行と収集（バッチ BG）:
+                // bot_control / ハニーポット / スティッキー /
+                // グローバルチャット / 分析収集。
+                agobot::features::support::runtime::handle_message(ctx, data, new_message).await;
             }
         }
         // EXP: VC 入退室で滞在 EXP を精算する（バッチ AU）。
@@ -162,6 +180,19 @@ async fn event_handler(
             if let Some(guild_id) = new.guild_id {
                 agobot::features::vc::voice::handle_voice_state_update(ctx, data, guild_id).await;
             }
+            // サーバー分析の VC 滞在収集（バッチ BG）。
+            agobot::features::support::runtime::handle_voice_state_update(
+                data,
+                new.guild_id,
+                new.user_id,
+                new.member
+                    .as_ref()
+                    .map(|member| member.user.bot)
+                    .unwrap_or(false),
+                old.as_ref(),
+                new,
+            )
+            .await;
         }
         // サーバーアシストの永続 View 相当（custom_id で振り分け）
         serenity::FullEvent::InteractionCreate { interaction } => {
@@ -234,6 +265,8 @@ async fn event_handler(
         serenity::FullEvent::ReactionAdd { add_reaction } => {
             let _ = agobot::features::support::starboard::handle_reaction(ctx, data, add_reaction)
                 .await;
+            // サーバー分析のリアクション収集（バッチ BG）。
+            agobot::features::support::runtime::handle_reaction_add(ctx, data, add_reaction).await;
         }
         serenity::FullEvent::ReactionRemove { removed_reaction } => {
             let _ =
@@ -259,6 +292,13 @@ async fn event_handler(
                 agobot::features::support::welcome::handle_member_join(ctx, data, new_member).await;
             agobot::features::support::autorole::handle_member_join(ctx, data, new_member).await;
             agobot::features::support::stickyroles::handle_member_join(ctx, data, new_member).await;
+            // サーバー分析の参加収集（バッチ BG）。
+            agobot::features::support::runtime::handle_member_join(
+                data,
+                new_member.guild_id,
+                new_member.user.bot,
+            )
+            .await;
             // 即抜け RTA の参加時刻記録（バッチ BE）。
             agobot::features::game::rta::on_member_join(
                 data,
@@ -303,6 +343,13 @@ async fn event_handler(
             )
             .await;
         }
+        // サーバー参加時の導入メッセージ（バッチ BG）。
+        serenity::FullEvent::GuildCreate {
+            guild,
+            is_new: Some(true),
+        } => {
+            agobot::features::support::runtime::handle_guild_join(ctx, data, guild).await;
+        }
         _ => {}
     }
     Ok(())
@@ -310,7 +357,16 @@ async fn event_handler(
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
-    tracing_subscriber::fmt::init();
+    {
+        use tracing_subscriber::layer::SubscriberExt;
+        use tracing_subscriber::util::SubscriberInitExt;
+        let _ = tracing_subscriber::registry()
+            .with(tracing_subscriber::fmt::layer())
+            .with(agobot::features::support::ops::LogLayer::new(
+                agobot::features::support::ops_state::shared_log_buffer(),
+            ))
+            .try_init();
+    }
     let token = std::env::var("DISCORD_TOKEN").expect("DISCORD_TOKEN is required");
     let intents = serenity::GatewayIntents::non_privileged()
         | serenity::GatewayIntents::MESSAGE_CONTENT
@@ -376,6 +432,8 @@ async fn main() -> Result<(), Error> {
                 );
                 agobot::features::general::bg_cutout::spawn_result_poll(ctx.clone());
                 agobot::features::general::seizon::spawn_checks(ctx.clone(), data.seizon.clone());
+                // support 基盤・運用系の定期ドライバ（バッチ BG）。
+                agobot::features::support::runtime::spawn_drivers(ctx.clone(), &data);
                 Ok(data)
             })
         })
