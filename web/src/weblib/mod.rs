@@ -17,6 +17,7 @@ pub mod games_catalog;
 pub mod hoyo;
 pub mod online;
 pub mod site;
+pub mod worldbox;
 
 /// 1970-01-01 からの経過日数 → (年, 月, 日)。Howard Hinnant の civil_from_days。
 pub(crate) fn civil_from_days(z: i64) -> (i64, u32, u32) {
