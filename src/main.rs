@@ -93,6 +93,11 @@ async fn event_handler(
                     agobot::features::general::miq::handle_message(ctx, new_message, data).await;
                 // TTS: 読み上げ対象チャンネルの発言を自動で読み上げる（バッチ AZ）。
                 agobot::features::vc::tts::handle_message(ctx, new_message, data).await;
+                // 音声トリガーの再生、ランダム通話/グローバルVCの
+                // テキスト中継（バッチ BH）。
+                agobot::features::vc::trigger::handle_message(ctx, new_message, data).await;
+                agobot::features::vc::saito::handle_message(ctx, new_message, data).await;
+                agobot::features::vc::globalvc::handle_message(ctx, new_message, data).await;
             }
             // サーバーアシストのイベント実行部（バッチ BA）。Bot 投稿への
             // 判定は各機能側で行うため、上の Bot 除外ブロックの外で呼ぶ

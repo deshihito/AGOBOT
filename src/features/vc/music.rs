@@ -10,27 +10,36 @@
 //! Songbird の YoutubeDl 入力が再解決する（Python 版 check_queue と同じ）。
 //!
 //! TODO（未配線・既知の差分）:
-//! - seek / speed / eq / spatial / playlist（保存・ライブラリ）/ files
-//!   （音声ファイル ID）は未配線で、案内文を返す。Python 版は ffmpeg
-//!   フィルタや DB 連携で実現しており、Songbird には相当の実行部が無い。
+//! - speed / eq / spatial / files（音声ファイル ID）は未配線で、案内文を
+//!   返す。Python 版は ffmpeg フィルタや DB 連携で実現しており、
+//!   Songbird には相当の実行部が無い。
 //! - Spotify プレイリストの展開は未配線（API 連携待ち）。YouTube /
 //!   SoundCloud のプレイリストは yt-dlp の flat 抽出で展開する。
-//! - 自動再生（autoplay）・再生履歴・再起動復旧（restore）は未配線。
+//! - 再生履歴はメモリ上のみ（Python 版はファイルへ永続化する。
+//!   ロジック側 MusicHistoryStore に直列化が無いため）。
+//! - 再起動復旧（restore）は未配線。
 //! - パネルは Components V2 ではなく Embed＋ボタンで送る（既定方針）。
 
-use std::collections::VecDeque;
+use std::collections::{HashSet, VecDeque};
 use std::sync::Arc;
 use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
-use serenity::{ChannelId, CreateActionRow, CreateButton, CreateEmbed, CreateMessage, GuildId};
+use serenity::{
+    ChannelId, CreateActionRow, CreateButton, CreateEmbed, CreateMessage, CreateSelectMenu,
+    CreateSelectMenuKind, CreateSelectMenuOption, GuildId,
+};
 use songbird::events::TrackEvent;
 use songbird::input::{HttpRequest, Input, YoutubeDl};
 use songbird::tracks::TrackHandle;
 use tokio::sync::mpsc;
 
 use crate::features::{Context, Data, Error};
-use crate::logic::vc::music::{format_search_duration, MAX_PLAYLIST_ITEMS, MAX_QUEUE_SIZE};
+use crate::logic::vc::music::{
+    format_search_duration, select_autoplay_candidate, serialize_personal_playlist, source_kind,
+    track_key, AutoplayRng, CurrentTrack, QueueItem, MAX_CONSECUTIVE_AUTO, MAX_PLAYLIST_ITEMS,
+    MAX_QUEUE_SIZE,
+};
 
 /// /music のアクション（元: VoiceCog.MUSIC_ACTIONS）。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, poise::ChoiceParameter)]
@@ -138,6 +147,12 @@ pub struct MusicGuild {
     pub text_channel_id: u64,
     /// トラック終了をプレイヤータスクへ伝える送信口。
     pub advance_tx: Option<mpsc::UnboundedSender<u64>>,
+    /// 自動再生（キューが尽きたら履歴から補充する）。
+    pub autoplay: bool,
+    /// 人のリクエストが無いまま自動補充した連続回数。
+    pub autoplay_consecutive: u32,
+    /// このギルドでリクエストしたユーザー（履歴候補の母集団）。
+    pub requesters: HashSet<u64>,
 }
 
 impl MusicGuild {
@@ -431,6 +446,23 @@ async fn start_track(
         let mut guild = guild_state.lock().unwrap();
         guild.current_handle = Some(handle);
     }
+    // 再生履歴へ記録する（元: history.py の record_play）。
+    {
+        let key = track_key(Some(&track.input), None, track.is_yt);
+        let source = source_kind(Some(&track.input), None, track.is_yt);
+        let mut history = state.music_history.lock().unwrap();
+        history.record_play(
+            track.requester_id as i64,
+            &key,
+            Some(&track.input),
+            Some(&track.title),
+            None,
+            source,
+            track.is_yt,
+            None,
+            state.now(),
+        );
+    }
     if text_channel_id != 0 {
         let _ = ChannelId::new(text_channel_id)
             .send_message(
@@ -467,6 +499,87 @@ async fn advance(
     };
     if let Some(track) = next {
         start_track(ctx, state, guild_id, track).await;
+        return;
+    }
+    autoplay_next(ctx, state, guild_id).await;
+}
+
+/// 自動再生: キューが尽きたら履歴から1曲補充する（元: autoplay.py）。
+async fn autoplay_next(ctx: &serenity::Context, state: &Arc<super::VcState>, guild_id: u64) {
+    let guild_state = state.music_guild(guild_id);
+    let (requesters, exclude_keys, last_user) = {
+        let guild = guild_state.lock().unwrap();
+        if !guild.autoplay || guild.autoplay_consecutive >= MAX_CONSECUTIVE_AUTO as u32 {
+            return;
+        }
+        let mut exclude = HashSet::new();
+        if let Some(current) = &guild.current {
+            exclude.insert(track_key(Some(&current.input), None, current.is_yt));
+        }
+        for queued in &guild.queue {
+            exclude.insert(track_key(Some(&queued.input), None, queued.is_yt));
+        }
+        (
+            guild.requesters.iter().copied().collect::<Vec<_>>(),
+            exclude,
+            guild.current.as_ref().map(|t| t.requester_id as i64),
+        )
+    };
+    let candidate = {
+        let history = state.music_history.lock().unwrap();
+        let histories: Vec<(i64, Vec<crate::logic::vc::music::HistoryTrack>)> = requesters
+            .iter()
+            .map(|uid| (*uid as i64, history.user_tracks(*uid as i64)))
+            .collect();
+        let global_pool = history.all_tracks();
+        let mut rng = RandRng;
+        select_autoplay_candidate(
+            &histories,
+            &[],
+            &global_pool,
+            &exclude_keys,
+            &mut rng,
+            last_user,
+        )
+        .map(|(candidate, _kind)| candidate)
+    };
+    let Some(candidate) = candidate else {
+        return;
+    };
+    let Some(input) = candidate.input.clone() else {
+        return;
+    };
+    {
+        let mut guild = guild_state.lock().unwrap();
+        guild.autoplay_consecutive += 1;
+    }
+    let track = MusicTrack {
+        input,
+        title: candidate
+            .title
+            .clone()
+            .unwrap_or_else(|| "自動再生".to_string()),
+        duration: None,
+        requester_id: candidate.user_id.unwrap_or(0) as u64,
+        is_yt: candidate.is_yt,
+    };
+    start_track(ctx, state, guild_id, track).await;
+}
+
+/// 自動再生の選曲に使う乱数（rand クレート）。
+struct RandRng;
+
+impl AutoplayRng for RandRng {
+    fn randrange(&mut self, n: usize) -> usize {
+        if n == 0 {
+            0
+        } else {
+            rand::random::<usize>() % n
+        }
+    }
+
+    fn random(&mut self) -> f64 {
+        rand::random::<f64>()
     }
 }
 
@@ -482,6 +595,8 @@ async fn enqueue_and_kick(
     let kick = {
         let mut guild = guild_state.lock().unwrap();
         guild.text_channel_id = ctx.channel_id().get();
+        guild.autoplay_consecutive = 0;
+        guild.requesters.insert(track.requester_id);
         if guild.current.is_none() {
             guild.queue.push_front(track);
             true
@@ -528,12 +643,9 @@ pub async fn music(
         MusicAction::Shuffle => shuffle_impl(ctx, guild_id).await,
         MusicAction::Volume => volume_impl(ctx, guild_id, value).await,
         MusicAction::Search => search_impl(ctx, guild_id, query).await,
-        MusicAction::Seek
-        | MusicAction::Speed
-        | MusicAction::Eq
-        | MusicAction::Spatial
-        | MusicAction::Playlist
-        | MusicAction::Files => {
+        MusicAction::Seek => seek_impl(ctx, guild_id, value).await,
+        MusicAction::Playlist => open_playlist_panel(ctx, guild_id).await,
+        MusicAction::Speed | MusicAction::Eq | MusicAction::Spatial | MusicAction::Files => {
             ctx.send(
                 poise::CreateReply::default()
                     .content("その操作は Rust 版ではまだ利用できません。")
@@ -1042,6 +1154,376 @@ async fn panel_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
             .await;
         if close {
             break;
+        }
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------- seek
+
+/// シーク（元: playback.py の seek）。value は絶対秒。
+async fn seek_impl(ctx: Context<'_>, guild_id: GuildId, value: Option<f64>) -> Result<(), Error> {
+    let Some(seconds) = value else {
+        ctx.send(
+            poise::CreateReply::default()
+                .content("シーク先の秒数を `value` に指定してください。")
+                .ephemeral(true),
+        )
+        .await?;
+        return Ok(());
+    };
+    let handle = {
+        let guild = ctx.data().vc.music_guild(guild_id.get());
+        let guild = guild.lock().unwrap();
+        guild.current_handle.clone()
+    };
+    let Some(handle) = handle else {
+        ctx.send(
+            poise::CreateReply::default()
+                .content("再生中の曲がありません。")
+                .ephemeral(true),
+        )
+        .await?;
+        return Ok(());
+    };
+    let position = Duration::from_secs_f64(seconds.max(0.0));
+    // TrackHandle::seek はコマンドをキューへ送る（戻り値は完了通知用）。
+    let _callback = handle.seek(position);
+    ctx.say(format!("⏩ {} 秒の位置へシークしました。", seconds as i64))
+        .await?;
+    Ok(())
+}
+
+// ---------------------------------------------------------------- 自動再生・履歴
+
+/// 自動再生の切替と再生履歴の表示（元: music_autoplay パネル）。
+pub async fn autoplay_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
+    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+    let now_on = {
+        let mut guild = guild_state.lock().unwrap();
+        guild.autoplay = !guild.autoplay;
+        guild.autoplay
+    };
+    let (mine, global) = {
+        let history = ctx.data().vc.music_history.lock().unwrap();
+        (
+            history.user_tracks(ctx.author().id.get() as i64),
+            history.all_tracks(),
+        )
+    };
+    let mut lines = vec![format!(
+        "🔁 自動再生を **{}** にしました（キューが尽きたら履歴から補充します）。",
+        if now_on { "ON" } else { "OFF" }
+    )];
+    if !mine.is_empty() {
+        lines.push("\n🎧 **あなたの再生履歴（多い順）**".to_string());
+        for track in mine.iter().take(5) {
+            lines.push(format!(
+                "- {}（{} 回）",
+                track.title.clone().unwrap_or_else(|| track.key.clone()),
+                track.count
+            ));
+        }
+    }
+    if !global.is_empty() {
+        lines.push("\n🌐 **全体の再生履歴（多い順）**".to_string());
+        for track in global.iter().take(5) {
+            lines.push(format!(
+                "- {}（{} 回）",
+                track.title.clone().unwrap_or_else(|| track.key.clone()),
+                track.count
+            ));
+        }
+    }
+    if mine.is_empty() && global.is_empty() {
+        lines.push("再生履歴はまだありません。".to_string());
+    }
+    ctx.say(lines.join("\n")).await?;
+    Ok(())
+}
+
+// ---------------------------------------------------------------- プレイリスト
+
+/// プレイリストの保存先（元: playlists.py の個人プレイリスト）。
+fn playlists_path() -> std::path::PathBuf {
+    std::env::var("MUSIC_PLAYLISTS_PATH")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|_| std::path::PathBuf::from("data/music_playlists.json"))
+}
+
+fn load_playlists() -> serde_json::Value {
+    std::fs::read_to_string(playlists_path())
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_else(|| serde_json::json!({}))
+}
+
+fn save_playlists(value: &serde_json::Value) {
+    let path = playlists_path();
+    if let Some(parent) = path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let tmp = path.with_extension("json.tmp");
+    if std::fs::write(&tmp, value.to_string()).is_ok() {
+        let _ = std::fs::rename(&tmp, &path);
+    }
+}
+
+/// ユーザーのプレイリスト名一覧。
+fn user_playlist_names(store: &serde_json::Value, user_id: u64) -> Vec<String> {
+    store
+        .get(user_id.to_string())
+        .and_then(|v| v.as_object())
+        .map(|obj| obj.keys().cloned().collect())
+        .unwrap_or_default()
+}
+
+/// プレイリストパネル（元: playlists.py の管理パネル）。
+/// 保存（現在曲＋キュー）/ 読み込み / 削除ができる。
+pub async fn open_playlist_panel(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
+    use poise::futures_util::StreamExt;
+    let user_id = ctx.author().id.get();
+    let store = load_playlists();
+    let names = user_playlist_names(&store, user_id);
+    let description = if names.is_empty() {
+        "保存済みのプレイリストはありません。「保存」ボタンで現在曲＋キューを保存できます。"
+            .to_string()
+    } else {
+        names
+            .iter()
+            .map(|name| {
+                let count = store
+                    .get(user_id.to_string())
+                    .and_then(|u| u.get(name))
+                    .and_then(|p| p.as_array())
+                    .map(|a| a.len())
+                    .unwrap_or(0);
+                format!("- **{name}**（{count} 曲）")
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    };
+    let mut components = vec![CreateActionRow::Buttons(vec![CreateButton::new(
+        "playlist:save",
+    )
+    .label("💾 現在のキューを保存")])];
+    if !names.is_empty() {
+        let options: Vec<CreateSelectMenuOption> = names
+            .iter()
+            .take(25)
+            .map(|name| CreateSelectMenuOption::new(name.clone(), name.clone()))
+            .collect();
+        components.push(CreateActionRow::SelectMenu(
+            CreateSelectMenu::new(
+                "playlist:load",
+                CreateSelectMenuKind::String {
+                    options: options.clone(),
+                },
+            )
+            .placeholder("読み込むプレイリスト"),
+        ));
+        components.push(CreateActionRow::SelectMenu(
+            CreateSelectMenu::new("playlist:delete", CreateSelectMenuKind::String { options })
+                .placeholder("削除するプレイリスト"),
+        ));
+    }
+    let reply = ctx
+        .send(
+            poise::CreateReply::default()
+                .embed(
+                    CreateEmbed::new()
+                        .title("🎶 プレイリスト")
+                        .description(description),
+                )
+                .components(components)
+                .ephemeral(true),
+        )
+        .await?;
+    let message = reply.into_message().await?;
+    let shard = ctx.serenity_context().shard.clone();
+    let mut stream = Box::pin(
+        message
+            .await_component_interactions(&shard)
+            .author_id(ctx.author().id)
+            .timeout(Duration::from_secs(300))
+            .stream(),
+    );
+    while let Some(interaction) = stream.next().await {
+        match interaction.data.custom_id.as_str() {
+            "playlist:save" => {
+                let modal = serenity::CreateModal::new("playlist:name", "プレイリストを保存")
+                    .components(vec![CreateActionRow::InputText(
+                        serenity::CreateInputText::new(
+                            serenity::InputTextStyle::Short,
+                            "プレイリスト名",
+                            "name",
+                        )
+                        .required(true)
+                        .max_length(50),
+                    )]);
+                let Some(submit) = crate::features::game::lobby::prompt_modal(
+                    ctx.serenity_context(),
+                    &shard,
+                    &interaction,
+                    modal,
+                    "playlist:name",
+                    user_id,
+                    Duration::from_secs(300),
+                )
+                .await
+                else {
+                    continue;
+                };
+                let _ = submit
+                    .create_response(
+                        ctx.serenity_context(),
+                        serenity::CreateInteractionResponse::Acknowledge,
+                    )
+                    .await;
+                let name = match &submit.data.components[0].components[0] {
+                    serenity::ActionRowComponent::InputText(input) => {
+                        input.value.clone().unwrap_or_default()
+                    }
+                    _ => String::new(),
+                };
+                let name = name.trim().to_string();
+                if name.is_empty() {
+                    continue;
+                }
+                // 現在曲＋キューを保存形にする（元: _serialize_personal_playlist）。
+                let tracks = {
+                    let guild = ctx.data().vc.music_guild(guild_id.get());
+                    let guild = guild.lock().unwrap();
+                    let current = guild.current.as_ref().map(|t| CurrentTrack {
+                        stream_url: t.input.clone(),
+                        title: t.title.clone(),
+                        duration: t.duration,
+                        b62_id: None,
+                        is_yt: t.is_yt,
+                    });
+                    let page_url = guild
+                        .current
+                        .as_ref()
+                        .filter(|t| t.is_yt)
+                        .map(|t| t.input.clone());
+                    let queue: Vec<QueueItem> = guild
+                        .queue
+                        .iter()
+                        .map(|t| QueueItem {
+                            input: t.input.clone(),
+                            title: t.title.clone(),
+                            b62_id: None,
+                            is_yt: t.is_yt,
+                        })
+                        .collect();
+                    serialize_personal_playlist(current.as_ref(), page_url.as_deref(), &queue)
+                };
+                if tracks.is_empty() {
+                    let _ = ctx.say("保存できる曲がありません。").await;
+                    continue;
+                }
+                let mut store = load_playlists();
+                let entry = serde_json::Value::Array(
+                    tracks
+                        .iter()
+                        .map(|t| {
+                            serde_json::json!({
+                                "input": t.input,
+                                "title": t.title,
+                                "is_yt": t.is_youtube,
+                            })
+                        })
+                        .collect(),
+                );
+                store
+                    .as_object_mut()
+                    .unwrap()
+                    .entry(user_id.to_string())
+                    .or_insert_with(|| serde_json::json!({}))
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(name.clone(), entry);
+                save_playlists(&store);
+                let _ = ctx
+                    .say(format!(
+                        "💾 プレイリスト「{name}」を保存しました（{} 曲）。",
+                        tracks.len()
+                    ))
+                    .await;
+            }
+            "playlist:load" => {
+                let _ = interaction
+                    .create_response(
+                        ctx.serenity_context(),
+                        serenity::CreateInteractionResponse::Acknowledge,
+                    )
+                    .await;
+                let serenity::ComponentInteractionDataKind::StringSelect { values } =
+                    &interaction.data.kind
+                else {
+                    continue;
+                };
+                let Some(name) = values.first() else { continue };
+                let store = load_playlists();
+                let tracks = store
+                    .get(user_id.to_string())
+                    .and_then(|u| u.get(name))
+                    .and_then(|p| p.as_array())
+                    .cloned()
+                    .unwrap_or_default();
+                let mut added = 0usize;
+                for item in tracks.iter().take(MAX_PLAYLIST_ITEMS) {
+                    let Some(input) = item.get("input").and_then(|v| v.as_str()) else {
+                        continue;
+                    };
+                    let track = MusicTrack {
+                        input: input.to_string(),
+                        title: item
+                            .get("title")
+                            .and_then(|v| v.as_str())
+                            .unwrap_or(input)
+                            .to_string(),
+                        duration: None,
+                        requester_id: user_id,
+                        is_yt: item.get("is_yt").and_then(|v| v.as_bool()).unwrap_or(false),
+                    };
+                    if enqueue_and_kick(ctx, guild_id.get(), track).await.is_ok() {
+                        added += 1;
+                    }
+                }
+                let _ = ctx
+                    .say(format!(
+                        "🎶 プレイリスト「{name}」から {added} 曲をキューへ入れました。"
+                    ))
+                    .await;
+            }
+            "playlist:delete" => {
+                let _ = interaction
+                    .create_response(
+                        ctx.serenity_context(),
+                        serenity::CreateInteractionResponse::Acknowledge,
+                    )
+                    .await;
+                let serenity::ComponentInteractionDataKind::StringSelect { values } =
+                    &interaction.data.kind
+                else {
+                    continue;
+                };
+                let Some(name) = values.first() else { continue };
+                let mut store = load_playlists();
+                if let Some(obj) = store
+                    .as_object_mut()
+                    .and_then(|root| root.get_mut(&user_id.to_string()))
+                    .and_then(|u| u.as_object_mut())
+                {
+                    obj.remove(name);
+                }
+                save_playlists(&store);
+                let _ = ctx
+                    .say(format!("🗑️ プレイリスト「{name}」を削除しました。"))
+                    .await;
+            }
+            _ => {}
         }
     }
     Ok(())

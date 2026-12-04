@@ -4,9 +4,8 @@
 //!
 //! Python 版は /voice グループのサブコマンドと /vc パネル（ジャンル→
 //! アクションの2段セレクト）が各機能の `_xxx_impl` を呼ぶ。Rust 版も
-//! 同じ形で、配線済みの機能（music / tts / rec / transcription）へ振り、
-//! 未配線の機能（changer / karaoke / echo / trigger / match / global）は
-//! 案内文を返す。
+//! 同じ形で、各機能（music / tts / rec / transcription / echo /
+//! voicechanger / karaoke / radio / trigger / saito / globalvc）へ振る。
 //!
 //! 既知の差分:
 //! - /vc パネルは永続 View ではなく、コマンド応答へのコレクタ方式
@@ -337,6 +336,40 @@ pub async fn handle_voice_state_update(
     data: &crate::features::Data,
     guild_id: GuildId,
 ) {
+    // Bot が未接続なら、グローバルVCの自動接続を試す
+    // （元: globalvc/manage.py の自動接続）。
+    if super::bot_voice_channel(ctx, guild_id).await.is_none() {
+        let candidate = ctx.cache.guild(guild_id).and_then(|guild| {
+            guild
+                .voice_states
+                .values()
+                .filter(|vs| vs.member.as_ref().map(|m| !m.user.bot).unwrap_or(false))
+                .find_map(|vs| {
+                    vs.channel_id.map(|channel| {
+                        (
+                            channel,
+                            vs.user_id,
+                            vs.member
+                                .as_ref()
+                                .map(|m| m.user.name.clone())
+                                .unwrap_or_default(),
+                        )
+                    })
+                })
+        });
+        if let Some((channel, user_id, user_name)) = candidate {
+            super::globalvc::try_auto_connect(
+                ctx,
+                data,
+                guild_id.get(),
+                channel.get(),
+                user_id.get(),
+                &user_name,
+            )
+            .await;
+        }
+        return;
+    }
     let Some(bot_channel) = super::bot_voice_channel(ctx, guild_id).await else {
         return;
     };
@@ -552,9 +585,70 @@ async fn dispatch_panel_action(ctx: Context<'_>, guild_id: GuildId, value: &str)
         "tts_stop" => {
             let _ = super::tts::stop_impl(ctx).await;
         }
-        "global_start"
-        | "global_stop"
-        | "gvc_room_list"
+        "radio_panel" => {
+            let _ = super::radio::open_panel(ctx, guild_id).await;
+        }
+        "echo_start" => {
+            let _ = super::echo::start_impl(ctx, None).await;
+        }
+        "echo_stop" => {
+            let _ = super::echo::stop_impl(ctx).await;
+        }
+        "echo_status" => {
+            let _ = super::echo::status_impl(ctx).await;
+        }
+        "echo_delay" => {
+            let _ = ctx
+                .send(
+                    poise::CreateReply::default()
+                        .content("遅延の変更は `/voice studio`（やまびこ・遅延変更）で秒数を指定してください。")
+                        .ephemeral(true),
+                )
+                .await;
+        }
+        "karaoke_start" => {
+            let _ = super::karaoke::start_impl(ctx, None).await;
+        }
+        "karaoke_stop" => {
+            let _ = super::karaoke::stop_impl(ctx).await;
+        }
+        "karaoke_score" => {
+            let _ = super::karaoke::score_impl(ctx).await;
+        }
+        "changer_start" => {
+            let _ = super::voicechanger::changer_impl(ctx, "start", None, None, None).await;
+        }
+        "changer_stop" => {
+            let _ = super::voicechanger::changer_impl(ctx, "stop", None, None, None).await;
+        }
+        "changer_status" => {
+            let _ = super::voicechanger::changer_impl(ctx, "status", None, None, None).await;
+        }
+        "trigger_register" => {
+            let _ = super::trigger::register_flow(ctx).await;
+        }
+        "trigger_panel" => {
+            let _ = super::trigger::open_panel(ctx).await;
+        }
+        "match_start" => {
+            let _ = super::saito::start_impl(ctx).await;
+        }
+        "match_stop" => {
+            let _ = super::saito::stop_impl(ctx).await;
+        }
+        "music_playlist" => {
+            let _ = super::music::open_playlist_panel(ctx, guild_id).await;
+        }
+        "music_autoplay" => {
+            let _ = super::music::autoplay_impl(ctx, guild_id).await;
+        }
+        "global_start" => {
+            let _ = super::globalvc::global_impl(ctx, "join").await;
+        }
+        "global_stop" => {
+            let _ = super::globalvc::global_impl(ctx, "leave").await;
+        }
+        "gvc_room_list"
         | "gvc_members"
         | "gvc_room_create"
         | "gvc_room_theme"
@@ -564,12 +658,11 @@ async fn dispatch_panel_action(ctx: Context<'_>, guild_id: GuildId, value: &str)
         | "gvc_chat_connect"
         | "gvc_chat_disconnect"
         | "gvc_auto_connect" => {
-            let _ = super::globalvc::global_rooms_impl(ctx).await;
+            let _ = super::globalvc::global_rooms_impl(ctx, value).await;
         }
         _ => {
-            // music_playlist / music_spatial / music_autoplay / music_search /
-            // music_files / radio_panel / echo_* / karaoke_* / changer_* /
-            // trigger_* / match_* / tts_config / tts_say は未配線。
+            // music_spatial / music_search / music_files / tts_config /
+            // tts_say は未配線。
             let _ = ctx
                 .send(
                     poise::CreateReply::default()
@@ -612,9 +705,8 @@ pub async fn studio(
     #[description = "操作"] action: StudioAction,
     #[description = "やまびこの遅延（秒）"] delay: Option<f64>,
     #[description = "文字起こしの投稿先チャンネル"] channel: Option<ChannelId>,
-    #[description = "カラオケの歌詞"] _lyrics: Option<String>,
+    #[description = "カラオケの歌詞"] lyrics: Option<String>,
 ) -> Result<(), Error> {
-    let _ = delay;
     match (feature, action) {
         (StudioFeature::Record, StudioAction::Start) => super::rec::start_impl(ctx).await,
         (StudioFeature::Record, StudioAction::Stop) => super::rec::stop_impl(ctx).await,
@@ -629,34 +721,34 @@ pub async fn studio(
         (StudioFeature::Transcribe, _) => {
             super::transcription::transcribe_impl(ctx, "status", channel).await
         }
-        _ => {
-            ctx.send(
-                poise::CreateReply::default()
-                    .content("その機能・操作は Rust 版ではまだ利用できません。")
-                    .ephemeral(true),
-            )
-            .await?;
-            Ok(())
+        (StudioFeature::Echo, StudioAction::Start) => super::echo::start_impl(ctx, delay).await,
+        (StudioFeature::Echo, StudioAction::Stop) => super::echo::stop_impl(ctx).await,
+        (StudioFeature::Echo, StudioAction::Delay) => super::echo::delay_impl(ctx, delay).await,
+        (StudioFeature::Echo, _) => super::echo::status_impl(ctx).await,
+        (StudioFeature::Karaoke, StudioAction::Start) => {
+            super::karaoke::start_impl(ctx, lyrics).await
         }
+        (StudioFeature::Karaoke, StudioAction::Stop) => super::karaoke::stop_impl(ctx).await,
+        (StudioFeature::Karaoke, StudioAction::Score) => super::karaoke::score_impl(ctx).await,
+        (StudioFeature::Karaoke, _) => super::karaoke::score_impl(ctx).await,
     }
 }
 
-/// ボイスチェンジャー（元: hub.voice_effects）。未配線。
+/// ボイスチェンジャー（元: hub.voice_effects）。
 #[poise::command(slash_command, rename = "effects")]
 pub async fn effects(
     ctx: Context<'_>,
-    #[description = "操作"] _action: EffectAction,
-    #[description = "ピッチ（半音）"] _pitch: Option<f64>,
-    #[description = "バッファ（ミリ秒）"] _buffer_ms: Option<f64>,
-    #[description = "最大遅延（ミリ秒）"] _max_ms: Option<f64>,
+    #[description = "操作"] action: EffectAction,
+    #[description = "ピッチ（半音）"] pitch: Option<f64>,
+    #[description = "バッファ（ミリ秒）"] buffer_ms: Option<f64>,
+    #[description = "最大遅延（ミリ秒）"] max_ms: Option<f64>,
 ) -> Result<(), Error> {
-    ctx.send(
-        poise::CreateReply::default()
-            .content("ボイスチェンジャーは Rust 版ではまだ利用できません。")
-            .ephemeral(true),
-    )
-    .await?;
-    Ok(())
+    let action = match action {
+        EffectAction::Start => "start",
+        EffectAction::Stop => "stop",
+        EffectAction::Status => "status",
+    };
+    super::voicechanger::changer_impl(ctx, action, pitch, buffer_ms, max_ms).await
 }
 
 /// ランダム通話・グローバルVC（元: hub.voice_community）
@@ -665,28 +757,26 @@ pub async fn community(
     ctx: Context<'_>,
     #[description = "ネットワーク"] network: CommunityNetwork,
     #[description = "操作"] action: CommunityAction,
-    #[description = "ルーム名（グローバルVC）"] _room: Option<String>,
-    #[description = "パスワード（グローバルVC）"] _password: Option<String>,
+    #[description = "ルーム名（グローバルVC）"] room: Option<String>,
+    #[description = "パスワード（グローバルVC）"] password: Option<String>,
 ) -> Result<(), Error> {
     match network {
-        CommunityNetwork::Global => {
-            super::globalvc::global_impl(
+        CommunityNetwork::Global => match action {
+            CommunityAction::Start => match room {
+                Some(room) => super::globalvc::join_impl(ctx, &room, password).await,
+                None => super::globalvc::global_impl(ctx, "join").await,
+            },
+            CommunityAction::Stop => super::globalvc::global_impl(ctx, "leave").await,
+        },
+        CommunityNetwork::Match => {
+            super::saito::dispatch(
                 ctx,
                 match action {
-                    CommunityAction::Start => "join",
-                    CommunityAction::Stop => "leave",
+                    CommunityAction::Start => "start",
+                    CommunityAction::Stop => "stop",
                 },
             )
             .await
-        }
-        CommunityNetwork::Match => {
-            ctx.send(
-                poise::CreateReply::default()
-                    .content("ランダム通話は Rust 版ではまだ利用できません。")
-                    .ephemeral(true),
-            )
-            .await?;
-            Ok(())
         }
     }
 }
@@ -725,28 +815,22 @@ pub async fn tts(
     }
 }
 
-/// 音声トリガー（元: hub.voice_trigger）。未配線。
+/// 音声トリガー（元: hub.voice_trigger）。
 #[poise::command(slash_command, rename = "trigger")]
 pub async fn trigger(
     ctx: Context<'_>,
-    #[description = "操作（panel/register）"] _operation: String,
+    #[description = "操作（panel/register）"] operation: String,
 ) -> Result<(), Error> {
-    ctx.send(
-        poise::CreateReply::default()
-            .content("音声トリガーは Rust 版ではまだ利用できません。")
-            .ephemeral(true),
-    )
-    .await?;
-    Ok(())
+    super::trigger::dispatch(ctx, &operation).await
 }
 
-/// グローバルVCルーム（元: hub.voice_global_rooms）。未配線。
+/// グローバルVCルーム（元: hub.voice_global_rooms）。
 #[poise::command(slash_command, rename = "global_rooms")]
 pub async fn global_rooms(
     ctx: Context<'_>,
-    #[description = "操作"] _operation: String,
+    #[description = "操作"] operation: String,
 ) -> Result<(), Error> {
-    super::globalvc::global_rooms_impl(ctx).await
+    super::globalvc::global_rooms_impl(ctx, &operation).await
 }
 
 #[cfg(test)]
