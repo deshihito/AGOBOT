@@ -61,6 +61,24 @@ pub struct Data {
     pub connect4_active_channels: Mutex<HashSet<u64>>,
     /// オセロを開催中のチャンネル ID（元: Othello.games のキー）。
     pub othello_active_channels: Mutex<HashSet<u64>>,
+    /// 花火大会を開催中のチャンネル ID（元: Hanabi.games のキー）。
+    pub hanabi_active_channels: Mutex<HashSet<u64>>,
+    /// こいこいを開催中のチャンネル ID（元: Koikoi.games のキー）。
+    pub koikoi_active_channels: Mutex<HashSet<u64>>,
+    /// ババ抜きを開催中のチャンネル ID（元: Babanuki.games のキー）。
+    pub babanuki_active_channels: Mutex<HashSet<u64>>,
+    /// ダウトを開催中のチャンネル ID（元: Doubt.games のキー）。
+    pub doubt_active_channels: Mutex<HashSet<u64>>,
+    /// コードネームを開催中のチャンネル ID（元: Codenames.games のキー）。
+    pub codenames_active_channels: Mutex<HashSet<u64>>,
+    /// ライアーダイスを開催中のチャンネル ID（元: LiarDice.games のキー）。
+    pub liardice_active_channels: Mutex<HashSet<u64>>,
+    /// めんどうを開催中のチャンネル ID（元: Mendou.games のキー）。
+    pub mendou_active_channels: Mutex<HashSet<u64>>,
+    /// UNOを開催中のチャンネル ID（元: Uno.games のキー）。
+    pub uno_active_channels: Mutex<HashSet<u64>>,
+    /// 大富豪を開催中のチャンネル ID（元: Daifugo.games のキー）。
+    pub daifugo_active_channels: Mutex<HashSet<u64>>,
 }
 
 impl Default for Data {
@@ -105,6 +123,15 @@ impl Data {
             gomoku_active_channels: Mutex::new(HashSet::new()),
             connect4_active_channels: Mutex::new(HashSet::new()),
             othello_active_channels: Mutex::new(HashSet::new()),
+            hanabi_active_channels: Mutex::new(HashSet::new()),
+            koikoi_active_channels: Mutex::new(HashSet::new()),
+            babanuki_active_channels: Mutex::new(HashSet::new()),
+            doubt_active_channels: Mutex::new(HashSet::new()),
+            codenames_active_channels: Mutex::new(HashSet::new()),
+            liardice_active_channels: Mutex::new(HashSet::new()),
+            mendou_active_channels: Mutex::new(HashSet::new()),
+            uno_active_channels: Mutex::new(HashSet::new()),
+            daifugo_active_channels: Mutex::new(HashSet::new()),
         }
     }
 
