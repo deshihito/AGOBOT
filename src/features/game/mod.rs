@@ -7,39 +7,52 @@
 
 pub mod babanuki;
 pub mod board;
+pub mod chess;
+pub mod cipher;
 pub mod codenames;
 pub mod connect4;
 pub mod daifugo;
 pub mod doubt;
+pub mod flash;
 pub mod gambling;
 pub mod game2048;
 pub mod gomoku;
 pub mod guess;
 pub mod hanabi;
 pub mod highlow;
+pub mod hoshi;
 pub mod insider;
 pub mod ito;
 pub mod janken;
+pub mod justone;
 pub mod koikoi;
 pub mod liardice;
-pub mod lobby;
-pub mod mendou;
-pub mod justone;
 pub mod liequiz;
+pub mod lobby;
 pub mod loveletter;
 pub mod majority;
+pub mod mendou;
 pub mod minesweeper;
+pub mod nonogram;
+pub mod nyokki;
 pub mod onenight;
 pub mod othello;
 pub mod party;
+pub mod poker;
 pub mod quiz;
+pub mod ruins;
 pub mod shinkei;
+pub mod shiritori;
+pub mod shogi;
 pub mod sudoku;
 pub mod thirtyone;
 pub mod twochoice;
 pub mod uno;
 pub mod wallet;
+pub mod wirecut;
+pub mod wordle;
 pub mod wordwolf;
+pub mod yotsuba;
 
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -84,6 +97,19 @@ pub fn commands() -> Vec<poise::Command<Data, Error>> {
         loveletter::loveletter(),
         wordwolf::wordwolf(),
         quiz::quiz(),
+        poker::poker(),
+        shogi::shogi(),
+        chess::chess(),
+        wordle::wordle(),
+        cipher::cipher(),
+        wirecut::wirecut(),
+        nyokki::nyokki(),
+        yotsuba::yotsuba(),
+        ruins::ruins(),
+        hoshi::hoshi(),
+        shiritori::shiritori(),
+        nonogram::nonogram(),
+        flash::flash(),
     ]
 }
 
