@@ -33,6 +33,29 @@ pub struct Config {
     /// 広告審査オーナーの Discord ID（原本: OWNER_DISCORD_ID、lib/ads.ts）。
     /// 数字のみのときだけ有効として扱うのは利用側（owner_discord_id）。
     pub owner_discord_id: Option<String>,
+    /// Google OAuth（原本: GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET /
+    /// GOOGLE_REDIRECT_URI、lib/auth.ts の isGoogleConfigured）。
+    pub google_client_id: Option<String>,
+    pub google_client_secret: Option<String>,
+    pub google_redirect_uri: Option<String>,
+    /// Coder 実行サービス（原本: BOT_CODER_BASE_URL / CODER_SERVICE_SHARED_SECRET、
+    /// app/api/coder/run/route.ts）。
+    pub coder_base_url: Option<String>,
+    pub coder_service_secret: Option<String>,
+    /// One Prompter のユーザーキー暗号鍵（原本: ONE_PROMPTER_KEY_SECRET、
+    /// lib/one-prompter/one-prompter-user-key.ts）。
+    pub one_prompter_key_secret: Option<String>,
+    /// DeepAI Code（原本: DEEPAI_CODE_API_KEY / DEEPAI_API_KEY /
+    /// DEEPAI_CODE_BASE_URL、lib/deepai-code.ts）。
+    pub deepai_code_api_key: Option<String>,
+    pub deepai_api_key: Option<String>,
+    pub deepai_code_base_url: Option<String>,
+    /// One Prompter の生成モデル上書き（原本: ONE_PROMPTER_MODEL、
+    /// lib/one-prompter/one-prompter-server.ts。既定は muse-ember）。
+    pub one_prompter_model: Option<String>,
+    /// viewslopper の外観採点モデル上書き（原本: VIEWSLOPPER_VISION_MODEL、
+    /// lib/viewslopper/viewslopper-server.ts）。
+    pub viewslopper_vision_model: Option<String>,
 }
 
 impl Default for Config {
@@ -49,6 +72,17 @@ impl Default for Config {
             discord_redirect_uri: None,
             discord_session_secret: None,
             owner_discord_id: None,
+            google_client_id: None,
+            google_client_secret: None,
+            google_redirect_uri: None,
+            coder_base_url: None,
+            coder_service_secret: None,
+            one_prompter_key_secret: None,
+            deepai_code_api_key: None,
+            deepai_api_key: None,
+            deepai_code_base_url: None,
+            one_prompter_model: None,
+            viewslopper_vision_model: None,
         }
     }
 }
@@ -73,6 +107,40 @@ impl Config {
     /// 原本 lib/bot-api.ts の isBotApiConfigured()。
     pub fn is_bot_api_configured(&self) -> bool {
         self.bot_api_base_url.is_some() && self.bot_api_key.is_some()
+    }
+
+    /// 原本 lib/auth.ts の isGoogleConfigured()。
+    pub fn is_google_configured(&self) -> bool {
+        self.google_client_id.is_some()
+            && self.google_client_secret.is_some()
+            && self.google_redirect_uri.is_some()
+    }
+
+    /// 原本 lib/deepai-code.ts の deepaiApiKeys(): DEEPAI_CODE_API_KEY を
+    /// 優先し、無ければ DEEPAI_API_KEY（どちらも trim 済みの非空のみ）。
+    pub fn deepai_api_key(&self) -> Option<&str> {
+        self.deepai_code_api_key
+            .as_deref()
+            .map(str::trim)
+            .filter(|v| !v.is_empty())
+            .or_else(|| {
+                self.deepai_api_key
+                    .as_deref()
+                    .map(str::trim)
+                    .filter(|v| !v.is_empty())
+            })
+    }
+
+    /// 原本 lib/deepai-code.ts の deepaiBaseUrl()（既定 https://api.deepai.org、
+    /// 末尾スラッシュ除去）。
+    pub fn deepai_base_url(&self) -> String {
+        let base = self
+            .deepai_code_base_url
+            .as_deref()
+            .map(str::trim)
+            .filter(|v| !v.is_empty())
+            .unwrap_or("https://api.deepai.org");
+        base.trim_end_matches('/').to_string()
     }
 }
 
@@ -127,6 +195,39 @@ impl Config {
                 }
                 "OWNER_DISCORD_ID" if !value.is_empty() => {
                     config.owner_discord_id = Some(value.to_string());
+                }
+                "GOOGLE_CLIENT_ID" if !value.is_empty() => {
+                    config.google_client_id = Some(value.to_string());
+                }
+                "GOOGLE_CLIENT_SECRET" if !value.is_empty() => {
+                    config.google_client_secret = Some(value.to_string());
+                }
+                "GOOGLE_REDIRECT_URI" if !value.is_empty() => {
+                    config.google_redirect_uri = Some(value.to_string());
+                }
+                "BOT_CODER_BASE_URL" if !value.is_empty() => {
+                    config.coder_base_url = Some(value.to_string());
+                }
+                "CODER_SERVICE_SHARED_SECRET" if !value.is_empty() => {
+                    config.coder_service_secret = Some(value.to_string());
+                }
+                "ONE_PROMPTER_KEY_SECRET" if !value.is_empty() => {
+                    config.one_prompter_key_secret = Some(value.to_string());
+                }
+                "DEEPAI_CODE_API_KEY" if !value.is_empty() => {
+                    config.deepai_code_api_key = Some(value.to_string());
+                }
+                "DEEPAI_API_KEY" if !value.is_empty() => {
+                    config.deepai_api_key = Some(value.to_string());
+                }
+                "DEEPAI_CODE_BASE_URL" if !value.is_empty() => {
+                    config.deepai_code_base_url = Some(value.to_string());
+                }
+                "ONE_PROMPTER_MODEL" if !value.is_empty() => {
+                    config.one_prompter_model = Some(value.to_string());
+                }
+                "VIEWSLOPPER_VISION_MODEL" if !value.is_empty() => {
+                    config.viewslopper_vision_model = Some(value.to_string());
                 }
                 _ => {}
             }

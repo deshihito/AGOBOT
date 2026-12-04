@@ -1,24 +1,31 @@
 //! /api ルーティング骨格。
 //!
 //! 原本: deshihito/BOT web/app/api/ 配下の route.ts 群（91本）。
-//! 実装済み: health、build-status、auth/*（Discord OAuth 開始/コールバック・
-//! me・logout）、bgcut/result、dashboard/guilds/{guildId}、dashboard/ads 系
-//! （ads 一覧/申請/編集、admin/ads 審査）。残りは各グループの移植バッチが
-//! この Router へ足していく。未移植パスは JSON の 404 を返す（原本 Next の
-//! 404 HTML とは意図的に変えている: API の受け口のため）。
+//! 実装済み: health、build-status、auth/*（Discord/Google OAuth 開始/
+//! コールバック・me・logout）、bgcut/result、dashboard 系、balku/online
+//! ルーム系、worldbox 系、lll 系（10本）、activity/games-auth、coder/run、
+//! one-prompter（本体＋key）、viewslopper。これで原本の全91ルートが揃った。
+//! 未知パスは JSON の 404 を返す（原本 Next の 404 HTML とは意図的に
+//! 変えている: API の受け口のため）。
 
 pub mod ads_routes;
 pub mod auth_routes;
 pub mod balku_routes;
 pub mod bgcut_result;
 pub mod build_status;
+pub mod coder_routes;
 pub mod dashboard_routes;
+pub mod games_auth_routes;
+pub mod google_auth_routes;
+pub mod lll_routes;
+pub mod one_prompter_routes;
 pub mod online_routes;
 pub mod request;
 pub mod respond;
 pub mod room_http;
 #[cfg(test)]
 pub mod test_support;
+pub mod viewslopper_routes;
 pub mod worldbox;
 
 use std::sync::Arc;
@@ -50,8 +57,39 @@ pub fn api_router() -> Router<Arc<AppState>> {
             get(auth_routes::discord_authorize),
         )
         .route("/auth/discord/callback", get(auth_routes::discord_callback))
+        .route(
+            "/auth/google/authorize",
+            get(google_auth_routes::google_authorize),
+        )
+        .route(
+            "/auth/google/callback",
+            get(google_auth_routes::google_callback),
+        )
         .route("/auth/me", get(auth_routes::auth_me))
         .route("/auth/logout", post(auth_routes::auth_logout))
+        .route("/activity/games-auth", post(games_auth_routes::games_auth))
+        .route("/coder/run", post(coder_routes::coder_run))
+        .route(
+            "/one-prompter",
+            post(one_prompter_routes::post_one_prompter),
+        )
+        .route(
+            "/one-prompter/key",
+            get(one_prompter_routes::get_one_prompter_key)
+                .post(one_prompter_routes::post_one_prompter_key)
+                .delete(one_prompter_routes::delete_one_prompter_key),
+        )
+        .route("/viewslopper", post(viewslopper_routes::post_viewslopper))
+        .route("/lll/session", post(lll_routes::post_session))
+        .route("/lll/profile", get(lll_routes::get_profile))
+        .route("/lll/team", post(lll_routes::post_team))
+        .route("/lll/grow", post(lll_routes::post_grow))
+        .route("/lll/mission", post(lll_routes::post_mission))
+        .route("/lll/appraise", post(lll_routes::post_appraise))
+        .route("/lll/pvp", post(lll_routes::post_pvp))
+        .route("/lll/battle/start", post(lll_routes::post_battle_start))
+        .route("/lll/battle/action", post(lll_routes::post_battle_action))
+        .route("/lll/battle/{id}", get(lll_routes::get_battle))
         .route("/bgcut/result", post(bgcut_result::post_bgcut_result))
         .route(
             "/dashboard/guilds/{guildId}",

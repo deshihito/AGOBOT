@@ -15,8 +15,14 @@ pub mod catalog;
 pub mod dashboard_core;
 pub mod games_catalog;
 pub mod hoyo;
+pub mod lll_battle;
+pub mod lll_game;
+pub mod lll_server;
+pub mod one_prompter;
 pub mod online;
 pub mod site;
+pub mod viewslopper;
+pub mod viewslopper_server;
 pub mod worldbox;
 
 /// 1970-01-01 からの経過日数 → (年, 月, 日)。Howard Hinnant の civil_from_days。
