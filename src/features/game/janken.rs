@@ -575,7 +575,11 @@ pub async fn janken(
     ctx: Context<'_>,
     #[description = "賭け金（1人あたり 0〜500 AGO、0 なら賭けなし）"] wager: Option<i64>,
 ) -> Result<(), Error> {
-    let wager = wager.unwrap_or(0).clamp(0, MAX_WAGER);
+    start_from_hub(ctx, wager.unwrap_or(0).clamp(0, MAX_WAGER)).await
+}
+
+/// ハブからの開始（元: Janken.start_recruit）
+pub async fn start_from_hub(ctx: Context<'_>, wager: i64) -> Result<(), Error> {
     let data = ctx.data();
     refund_orphaned(data);
     // 賭け金ありの募集開始はマネー系操作 (E-7): 逮捕中は拒否する。

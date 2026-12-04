@@ -74,6 +74,11 @@ fn panel_components(game: &LiarDiceGame<rand::rngs::StdRng>) -> Vec<CreateAction
 /// ライアーダイスの募集と対戦を進行します（元: LiarDice.start_recruit）
 #[poise::command(slash_command, rename = "liardice")]
 pub async fn liardice(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().liardice_active_channels.lock().unwrap();

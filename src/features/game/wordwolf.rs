@@ -61,6 +61,11 @@ pub async fn wordwolf(ctx: Context<'_>) -> Result<(), Error> {
     run_guarded(ctx, GAME_ID, run_session(ctx)).await
 }
 
+/// ハブからの開始（元: WordWolf.start_recruit）
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
+    run_guarded(ctx, GAME_ID, run_session(ctx)).await
+}
+
 async fn run_session(ctx: Context<'_>) -> Result<(), Error> {
     let http = ctx.serenity_context();
     let shard = ctx.serenity_context().shard.clone();

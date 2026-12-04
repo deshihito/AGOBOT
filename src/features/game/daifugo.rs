@@ -131,6 +131,11 @@ fn panel_components(game: &DaifugoGame) -> Vec<CreateActionRow> {
 /// 大富豪の募集と対戦を進行します（元: Daifugo.start_recruit）
 #[poise::command(slash_command, rename = "daifugo")]
 pub async fn daifugo(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().daifugo_active_channels.lock().unwrap();

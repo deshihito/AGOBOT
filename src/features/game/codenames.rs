@@ -99,6 +99,11 @@ fn recruit_text(session: &Session, seconds_left: u64) -> String {
 /// コードネームの募集と対戦を進行します（元: CodenamesCog.codenames）
 #[poise::command(slash_command, rename = "codenames")]
 pub async fn codenames(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().codenames_active_channels.lock().unwrap();

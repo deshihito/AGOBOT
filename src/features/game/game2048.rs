@@ -184,6 +184,11 @@ fn panel_components(panel: &Panel) -> Vec<CreateActionRow> {
 /// 2048 を進行します（元: Game2048Cog.start_recruit）
 #[poise::command(slash_command, rename = "game2048")]
 pub async fn game2048(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let http = ctx.serenity_context();
     let shard = ctx.serenity_context().shard.clone();
     let channel_id = ctx.channel_id();

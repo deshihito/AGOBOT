@@ -149,6 +149,11 @@ fn panel_components(mode: Mode) -> Vec<CreateActionRow> {
 /// ハイ＆ローの挑戦を進行します（元: HighLow.start_recruit）
 #[poise::command(slash_command, rename = "highlow")]
 pub async fn highlow(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（元: HighLow.start_recruit）
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let mut rng = rand::rngs::StdRng::from_entropy();
     let mut game = HighLowGame::new(&mut rng);
     run_panel(ctx, &mut game).await

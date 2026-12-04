@@ -17,8 +17,9 @@ use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ActionRowComponent, CreateActionRow, CreateEmbed, CreateInputText, CreateInteractionResponse,
-    CreateInteractionResponseMessage, CreateModal, InputTextStyle, ModalInteraction,
+    ActionRowComponent, ComponentInteraction, CreateActionRow, CreateEmbed, CreateInputText,
+    CreateInteractionResponse, CreateInteractionResponseMessage, CreateModal, InputTextStyle,
+    ModalInteraction,
 };
 
 use crate::features::{Context, Data, Error};
@@ -95,19 +96,9 @@ pub async fn guess(ctx: Context<'_>) -> Result<(), Error> {
     let http = app_ctx.serenity_context;
     let shard = http.shard.clone();
     let author_id = app_ctx.interaction.user.id;
-    let modal = CreateModal::new("guess:modal", "数字当て").components(vec![
-        CreateActionRow::InputText(
-            CreateInputText::new(InputTextStyle::Short, "賭け額（1以上の整数）", "bet")
-                .max_length(12),
-        ),
-        CreateActionRow::InputText(
-            CreateInputText::new(InputTextStyle::Short, "数字（1・2・3 のどれか）", "choice")
-                .max_length(1),
-        ),
-    ]);
     app_ctx
         .interaction
-        .create_response(http, CreateInteractionResponse::Modal(modal))
+        .create_response(http, CreateInteractionResponse::Modal(guess_modal()))
         .await?;
 
     let submit = serenity::collector::ModalInteractionCollector::new(&shard)
@@ -129,6 +120,52 @@ pub async fn guess(ctx: Context<'_>) -> Result<(), Error> {
         return Ok(());
     };
     play(http, &submit, app_ctx.data(), bet, choice).await
+}
+
+/// 数字当ての入力モーダル（Python 版 GuessModal）。
+fn guess_modal() -> CreateModal {
+    CreateModal::new("guess:modal", "数字当て").components(vec![
+        CreateActionRow::InputText(
+            CreateInputText::new(InputTextStyle::Short, "賭け額（1以上の整数）", "bet")
+                .max_length(12),
+        ),
+        CreateActionRow::InputText(
+            CreateInputText::new(InputTextStyle::Short, "数字（1・2・3 のどれか）", "choice")
+                .max_length(1),
+        ),
+    ])
+}
+
+/// ハブの「募集する」からの開始（モーダルはボタンの応答で開く）。
+pub async fn start_from_hub(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    data: &Data,
+) -> Result<(), Error> {
+    let shard = http.shard.clone();
+    let author_id = interaction.user.id;
+    interaction
+        .create_response(http, CreateInteractionResponse::Modal(guess_modal()))
+        .await?;
+    let submit = serenity::collector::ModalInteractionCollector::new(&shard)
+        .author_id(author_id)
+        .timeout(Duration::from_secs(MODAL_WAIT_SECONDS))
+        .filter(|i| i.data.custom_id == "guess:modal")
+        .await;
+    let Some(submit) = submit else {
+        return Ok(());
+    };
+    let (bet_raw, choice_raw) = modal_values(&submit);
+    let Some((bet, choice)) = parse_modal_inputs(&bet_raw, &choice_raw) else {
+        respond_ephemeral(
+            http,
+            &submit,
+            "賭け額と数字は半角の整数で入力してください。",
+        )
+        .await?;
+        return Ok(());
+    };
+    play(http, &submit, data, bet, choice).await
 }
 
 /// モーダルの送信値（custom_id "bet" / "choice"）を取り出す。

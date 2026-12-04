@@ -17,17 +17,19 @@ pub mod gomoku;
 pub mod guess;
 pub mod hanabi;
 pub mod highlow;
+pub mod hub;
+pub mod hub_guides;
 pub mod insider;
 pub mod ito;
 pub mod janken;
+pub mod justone;
 pub mod koikoi;
 pub mod liardice;
-pub mod lobby;
-pub mod mendou;
-pub mod justone;
 pub mod liequiz;
+pub mod lobby;
 pub mod loveletter;
 pub mod majority;
+pub mod mendou;
 pub mod minesweeper;
 pub mod onenight;
 pub mod othello;
@@ -49,6 +51,7 @@ use crate::features::{Data, Error};
 /// game カテゴリの poise コマンド一覧（main.rs の登録用）。
 pub fn commands() -> Vec<poise::Command<Data, Error>> {
     vec![
+        hub::game(),
         janken::janken(),
         highlow::highlow(),
         twochoice::twochoice(),

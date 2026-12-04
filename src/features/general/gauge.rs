@@ -198,6 +198,11 @@ async fn send_panel(ctx: Context<'_>, title: &str, body: &str) -> Result<serenit
 /// 価値観ゲージの募集と対戦を進行します
 #[poise::command(slash_command, rename = "gauge")]
 pub async fn gauge(ctx: Context<'_>) -> Result<(), Error> {
+    start_from_hub(ctx).await
+}
+
+/// ハブからの開始（スラッシュコマンドと同じ進行）。
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let inserted = ctx
         .data()

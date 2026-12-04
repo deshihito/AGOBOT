@@ -315,6 +315,20 @@ pub async fn othello(
     #[description = "CPU対戦にするかどうか"] cpu: Option<bool>,
     #[description = "CPUの難易度（1〜10、既定5）"] difficulty: Option<i64>,
 ) -> Result<(), Error> {
+    start_from_hub(
+        ctx,
+        cpu.unwrap_or(false),
+        difficulty.unwrap_or(5).clamp(1, 10),
+    )
+    .await
+}
+
+/// ハブからの開始（元: start_recruit）
+pub async fn start_from_hub(
+    ctx: Context<'_>,
+    cpu_mode: bool,
+    difficulty: i64,
+) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().othello_active_channels.lock().unwrap();
@@ -329,8 +343,7 @@ pub async fn othello(
         .await?;
         return Ok(());
     }
-    let difficulty = difficulty.unwrap_or(5).clamp(1, 10);
-    let result = run_recruit(ctx, cpu.unwrap_or(false), difficulty).await;
+    let result = run_recruit(ctx, cpu_mode, difficulty).await;
     ctx.data()
         .othello_active_channels
         .lock()
@@ -612,6 +625,267 @@ async fn take_turn(
             }
         }
     }
+}
+
+// ---------------------------------------------------------------------------
+// 再起動復旧（元: game_restore.restore_after_restart の othello 分）
+// ---------------------------------------------------------------------------
+
+/// 保存 state から対局を組み直す（形式は [`state_json`] と対）。
+pub fn session_from_state(state: &Json) -> Option<Session> {
+    let players = state.get("players")?;
+    let member = |v: &Json| -> Option<(u64, String)> {
+        Some((
+            j_int(v.get("id"))? as u64,
+            j_str(v.get("name"))?.to_string(),
+        ))
+    };
+    let (black, black_name) = member(players.get("black")?)?;
+    let (white, white_name) = match players.get("white")? {
+        Json::Null => (None, String::new()),
+        v => {
+            let (id, name) = member(v)?;
+            (Some(id), name)
+        }
+    };
+    let mut names = HashMap::new();
+    names.insert(black, black_name);
+    if let Some(w) = white {
+        names.insert(w, white_name);
+    }
+    let mut board = new_board();
+    for (r, row) in j_arr(state.get("board"))?.iter().enumerate() {
+        for (c, ch) in j_str(Some(row))?.chars().enumerate() {
+            board[r][c] = match ch {
+                '●' => Cell::Black,
+                '○' => Cell::White,
+                _ => Cell::Empty,
+            };
+        }
+    }
+    let turn = if j_str(state.get("turn"))? == "○" {
+        Cell::White
+    } else {
+        Cell::Black
+    };
+    Some(Session {
+        board,
+        black,
+        white,
+        turn,
+        pass_count: j_int(state.get("pass_count"))? as usize,
+        difficulty: j_int(state.get("difficulty"))?,
+        host_id: j_int(state.get("host_id"))? as u64,
+        names,
+    })
+}
+
+fn j_int(v: Option<&Json>) -> Option<i64> {
+    match v {
+        Some(Json::Int(n)) => Some(*n),
+        Some(Json::Num(n)) => Some(*n as i64),
+        _ => None,
+    }
+}
+
+fn j_str(v: Option<&Json>) -> Option<&str> {
+    match v {
+        Some(Json::Str(s)) => Some(s.as_str()),
+        _ => None,
+    }
+}
+
+fn j_arr(v: Option<&Json>) -> Option<&Vec<Json>> {
+    match v {
+        Some(Json::Arr(items)) => Some(items),
+        _ => None,
+    }
+}
+
+/// 復旧したオセロセッション。対話は hub のステップ駆動で進める。
+pub struct RestoredOthello {
+    pub session: Session,
+    pub guild_id: u64,
+    pub panel: Message,
+    font: Option<TextFont>,
+}
+
+/// 復旧開始: 盤面パネルを出し直して手番を進める。
+pub async fn restore_start(
+    http: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    channel_id: u64,
+    state: &Json,
+) -> Result<Option<RestoredOthello>, Error> {
+    let Some(session) = session_from_state(state) else {
+        return Ok(None);
+    };
+    let font = load_board_font();
+    let panel = serenity::ChannelId::new(channel_id)
+        .send_message(
+            http,
+            CreateMessage::new()
+                .embed(panel_embed(&turn_body(&session), None, true))
+                .components(move_components(&legal_moves(&session.board, session.turn)))
+                .add_file(board_attachment(
+                    render_board(
+                        &session.board,
+                        &legal_moves(&session.board, session.turn),
+                        font.as_ref(),
+                    ),
+                    BOARD_FILE,
+                )),
+        )
+        .await?;
+    let mut restored = RestoredOthello {
+        session,
+        guild_id,
+        panel,
+        font,
+    };
+    restore_advance(http, data, &mut restored).await?;
+    Ok(Some(restored))
+}
+
+/// 終了表示にしてスナップショットを消す（run_game の後段）。
+async fn restore_finish(
+    http: &serenity::Context,
+    data: &Data,
+    restored: &mut RestoredOthello,
+) -> Result<(), Error> {
+    let outcome = outcome_text(data, restored.guild_id, &restored.session);
+    edit_board_panel(
+        http,
+        &mut restored.panel,
+        panel_embed(&outcome, Some("オセロ 終了"), true),
+        vec![],
+        Some(board_attachment(
+            render_board(&restored.session.board, &[], restored.font.as_ref()),
+            BOARD_FILE,
+        )),
+    )
+    .await?;
+    clear_session(data, GAME_ID, restored.panel.channel_id.get());
+    Ok(())
+}
+
+/// 手番を進められるだけ進める（パス・CPU 手番・終了判定）。
+/// true = 人間の手番待ちで継続、false = 終了した。
+async fn restore_advance(
+    http: &serenity::Context,
+    data: &Data,
+    restored: &mut RestoredOthello,
+) -> Result<bool, Error> {
+    let channel_id = restored.panel.channel_id.get();
+    let mut rng = rand::rngs::StdRng::from_entropy();
+    loop {
+        save_session(
+            data,
+            GAME_ID,
+            channel_id,
+            restored.guild_id,
+            state_json(&restored.session),
+        );
+        let moves = legal_moves(&restored.session.board, restored.session.turn);
+        if moves.is_empty() {
+            restored.session.pass_count += 1;
+            let (b, w) = score(&restored.session.board);
+            if restored.session.pass_count >= 2 || b + w >= SIZE * SIZE {
+                restore_finish(http, data, restored).await?;
+                return Ok(false);
+            }
+            let passed = if restored.session.turn == Cell::Black {
+                player_label(Some(restored.session.black))
+            } else {
+                player_label(restored.session.white)
+            };
+            restored.session.turn = restored.session.turn.opponent();
+            edit_board_panel(
+                http,
+                &mut restored.panel,
+                panel_embed(
+                    &format!("{passed} さんは置ける場所がないためパス。"),
+                    None,
+                    true,
+                ),
+                vec![],
+                Some(board_attachment(
+                    render_board(&restored.session.board, &[], restored.font.as_ref()),
+                    BOARD_FILE,
+                )),
+            )
+            .await?;
+            continue;
+        }
+        if restored.session.turn == Cell::White && restored.session.cpu_mode() {
+            let mv = choose_ai_move(
+                &restored.session.board,
+                Cell::White,
+                restored.session.difficulty as i32,
+                &mut rng,
+            );
+            if let Some((r, c)) = mv {
+                play_move(&mut restored.session.board, Cell::White, r, c);
+            }
+            restored.session.pass_count = 0;
+            restored.session.turn = Cell::Black;
+            continue;
+        }
+        edit_board_panel(
+            http,
+            &mut restored.panel,
+            panel_embed(&turn_body(&restored.session), None, true),
+            move_components(&moves),
+            Some(board_attachment(
+                render_board(&restored.session.board, &moves, restored.font.as_ref()),
+                BOARD_FILE,
+            )),
+        )
+        .await?;
+        return Ok(true);
+    }
+}
+
+/// 復旧セッションへの1インタラクション（take_turn の対話側）。
+/// true = 継続、false = 終了した。
+pub async fn restore_step(
+    http: &serenity::Context,
+    data: &Data,
+    restored: &mut RestoredOthello,
+    interaction: &ComponentInteraction,
+) -> Result<bool, Error> {
+    let uid = restored.session.current_user().unwrap_or(0);
+    if interaction.user.id.get() != uid {
+        respond_ephemeral(http, interaction, ONLY_CURRENT).await?;
+        return Ok(true);
+    }
+    if interaction.data.custom_id != "othello:move" {
+        defer_update(http, interaction).await?;
+        return Ok(true);
+    }
+    let label = select_value(interaction).and_then(|v| v.chars().next());
+    defer_update(http, interaction).await?;
+    let Some(label) = label else {
+        return Ok(true);
+    };
+    let moves = legal_moves(&restored.session.board, restored.session.turn);
+    let labelled = labelled_moves(&moves).unwrap_or_default();
+    let Some(&(_, mv)) = labelled.iter().find(|(l, _)| *l == label) else {
+        return Ok(true);
+    };
+    if !moves.contains(&mv) {
+        return Ok(true);
+    }
+    play_move(
+        &mut restored.session.board,
+        restored.session.turn,
+        mv.0,
+        mv.1,
+    );
+    restored.session.pass_count = 0;
+    restored.session.turn = restored.session.turn.opponent();
+    restore_advance(http, data, restored).await
 }
 
 #[cfg(test)]

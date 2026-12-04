@@ -79,7 +79,15 @@ async fn event_handler(
             use agobot::features::support;
             match interaction {
                 serenity::Interaction::Component(component) => {
-                    support::handle_component(ctx, data, component).await;
+                    // 復旧セッション宛てのボタン/セレクトは hub が受ける。
+                    if agobot::features::game::hub::is_restored_component(data, component) {
+                        agobot::features::game::hub::handle_restored_component(
+                            ctx, data, component,
+                        )
+                        .await;
+                    } else {
+                        support::handle_component(ctx, data, component).await;
+                    }
                 }
                 serenity::Interaction::Modal(modal) => {
                     support::handle_modal(ctx, data, modal).await;
@@ -167,7 +175,10 @@ async fn main() -> Result<(), Error> {
             Box::pin(async move {
                 tracing::info!("logged in as {}", ready.user.name);
                 poise::builtins::register_globally(ctx, &framework.options().commands).await?;
-                Ok(Data::new())
+                let data = Data::new();
+                // 再起動で止まっていた対局の復旧（元: game_restore）。
+                agobot::features::game::hub::restore_on_startup(ctx, &data).await;
+                Ok(data)
             })
         })
         .build();

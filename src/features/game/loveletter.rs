@@ -92,6 +92,11 @@ pub async fn loveletter(ctx: Context<'_>) -> Result<(), Error> {
     run_guarded(ctx, GAME_ID, run_session(ctx)).await
 }
 
+/// ハブからの開始（元: LoveLetter.start_recruit）
+pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
+    run_guarded(ctx, GAME_ID, run_session(ctx)).await
+}
+
 fn hand_components(game: &LoveLetterGame, uid: u64) -> Vec<CreateActionRow> {
     let legal = game.legal_cards();
     let buttons: Vec<CreateButton> = game
