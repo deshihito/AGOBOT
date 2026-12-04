@@ -19,6 +19,7 @@ pub mod respond;
 pub mod room_http;
 #[cfg(test)]
 pub mod test_support;
+pub mod worldbox;
 
 use std::sync::Arc;
 
@@ -112,5 +113,6 @@ pub fn api_router() -> Router<Arc<AppState>> {
             "/online/{game}/rooms/{code}/cpu",
             post(online_routes::set_cpu),
         )
+        .nest("/worldbox", worldbox::worldbox_router())
         .fallback(|| async { respond::api_not_found() })
 }
