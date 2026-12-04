@@ -16,7 +16,7 @@
 //! - worldbox_profiles: キー = ownerKey
 //! - worldbox_party: partyId / "member:<key>" / "invite:<key>"
 //! - worldbox_wars: "state"
-//! - worldbox_pvp: "queue" / "duel:<id>" / "byuser:<key>"
+//! - worldbox_pvp: "queue" / "duel:<id>" / "by-user:<key>"
 //! - worldbox_arena: "session:<key>"
 //! - worldbox_tournament / worldbox_casino_tournament: "current"
 //! - worldbox_casino: "session:<key>" / "state:<key>"
@@ -44,13 +44,23 @@ use axum::Router;
 use serde_json::{json, Map, Value};
 use std::collections::HashMap;
 
+use crate::api::worldbox::g3::online as online3;
 use crate::api::worldbox::{
     wb_bot_api, wb_error, wb_kv_delete, wb_kv_get_json, wb_kv_get_string, wb_kv_list,
     wb_kv_set_json, wb_kv_set_string, wb_ok, wb_owner_key, wb_parse_body, wb_same_origin,
     wb_session, wb_user_lock,
 };
 use crate::db::bot_api::{unix_ms_now, BotApiFilter};
+use crate::weblib::worldbox::g2::lobby::tables::LOBBY_OBJECTS;
+use crate::weblib::worldbox::g3::bridge::{
+    build_economy_op, BuildOpInput, ECONOMY_AMOUNT_MAX, GAMBLE_PAYOUT_MAX,
+};
 use crate::weblib::worldbox::g4 as lib;
+use crate::weblib::worldbox::g4::casino as casino_lib;
+use crate::weblib::worldbox::g4::combat as combat_lib;
+use crate::weblib::worldbox::g4::racing as racing_lib;
+use crate::weblib::worldbox::g4::tournament as tourney_lib;
+use crate::weblib::worldbox::g4::vitals as vitals_lib;
 use crate::AppState;
 
 pub const NS_NATIONS: &str = "worldbox_nations";
@@ -1389,11 +1399,8 @@ async fn union_goals_get(state: Arc<AppState>, headers: HeaderMap) -> Response {
 
 // ------------------------------------------------------------ roles
 // 原本: web/app/api/worldbox/roles/route.ts
-// 蘇生（revive）と技（skill）のうち、モブ配置・インスタンス判定に依存
-// しない set_role と GET を実装する。revive / skill は原本が
-// mobs-online / instances-online の配置検証を必須とするため、
-// ここでは profile と deaths の読み書きのみで完結する範囲に限る
-// （未実装分は報告参照）。
+// set_role / revive / skill / GET を実装する。revive は2段階ロック、
+// skill は配置再計算（mobsInSpace）で対象を解決する。
 
 fn skill_json(profile: &Value, now: i64) -> Value {
     let role = profile["role"].as_str().unwrap_or("free");
@@ -1486,6 +1493,336 @@ async fn roles_get(
     }))
 }
 
+// ------------------------------------------------------------ roles: 共通ヘルパー
+// 原本: web/lib/worldbox/roles-online.ts / vitals.ts / mobs-online.ts。
+// revive / skill / vitals / mobs で共有する位置解決・死亡記録・モブ状態。
+
+const NS_WARP: &str = "worldbox_warp";
+const NS_TILES: &str = "worldbox_tiles";
+const DEATH_TTL_MS: i64 = 90_000;
+
+/// 位置解決（原本 actorWorldPosition）: プレゼンス（同一 space）→
+/// 申告 px/py → セーブ（同一 space）の順。
+async fn actor_pos_in_space(
+    state: &AppState,
+    owner_key: &str,
+    space: &str,
+    reported: Option<(f64, f64)>,
+) -> Option<(f64, f64)> {
+    if let Some(p) = my_presence(state, owner_key).await {
+        if p["space"].as_str() == Some(space) {
+            if let (Some(x), Some(y)) = (p["x"].as_f64(), p["y"].as_f64()) {
+                return Some((x, y));
+            }
+        }
+    }
+    if let Some((x, y)) = reported {
+        if x.is_finite() && y.is_finite() {
+            return Some((x, y));
+        }
+    }
+    let save = wb_kv_get_json(state, "worldbox_save", owner_key).await?;
+    if save["space"].as_str() == Some(space) {
+        if let (Some(x), Some(y)) = (save["x"].as_f64(), save["y"].as_f64()) {
+            return Some((x, y));
+        }
+    }
+    None
+}
+
+/// 死亡記録の一覧（原本 listDeaths、TTL 90秒）。
+async fn list_deaths(state: &AppState, now: i64) -> Vec<(String, Value)> {
+    wb_kv_list(state, NS_DEATHS)
+        .await
+        .into_iter()
+        .filter(|(_, raw)| raw.is_object() && now - raw["at"].as_i64().unwrap_or(0) <= DEATH_TTL_MS)
+        .collect()
+}
+
+async fn record_death(
+    state: &AppState,
+    owner_key: &str,
+    name: &str,
+    space: &str,
+    x: f64,
+    y: f64,
+    now: i64,
+) -> bool {
+    wb_kv_set_json(
+        state,
+        NS_DEATHS,
+        owner_key,
+        &json!({"name": name, "space": space, "x": x, "y": y, "at": now}),
+    )
+    .await
+}
+
+async fn clear_death(state: &AppState, owner_key: &str) -> bool {
+    wb_kv_delete(state, NS_DEATHS, owner_key).await
+}
+
+async fn load_mob_state(state: &AppState, key: &str) -> Option<combat_lib::MobState> {
+    let raw = wb_kv_get_json(state, NS_MOBS, key).await;
+    combat_lib::parse_mob_state(raw.as_ref())
+}
+
+async fn store_mob_state(state: &AppState, key: &str, st: Option<&combat_lib::MobState>) -> bool {
+    match st {
+        Some(s) => wb_kv_set_json(state, NS_MOBS, key, &s.to_value()).await,
+        None => wb_kv_delete(state, NS_MOBS, key).await,
+    }
+}
+
+/// 熟練 XP を加減する（下限 0、原本 addMasteryXp の負数対応版）。
+fn add_mastery(profile: &Value, role: &str, delta: i64) -> Value {
+    if role == "free" || delta == 0 {
+        return profile.clone();
+    }
+    let mut out = profile.clone();
+    let cur = out["mastery"][role].as_i64().unwrap_or(0);
+    let next = (cur + delta).max(0);
+    if !out["mastery"].is_object() {
+        out["mastery"] = json!({});
+    }
+    out["mastery"][role] = json!(next);
+    out
+}
+
+/// ダンジョンセッションの読み書き（g2 api と同形式）。
+async fn load_dungeon_session_typed(
+    state: &AppState,
+    floor1_space: &str,
+    party_key: &str,
+) -> Option<crate::weblib::worldbox::g2::instances::DungeonSession> {
+    use crate::weblib::worldbox::g2::instances as inst_lib;
+    let key = inst_lib::dungeon_session_key(floor1_space, party_key);
+    let raw = wb_kv_get_string(state, NS_INSTANCES, &key)
+        .await
+        .map(Value::String);
+    inst_lib::parse_dungeon_session(raw.as_ref(), party_key)
+}
+
+async fn store_dungeon_session_typed(
+    state: &AppState,
+    floor1_space: &str,
+    session: &crate::weblib::worldbox::g2::instances::DungeonSession,
+) -> bool {
+    use crate::weblib::worldbox::g2::instances as inst_lib;
+    let key = inst_lib::dungeon_session_key(floor1_space, &session.party_key);
+    wb_kv_set_string(state, NS_INSTANCES, &key, &session.to_value().to_string()).await
+}
+
+/// 遺跡の個人状態（g2 api と同形式）。
+async fn load_ruins_personal_typed(
+    state: &AppState,
+    space: &str,
+    owner_key: &str,
+) -> crate::weblib::worldbox::g2::instances::RuinsPersonal {
+    use crate::weblib::worldbox::g2::instances as inst_lib;
+    let key = format!("{space}#{owner_key}");
+    let raw = wb_kv_get_string(state, NS_INSTANCES, &key)
+        .await
+        .map(Value::String);
+    inst_lib::parse_ruins_personal(raw.as_ref(), &inst_lib::week_key_of(now_ms()))
+}
+
+async fn store_ruins_personal_typed(
+    state: &AppState,
+    space: &str,
+    owner_key: &str,
+    p: &crate::weblib::worldbox::g2::instances::RuinsPersonal,
+) -> bool {
+    let key = format!("{space}#{owner_key}");
+    wb_kv_set_string(state, NS_INSTANCES, &key, &p.to_value().to_string()).await
+}
+
+/// 空間内のモブ配置1件（スキル・モブ攻撃の対象解決用）。
+struct MobTarget {
+    key: String,
+    mob_id: String,
+    def: &'static crate::weblib::worldbox::g4::mobs_data::MobDef,
+    anchor_x: i64,
+    anchor_y: i64,
+    /// 実位置のアンカー（クライアント申告をリーシュ内で採用したもの）
+    pos_x: i64,
+    pos_y: i64,
+    size: i64,
+    is_boss: bool,
+    is_key_holder: bool,
+}
+
+impl MobTarget {
+    fn center(&self) -> (f64, f64) {
+        (
+            self.pos_x as f64 + self.size as f64 / 2.0,
+            self.pos_y as f64 + self.size as f64 / 2.0,
+        )
+    }
+}
+
+/// ダンジョンのフロア1空間文字列。
+fn dungeon_floor1_space(space: &str) -> Option<String> {
+    use crate::weblib::worldbox::g2::instances as inst_lib;
+    let r = inst_lib::parse_instance_space(space)?;
+    if r.kind != "dungeon" {
+        return None;
+    }
+    Some(inst_lib::make_instance_space(
+        "dungeon",
+        r.entrance_x,
+        r.entrance_y,
+        0,
+    ))
+}
+
+/// 空間のモブ配置を列挙する（原本 mobsInSpace の配置側）。
+/// ダンジョン/洞窟の雑魚配置は g2 lib が mobs を公開していないため
+/// ダンジョンはボス・番人のみ、洞窟は空（既知の差分）。
+async fn placed_mobs_in_space(state: &AppState, owner_key: &str, space: &str) -> Vec<MobTarget> {
+    use crate::weblib::worldbox::g2::instances as inst_lib;
+    use crate::weblib::worldbox::g2::mapgen::MAP_SEED;
+    let mut out: Vec<MobTarget> = Vec::new();
+    if space == "world" {
+        return out; // 地表は呼び出し側が矩形で引く
+    }
+    if let Some(r) = inst_lib::parse_instance_space(space) {
+        match r.kind.as_str() {
+            "dungeon" => {
+                let floor = inst_lib::build_dungeon_floor(
+                    MAP_SEED as i64,
+                    r.entrance_x,
+                    r.entrance_y,
+                    r.layer,
+                );
+                let party = load_party_of(state, owner_key).await;
+                let party_key = lib::party_key_of(party.as_ref(), owner_key);
+                let prefix = format!("{space}#{party_key}|");
+                for (mob_id, x, y, is_boss, is_key_holder) in [
+                    (
+                        floor.boss.0.clone(),
+                        floor.boss.1,
+                        floor.boss.2,
+                        true,
+                        false,
+                    ),
+                    (
+                        floor.key_holder.0.clone(),
+                        floor.key_holder.1,
+                        floor.key_holder.2,
+                        false,
+                        true,
+                    ),
+                ] {
+                    if let Some(def) = crate::weblib::worldbox::g4::mobs_data::mob_by_id(&mob_id) {
+                        out.push(MobTarget {
+                            key: format!("{prefix}{}", combat_lib::mob_key_of(&mob_id, x, y)),
+                            mob_id,
+                            def,
+                            anchor_x: x,
+                            anchor_y: y,
+                            pos_x: x,
+                            pos_y: y,
+                            size: def.size,
+                            is_boss,
+                            is_key_holder,
+                        });
+                    }
+                }
+            }
+            "ruins" => {
+                let personal = load_ruins_personal_typed(state, space, owner_key).await;
+                for s in &personal.summons {
+                    let (Some(mob_id), Some(x), Some(y)) =
+                        (s["mobId"].as_str(), s["x"].as_i64(), s["y"].as_i64())
+                    else {
+                        continue;
+                    };
+                    if let Some(def) = crate::weblib::worldbox::g4::mobs_data::mob_by_id(mob_id) {
+                        out.push(MobTarget {
+                            key: format!("{space}|{}", combat_lib::mob_key_of(mob_id, x, y)),
+                            mob_id: mob_id.to_string(),
+                            def,
+                            anchor_x: x,
+                            anchor_y: y,
+                            pos_x: x,
+                            pos_y: y,
+                            size: def.size,
+                            is_boss: false,
+                            is_key_holder: false,
+                        });
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
+/// 中心・半径でモブ対象を集める（原本 mobsInSpace）。
+/// 地表は昼夜両方の配置を重複排除して結合する。
+async fn mobs_in_space(
+    state: &AppState,
+    owner_key: &str,
+    space: &str,
+    center: (f64, f64),
+    radius: f64,
+    reported: &std::collections::HashMap<String, (f64, f64)>,
+) -> Vec<MobTarget> {
+    use crate::weblib::worldbox::g2::mapgen::MAP_SEED;
+    if space != "world" {
+        let placed = placed_mobs_in_space(state, owner_key, space).await;
+        return placed
+            .into_iter()
+            .filter(|m| {
+                let (cx, cy) = (m.anchor_x as f64 + 0.5, m.anchor_y as f64 + 0.5);
+                (cx - center.0).hypot(cy - center.1) <= radius + m.size as f64
+            })
+            .collect();
+    }
+    let reach = radius + 4.0;
+    let (x0, y0, x1, y1) = (
+        (center.0 - reach).floor() as i64,
+        (center.1 - reach).floor() as i64,
+        (center.0 + reach).floor() as i64,
+        (center.1 + reach).floor() as i64,
+    );
+    let mut seen = std::collections::HashSet::new();
+    let mut out = Vec::new();
+    for night in [false, true] {
+        for m in combat_lib::visible_mobs(MAP_SEED as i64, x0, y0, x1, y1, night) {
+            let key = combat_lib::mob_key_of(m.mob_id, m.x, m.y);
+            if !seen.insert(key.clone()) {
+                continue;
+            }
+            let Some(def) = crate::weblib::worldbox::g4::mobs_data::mob_by_id(m.mob_id) else {
+                continue;
+            };
+            let resolved = combat_lib::resolve_mob_position(
+                m.mob_id,
+                m.x,
+                m.y,
+                m.size,
+                m.biome,
+                reported.get(&key).copied(),
+            );
+            out.push(MobTarget {
+                key,
+                mob_id: m.mob_id.to_string(),
+                def,
+                anchor_x: m.x,
+                anchor_y: m.y,
+                pos_x: resolved.x,
+                pos_y: resolved.y,
+                size: m.size,
+                is_boss: false,
+                is_key_holder: false,
+            });
+        }
+    }
+    out
+}
+
 async fn roles_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: Bytes) -> Response {
     if !wb_same_origin(&state, &headers, &uri) {
         return err(403, "forbidden");
@@ -1522,77 +1859,620 @@ async fn roles_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: By
         let _guard = wb_user_lock(&owner_key).await;
         let profile = load_profile(&state, &owner_key).await;
         let cost = lib::role_change_cost(&profile, role);
+        let mut next = profile.clone();
+        next["role"] = json!(role);
+        next["rolePicked"] = json!(true);
         if cost == 0 {
-            let mut next = profile.clone();
-            if next["role"].as_str() != Some(role) {
-                next["role"] = json!(role);
-                next["rolePicked"] = json!(true);
-            }
             if !store_profile(&state, &owner_key, &next).await {
                 return err(503, "store_failed");
             }
-            return wb_ok(json!({
-                "ok": true, "role": role,
-                "rank": lib::mastery_rank_of(&next, role), "cost": 0,
-            }));
+            return wb_ok(json!({"ok": true, "profile": next, "cost": 0}));
         }
-        // 有料転職: 残高確認 → 先に保存 → spend オプ（失敗時は保存を戻す）
-        let discord_id = if session.provider == crate::auth::session::AuthProvider::Discord {
-            Some(session.id.clone())
-        } else {
-            None
-        };
-        let Some(discord_id) = discord_id else {
+        // 有料転職: Discord 必須 → 残高確認 → 先に保存 → submitEconomyOp
+        // （原本 applyRoleChange + submitEconomyOp、失敗時は保存を戻す）
+        if session.provider != crate::auth::session::AuthProvider::Discord {
             return err(403, "discord_required");
-        };
-        if !enabled(&state) {
-            return err(503, "economy_unavailable");
         }
+        let discord_id = session.id.clone();
         let Some(balance) = read_user_balance(&state, &discord_id).await else {
             return err(503, "economy_unavailable");
         };
         if balance < cost {
             return err(409, "not_enough_coins");
         }
-        let Some(op) = build_op("spend", &owner_key, &discord_id, cost, "role_change", None) else {
+        let op_id = make_op_id();
+        let Some(op) = casino_build_op(
+            "spend",
+            &owner_key,
+            &discord_id,
+            cost,
+            "role_change",
+            None,
+            None,
+            &op_id,
+        ) else {
             return err(503, "economy_failed");
         };
-        let mut next = profile.clone();
-        next["role"] = json!(role);
-        next["rolePicked"] = json!(true);
         if !store_profile(&state, &owner_key, &next).await {
             return err(503, "store_failed");
         }
-        if !submit_op(&state, &op).await {
-            let _ = store_profile(&state, &owner_key, &profile).await;
-            return err(503, "economy_failed");
-        }
-        let op_id = op["id"].as_str().unwrap_or("").to_string();
-        let settled = wait_for_op_done(&state, &owner_key, &op_id).await;
-        if let Some(done) = &settled {
-            if done["status"].as_str() == Some("failed") {
+        match online3::submit_economy_op(&state, &op).await {
+            online3::SubmitResult::Unavailable => {
+                let _ = store_profile(&state, &owner_key, &profile).await;
+                return err(503, "economy_failed");
+            }
+            online3::SubmitResult::Failed(_) => {
                 let _ = store_profile(&state, &owner_key, &profile).await;
                 return err(409, "economy_failed");
             }
+            online3::SubmitResult::Pending(_) => {
+                let settled =
+                    online3::wait_for_op_done(&state, &owner_key, &op_id, Some(3_000)).await;
+                if let Some(done) = &settled {
+                    if done["status"].as_str() == Some("failed") {
+                        let _ = store_profile(&state, &owner_key, &profile).await;
+                        return err(409, "economy_failed");
+                    }
+                }
+            }
+            online3::SubmitResult::Done(_) => {}
         }
-        return wb_ok(json!({
-            "ok": true, "role": role,
-            "rank": lib::mastery_rank_of(&next, role), "cost": cost,
-        }));
+        return wb_ok(json!({"ok": true, "profile": next, "cost": cost}));
     }
-    if action == "revive" || action == "skill" {
-        // 配置検証（モブ・インスタンス）が他グループの lib に依存するため
-        // 本バッチでは未実装（報告参照）。原本の認可順序だけは守る。
-        return err(409, "roles_unavailable");
+    if action != "revive" && action != "skill" {
+        return err(400, "invalid_request");
     }
-    err(400, "invalid_request")
+    // revive / skill 共通: 空間と自分の位置を解決する（原本 actorPos）
+    let space = fields["space"].as_str().unwrap_or("world").to_string();
+    let reported = match (fields["px"].as_f64(), fields["py"].as_f64()) {
+        (Some(x), Some(y)) => Some((x, y)),
+        _ => None,
+    };
+    let Some(pos) = actor_pos_in_space(&state, &owner_key, &space, reported).await else {
+        return err(409, "position_unknown");
+    };
+    let now = now_ms();
+    if action == "revive" {
+        return roles_revive(&state, &owner_key, &space, pos, now).await;
+    }
+    roles_skill(&state, &owner_key, &fields, &space, pos, now).await
 }
 
+/// 蘇生（原本 revive）: 薬師側で使用権を確保 → 対象側で回復を適用する
+/// 2段階ロック。適用できなければ薬師側を取り消す。
+async fn roles_revive(
+    state: &AppState,
+    owner_key: &str,
+    space: &str,
+    pos: (f64, f64),
+    now: i64,
+) -> Response {
+    // Phase 1: 薬師ロック内
+    let (target_key, target_rec, medic_next, prev_mark) = {
+        let _guard = wb_user_lock(owner_key).await;
+        let profile = load_profile(state, owner_key).await;
+        if profile["role"].as_str() != Some("medic") {
+            return err(409, "not_medic");
+        }
+        let mark = &profile["reviveMark"];
+        if mark["space"].as_str() == Some(space)
+            && now - mark["at"].as_i64().unwrap_or(0) < 30 * 60 * 1000
+        {
+            return err(409, "revive_used");
+        }
+        let deaths = list_deaths(state, now).await;
+        let Some((tkey, trec)) = deaths.iter().find(|(k, rec)| {
+            k != owner_key
+                && rec["space"].as_str() == Some(space)
+                && (rec["x"].as_f64().unwrap_or(0.0) - pos.0)
+                    .hypot(rec["y"].as_f64().unwrap_or(0.0) - pos.1)
+                    <= 2.5
+        }) else {
+            return err(409, "no_fallen");
+        };
+        let prev_mark = profile["reviveMark"].clone();
+        let mut next = add_mastery(&profile, "medic", 10);
+        next["reviveMark"] = json!({"space": space, "at": now});
+        if !store_profile(state, owner_key, &next).await {
+            return err(503, "store_failed");
+        }
+        (tkey.clone(), trec.clone(), next, prev_mark)
+    };
+    // Phase 2: 対象ロック内
+    let applied = {
+        let _guard = wb_user_lock(&target_key).await;
+        let still_there = wb_kv_get_json(state, NS_DEATHS, &target_key)
+            .await
+            .map(|rec| now - rec["at"].as_i64().unwrap_or(0) <= DEATH_TTL_MS)
+            .unwrap_or(false);
+        if !still_there {
+            false
+        } else {
+            let tprofile = load_profile(state, &target_key).await;
+            let max_hp = crate::weblib::worldbox::g3::profile::max_hp_for(&tprofile);
+            let cur_hp = tprofile["hp"].as_f64().unwrap_or(0.0);
+            let mut tnext = tprofile.clone();
+            tnext["hp"] = json!(cur_hp.max((max_hp * 0.3).floor()));
+            tnext["pendingTeleport"] = json!({
+                "space": target_rec["space"],
+                "x": target_rec["x"],
+                "y": target_rec["y"],
+            });
+            let stored = store_profile(state, &target_key, &tnext).await;
+            if stored {
+                clear_death(state, &target_key).await;
+                // ダンジョン内死亡ならセッションの dead から外す（best-effort）
+                let tsp = target_rec["space"].as_str().unwrap_or("");
+                if let Some(floor1) = dungeon_floor1_space(tsp) {
+                    let party = load_party_of(state, &target_key).await;
+                    let pkey = lib::party_key_of(party.as_ref(), &target_key);
+                    if let Some(mut ds) = load_dungeon_session_typed(state, &floor1, &pkey).await {
+                        if ds.dead.iter().any(|k| k == &target_key) {
+                            ds.dead.retain(|k| k != &target_key);
+                            store_dungeon_session_typed(state, &floor1, &ds).await;
+                        }
+                    }
+                }
+            }
+            stored
+        }
+    };
+    if !applied {
+        // 薬師側の取り消し: XP を戻し、自分が立てた mark のときだけ戻す
+        let _guard = wb_user_lock(owner_key).await;
+        let cur = load_profile(state, owner_key).await;
+        let mut back = add_mastery(&cur, "medic", -10);
+        if back["reviveMark"]["space"].as_str() == Some(space)
+            && back["reviveMark"]["at"].as_i64() == Some(now)
+        {
+            back["reviveMark"] = prev_mark;
+        }
+        let _ = store_profile(state, owner_key, &back).await;
+        return err(409, "no_fallen");
+    }
+    wb_ok(json!({
+        "ok": true,
+        "profile": medic_next,
+        "revivedName": target_rec["name"],
+    }))
+}
+/// 役職スキル（原本 skill）。検証・適用はユーザー単位ロック内で行い、
+/// エラー経路では skillAt を保存しない（成功経路だけ storeProfile）。
+#[allow(clippy::too_many_arguments)]
+async fn roles_skill(
+    state: &AppState,
+    owner_key: &str,
+    fields: &Value,
+    space: &str,
+    pos: (f64, f64),
+    now: i64,
+) -> Response {
+    let _guard = wb_user_lock(owner_key).await;
+    let profile = load_profile(state, owner_key).await;
+    let skill_id = fields["skill"].as_str().unwrap_or("");
+    let Some((_, fx, min_rank, _cd, radius, power)) = lib::skill_def(skill_id) else {
+        return err(400, "invalid_request");
+    };
+    let role = profile["role"].as_str().unwrap_or("free").to_string();
+    let rank = lib::mastery_rank_of(&profile, &role);
+    let owned = lib::active_skill_for(&profile) == Some(skill_id);
+    let is_taunt = skill_id == "taunt" && role == "guard";
+    let is_porter = skill_id == "porter" && role == "teleporter";
+    if !owned && !is_taunt && !is_porter {
+        return err(409, "skill_locked");
+    }
+    if (is_taunt || is_porter) && rank < min_rank {
+        return err(409, "skill_locked");
+    }
+    if lib::skill_cooldown_left(&profile, skill_id, now) > 0 {
+        return err(409, "cooldown");
+    }
+    let tx = fields["tx"].as_f64().unwrap_or(pos.0);
+    let ty = fields["ty"].as_f64().unwrap_or(pos.1);
+    // クライアント申告のモブ現在位置（mobKey → (mx, my)、最大32件）
+    let mut reported: std::collections::HashMap<String, (f64, f64)> =
+        std::collections::HashMap::new();
+    if let Some(mobs) = fields["mobs"].as_array() {
+        for m in mobs.iter().take(32) {
+            let (Some(mid), Some(x), Some(y), Some(mx), Some(my)) = (
+                m["mobId"].as_str(),
+                m["x"].as_i64(),
+                m["y"].as_i64(),
+                m["mx"].as_f64(),
+                m["my"].as_f64(),
+            ) else {
+                continue;
+            };
+            if mx.is_finite()
+                && my.is_finite()
+                && mx.abs() <= 1_000_000.0
+                && my.abs() <= 1_000_000.0
+            {
+                reported.insert(combat_lib::mob_key_of(mid, x, y), (mx, my));
+            }
+        }
+    }
+    let mut next = profile.clone();
+    if !next["skillAt"].is_object() {
+        next["skillAt"] = json!({});
+    }
+    next["skillAt"][skill_id] = json!(now);
+    let mut rng_state = rng_seed();
+    let mut rng = move || rng_next(&mut rng_state);
+
+    match skill_id {
+        "taunt" => {
+            next["tauntUntil"] = json!(now + 5_000);
+            next = add_mastery(&next, "guard", 2);
+            if !store_profile(state, owner_key, &next).await {
+                return err(503, "store_failed");
+            }
+            wb_ok(json!({
+                "ok": true, "skill": skill_id, "profile": next, "results": [],
+            }))
+        }
+        "porter" => {
+            use crate::weblib::worldbox::g2::mapgen::{is_solid_map_tile, tile_at, MAP_SEED};
+            use crate::weblib::worldbox::g2::tiles::tile_key;
+            use crate::weblib::worldbox::g2::warp::{porter_in_range, UnionPorter};
+            if space != "world" {
+                return err(409, "not_in_world");
+            }
+            let nations_state = load_nations(state).await;
+            let Some(membership) = nations_state.members.get(owner_key).cloned() else {
+                return err(409, "not_in_union");
+            };
+            let guild_id = membership["nationId"].as_str().unwrap_or("").to_string();
+            if guild_id.is_empty() {
+                return err(409, "not_in_union");
+            }
+            let (gx, gy) = (tx.floor() as i64, ty.floor() as i64);
+            let (my_tx, my_ty) = (pos.0.floor() as i64, pos.1.floor() as i64);
+            if !porter_in_range(my_tx, my_ty, gx, gy) {
+                return err(409, "too_far");
+            }
+            let ov_raw = wb_kv_get_json(state, NS_TILES, &tile_key(gx, gy)).await;
+            let has_block = ov_raw
+                .as_ref()
+                .map(|v| v.get("block").map(|b| !b.is_null()).unwrap_or(false))
+                .unwrap_or(false);
+            if has_block || is_solid_map_tile(tile_at(gx, gy, MAP_SEED as i64)) {
+                return err(409, "blocked_tile");
+            }
+            let porter = UnionPorter {
+                x: gx,
+                y: gy,
+                by: owner_key.to_string(),
+                at: now,
+            };
+            if !wb_kv_set_json(state, NS_WARP, &guild_id, &porter.to_value()).await {
+                return err(503, "store_failed");
+            }
+            next = add_mastery(&next, "teleporter", 2);
+            if !store_profile(state, owner_key, &next).await {
+                return err(503, "store_failed");
+            }
+            wb_ok(json!({
+                "ok": true, "skill": skill_id, "fx": fx,
+                "cx": gx as f64 + 0.5, "cy": gy as f64 + 0.5,
+                "profile": next, "results": [], "porter": porter.to_value(),
+            }))
+        }
+        "heal_zone" => {
+            let max_hp = crate::weblib::worldbox::g3::profile::max_hp_for(&next);
+            let cur_hp = next["hp"].as_f64().unwrap_or(0.0);
+            next["hp"] = json!((cur_hp + power).min(max_hp));
+            next = add_mastery(&next, "medic", 2);
+            if !store_profile(state, owner_key, &next).await {
+                return err(503, "store_failed");
+            }
+            // 半径内の味方を1人ずつ相手のロックで回復する
+            let mut healed = 1;
+            let allies = online3::list_presence_with_owners(state).await;
+            for (ally_key, entry) in allies {
+                if ally_key == owner_key || entry["space"].as_str() != Some(space) {
+                    continue;
+                }
+                let (ax, ay) = (
+                    entry["x"].as_f64().unwrap_or(0.0),
+                    entry["y"].as_f64().unwrap_or(0.0),
+                );
+                if (ax - pos.0).hypot(ay - pos.1) > radius {
+                    continue;
+                }
+                let _ally_guard = wb_user_lock(&ally_key).await;
+                let ally = load_profile(state, &ally_key).await;
+                let ally_hp = ally["hp"].as_f64().unwrap_or(0.0);
+                if ally_hp <= 0.0 {
+                    continue;
+                }
+                let ally_max = crate::weblib::worldbox::g3::profile::max_hp_for(&ally);
+                let mut ally_next = ally.clone();
+                ally_next["hp"] = json!((ally_hp + power).min(ally_max));
+                if store_profile(state, &ally_key, &ally_next).await {
+                    healed += 1;
+                }
+            }
+            wb_ok(json!({
+                "ok": true, "skill": "heal_zone", "profile": next,
+                "results": [], "healedCount": healed,
+            }))
+        }
+        _ => {
+            // 攻撃系スキル
+            let base_attack = lib::player_attack(&profile) as f64
+                * if role == "blade" {
+                    lib::BLADE_ATTACK_MULT
+                } else {
+                    1.0
+                };
+            let (cx, cy, targets): (f64, f64, Vec<MobTarget>) = match skill_id {
+                "sweep" | "whirlwind" => {
+                    let gathered =
+                        mobs_in_space(state, owner_key, space, pos, radius + 2.0 + 13.0, &reported)
+                            .await;
+                    let targets: Vec<MobTarget> = gathered
+                        .into_iter()
+                        .filter(|m| {
+                            let (mcx, mcy) = m.center();
+                            (mcx - pos.0).hypot(mcy - pos.1) <= radius + m.size as f64 * 0.5
+                        })
+                        .collect();
+                    (pos.0, pos.1, targets)
+                }
+                "ice_lance" | "thunder_strike" => {
+                    let (tap_limit, gather_r) = if skill_id == "ice_lance" {
+                        (4.5, 3.0)
+                    } else {
+                        (5.5, 3.0)
+                    };
+                    if (tx - pos.0).hypot(ty - pos.1) > tap_limit + 1.5 {
+                        return err(409, "too_far");
+                    }
+                    let gathered = mobs_in_space(
+                        state,
+                        owner_key,
+                        space,
+                        (tx, ty),
+                        gather_r + 13.0,
+                        &reported,
+                    )
+                    .await;
+                    let mut sorted: Vec<MobTarget> = gathered
+                        .into_iter()
+                        .filter(|m| {
+                            let (mcx, mcy) = m.center();
+                            (mcx - tx).hypot(mcy - ty) <= 3.5
+                        })
+                        .collect();
+                    sorted.sort_by(|a, b| {
+                        let (ax, ay) = a.center();
+                        let (bx, by) = b.center();
+                        (ax - tx)
+                            .hypot(ay - ty)
+                            .partial_cmp(&(bx - tx).hypot(by - ty))
+                            .unwrap_or(std::cmp::Ordering::Equal)
+                    });
+                    match sorted.into_iter().next() {
+                        Some(primary) => {
+                            let c = primary.center();
+                            (c.0, c.1, vec![primary])
+                        }
+                        None => return err(409, "no_target"),
+                    }
+                }
+                "fireball" => {
+                    if (tx - pos.0).hypot(ty - pos.1) > 5.5 + 1.5 {
+                        return err(409, "too_far");
+                    }
+                    let gathered =
+                        mobs_in_space(state, owner_key, space, (tx, ty), 3.0 + 13.0, &reported)
+                            .await;
+                    let mut sorted: Vec<MobTarget> = gathered
+                        .into_iter()
+                        .filter(|m| {
+                            let (mcx, mcy) = m.center();
+                            (mcx - tx).hypot(mcy - ty) <= 3.5
+                        })
+                        .collect();
+                    sorted.sort_by(|a, b| {
+                        let (ax, ay) = a.center();
+                        let (bx, by) = b.center();
+                        (ax - tx)
+                            .hypot(ay - ty)
+                            .partial_cmp(&(bx - tx).hypot(by - ty))
+                            .unwrap_or(std::cmp::Ordering::Equal)
+                    });
+                    let Some(primary) = sorted.into_iter().next() else {
+                        return err(409, "no_target");
+                    };
+                    let pc = primary.center();
+                    let splash =
+                        mobs_in_space(state, owner_key, space, pc, radius + 1.5 + 13.0, &reported)
+                            .await;
+                    let mut targets: Vec<MobTarget> = splash
+                        .into_iter()
+                        .filter(|m| {
+                            let (mcx, mcy) = m.center();
+                            (mcx - pc.0).hypot(mcy - pc.1) <= radius + m.size as f64 * 0.5
+                        })
+                        .collect();
+                    if !targets.iter().any(|m| m.key == primary.key) {
+                        targets.insert(0, primary);
+                    }
+                    (pc.0, pc.1, targets)
+                }
+                _ => {
+                    // meteor / arrow_rain / poison_field: タップ地点中心
+                    if (tx - pos.0).hypot(ty - pos.1) > 6.5 {
+                        return err(409, "too_far");
+                    }
+                    let gathered =
+                        mobs_in_space(state, owner_key, space, (tx, ty), radius + 13.0, &reported)
+                            .await;
+                    let targets: Vec<MobTarget> = gathered
+                        .into_iter()
+                        .filter(|m| {
+                            let (mcx, mcy) = m.center();
+                            (mcx - tx).hypot(mcy - ty) <= radius + m.size as f64 * 0.5
+                        })
+                        .collect();
+                    if targets.is_empty() {
+                        return err(409, "no_target");
+                    }
+                    (tx, ty, targets)
+                }
+            };
+            // ダンジョンのフロアボスは技の対象にしない
+            let targets: Vec<MobTarget> = targets.into_iter().filter(|m| !m.is_boss).collect();
+            if targets.is_empty() {
+                return err(409, "no_target");
+            }
+            // ダンジョンでは HP スケール適用
+            let hp_scale = if space.starts_with("dungeon:") {
+                let party = load_party_of(state, owner_key).await;
+                let pkey = lib::party_key_of(party.as_ref(), owner_key);
+                let session_size = match dungeon_floor1_space(space) {
+                    Some(f1) => load_dungeon_session_typed(state, &f1, &pkey)
+                        .await
+                        .map(|ds| ds.size),
+                    None => None,
+                };
+                let party_size = session_size.unwrap_or_else(|| {
+                    party
+                        .as_ref()
+                        .and_then(|p| p["members"].as_array().map(|a| a.len() as i64))
+                        .unwrap_or(1)
+                });
+                crate::weblib::worldbox::g2::instances::dungeon_hp_scale(party_size)
+            } else {
+                1.0
+            };
+            let mut results: Vec<Value> = Vec::new();
+            let mut gained = std::collections::BTreeMap::new();
+            let mut any_kill = false;
+            for target in &targets {
+                let _mob_guard = wb_user_lock(&format!("mob:{}", target.key)).await;
+                let eff_def;
+                let def_ref = if (hp_scale - 1.0).abs() > f64::EPSILON {
+                    let mut d = *target.def;
+                    d.hp = ((target.def.hp as f64 * hp_scale).round() as i64).max(1);
+                    eff_def = d;
+                    &eff_def
+                } else {
+                    target.def
+                };
+                let mstate = load_mob_state(state, &target.key).await;
+                let outcome = combat_lib::apply_mob_attack(
+                    def_ref,
+                    mstate.as_ref(),
+                    base_attack * power,
+                    now,
+                    &mut rng,
+                    Some(&target.key),
+                    None,
+                );
+                let Ok(outcome) = outcome else {
+                    continue;
+                };
+                let mut st = outcome.state.clone();
+                if skill_id == "ice_lance" && !outcome.dead {
+                    st.frozen_until = Some(now + 3_000);
+                }
+                if !store_mob_state(state, &target.key, Some(&st)).await {
+                    return err(503, "store_failed");
+                }
+                if outcome.dead {
+                    any_kill = true;
+                    if target.is_key_holder {
+                        *gained.entry("dungeon_key".to_string()).or_insert(0) += 1;
+                    }
+                    for (item, n) in &outcome.gained {
+                        *gained.entry(item.clone()).or_insert(0) += n;
+                    }
+                    // 遺跡の召喚モブは個人状態から除く
+                    if space.starts_with("ruins:") {
+                        let mut personal = load_ruins_personal_typed(state, space, owner_key).await;
+                        let before = personal.summons.len();
+                        personal.summons.retain(|s| {
+                            !(s["mobId"].as_str() == Some(target.mob_id.as_str())
+                                && s["x"].as_i64() == Some(target.anchor_x)
+                                && s["y"].as_i64() == Some(target.anchor_y))
+                        });
+                        if personal.summons.len() != before
+                            && !store_ruins_personal_typed(state, space, owner_key, &personal).await
+                        {
+                            return err(503, "store_failed");
+                        }
+                    }
+                }
+                results.push(json!({
+                    "key": target.key, "hp": outcome.hp, "dead": outcome.dead,
+                }));
+            }
+            if results.is_empty() {
+                return err(409, "no_target");
+            }
+            for (item, n) in &gained {
+                next = crate::weblib::worldbox::g3::profile::add_item(&next, item, *n);
+            }
+            if any_kill && role != "free" {
+                next = add_mastery(&next, &role, 3);
+            }
+            if !store_profile(state, owner_key, &next).await {
+                return err(503, "store_failed");
+            }
+            let gained_json = Value::Object(
+                gained
+                    .iter()
+                    .map(|(k, v)| (k.clone(), json!(v)))
+                    .collect::<Map<String, Value>>(),
+            );
+            wb_ok(json!({
+                "ok": true, "skill": skill_id, "fx": fx, "cx": cx, "cy": cy,
+                "results": results, "gained": gained_json, "profile": next,
+            }))
+        }
+    }
+}
 // ------------------------------------------------------------ party
 // 原本: web/app/api/worldbox/party/route.ts
-// ダンジョン入口の配置検証（maplogic の structuresForChunk）は g2 担当の
-// lib に依存するため、create / enter の入口は本人のプレゼンス位置を
-// 入口として扱う近似にする（既知の差分・報告参照）。
+// 入口は maplogic の structuresForChunk で生成される dungeon_entrance
+// 構造そのもので検証する（weblib g4::maplogic、範囲 5）。
+
+/// 近くのダンジョン入口構造の座標（原本 dungeonEntranceNear、範囲 5）。
+fn party_entrance_near(pos: (f64, f64)) -> Option<(i64, i64)> {
+    crate::weblib::worldbox::g4::maplogic::dungeon_entrance_near(pos.0, pos.1, 5.0)
+        .map(|st| (st.x, st.y))
+}
+
+/// ダンジョン退出時の入口前テレポート予約（原本 queueDungeonExitTeleport）。
+/// 対象のセーブが同じ入口のダンジョン内を指していて、予約が無ければ
+/// pendingTeleport を立てる（best-effort、vitals の sync が配送する）。
+async fn queue_dungeon_exit_teleport(state: &AppState, target_key: &str, entrance: &Value) {
+    let (ex, ey) = (
+        entrance["x"].as_i64().unwrap_or(0),
+        entrance["y"].as_i64().unwrap_or(0),
+    );
+    let Some(sv) = load_save_typed(state, target_key).await else {
+        return;
+    };
+    if !sv.space.starts_with(&format!("dungeon:{ex},{ey}:")) {
+        return;
+    }
+    let _guard = wb_user_lock(target_key).await;
+    let profile = load_profile(state, target_key).await;
+    if !profile["pendingTeleport"].is_null() {
+        return;
+    }
+    let dest = sv
+        .world_return
+        .map(|p| (p.x, p.y))
+        .unwrap_or((ex as f64 + 0.5, ey as f64 + 0.5));
+    let mut next = profile.clone();
+    next["pendingTeleport"] = json!({"space": "world", "x": dest.0, "y": dest.1});
+    let _ = store_profile(state, target_key, &next).await;
+}
 
 async fn load_party(state: &AppState, party_id: &str) -> Option<Value> {
     if party_id.is_empty() {
@@ -1800,13 +2680,17 @@ async fn party_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: By
             let Some(p) = &pos_world else {
                 return err(409, "not_at_entrance");
             };
+            let (px, py) = (
+                p["x"].as_f64().unwrap_or(0.0),
+                p["y"].as_f64().unwrap_or(0.0),
+            );
+            let Some((ex, ey)) = party_entrance_near((px, py)) else {
+                return err(409, "not_at_entrance");
+            };
             if let Some(existing) = load_party_of(&state, &owner_key).await {
                 return wb_ok(json!({ "ok": true, "party": party_view(Some(&existing)) }));
             }
-            let entrance = json!({
-                "x": p["x"].as_f64().unwrap_or(0.0).floor(),
-                "y": p["y"].as_f64().unwrap_or(0.0).floor(),
-            });
+            let entrance = json!({ "x": ex, "y": ey });
             let me = party_member_of(&state, &owner_key, &name).await;
             let party = json!({
                 "id": lib::make_party_id(&owner_key, now),
@@ -1935,23 +2819,26 @@ async fn party_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: By
             let Some(party) = load_party_of(&state, &owner_key).await else {
                 return wb_ok(json!({ "ok": true }));
             };
-            // ダンジョンセッションの後始末（原本 settleDungeonSessionOnLeave の
-            // departed 記録と解散時削除のみ。入口へのテレポート予約は
-            // vitals 側の配送に依存するため未実装＝報告参照）
-            let entrance = &party["entrance"];
+            // ダンジョンセッションの後始末（原本 settleDungeonSessionOnLeave）
+            let entrance = party["entrance"].clone();
             let floor1 = format!(
                 "dungeon:{},{}:0",
                 entrance["x"].as_i64().unwrap_or(0),
                 entrance["y"].as_i64().unwrap_or(0)
             );
             let disbanded = party["leaderKey"].as_str() == Some(owner_key.as_str());
+            let mut leave_targets: Vec<String> = Vec::new();
             if let Some(mut ds) =
                 load_dungeon_session(&state, &floor1, party["id"].as_str().unwrap_or("")).await
             {
-                let in_session = ds["members"]
+                let members: Vec<String> = ds["members"]
                     .as_array()
-                    .map(|ms| ms.iter().any(|m| m.as_str() == Some(owner_key.as_str())))
-                    .unwrap_or(false);
+                    .cloned()
+                    .unwrap_or_default()
+                    .iter()
+                    .filter_map(|m| m.as_str().map(|s| s.to_string()))
+                    .collect();
+                let in_session = members.iter().any(|m| m == &owner_key);
                 if in_session {
                     let mut departed: Vec<Value> =
                         ds["departed"].as_array().cloned().unwrap_or_default();
@@ -1962,6 +2849,31 @@ async fn party_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: By
                         departed.push(json!(owner_key));
                         ds["departed"] = Value::Array(departed);
                     }
+                }
+                // テレポート予約の対象: 解散時は中にいる全員（departed/dead
+                // を除く）、通常退出は退出者本人（dead でないとき）
+                let departed_now: Vec<String> = ds["departed"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default()
+                    .iter()
+                    .filter_map(|d| d.as_str().map(|s| s.to_string()))
+                    .collect();
+                let dead_now: Vec<String> = ds["dead"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default()
+                    .iter()
+                    .filter_map(|d| d.as_str().map(|s| s.to_string()))
+                    .collect();
+                if disbanded {
+                    leave_targets = members
+                        .iter()
+                        .filter(|m| !departed_now.contains(m) && !dead_now.contains(m))
+                        .cloned()
+                        .collect();
+                } else if in_session && !dead_now.contains(&owner_key) {
+                    leave_targets = vec![owner_key.clone()];
                 }
                 if disbanded {
                     let _ = wb_kv_delete(
@@ -1979,6 +2891,9 @@ async fn party_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: By
                     )
                     .await;
                 }
+            }
+            for target in &leave_targets {
+                queue_dungeon_exit_teleport(&state, target, &entrance).await;
             }
             if disbanded {
                 delete_party(&state, &party).await;
@@ -1998,10 +2913,14 @@ async fn party_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: By
             let Some(p) = &pos_world else {
                 return err(409, "not_at_entrance");
             };
-            let entrance = json!({
-                "x": p["x"].as_f64().unwrap_or(0.0).floor() as i64,
-                "y": p["y"].as_f64().unwrap_or(0.0).floor() as i64,
-            });
+            let (px, py) = (
+                p["x"].as_f64().unwrap_or(0.0),
+                p["y"].as_f64().unwrap_or(0.0),
+            );
+            let Some((ex, ey)) = party_entrance_near((px, py)) else {
+                return err(409, "not_at_entrance");
+            };
+            let entrance = json!({ "x": ex, "y": ey });
             let party = load_party_of(&state, &owner_key).await;
             let in_party = party.as_ref().filter(|pt| {
                 pt["members"]
@@ -2250,6 +3169,26 @@ async fn war_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: Byte
                 if !store_war_state(&state, &next).await {
                     return err(503, "store_failed");
                 }
+                // Discord イベント通知（原本 war route の enqueueUnionDiscordEvent）
+                let war_id = war["id"].as_str().unwrap_or("").to_string();
+                let atk_name = attacker["name"].as_str().unwrap_or("");
+                let def_name = defender["name"].as_str().unwrap_or("");
+                online3::enqueue_union_discord_event(
+                    &state,
+                    Some(target_id),
+                    "戦争宣言",
+                    &format!("{atk_name} から宣戦布告されました"),
+                    Some(format!("war-dec-def-{war_id}")),
+                )
+                .await;
+                online3::enqueue_union_discord_event(
+                    &state,
+                    Some(&my_nation_id),
+                    "戦争宣言",
+                    &format!("{def_name} へ宣戦布告しました"),
+                    Some(format!("war-dec-atk-{war_id}")),
+                )
+                .await;
                 wb_ok(json!({ "ok": true, "war": lib::war_view(&war) }))
             }
             lib::WarAction::Err(e) => err(409, e),
@@ -2304,6 +3243,45 @@ async fn war_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: Byte
             } => {
                 if !store_war_state(&state, &next).await {
                     return err(503, "store_failed");
+                }
+                // Discord イベント通知（防衛国へ。repair では送らない）
+                if is_attack {
+                    let atk_id = war["attackerId"].as_str().unwrap_or("");
+                    let atk_name = nations_state
+                        .nations
+                        .get(atk_id)
+                        .and_then(|n| n["name"].as_str())
+                        .unwrap_or("");
+                    let def_name = defender["name"].as_str().unwrap_or("");
+                    if destroyed {
+                        online3::enqueue_union_discord_event(
+                            &state,
+                            Some(&defender_id),
+                            "国崩壊",
+                            &format!("{atk_name} によりマークが破壊されました"),
+                            Some(format!("war-end-def-{war_id}")),
+                        )
+                        .await;
+                        online3::enqueue_union_discord_event(
+                            &state,
+                            Some(atk_id),
+                            "戦争勝利",
+                            &format!("{def_name} のマークを破壊しました"),
+                            Some(format!("war-end-atk-{war_id}")),
+                        )
+                        .await;
+                    } else {
+                        let mark_hp = updated["markHp"].as_i64().unwrap_or(0);
+                        let mark_max = updated["markMax"].as_i64().unwrap_or(0);
+                        online3::enqueue_union_discord_event(
+                            &state,
+                            Some(&defender_id),
+                            "防衛警報",
+                            &format!("{atk_name} がマークを攻撃（残り {mark_hp}/{mark_max}）"),
+                            Some(format!("war-atk-{war_id}-{mark_hp}-{now}")),
+                        )
+                        .await;
+                    }
                 }
                 if destroyed {
                     // マーク破壊 = 防衛国の解散（国と所属を消す）
@@ -2384,6 +3362,8 @@ fn rng_seed() -> u64 {
 const PVP_FEE: i64 = 100;
 const PVP_PRIZE: i64 = 240;
 const PVP_QUEUE_TTL_MS: i64 = 5 * 60 * 1000;
+/// 原本 PVP_DUEL_TTL_MS（pvp-online.ts）。
+const PVP_DUEL_TTL_MS: i64 = 10 * 60 * 1000;
 
 async fn load_pvp_queue(state: &AppState) -> Vec<Value> {
     let raw = wb_kv_get_json(state, NS_PVP, "queue").await;
@@ -2400,9 +3380,25 @@ async fn save_pvp_queue(state: &AppState, queue: &[Value]) {
 }
 
 async fn load_my_duel(state: &AppState, owner_key: &str) -> Option<Value> {
-    let duel_id = wb_kv_get_string(state, NS_PVP, &format!("byuser:{owner_key}")).await?;
+    let duel_id = wb_kv_get_string(state, NS_PVP, &format!("by-user:{owner_key}")).await?;
     let duel_id = duel_id.trim_matches('"').to_string();
-    wb_kv_get_json(state, NS_PVP, &format!("duel:{duel_id}")).await
+    let duel = wb_kv_get_json(state, NS_PVP, &format!("duel:{duel_id}")).await?;
+    // 原本 loadPvpDuel: 期限切れの決闘は索引ごと消して null
+    if now_ms() - duel["startedAt"].as_i64().unwrap_or(0) > PVP_DUEL_TTL_MS {
+        clear_duel(state, &duel).await;
+        return None;
+    }
+    Some(duel)
+}
+
+/// ID 指定で決闘を読む（期限切れは掃除して None）。
+async fn load_duel_by_id(state: &AppState, duel_id: &str) -> Option<Value> {
+    let duel = wb_kv_get_json(state, NS_PVP, &format!("duel:{duel_id}")).await?;
+    if now_ms() - duel["startedAt"].as_i64().unwrap_or(0) > PVP_DUEL_TTL_MS {
+        clear_duel(state, &duel).await;
+        return None;
+    }
+    Some(duel)
 }
 
 async fn save_duel(state: &AppState, duel: &Value) {
@@ -2410,7 +3406,7 @@ async fn save_duel(state: &AppState, duel: &Value) {
     let _ = wb_kv_set_json(state, NS_PVP, &format!("duel:{id}"), duel).await;
     if let Some(players) = duel["players"].as_array() {
         for p in players {
-            let key = format!("byuser:{}", p["ownerKey"].as_str().unwrap_or(""));
+            let key = format!("by-user:{}", p["ownerKey"].as_str().unwrap_or(""));
             let _ = wb_kv_set_string(state, NS_PVP, &key, id).await;
         }
     }
@@ -2424,7 +3420,7 @@ async fn clear_duel(state: &AppState, duel: &Value) {
             let _ = wb_kv_delete(
                 state,
                 NS_PVP,
-                &format!("byuser:{}", p["ownerKey"].as_str().unwrap_or("")),
+                &format!("by-user:{}", p["ownerKey"].as_str().unwrap_or("")),
             )
             .await;
         }
@@ -2491,20 +3487,22 @@ async fn pvp_get(state: Arc<AppState>, headers: HeaderMap) -> Response {
     pvp_state_response(&state, &owner_key, &session.id).await
 }
 
-/// 決闘の決着: 勝者へ賞金オプ（決定的 ID）。大会対戦の進行
-/// （advanceTournamentMatch）は tournament 側の状態遷移に依存するため
-/// 未実装（報告参照）。
+/// 決闘の決着: 勝者へ賞金オプ（決定的 ID）。大会対戦は賞金の代わりに
+/// 大会側へ進行を返す（原本 finishPvpDuel → advanceTournamentMatch、
+/// clearPvpDuel より前。失敗しても決闘の決着は壊さない）。
 async fn finish_duel(state: &AppState, duel: &Value, winner: usize) {
-    if duel
-        .get("tournament")
-        .map(|t| !t.is_null())
-        .unwrap_or(false)
-    {
-        return;
-    }
     let Some(player) = duel["players"].get(winner) else {
         return;
     };
+    if let Some(t) = duel.get("tournament").filter(|t| !t.is_null()) {
+        let tournament_id = t["tournamentId"].as_str().unwrap_or("");
+        let match_id = t["matchId"].as_str().unwrap_or("");
+        let winner_id = player["discordId"].as_str().unwrap_or("");
+        if !tournament_id.is_empty() && !match_id.is_empty() && !winner_id.is_empty() {
+            tourney_advance_match(state, tournament_id, match_id, winner_id).await;
+        }
+        return;
+    }
     let code = duel["code"].as_str().unwrap_or("");
     if let Some(op) = build_op(
         "earn",
@@ -3020,68 +4018,333 @@ async fn arena_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: By
 
 // ------------------------------------------------------------ tournament
 // 原本: web/app/api/worldbox/tournament/route.ts
-// 大会の進行（対戦表生成・期限精算・賞金支払い）は tournament-online.ts の
-// Inner 関数群に依存する。本バッチでは募集（enter）と表示を実装し、
-// 進行・精算は未実装（報告参照）。
+// 募集（enter）と lazy 進行・精算は下の tournament 節（weblib の
+// 状態遷移を使う）で実装する。
 
 const TOURNAMENT_FEE: i64 = 200;
 const TOURNAMENT_MAX_ENTRANTS: usize = 8;
-const TOURNAMENT_ENTRY_MS: i64 = 30 * 60 * 1000;
 const CASINO_TOURNAMENT_FEE: i64 = 200;
 const CASINO_TOURNAMENT_MAX_ENTRANTS: usize = 16;
-const CASINO_TOURNAMENT_ENTRY_MS: i64 = 30 * 60 * 1000;
-const CASINO_TOURNAMENT_PLAY_MS: i64 = 60 * 60 * 1000;
 
-fn public_tournament_view(t: Option<&Value>, viewer: &str) -> Value {
-    let Some(t) = t else {
-        return json!({
-            "status": "none", "fee": TOURNAMENT_FEE,
-            "maxEntrants": TOURNAMENT_MAX_ENTRANTS, "entrantCount": 0,
-            "entryEndsAt": null, "prizePool": 0, "entered": false,
-            "champion": null, "myMatch": null, "decidedMatches": 0, "totalMatches": 0,
-        });
-    };
-    let entrants = t["entrants"].as_array().cloned().unwrap_or_default();
-    let matches = t["matches"].as_array().cloned().unwrap_or_default();
-    let decided = matches
-        .iter()
-        .filter(|m| m["state"].as_str() == Some("done"))
-        .count();
-    let champion = t.get("champion").cloned().unwrap_or(Value::Null);
-    let champion_view = if champion.is_null() {
-        Value::Null
-    } else if champion.as_str() == Some(viewer) {
-        json!("you")
-    } else {
-        json!("decided")
-    };
-    // 自分の最新ラウンドの対戦（原本 publicTournamentView の myMatch）
-    let my_match = matches
-        .iter()
-        .filter(|m| m["a"].as_str() == Some(viewer) || m["b"].as_str() == Some(viewer))
-        .max_by_key(|m| m["round"].as_i64().unwrap_or(0))
-        .map(|m| {
-            let won = if m["state"].as_str() == Some("done") {
-                json!(m["winner"].as_str() == Some(viewer))
-            } else {
-                Value::Null
-            };
-            json!({ "round": m["round"], "state": m["state"], "won": won })
-        });
-    json!({
-        "status": t["status"], "fee": TOURNAMENT_FEE,
-        "maxEntrants": TOURNAMENT_MAX_ENTRANTS,
-        "entrantCount": entrants.len(),
-        "entryEndsAt": t["entryEndsAt"],
-        "prizePool": entrants.len() as i64 * TOURNAMENT_FEE,
-        "entered": entrants.iter().any(|e| e.as_str() == Some(viewer)),
-        "champion": champion_view,
-        "myMatch": my_match,
-        "decidedMatches": decided,
-        "totalMatches": matches.len(),
-    })
+// ------------------------------------------------------------ tournament
+// 原本: web/app/api/worldbox/tournament/route.ts + tournament-online.ts。
+// 進行は lazy: 読み込みのたびに closeEntryInner → settleExpiredMatchesInner
+// → payChampionPrizeInner を進める。純粋な状態遷移は weblib tournament。
+
+/// 参加費オプの状態（無ければ unknown）。
+async fn tourney_fee_status(state: &AppState, op_id: &str, discord_id: &str) -> &'static str {
+    let user_key = format!("discord:{discord_id}");
+    match online3::find_economy_op(state, &user_key, op_id).await {
+        None => "unknown",
+        Some(op) => match op["status"].as_str() {
+            Some("done") => "done",
+            Some("failed") => "failed",
+            _ => "pending",
+        },
+    }
 }
 
+/// earn オプを決定的 ID で一度だけ積む（原本 enqueueEconomyOpOnce）。
+async fn tourney_enqueue_earn_once(
+    state: &AppState,
+    user_key: &str,
+    discord_id: &str,
+    amount: i64,
+    reason: &str,
+    op_id: &str,
+) -> bool {
+    if online3::find_economy_op(state, user_key, op_id)
+        .await
+        .is_some()
+    {
+        return true;
+    }
+    let Some(op) = casino_build_op(
+        "earn", user_key, discord_id, amount, reason, None, None, op_id,
+    ) else {
+        return false;
+    };
+    !matches!(
+        online3::submit_economy_op(state, &op).await,
+        online3::SubmitResult::Unavailable
+    )
+}
+
+/// 大会決闘を1件作る（原本 createTournamentDuel、state は fighting で開始）。
+async fn tourney_create_duel(state: &AppState, t: &Value, m: &Value, now: i64) -> Option<Value> {
+    let a = m["a"].as_str()?;
+    let b = m["b"].as_str()?;
+    let a_key = format!("discord:{a}");
+    let b_key = format!("discord:{b}");
+    let a_profile = load_profile(state, &a_key).await;
+    let b_profile = load_profile(state, &b_key).await;
+    let code = format!(
+        "{}-{}-{}",
+        &a[a.len().saturating_sub(6)..],
+        &b[b.len().saturating_sub(6)..],
+        now
+    );
+    let duel = json!({
+        "kind": "pvp",
+        "id": format!("pvp-{a}-{b}-{now}"),
+        "code": code,
+        "players": [
+            { "ownerKey": a_key, "discordId": a, "attack": lib::player_attack(&a_profile) },
+            { "ownerKey": b_key, "discordId": b, "attack": lib::player_attack(&b_profile) },
+        ],
+        "hp": [100, 100], "guarding": [false, false],
+        "turn": 0, "turnNo": 0, "state": "fighting",
+        "feeOpIds": [
+            format!("pvp-fee-{code}-{a}"),
+            format!("pvp-fee-{code}-{b}"),
+        ],
+        "startedAt": now, "log": [],
+        "tournament": { "tournamentId": t["id"], "matchId": m["id"] },
+    });
+    save_duel(state, &duel).await;
+    Some(duel)
+}
+
+/// 対戦可能な試合に決闘を割り当てる（原本 startReadyMatchesInner）。
+async fn tourney_start_ready_matches(state: &AppState, t: &mut Value, now: i64) -> bool {
+    let mut changed = false;
+    for m in tourney_lib::ready_matches(t) {
+        let (Some(a), Some(b)) = (m["a"].as_str(), m["b"].as_str()) else {
+            continue;
+        };
+        let a_key = format!("discord:{a}");
+        let b_key = format!("discord:{b}");
+        if load_my_duel(state, &a_key).await.is_some()
+            || load_my_duel(state, &b_key).await.is_some()
+        {
+            continue;
+        }
+        let Some(duel) = tourney_create_duel(state, t, &m, now).await else {
+            continue;
+        };
+        let duel_id = duel["id"].as_str().unwrap_or("").to_string();
+        if let Some(matches) = t["matches"].as_array_mut() {
+            for mm in matches.iter_mut() {
+                if mm["id"] == m["id"] {
+                    mm["state"] = json!("dueling");
+                    mm["duelId"] = json!(duel_id);
+                }
+            }
+        }
+        changed = true;
+    }
+    changed
+}
+
+/// 決闘が消えた（期限切れ）試合を不戦勝で進める（原本 settleExpiredMatchesInner）。
+async fn tourney_settle_expired(state: &AppState, t: &mut Value, now: i64) -> bool {
+    let mut changed = false;
+    let dueling: Vec<Value> = t["matches"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|m| m["state"].as_str() == Some("dueling") && m["duelId"].is_string())
+        .collect();
+    for m in dueling {
+        let duel_id = m["duelId"].as_str().unwrap_or("");
+        if load_duel_by_id(state, duel_id).await.is_some() {
+            continue;
+        }
+        if let Some(winner) = tourney_lib::timeout_winner(t, &m) {
+            if let Some(next) =
+                tourney_lib::advance_match(t, m["id"].as_str().unwrap_or(""), &winner, now)
+            {
+                *t = next;
+                changed = true;
+            }
+        }
+    }
+    if changed {
+        tourney_start_ready_matches(state, t, now).await;
+    }
+    changed
+}
+
+/// 優勝賞金の支払い（原本 payChampionPrizeInner）。
+async fn tourney_pay_champion(state: &AppState, t: &mut Value) -> bool {
+    if t["status"].as_str() != Some("done") || t["prizePaid"].as_bool() == Some(true) {
+        return false;
+    }
+    let Some(champion) = t["champion"].as_str().map(|s| s.to_string()) else {
+        return false;
+    };
+    let t_id = t["id"].as_str().unwrap_or("").to_string();
+    let entrants: Vec<String> = t["entrants"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default()
+        .iter()
+        .filter_map(|e| e.as_str().map(|s| s.to_string()))
+        .collect();
+    let mut paid_count: i64 = 0;
+    let mut champion_paid = false;
+    for e in &entrants {
+        match tourney_fee_status(state, &tourney_lib::tournament_fee_op_id(&t_id, e), e).await {
+            "done" => {
+                paid_count += 1;
+                if *e == champion {
+                    champion_paid = true;
+                }
+            }
+            "failed" => {}
+            _ => return false, // 終端するまで待つ
+        }
+    }
+    if champion_paid && paid_count > 0 {
+        let ok = tourney_enqueue_earn_once(
+            state,
+            &format!("discord:{champion}"),
+            &champion,
+            paid_count * tourney_lib::TOURNAMENT_FEE,
+            tourney_lib::TOURNAMENT_PRIZE_REASON,
+            &tourney_lib::tournament_prize_op_id(&t_id),
+        )
+        .await;
+        if !ok {
+            return false;
+        }
+    }
+    t["prizePaid"] = json!(true);
+    true
+}
+
+/// 不成立時の参加費返金（原本 payRefundsInner）。
+async fn tourney_pay_refunds(state: &AppState, t: &mut Value) -> bool {
+    if t["status"].as_str() != Some("done")
+        || !t["champion"].is_null()
+        || t["refundPaid"].as_bool() == Some(true)
+    {
+        return false;
+    }
+    let t_id = t["id"].as_str().unwrap_or("").to_string();
+    let entrants: Vec<String> = t["entrants"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default()
+        .iter()
+        .filter_map(|e| e.as_str().map(|s| s.to_string()))
+        .collect();
+    let mut all_terminal = true;
+    for e in &entrants {
+        match tourney_fee_status(state, &tourney_lib::tournament_fee_op_id(&t_id, e), e).await {
+            "done" => {
+                let ok = tourney_enqueue_earn_once(
+                    state,
+                    &format!("discord:{e}"),
+                    e,
+                    tourney_lib::TOURNAMENT_FEE,
+                    tourney_lib::TOURNAMENT_REFUND_REASON,
+                    &tourney_lib::tournament_refund_op_id(&t_id, e),
+                )
+                .await;
+                if !ok {
+                    all_terminal = false;
+                }
+            }
+            "failed" => {}
+            _ => all_terminal = false,
+        }
+    }
+    if all_terminal {
+        t["refundPaid"] = json!(true);
+        return true;
+    }
+    false
+}
+
+/// 募集締切の処理（原本 closeEntryInner）。
+async fn tourney_close_entry_inner(state: &AppState, t: &mut Value, now: i64) -> bool {
+    if t["status"].as_str() != Some("entry") {
+        return false;
+    }
+    let entrants: Vec<String> = t["entrants"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default()
+        .iter()
+        .filter_map(|e| e.as_str().map(|s| s.to_string()))
+        .collect();
+    let due = now >= t["entryEndsAt"].as_i64().unwrap_or(i64::MAX);
+    if !due && entrants.len() < tourney_lib::TOURNAMENT_MAX_ENTRANTS {
+        return false;
+    }
+    let t_id = t["id"].as_str().unwrap_or("").to_string();
+    let mut kept: Vec<Value> = Vec::new();
+    let mut changed = false;
+    for e in &entrants {
+        if tourney_fee_status(state, &tourney_lib::tournament_fee_op_id(&t_id, e), e).await
+            == "failed"
+        {
+            changed = true;
+        } else {
+            kept.push(json!(e));
+        }
+    }
+    if changed {
+        t["entrants"] = Value::Array(kept);
+    }
+    let closed = tourney_lib::close_entry(t, now);
+    if closed != *t {
+        *t = closed;
+        changed = true;
+    }
+    if t["status"].as_str() == Some("done") {
+        tourney_pay_refunds(state, t).await;
+    }
+    if t["status"].as_str() == Some("running") {
+        tourney_start_ready_matches(state, t, now).await;
+    }
+    changed
+}
+
+/// 現在の大会を読み、lazy 進行を済ませて返す（原本 loadCurrentTournament）。
+async fn load_current_tournament(state: &AppState) -> Option<Value> {
+    let raw = wb_kv_get_json(state, NS_TOURNAMENT, "current").await;
+    let mut t = tourney_lib::parse_tournament(raw.as_ref())?;
+    let now = now_ms();
+    let before = t.clone();
+    tourney_close_entry_inner(state, &mut t, now).await;
+    tourney_settle_expired(state, &mut t, now).await;
+    tourney_pay_champion(state, &mut t).await;
+    if t != before {
+        let _ = wb_kv_set_json(state, NS_TOURNAMENT, "current", &t).await;
+    }
+    Some(t)
+}
+
+/// 決闘の決着を大会へ返す（原本 advanceTournamentMatch）。
+async fn tourney_advance_match(
+    state: &AppState,
+    tournament_id: &str,
+    match_id: &str,
+    winner_discord_id: &str,
+) {
+    let _guard = wb_user_lock("tournament").await;
+    let raw = wb_kv_get_json(state, NS_TOURNAMENT, "current").await;
+    let Some(mut t) = tourney_lib::parse_tournament(raw.as_ref()) else {
+        return;
+    };
+    if t["id"].as_str() != Some(tournament_id) {
+        return;
+    }
+    let now = now_ms();
+    if let Some(next) = tourney_lib::advance_match(&t, match_id, winner_discord_id, now) {
+        t = next;
+        tourney_start_ready_matches(state, &mut t, now).await;
+        tourney_pay_champion(state, &mut t).await;
+        let _ = wb_kv_set_json(state, NS_TOURNAMENT, "current", &t).await;
+    }
+}
+
+fn public_tournament_view(t: Option<&Value>, viewer: &str) -> Value {
+    tourney_lib::public_tournament_view(t, viewer)
+}
 async fn tournament_state_response(
     state: &AppState,
     owner_key: &str,
@@ -3096,10 +4359,6 @@ async fn tournament_state_response(
         "effectiveBalance": balance.map(|b| b - pending),
         "tournament": public_tournament_view(t, discord_id),
     }))
-}
-
-async fn load_current_tournament(state: &AppState) -> Option<Value> {
-    wb_kv_get_json(state, NS_TOURNAMENT, "current").await
 }
 
 async fn tournament_get(state: Arc<AppState>, headers: HeaderMap) -> Response {
@@ -3171,15 +4430,10 @@ async fn tournament_post(
         return err(409, "insufficient_balance");
     }
     if t.is_none() {
-        t = Some(json!({
-            "id": format!("t-{now}"), "status": "entry", "createdAt": now,
-            "entryEndsAt": now + TOURNAMENT_ENTRY_MS,
-            "entrants": [], "matches": [], "champion": null,
-            "prizePaid": false, "refundPaid": false, "closedAt": null,
-        }));
+        t = Some(tourney_lib::new_tournament(now));
     }
     let mut t = t.unwrap();
-    let fee_op_id = format!("t-fee-{}-{}", t["id"].as_str().unwrap_or(""), discord_id);
+    let fee_op_id = tourney_lib::tournament_fee_op_id(t["id"].as_str().unwrap_or(""), &discord_id);
     let Some(op) = build_op(
         "spend",
         &owner_key,
@@ -3196,56 +4450,318 @@ async fn tournament_post(
     let mut entrants = t["entrants"].as_array().cloned().unwrap_or_default();
     entrants.push(json!(discord_id));
     t["entrants"] = Value::Array(entrants);
-    // 満員時の締切・対戦表生成（closeEntryInner）は未実装（報告参照）
+    // 満員なら即締切して対戦表を作る（原本 closeEntryInner）
+    tourney_close_entry_inner(&state, &mut t, now).await;
     let _ = wb_kv_set_json(&state, NS_TOURNAMENT, "current", &t).await;
     tournament_state_response(&state, &owner_key, &discord_id, Some(&t)).await
 }
 
 // ------------------------------------------------------------ casino-tournament
-// 原本: web/app/api/worldbox/casino-tournament/route.ts
-// 進行・スコア照合・賞金精算（advanceCasinoTournamentInner 等）は未実装。
+// 原本: web/app/api/worldbox/casino-tournament/route.ts +
+// casino-tournament-online.ts。進行は lazy（advanceCasinoTournamentInner）:
+// 募集締切 → 参加費 failed の除外 → 対局終了時に全参加者の確定 gamble
+// オプを横断精算（sweep）→ 賞金 / 返金。カジノ本体からのスコア照合は
+// casino_tourney_reconcile（reconcileCasinoTournamentScores）。
 
 fn public_casino_tournament_view(t: Option<&Value>, viewer: &str) -> Value {
-    let Some(t) = t else {
-        return json!({
-            "status": "none", "fee": CASINO_TOURNAMENT_FEE,
-            "maxEntrants": CASINO_TOURNAMENT_MAX_ENTRANTS, "entrantCount": 0,
-            "entryEndsAt": null, "playEndsAt": null, "prizePool": 0,
-            "entered": false, "myScore": null, "standings": [],
-        });
-    };
-    let entrants = t["entrants"].as_array().cloned().unwrap_or_default();
-    let scores = t["scores"].as_object().cloned().unwrap_or_default();
-    let mut standings: Vec<Value> = entrants
-        .iter()
-        .map(|e| {
-            let id = e.as_str().unwrap_or("");
-            let score = scores.get(id).cloned().unwrap_or_else(|| json!({ "bet": 0, "payout": 0 }));
-            json!({
-                "discordId": id, "bet": score["bet"], "payout": score["payout"],
-                "profit": score["payout"].as_i64().unwrap_or(0) - score["bet"].as_i64().unwrap_or(0),
-                "you": id == viewer,
-            })
-        })
-        .collect();
-    standings.sort_by(|a, b| {
-        b["profit"]
-            .as_i64()
-            .unwrap_or(0)
-            .cmp(&a["profit"].as_i64().unwrap_or(0))
-    });
-    json!({
-        "status": t["status"], "fee": CASINO_TOURNAMENT_FEE,
-        "maxEntrants": CASINO_TOURNAMENT_MAX_ENTRANTS,
-        "entrantCount": entrants.len(),
-        "entryEndsAt": t["entryEndsAt"], "playEndsAt": t["playEndsAt"],
-        "prizePool": entrants.len() as i64 * CASINO_TOURNAMENT_FEE,
-        "entered": entrants.iter().any(|e| e.as_str() == Some(viewer)),
-        "myScore": scores.get(viewer).cloned().unwrap_or(Value::Null),
-        "standings": standings,
-    })
+    tourney_lib::public_casino_tournament_view(t, viewer)
 }
 
+async fn casino_tourney_load_scored(state: &AppState, t_id: &str) -> Vec<String> {
+    wb_kv_get_json(state, NS_CASINO_TOURNAMENT, &format!("scored-{t_id}"))
+        .await
+        .and_then(|v| v.as_array().cloned())
+        .unwrap_or_default()
+        .iter()
+        .filter_map(|v| v.as_str().map(|s| s.to_string()))
+        .collect()
+}
+
+async fn casino_tourney_save_scored(state: &AppState, t_id: &str, scored: &[String]) {
+    let _ = wb_kv_set_json(
+        state,
+        NS_CASINO_TOURNAMENT,
+        &format!("scored-{t_id}"),
+        &json!(scored),
+    )
+    .await;
+}
+
+/// 確定 gamble オプを大会スコアへ反映する（原本 applyDoneGambleOpsInner）。
+/// 窓は { from: playStartedAt ?? entryEndsAt, to: playEndsAt }。
+fn casino_tourney_apply_ops(
+    t: &mut Value,
+    user_key: &str,
+    discord_id: &str,
+    ops: &[Value],
+    scored: &mut Vec<String>,
+) -> bool {
+    if t["status"].as_str() != Some("running") {
+        return false;
+    }
+    let from = t["playStartedAt"]
+        .as_i64()
+        .unwrap_or_else(|| t["entryEndsAt"].as_i64().unwrap_or(0));
+    let to = t["playEndsAt"].as_i64().unwrap_or(0);
+    let mut changed = false;
+    for op in ops {
+        if op["userKey"].as_str() != Some(user_key)
+            || op["kind"].as_str() != Some("gamble")
+            || op["status"].as_str() != Some("done")
+        {
+            continue;
+        }
+        let created = op["createdAt"].as_i64().unwrap_or(0);
+        if created < from || created > to {
+            continue;
+        }
+        let op_id = op["id"].as_str().unwrap_or("");
+        if op_id.is_empty() || scored.iter().any(|s| s == op_id) {
+            continue;
+        }
+        let bet = op["amount"].as_i64().unwrap_or(0);
+        let payout = op["payout"].as_i64().unwrap_or(0);
+        *t = tourney_lib::record_score(t, discord_id, bet, payout);
+        scored.push(op_id.to_string());
+        changed = true;
+    }
+    changed
+}
+
+/// カジノ大会の賞金支払い（原本 payCasinoPrizesInner）。
+async fn casino_tourney_pay_prizes(state: &AppState, t: &mut Value) -> bool {
+    if t["status"].as_str() != Some("done") || t["prizesPaid"].as_bool() == Some(true) {
+        return false;
+    }
+    let t_id = t["id"].as_str().unwrap_or("").to_string();
+    let entrants: Vec<String> = t["entrants"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default()
+        .iter()
+        .filter_map(|e| e.as_str().map(|s| s.to_string()))
+        .collect();
+    let mut paid_entrants: Vec<Value> = Vec::new();
+    for e in &entrants {
+        match tourney_fee_status(
+            state,
+            &tourney_lib::casino_tournament_fee_op_id(&t_id, e),
+            e,
+        )
+        .await
+        {
+            "done" => paid_entrants.push(json!(e)),
+            "failed" => {}
+            _ => return false,
+        }
+    }
+    let mut paid_view = t.clone();
+    paid_view["entrants"] = Value::Array(paid_entrants);
+    let split = tourney_lib::casino_prize_split(&paid_view);
+    for (rank, discord_id, amount) in &split {
+        let ok = tourney_enqueue_earn_once(
+            state,
+            &format!("discord:{discord_id}"),
+            discord_id,
+            *amount,
+            tourney_lib::CASINO_TOURNAMENT_PRIZE_REASON,
+            &tourney_lib::casino_tournament_prize_op_id(&t_id, *rank),
+        )
+        .await;
+        if !ok {
+            return false;
+        }
+    }
+    t["prizesPaid"] = json!(true);
+    true
+}
+
+/// カジノ大会の返金（原本 payCasinoRefundsInner、参加者2人未満の不成立時）。
+async fn casino_tourney_pay_refunds(state: &AppState, t: &mut Value) -> bool {
+    if t["status"].as_str() != Some("done")
+        || t["prizesPaid"].as_bool() == Some(true)
+        || t["refundPaid"].as_bool() == Some(true)
+    {
+        return false;
+    }
+    let entrants: Vec<String> = t["entrants"]
+        .as_array()
+        .cloned()
+        .unwrap_or_default()
+        .iter()
+        .filter_map(|e| e.as_str().map(|s| s.to_string()))
+        .collect();
+    if entrants.len() >= 2 {
+        return false;
+    }
+    let t_id = t["id"].as_str().unwrap_or("").to_string();
+    let mut all_terminal = true;
+    for e in &entrants {
+        match tourney_fee_status(
+            state,
+            &tourney_lib::casino_tournament_fee_op_id(&t_id, e),
+            e,
+        )
+        .await
+        {
+            "done" => {
+                let ok = tourney_enqueue_earn_once(
+                    state,
+                    &format!("discord:{e}"),
+                    e,
+                    tourney_lib::CASINO_TOURNAMENT_FEE,
+                    tourney_lib::CASINO_TOURNAMENT_REFUND_REASON,
+                    &tourney_lib::casino_tournament_refund_op_id(&t_id, e),
+                )
+                .await;
+                if !ok {
+                    all_terminal = false;
+                }
+            }
+            "failed" => {}
+            _ => all_terminal = false,
+        }
+    }
+    if all_terminal {
+        t["refundPaid"] = json!(true);
+        return true;
+    }
+    false
+}
+
+/// 大会の lazy 進行（原本 advanceCasinoTournamentInner）。
+async fn casino_tourney_advance(state: &AppState, t: &mut Value, now: i64) -> bool {
+    let mut changed = false;
+    if t["status"].as_str() == Some("entry") {
+        let closed = tourney_lib::close_casino_entry(t, now);
+        if closed != *t {
+            *t = closed;
+            changed = true;
+            if t["status"].as_str() == Some("running") {
+                // entry→running 遷移時のみ参加費 failed の参加者を除外する
+                let t_id = t["id"].as_str().unwrap_or("").to_string();
+                let entrants: Vec<String> = t["entrants"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default()
+                    .iter()
+                    .filter_map(|e| e.as_str().map(|s| s.to_string()))
+                    .collect();
+                let mut kept: Vec<Value> = Vec::new();
+                let mut dropped: Vec<String> = Vec::new();
+                for e in &entrants {
+                    if tourney_fee_status(
+                        state,
+                        &tourney_lib::casino_tournament_fee_op_id(&t_id, e),
+                        e,
+                    )
+                    .await
+                        == "failed"
+                    {
+                        dropped.push(e.clone());
+                    } else {
+                        kept.push(json!(e));
+                    }
+                }
+                if !dropped.is_empty() {
+                    t["entrants"] = Value::Array(kept);
+                    if let Some(scores) = t["scores"].as_object_mut() {
+                        for d in &dropped {
+                            scores.remove(d);
+                        }
+                    }
+                    if t["entrants"].as_array().map(|a| a.len()).unwrap_or(0) < 2 {
+                        t["status"] = json!("done");
+                        t["closedAt"] = json!(now);
+                    }
+                }
+            }
+        }
+    }
+    if t["status"].as_str() == Some("running") && now >= t["playEndsAt"].as_i64().unwrap_or(0) {
+        // sweep: 全参加者の確定 gamble オプを横断精算する
+        let t_id = t["id"].as_str().unwrap_or("").to_string();
+        let all_ops = online3::load_all_economy_ops(state).await;
+        let mut scored = casino_tourney_load_scored(state, &t_id).await;
+        let scored_len = scored.len();
+        let entrants: Vec<String> = t["entrants"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default()
+            .iter()
+            .filter_map(|e| e.as_str().map(|s| s.to_string()))
+            .collect();
+        for e in &entrants {
+            let user_key = format!("discord:{e}");
+            let user_ops: Vec<Value> = all_ops
+                .iter()
+                .filter(|o| o["userKey"].as_str() == Some(user_key.as_str()))
+                .cloned()
+                .collect();
+            if casino_tourney_apply_ops(t, &user_key, e, &user_ops, &mut scored) {
+                changed = true;
+            }
+        }
+        if scored.len() != scored_len {
+            casino_tourney_save_scored(state, &t_id, &scored).await;
+        }
+        let closed = tourney_lib::close_casino_play(t, now);
+        if closed != *t {
+            *t = closed;
+            changed = true;
+        }
+    }
+    if t["status"].as_str() == Some("done") && t["closedAt"].is_number() {
+        let entrant_count = t["entrants"].as_array().map(|a| a.len()).unwrap_or(0);
+        if entrant_count < 2 {
+            if casino_tourney_pay_refunds(state, t).await {
+                changed = true;
+            }
+        } else if casino_tourney_pay_prizes(state, t).await {
+            changed = true;
+        }
+    }
+    changed
+}
+
+/// 現在のカジノ大会を読み、lazy 進行を済ませて返す。
+async fn casino_tourney_load_current(state: &AppState) -> Option<Value> {
+    let raw = wb_kv_get_json(state, NS_CASINO_TOURNAMENT, "current").await;
+    let mut t = tourney_lib::parse_casino_tournament(raw.as_ref())?;
+    let before = t.clone();
+    casino_tourney_advance(state, &mut t, now_ms()).await;
+    if t != before {
+        let _ = wb_kv_set_json(state, NS_CASINO_TOURNAMENT, "current", &t).await;
+    }
+    Some(t)
+}
+
+/// カジノ利用時のスコア照合（原本 reconcileCasinoTournamentScores）。
+/// 失敗してもカジノの決済は変えない。
+async fn casino_tourney_reconcile(
+    state: &AppState,
+    owner_key: &str,
+    discord_id: &str,
+    ops: &[Value],
+) {
+    let _guard = wb_user_lock("casino-tournament").await;
+    let raw = wb_kv_get_json(state, NS_CASINO_TOURNAMENT, "current").await;
+    let Some(mut t) = tourney_lib::parse_casino_tournament(raw.as_ref()) else {
+        return;
+    };
+    let before = t.clone();
+    casino_tourney_advance(state, &mut t, now_ms()).await;
+    let t_id = t["id"].as_str().unwrap_or("").to_string();
+    let mut scored = casino_tourney_load_scored(state, &t_id).await;
+    let scored_len = scored.len();
+    casino_tourney_apply_ops(&mut t, owner_key, discord_id, ops, &mut scored);
+    if scored.len() != scored_len {
+        casino_tourney_save_scored(state, &t_id, &scored).await;
+    }
+    if t != before {
+        let _ = wb_kv_set_json(state, NS_CASINO_TOURNAMENT, "current", &t).await;
+    }
+}
 async fn casino_tournament_state_response(
     state: &AppState,
     owner_key: &str,
@@ -3272,7 +4788,7 @@ async fn casino_tournament_get(state: Arc<AppState>, headers: HeaderMap) -> Resp
     }
     let owner_key = wb_owner_key(&session);
     let _guard = wb_user_lock("casino-tournament").await;
-    let t = wb_kv_get_json(&state, NS_CASINO_TOURNAMENT, "current").await;
+    let t = casino_tourney_load_current(&state).await;
     casino_tournament_state_response(&state, &owner_key, &session.id, t.as_ref()).await
 }
 
@@ -3301,11 +4817,12 @@ async fn casino_tournament_post(
     if body_json["action"].as_str() != Some("enter") {
         return err(400, "bad_action");
     }
-    if my_station(&state, &owner_key).await != Some("casino") {
+    // 原本: station ではなくカジノ機器の近傍判定
+    if casino_machine_here(&state, &owner_key).await.is_none() {
         return err(409, "not_at_casino");
     }
     let now = now_ms();
-    let mut t = wb_kv_get_json(&state, NS_CASINO_TOURNAMENT, "current").await;
+    let mut t = casino_tourney_load_current(&state).await;
     if let Some(existing) = &t {
         if existing["status"].as_str() != Some("entry") {
             return err(409, "tournament_closed");
@@ -3329,16 +4846,11 @@ async fn casino_tournament_post(
         return err(409, "insufficient_balance");
     }
     if t.is_none() {
-        t = Some(json!({
-            "id": format!("ct-{now}"), "status": "entry", "createdAt": now,
-            "entryEndsAt": now + CASINO_TOURNAMENT_ENTRY_MS,
-            "playEndsAt": now + CASINO_TOURNAMENT_ENTRY_MS + CASINO_TOURNAMENT_PLAY_MS,
-            "playStartedAt": null, "entrants": [], "scores": {},
-            "prizesPaid": false, "refundPaid": false, "closedAt": null,
-        }));
+        t = Some(tourney_lib::new_casino_tournament(now));
     }
     let mut t = t.unwrap();
-    let fee_op_id = format!("ct-fee-{}-{}", t["id"].as_str().unwrap_or(""), discord_id);
+    let fee_op_id =
+        tourney_lib::casino_tournament_fee_op_id(t["id"].as_str().unwrap_or(""), &discord_id);
     let Some(op) = build_op(
         "spend",
         &owner_key,
@@ -3355,15 +4867,460 @@ async fn casino_tournament_post(
     let mut entrants = t["entrants"].as_array().cloned().unwrap_or_default();
     entrants.push(json!(discord_id));
     t["entrants"] = Value::Array(entrants);
+    // 満員なら即締切（原本 advanceCasinoTournamentInner）
+    casino_tourney_advance(&state, &mut t, now).await;
     let _ = wb_kv_set_json(&state, NS_CASINO_TOURNAMENT, "current", &t).await;
     casino_tournament_state_response(&state, &owner_key, &discord_id, Some(&t)).await
 }
 
 // ------------------------------------------------------------ casino
-// 原本: web/app/api/worldbox/casino/route.ts
-// GET の状態表示のみ実装。play / slot7 / double / blackjack のゲーム進行は
-// casino-games.ts の抽選・セッション遷移（先払いオプの確定待ちを含む）に
-// 依存するため本バッチでは未実装（報告参照）。
+// 原本: web/app/api/worldbox/casino/route.ts + casino-session-online.ts。
+// 機器判定・単発ゲーム・セッション制ゲーム（slot7 / double / blackjack）を
+// 実装する。経済は g3::online::submit_economy_op（原本 submitEconomyOp の
+// 移植）経由で、先払い spend の確定待ち・決定的 ID の精算オプ
+// （settle-<先払いID> / penalty-<先払いID> / refund-<先払いID>）も原本どおり。
+// カジノ大会のスコア照合（reconcileCasinoTournamentScores）は
+// casino-tournament 節の casino_tourney_reconcile が担う。
+
+use casino_lib::{CasinoSession, CasinoUserState};
+
+/// プレゼンス位置から最寄りのカジノ機器種別を返す（原本 casinoMachineNear）。
+async fn casino_machine_here(state: &AppState, owner_key: &str) -> Option<&'static str> {
+    let p = my_presence(state, owner_key).await?;
+    if p["space"].as_str() != Some("lobby") {
+        return None;
+    }
+    let tx = p["x"].as_f64()?.floor() as i64;
+    let ty = p["y"].as_f64()?.floor() as i64;
+    casino_lib::casino_machine_near(LOBBY_OBJECTS, tx, ty)
+}
+
+async fn casino_load_user_state(state: &AppState, owner_key: &str) -> CasinoUserState {
+    let raw = wb_kv_get_json(state, NS_CASINO, &format!("state:{owner_key}")).await;
+    casino_lib::clean_casino_user_state(raw.as_ref())
+}
+
+async fn casino_store_user_state(state: &AppState, owner_key: &str, st: &CasinoUserState) -> bool {
+    wb_kv_set_string(
+        state,
+        NS_CASINO,
+        &format!("state:{owner_key}"),
+        &casino_lib::casino_user_state_value(st).to_string(),
+    )
+    .await
+}
+
+async fn casino_load_session_raw(state: &AppState, owner_key: &str) -> Option<CasinoSession> {
+    let raw = wb_kv_get_json(state, NS_CASINO, &format!("session:{owner_key}")).await;
+    casino_lib::clean_casino_session(raw.as_ref())
+}
+
+async fn casino_store_session(
+    state: &AppState,
+    owner_key: &str,
+    session: Option<&CasinoSession>,
+) -> bool {
+    match session {
+        Some(s) => {
+            wb_kv_set_string(
+                state,
+                NS_CASINO,
+                &format!("session:{owner_key}"),
+                &s.to_value().to_string(),
+            )
+            .await
+        }
+        None => wb_kv_delete(state, NS_CASINO, &format!("session:{owner_key}")).await,
+    }
+}
+
+/// オプ1件を組み立てる（gamble は payout / prepaid 付き）。
+#[allow(clippy::too_many_arguments)]
+fn casino_build_op(
+    kind: &str,
+    owner_key: &str,
+    discord_id: &str,
+    amount: i64,
+    reason: &str,
+    payout: Option<i64>,
+    prepaid: Option<Vec<String>>,
+    id: &str,
+) -> Option<Value> {
+    let did = json!(discord_id);
+    let amount_v = json!(amount);
+    let reason_v = json!(reason);
+    let payout_v = payout.map(|p| json!(p));
+    let prepaid_v = prepaid.map(|ids| json!(ids));
+    build_economy_op(
+        &BuildOpInput {
+            kind,
+            user_key: owner_key,
+            discord_id: &did,
+            amount: &amount_v,
+            reason: &reason_v,
+            to_discord_id: None,
+            from_discord_id: None,
+            payout: payout_v.as_ref(),
+            prepaid: prepaid_v.as_ref(),
+        },
+        id,
+        now_ms(),
+    )
+}
+
+/// spend を submitEconomyOp する。戻り値は (状態, オプ)。
+async fn casino_submit_spend(
+    state: &AppState,
+    owner_key: &str,
+    discord_id: &str,
+    amount: i64,
+    reason: &str,
+) -> (&'static str, Option<Value>) {
+    let id = make_op_id();
+    let Some(op) = casino_build_op(
+        "spend", owner_key, discord_id, amount, reason, None, None, &id,
+    ) else {
+        return ("unavailable", None);
+    };
+    match online3::submit_economy_op(state, &op).await {
+        online3::SubmitResult::Done(op) => ("done", Some(op)),
+        online3::SubmitResult::Failed(op) => ("failed", Some(op)),
+        online3::SubmitResult::Pending(op) => ("pending", Some(op)),
+        online3::SubmitResult::Unavailable => ("unavailable", None),
+    }
+}
+
+/// 先払いオプの状態を、残り待ち予算の範囲で待ってから返す。
+async fn casino_spend_status(
+    state: &AppState,
+    owner_key: &str,
+    op_id: &str,
+    deadline: i64,
+) -> &'static str {
+    let mut op = online3::find_economy_op(state, owner_key, op_id).await;
+    if op.as_ref().and_then(|o| o["status"].as_str()) == Some("pending") {
+        let remain = deadline - now_ms();
+        if remain > 0 {
+            if let Some(done) =
+                online3::wait_for_op_done(state, owner_key, op_id, Some(remain)).await
+            {
+                op = Some(done);
+            }
+        }
+    }
+    match op {
+        None => "missing",
+        Some(o) => match o["status"].as_str() {
+            Some("done") => "done",
+            Some("failed") => "failed",
+            _ => "pending",
+        },
+    }
+}
+
+/// 精算 gamble オプを決定的 ID で一度だけ積む（原本 enqueueSettleOnce）。
+#[allow(clippy::too_many_arguments)]
+async fn casino_settle_once(
+    state: &AppState,
+    owner_key: &str,
+    discord_id: &str,
+    settle_id: &str,
+    amount: i64,
+    payout: i64,
+    reason: &str,
+    prepaid: Vec<String>,
+) -> bool {
+    if online3::find_economy_op(state, owner_key, settle_id)
+        .await
+        .is_some()
+    {
+        return true;
+    }
+    let Some(op) = casino_build_op(
+        "gamble",
+        owner_key,
+        discord_id,
+        amount,
+        reason,
+        Some(payout),
+        Some(prepaid),
+        settle_id,
+    ) else {
+        return false;
+    };
+    !matches!(
+        online3::submit_economy_op(state, &op).await,
+        online3::SubmitResult::Unavailable
+    )
+}
+
+/// 先払い全件の状態を集約する: (全 done, いずれか failed/missing)。
+async fn casino_spend_gate(
+    state: &AppState,
+    owner_key: &str,
+    ids: &[String],
+    deadline: i64,
+) -> (bool, bool) {
+    let mut all_done = true;
+    let mut any_failed = false;
+    for id in ids {
+        match casino_spend_status(state, owner_key, id, deadline).await {
+            "done" => {}
+            "failed" | "missing" => {
+                any_failed = true;
+                all_done = false;
+            }
+            _ => all_done = false,
+        }
+    }
+    (all_done, any_failed)
+}
+
+/// slot7 の集計精算（原本 settleSlot7）。精算できたら true。
+#[allow(clippy::too_many_arguments)]
+async fn casino_settle_slot7(
+    state: &AppState,
+    owner_key: &str,
+    discord_id: &str,
+    bet: i64,
+    total: i64,
+    prepay_op_id: &str,
+    pending_reward: i64,
+    pending_penalty: i64,
+    remaining: i64,
+) -> bool {
+    let prepay_total = bet * total;
+    let net = pending_reward - pending_penalty + remaining * bet;
+    if net > 0 {
+        let payout = net.min(GAMBLE_PAYOUT_MAX);
+        return casino_settle_once(
+            state,
+            owner_key,
+            discord_id,
+            &format!("settle-{prepay_op_id}"),
+            prepay_total,
+            payout,
+            casino_lib::SLOT7_SETTLE_REASON,
+            vec![prepay_op_id.to_string()],
+        )
+        .await;
+    }
+    if net < 0 {
+        // 払い過ぎ分は penalty spend で回収する（失敗しても精算自体は終える）
+        let pen = (-net).min(ECONOMY_AMOUNT_MAX);
+        let pen_id = format!("penalty-{prepay_op_id}");
+        if online3::find_economy_op(state, owner_key, &pen_id)
+            .await
+            .is_none()
+        {
+            if let Some(op) = casino_build_op(
+                "spend",
+                owner_key,
+                discord_id,
+                pen,
+                casino_lib::SLOT7_PENALTY_REASON,
+                None,
+                None,
+                &pen_id,
+            ) {
+                let _ = online3::submit_economy_op(state, &op).await;
+            }
+        }
+    }
+    true
+}
+
+/// セッションの終了処理（原本 tryFinishSession）。force は期限切れ精算。
+/// 終了しなければセッションをそのまま返す。
+async fn casino_finish_session(
+    state: &AppState,
+    owner_key: &str,
+    discord_id: &str,
+    session: CasinoSession,
+    user_state: &mut CasinoUserState,
+    deadline: i64,
+    force: bool,
+) -> Option<CasinoSession> {
+    let finishable = match &session {
+        CasinoSession::Slot7 { remaining, .. } => force || *remaining <= 0,
+        CasinoSession::Double { busted, .. } => force || *busted,
+        CasinoSession::Blackjack { bj, .. } => {
+            force || (bj["phase"].as_str() == Some("settled") && !bj["result"].is_null())
+        }
+    };
+    if !finishable {
+        return Some(session);
+    }
+    let ids = session.spend_ids();
+    let (all_done, any_failed) = casino_spend_gate(state, owner_key, &ids, deadline).await;
+    if any_failed {
+        return None; // 配当なしで破棄
+    }
+    if !all_done {
+        return Some(session); // 次回に持ち越し
+    }
+    // 種別ごとの精算。登録に失敗したらセッションを保持して次回再試行する。
+    let settled = match &session {
+        CasinoSession::Slot7 {
+            bet,
+            total,
+            remaining,
+            prepay_op_id,
+            pending_reward,
+            pending_penalty,
+            ..
+        } => {
+            casino_settle_slot7(
+                state,
+                owner_key,
+                discord_id,
+                *bet,
+                *total,
+                prepay_op_id,
+                *pending_reward,
+                *pending_penalty,
+                *remaining,
+            )
+            .await
+        }
+        CasinoSession::Double {
+            bet,
+            multiplier,
+            prepay_op_id,
+            busted,
+            ..
+        } => {
+            if *busted {
+                true // バーストは配当 0
+            } else {
+                // 期限切れ: キャッシュアウト相当を精算する
+                let payout_raw = (*bet as f64 * *multiplier).floor() as i64;
+                let payout = payout_raw.min(GAMBLE_PAYOUT_MAX);
+                let ok = if payout > 0 {
+                    casino_settle_once(
+                        state,
+                        owner_key,
+                        discord_id,
+                        &format!("settle-{prepay_op_id}"),
+                        *bet,
+                        payout,
+                        casino_lib::DOUBLE_SETTLE_REASON,
+                        vec![prepay_op_id.clone()],
+                    )
+                    .await
+                } else {
+                    true
+                };
+                if ok && payout_raw > 500 {
+                    user_state.internal_mode = "HELL".to_string();
+                }
+                ok
+            }
+        }
+        CasinoSession::Blackjack {
+            bet,
+            spend_op_ids,
+            bj,
+            ..
+        } => {
+            let is_settled = bj["phase"].as_str() == Some("settled") && !bj["result"].is_null();
+            if is_settled {
+                let delta = bj["result"]["delta"].as_i64().unwrap_or(0);
+                let payout = (*bet + delta).clamp(0, GAMBLE_PAYOUT_MAX);
+                if payout > 0 {
+                    casino_settle_once(
+                        state,
+                        owner_key,
+                        discord_id,
+                        &format!("settle-{}", spend_op_ids[0]),
+                        *bet * spend_op_ids.len() as i64,
+                        payout,
+                        casino_lib::BLACKJACK_SETTLE_REASON,
+                        spend_op_ids.clone(),
+                    )
+                    .await
+                } else {
+                    true
+                }
+            } else {
+                // プレイ中の期限切れ: 払った分を返金する
+                let paid = *bet * spend_op_ids.len() as i64;
+                if paid > 0 {
+                    casino_settle_once(
+                        state,
+                        owner_key,
+                        discord_id,
+                        &format!("refund-{}", spend_op_ids[0]),
+                        *bet,
+                        paid.min(GAMBLE_PAYOUT_MAX),
+                        casino_lib::BLACKJACK_SETTLE_REASON,
+                        spend_op_ids.clone(),
+                    )
+                    .await
+                } else {
+                    true
+                }
+            }
+        }
+    };
+    if settled {
+        None
+    } else {
+        Some(session)
+    }
+}
+
+/// セッションを読み、期限切れ精算と終了精算を済ませた状態で返す
+/// （原本 loadSessionFor）。変化があれば保存する。
+async fn casino_load_session_for(
+    state: &AppState,
+    owner_key: &str,
+    discord_id: &str,
+    wait_ms: i64,
+) -> (Option<CasinoSession>, CasinoUserState) {
+    let mut user_state = casino_load_user_state(state, owner_key).await;
+    let user_state_before = casino_lib::casino_user_state_value(&user_state);
+    let Some(session) = casino_load_session_raw(state, owner_key).await else {
+        return (None, user_state);
+    };
+    let now = now_ms();
+    let deadline = now + wait_ms.max(0);
+    let expired = now - session.created_at() > casino_lib::CASINO_SESSION_TTL_MS;
+    let before = session.to_value();
+    let result = casino_finish_session(
+        state,
+        owner_key,
+        discord_id,
+        session,
+        &mut user_state,
+        deadline,
+        expired,
+    )
+    .await;
+    let after = result.as_ref().map(|s| s.to_value());
+    if after.as_ref() != Some(&before) {
+        casino_store_session(state, owner_key, result.as_ref()).await;
+    }
+    if casino_lib::casino_user_state_value(&user_state) != user_state_before {
+        casino_store_user_state(state, owner_key, &user_state).await;
+    }
+    (result, user_state)
+}
+/// pending な gamble 全額 + pending な casino_* spend の合計（原本 pendingCasinoTotal）。
+fn casino_pending_total(ops: &[Value]) -> i64 {
+    ops.iter()
+        .filter(|op| op["status"].as_str() == Some("pending"))
+        .filter(|op| {
+            op["kind"].as_str() == Some("gamble")
+                || (op["kind"].as_str() == Some("spend")
+                    && op["reason"]
+                        .as_str()
+                        .map(|r| r.starts_with("casino_"))
+                        .unwrap_or(false))
+        })
+        .map(|op| op["amount"].as_i64().unwrap_or(0))
+        .sum()
+}
 
 async fn casino_get(state: Arc<AppState>, headers: HeaderMap) -> Response {
     let session = match discord_session(&state, &headers) {
@@ -3382,28 +5339,26 @@ async fn casino_get(state: Arc<AppState>, headers: HeaderMap) -> Response {
     if !enabled(&state) {
         return err(503, "economy_unavailable");
     }
+    let machine = casino_machine_here(&state, &owner_key).await;
+    let (loaded, user_state) =
+        casino_load_session_for(&state, &owner_key, &session.id, 1_000).await;
+    let ops = online3::load_my_economy_ops(&state, &owner_key).await;
+    casino_tourney_reconcile(&state, &owner_key, &session.id, &ops).await;
     let Some(balance) = read_user_balance(&state, &session.id).await else {
         return err(503, "economy_unavailable");
     };
-    let ops = my_ops(&state, &owner_key).await;
     let gamble_ops: Vec<Value> = ops
         .iter()
         .filter(|op| op["kind"].as_str() == Some("gamble"))
         .cloned()
         .collect();
-    let session_json = wb_kv_get_json(&state, NS_CASINO, &format!("session:{owner_key}")).await;
-    let user_state = wb_kv_get_json(&state, NS_CASINO, &format!("state:{owner_key}")).await;
-    let user_state_view = json!({
-        "kakuhen": user_state.as_ref().and_then(|u| u["kakuhen"].as_bool()).unwrap_or(false),
-        "internalMode": user_state.as_ref().and_then(|u| u["internalMode"].as_bool()).unwrap_or(false),
-    });
     wb_ok(json!({
         "balance": balance,
-        "effectiveBalance": balance - pending_spend_total(&ops),
-        "machine": Value::Null,
+        "effectiveBalance": balance - casino_pending_total(&ops),
+        "machine": machine,
         "ops": gamble_ops,
-        "session": session_json,
-        "userState": user_state_view,
+        "session": loaded.as_ref().map(casino_lib::public_session_view),
+        "userState": casino_lib::public_user_state_view(&user_state),
     }))
 }
 
@@ -3420,19 +5375,738 @@ async fn casino_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: B
             return r;
         }
     };
-    let _owner_key = wb_owner_key(&session);
-    let Some(_fields) = wb_parse_body(&body) else {
+    let owner_key = wb_owner_key(&session);
+    let discord_id = session.id.clone();
+    let Some(fields) = wb_parse_body(&body) else {
         return err(400, "invalid_request");
     };
-    // ゲーム進行は未実装（報告参照）。原本の検証順序（認証→ボディ）まで。
-    err(409, "economy_unavailable")
+    let _guard = wb_user_lock(&owner_key).await;
+    if !enabled(&state) {
+        return err(503, "economy_unavailable");
+    }
+    let action = fields["action"].as_str().unwrap_or("play").to_string();
+    let machine = casino_machine_here(&state, &owner_key).await;
+    let Some(balance) = read_user_balance(&state, &discord_id).await else {
+        return err(503, "economy_unavailable");
+    };
+    let ops = online3::load_my_economy_ops(&state, &owner_key).await;
+    casino_tourney_reconcile(&state, &owner_key, &discord_id, &ops).await;
+    let effective = balance - casino_pending_total(&ops);
+    let (loaded, mut user_state) =
+        casino_load_session_for(&state, &owner_key, &discord_id, 3_000).await;
+    let mut rng_state = rng_seed();
+    let mut rng = move || rng_next(&mut rng_state);
+
+    // 機器チェック: 無ければ not_at_casino、違う機器なら wrong_machine。
+    let check_machine = |want: &str| -> Result<(), Response> {
+        match machine {
+            None => Err(err(409, "not_at_casino")),
+            Some(m) if m != want => Err(err(409, "wrong_machine")),
+            _ => Ok(()),
+        }
+    };
+    // セッションの先払いゲート（原本 prepayGate）。
+    macro_rules! prepay_gate {
+        ($ids:expr) => {{
+            let deadline = now_ms() + 3_000;
+            let mut gate_err: Option<Response> = None;
+            for id in $ids {
+                match casino_spend_status(&state, &owner_key, id, deadline).await {
+                    "pending" => {
+                        gate_err = Some(err(409, "bet_pending"));
+                        break;
+                    }
+                    "failed" | "missing" => {
+                        casino_store_session(&state, &owner_key, None).await;
+                        gate_err = Some(err(409, "bet_failed"));
+                        break;
+                    }
+                    _ => {}
+                }
+            }
+            if let Some(e) = gate_err {
+                return e;
+            }
+        }};
+    }
+
+    match action.as_str() {
+        "play" => {
+            let game = fields["game"].as_str().unwrap_or("");
+            let want = match game {
+                "slot" => "slot",
+                "roulette" => "roulette",
+                "dice" => "dice",
+                _ => return err(400, "invalid_game"),
+            };
+            if let Err(r) = check_machine(want) {
+                return r;
+            }
+            let Some(bet) = casino_lib::validate_casino_bet(&fields["bet"]) else {
+                return err(400, "invalid_bet");
+            };
+            if bet > effective {
+                return err(409, "not_enough_coins");
+            }
+            let (result, payout) = match game {
+                "slot" => {
+                    let r = casino_lib::play_slot(bet, &mut rng);
+                    let p = r["payout"].as_i64().unwrap_or(0);
+                    (r, p)
+                }
+                "roulette" => {
+                    let pick = fields["pick"].as_str().unwrap_or("");
+                    if pick != "red" && pick != "black" {
+                        return err(400, "invalid_pick");
+                    }
+                    let r = casino_lib::play_roulette(bet, pick, &mut rng);
+                    let p = r["payout"].as_i64().unwrap_or(0);
+                    (r, p)
+                }
+                _ => {
+                    let max_value = fields["maxValue"].as_f64().unwrap_or(0.0);
+                    let number = fields["number"].as_f64().unwrap_or(0.0);
+                    if let Some(e) = casino_lib::validate_dice(max_value, number) {
+                        return err(400, e);
+                    }
+                    let max_i = max_value as i64;
+                    let num_i = number as i64;
+                    if bet.saturating_mul(max_i) > GAMBLE_PAYOUT_MAX {
+                        return err(400, "invalid_bet");
+                    }
+                    let rolled = casino_lib::roll_dice(max_i, &mut rng);
+                    let hit = rolled == num_i;
+                    let payout = if hit { bet * max_i } else { 0 };
+                    (
+                        json!({"rolled": rolled, "hit": hit, "maxValue": max_i, "number": num_i}),
+                        payout,
+                    )
+                }
+            };
+            let op_id = make_op_id();
+            let Some(op) = casino_build_op(
+                "gamble",
+                &owner_key,
+                &discord_id,
+                bet,
+                casino_lib::casino_reason(game),
+                Some(payout),
+                None,
+                &op_id,
+            ) else {
+                return err(503, "economy_failed");
+            };
+            if matches!(
+                online3::submit_economy_op(&state, &op).await,
+                online3::SubmitResult::Unavailable
+            ) {
+                return err(503, "economy_failed");
+            }
+            wb_ok(json!({
+                "ok": true, "game": game, "bet": bet, "payout": payout,
+                "result": result, "opId": op_id,
+            }))
+        }
+        "slot7_start" | "double_start" | "bj_start" => {
+            if loaded.is_some() {
+                return err(409, "session_active");
+            }
+            let (want, reason) = match action.as_str() {
+                "slot7_start" => ("slot7", casino_lib::SLOT7_PREPAY_REASON),
+                "double_start" => ("double", casino_lib::DOUBLE_BET_REASON),
+                _ => ("blackjack", casino_lib::BLACKJACK_BET_REASON),
+            };
+            if let Err(r) = check_machine(want) {
+                return r;
+            }
+            let Some(bet) = casino_lib::validate_casino_bet(&fields["bet"]) else {
+                return err(400, "invalid_bet");
+            };
+            if bet > effective {
+                return err(409, "not_enough_coins");
+            }
+            let (status, op) =
+                casino_submit_spend(&state, &owner_key, &discord_id, bet, reason).await;
+            match status {
+                "unavailable" => return err(503, "economy_failed"),
+                "failed" => return err(409, "bet_failed"),
+                _ => {}
+            }
+            let prepay_id = op
+                .as_ref()
+                .and_then(|o| o["id"].as_str())
+                .unwrap_or("")
+                .to_string();
+            let now = now_ms();
+            let new_session = match action.as_str() {
+                "slot7_start" => CasinoSession::Slot7 {
+                    bet,
+                    total: 1,
+                    remaining: 1,
+                    prepay_op_id: prepay_id,
+                    pending_reward: 0,
+                    pending_penalty: 0,
+                    last_reels: None,
+                    last_events: Vec::new(),
+                    created_at: now,
+                },
+                "double_start" => CasinoSession::Double {
+                    bet,
+                    multiplier: 1.0,
+                    streak: 0,
+                    prepay_op_id: prepay_id,
+                    busted: false,
+                    created_at: now,
+                },
+                _ => {
+                    let seed = (rng() * 2_147_483_647.0).floor() as i64;
+                    let bj = casino_lib::bj_create_game(seed, effective);
+                    let bj = casino_lib::bj_start_round(&bj, bet);
+                    CasinoSession::Blackjack {
+                        bet,
+                        spend_op_ids: vec![prepay_id],
+                        bj,
+                        created_at: now,
+                    }
+                }
+            };
+            casino_store_session(&state, &owner_key, Some(&new_session)).await;
+            // ブラックジャックは開始直後に決着することがある
+            if let CasinoSession::Blackjack { bj, .. } = &new_session {
+                if bj["phase"].as_str() == Some("settled") && !bj["result"].is_null() {
+                    let final_view = casino_lib::public_session_view(&new_session);
+                    let finished = casino_finish_session(
+                        &state,
+                        &owner_key,
+                        &discord_id,
+                        new_session.clone(),
+                        &mut user_state,
+                        now_ms() + 3_000,
+                        false,
+                    )
+                    .await;
+                    if finished.is_none() {
+                        casino_store_session(&state, &owner_key, None).await;
+                        return wb_ok(json!({
+                            "ok": true, "session": Value::Null, "final": final_view,
+                        }));
+                    }
+                }
+            }
+            wb_ok(json!({
+                "ok": true,
+                "session": casino_lib::public_session_view(&new_session),
+            }))
+        }
+        "slot7_spin" => {
+            let Some(CasinoSession::Slot7 {
+                bet,
+                total,
+                remaining,
+                prepay_op_id,
+                pending_reward,
+                pending_penalty,
+                created_at,
+                ..
+            }) = loaded.clone()
+            else {
+                return if loaded.is_none() {
+                    err(409, "no_session")
+                } else {
+                    err(409, "wrong_session")
+                };
+            };
+            if let Err(r) = check_machine("slot7") {
+                return r;
+            }
+            if remaining <= 0 {
+                return err(409, "no_spins_left");
+            }
+            prepay_gate!([&prepay_op_id]);
+            let spin = casino_lib::spin_slot7(&mut user_state, bet, &mut rng);
+            let next = CasinoSession::Slot7 {
+                bet,
+                total,
+                remaining: remaining - 1,
+                prepay_op_id,
+                pending_reward: pending_reward + spin["reward"].as_i64().unwrap_or(0),
+                pending_penalty: pending_penalty + spin["penalty"].as_i64().unwrap_or(0),
+                last_reels: spin["reels"]
+                    .as_array()
+                    .map(|a| a.iter().filter_map(|v| v.as_i64()).collect()),
+                last_events: spin["events"]
+                    .as_array()
+                    .map(|a| {
+                        a.iter()
+                            .filter_map(|v| v.as_str().map(|s| s.to_string()))
+                            .collect()
+                    })
+                    .unwrap_or_default(),
+                created_at,
+            };
+            casino_store_user_state(&state, &owner_key, &user_state).await;
+            casino_store_session(&state, &owner_key, Some(&next)).await;
+            let finished = casino_finish_session(
+                &state,
+                &owner_key,
+                &discord_id,
+                next.clone(),
+                &mut user_state,
+                now_ms() + 3_000,
+                false,
+            )
+            .await;
+            let settled = finished.is_none();
+            if settled {
+                casino_store_session(&state, &owner_key, None).await;
+                casino_store_user_state(&state, &owner_key, &user_state).await;
+            }
+            wb_ok(json!({
+                "ok": true,
+                "spin": spin,
+                "session": if settled { Value::Null } else { casino_lib::public_session_view(&next) },
+                "settled": settled,
+            }))
+        }
+        "double_go" => {
+            let Some(CasinoSession::Double {
+                bet,
+                multiplier,
+                streak,
+                prepay_op_id,
+                busted,
+                created_at,
+            }) = loaded.clone()
+            else {
+                return if loaded.is_none() {
+                    err(409, "no_session")
+                } else {
+                    err(409, "wrong_session")
+                };
+            };
+            if let Err(r) = check_machine("double") {
+                return r;
+            }
+            if busted {
+                return err(409, "session_finished");
+            }
+            prepay_gate!([&prepay_op_id]);
+            let mut ds = casino_lib::DoubleState {
+                bet,
+                multiplier,
+                streak,
+            };
+            let go = casino_lib::double_go(&mut ds, &mut user_state, &mut rng);
+            let finished_now = go["finished"].as_bool().unwrap_or(false);
+            let next = CasinoSession::Double {
+                bet,
+                multiplier: ds.multiplier,
+                streak: ds.streak,
+                prepay_op_id,
+                busted: finished_now,
+                created_at,
+            };
+            casino_store_user_state(&state, &owner_key, &user_state).await;
+            casino_store_session(&state, &owner_key, Some(&next)).await;
+            if finished_now {
+                let finished = casino_finish_session(
+                    &state,
+                    &owner_key,
+                    &discord_id,
+                    next.clone(),
+                    &mut user_state,
+                    now_ms() + 3_000,
+                    false,
+                )
+                .await;
+                if finished.is_none() {
+                    casino_store_session(&state, &owner_key, None).await;
+                }
+            }
+            wb_ok(json!({
+                "ok": true,
+                "go": go,
+                "session": if finished_now { Value::Null } else { casino_lib::public_session_view(&next) },
+            }))
+        }
+        "double_cashout" => {
+            let Some(CasinoSession::Double {
+                bet,
+                multiplier,
+                streak,
+                prepay_op_id,
+                busted,
+                ..
+            }) = loaded.clone()
+            else {
+                return if loaded.is_none() {
+                    err(409, "no_session")
+                } else {
+                    err(409, "wrong_session")
+                };
+            };
+            if let Err(r) = check_machine("double") {
+                return r;
+            }
+            if busted {
+                return err(409, "session_finished");
+            }
+            prepay_gate!([&prepay_op_id]);
+            let ds = casino_lib::DoubleState {
+                bet,
+                multiplier,
+                streak,
+            };
+            let payout = casino_lib::double_cashout(&ds, &mut user_state).min(GAMBLE_PAYOUT_MAX);
+            if payout > 0 {
+                let ok = casino_settle_once(
+                    &state,
+                    &owner_key,
+                    &discord_id,
+                    &format!("settle-{prepay_op_id}"),
+                    bet,
+                    payout,
+                    casino_lib::DOUBLE_SETTLE_REASON,
+                    vec![prepay_op_id.clone()],
+                )
+                .await;
+                if !ok {
+                    return err(503, "economy_failed");
+                }
+            }
+            casino_store_user_state(&state, &owner_key, &user_state).await;
+            casino_store_session(&state, &owner_key, None).await;
+            wb_ok(json!({"ok": true, "payout": payout, "session": Value::Null}))
+        }
+        "bj_hit" | "bj_stand" => {
+            let Some(CasinoSession::Blackjack {
+                bet,
+                spend_op_ids,
+                bj,
+                created_at,
+            }) = loaded.clone()
+            else {
+                return if loaded.is_none() {
+                    err(409, "no_session")
+                } else {
+                    err(409, "wrong_session")
+                };
+            };
+            if let Err(r) = check_machine("blackjack") {
+                return r;
+            }
+            prepay_gate!(spend_op_ids.iter());
+            if bj["phase"].as_str() != Some("player") {
+                return err(409, "not_in_play");
+            }
+            let next_bj = if action == "bj_hit" {
+                casino_lib::bj_hit(&bj)
+            } else {
+                casino_lib::bj_stand(&bj)
+            };
+            let next = CasinoSession::Blackjack {
+                bet,
+                spend_op_ids,
+                bj: next_bj.clone(),
+                created_at,
+            };
+            casino_store_session(&state, &owner_key, Some(&next)).await;
+            let player_total = casino_lib::bj_hand_value(&next_bj["playerHand"]).0;
+            let is_settled =
+                next_bj["phase"].as_str() == Some("settled") && !next_bj["result"].is_null();
+            let final_view = if is_settled {
+                casino_lib::public_session_view(&next)
+            } else {
+                Value::Null
+            };
+            let mut session_view = casino_lib::public_session_view(&next);
+            if is_settled {
+                let finished = casino_finish_session(
+                    &state,
+                    &owner_key,
+                    &discord_id,
+                    next.clone(),
+                    &mut user_state,
+                    now_ms() + 3_000,
+                    false,
+                )
+                .await;
+                if finished.is_none() {
+                    casino_store_session(&state, &owner_key, None).await;
+                    session_view = Value::Null;
+                }
+            }
+            wb_ok(json!({
+                "ok": true, "session": session_view, "final": final_view,
+                "playerTotal": player_total,
+            }))
+        }
+        "bj_double" => {
+            let Some(CasinoSession::Blackjack {
+                bet,
+                mut spend_op_ids,
+                bj,
+                created_at,
+            }) = loaded.clone()
+            else {
+                return if loaded.is_none() {
+                    err(409, "no_session")
+                } else {
+                    err(409, "wrong_session")
+                };
+            };
+            if let Err(r) = check_machine("blackjack") {
+                return r;
+            }
+            if bj["phase"].as_str() != Some("player") || !casino_lib::bj_can_double(&bj) {
+                return err(409, "cannot_double");
+            }
+            prepay_gate!([&spend_op_ids[0].clone()]);
+            if bet > effective {
+                return err(409, "not_enough_coins");
+            }
+            if bet.saturating_mul(2) > ECONOMY_AMOUNT_MAX {
+                return err(409, "bet_too_large_to_double");
+            }
+            let (status, op) = casino_submit_spend(
+                &state,
+                &owner_key,
+                &discord_id,
+                bet,
+                casino_lib::BLACKJACK_BET_REASON,
+            )
+            .await;
+            match status {
+                "unavailable" => return err(503, "economy_failed"),
+                "failed" => return err(409, "bet_failed"),
+                _ => {}
+            }
+            let new_id = op
+                .as_ref()
+                .and_then(|o| o["id"].as_str())
+                .unwrap_or("")
+                .to_string();
+            spend_op_ids.push(new_id);
+            let next_bj = casino_lib::bj_double_down(&bj);
+            let next = CasinoSession::Blackjack {
+                bet,
+                spend_op_ids,
+                bj: next_bj,
+                created_at,
+            };
+            casino_store_session(&state, &owner_key, Some(&next)).await;
+            let view = casino_lib::public_session_view(&next);
+            wb_ok(json!({"ok": true, "session": view.clone(), "final": view}))
+        }
+        _ => err(400, "invalid_action"),
+    }
 }
 
 // ------------------------------------------------------------ racing
-// 原本: web/app/api/worldbox/racing/route.ts
-// レース生成（racing.ts / racing/horses.ts の決定的生成）と精算は
-// 未実装。本バッチでは自分の馬券（worldbox_racing の mybets:<key>）の
-// 読み取りと、bet アクションの検証入口まで（報告参照）。
+// 原本: web/app/api/worldbox/racing/route.ts + racing-online.ts。
+// レースは postMs から決定的に生成され保存しない（weblib racing）。
+// オッズだけを odds:<postMs> にキャッシュし、馬券は mybets:<key>、
+// 人気集計は bets:<postMs> に置く。精算は GET のたびに自分の分を行う。
+
+fn racing_clean_bet(raw: &Value) -> Option<Value> {
+    let bet_id = raw["betId"].as_str()?;
+    let post_ms = raw["postMs"].as_i64()?;
+    let horse_id = raw["horseId"].as_i64()?;
+    let bet_type = raw["type"].as_str()?;
+    if bet_type != "win" && bet_type != "place" {
+        return None;
+    }
+    let amount = raw["amount"].as_i64()?;
+    let spend_op_id = raw["spendOpId"].as_str()?;
+    let settle = match raw["settle"].as_str() {
+        Some("settled") => "settled",
+        Some("void") => "void",
+        _ => "open",
+    };
+    Some(json!({
+        "betId": bet_id, "postMs": post_ms, "horseId": horse_id, "type": bet_type,
+        "amount": amount,
+        "oddsWin": raw["oddsWin"].as_f64().unwrap_or(0.0),
+        "oddsPlace": raw["oddsPlace"].as_f64().unwrap_or(0.0),
+        "spendOpId": spend_op_id, "settle": settle,
+        "payout": if raw["payout"].is_number() { raw["payout"].clone() } else { Value::Null },
+        "createdAt": raw["createdAt"].as_i64().unwrap_or(0),
+    }))
+}
+
+fn racing_public_bet(bet: &Value) -> Value {
+    let bet_type = bet["type"].as_str().unwrap_or("win");
+    json!({
+        "betId": bet["betId"],
+        "postMs": bet["postMs"],
+        "horseId": bet["horseId"],
+        "horseName": racing_lib::horse_name(bet["horseId"].as_i64().unwrap_or(0)).unwrap_or(""),
+        "type": bet_type,
+        "amount": bet["amount"],
+        "odds": if bet_type == "place" { bet["oddsPlace"].clone() } else { bet["oddsWin"].clone() },
+        "settle": bet["settle"],
+        "payout": bet["payout"],
+    })
+}
+
+async fn racing_load_my_bets(state: &AppState, owner_key: &str) -> Vec<Value> {
+    wb_kv_get_json(state, NS_RACING, &format!("mybets:{owner_key}"))
+        .await
+        .and_then(|v| v.as_array().cloned())
+        .unwrap_or_default()
+        .iter()
+        .filter_map(racing_clean_bet)
+        .collect()
+}
+
+async fn racing_save_my_bets(state: &AppState, owner_key: &str, bets: &[Value]) -> bool {
+    let mut sorted: Vec<Value> = bets.to_vec();
+    sorted.sort_by(|a, b| {
+        b["createdAt"]
+            .as_i64()
+            .unwrap_or(0)
+            .cmp(&a["createdAt"].as_i64().unwrap_or(0))
+    });
+    sorted.truncate(60);
+    wb_kv_set_string(
+        state,
+        NS_RACING,
+        &format!("mybets:{owner_key}"),
+        &Value::Array(sorted).to_string(),
+    )
+    .await
+}
+
+/// オッズをキャッシュから読む。壊れていれば推定し直して保存する。
+async fn racing_load_odds(
+    state: &AppState,
+    post_ms: i64,
+    core: &racing_lib::RaceCore,
+) -> std::collections::HashMap<i64, racing_lib::HorseOdds> {
+    if let Some(raw) = wb_kv_get_json(state, NS_RACING, &format!("odds:{post_ms}")).await {
+        if let Some(obj) = raw.as_object() {
+            let mut out = std::collections::HashMap::new();
+            let mut valid = !obj.is_empty();
+            for (k, v) in obj {
+                let (Ok(id), Some(w), Some(p)) =
+                    (k.parse::<i64>(), v["win"].as_f64(), v["place"].as_f64())
+                else {
+                    valid = false;
+                    break;
+                };
+                out.insert(id, racing_lib::HorseOdds { win: w, place: p });
+            }
+            if valid {
+                return out;
+            }
+        }
+    }
+    let odds = racing_lib::estimate_odds(core);
+    let mut obj = Map::new();
+    for (id, o) in &odds {
+        obj.insert(id.to_string(), json!({"win": o.win, "place": o.place}));
+    }
+    wb_kv_set_string(
+        state,
+        NS_RACING,
+        &format!("odds:{post_ms}"),
+        &Value::Object(obj).to_string(),
+    )
+    .await;
+    odds
+}
+
+async fn racing_load_popularity(state: &AppState, post_ms: i64) -> Vec<Value> {
+    wb_kv_get_json(state, NS_RACING, &format!("bets:{post_ms}"))
+        .await
+        .and_then(|v| v.as_array().cloned())
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|row| {
+            row["horseId"].is_number()
+                && matches!(row["type"].as_str(), Some("win") | Some("place"))
+                && row["amount"].is_number()
+        })
+        .collect()
+}
+
+/// 自分の馬券の精算（原本 settleMyBets）。変化があれば true。
+async fn racing_settle_my_bets(
+    state: &AppState,
+    owner_key: &str,
+    discord_id: &str,
+    bets: &mut [Value],
+    now: i64,
+) -> bool {
+    let mut changed = false;
+    for bet in bets.iter_mut() {
+        if bet["settle"].as_str() != Some("open") {
+            continue;
+        }
+        let post_ms = bet["postMs"].as_i64().unwrap_or(0);
+        if now < post_ms + racing_lib::RACE_DURATION_MS {
+            continue;
+        }
+        let spend_op_id = bet["spendOpId"].as_str().unwrap_or("").to_string();
+        let Some(op) = online3::find_economy_op(state, owner_key, &spend_op_id).await else {
+            continue;
+        };
+        match op["status"].as_str() {
+            Some("pending") => continue,
+            Some("failed") => {
+                bet["settle"] = json!("void");
+                bet["payout"] = json!(0);
+                changed = true;
+            }
+            Some("done") => {
+                let core = racing_lib::generate_race_core(post_ms);
+                let odds = racing_lib::HorseOdds {
+                    win: bet["oddsWin"].as_f64().unwrap_or(0.0),
+                    place: bet["oddsPlace"].as_f64().unwrap_or(0.0),
+                };
+                let payout = racing_lib::payout_for(
+                    bet["type"].as_str().unwrap_or("win"),
+                    bet["horseId"].as_i64().unwrap_or(0),
+                    bet["amount"].as_i64().unwrap_or(0),
+                    odds,
+                    &core,
+                );
+                if payout > 0 {
+                    let bet_id = bet["betId"].as_str().unwrap_or("").to_string();
+                    let settle_id = format!("race-settle-{bet_id}");
+                    if online3::find_economy_op(state, owner_key, &settle_id)
+                        .await
+                        .is_none()
+                    {
+                        let Some(op) = casino_build_op(
+                            "gamble",
+                            owner_key,
+                            discord_id,
+                            bet["amount"].as_i64().unwrap_or(0),
+                            "horse_racing",
+                            Some(payout.min(GAMBLE_PAYOUT_MAX)),
+                            Some(vec![spend_op_id.clone()]),
+                            &settle_id,
+                        ) else {
+                            continue;
+                        };
+                        if matches!(
+                            online3::submit_economy_op(state, &op).await,
+                            online3::SubmitResult::Unavailable
+                        ) {
+                            continue;
+                        }
+                    }
+                }
+                bet["settle"] = json!("settled");
+                bet["payout"] = json!(payout);
+                changed = true;
+            }
+            _ => continue,
+        }
+    }
+    changed
+}
 
 async fn racing_get(state: Arc<AppState>, headers: HeaderMap) -> Response {
     let session = match discord_session(&state, &headers) {
@@ -3449,19 +6123,104 @@ async fn racing_get(state: Arc<AppState>, headers: HeaderMap) -> Response {
     }
     let owner_key = wb_owner_key(&session);
     let _guard = wb_user_lock(&owner_key).await;
+    let now = now_ms();
+    let mut bets = racing_load_my_bets(&state, &owner_key).await;
+    if racing_settle_my_bets(&state, &owner_key, &session.id, &mut bets, now).await {
+        racing_save_my_bets(&state, &owner_key, &bets).await;
+    }
     let Some(balance) = read_user_balance(&state, &session.id).await else {
         return err(503, "economy_unavailable");
     };
-    let my_bets = wb_kv_get_json(&state, NS_RACING, &format!("mybets:{owner_key}"))
-        .await
-        .and_then(|v| v.as_array().cloned())
-        .unwrap_or_default();
+    let sched = racing_lib::schedule_at(now);
+    // 次レース
+    let next_core = racing_lib::generate_race_core(sched.next_post_ms);
+    let next_odds = racing_load_odds(&state, sched.next_post_ms, &next_core).await;
+    let popularity = racing_load_popularity(&state, sched.next_post_ms).await;
+    let mut pop_counts: std::collections::HashMap<i64, (i64, i64)> =
+        std::collections::HashMap::new();
+    for row in &popularity {
+        let id = row["horseId"].as_i64().unwrap_or(0);
+        let entry = pop_counts.entry(id).or_default();
+        if row["type"].as_str() == Some("place") {
+            entry.1 += 1;
+        } else {
+            entry.0 += 1;
+        }
+    }
+    let next_entries: Vec<Value> = next_core
+        .entries
+        .iter()
+        .map(|e| {
+            let (win_pop, place_pop) = pop_counts.get(&e.horse.id).copied().unwrap_or((0, 0));
+            let odds = next_odds
+                .get(&e.horse.id)
+                .copied()
+                .unwrap_or(racing_lib::HorseOdds {
+                    win: 0.0,
+                    place: 0.0,
+                });
+            json!({
+                "gate": e.gate,
+                "horseId": e.horse.id,
+                "name": e.horse.name,
+                "sex": e.horse.sex,
+                "age": e.horse.age,
+                "coat": e.horse.coat,
+                "style": e.horse.style,
+                "form": racing_lib::recent_form(e.horse.id, sched.next_post_ms, 3)
+                    .iter()
+                    .map(|f| json!([f.placing, f.field_size]))
+                    .collect::<Vec<_>>(),
+                "popularity": {"win": win_pop, "place": place_pop},
+                "odds": {"win": odds.win, "place": odds.place},
+            })
+        })
+        .collect();
+    let next = json!({
+        "postMs": sched.next_post_ms,
+        "closesAtMs": sched.next_post_ms - racing_lib::BET_CLOSE_BEFORE_MS,
+        "bettingOpen": racing_lib::is_betting_open(sched.next_post_ms, now),
+        "track": next_core.track.name,
+        "surface": next_core.surface,
+        "distanceM": next_core.distance_m,
+        "going": next_core.going,
+        "entries": next_entries,
+    });
+    // 進行中レース
+    let running = sched.running_post_ms.map(|post_ms| {
+        let core = racing_lib::generate_race_core(post_ms);
+        json!({
+            "postMs": post_ms,
+            "endsAtMs": post_ms + racing_lib::RACE_DURATION_MS,
+            "track": core.track.name,
+            "entries": core.entries.iter().map(|e| json!({
+                "gate": e.gate, "horseId": e.horse.id, "name": e.horse.name, "coat": e.horse.coat,
+            })).collect::<Vec<_>>(),
+        })
+    });
+    // 直近レース結果
+    let last_core = racing_lib::generate_race_core(sched.last_post_ms);
+    let last = json!({
+        "postMs": sched.last_post_ms,
+        "track": last_core.track.name,
+        "surface": last_core.surface,
+        "distanceM": last_core.distance_m,
+        "going": last_core.going,
+        "placings": last_core.placings.iter().enumerate().map(|(i, id)| json!({
+            "place": i + 1,
+            "horseId": id,
+            "name": racing_lib::horse_name(*id).unwrap_or(""),
+            "margin": if i == 0 { String::new() } else { last_core.margins.get(id).cloned().unwrap_or_default() },
+        })).collect::<Vec<_>>(),
+    });
+    let my_bets: Vec<Value> = bets.iter().take(20).map(racing_public_bet).collect();
     wb_ok(json!({
         "balance": balance,
+        "serverNow": now,
+        "next": next,
+        "running": running,
+        "last": last,
         "myBets": my_bets,
-        "next": null,
-        "running": null,
-        "recent": [],
     }))
 }
 
@@ -3484,16 +6243,121 @@ async fn racing_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: B
     if fields["action"].as_str() != Some("bet") {
         return err(400, "invalid_action");
     }
-    let _owner_key = wb_owner_key(&session);
-    // レース生成・オッズ確定が未実装のため発走表なしでは受付できない
-    err(409, "betting_closed")
+    let owner_key = wb_owner_key(&session);
+    let discord_id = session.id.clone();
+    let _guard = wb_user_lock(&owner_key).await;
+    if !enabled(&state) {
+        return err(503, "economy_unavailable");
+    }
+    if my_station(&state, &owner_key).await != Some("race") {
+        return err(409, "not_at_racecourse");
+    }
+    let now = now_ms();
+    // 馬券の形式検証（原本 validateBet 相当）
+    let post_ms = fields["postMs"].as_i64();
+    let horse_id = fields["horseId"].as_i64();
+    let bet_type = fields["type"].as_str().unwrap_or("");
+    let amount = racing_lib::validate_bet_amount(&fields["amount"]);
+    let client_bet_id = fields["clientBetId"].as_str().unwrap_or("");
+    let bet_id_valid = (8..=64).contains(&client_bet_id.len())
+        && client_bet_id
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-');
+    let (Some(post_ms), Some(horse_id), Some(amount)) = (post_ms, horse_id, amount) else {
+        return err(400, "invalid_bet");
+    };
+    if (bet_type != "win" && bet_type != "place") || !bet_id_valid {
+        return err(400, "invalid_bet");
+    }
+    let sched = racing_lib::schedule_at(now);
+    if post_ms != sched.next_post_ms || !racing_lib::is_betting_open(post_ms, now) {
+        return err(409, "betting_closed");
+    }
+    let core = racing_lib::generate_race_core(post_ms);
+    if !core.entries.iter().any(|e| e.horse.id == horse_id) {
+        return err(400, "invalid_bet");
+    }
+    let mut bets = racing_load_my_bets(&state, &owner_key).await;
+    if let Some(existing) = bets
+        .iter()
+        .find(|b| b["betId"].as_str() == Some(client_bet_id))
+    {
+        return wb_ok(json!({
+            "ok": true, "bet": racing_public_bet(existing), "duplicated": true,
+        }));
+    }
+    let odds_map = racing_load_odds(&state, post_ms, &core).await;
+    let Some(odds) = odds_map.get(&horse_id).copied() else {
+        return err(400, "invalid_bet");
+    };
+    // 先払い spend（既にあれば再提出しない）
+    let spend_op_id = format!("race-bet-{client_bet_id}");
+    if online3::find_economy_op(&state, &owner_key, &spend_op_id)
+        .await
+        .is_none()
+    {
+        let Some(op) = casino_build_op(
+            "spend",
+            &owner_key,
+            &discord_id,
+            amount,
+            "horse_racing_bet",
+            None,
+            None,
+            &spend_op_id,
+        ) else {
+            return err(503, "economy_unavailable");
+        };
+        match online3::submit_economy_op(&state, &op).await {
+            online3::SubmitResult::Unavailable => return err(503, "economy_unavailable"),
+            online3::SubmitResult::Failed(_) => return err(409, "bet_failed"),
+            _ => {}
+        }
+    }
+    let bet = json!({
+        "betId": client_bet_id, "postMs": post_ms, "horseId": horse_id,
+        "type": bet_type, "amount": amount,
+        "oddsWin": odds.win, "oddsPlace": odds.place,
+        "spendOpId": spend_op_id, "settle": "open", "payout": Value::Null,
+        "createdAt": now,
+    });
+    bets.push(bet.clone());
+    racing_save_my_bets(&state, &owner_key, &bets).await;
+    // 人気集計へ append
+    let mut popularity = racing_load_popularity(&state, post_ms).await;
+    popularity.push(json!({"horseId": horse_id, "type": bet_type, "amount": amount}));
+    wb_kv_set_string(
+        &state,
+        NS_RACING,
+        &format!("bets:{post_ms}"),
+        &Value::Array(popularity).to_string(),
+    )
+    .await;
+    wb_ok(json!({"ok": true, "bet": racing_public_bet(&bet)}))
 }
 
 // ------------------------------------------------------------ mobs
-// 原本: web/app/api/worldbox/mobs/route.ts
-// 配置生成（mapgen / instances のフロア生成）は他グループの lib 依存。
-// 本バッチでは保存済み状態の読み取り（地表: キーの座標で矩形判定）と、
-// 地表モブへの攻撃（保存済み状態がある個体のみ）を実装する。
+// 原本: web/app/api/worldbox/mobs/route.ts + mobs-online.ts。
+// GET は空間ごとに配置を再計算して保存済み状態を重ねる。POST attack は
+// 配置の実在検証 → 距離検証 → mob:<key> ロック内で applyMobAttack →
+// ダンジョン/遺跡の後処理 → プロフィール更新（剣の摩耗・熟練・キル数）
+// → ボス共闘報酬と Discord 通知までを行う。
+// 既知の差分: ダンジョン/洞窟の雑魚配置は g2 lib が mobs を公開して
+// いないため、ダンジョンはボス・番人のみ、洞窟は配置なし。
+
+fn mobs_clamp_param(
+    query: &HashMap<String, String>,
+    name: &str,
+    min: i64,
+    max: i64,
+    default: i64,
+) -> i64 {
+    query
+        .get(name)
+        .and_then(|s| s.parse::<i64>().ok())
+        .unwrap_or(default)
+        .clamp(min, max)
+}
 
 async fn mobs_get(
     state: Arc<AppState>,
@@ -3507,49 +6371,98 @@ async fn mobs_get(
         return err(503, "mobs_unavailable");
     }
     let owner_key = wb_owner_key(&session);
-    let clamp_param = |name: &str, min: i64, max: i64, default: i64| -> i64 {
-        query
-            .get(name)
-            .and_then(|s| s.parse::<i64>().ok())
-            .unwrap_or(default)
-            .clamp(min, max)
-    };
-    let x0 = clamp_param("x0", -lib::WORLD_COORD_LIMIT, lib::WORLD_COORD_LIMIT, 0);
-    let y0 = clamp_param("y0", -lib::WORLD_COORD_LIMIT, lib::WORLD_COORD_LIMIT, 0);
-    let x1 = clamp_param("x1", x0, (x0 + 127).min(lib::WORLD_COORD_LIMIT), x0);
-    let y1 = clamp_param("y1", y0, (y0 + 127).min(lib::WORLD_COORD_LIMIT), y0);
+    let x0 = mobs_clamp_param(
+        &query,
+        "x0",
+        -lib::WORLD_COORD_LIMIT,
+        lib::WORLD_COORD_LIMIT,
+        0,
+    );
+    let y0 = mobs_clamp_param(
+        &query,
+        "y0",
+        -lib::WORLD_COORD_LIMIT,
+        lib::WORLD_COORD_LIMIT,
+        0,
+    );
+    let x1 = mobs_clamp_param(&query, "x1", x0, (x0 + 127).min(lib::WORLD_COORD_LIMIT), x0);
+    let y1 = mobs_clamp_param(&query, "y1", y0, (y0 + 127).min(lib::WORLD_COORD_LIMIT), y0);
     let now = now_ms();
-    let space = query.get("space").cloned();
+    let space = query
+        .get("space")
+        .cloned()
+        .unwrap_or_else(|| "world".to_string());
+    let self_id = lib::presence_id_for(&owner_key);
     let mut states = Map::new();
-    for (key, raw) in wb_kv_list(&state, NS_MOBS).await {
-        let Some(value) = raw.as_object().cloned() else {
-            continue;
-        };
-        if let Some(dead_until) = value.get("deadUntil").and_then(|v| v.as_i64()) {
-            if now >= dead_until {
-                continue;
-            }
-        }
-        match &space {
-            Some(space) => {
-                // インスタンス内は "<space>|" / "<space>#<partyKey>|" 前置キー
-                if key.starts_with(&format!("{space}|")) || key.starts_with(&format!("{space}#")) {
-                    states.insert(key, Value::Object(value));
+    let mut extra = Map::new();
+    if space.starts_with("ruins:") {
+        let placed = placed_mobs_in_space(&state, &owner_key, &space).await;
+        for m in &placed {
+            if let Some(st) = load_mob_state(&state, &m.key).await {
+                if st.dead_until.map(|d| now < d).unwrap_or(true) {
+                    states.insert(m.key.clone(), st.to_value());
                 }
             }
-            None => {
-                if let Some((_, mx, my)) = lib::parse_mob_key(&key) {
-                    if mx >= x0 && mx <= x1 && my >= y0 && my <= y1 {
-                        states.insert(key, Value::Object(value));
+        }
+        let personal = load_ruins_personal_typed(&state, &space, &owner_key).await;
+        extra.insert("summons".into(), Value::Array(personal.summons.clone()));
+    } else if space.starts_with("dungeon:") {
+        let placed = placed_mobs_in_space(&state, &owner_key, &space).await;
+        for m in &placed {
+            if let Some(st) = load_mob_state(&state, &m.key).await {
+                if st.dead_until.map(|d| now < d).unwrap_or(true) {
+                    states.insert(m.key.clone(), st.to_value());
+                }
+            }
+        }
+        let party = load_party_of(&state, &owner_key).await;
+        let pkey = lib::party_key_of(party.as_ref(), &owner_key);
+        let size = match dungeon_floor1_space(&space) {
+            Some(f1) => load_dungeon_session_typed(&state, &f1, &pkey)
+                .await
+                .map(|ds| ds.size)
+                .unwrap_or(1),
+            None => 1,
+        };
+        extra.insert(
+            "hpScale".into(),
+            json!(crate::weblib::worldbox::g2::instances::dungeon_hp_scale(
+                size
+            )),
+        );
+    } else if space.starts_with("cave:") {
+        // 洞窟の配置は g2 lib 未公開のため状態のみ（キー前置で絞る）
+        for (key, raw) in wb_kv_list(&state, NS_MOBS).await {
+            if key.starts_with(&format!("{space}|")) {
+                if let Some(st) = combat_lib::parse_mob_state(Some(&raw)) {
+                    if st.dead_until.map(|d| now < d).unwrap_or(true) {
+                        states.insert(key, st.to_value());
                     }
                 }
             }
         }
+    } else {
+        use crate::weblib::worldbox::g2::mapgen::MAP_SEED;
+        let night = crate::weblib::worldbox::g2::util::is_night_phase(
+            crate::weblib::worldbox::g2::util::phase_at_time(now as f64 / 1000.0),
+        );
+        let placed = combat_lib::visible_mobs(MAP_SEED as i64, x0, y0, x1, y1, night);
+        for m in placed {
+            let key = combat_lib::mob_key_of(m.mob_id, m.x, m.y);
+            if let Some(st) = load_mob_state(&state, &key).await {
+                if st.dead_until.map(|d| now < d).unwrap_or(true) {
+                    states.insert(key, st.to_value());
+                }
+            }
+        }
     }
-    wb_ok(json!({
-        "states": states,
-        "selfId": lib::presence_id_for(&owner_key),
-    }))
+    let mut out = Map::new();
+    out.insert("states".into(), Value::Object(states));
+    out.insert("selfId".into(), json!(self_id));
+    for (k, v) in extra {
+        out.insert(k, v);
+    }
+    wb_ok(Value::Object(out))
 }
 
 async fn mobs_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: Bytes) -> Response {
@@ -3565,84 +6478,579 @@ async fn mobs_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: Byt
     let Some(fields) = wb_parse_body(&body) else {
         return err(400, "invalid_request");
     };
-    let (Some(x), Some(y)) = (fields["x"].as_f64(), fields["y"].as_f64()) else {
-        return err(400, "invalid_request");
-    };
     if fields["action"].as_str() != Some("attack") {
         return err(400, "invalid_request");
     }
+    let (Some(fx), Some(fy)) = (fields["x"].as_f64(), fields["y"].as_f64()) else {
+        return err(400, "invalid_request");
+    };
     let mob_id = fields["mobId"].as_str().unwrap_or("");
-    let (x, y) = (x.floor() as i64, y.floor() as i64);
-    let Some(max_hp) = lib::mob_hp(mob_id) else {
+    let Some(def) = crate::weblib::worldbox::g4::mobs_data::mob_by_id(mob_id) else {
         return err(400, "unknown_mob");
     };
+    let (x, y) = (fx.floor() as i64, fy.floor() as i64);
     if x.abs() > lib::WORLD_COORD_LIMIT || y.abs() > lib::WORLD_COORD_LIMIT {
         return err(400, "unknown_mob");
     }
-    if fields["space"].is_string() {
-        // インスタンス内の配置検証はフロア生成（g2）に依存するため未実装
-        return err(409, "no_session");
-    }
     let owner_key = wb_owner_key(&session);
     let now = now_ms();
-    // 本人の位置（プレゼンス→報告位置→セーブ）。距離検証はアンカー基準の
-    // 簡略版（原本は resolveMobPosition で申告タイルをリーシュ内採用）。
-    let reported = match (fields["px"].as_f64(), fields["py"].as_f64()) {
+    let space = fields["space"].as_str().unwrap_or("world").to_string();
+    let mut rng_state = rng_seed();
+    let mut rng = move || rng_next(&mut rng_state);
+
+    // ---- 空間ごとの配置検証と実効 def・キーの決定
+    let mut eff_def = *def;
+    let mut key = combat_lib::mob_key_of(mob_id, x, y);
+    let mut is_boss_anchor = false;
+    let mut is_key_holder = false;
+    if let Some(iref) = crate::weblib::worldbox::g2::instances::parse_instance_space(&space) {
+        match iref.kind.as_str() {
+            "dungeon" => {
+                let floor1 = dungeon_floor1_space(&space).unwrap_or_default();
+                let party = load_party_of(&state, &owner_key).await;
+                let pkey = lib::party_key_of(party.as_ref(), &owner_key);
+                let Some(ds) = load_dungeon_session_typed(&state, &floor1, &pkey).await else {
+                    return err(409, "no_session");
+                };
+                if !ds.members.iter().any(|m| m == &owner_key)
+                    || ds.departed.iter().any(|m| m == &owner_key)
+                    || ds.dead.iter().any(|m| m == &owner_key)
+                {
+                    return err(409, "no_session");
+                }
+                // ゲート判定（原本 dungeonGateSatisfied）
+                let floor_no = iref.layer + 1;
+                if floor_no >= 2 {
+                    let mut ranks = Vec::new();
+                    for m in &ds.members {
+                        let mp = load_profile(&state, m).await;
+                        let mrole = mp["role"].as_str().unwrap_or("free").to_string();
+                        ranks.push(lib::mastery_rank_of(&mp, &mrole));
+                    }
+                    let gate = if floor_no >= 4 { "boss" } else { "floor2" };
+                    if !lib::party_gate_satisfied(&ranks, gate) {
+                        return err(409, "gate_locked");
+                    }
+                }
+                let placed = placed_mobs_in_space(&state, &owner_key, &space).await;
+                let Some(target) = placed
+                    .iter()
+                    .find(|m| m.mob_id == mob_id && m.anchor_x == x && m.anchor_y == y)
+                else {
+                    return err(400, "unknown_mob");
+                };
+                is_boss_anchor = target.is_boss;
+                is_key_holder = target.is_key_holder;
+                if is_boss_anchor {
+                    if iref.layer >= 1
+                        && ds.floor_boss_dead.get(&iref.layer.to_string()).copied() != Some(true)
+                    {
+                        return err(409, "gate_locked");
+                    }
+                    let floor_data = crate::weblib::worldbox::g2::instances::build_dungeon_floor(
+                        crate::weblib::worldbox::g2::mapgen::MAP_SEED as i64,
+                        iref.entrance_x,
+                        iref.entrance_y,
+                        iref.layer,
+                    );
+                    if !floor_data.doors.is_empty()
+                        && ds.doors.get(&format!("{}:0", iref.layer)).copied() != Some(true)
+                    {
+                        return err(409, "door_locked");
+                    }
+                }
+                eff_def.hp = ((def.hp as f64
+                    * crate::weblib::worldbox::g2::instances::dungeon_hp_scale(ds.size))
+                .round() as i64)
+                    .max(1);
+                key = target.key.clone();
+                let _ = floor_no;
+            }
+            "cave" => {
+                // 洞窟の配置は g2 lib 未公開のため実在検証ができない
+                return err(400, "unknown_mob");
+            }
+            "ruins" => {
+                let placed = placed_mobs_in_space(&state, &owner_key, &space).await;
+                let Some(target) = placed
+                    .iter()
+                    .find(|m| m.mob_id == mob_id && m.anchor_x == x && m.anchor_y == y)
+                else {
+                    return err(400, "unknown_mob");
+                };
+                key = target.key.clone();
+            }
+            _ => return err(400, "unknown_mob"),
+        }
+    } else {
+        if def.instance_only.is_some() {
+            return err(400, "unknown_mob");
+        }
+        use crate::weblib::worldbox::g2::mapgen::MAP_SEED;
+        if !combat_lib::mob_exists_at(MAP_SEED as i64, mob_id, x, y, false)
+            && !combat_lib::mob_exists_at(MAP_SEED as i64, mob_id, x, y, true)
+        {
+            return err(400, "unknown_mob");
+        }
+    }
+
+    // ---- 位置と距離
+    let reported_pos = match (fields["px"].as_f64(), fields["py"].as_f64()) {
         (Some(px), Some(py)) if px.is_finite() && py.is_finite() => Some((px, py)),
         _ => None,
     };
-    let Some(pos) = actor_world_position(&state, &owner_key, reported).await else {
+    let Some(pos) = actor_pos_in_space(&state, &owner_key, &space, reported_pos).await else {
         return err(409, "position_unknown");
     };
-    let dist = (pos.0.floor() as i64 - x)
-        .abs()
-        .max((pos.1.floor() as i64 - y).abs());
-    if dist > 3 {
+    let rep = match (fields["mx"].as_f64(), fields["my"].as_f64()) {
+        (Some(mx), Some(my)) => Some((mx, my)),
+        _ => None,
+    };
+    let resolved = combat_lib::resolve_mob_position(
+        def.id,
+        x,
+        y,
+        def.size,
+        def.biomes.first().copied().unwrap_or("plains"),
+        rep,
+    );
+    if combat_lib::mob_distance(
+        pos.0.floor() as i64,
+        pos.1.floor() as i64,
+        def.size,
+        resolved.x,
+        resolved.y,
+    ) > combat_lib::MOB_ATTACK_MAX_DISTANCE
+    {
         return err(409, "too_far");
     }
-    let key = lib::mob_key_of(mob_id, x, y);
-    let profile = load_profile(&state, &owner_key).await;
-    let attack_power = lib::player_attack(&profile) as f64
-        * if profile["role"].as_str() == Some("blade") {
+
+    // ---- 攻撃適用（mob:<key> ロック内）
+    let profile_before = load_profile(&state, &owner_key).await;
+    let attack_power = lib::player_attack(&profile_before) as f64
+        * if profile_before["role"].as_str() == Some("blade") {
             lib::BLADE_ATTACK_MULT
         } else {
             1.0
         };
-    let _guard = wb_user_lock(&format!("mob:{key}")).await;
-    let raw = wb_kv_get_json(&state, NS_MOBS, &key).await;
-    let mut hp = raw
-        .as_ref()
-        .and_then(|v| v["hp"].as_f64())
-        .unwrap_or(max_hp as f64);
-    if let Some(dead_until) = raw.as_ref().and_then(|v| v["deadUntil"].as_f64()) {
-        if now < dead_until as i64 {
-            return err(409, "already_dead");
+    let outcome = {
+        let _mob_guard = wb_user_lock(&format!("mob:{key}")).await;
+        let mstate = load_mob_state(&state, &key).await;
+        let outcome = combat_lib::apply_mob_attack(
+            &eff_def,
+            mstate.as_ref(),
+            attack_power,
+            now,
+            &mut rng,
+            Some(&key),
+            Some(&owner_key),
+        );
+        match outcome {
+            Ok(o) => {
+                if !store_mob_state(&state, &key, Some(&o.state)).await {
+                    return err(500, "mobs_failed");
+                }
+                o
+            }
+            Err(e) => return err(409, e),
         }
-        hp = max_hp as f64;
+    };
+    let mut gained = outcome.gained.clone();
+    if outcome.dead && is_key_holder {
+        *gained.entry("dungeon_key".to_string()).or_insert(0) += 1;
     }
-    let damage = attack_power.round().max(1.0);
-    hp = (hp - damage).max(0.0);
-    let dead = hp <= 0.0;
-    let mut mob_state = raw.clone().unwrap_or_else(|| json!({}));
-    mob_state["hp"] = json!(hp);
-    if dead {
-        // 再出現は原本 combat.ts の respawn（種別で変動）。一律 60 秒は近似。
-        mob_state["deadUntil"] = json!(now + 60_000);
+
+    // ---- ダンジョン後処理
+    let mut deepest_clear = false;
+    if outcome.dead && is_boss_anchor && space.starts_with("dungeon:") {
+        if let Some(floor1) = dungeon_floor1_space(&space) {
+            let party = load_party_of(&state, &owner_key).await;
+            let pkey = lib::party_key_of(party.as_ref(), &owner_key);
+            if let Some(mut ds) = load_dungeon_session_typed(&state, &floor1, &pkey).await {
+                let floor_no = crate::weblib::worldbox::g2::instances::parse_instance_space(&space)
+                    .map(|r| r.layer + 1)
+                    .unwrap_or(1);
+                ds.floor_boss_dead.insert(floor_no.to_string(), true);
+                if floor_no >= 4 {
+                    ds.boss_dead = true;
+                    deepest_clear = true;
+                }
+                store_dungeon_session_typed(&state, &floor1, &ds).await;
+                if deepest_clear {
+                    // メンバー全員へ週1回の踏破報酬（決定的 ID）
+                    let week = crate::weblib::worldbox::g2::instances::week_key_of(now);
+                    for member in &ds.members {
+                        if ds.departed.iter().any(|m| m == member)
+                            || ds.dead.iter().any(|m| m == member)
+                        {
+                            continue;
+                        }
+                        let claim_key = format!("dungeonclear:{member}");
+                        let claimed = wb_kv_get_json(&state, NS_INSTANCES, &claim_key)
+                            .await
+                            .map(|v| v["week"].as_str() == Some(week.as_str()))
+                            .unwrap_or(false);
+                        if claimed {
+                            continue;
+                        }
+                        let member_discord = member.strip_prefix("discord:").unwrap_or("");
+                        if member_discord.is_empty() {
+                            continue;
+                        }
+                        let op_id = format!("dungeon-clear-{week}-{member_discord}");
+                        if tourney_enqueue_earn_once(
+                            &state,
+                            member,
+                            member_discord,
+                            crate::weblib::worldbox::g2::instances::DUNGEON_CLEAR_EARN,
+                            "dungeon_clear",
+                            &op_id,
+                        )
+                        .await
+                        {
+                            wb_kv_set_json(
+                                &state,
+                                NS_INSTANCES,
+                                &claim_key,
+                                &json!({"week": week}),
+                            )
+                            .await;
+                        }
+                    }
+                }
+            }
+        }
     }
-    if !wb_kv_set_json(&state, NS_MOBS, &key, &mob_state).await {
-        return err(500, "mobs_failed");
+    // ---- 遺跡後処理
+    if outcome.dead && space.starts_with("ruins:") {
+        let mut personal = load_ruins_personal_typed(&state, &space, &owner_key).await;
+        let before = personal.summons.len();
+        personal.summons.retain(|s| {
+            !(s["mobId"].as_str() == Some(mob_id)
+                && s["x"].as_i64() == Some(x)
+                && s["y"].as_i64() == Some(y))
+        });
+        if personal.summons.len() != before {
+            store_ruins_personal_typed(&state, &space, &owner_key, &personal).await;
+        }
     }
-    wb_ok(json!({
-        "ok": true, "key": key, "hp": hp, "dead": dead,
-        "damage": damage, "gained": {},
-    }))
+
+    // ---- プロフィール更新（ユーザー単位ロック）
+    let (profile_after, broke) = {
+        let _guard = wb_user_lock(&owner_key).await;
+        let cur = load_profile(&state, &owner_key).await;
+        let wear = crate::weblib::worldbox::g2::inv::wear_tool(&cur, "sword");
+        let mut next = wear.profile.clone();
+        for (item, n) in &gained {
+            next = crate::weblib::worldbox::g3::profile::add_item(&next, item, *n);
+        }
+        if outcome.dead {
+            if next["role"].as_str() == Some("blade") {
+                next = add_mastery(&next, "blade", 3);
+            }
+            next = crate::weblib::worldbox::g3::profile::bump_profile_stat(&next, "kills", 1);
+            if def.size >= combat_lib::BOSS_ASSIST_MIN_SIZE || is_boss_anchor {
+                next =
+                    crate::weblib::worldbox::g3::profile::bump_profile_stat(&next, "bossKills", 1);
+            }
+            if deepest_clear {
+                next =
+                    crate::weblib::worldbox::g3::profile::bump_profile_stat(&next, "dungeons", 1);
+            }
+        }
+        let stored = store_profile(&state, &owner_key, &next).await;
+        (if stored { Some(next) } else { None }, wear.broke_item_id)
+    };
+    // 進捗効果（combat 目標）
+    if let Some(after) = &profile_after {
+        let actor_name = {
+            let n = session.username.trim();
+            if n.is_empty() {
+                "冒険者".to_string()
+            } else {
+                n.to_string()
+            }
+        };
+        online3::dispatch_progress_effects(
+            state.clone(),
+            owner_key.clone(),
+            actor_name,
+            profile_before.clone(),
+            after.clone(),
+            Some("combat"),
+            if outcome.dead { 1 } else { 0 },
+            now,
+        );
+    }
+    // ---- ボス共闘報酬（best-effort）
+    if outcome.dead && !outcome.assisters.is_empty() {
+        for assister in &outcome.assisters {
+            let _g = wb_user_lock(assister).await;
+            let loot = combat_lib::roll_boss_assist_loot(def, &mut rng);
+            if loot.is_empty() {
+                continue;
+            }
+            let ap = load_profile(&state, assister).await;
+            let mut anext = ap.clone();
+            for (item, n) in &loot {
+                anext = crate::weblib::worldbox::g3::profile::add_item(&anext, item, *n);
+            }
+            let _ = store_profile(&state, assister, &anext).await;
+        }
+    }
+    // ---- Discord 通知
+    if outcome.dead {
+        let nations_state = load_nations(&state).await;
+        let guild_id = nations_state
+            .members
+            .get(&owner_key)
+            .and_then(|m| m["nationId"].as_str().map(|s| s.to_string()));
+        let actor_name = {
+            let n = session.username.trim();
+            if n.is_empty() {
+                "冒険者".to_string()
+            } else {
+                n.to_string()
+            }
+        };
+        if deepest_clear {
+            online3::enqueue_union_discord_event(
+                &state,
+                guild_id.as_deref(),
+                "ダンジョン制覇",
+                &format!(
+                    "{actor_name} たちがダンジョン最深部（{}）を踏破しました",
+                    def.name
+                ),
+                None,
+            )
+            .await;
+        } else if def.size >= combat_lib::BOSS_ASSIST_MIN_SIZE && space == "world" {
+            let mut body = format!(
+                "{actor_name} が {}（座標 {x}, {y}）を討伐しました",
+                def.name
+            );
+            if !outcome.assisters.is_empty() {
+                body += &format!("（共闘 {}人）", outcome.assisters.len() + 1);
+            }
+            online3::enqueue_union_discord_event(
+                &state,
+                guild_id.as_deref(),
+                "討伐速報",
+                &body,
+                None,
+            )
+            .await;
+        }
+    }
+
+    let gained_json = Value::Object(
+        gained
+            .iter()
+            .map(|(k, v)| (k.clone(), json!(v)))
+            .collect::<Map<String, Value>>(),
+    );
+    let mut out = json!({
+        "ok": true, "key": key, "hp": outcome.hp, "maxHp": eff_def.hp,
+        "dead": outcome.dead, "gained": gained_json,
+    });
+    if outcome.dead {
+        out["deadUntil"] = json!(outcome.state.dead_until);
+    }
+    if !outcome.assisters.is_empty() {
+        out["assistCount"] = json!(outcome.assisters.len());
+    }
+    if let Some(after) = &profile_after {
+        out["profile"] = after.clone();
+    }
+    if let Some(b) = &broke {
+        out["broke"] = json!(b);
+    }
+    wb_ok(out)
 }
 
 // ------------------------------------------------------------ vitals
-// 原本: web/app/api/worldbox/vitals/route.ts
-// sync の精算（空腹・毒・飢え）と set_bed / swim_rescue を実装する。
-// damage（モブ接触）/ pvp / hazard は配置・プレゼンス解決に依存する
-// 部分が大きいため、sync に統合される精算分のみ（報告参照）。
+// 原本: web/app/api/worldbox/vitals/route.ts + vitals.ts。
+// 状態の正は profile。sync は stepVitals 精算 + pendingTeleport /
+// lastDeath の配送、damage / pvp / hazard は被弾適用、死亡時は
+// settleDeath（ダンジョン内は入口前リスポーン、それ以外は
+// ベッド→休憩→国のマーク→原点）で応答する。
+
+/// セーブの読み書きとプレゼンス設置（g2 api の shared と同形式。
+/// あちらは private module のため、weblib g1 を使って同等に実装する）。
+async fn load_save_typed(
+    state: &AppState,
+    owner_key: &str,
+) -> Option<crate::weblib::worldbox::g1::save::WorldBoxState> {
+    let raw = wb_kv_get_string(state, "worldbox_save", owner_key).await;
+    crate::weblib::worldbox::g1::save::parse_save(raw.as_deref())
+}
+
+async fn store_save_typed(
+    state: &AppState,
+    owner_key: &str,
+    save: &crate::weblib::worldbox::g1::save::WorldBoxState,
+    tp_at: Option<i64>,
+) -> bool {
+    let text = crate::weblib::worldbox::g1::save::serialize_save(save, tp_at);
+    wb_kv_set_string(state, "worldbox_save", owner_key, &text).await
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn put_presence_local(
+    state: &AppState,
+    owner_key: &str,
+    name: &str,
+    x: f64,
+    y: f64,
+    space: &str,
+    ts: i64,
+    tp_ts: Option<i64>,
+) -> bool {
+    let mut m = Map::new();
+    m.insert("name".into(), json!(name));
+    m.insert("x".into(), json!(x));
+    m.insert("y".into(), json!(y));
+    m.insert("vx".into(), json!(0));
+    m.insert("vy".into(), json!(0));
+    m.insert("face".into(), json!(1));
+    m.insert("space".into(), json!(space));
+    m.insert("ts".into(), json!(ts));
+    if let Some(tp) = tp_ts.filter(|t| *t > 0) {
+        m.insert("tpTs".into(), json!(tp));
+    }
+    wb_kv_set_string(state, NS_PRESENCE, owner_key, &Value::Object(m).to_string()).await
+}
+
+async fn move_presence_and_save(
+    state: &AppState,
+    owner_key: &str,
+    name: &str,
+    space: &str,
+    x: f64,
+    y: f64,
+    now: i64,
+) -> bool {
+    use crate::weblib::worldbox::g1::save::WorldBoxState;
+    let old = load_save_typed(state, owner_key).await;
+    let save = WorldBoxState {
+        space: space.to_string(),
+        x,
+        y,
+        world_return: old.as_ref().and_then(|s| s.world_return),
+    };
+    let ok_save = store_save_typed(state, owner_key, &save, Some(now)).await;
+    let pname = if name.trim().is_empty() {
+        "プレイヤー"
+    } else {
+        name.trim()
+    };
+    let ok_presence =
+        put_presence_local(state, owner_key, pname, x, y, space, now, Some(now)).await;
+    ok_save && ok_presence
+}
+
+/// 所属国のマーク中心（原本 unionMarkOf）。
+async fn union_mark_of(state: &AppState, owner_key: &str) -> Option<(f64, f64)> {
+    let nations_state = load_nations(state).await;
+    let membership = nations_state.members.get(owner_key)?;
+    let guild_id = membership["nationId"].as_str()?;
+    let nation = nations_state.nations.get(guild_id)?;
+    let mark = nation.get("mark")?;
+    if mark.is_null() {
+        return None;
+    }
+    Some((mark["x"].as_f64()? + 0.5, mark["y"].as_f64()? + 0.5))
+}
+
+/// 死亡処理（原本 settleDeath）。成功時は応答 JSON、保存失敗時はエラー応答。
+async fn settle_death(
+    state: &AppState,
+    owner_key: &str,
+    profile: &Value,
+    now: i64,
+    name: &str,
+) -> Result<Value, Response> {
+    let saved = load_save_typed(state, owner_key).await;
+    if let Some(sv) = &saved {
+        record_death(state, owner_key, name, &sv.space, sv.x, sv.y, now).await;
+    }
+    let (revived, dropped_map) = vitals_lib::apply_death(profile, now);
+    let dropped = Value::Object(dropped_map);
+    let dungeon = saved.as_ref().and_then(|sv| {
+        crate::weblib::worldbox::g2::instances::parse_instance_space(&sv.space)
+            .filter(|r| r.kind == "dungeon")
+    });
+    if let Some(iref) = dungeon {
+        let sv = saved.as_ref().unwrap();
+        if let Some(floor1) = dungeon_floor1_space(&sv.space) {
+            let party = load_party_of(state, owner_key).await;
+            let pkey = lib::party_key_of(party.as_ref(), owner_key);
+            if let Some(mut ds) = load_dungeon_session_typed(state, &floor1, &pkey).await {
+                if ds.members.iter().any(|m| m == owner_key) {
+                    if !ds.dead.iter().any(|m| m == owner_key) {
+                        ds.dead.push(owner_key.to_string());
+                    }
+                    if crate::weblib::worldbox::g2::instances::dungeon_session_closed(&ds) {
+                        let key = crate::weblib::worldbox::g2::instances::dungeon_session_key(
+                            &floor1, &pkey,
+                        );
+                        wb_kv_delete(state, NS_INSTANCES, &key).await;
+                    } else {
+                        store_dungeon_session_typed(state, &floor1, &ds).await;
+                    }
+                }
+            }
+        }
+        let front = sv
+            .world_return
+            .map(|p| (p.x, p.y))
+            .unwrap_or((iref.entrance_x as f64 + 0.5, iref.entrance_y as f64 + 0.5));
+        if !store_profile(state, owner_key, &revived).await {
+            return Err(err(503, "store_failed"));
+        }
+        move_presence_and_save(state, owner_key, name, "world", front.0, front.1, now).await;
+        return Ok(json!({
+            "profile": revived, "died": true, "dropped": dropped,
+            "respawn": {"x": front.0, "y": front.1, "source": "entrance"},
+        }));
+    }
+    let mark = union_mark_of(state, owner_key).await;
+    let ((px, py), source) = vitals_lib::resolve_respawn_point(&revived, mark, (0.5, 0.5));
+    if !store_profile(state, owner_key, &revived).await {
+        return Err(err(503, "store_failed"));
+    }
+    move_presence_and_save(state, owner_key, name, "world", px, py, now).await;
+    Ok(json!({
+        "profile": revived, "died": true, "dropped": dropped,
+        "respawn": {"x": px, "y": py, "source": source},
+    }))
+}
+
+/// PvP 被害者の死亡処理（原本 settleVictimDeath）: pendingTeleport と
+/// lastDeath を対で残して保存する。保存失敗時は None。
+async fn settle_victim_death(
+    state: &AppState,
+    owner_key: &str,
+    profile: &Value,
+    now: i64,
+    name: &str,
+) -> Option<Value> {
+    let saved = load_save_typed(state, owner_key).await;
+    if let Some(sv) = &saved {
+        record_death(state, owner_key, name, &sv.space, sv.x, sv.y, now).await;
+    }
+    let (mut next, dropped_map) = vitals_lib::apply_death(profile, now);
+    let mark = union_mark_of(state, owner_key).await;
+    let ((px, py), _source) = vitals_lib::resolve_respawn_point(&next, mark, (0.5, 0.5));
+    next["pendingTeleport"] = json!({"space": "world", "x": px, "y": py});
+    next["lastDeath"] = json!({"at": now, "dropped": Value::Object(dropped_map)});
+    if store_profile(state, owner_key, &next).await {
+        Some(next)
+    } else {
+        None
+    }
+}
 
 async fn vitals_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: Bytes) -> Response {
     if !wb_same_origin(&state, &headers, &uri) {
@@ -3652,126 +7060,417 @@ async fn vitals_post(state: Arc<AppState>, headers: HeaderMap, uri: Uri, body: B
         return err(401, "unauthorized");
     };
     if !enabled(&state) {
-        return err(503, "vitals_unavailable");
+        return err(503, "profile_unavailable");
     }
     let Some(data) = wb_parse_body(&body) else {
         return err(400, "invalid_request");
     };
     let owner_key = wb_owner_key(&session);
+    let name = session.username.clone();
     let action = data["action"].as_str().unwrap_or("");
     let now = now_ms();
-    let _guard = wb_user_lock(&owner_key).await;
-    let mut profile = load_profile(&state, &owner_key).await;
+    let reported = match (data["px"].as_f64(), data["py"].as_f64()) {
+        (Some(x), Some(y)) => Some((x, y)),
+        _ => None,
+    };
+    let space = data["space"].as_str().unwrap_or("world").to_string();
+    let mut rng_state = rng_seed();
+    let mut rng = move || rng_next(&mut rng_state);
 
-    if action == "sync" {
-        // バイタル精算（原本 settleVitals）: 空腹減少・毒 tick・飢え HP 減少
-        let vital_at = profile["vitalAt"].as_i64().unwrap_or(0);
-        let mut hunger = profile["hunger"].as_f64().unwrap_or(100.0);
-        let mut hp = profile["hp"].as_f64().unwrap_or(100.0);
-        let max_hp = lib::HP_MAX
-            + if profile["role"].as_str() == Some("guard") {
-                20.0
-            } else {
-                0.0
+    match action {
+        "sync" => {
+            // sync の現在位置は x/y フィールドで申告される（原本）
+            let sync_reported = match (data["x"].as_f64(), data["y"].as_f64()) {
+                (Some(x), Some(y)) if x.is_finite() && y.is_finite() => Some((x, y)),
+                _ => reported,
             };
-        if vital_at > 0 {
-            let elapsed_ms = (now - vital_at).clamp(0, lib::VITAL_SETTLE_CAP_MS);
-            let elapsed_sec = elapsed_ms as f64 / 1000.0;
-            // 活動クラス: 前回位置との平均速度（原本 activityForWindow）
-            let cur = match (data["x"].as_f64(), data["y"].as_f64()) {
-                (Some(cx), Some(cy)) => Some((cx, cy, data["space"].as_str().unwrap_or("world"))),
-                _ => None,
-            };
-            let activity = match (
+            let _guard = wb_user_lock(&owner_key).await;
+            let profile = load_profile(&state, &owner_key).await;
+            let cur = actor_pos_in_space(&state, &owner_key, &space, sync_reported).await;
+            let prev = match (
                 profile["vitalX"].as_f64(),
                 profile["vitalY"].as_f64(),
                 profile["vitalSpace"].as_str(),
-                cur,
             ) {
-                (Some(px), Some(py), Some(ps), Some((cx, cy, cs)))
-                    if ps == cs && elapsed_sec > 0.0 =>
-                {
-                    lib::classify_activity((cx - px).hypot(cy - py) / elapsed_sec)
-                }
-                _ => "idle",
+                (Some(x), Some(y), Some(s)) => Some((x, y, s.to_string())),
+                _ => None,
             };
-            hunger = (hunger - lib::hunger_drain_per_sec(activity) * elapsed_sec).max(0.0);
-            if hunger <= 0.0 {
-                hp = (hp - lib::STARVE_HP_PER_SEC * elapsed_sec).max(0.0);
+            let vital_at = profile["vitalAt"].as_i64().unwrap_or(0);
+            let elapsed_sec = if vital_at > 0 {
+                (now - vital_at).max(0) as f64 / 1000.0
+            } else {
+                0.0
+            };
+            let activity = vitals_lib::activity_for_window(
+                prev.as_ref().map(|(x, y, s)| (*x, *y, s.as_str())),
+                cur.map(|(x, y)| (x, y, space.as_str())),
+                elapsed_sec,
+            );
+            let (mut next, died) = vitals_lib::step_vitals(&profile, now, activity);
+            if let Some((cx, cy)) = cur {
+                next["vitalX"] = json!(cx);
+                next["vitalY"] = json!(cy);
+                next["vitalSpace"] = json!(space);
             }
-            if lib::is_poisoned(&profile, now) {
-                let ticks = (elapsed_ms / lib::POISON_TICK_MS) as f64;
-                hp = (hp - lib::POISON_DAMAGE * ticks).max(0.0);
+            if died {
+                return match settle_death(&state, &owner_key, &next, now, &name).await {
+                    Ok(v) => wb_ok(v),
+                    Err(r) => r,
+                };
             }
-            // 期限切れの状態異常を落とす
-            if let Some(status) = profile["status"].as_array_mut() {
-                status.retain(|e| e["until"].as_i64().unwrap_or(0) > now);
+            // pendingTeleport（+ lastDeath）の配送
+            let tp = next["pendingTeleport"].clone();
+            if tp.is_object() {
+                let (tx, ty, tspace) = (
+                    tp["x"].as_f64().unwrap_or(0.5),
+                    tp["y"].as_f64().unwrap_or(0.5),
+                    tp["space"].as_str().unwrap_or("world").to_string(),
+                );
+                if move_presence_and_save(&state, &owner_key, &name, &tspace, tx, ty, now).await {
+                    next["pendingTeleport"] = Value::Null;
+                    if !next["lastDeath"].is_null() {
+                        next["lastDeath"] = Value::Null;
+                    }
+                }
             }
+            if next != profile && !store_profile(&state, &owner_key, &next).await {
+                return err(503, "store_failed");
+            }
+            wb_ok(json!({"profile": next, "died": false}))
         }
-        profile["hunger"] = json!(hunger);
-        profile["hp"] = json!(hp.min(max_hp));
-        profile["vitalAt"] = json!(now);
-        if let (Some(cx), Some(cy)) = (data["x"].as_f64(), data["y"].as_f64()) {
-            profile["vitalX"] = json!(cx);
-            profile["vitalY"] = json!(cy);
-            profile["vitalSpace"] = json!(data["space"].as_str().unwrap_or("world"));
+        "damage" => {
+            let _guard = wb_user_lock(&owner_key).await;
+            let profile = load_profile(&state, &owner_key).await;
+            let mob_id = data["mobId"].as_str().unwrap_or("");
+            let Some(def) = crate::weblib::worldbox::g4::mobs_data::mob_by_id(mob_id) else {
+                return err(400, "unknown_mob");
+            };
+            if def.temperament == "passive" || def.attack <= 0 {
+                return err(400, "unknown_mob");
+            }
+            let (Some(fx), Some(fy)) = (data["x"].as_f64(), data["y"].as_f64()) else {
+                return err(400, "invalid_request");
+            };
+            let (ax, ay) = (fx.floor() as i64, fy.floor() as i64);
+            if ax.abs() > lib::WORLD_COORD_LIMIT || ay.abs() > lib::WORLD_COORD_LIMIT {
+                return err(400, "unknown_mob");
+            }
+            let in_dungeon = space.starts_with("dungeon:");
+            let in_cave = space.starts_with("cave:");
+            let in_ruins = space.starts_with("ruins:");
+            if (def.instance_only.is_some() && !in_cave && !in_dungeon)
+                || (in_cave && def.instance_only.is_some() && def.instance_only != Some("cave"))
+            {
+                return err(400, "unknown_mob");
+            }
+            // 配置の実在検証
+            let exists = if in_dungeon || in_cave || in_ruins {
+                placed_mobs_in_space(&state, &owner_key, &space)
+                    .await
+                    .iter()
+                    .any(|m| m.mob_id == mob_id && m.anchor_x == ax && m.anchor_y == ay)
+            } else {
+                use crate::weblib::worldbox::g2::mapgen::MAP_SEED;
+                combat_lib::mob_exists_at(MAP_SEED as i64, mob_id, ax, ay, false)
+                    || combat_lib::mob_exists_at(MAP_SEED as i64, mob_id, ax, ay, true)
+            };
+            if !exists {
+                return err(400, "unknown_mob");
+            }
+            let Some(pos) = actor_pos_in_space(&state, &owner_key, &space, reported).await else {
+                return err(409, "position_unknown");
+            };
+            // 申告された現在位置をリーシュ内で採用して距離判定
+            let mkey = combat_lib::mob_key_of(mob_id, ax, ay);
+            let rep = match (data["mx"].as_f64(), data["my"].as_f64()) {
+                (Some(mx), Some(my)) => Some((mx, my)),
+                _ => None,
+            };
+            let resolved = combat_lib::resolve_mob_position(
+                def.id,
+                ax,
+                ay,
+                def.size,
+                def.biomes.first().copied().unwrap_or("plains"),
+                rep,
+            );
+            let dist = combat_lib::mob_distance(
+                pos.0.floor() as i64,
+                pos.1.floor() as i64,
+                def.size,
+                resolved.x,
+                resolved.y,
+            );
+            if dist > combat_lib::MOB_ATTACK_MAX_DISTANCE {
+                return err(409, "too_far");
+            }
+            // 凍結中のモブは攻撃してこない
+            let mstate = load_mob_state(&state, &mkey).await;
+            if mstate
+                .as_ref()
+                .and_then(|s| s.frozen_until)
+                .map(|f| f > now)
+                .unwrap_or(false)
+            {
+                return wb_ok(json!({
+                    "profile": profile, "died": false, "applied": false, "poisoned": false,
+                }));
+            }
+            // 守護の挑発・オーラ
+            let mut aura_guard: Option<String> = None;
+            let mut taunted = false;
+            {
+                let entries = online3::list_presence_with_owners(&state).await;
+                let mut guards: Vec<String> = Vec::new();
+                for (gkey, entry) in &entries {
+                    if gkey == &owner_key || entry["space"].as_str() != Some(space.as_str()) {
+                        continue;
+                    }
+                    if entry["role"].as_str() != Some("guard") {
+                        continue;
+                    }
+                    let (gx, gy) = (
+                        entry["x"].as_f64().unwrap_or(0.0),
+                        entry["y"].as_f64().unwrap_or(0.0),
+                    );
+                    if (gx - pos.0).hypot(gy - pos.1) <= 3.5 {
+                        guards.push(gkey.clone());
+                    }
+                }
+                if let Some(first) = guards.first() {
+                    aura_guard = Some(first.clone());
+                    for gkey in &guards {
+                        let gp = load_profile(&state, gkey).await;
+                        if gp["tauntUntil"].as_i64().unwrap_or(0) > now {
+                            taunted = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if taunted {
+                return wb_ok(json!({
+                    "profile": profile, "died": false, "applied": false,
+                    "poisoned": false, "taunted": true,
+                }));
+            }
+            let attack = if aura_guard.is_some() {
+                ((def.attack as f64 * (1.0 - vitals_lib::GUARD_AURA_REDUCTION)).floor() as i64)
+                    .max(1) as f64
+            } else {
+                def.attack as f64
+            };
+            let outcome = vitals_lib::apply_mob_damage(&profile, mob_id, attack, now, &mut rng);
+            if outcome.died {
+                return match settle_death(&state, &owner_key, &outcome.profile, now, &name).await {
+                    Ok(v) => wb_ok(v),
+                    Err(r) => r,
+                };
+            }
+            if !store_profile(&state, &owner_key, &outcome.profile).await {
+                return err(503, "store_failed");
+            }
+            // オーラで守った守護へ熟練 +2（best-effort、本人のロックの外）
+            if let Some(gkey) = aura_guard {
+                let _g = wb_user_lock(&gkey).await;
+                let gp = load_profile(&state, &gkey).await;
+                let gp_next = add_mastery(&gp, "guard", 2);
+                let _ = store_profile(&state, &gkey, &gp_next).await;
+            }
+            wb_ok(json!({
+                "profile": outcome.profile, "died": false,
+                "applied": outcome.applied, "poisoned": outcome.poisoned,
+            }))
         }
-        let died = hp <= 0.0;
-        if !store_profile(&state, &owner_key, &profile).await {
-            return err(503, "store_failed");
+        "pvp" => {
+            let target_id = data["target"].as_str().unwrap_or("");
+            if target_id.is_empty() {
+                return err(400, "invalid_request");
+            }
+            let entries = online3::list_presence_with_owners(&state).await;
+            let found = entries.iter().find(|(k, e)| {
+                e["id"].as_str() == Some(target_id)
+                    || crate::weblib::worldbox::g3::shared::presence_id_for(k) == target_id
+            });
+            let Some((target_key, target_entry)) = found else {
+                return err(409, "target_not_found");
+            };
+            if *target_key == owner_key {
+                return err(409, "invalid_target");
+            }
+            let target_key = target_key.clone();
+            let tspace = target_entry["space"].as_str().unwrap_or("").to_string();
+            if !vitals_lib::pvp_space_allowed(&tspace) {
+                return err(409, "pvp_not_allowed");
+            }
+            let my_entry = my_presence(&state, &owner_key).await;
+            if my_entry.as_ref().and_then(|e| e["space"].as_str()) != Some(tspace.as_str()) {
+                return err(409, "pvp_not_allowed");
+            }
+            let Some(my_pos) = my_entry
+                .as_ref()
+                .and_then(|e| Some((e["x"].as_f64()?, e["y"].as_f64()?)))
+            else {
+                return err(409, "too_far");
+            };
+            let (tx, ty) = (
+                target_entry["x"].as_f64().unwrap_or(0.0),
+                target_entry["y"].as_f64().unwrap_or(0.0),
+            );
+            if (tx - my_pos.0).hypot(ty - my_pos.1) > vitals_lib::PVP_ATTACK_MAX_DISTANCE {
+                return err(409, "too_far");
+            }
+            let my_profile = load_profile(&state, &owner_key).await;
+            let attack = lib::player_attack(&my_profile) as f64
+                * if my_profile["role"].as_str() == Some("blade") {
+                    lib::BLADE_ATTACK_MULT
+                } else {
+                    1.0
+                };
+            // 被害者のロックのみ取る
+            let _guard = wb_user_lock(&target_key).await;
+            let victim = load_profile(&state, &target_key).await;
+            let outcome = vitals_lib::apply_pvp_damage(&victim, attack, now);
+            if outcome.died {
+                let settled =
+                    settle_victim_death(&state, &target_key, &outcome.profile, now, "").await;
+                if settled.is_none() {
+                    let _ = store_profile(&state, &target_key, &outcome.profile).await;
+                }
+            } else if !store_profile(&state, &target_key, &outcome.profile).await {
+                return err(503, "store_failed");
+            }
+            wb_ok(json!({
+                "applied": outcome.applied, "damage": outcome.damage, "died": outcome.died,
+            }))
         }
-        let pending_teleport = profile["pendingTeleport"].clone();
-        return wb_ok(json!({
-            "ok": true, "hp": profile["hp"], "hunger": profile["hunger"],
-            "maxHp": max_hp, "died": died,
-            "status": profile["status"],
-            "pendingTeleport": pending_teleport,
-        }));
+        "hazard" => {
+            let _guard = wb_user_lock(&owner_key).await;
+            let profile = load_profile(&state, &owner_key).await;
+            let Some(pos) = actor_pos_in_space(&state, &owner_key, &space, None).await else {
+                return wb_ok(json!({
+                    "profile": profile, "died": false, "applied": false,
+                }));
+            };
+            use crate::weblib::worldbox::g2::tiles::tile_key;
+            let r = 0.32_f64;
+            let mut amount = 0_i64;
+            for tx in (pos.0 - r).floor() as i64..=(pos.0 + r).floor() as i64 {
+                for ty in (pos.1 - r).floor() as i64..=(pos.1 + r).floor() as i64 {
+                    let ov = wb_kv_get_json(&state, NS_TILES, &tile_key(tx, ty)).await;
+                    let item_id = ov
+                        .as_ref()
+                        .and_then(|v| v["block"]["itemId"].as_str().map(|s| s.to_string()));
+                    amount = amount.max(vitals_lib::hazard_damage_for(item_id.as_deref()));
+                }
+            }
+            if amount <= 0 {
+                return wb_ok(json!({
+                    "profile": profile, "died": false, "applied": false,
+                }));
+            }
+            let outcome = vitals_lib::apply_hazard_damage(&profile, amount, now);
+            if outcome.died {
+                return match settle_death(&state, &owner_key, &outcome.profile, now, &name).await {
+                    Ok(v) => wb_ok(v),
+                    Err(r) => r,
+                };
+            }
+            if outcome.profile != profile
+                && !store_profile(&state, &owner_key, &outcome.profile).await
+            {
+                return err(503, "store_failed");
+            }
+            wb_ok(json!({
+                "profile": outcome.profile, "died": false, "applied": outcome.applied,
+            }))
+        }
+        "set_bed" => {
+            let _guard = wb_user_lock(&owner_key).await;
+            let profile = load_profile(&state, &owner_key).await;
+            let (Some(fx), Some(fy)) = (data["x"].as_f64(), data["y"].as_f64()) else {
+                return err(400, "invalid_request");
+            };
+            let (bx, by) = (fx.floor() as i64, fy.floor() as i64);
+            if bx.abs() > lib::WORLD_COORD_LIMIT || by.abs() > lib::WORLD_COORD_LIMIT {
+                return err(400, "invalid_request");
+            }
+            use crate::weblib::worldbox::g2::tiles::tile_key;
+            let ov = wb_kv_get_json(&state, NS_TILES, &tile_key(bx, by)).await;
+            if ov.as_ref().and_then(|v| v["block"]["itemId"].as_str()) != Some("bed") {
+                return err(409, "not_a_bed");
+            }
+            let Some(pos) = actor_pos_in_space(&state, &owner_key, &space, reported).await else {
+                return err(409, "position_unknown");
+            };
+            let cheb = (pos.0.floor() as i64 - bx)
+                .abs()
+                .max((pos.1.floor() as i64 - by).abs());
+            if cheb > 2 {
+                return err(409, "too_far");
+            }
+            let next = vitals_lib::set_bed_respawn(&profile, bx, by);
+            if !store_profile(&state, &owner_key, &next).await {
+                return err(503, "store_failed");
+            }
+            wb_ok(json!({"profile": next, "respawn": next["respawn"]}))
+        }
+        "swim_rescue" => {
+            let _guard = wb_user_lock(&owner_key).await;
+            let profile = load_profile(&state, &owner_key).await;
+            let (Some(lx), Some(ly)) = (data["x"].as_f64(), data["y"].as_f64()) else {
+                return err(400, "invalid_request");
+            };
+            if !lx.is_finite()
+                || !ly.is_finite()
+                || lx.abs() > lib::WORLD_COORD_LIMIT as f64
+                || ly.abs() > lib::WORLD_COORD_LIMIT as f64
+            {
+                return err(400, "invalid_request");
+            }
+            use crate::weblib::worldbox::g2::mapgen::{tile_at, MAP_SEED, T_WATER};
+            use crate::weblib::worldbox::g2::tiles::{is_override_active, tile_key, TileOverride};
+            let Some(pos) = actor_pos_in_space(&state, &owner_key, "world", None).await else {
+                return err(409, "not_in_water");
+            };
+            let (ctx, cty) = (pos.0.floor() as i64, pos.1.floor() as i64);
+            let ov_raw = wb_kv_get_json(&state, NS_TILES, &tile_key(ctx, cty)).await;
+            let ov: Option<TileOverride> = ov_raw
+                .as_ref()
+                .and_then(|v| serde_json::from_value(v.clone()).ok());
+            let on_bridge = is_override_active(ov.as_ref(), now)
+                && ov
+                    .as_ref()
+                    .and_then(|o| o.block.as_ref())
+                    .map(|b| b.item_id == "bridge_block")
+                    .unwrap_or(false);
+            if tile_at(ctx, cty, MAP_SEED as i64) != T_WATER || on_bridge {
+                return err(409, "not_in_water");
+            }
+            if (lx - pos.0).hypot(ly - pos.1) > 60.0 {
+                return err(409, "too_far");
+            }
+            let dest = crate::weblib::worldbox::g2::util::find_free_near_world(lx, ly, false);
+            if tile_at(
+                dest.0.floor() as i64,
+                dest.1.floor() as i64,
+                MAP_SEED as i64,
+            ) == T_WATER
+            {
+                return err(409, "invalid_rescue");
+            }
+            if !move_presence_and_save(&state, &owner_key, &name, "world", dest.0, dest.1, now)
+                .await
+            {
+                return err(503, "store_failed");
+            }
+            wb_ok(json!({
+                "profile": profile, "died": false,
+                "rescue": {"x": dest.0, "y": dest.1},
+            }))
+        }
+        _ => err(400, "invalid_action"),
     }
-
-    if action == "set_bed" {
-        let (Some(x), Some(y)) = (data["x"].as_f64(), data["y"].as_f64()) else {
-            return err(400, "invalid_request");
-        };
-        if x.abs() > lib::WORLD_COORD_LIMIT as f64 || y.abs() > lib::WORLD_COORD_LIMIT as f64 {
-            return err(400, "invalid_request");
-        }
-        // ベッドの実在検証（tiles の override）は g2 担当 lib に依存する
-        // ため、ここでは位置の近さだけを検証する（報告参照）。
-        let reported = match (data["px"].as_f64(), data["py"].as_f64()) {
-            (Some(px), Some(py)) => Some((px, py)),
-            _ => None,
-        };
-        let Some(pos) = actor_world_position(&state, &owner_key, reported).await else {
-            return err(409, "position_unknown");
-        };
-        if (pos.0 - x).hypot(pos.1 - y) > 3.0 {
-            return err(409, "too_far");
-        }
-        profile["respawn"] = json!({ "x": x, "y": y });
-        if !store_profile(&state, &owner_key, &profile).await {
-            return err(503, "store_failed");
-        }
-        return wb_ok(json!({ "ok": true, "respawn": profile["respawn"] }));
-    }
-
-    if action == "swim_rescue" {
-        // 泳ぎ疲れの救助: 最後の休憩地点（無ければ所属国の首都）へ戻し、
-        // HP と空腹をリスポーン値にする簡略版（原本は配置検証を含む）
-        profile["hp"] = json!(lib::RESPAWN_HP);
-        profile["hunger"] = json!(lib::RESPAWN_HUNGER);
-        profile["vitalAt"] = json!(now);
-        if !store_profile(&state, &owner_key, &profile).await {
-            return err(503, "store_failed");
-        }
-        return wb_ok(json!({ "ok": true, "hp": profile["hp"], "hunger": profile["hunger"] }));
-    }
-
-    if action == "damage" || action == "pvp" || action == "hazard" {
-        // 配置・対象解決が他グループ lib に依存するため未実装（報告参照）
-        return err(409, "position_unknown");
-    }
-    err(400, "invalid_action")
 }
 
 // ------------------------------------------------------------ ルート登録
@@ -4133,7 +7832,7 @@ mod tests {
         )
         .await;
         assert_eq!(status, StatusCode::OK, "body={body}");
-        assert_eq!(body["role"], json!("blade"));
+        assert_eq!(body["profile"]["role"], json!("blade"));
         assert_eq!(body["cost"], json!(0));
     }
 
@@ -4186,7 +7885,8 @@ mod tests {
         )
         .await;
         assert_eq!(status, StatusCode::OK, "body={body}");
-        let hunger = body["hunger"].as_f64().unwrap();
+        assert_eq!(body["died"], json!(false));
+        let hunger = body["profile"]["hunger"].as_f64().unwrap();
         assert!(hunger < 100.0 && hunger > 99.0, "hunger={hunger}");
     }
 
@@ -4198,5 +7898,162 @@ mod tests {
         assert_eq!(status, StatusCode::OK);
         assert_eq!(body["tiers"][0]["id"], json!("slime"));
         assert_eq!(body["session"], Value::Null);
+    }
+
+    #[tokio::test]
+    async fn casino_get_state_shape() {
+        let (app, _state, cookie) = logged_in_app(None).await;
+        let (status, body) = call(
+            app,
+            Method::GET,
+            "/api/worldbox/casino",
+            Some(&cookie),
+            None,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "body={body}");
+        assert_eq!(body["balance"], json!(0));
+        assert_eq!(body["machine"], Value::Null);
+        assert_eq!(body["session"], Value::Null);
+        assert_eq!(body["userState"]["kakuhen"], json!(0));
+        assert_eq!(body["userState"]["internalMode"], json!("NORMAL"));
+    }
+
+    #[tokio::test]
+    async fn casino_play_requires_machine() {
+        let (app, _state, cookie) = logged_in_app(None).await;
+        let (status, body) = call(
+            app,
+            Method::POST,
+            "/api/worldbox/casino",
+            Some(&cookie),
+            Some(json!({ "action": "play", "game": "slot", "bet": 100 })),
+        )
+        .await;
+        assert_eq!(status, StatusCode::CONFLICT, "body={body}");
+        assert_eq!(body["error"], json!("not_at_casino"));
+    }
+
+    #[tokio::test]
+    async fn racing_get_has_schedule() {
+        let (app, _state, cookie) = logged_in_app(None).await;
+        let (status, body) = call(
+            app,
+            Method::GET,
+            "/api/worldbox/racing",
+            Some(&cookie),
+            None,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "body={body}");
+        assert!(body["serverNow"].as_i64().unwrap() > 0);
+        assert!(!body["next"]["entries"].as_array().unwrap().is_empty());
+        assert!(!body["last"]["placings"].as_array().unwrap().is_empty());
+        assert_eq!(body["myBets"], json!([]));
+    }
+
+    #[tokio::test]
+    async fn racing_bet_requires_station() {
+        let (app, _state, cookie) = logged_in_app(None).await;
+        let (status, body) = call(
+            app,
+            Method::POST,
+            "/api/worldbox/racing",
+            Some(&cookie),
+            Some(json!({
+                "action": "bet", "postMs": 1, "horseId": 1, "type": "win",
+                "amount": 100, "clientBetId": "test-bet-1",
+            })),
+        )
+        .await;
+        assert_eq!(status, StatusCode::CONFLICT, "body={body}");
+        assert_eq!(body["error"], json!("not_at_racecourse"));
+    }
+
+    #[tokio::test]
+    async fn roles_revive_not_medic() {
+        let (app, state, cookie) = logged_in_app(None).await;
+        state.kv_put(
+            NS_PRESENCE,
+            OWNER,
+            json!({
+                "name": "tester", "x": 10.5, "y": 10.5, "vx": 0, "vy": 0,
+                "face": 1, "space": "world", "ts": now_ms(),
+            }),
+        );
+        let (status, body) = call(
+            app,
+            Method::POST,
+            "/api/worldbox/roles",
+            Some(&cookie),
+            Some(json!({ "action": "revive", "space": "world" })),
+        )
+        .await;
+        assert_eq!(status, StatusCode::CONFLICT, "body={body}");
+        assert_eq!(body["error"], json!("not_medic"));
+    }
+
+    #[tokio::test]
+    async fn vitals_damage_unknown_mob_at_origin() {
+        let (app, _state, cookie) = logged_in_app(None).await;
+        let (status, body) = call(
+            app,
+            Method::POST,
+            "/api/worldbox/vitals",
+            Some(&cookie),
+            Some(json!({
+                "action": "damage", "mobId": "slime", "x": 0, "y": 0, "space": "world",
+            })),
+        )
+        .await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "body={body}");
+        assert_eq!(body["error"], json!("unknown_mob"));
+    }
+
+    #[tokio::test]
+    async fn mobs_attack_placed_world_mob() {
+        let (app, state, cookie) = logged_in_app(None).await;
+        // 配置が決定的に存在するモブを1体探し、その位置にプレゼンスを置く
+        let placed = combat_lib::visible_mobs(
+            crate::weblib::worldbox::g2::mapgen::MAP_SEED as i64,
+            -64,
+            -64,
+            64,
+            64,
+            false,
+        );
+        let mob = placed
+            .iter()
+            .find(|m| {
+                crate::weblib::worldbox::g4::mobs_data::mob_by_id(m.mob_id)
+                    .map(|d| d.instance_only.is_none())
+                    .unwrap_or(false)
+            })
+            .expect("a placed mob exists near origin");
+        let (mx, my, mid) = (mob.x, mob.y, mob.mob_id);
+        state.kv_put(
+            NS_PRESENCE,
+            OWNER,
+            json!({
+                "name": "tester", "x": mx as f64 + 0.5, "y": my as f64 + 0.5,
+                "vx": 0, "vy": 0, "face": 1, "space": "world", "ts": now_ms(),
+            }),
+        );
+        let (status, body) = call(
+            app,
+            Method::POST,
+            "/api/worldbox/mobs",
+            Some(&cookie),
+            Some(json!({
+                "action": "attack", "mobId": mid, "x": mx, "y": my, "space": "world",
+                "px": mx as f64 + 0.5, "py": my as f64 + 0.5,
+            })),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "body={body}");
+        assert_eq!(body["ok"], json!(true));
+        let hp = body["hp"].as_i64().unwrap();
+        let max_hp = body["maxHp"].as_i64().unwrap();
+        assert!(hp < max_hp, "hp={hp} maxHp={max_hp}");
     }
 }

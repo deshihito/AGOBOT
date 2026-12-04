@@ -5,6 +5,22 @@
 //! vitals.ts（定数・活動分類・毒）/ discord-directory.ts（検証部）。
 //! KV アクセス（*-online.ts 相当）は api 側（api/worldbox/g4.rs）が
 //! wb_kv_* 補助経由で行い、名前空間・キー・値形式は原本どおりに保つ。
+//!
+//! ゲーム進行の純粋ロジックはサブモジュールに分ける:
+//! casino（casino.ts / casino-games.ts / casino-session.ts /
+//! games/blackjack.ts）、racing（racing.ts）、combat（mobs.ts 配置 /
+//! combat.ts）、vitals（vitals.ts 本体）、tournament（tournament.ts /
+//! casino-tournament.ts）、maplogic（maplogic.ts の構造物配置）、
+//! horses_data / mobs_data（定義表の機械変換）。
+
+pub mod casino;
+pub mod combat;
+pub mod horses_data;
+pub mod maplogic;
+pub mod mobs_data;
+pub mod racing;
+pub mod tournament;
+pub mod vitals;
 
 use serde_json::{json, Map, Value};
 
