@@ -9,6 +9,7 @@ use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
+use crate::logic::game::hub::elo::EloStore;
 use crate::logic::game::hub::party_ranking::PartyRanking;
 use crate::logic::game::hub::prison::PrisonStore;
 use crate::logic::game::hub::records::GameRecordsStore;
@@ -52,6 +53,14 @@ pub struct Data {
     pub assist: support::AssistState,
     /// ギャンブル配線（slot/double/blackjack/bj_duel/dice、バッチ AL）。
     pub gambling: Mutex<crate::features::game::gambling::GamblingFeature>,
+    /// 対戦ゲームの Elo レート（元: core/game/hub/elo.py）。リモート未接続。
+    pub elo: Mutex<EloStore>,
+    /// 五目並べを開催中のチャンネル ID（元: Gomoku.games のキー）。
+    pub gomoku_active_channels: Mutex<HashSet<u64>>,
+    /// 四目並べを開催中のチャンネル ID（元: Connect4.games のキー）。
+    pub connect4_active_channels: Mutex<HashSet<u64>>,
+    /// オセロを開催中のチャンネル ID（元: Othello.games のキー）。
+    pub othello_active_channels: Mutex<HashSet<u64>>,
 }
 
 impl Default for Data {
@@ -73,6 +82,9 @@ impl Data {
                 let mut ranking = PartyRanking::new(false);
                 ranking.register(crate::features::game::janken::GAME_ID);
                 ranking.register(crate::features::game::shinkei::GAME_ID);
+                ranking.register(crate::features::game::gomoku::GAME_ID);
+                ranking.register(crate::features::game::connect4::GAME_ID);
+                ranking.register(crate::features::game::othello::GAME_ID);
                 ranking
             }),
             prison: Mutex::new(PrisonStore::new()),
@@ -89,6 +101,10 @@ impl Data {
             guild_settings: support::GuildSettingsStore::new(),
             assist: support::AssistState::new(),
             gambling: Mutex::new(crate::features::game::gambling::GamblingFeature::load_default()),
+            elo: Mutex::new(EloStore::new()),
+            gomoku_active_channels: Mutex::new(HashSet::new()),
+            connect4_active_channels: Mutex::new(HashSet::new()),
+            othello_active_channels: Mutex::new(HashSet::new()),
         }
     }
 
