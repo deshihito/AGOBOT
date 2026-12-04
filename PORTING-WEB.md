@@ -73,3 +73,4 @@
 - dashboard API 5本・auth 5本・build-status: ✅
 - worldbox API 41本: ✅ ルート実装済み（lib/worldbox のサーバー側ロジックも移植）。ゲーム進行・精算・roles/vitals/mobs/war/party も実装済み。残差分はダンジョン/洞窟の雑魚モブ配置（g2 lib が mobs を公開していないため）のみ
 - API 91ルート: ✅ 全ルート実装完了（lll 10本・Google OAuth・games-auth・coder/run・one-prompter・viewslopper まで）。残りはページ本体とクライアント WASM 化
+- ページ: 33件中20件をサーバー描画で実装済み（トップ/games/dashboard/ranking/status/about/faq/features/commands/login/jinrou roles/credits/terms/privacy/intents 等）。残り13件（admin系・coder・folio・one-prompter・viewslopper・bgcut等）とクライアント WASM 化（dashboard編集フォーム・worldbox描画・対話チャート等）が残作業
