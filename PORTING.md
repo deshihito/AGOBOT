@@ -14,7 +14,7 @@
 | ✅ | vc/voicechanger | 789 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、音声/Opus/FFmpeg連携 |
 | ✅ | vc/tts | 619 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、AIプロバイダ連携、DB/ファイル永続化、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携 |
 | ✅ | vc/karaoke | 611 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、画像描画(Pillow)、外部API/フィード、音声/Opus/FFmpeg連携 |
-| 🔶 | vc/voice_session | 509 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、音声/Opus/FFmpeg連携 |
+| ✅ | vc/voice_session | 509 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、音声/Opus/FFmpeg連携 |
 | ✅ | vc/trigger | 488 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(30) |
 | ✅ | vc/radio | 449 | リアルタイム音声処理(Discord音声/Opus/DSP)。Serenityの音声はSongbird前提で構造が別物、音声/Opus/FFmpeg連携 |
 
@@ -42,7 +42,7 @@
 | ✅ | game/seizon | 1,209 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部API/フィード |
 | ✅ | support/earthquake | 999 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(23) |
 | ✅ | support/quest | 962 | AIプロバイダ連携、ランダム/ゲームロジック、外部API/フィード、View多(30) |
-| 🔶 | vc/hub | 591 | 外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(23) |
+| ✅ | vc/hub | 591 | 外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(23) |
 
 ## Tier C（62件）
 
@@ -58,21 +58,21 @@
 | ✅ | general/money_panel | 1,174 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
 | ✅ | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
-| 🔶 | help/help | 1,116 | 、View多(37) |
+| ✅ | help/help | 1,116 | 、View多(37) |
 | ✅ | support/person_analysis | 1,089 | DB/ファイル永続化、画像描画(Pillow) |
 | ✅ | general/omikuji | 995 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | support/ticket | 908 | 、View多(77) |
 | ✅ | support/auth_panel | 895 | 、View多(49) |
 | ✅ | game/poker | 892 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | general/role_shop | 868 | DB/ファイル永続化、View多(35) |
-| 🔶 | general/entry | 823 | ランダム/ゲームロジック、View多(24) |
+| ✅ | general/entry | 823 | ランダム/ゲームロジック、View多(24) |
 | ✅ | support/roles | 823 | 、View多(44) |
 | ✅ | general/news | 796 | 外部API/フィード |
 | ✅ | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
-| 🔶 | support/entry | 742 | 外部API/フィード |
+| ✅ | support/entry | 742 | 外部API/フィード |
 | ✅ | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/gacha | 718 | DB/ファイル永続化、ランダム/ゲームロジック |
-| 🔶 | game/sokunuke_rta | 627 | 音声/Opus/FFmpeg連携 |
+| ✅ | game/sokunuke_rta | 627 | 音声/Opus/FFmpeg連携 |
 | ✅ | support/server_setup | 606 | DB/ファイル永続化、View多(26) |
 | ✅ | game/gomoku | 538 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/wirecut | 529 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(23) |
@@ -80,7 +80,7 @@
 | ✅ | general/shortcuts | 501 | 、View多(50) |
 | ✅ | game/othello | 472 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/hanabi | 444 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
-| 🔶 | support/panel_v2 | 439 | 、View多(51) |
+| ✅ | support/panel_v2 | 439 | 、View多(51) |
 | ✅ | vc/saito | 426 | 音声/Opus/FFmpeg連携 |
 | ✅ | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -91,43 +91,43 @@
 | ✅ | game/nonogram | 322 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/bingo | 312 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | support/bot_status | 298 | DB/ファイル永続化、画像描画(Pillow) |
-| 🔶 | vc/voice_media | 257 | 音声/Opus/FFmpeg連携 |
-| 🔶 | general/ai_ui | 241 | AIプロバイダ連携 |
-| 🔶 | general/web_search | 241 | スクレイピング/HTML解析、外部API/フィード |
+| ✅ | vc/voice_media | 257 | 音声/Opus/FFmpeg連携 |
+| ✅ | general/ai_ui | 241 | AIプロバイダ連携 |
+| ✅ | general/web_search | 241 | スクレイピング/HTML解析、外部API/フィード |
 | ✅ | support/allstats | 237 | 外部プロセス起動 |
 | ✅ | game/game2048 | 234 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | support/panel_recovery | 234 | AIプロバイダ連携、View多(25) |
 | ✅ | support/api_client | 232 | DB/ファイル永続化、外部API/フィード |
-| 🔶 | general/common | 219 | AIプロバイダ連携、ランダム/ゲームロジック |
-| 🔶 | vc/common | 214 | 外部API/フィード、外部プロセス起動 |
+| ✅ | general/common | 219 | AIプロバイダ連携、ランダム/ゲームロジック |
+| ✅ | vc/common | 214 | 外部API/フィード、外部プロセス起動 |
 | ✅ | support/terminal | 208 | 外部プロセス起動 |
 | ✅ | general/story54 | 167 | 画像描画(Pillow) |
-| 🔶 | vc/match_image | 167 | 画像描画(Pillow)、外部API/フィード |
+| ✅ | vc/match_image | 167 | 画像描画(Pillow)、外部API/フィード |
 | ✅ | general/imakita | 151 | AIプロバイダ連携 |
 | ✅ | general/shortcut_settings | 128 | AIプロバイダ連携 |
-| 🔶 | support/legacy | 127 | 音声/Opus/FFmpeg連携 |
+| ✅ | support/legacy | 127 | 音声/Opus/FFmpeg連携 |
 | ✅ | game/dice | 86 | AIプロバイダ連携、ランダム/ゲームロジック |
-| 🔶 | general/d1_test | 69 | 外部API/フィード、外部プロセス起動 |
+| ✅ | general/d1_test | 69 | 外部API/フィード、外部プロセス起動 |
 | ✅ | general/mood | 60 | AIプロバイダ連携 |
-| 🔶 | vc/voice_entry | 42 | 外部API/フィード、外部プロセス起動 |
+| ✅ | vc/voice_entry | 42 | 外部API/フィード、外部プロセス起動 |
 
 ## Tier D（96件）
 
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
-| 🔶 | general/action_registry | 685 |  |
+| ✅ | general/action_registry | 685 |  |
 | ✅ | game/daifugo | 638 | ランダム/ゲームロジック |
 | ✅ | game/nyokki | 638 | ランダム/ゲームロジック |
 | ✅ | support/worldbox | 632 | DB/ファイル永続化 |
-| 🔶 | support/storage | 608 | DB/ファイル永続化 |
+| ✅ | support/storage | 608 | DB/ファイル永続化 |
 | ✅ | game/loveletter | 554 | ランダム/ゲームロジック |
 | ✅ | support/bot_fixer | 540 | 、View多(38) |
-| 🔶 | support/common | 538 | ランダム/ゲームロジック、外部API/フィード |
+| ✅ | support/common | 538 | ランダム/ゲームロジック、外部API/フィード |
 | ✅ | support/globalchat | 528 | DB/ファイル永続化 |
-| 🔶 | support/logs | 522 |  |
+| ✅ | support/logs | 522 |  |
 | ✅ | support/public_ranking | 499 | DB/ファイル永続化 |
 | ✅ | game/hoshi | 495 | ランダム/ゲームロジック、View多(21) |
-| 🔶 | game/nurupo_rta | 490 |  |
+| ✅ | game/nurupo_rta | 490 |  |
 | ✅ | game/cipher | 489 | ランダム/ゲームロジック、View多(20) |
 | ✅ | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
 | ✅ | general/server_ranking | 472 |  |
@@ -136,7 +136,7 @@
 | ✅ | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
 | ✅ | game/janken | 448 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | game/shiritori | 447 | ランダム/ゲームロジック |
-| 🔶 | support/panel | 447 | 、View多(33) |
+| ✅ | support/panel | 447 | 、View多(33) |
 | ✅ | support/usage_stats | 445 | DB/ファイル永続化 |
 | ✅ | game/shinkei | 444 | ランダム/ゲームロジック |
 | ✅ | general/commentgacha | 431 | ランダム/ゲームロジック |
@@ -148,7 +148,7 @@
 | ✅ | game/wordle | 390 | ランダム/ゲームロジック |
 | ✅ | game/liardice | 385 | ランダム/ゲームロジック |
 | ✅ | game/onenight | 382 | ランダム/ゲームロジック |
-| 🔶 | support/localization | 381 |  |
+| ✅ | support/localization | 381 |  |
 | ✅ | game/liequiz | 376 | ランダム/ゲームロジック |
 | ✅ | game/quiz | 367 | ランダム/ゲームロジック |
 | ✅ | game/justone | 353 | ランダム/ゲームロジック |
@@ -160,7 +160,7 @@
 | ✅ | vc/auto_start | 307 |  |
 | ✅ | support/sticky | 304 |  |
 | ✅ | game/highlow | 300 | ランダム/ゲームロジック |
-| 🔶 | support/guild_settings | 293 | DB/ファイル永続化 |
+| ✅ | support/guild_settings | 293 | DB/ファイル永続化 |
 | ✅ | game/majority | 287 | ランダム/ゲームロジック |
 | ✅ | general/fast_html | 283 | DB/ファイル永続化 |
 | ✅ | game/ito | 277 | ランダム/ゲームロジック |
@@ -171,46 +171,46 @@
 | ✅ | support/status_updater | 253 |  |
 | ✅ | general/judgement | 249 | ランダム/ゲームロジック |
 | ✅ | support/binjou | 244 | 、View多(20) |
-| 🔶 | support/errorhandler | 236 |  |
-| 🔶 | support/ngword | 229 | ランダム/ゲームロジック |
+| ✅ | support/errorhandler | 236 |  |
+| ✅ | support/ngword | 229 | ランダム/ゲームロジック |
 | ✅ | game/thirtyone | 225 |  |
-| 🔶 | support/auth | 223 |  |
+| ✅ | support/auth | 223 |  |
 | ✅ | support/guild_registry | 208 | DB/ファイル永続化 |
-| 🔶 | vc/voice_restore | 201 | DB/ファイル永続化 |
+| ✅ | vc/voice_restore | 201 | DB/ファイル永続化 |
 | ✅ | game/twochoice | 190 | ランダム/ゲームロジック |
 | ✅ | game/guess | 189 | ランダム/ゲームロジック |
-| 🔶 | support/commentgacha | 187 |  |
+| ✅ | support/commentgacha | 187 |  |
 | ✅ | general/translation | 181 |  |
 | ✅ | support/bot_control | 173 |  |
-| 🔶 | support/messages | 173 |  |
-| 🔶 | vc/voice_recv_patch | 169 |  |
-| 🔶 | support/auto_defer | 168 |  |
-| 🔶 | general/action_usage | 165 |  |
+| ✅ | support/messages | 173 |  |
+| ✅ | vc/voice_recv_patch | 169 |  |
+| ✅ | support/auto_defer | 168 |  |
+| ✅ | general/action_usage | 165 |  |
 | ✅ | support/log_viewer | 158 |  |
 | ✅ | support/vc_auto_start | 157 |  |
-| 🔶 | vc/vc_feature_restore | 142 |  |
-| 🔶 | support/data_paths | 134 |  |
-| 🔶 | general/user_names | 131 |  |
-| 🔶 | general/judge_comment | 123 | 外部API/フィード |
+| ✅ | vc/vc_feature_restore | 142 |  |
+| ✅ | support/data_paths | 134 |  |
+| ✅ | general/user_names | 131 |  |
+| ✅ | general/judge_comment | 123 | 外部API/フィード |
 | ✅ | game/flash | 114 | ランダム/ゲームロジック |
-| 🔶 | general/optout_ui | 111 |  |
+| ✅ | general/optout_ui | 111 |  |
 | ✅ | support/voice_trigger | 105 |  |
-| 🔶 | support/autoreact | 103 |  |
+| ✅ | support/autoreact | 103 |  |
 | ✅ | general/whisper | 90 |  |
 | ✅ | general/translation_settings | 86 |  |
-| 🔶 | general/optout | 83 |  |
-| 🔶 | support/emojis | 78 | ランダム/ゲームロジック |
-| 🔶 | general/attachment_wait | 73 |  |
+| ✅ | general/optout | 83 |  |
+| ✅ | support/emojis | 78 | ランダム/ゲームロジック |
+| ✅ | general/attachment_wait | 73 |  |
 | ✅ | support/clear | 62 |  |
-| 🔶 | general/libretranslate | 53 | 外部API/フィード |
-| 🔶 | general/economy_helpers | 52 |  |
-| 🔶 | support/public_share | 47 |  |
-| 🔶 | general/prompt_view | 44 |  |
-| 🔶 | support/stat | 38 |  |
-| 🔶 | vc/vosk_model | 38 |  |
-| 🔶 | support/api_retry | 28 |  |
+| ✅ | general/libretranslate | 53 | 外部API/フィード |
+| ✅ | general/economy_helpers | 52 |  |
+| ✅ | support/public_share | 47 |  |
+| ✅ | general/prompt_view | 44 |  |
+| ✅ | support/stat | 38 |  |
+| ✅ | vc/vosk_model | 38 |  |
+| ✅ | support/api_retry | 28 |  |
 | ✅ | general/ggrks | 27 |  |
-| 🔶 | support/embeds | 19 |  |
+| ✅ | support/embeds | 19 |  |
 
 ## 着手順
 共通基盤 → D → C → B → A → S（音声は最後。Songbird 構造が別物のため）
