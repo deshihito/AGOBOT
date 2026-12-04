@@ -232,10 +232,12 @@ pub fn build_app(bot_base: &str, guilds_url: &str, owner_id: Option<&str>) -> Ro
     }
     let config = Config::from_pairs(pairs);
     let bot_api = BotApiClient::from_config(&config);
+    let rooms = Arc::new(crate::rooms::RoomStores::new(bot_api.clone()));
     let state = Arc::new(AppState {
         config,
         bot_api,
         dashboard: DashboardService::new(guilds_url),
+        rooms,
     });
     Router::new()
         .nest("/api", crate::api::api_router())

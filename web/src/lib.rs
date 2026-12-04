@@ -19,6 +19,7 @@ pub mod auth;
 pub mod config;
 pub mod dashboard;
 pub mod db;
+pub mod rooms;
 pub mod weblib;
 
 use std::sync::Arc;
@@ -39,6 +40,8 @@ pub struct AppState {
     pub bot_api: Option<BotApiClient>,
     /// ダッシュボード文脈サービス（ギルド一覧キャッシュを持つ）。
     pub dashboard: dashboard::DashboardService,
+    /// ルーム系 API（balku / online）のストア。
+    pub rooms: Arc<rooms::RoomStores>,
 }
 
 const NOT_FOUND_HTML: &str = "<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">\
@@ -48,10 +51,12 @@ const NOT_FOUND_HTML: &str = "<!doctype html><html lang=\"ja\"><head><meta chars
 /// テストからも起動できるよう、Router の構築を main から分離する。
 pub fn app(config: Config) -> Router {
     let bot_api = BotApiClient::from_config(&config);
+    let rooms = Arc::new(rooms::RoomStores::new(bot_api.clone()));
     let state = Arc::new(AppState {
         config,
         bot_api,
         dashboard: dashboard::DashboardService::default(),
+        rooms,
     });
     let static_dir = state.config.static_dir.clone();
     Router::new()

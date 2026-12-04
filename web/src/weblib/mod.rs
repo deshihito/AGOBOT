@@ -6,6 +6,8 @@
 //! （site.ts → site、games-catalog.ts → games_catalog など）。
 
 pub mod ads_core;
+pub mod balku_cpu;
+pub mod balku_game;
 pub mod bgcut;
 pub mod bgcut_core;
 pub mod bgcut_token;
@@ -13,6 +15,7 @@ pub mod catalog;
 pub mod dashboard_core;
 pub mod games_catalog;
 pub mod hoyo;
+pub mod online;
 pub mod site;
 
 /// 1970-01-01 からの経過日数 → (年, 月, 日)。Howard Hinnant の civil_from_days。

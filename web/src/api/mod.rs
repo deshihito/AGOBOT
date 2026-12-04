@@ -9,11 +9,14 @@
 
 pub mod ads_routes;
 pub mod auth_routes;
+pub mod balku_routes;
 pub mod bgcut_result;
 pub mod build_status;
 pub mod dashboard_routes;
+pub mod online_routes;
 pub mod request;
 pub mod respond;
+pub mod room_http;
 #[cfg(test)]
 pub mod test_support;
 
@@ -60,5 +63,54 @@ pub fn api_router() -> Router<Arc<AppState>> {
         .route("/dashboard/ads/{id}", patch(ads_routes::patch_ad))
         .route("/dashboard/admin/ads", get(ads_routes::get_admin_ads))
         .route("/dashboard/admin/ads/{id}", post(ads_routes::post_admin_ad))
+        .route("/balku/rooms", post(balku_routes::create_room))
+        .route("/balku/rooms/join", post(balku_routes::join_room))
+        .route("/balku/rooms/public", get(balku_routes::public_rooms))
+        .route("/balku/rooms/{code}", get(balku_routes::get_room))
+        .route("/balku/rooms/{code}/events", get(balku_routes::events))
+        .route("/balku/rooms/{code}/start", post(balku_routes::start_game))
+        .route(
+            "/balku/rooms/{code}/restart",
+            post(balku_routes::restart_game),
+        )
+        .route("/balku/rooms/{code}/leave", post(balku_routes::leave_room))
+        .route("/balku/rooms/{code}/move", post(balku_routes::apply_move))
+        .route("/balku/rooms/{code}/chat", post(balku_routes::post_chat))
+        .route("/balku/rooms/{code}/cpu", post(balku_routes::set_cpu))
+        .route("/online/{game}/rooms", post(online_routes::create_room))
+        .route("/online/{game}/rooms/join", post(online_routes::join_room))
+        .route(
+            "/online/{game}/rooms/public",
+            get(online_routes::public_rooms),
+        )
+        .route("/online/{game}/rooms/{code}", get(online_routes::get_room))
+        .route(
+            "/online/{game}/rooms/{code}/events",
+            get(online_routes::events),
+        )
+        .route(
+            "/online/{game}/rooms/{code}/start",
+            post(online_routes::start_game),
+        )
+        .route(
+            "/online/{game}/rooms/{code}/restart",
+            post(online_routes::restart_game),
+        )
+        .route(
+            "/online/{game}/rooms/{code}/leave",
+            post(online_routes::leave_room),
+        )
+        .route(
+            "/online/{game}/rooms/{code}/move",
+            post(online_routes::apply_move),
+        )
+        .route(
+            "/online/{game}/rooms/{code}/chat",
+            post(online_routes::post_chat),
+        )
+        .route(
+            "/online/{game}/rooms/{code}/cpu",
+            post(online_routes::set_cpu),
+        )
         .fallback(|| async { respond::api_not_found() })
 }

@@ -178,7 +178,7 @@ pub fn parse_rpc_response(status: u16, text: &str) -> Result<Value, BotApiError>
 }
 
 /// BOT 自前 API クライアント。未設定（env 不足）なら生成できない。
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct BotApiClient {
     base_url: String,
     api_key: String,
