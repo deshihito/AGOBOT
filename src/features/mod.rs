@@ -118,6 +118,8 @@ pub struct Data {
     pub exp: Arc<Mutex<crate::features::general::exp::ExpFeature>>,
     /// AI 配線（!ai / judgement / mood の実行層・設定ストア、バッチ AY）。
     pub ai: crate::features::general::ai::AiFeature,
+    /// MIQ (引用画像) の実行時状態（元: core/general/miq/、バッチ AW）。
+    pub miq: Mutex<crate::features::general::miq::MiqFeature>,
 }
 
 impl Default for Data {
@@ -211,6 +213,7 @@ impl Data {
                 crate::features::general::exp::ExpFeature::load_default(),
             )),
             ai: crate::features::general::ai::AiFeature::load_default(),
+            miq: Mutex::new(crate::features::general::miq::MiqFeature::load_default()),
         }
     }
 

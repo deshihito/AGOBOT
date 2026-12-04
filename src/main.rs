@@ -84,6 +84,9 @@ async fn event_handler(
                 // EXP: ギルド内メッセージでチャット EXP を付与する（バッチ AU）。
                 let _ =
                     agobot::features::general::exp::handle_message(ctx, new_message, data).await;
+                // MIQ: 返信して `@BOT miq` での引用生成（バッチ AW）。
+                let _ =
+                    agobot::features::general::miq::handle_message(ctx, new_message, data).await;
             }
         }
         // EXP: VC 入退室で滞在 EXP を精算する（バッチ AU）。
@@ -110,6 +113,10 @@ async fn event_handler(
                     } else if component.data.custom_id.starts_with("jinrou:") {
                         // 人狼の永続ボタン（役職確認・フェーズヘルプ）。
                         agobot::features::game::jinrou::handle_component(ctx, data, component)
+                            .await;
+                    } else if component.data.custom_id.starts_with("miq_") {
+                        // MIQ の永続コンポーネント（出力操作・設定パネル）。
+                        agobot::features::general::miq::handle_component(ctx, data, component)
                             .await;
                     } else {
                         support::handle_component(ctx, data, component).await;
