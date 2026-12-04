@@ -67,3 +67,7 @@
 3. API を Axum へ（小物→ dashboard/auth → rooms → worldbox）
 4. ページ（静的コンテンツ→ dashboard → ログイン必須系）
 5. クライアント WASM 化（小さいゲーム→ 大物 worldbox/lll/balku）
+## 進捗メモ（2026-12-04 メイン統合）
+- balku API 11本: ✅ 実装済み（エンジン・CPU方策も全量移植）
+- online API 11本: ✅ 基盤実装済み。ゲームモジュールは reversi/connect4 が ✅、残り24本は未移植（404になる）
+- dashboard API 5本・auth 5本・build-status: ✅
