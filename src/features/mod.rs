@@ -61,6 +61,9 @@ pub struct Data {
     pub connect4_active_channels: Mutex<HashSet<u64>>,
     /// オセロを開催中のチャンネル ID（元: Othello.games のキー）。
     pub othello_active_channels: Mutex<HashSet<u64>>,
+    /// パーティゲームを開催中の (チャンネル ID, ゲーム ID)（バッチ AN）。
+    /// 元: 各 Party Cog の channels dict。
+    pub party_active_channels: Mutex<HashSet<(u64, &'static str)>>,
 }
 
 impl Default for Data {
@@ -85,6 +88,14 @@ impl Data {
                 ranking.register(crate::features::game::gomoku::GAME_ID);
                 ranking.register(crate::features::game::connect4::GAME_ID);
                 ranking.register(crate::features::game::othello::GAME_ID);
+                ranking.register(crate::features::game::majority::GAME_ID);
+                ranking.register(crate::features::game::thirtyone::GAME_ID);
+                ranking.register(crate::features::game::liequiz::GAME_ID);
+                ranking.register(crate::features::game::insider::GAME_ID);
+                ranking.register(crate::features::game::onenight::GAME_ID);
+                ranking.register(crate::features::game::loveletter::GAME_ID);
+                ranking.register(crate::features::game::wordwolf::GAME_ID);
+                ranking.register(crate::features::game::quiz::GAME_ID);
                 ranking
             }),
             prison: Mutex::new(PrisonStore::new()),
@@ -105,6 +116,7 @@ impl Data {
             gomoku_active_channels: Mutex::new(HashSet::new()),
             connect4_active_channels: Mutex::new(HashSet::new()),
             othello_active_channels: Mutex::new(HashSet::new()),
+            party_active_channels: Mutex::new(HashSet::new()),
         }
     }
 

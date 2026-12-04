@@ -12,14 +12,25 @@ pub mod game2048;
 pub mod gomoku;
 pub mod guess;
 pub mod highlow;
+pub mod insider;
+pub mod ito;
 pub mod janken;
+pub mod justone;
+pub mod liequiz;
 pub mod lobby;
+pub mod loveletter;
+pub mod majority;
 pub mod minesweeper;
+pub mod onenight;
 pub mod othello;
+pub mod party;
+pub mod quiz;
 pub mod shinkei;
 pub mod sudoku;
+pub mod thirtyone;
 pub mod twochoice;
 pub mod wallet;
+pub mod wordwolf;
 
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -45,6 +56,16 @@ pub fn commands() -> Vec<poise::Command<Data, Error>> {
         minesweeper::minesweeper(),
         sudoku::sudoku(),
         game2048::game2048(),
+        majority::majority(),
+        ito::ito(),
+        thirtyone::thirtyone(),
+        liequiz::liequiz(),
+        justone::justone(),
+        insider::insider(),
+        onenight::onenight(),
+        loveletter::loveletter(),
+        wordwolf::wordwolf(),
+        quiz::quiz(),
     ]
 }
 
