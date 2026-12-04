@@ -302,12 +302,12 @@ pub async fn game_detail_page(
 
     // 独立シェル組（worldbox / lll / dreaming）はヘッダーも出さない（原本どおり）。
     if meta.chromeless {
+        // 原本はクライアント本体のみを返す（見出し等の前置きなし）。画面本体は
+        // WASM 化バッチの担当で、ここでは案内だけを素の section で出す。
         let body = format!(
-            "<section class=\"game-stage\"><h1>{}</h1><p>{}</p>\
-<p>このゲーム画面はクライアント（WASM）化バッチで実装されます。</p>\
+            "<section aria-label=\"{}\"><p>このゲーム画面はクライアント（WASM）化バッチで実装されます。</p>\
 <p><a href=\"/games\">ゲーム一覧へ戻る</a></p></section>",
-            esc(game.title),
-            esc(game.description)
+            esc(game.title)
         );
         return render_page(&state, &path, &meta, user.as_ref(), &body);
     }
@@ -319,12 +319,12 @@ pub async fn game_detail_page(
     } else {
         "このゲームの画面はクライアント（WASM）化バッチで実装されます。"
     };
+    // 原本 [id]/page.tsx: 詳細ヘッダーの直後にクライアント本体が続く
+    // （タイトル・説明の繰り返しはない）。本体は WASM 化バッチの担当。
     let body = format!(
-        "{}<section class=\"game-stage\" aria-label=\"{}\"><h1>{}</h1><p>{}</p><p>{}</p></section>",
+        "{}<section aria-label=\"{}\"><p>{}</p></section>",
         detail_header(game),
         esc(game.title),
-        esc(game.title),
-        esc(game.description),
         stage_note
     );
     render_page(&state, &path, &meta, user.as_ref(), &body)

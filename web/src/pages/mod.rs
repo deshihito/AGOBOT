@@ -9,8 +9,10 @@
 //! レイアウト（layout.tsx）: ヘッダー（SiteNav）・フッター（FOOTER_GROUPS）・
 //! 最終CTA帯（PageChrome）・ビルド帯（BuildStatusBanner）の出し分けは
 //! 原本 lib/site-chrome.ts の純粋関数どおりにパスで判定する。
-//! スタイルシートは /assets/site.css として自前配信する（原本 app/globals.css は
-//! 棚卸しキャッシュに含まれていなかったため、クラス名・構造に合わせた再作成）。
+//! スタイルシートは /assets/site.css として自前配信する。中身は原本
+//! app/globals.css そのもの（site.css の冒頭コメントに取得元を明記）。
+//! 原本は Tailwind を使わず globals.css 1ファイルで全ページを担うため、
+//! サーバー描画でも CSS をそのまま使えば見た目が一致する。
 
 pub mod content;
 pub mod dashboard;

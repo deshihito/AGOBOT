@@ -274,28 +274,39 @@ fn guild_shell(
                 .unwrap_or_default())
         ),
     };
+    // 原本 SidebarNav.tsx: 先頭に「概要」、グループは side-group、現在地は
+    // side-item-active（原本は usePathname で判定、ここでは current_section で判定）。
     let mut nav = String::new();
+    let overview_class = if current_section.is_none() {
+        "side-item side-item-active"
+    } else {
+        "side-item"
+    };
+    nav.push_str(&format!(
+        "<a href=\"/dashboard/{}\" class=\"{overview_class}\">概要</a>",
+        guild.id
+    ));
     for category in section_categories() {
         nav.push_str(&format!(
-            "<p class=\"dash-nav-group\">{}</p>",
+            "<div class=\"side-group\"><p class=\"side-group-label\">{}</p>",
             esc(&category.label)
         ));
         for name in &category.sections {
             if let Some(spec) = section_spec(name) {
-                let current = if current_section == Some(spec.section.as_str()) {
-                    " aria-current=\"page\""
+                let class = if current_section == Some(spec.section.as_str()) {
+                    "side-item side-item-active"
                 } else {
-                    ""
+                    "side-item"
                 };
                 nav.push_str(&format!(
-                    "<a href=\"/dashboard/{}/{}\"{}>{}</a>",
+                    "<a href=\"/dashboard/{}/{}\" class=\"{class}\">{}</a>",
                     guild.id,
                     spec.section,
-                    current,
                     esc(&spec.label)
                 ));
             }
         }
+        nav.push_str("</div>");
     }
     format!(
         "<section class=\"dashboard-page\">\
@@ -303,7 +314,7 @@ fn guild_shell(
 <div class=\"dashboard-header\"><h1 class=\"guild-title\">{icon_html}<span class=\"guild-name\">{}</span></h1>\
 <span class=\"user-chip\"><img class=\"user-avatar\" src=\"{}\" alt=\"\" width=\"28\" height=\"28\" />{}</span>\
 <form action=\"/api/auth/logout\" method=\"post\"><button type=\"submit\">ログアウト</button></form></div>\
-<div class=\"dash-shell\"><nav class=\"dash-nav\" aria-label=\"モジュール\">{nav}</nav>\
+<div class=\"dash-shell\"><nav class=\"dash-sidebar\" aria-label=\"モジュール一覧\">{nav}</nav>\
 <div class=\"dash-main\">{children}</div></div></section>",
         esc(&guild.name),
         esc(&guild.name),
@@ -496,8 +507,11 @@ pub async fn guild_section_page(
             ));
         }
     }
+    // 原本 SettingsForm.tsx の構造（form.settings-form > settings-head + settings-fields）。
+    // 編集フォーム自体は WASM 化バッチの担当で、ここでは現在値を同じ構造で読み取り表示する。
+    children.push_str("<div class=\"settings-form\">");
     children.push_str(&format!(
-        "<div class=\"page-heading compact-heading\"><h2>{}</h2><p class=\"muted\">{}</p></div>",
+        "<div class=\"page-heading compact-heading settings-head\"><div><h2>{}</h2><p class=\"muted\">{}</p></div></div>",
         esc(&spec.label),
         esc(&spec.description)
     ));
@@ -536,10 +550,10 @@ pub async fn guild_section_page(
             None => Map::new(),
         }
     };
-    children.push_str("<table class=\"settings-values\"><tbody>");
+    children.push_str("<div class=\"settings-fields\">");
     if spec.fields.is_empty() {
         children.push_str(&format!(
-            "<tr><th>現在の設定</th><td><pre>{}</pre></td></tr>",
+            "<div class=\"settings-field\"><label>現在の設定</label><pre>{}</pre></div>",
             esc(&format_value(&Value::Object(values.clone())))
         ));
     } else {
@@ -553,13 +567,13 @@ pub async fn guild_section_page(
                 },
             };
             children.push_str(&format!(
-                "<tr><th>{}</th><td><pre>{}</pre></td></tr>",
+                "<div class=\"settings-field\"><label>{}</label><pre>{}</pre></div>",
                 esc(&field.label),
                 esc(&shown)
             ));
         }
     }
-    children.push_str("</tbody></table>");
+    children.push_str("</div></div>");
     children.push_str(
         "<p class=\"quiet-note\">設定の編集フォームはクライアント（WASM）化バッチで実装されます。\
 保存自体は API（PUT /api/dashboard/guilds/）で提供済みです。</p>",

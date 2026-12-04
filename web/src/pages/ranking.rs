@@ -469,26 +469,68 @@ fn format_uptime(started_at: Option<&str>, now_ms: i64) -> String {
 
 /// 系列グラフの静的 SVG（原本 InteractiveSeriesChart のサーバー描画代替）。
 fn series_svg(points: &[(String, i64)], color: &str, label: &str) -> String {
-    let max = points.iter().map(|(_, v)| *v).max().unwrap_or(0).max(1);
-    let width = 300.0f64;
-    let height = 80.0f64;
-    let mut coords = String::new();
-    for (i, (_, v)) in points.iter().enumerate() {
-        let x = if points.len() > 1 {
-            width * i as f64 / (points.len() - 1) as f64
-        } else {
-            0.0
-        };
-        let y = height - height * (*v as f64 / max as f64);
-        coords.push_str(&format!("{x:.1},{y:.1} "));
-    }
+    // 原本 StatusCharts.tsx の InteractiveSeriesChart の静的描画版:
+    // 560x140・pad 8・min-max 正規化・面ポリゴン（opacity 0.14）・最終点の丸・
+    // chart-wrap + status-chart clickable。クリック選択はクライアント処理の担当。
+    let width = 560.0f64;
+    let height = 140.0f64;
+    let pad = 8.0f64;
+    let max = points.iter().map(|(_, v)| *v).max().unwrap_or(0) as f64;
+    let min = points.iter().map(|(_, v)| *v).min().unwrap_or(0) as f64;
+    let range = if max - min == 0.0 { 1.0 } else { max - min };
+    let step_x = if points.len() > 1 {
+        (width - pad * 2.0) / (points.len() - 1) as f64
+    } else {
+        0.0
+    };
+    let coords: Vec<(f64, f64)> = points
+        .iter()
+        .enumerate()
+        .map(|(i, (_, v))| {
+            (
+                pad + i as f64 * step_x,
+                height - pad - ((*v as f64 - min) / range) * (height - pad * 2.0),
+            )
+        })
+        .collect();
+    let line = coords
+        .iter()
+        .map(|(x, y)| format!("{x:.1},{y:.1}"))
+        .collect::<Vec<_>>()
+        .join(" ");
+    let (last_x, last_y) = coords.last().copied().unwrap_or((pad, height - pad));
+    let area = format!(
+        "{},{} {} {},{}",
+        fmt_svg_num(pad),
+        fmt_svg_num(height - pad),
+        line,
+        fmt_svg_num(pad + points.len().saturating_sub(1) as f64 * step_x),
+        fmt_svg_num(height - pad)
+    );
     format!(
-        "<svg viewBox=\"0 0 300 80\" width=\"100%\" role=\"img\" aria-label=\"{}\">\
-<polyline fill=\"none\" stroke=\"{}\" stroke-width=\"2\" points=\"{}\" /></svg>",
+        "<div class=\"chart-wrap\"><svg viewBox=\"0 0 560 140\" class=\"status-chart clickable\" role=\"img\" aria-label=\"{}\">\
+<polygon points=\"{}\" fill=\"{}\" opacity=\"0.14\" />\
+<polyline points=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"2\" />\
+<circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3.5\" fill=\"{}\" /></svg></div>",
         esc(label),
+        area,
         color,
-        coords.trim()
+        line,
+        color,
+        last_x,
+        last_y,
+        color
     )
+}
+
+/// SVG 座標の数値表記（原本 React の数値レンダリング相当: 整数は整数のまま）。
+fn fmt_svg_num(value: f64) -> String {
+    if (value - value.round()).abs() < 0.001 {
+        format!("{}", value.round() as i64)
+    } else {
+        let text = format!("{value:.2}");
+        text.trim_end_matches('0').trim_end_matches('.').to_string()
+    }
 }
 
 /// GET /status （原本: app/status/page.tsx）
@@ -678,20 +720,28 @@ pub async fn status_page(State(state): State<Arc<AppState>>, headers: HeaderMap)
                         .collect();
                     let total: i64 = points.iter().map(|(_, v)| *v).sum();
                     let max = points.iter().map(|(_, v)| *v).max().unwrap_or(0).max(1);
-                    let mut hour_bars = String::new();
-                    for (label, value) in &points {
-                        hour_bars.push_str(&format!(
-                            "<div class=\"hour-bar\" style=\"height:{}%\" title=\"{}: {}回\"></div>",
-                            (*value as f64 / max as f64 * 100.0).max(2.0),
-                            esc(label),
-                            fmt_num(*value)
+                    // 原本 InteractiveHoursChart の静的描画版: 560x140・gap 2・
+                    // バー高 = max(1, value/max * 124)・rx 2・fill #2f9e44。
+                    // クリック選択（選択色 #1f7a33）はクライアント処理の担当。
+                    let gap = 2.0f64;
+                    let bar_width = (560.0 - gap * points.len().saturating_sub(1) as f64)
+                        / points.len().max(1) as f64;
+                    let mut hour_rects = String::new();
+                    for (index, (_, value)) in points.iter().enumerate() {
+                        let bar_height = (*value as f64 / max as f64 * 124.0).max(1.0);
+                        hour_rects.push_str(&format!(
+                            "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" rx=\"2\" fill=\"#2f9e44\" />",
+                            fmt_svg_num(index as f64 * (bar_width + gap)),
+                            fmt_svg_num(140.0 - bar_height),
+                            fmt_svg_num(bar_width),
+                            fmt_svg_num(bar_height)
                         ));
                     }
                     body.push_str(&format!(
                         "<section class=\"status-section\" aria-label=\"1時間ごとの実行数\">\
 <div class=\"uptime-head\"><h2>1時間ごとの実行数（直近24時間）</h2>\
 <span class=\"muted\">合計 {} 回</span></div>\
-<div class=\"hour-chart\">{hour_bars}</div>\
+<div class=\"chart-wrap\"><svg viewBox=\"0 0 560 140\" class=\"status-chart clickable\" role=\"img\" aria-label=\"直近24時間の1時間ごとの実行数\">{hour_rects}</svg></div>\
 <div class=\"chart-range\"><span>{}</span><span>コマンドとアクションの合計</span><span>{}</span></div></section>",
                         fmt_num(total),
                         esc(&points.first().map(|(l, _)| l.clone()).unwrap_or_default()),
