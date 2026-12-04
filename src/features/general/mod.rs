@@ -13,11 +13,14 @@ pub mod gauge;
 pub mod ggrks;
 pub mod items;
 pub mod judgement;
+pub mod lottery;
 pub mod market;
+pub mod mining;
 pub mod miq;
 pub mod money_panel;
 pub mod mood;
 pub mod omikuji;
+pub mod panel;
 pub mod pay;
 pub mod story54;
 pub mod workshop;
@@ -41,6 +44,7 @@ pub fn commands() -> Vec<poise::Command<Data, Error>> {
         circulation::steal(),
         pay::pay(),
         money_panel::money(),
+        panel::general(),
         exp::exp(),
         exp::exp_ranking(),
         miq::miq_context(),

@@ -277,6 +277,23 @@ impl ItemsFeature {
         self.effect_expires(user_id, effect_id, now).is_some()
     }
 
+    /// 発動中の効果を消費する（Python 版 consume_effect）。消費できたら true。
+    pub fn consume_effect(&mut self, user_id: &str, effect_id: &str, now: i64) -> bool {
+        self.purge_user(user_id, now);
+        let removed = self
+            .effects
+            .get_mut(user_id)
+            .map(|user_effects| user_effects.remove(effect_id).is_some())
+            .unwrap_or(false);
+        if removed {
+            if self.effects.get(user_id).map(|e| e.is_empty()) == Some(true) {
+                self.effects.remove(user_id);
+            }
+            self.sync();
+        }
+        removed
+    }
+
     /// 発動中の効果（効果ID, 期限）。期限の早い順。
     pub fn active_effects(&mut self, user_id: &str, now: i64) -> Vec<(String, i64)> {
         self.purge_user(user_id, now);

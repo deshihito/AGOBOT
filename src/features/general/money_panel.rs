@@ -7,10 +7,10 @@
 //! パネルは /general のマネージャンルから開くのが Python 版の形態で、
 //! /general パネル本体は別バッチのため、本バッチでは /money も入口にする。
 //!
-//! TODO: 採掘・宝くじ・ガチャ・ロールショップ・プレイヤー状況・
-//! コイン保有ランキング・日報DM・クランは未配線のため、ボタンは
-//! 「この機能は現在利用できません。」を返す。ギャンブル系ボタンも
-//! dispatch の都合で本バッチでは未配線（/game ハブ側で利用可能）。
+//! 採掘・宝くじ・ガチャ・クランは wiring-rest2 バッチで接続済み。
+//! ロールショップ・プレイヤー状況・コイン保有ランキング・日報DM は
+//! 未配線のため、ボタンは「この機能は現在利用できません。」を返す。
+//! ギャンブル系ボタンも dispatch の都合で未配線（/game ハブ側で利用可能）。
 //! TODO: 取引履歴（starter_grant / daily_bonus）は DB 依存のため未記録。
 
 use std::path::PathBuf;
@@ -32,12 +32,15 @@ use super::econ::{
     jst_day_number, now_secs, wait_owner_action,
 };
 use super::items;
+use super::lottery;
 use super::market;
+use super::mining;
 use super::pay;
 use super::workshop;
 use crate::features::game::hub;
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::game::prison_block;
+use crate::features::game::{clan, gacha};
 use crate::features::{Context, Data, Error};
 use crate::logic::game::hub::prison::format_remaining;
 use crate::logic::general::economy_helpers::fmt_tokens;
@@ -723,6 +726,9 @@ pub async fn drive_panel(
                 )
                 .await?;
             }
+            "lottery_buy" => {
+                lottery::open_buy_panel(ctx, data, &interaction, owner).await?;
+            }
             "machine_buy" => {
                 interaction
                     .create_response(
@@ -753,7 +759,7 @@ pub async fn drive_panel(
                 }
             }
             // ---- 別パネルを開く dispatch ----
-            "market" | "items" | "workshop" | "steal" => {
+            "market" | "items" | "workshop" | "steal" | "dig" | "lottery" | "gacha" | "clan" => {
                 interaction
                     .create_response(
                         http,
@@ -804,6 +810,59 @@ pub async fn drive_panel(
                             workshop::drive_workshop_panel(ctx, data, sub, owner).await?;
                         }
                     }
+                    "dig" => {
+                        if let Ok(sub) = channel_id
+                            .send_message(
+                                http,
+                                CreateMessage::new()
+                                    .embed(mining::mining_embed(data, owner, None))
+                                    .components(mining::mining_components()),
+                            )
+                            .await
+                        {
+                            mining::drive_mining_panel(ctx, data, sub, owner).await?;
+                        }
+                    }
+                    "lottery" => {
+                        lottery::settle_lottery(data);
+                        if let Ok(sub) = channel_id
+                            .send_message(
+                                http,
+                                CreateMessage::new()
+                                    .embed(lottery::lottery_embed(data, owner))
+                                    .components(lottery::lottery_components()),
+                            )
+                            .await
+                        {
+                            lottery::drive_lottery_panel(ctx, data, sub, owner).await?;
+                        }
+                    }
+                    "gacha" => {
+                        if let Ok(sub) = channel_id
+                            .send_message(
+                                http,
+                                CreateMessage::new()
+                                    .embed(gacha::summary_embed(data, owner))
+                                    .components(gacha::gacha_components()),
+                            )
+                            .await
+                        {
+                            gacha::drive_gacha_panel(ctx, data, sub, owner).await?;
+                        }
+                    }
+                    "clan" => {
+                        if let Ok(sub) = channel_id
+                            .send_message(
+                                http,
+                                CreateMessage::new()
+                                    .embed(clan::clan_embed(data, owner))
+                                    .components(clan::clan_components(data, owner)),
+                            )
+                            .await
+                        {
+                            clan::drive_clan_panel(ctx, data, sub, owner).await?;
+                        }
+                    }
                     _ => {
                         if let Ok(sub) = channel_id
                             .send_message(
@@ -826,6 +885,34 @@ pub async fn drive_panel(
             }
         }
     }
+}
+
+/// /general dispatch からカテゴリ指定でマネーパネルを開く入口。
+pub async fn open_panel(
+    ctx: &Context<'_>,
+    data: &Data,
+    interaction: &serenity::ComponentInteraction,
+    category: &str,
+) -> Result<(), Error> {
+    let http = ctx.serenity_context();
+    let owner = interaction.user.id.get();
+    interaction
+        .create_response(
+            http,
+            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
+        )
+        .await?;
+    let status = collect_status(data, owner);
+    let sub = interaction
+        .channel_id
+        .send_message(
+            http,
+            CreateMessage::new()
+                .embed(status_embed(&status))
+                .components(panel_components(category, &status)),
+        )
+        .await?;
+    drive_panel(ctx, data, sub, owner, category.to_string()).await
 }
 
 /// /money: マネーパネルを開く（Python 版では /general のマネージャンルから開く）。

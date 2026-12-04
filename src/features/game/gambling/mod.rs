@@ -528,6 +528,44 @@ impl GamblingFeature {
         self.recycle(amount);
     }
 
+    /// 採掘・宝くじ用のプール残高（プールのみ。国庫は含まない）。
+    pub fn pool_balance(&self) -> i64 {
+        self.pool.pool_balance()
+    }
+
+    /// プールから支払う（残高で clamp 済みの実支払額を返す）。
+    pub fn pool_pay(&mut self, amount: i64) -> i64 {
+        let paid = self.pool.pay(amount);
+        self.sync();
+        paid
+    }
+
+    /// プールへ返金する（支払い失敗時の巻き戻し）。
+    pub fn pool_refund(&mut self, amount: i64) {
+        if amount > 0 {
+            self.pool.refund(amount);
+            self.sync();
+        }
+    }
+
+    /// 週次還流（国庫→プール＋宝くじブースト確保）。還流額を返す。
+    pub fn pool_weekly_release(&mut self, today: i64) -> i64 {
+        let released = self.pool.maybe_weekly_release(today);
+        if released != 0 {
+            self.sync();
+        }
+        released
+    }
+
+    /// 宝くじブーストを取り出す（現行ラウンドへ移す用）。
+    pub fn pool_take_lottery_boost(&mut self) -> i64 {
+        let boost = self.pool.take_lottery_boost();
+        if boost != 0 {
+            self.sync();
+        }
+        boost
+    }
+
     /// 経済系の損失を採掘プール／国庫へ還流する（best-effort）。
     fn recycle(&mut self, amount: i64) {
         if amount <= 0 {
