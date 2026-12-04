@@ -233,17 +233,23 @@ impl Wallet {
     }
 
     /// 全ユーザーの残高一覧（ランキング用、バッチ BI）。
+    /// 遠隔バックエンドでは全件取得の口が無いため空を返す（TODO）。
     pub fn all_balances(&self) -> Vec<(u64, i64)> {
-        let guard = self.store.lock().unwrap();
-        match guard.state() {
-            Json::Obj(pairs) => pairs
-                .iter()
-                .filter_map(|(key, value)| {
-                    let user_id: u64 = key.parse().ok()?;
-                    json_i64(value).map(|balance| (user_id, balance))
-                })
-                .collect(),
-            _ => Vec::new(),
+        match &self.inner {
+            WalletInner::Local(store) => {
+                let guard = store.lock().unwrap();
+                match guard.state() {
+                    Json::Obj(pairs) => pairs
+                        .iter()
+                        .filter_map(|(key, value)| {
+                            let user_id: u64 = key.parse().ok()?;
+                            json_i64(value).map(|balance| (user_id, balance))
+                        })
+                        .collect(),
+                    _ => Vec::new(),
+                }
+            }
+            WalletInner::Remote(_) => Vec::new(),
         }
     }
 
