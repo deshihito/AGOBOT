@@ -37,9 +37,9 @@
 | ✅ | general/exp | 1,783 | DB/ファイル永続化、画像描画(Pillow)、大規模(1783行) |
 | ✅ | game/trpg | 1,420 | AIプロバイダ連携、DB/ファイル永続化、ランダム/ゲームロジック、外部API/フィード、View多(51) |
 | 🔶 | support/sns | 1,419 | AIプロバイダ連携、外部API/フィード、View多(47) |
-| 🔶 | general/weather | 1,335 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(25) |
+| ✅ | general/weather | 1,335 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(25) |
 | ✅ | game/zeta | 1,242 | AIプロバイダ連携、DB/ファイル永続化、View多(79) |
-| 🔶 | game/seizon | 1,209 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部API/フィード |
+| ✅ | game/seizon | 1,209 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック、外部API/フィード |
 | 🔶 | support/earthquake | 999 | DB/ファイル永続化、画像描画(Pillow)、外部API/フィード、View多(23) |
 | 🔶 | support/quest | 962 | AIプロバイダ連携、ランダム/ゲームロジック、外部API/フィード、View多(30) |
 | 🔶 | vc/hub | 591 | 外部API/フィード、外部プロセス起動、音声/Opus/FFmpeg連携、View多(23) |
@@ -57,17 +57,17 @@
 | ✅ | general/market | 1,277 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | general/money_panel | 1,174 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | game/clan | 1,166 | DB/ファイル永続化、View多(28) |
-| 🔶 | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
+| ✅ | general/garden | 1,130 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | help/help | 1,116 | 、View多(37) |
 | 🔶 | support/person_analysis | 1,089 | DB/ファイル永続化、画像描画(Pillow) |
 | ✅ | general/omikuji | 995 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | support/ticket | 908 | 、View多(77) |
 | 🔶 | support/auth_panel | 895 | 、View多(49) |
 | ✅ | game/poker | 892 | DB/ファイル永続化、ランダム/ゲームロジック |
-| 🔶 | general/role_shop | 868 | DB/ファイル永続化、View多(35) |
+| ✅ | general/role_shop | 868 | DB/ファイル永続化、View多(35) |
 | 🔶 | general/entry | 823 | ランダム/ゲームロジック、View多(24) |
 | 🔶 | support/roles | 823 | 、View多(44) |
-| 🔶 | general/news | 796 | 外部API/フィード |
+| ✅ | general/news | 796 | 外部API/フィード |
 | ✅ | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
 | 🔶 | support/entry | 742 | 外部API/フィード |
 | ✅ | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -77,14 +77,14 @@
 | ✅ | game/gomoku | 538 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/wirecut | 529 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(23) |
 | ✅ | game/connect4 | 511 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| 🔶 | general/shortcuts | 501 | 、View多(50) |
+| ✅ | general/shortcuts | 501 | 、View多(50) |
 | ✅ | game/othello | 472 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/hanabi | 444 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | 🔶 | support/panel_v2 | 439 | 、View多(51) |
 | 🔶 | vc/saito | 426 | 音声/Opus/FFmpeg連携 |
 | ✅ | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/sudoku | 376 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| 🔶 | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
+| ✅ | general/meme | 368 | 画像描画(Pillow)、外部API/フィード |
 | ✅ | game/lottery | 364 | DB/ファイル永続化、ランダム/ゲームロジック、音声/Opus/FFmpeg連携 |
 | ✅ | game/minesweeper | 363 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | ✅ | game/ruins | 355 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -103,8 +103,8 @@
 | 🔶 | support/terminal | 208 | 外部プロセス起動 |
 | ✅ | general/story54 | 167 | 画像描画(Pillow) |
 | 🔶 | vc/match_image | 167 | 画像描画(Pillow)、外部API/フィード |
-| 🔶 | general/imakita | 151 | AIプロバイダ連携 |
-| 🔶 | general/shortcut_settings | 128 | AIプロバイダ連携 |
+| ✅ | general/imakita | 151 | AIプロバイダ連携 |
+| ✅ | general/shortcut_settings | 128 | AIプロバイダ連携 |
 | 🔶 | support/legacy | 127 | 音声/Opus/FFmpeg連携 |
 | ✅ | game/dice | 86 | AIプロバイダ連携、ランダム/ゲームロジック |
 | 🔶 | general/d1_test | 69 | 外部API/フィード、外部プロセス起動 |
@@ -130,7 +130,7 @@
 | 🔶 | game/nurupo_rta | 490 |  |
 | ✅ | game/cipher | 489 | ランダム/ゲームロジック、View多(20) |
 | ✅ | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
-| 🔶 | general/server_ranking | 472 |  |
+| ✅ | general/server_ranking | 472 |  |
 | ✅ | game/babanuki | 471 | ランダム/ゲームロジック |
 | 🔶 | general/wallet | 468 |  |
 | ✅ | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
@@ -139,11 +139,11 @@
 | 🔶 | support/panel | 447 | 、View多(33) |
 | 🔶 | support/usage_stats | 445 | DB/ファイル永続化 |
 | ✅ | game/shinkei | 444 | ランダム/ゲームロジック |
-| 🔶 | general/commentgacha | 431 | ランダム/ゲームロジック |
+| ✅ | general/commentgacha | 431 | ランダム/ゲームロジック |
 | ✅ | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
 | ✅ | game/codenames | 412 | ランダム/ゲームロジック |
-| 🔶 | general/bg_cutout | 397 | DB/ファイル永続化 |
+| ✅ | general/bg_cutout | 397 | DB/ファイル永続化 |
 | ✅ | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
 | ✅ | game/wordle | 390 | ランダム/ゲームロジック |
 | ✅ | game/liardice | 385 | ランダム/ゲームロジック |
@@ -162,11 +162,11 @@
 | ✅ | game/highlow | 300 | ランダム/ゲームロジック |
 | 🔶 | support/guild_settings | 293 | DB/ファイル永続化 |
 | ✅ | game/majority | 287 | ランダム/ゲームロジック |
-| 🔶 | general/fast_html | 283 | DB/ファイル永続化 |
+| ✅ | general/fast_html | 283 | DB/ファイル永続化 |
 | ✅ | game/ito | 277 | ランダム/ゲームロジック |
 | 🔶 | support/honeypot | 269 |  |
 | 🔶 | support/command_control | 266 |  |
-| 🔶 | general/quick | 259 |  |
+| ✅ | general/quick | 259 |  |
 | 🔶 | support/levelup | 256 |  |
 | 🔶 | support/status_updater | 253 |  |
 | ✅ | general/judgement | 249 | ランダム/ゲームロジック |
@@ -180,7 +180,7 @@
 | ✅ | game/twochoice | 190 | ランダム/ゲームロジック |
 | ✅ | game/guess | 189 | ランダム/ゲームロジック |
 | 🔶 | support/commentgacha | 187 |  |
-| 🔶 | general/translation | 181 |  |
+| ✅ | general/translation | 181 |  |
 | 🔶 | support/bot_control | 173 |  |
 | 🔶 | support/messages | 173 |  |
 | 🔶 | vc/voice_recv_patch | 169 |  |
@@ -196,8 +196,8 @@
 | 🔶 | general/optout_ui | 111 |  |
 | 🔶 | support/voice_trigger | 105 |  |
 | 🔶 | support/autoreact | 103 |  |
-| 🔶 | general/whisper | 90 |  |
-| 🔶 | general/translation_settings | 86 |  |
+| ✅ | general/whisper | 90 |  |
+| ✅ | general/translation_settings | 86 |  |
 | 🔶 | general/optout | 83 |  |
 | 🔶 | support/emojis | 78 | ランダム/ゲームロジック |
 | 🔶 | general/attachment_wait | 73 |  |
