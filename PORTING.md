@@ -52,7 +52,7 @@
 | 🔶 | general/items | 1,495 | DB/ファイル永続化、ランダム/ゲームロジック、View多(22) |
 | 🔶 | general/workshop | 1,467 | DB/ファイル永続化、ランダム/ゲームロジック、View多(28) |
 | 🔶 | support/server_analytics | 1,346 | DB/ファイル永続化、画像描画(Pillow) |
-| 🔶 | game/uno | 1,339 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
+| ✅ | game/uno | 1,339 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | 🔶 | game/shogi | 1,301 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | general/market | 1,277 | DB/ファイル永続化、画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | general/money_panel | 1,174 | DB/ファイル永続化、ランダム/ゲームロジック |
@@ -68,7 +68,7 @@
 | 🔶 | general/entry | 823 | ランダム/ゲームロジック、View多(24) |
 | 🔶 | support/roles | 823 | 、View多(44) |
 | 🔶 | general/news | 796 | 外部API/フィード |
-| 🔶 | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
+| ✅ | game/koikoi | 765 | ランダム/ゲームロジック、View多(23) |
 | 🔶 | support/entry | 742 | 外部API/フィード |
 | 🔶 | game/chess | 732 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | game/gacha | 718 | DB/ファイル永続化、ランダム/ゲームロジック |
@@ -79,7 +79,7 @@
 | ✅ | game/connect4 | 511 | 画像描画(Pillow)、ランダム/ゲームロジック |
 | 🔶 | general/shortcuts | 501 | 、View多(50) |
 | ✅ | game/othello | 472 | 画像描画(Pillow)、ランダム/ゲームロジック |
-| 🔶 | game/hanabi | 444 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
+| ✅ | game/hanabi | 444 | 画像描画(Pillow)、ランダム/ゲームロジック、View多(26) |
 | 🔶 | support/panel_v2 | 439 | 、View多(51) |
 | 🔶 | vc/saito | 426 | 音声/Opus/FFmpeg連携 |
 | ✅ | general/gauge | 402 | 画像描画(Pillow)、ランダム/ゲームロジック |
@@ -116,7 +116,7 @@
 | 状態 | 機能 | 行数 | 主な難所 |
 |---|---|---:|---|
 | 🔶 | general/action_registry | 685 |  |
-| 🔶 | game/daifugo | 638 | ランダム/ゲームロジック |
+| ✅ | game/daifugo | 638 | ランダム/ゲームロジック |
 | 🔶 | game/nyokki | 638 | ランダム/ゲームロジック |
 | 🔶 | support/worldbox | 632 | DB/ファイル永続化 |
 | 🔶 | support/storage | 608 | DB/ファイル永続化 |
@@ -129,11 +129,11 @@
 | 🔶 | game/hoshi | 495 | ランダム/ゲームロジック、View多(21) |
 | 🔶 | game/nurupo_rta | 490 |  |
 | 🔶 | game/cipher | 489 | ランダム/ゲームロジック、View多(20) |
-| 🔶 | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
+| ✅ | game/mendou | 482 | ランダム/ゲームロジック、View多(25) |
 | 🔶 | general/server_ranking | 472 |  |
-| 🔶 | game/babanuki | 471 | ランダム/ゲームロジック |
+| ✅ | game/babanuki | 471 | ランダム/ゲームロジック |
 | 🔶 | general/wallet | 468 |  |
-| 🔶 | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
+| ✅ | game/doubt | 449 | ランダム/ゲームロジック、View多(21) |
 | ✅ | game/janken | 448 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/shiritori | 447 | ランダム/ゲームロジック |
 | 🔶 | support/panel | 447 | 、View多(33) |
@@ -142,11 +142,11 @@
 | 🔶 | general/commentgacha | 431 | ランダム/ゲームロジック |
 | 🔶 | game/giveaway | 425 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/yotsuba | 417 | ランダム/ゲームロジック、View多(20) |
-| 🔶 | game/codenames | 412 | ランダム/ゲームロジック |
+| ✅ | game/codenames | 412 | ランダム/ゲームロジック |
 | 🔶 | general/bg_cutout | 397 | DB/ファイル永続化 |
 | 🔶 | game/mining | 395 | DB/ファイル永続化、ランダム/ゲームロジック |
 | 🔶 | game/wordle | 390 | ランダム/ゲームロジック |
-| 🔶 | game/liardice | 385 | ランダム/ゲームロジック |
+| ✅ | game/liardice | 385 | ランダム/ゲームロジック |
 | 🔶 | game/onenight | 382 | ランダム/ゲームロジック |
 | 🔶 | support/localization | 381 |  |
 | 🔶 | game/liequiz | 376 | ランダム/ゲームロジック |
