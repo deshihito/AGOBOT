@@ -11,14 +11,17 @@
 //!   レコード（原本 lib/dashboard.ts）
 //! - weblib: 原本 web/lib/ の純粋ロジック移植（site / games-catalog /
 //!   hoyo-random / catalog / bgcut / dashboard-core の整数境界）
+//! - pages: ページ本体のサーバー描画（トップ・ゲーム・ダッシュボード・
+//!   ランキング・ステータス・規約類など主要ページ）
 //!
-//! ページ本体・残りの API・クライアント WASM は後続バッチで足す。
+//! クライアント WASM は後続バッチで足す。
 
 pub mod api;
 pub mod auth;
 pub mod config;
 pub mod dashboard;
 pub mod db;
+pub mod pages;
 pub mod rooms;
 pub mod weblib;
 
@@ -60,6 +63,7 @@ pub fn app(config: Config) -> Router {
     });
     let static_dir = state.config.static_dir.clone();
     Router::new()
+        .merge(pages::pages_router())
         .nest("/api", api::api_router())
         .fallback_service(
             ServeDir::new(static_dir).not_found_service(service_fn(|_req| async {
