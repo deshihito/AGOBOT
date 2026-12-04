@@ -71,3 +71,4 @@
 - balku API 11本: ✅ 実装済み（エンジン・CPU方策も全量移植）
 - online API 11本: ✅ 基盤実装済み。ゲームモジュールは全26本 ✅（残り24本も移植完了、404解消）
 - dashboard API 5本・auth 5本・build-status: ✅
+- worldbox API 41本: ✅ ルート実装済み（lib/worldbox のサーバー側ロジックも移植）。ただし casino/racing/tournament のゲーム進行・精算、roles の revive/skill、vitals の damage 系は未実装で 409 を返す箇所あり
