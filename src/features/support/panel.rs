@@ -253,6 +253,41 @@ async fn dispatch(
         return Ok(());
     }
 
+    // ログ設定画面（バッチ BI、元: logs.py の show_*_settings）。
+    match selected {
+        "vc_log" => {
+            return super::logs::open_settings(
+                ctx,
+                data,
+                interaction,
+                crate::logic::support::common::VC_LOG_SECTION,
+            )
+            .await;
+        }
+        "message_log" => {
+            return super::logs::open_settings(
+                ctx,
+                data,
+                interaction,
+                crate::logic::support::common::MESSAGE_LOG_SECTION,
+            )
+            .await;
+        }
+        "moderation_log" => {
+            return super::logs::open_settings(
+                ctx,
+                data,
+                interaction,
+                crate::logic::support::common::MODERATION_LOG_SECTION,
+            )
+            .await;
+        }
+        "commentgacha" => {
+            return super::commentgacha::open_settings(ctx, data, interaction).await;
+        }
+        _ => {}
+    }
+
     // preset 入口（汎用 assist_ 分岐より前に処理する）。
     if let Some((key, _preset, notice)) = assist_preset(selected) {
         return settings::open_feature(

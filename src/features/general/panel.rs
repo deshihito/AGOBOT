@@ -21,8 +21,9 @@ use serenity::{
 
 use super::econ::{disable_components, now_secs, wait_owner_action};
 use super::{
-    ai, bg_cutout, circulation, exp, fast_html, garden, items, market, meme, miq, money_panel,
-    omikuji, pay, role_shop, seizon, server_ranking, shortcuts, translation, weather, workshop,
+    ai, ai_ui, bg_cutout, circulation, exp, fast_html, garden, items, market, meme, miq,
+    money_panel, omikuji, optout, pay, role_shop, seizon, server_ranking, shortcuts, translation,
+    weather, workshop,
 };
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::game::party::{modal_field, prompt_modal};
@@ -447,6 +448,43 @@ async fn dispatch(
             .await?;
         return Ok(());
     }
+    // ---- 日報トグルとランキング（バッチ BI、元: entry.py） ----
+    if value == "daily_report" {
+        let enabled = crate::features::support::runtime::toggle_daily_report(data, owner);
+        respond_ephemeral(http, interaction, daily_report_message(enabled)).await?;
+        return Ok(());
+    }
+    if value == "coin_leaderboard" {
+        let embed = coin_leaderboard_embed(http, data).await;
+        interaction
+            .create_response(
+                http,
+                CreateInteractionResponse::Message(
+                    CreateInteractionResponseMessage::new()
+                        .embed(embed)
+                        .ephemeral(true),
+                ),
+            )
+            .await?;
+        return Ok(());
+    }
+    if value == "asset_leaderboard" {
+        let embed = asset_leaderboard_embed(http, data).await;
+        interaction
+            .create_response(
+                http,
+                CreateInteractionResponse::Message(
+                    CreateInteractionResponseMessage::new()
+                        .embed(embed)
+                        .ephemeral(true),
+                ),
+            )
+            .await?;
+        return Ok(());
+    }
+    if value == "rankings" {
+        return open_rankings(ctx, data, interaction, owner).await;
+    }
     // ---- 逮捕中ブロック（マネー系実行アクション） ----
     if is_money_prison_blocked(value) {
         if let Some(block) = prison_block(data, owner) {
@@ -729,6 +767,16 @@ async fn dispatch(
         "translation_settings" => {
             translation::open_panel(ctx, data, interaction, owner).await?;
         }
+        // ---- バッチ BI で接続（AI 既定・思考強度・オプトアウト） ----
+        "ai_default" => {
+            ai_ui::open_ai_default(ctx, data, interaction, owner).await?;
+        }
+        "reasoning_default" => {
+            ai_ui::open_reasoning(ctx, data, interaction, owner).await?;
+        }
+        "optout_settings" => {
+            optout::open_panel(ctx, data, interaction, owner).await?;
+        }
         "server_ranking" => {
             server_ranking::open_panel(ctx, data, interaction, owner).await?;
         }
@@ -745,6 +793,186 @@ async fn dispatch(
                 respond_ephemeral(http, interaction, UNAVAILABLE).await?;
             }
         }
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------------
+// 日報・ランキング（バッチ BI、元: entry.py の daily_report /
+// coin_leaderboard / asset_leaderboard / rankings 分岐）
+// ---------------------------------------------------------------------
+
+/// 日報トグルの結果文（money パネル側のボタンと共用）。
+pub fn daily_report_message(enabled: bool) -> &'static str {
+    if enabled {
+        "📬 日報DMを **ON** にしました。毎晩、その日の経済サマリをDMで送ります。止めるときはもう一度押してください。"
+    } else {
+        "📬 日報DMを **OFF** にしました。"
+    }
+}
+
+/// ランキング表示名の解決（キャッシュ → API → 末尾4桁表記）。
+async fn ranking_display_name(http: &serenity::Context, user_id: u64) -> String {
+    let id = serenity::UserId::new(user_id);
+    if let Some(user) = http.cache.user(id) {
+        return user.name.clone();
+    }
+    if let Ok(user) = id.to_user(http).await {
+        return user.name;
+    }
+    crate::logic::general::user_names::fallback_name(&user_id.to_string())
+}
+
+/// コイン保有ランキング（元: _coin_leaderboard）。
+/// Python 版は PNG 画像を返すが、Rust 版はテキスト Embed で代替する
+/// （他ランキングと同じ扱い）。
+pub async fn coin_leaderboard_embed(http: &serenity::Context, data: &Data) -> CreateEmbed {
+    let mut entries = data.wallet.all_balances();
+    entries.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    entries.truncate(10);
+    let mut lines = Vec::new();
+    for (index, (user_id, balance)) in entries.iter().enumerate() {
+        let name = ranking_display_name(http, *user_id).await;
+        lines.push(format!(
+            "{}. {} — {} コイン",
+            index + 1,
+            name,
+            crate::logic::general::wallet::fmt_thousands(*balance)
+        ));
+    }
+    let body = if lines.is_empty() {
+        "まだランキングに載っている人がいません。".to_string()
+    } else {
+        lines.join("\n")
+    };
+    CreateEmbed::new()
+        .title("コイン保有ランキング（TOP 10）")
+        .description(body)
+        .color(0xf1c40f)
+}
+
+/// 総合資産ランキング（元: _asset_leaderboard、テキスト版で代替）。
+pub async fn asset_leaderboard_embed(http: &serenity::Context, data: &Data) -> CreateEmbed {
+    let balances: std::collections::BTreeMap<String, i64> = data
+        .wallet
+        .all_balances()
+        .into_iter()
+        .map(|(id, balance)| (id.to_string(), balance))
+        .collect();
+    let (tokens, rate) = {
+        let market = data.market.lock().unwrap();
+        (market.state.balances.clone(), market.rate())
+    };
+    let rows = crate::logic::general::wallet::compute_asset_ranking(&balances, &tokens, rate, 10);
+    let mut lines = Vec::new();
+    for (index, row) in rows.iter().enumerate() {
+        let user_id: u64 = row.user_id.parse().unwrap_or(0);
+        let name = ranking_display_name(http, user_id).await;
+        lines.push(format!(
+            "{}. {} — {} コイン相当\n　（残高 {} / トークン評価 {}）",
+            index + 1,
+            name,
+            crate::logic::general::wallet::fmt_thousands(row.total),
+            crate::logic::general::wallet::fmt_thousands(row.balance),
+            crate::logic::general::wallet::fmt_thousands(row.token_value),
+        ));
+    }
+    let body = if lines.is_empty() {
+        "まだランキングに載っている人がいません。".to_string()
+    } else {
+        lines.join("\n")
+    };
+    CreateEmbed::new()
+        .title("総合資産ランキング（TOP 10）")
+        .description(body)
+        .color(0x9b59b6)
+}
+
+/// ランキング統合画面（元: RankingsView）。
+/// Python 版の生存確認ボタン値 "fujo_status_ranking" は fujo 側に無い
+/// アクション名だったため、実在する "fujo_ranking" を使う。
+async fn open_rankings(
+    ctx: &Context<'_>,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    owner: u64,
+) -> Result<(), Error> {
+    let http = ctx.serenity_context();
+    let buttons: [(&str, &str, ButtonStyle); 8] = [
+        (
+            "コイン保有ランキング",
+            "coin_leaderboard",
+            ButtonStyle::Primary,
+        ),
+        (
+            "総合資産ランキング",
+            "asset_leaderboard",
+            ButtonStyle::Primary,
+        ),
+        (
+            "boardNotify RTAランキング",
+            "rta_board",
+            ButtonStyle::Secondary,
+        ),
+        (
+            "即抜けRTAランキング",
+            "sokunuke_board",
+            ButtonStyle::Secondary,
+        ),
+        (
+            "ぬるぽRTAランキング",
+            "nurupo_board",
+            ButtonStyle::Secondary,
+        ),
+        ("生存確認ランキング", "fujo_ranking", ButtonStyle::Secondary),
+        ("EXPランキング", "exp_ranking", ButtonStyle::Secondary),
+        (
+            "サーバー対抗ランキング",
+            "server_ranking",
+            ButtonStyle::Secondary,
+        ),
+    ];
+    let rows: Vec<CreateActionRow> = buttons
+        .chunks(4)
+        .map(|chunk| {
+            CreateActionRow::Buttons(
+                chunk
+                    .iter()
+                    .map(|(label, value, style)| {
+                        CreateButton::new(format!("general:rankings:{value}"))
+                            .label(*label)
+                            .style(*style)
+                    })
+                    .collect(),
+            )
+        })
+        .collect();
+    let Some(message) = respond_panel(
+        http,
+        interaction,
+        CreateEmbed::new()
+            .title("ランキング")
+            .description("見たいランキングを選んでください。")
+            .color(0xFFFFFF),
+        rows,
+        true,
+    )
+    .await
+    else {
+        return Ok(());
+    };
+    let shard = http.shard.clone();
+    loop {
+        let Some(action) =
+            wait_owner_action(http, &shard, &message, owner, Duration::from_secs(300)).await
+        else {
+            break;
+        };
+        let Some(value) = action.data.custom_id.strip_prefix("general:rankings:") else {
+            continue;
+        };
+        let value = value.to_string();
+        Box::pin(dispatch(ctx, data, &action, &value)).await?;
     }
     Ok(())
 }

@@ -82,6 +82,33 @@ impl AiFeature {
         preferences::get_preference(&map, user_id as i64)
     }
 
+    /// 既定モデルの保存（ai_preferences.set_model、バッチ BI で ai_ui から）。
+    pub fn save_model(&self, user_id: u64, model: &str) {
+        if let Ok(mut prefs) = self.prefs.lock() {
+            let _ = prefs.model.set(
+                &user_id.to_string(),
+                crate::logic::support::common::Json::Str(model.to_string()),
+            );
+        }
+    }
+
+    /// 思考強度の保存（ai_preferences.set_reasoning_effort、バッチ BI）。
+    pub fn save_reasoning_effort(&self, user_id: u64, effort: &str) {
+        if let Ok(mut prefs) = self.prefs.lock() {
+            let _ = prefs.reasoning.set(
+                &user_id.to_string(),
+                crate::logic::support::common::Json::Str(effort.to_string()),
+            );
+        }
+    }
+
+    /// 思考強度の削除（ai_preferences の reasoning 側 delete、バッチ BI）。
+    pub fn clear_reasoning_effort(&self, user_id: u64) {
+        if let Ok(mut prefs) = self.prefs.lock() {
+            let _ = prefs.reasoning.delete(&user_id.to_string());
+        }
+    }
+
     /// コマンドクールダウン（1回/5秒/ユーザー）。残り秒を返す。
     pub fn cooldown_remaining(&self, user_id: u64) -> Option<f64> {
         let mut cooldowns = self.cooldowns.lock().ok()?;

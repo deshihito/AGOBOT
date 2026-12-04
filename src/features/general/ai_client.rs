@@ -161,6 +161,33 @@ impl AiClients {
         self.transport.request(req).await
     }
 
+    /// APINEX の無料モデル目録（元: ai._fetch_apinex_models、バッチ BI）。
+    /// キーが無ければ空。失敗時も空（Python 版と同じく握りつぶす）。
+    pub async fn fetch_apinex_models(&self) -> Vec<Json> {
+        let primary = ai::env_or(&real_env, "AI_APINEX_API_KEY");
+        let key = if !primary.trim().is_empty() {
+            primary
+        } else {
+            ai::env_or(&real_env, "APINEX_API_KEY")
+        };
+        if key.trim().is_empty() {
+            return Vec::new();
+        }
+        let req = HttpRequest::get("https://api.apinex.bond/v1/models")
+            .with_header("Authorization", format!("Bearer {key}"))
+            .timeout(Duration::from_secs(10));
+        let Ok(response) = self.transport.request(req).await else {
+            return Vec::new();
+        };
+        if response.status != 200 {
+            return Vec::new();
+        }
+        let Some(data) = response.json() else {
+            return Vec::new();
+        };
+        provider_router::filter_apinex_free_models(&from_serde(&data))
+    }
+
     /// バイト列のダウンロード（添付ファイル用）。
     pub async fn download_bytes(&self, url: &str) -> Result<Vec<u8>, AiFailure> {
         let req = HttpRequest::get(url).timeout(Duration::from_secs(30));

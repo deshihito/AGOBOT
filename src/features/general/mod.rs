@@ -4,9 +4,11 @@
 #[allow(unreachable_code)]
 pub mod ai;
 pub mod ai_client;
+pub mod ai_ui;
 pub mod bg_cutout;
 pub mod circulation;
 pub mod commentgacha;
+pub mod d1_test;
 pub mod econ;
 pub mod exp;
 pub mod fast_html;
@@ -17,6 +19,7 @@ pub mod gauge;
 pub mod ggrks;
 pub mod imakita;
 pub mod items;
+pub mod judge_comment;
 pub mod judgement;
 pub mod lottery;
 pub mod market;
@@ -27,6 +30,7 @@ pub mod money_panel;
 pub mod mood;
 pub mod news;
 pub mod omikuji;
+pub mod optout;
 pub mod panel;
 pub mod pay;
 pub mod quick;
@@ -69,5 +73,6 @@ pub fn commands() -> Vec<poise::Command<Data, Error>> {
         quick::quick(),
         whisper::whisper(),
         meme::meme_context(),
+        d1_test::d1ping(),
     ]
 }

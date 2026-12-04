@@ -707,6 +707,33 @@ pub async fn drive_panel(
                 }
                 refresh_panel(http, data, &message, owner, &category).await;
             }
+            // ---- ランキング・日報（バッチ BI で general パネルと共用） ----
+            "coin_leaderboard" => {
+                let embed = super::panel::coin_leaderboard_embed(http, data).await;
+                interaction
+                    .create_response(
+                        http,
+                        CreateInteractionResponse::Message(
+                            CreateInteractionResponseMessage::new()
+                                .embed(embed)
+                                .ephemeral(true),
+                        ),
+                    )
+                    .await?;
+            }
+            "daily_report" => {
+                let enabled = crate::features::support::runtime::toggle_daily_report(data, owner);
+                interaction
+                    .create_response(
+                        http,
+                        CreateInteractionResponse::Message(
+                            CreateInteractionResponseMessage::new()
+                                .content(super::panel::daily_report_message(enabled))
+                                .ephemeral(true),
+                        ),
+                    )
+                    .await?;
+            }
             // ---- モーダル／セレクト系の dispatch ----
             "item_sell" => {
                 items::run_sell_modal(ctx, data, &interaction).await?;
