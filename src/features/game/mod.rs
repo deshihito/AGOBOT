@@ -5,11 +5,18 @@
 //! 起動する。AGOBOT ではハブ未配線のため、各ゲームのスラッシュコマンド
 //! から同じ進行を起動する形にしている（ハブ配線時に差し替える）。
 
+pub mod board;
+pub mod connect4;
+pub mod game2048;
+pub mod gomoku;
 pub mod guess;
 pub mod highlow;
 pub mod janken;
 pub mod lobby;
+pub mod minesweeper;
+pub mod othello;
 pub mod shinkei;
+pub mod sudoku;
 pub mod twochoice;
 pub mod wallet;
 
@@ -26,6 +33,12 @@ pub fn commands() -> Vec<poise::Command<Data, Error>> {
         twochoice::twochoice(),
         guess::guess(),
         shinkei::shinkei(),
+        gomoku::gomoku(),
+        connect4::connect4(),
+        othello::othello(),
+        minesweeper::minesweeper(),
+        sudoku::sudoku(),
+        game2048::game2048(),
     ]
 }
 
