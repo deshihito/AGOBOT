@@ -822,17 +822,94 @@ async fn handle_hub_interaction(
             }
         }
         "panel:game:rating" => {
-            // 人狼のレーティング画面は jinrou 本体の配線待ち。
-            respond_ephemeral(
-                http,
-                interaction,
-                "レーティング画面は人狼の配線後に有効になります。",
-            )
-            .await?;
+            if let PanelState::Detail { game_id, .. } = state {
+                if game_id == "jinrou" {
+                    // 人狼のレーティング画面（バッチ AT で配線）。
+                    let name = interaction
+                        .user
+                        .global_name
+                        .clone()
+                        .unwrap_or_else(|| interaction.user.name.clone());
+                    let embed =
+                        super::jinrou::rating_embed(ctx.data(), interaction.user.id.get(), &name);
+                    send_new_embed(http, interaction, embed).await?;
+                } else {
+                    respond_ephemeral(
+                        http,
+                        interaction,
+                        "レーティング画面は人狼の配線後に有効になります。",
+                    )
+                    .await?;
+                }
+            }
         }
         "panel:game:end" => {
-            // 強制終了（force_end）は対象ゲーム側の配線待ち。
-            respond_ephemeral(http, interaction, "終了できませんでした。").await?;
+            let is_jinrou =
+                matches!(state, PanelState::Detail { game_id, .. } if game_id == "jinrou");
+            if is_jinrou {
+                // 人狼の投了・強制終了（バッチ AT で配線）。実際の終了処理は
+                // 対局ループが end_request を検知して行う。
+                let has_admin = interaction
+                    .member
+                    .as_ref()
+                    .and_then(|m| m.permissions)
+                    .is_some_and(|p| {
+                        p.contains(serenity::Permissions::ADMINISTRATOR)
+                            || p.contains(serenity::Permissions::MANAGE_GUILD)
+                    });
+                match super::jinrou::force_end(
+                    ctx.data(),
+                    interaction.channel_id.get(),
+                    interaction.user.id.get(),
+                    has_admin,
+                ) {
+                    super::jinrou::ForceEnd::NotRunning => {
+                        respond_ephemeral(
+                            http,
+                            interaction,
+                            "このチャンネルで実行中のゲームはありません。",
+                        )
+                        .await?;
+                    }
+                    super::jinrou::ForceEnd::NotAllowed => {
+                        respond_ephemeral(
+                            http,
+                            interaction,
+                            "人狼を終了できるのは参加者・ホスト・管理者だけです。",
+                        )
+                        .await?;
+                    }
+                    super::jinrou::ForceEnd::Accepted {
+                        surrender_winner_is_wolf,
+                    } => {
+                        let (surrender, wolf_wins) = match surrender_winner_is_wolf {
+                            Some(wolf) => (true, wolf),
+                            None => (false, false),
+                        };
+                        let name = interaction
+                            .user
+                            .global_name
+                            .clone()
+                            .unwrap_or_else(|| interaction.user.name.clone());
+                        let text = if surrender {
+                            if wolf_wins {
+                                format!("🏳️ {name} が投了しました。人狼チームの勝利です！")
+                            } else {
+                                format!("🏳️ {name} が投了しました。村人チームの勝利です！")
+                            }
+                        } else {
+                            "🛑 ゲームが強制終了されました".to_string()
+                        };
+                        let _ = interaction.channel_id.say(http, text).await;
+                        interaction
+                            .create_response(http, serenity::CreateInteractionResponse::Acknowledge)
+                            .await?;
+                    }
+                }
+            } else {
+                // 強制終了（force_end）は対象ゲーム側の配線待ち。
+                respond_ephemeral(http, interaction, "終了できませんでした。").await?;
+            }
         }
         "panel:game:recruit" => {
             if let PanelState::Detail { game_id, options } = state {
@@ -892,6 +969,20 @@ async fn recruit(
         super::guess::start_from_hub(http, interaction, ctx.data()).await?;
         return Ok(HubFlow::Continue);
     }
+    // 人狼は設定パネルがボタンの ephemeral 応答になるため、ハブを閉じずに開く。
+    if game_id == "jinrou" {
+        return match super::jinrou::start_from_hub(
+            ctx,
+            hub_message,
+            interaction,
+            &options.jinrou_mode,
+        )
+        .await?
+        {
+            super::jinrou::HubStart::Started => Ok(HubFlow::Started),
+            super::jinrou::HubStart::Continue => Ok(HubFlow::Continue),
+        };
+    }
     if !is_wired(&game_id) {
         let name = guide(&game_id).map(|g| g.name).unwrap_or(&game_id);
         respond_ephemeral(http, interaction, &format!("{name} は現在利用できません。")).await?;
@@ -935,6 +1026,7 @@ fn is_wired(game_id: &str) -> bool {
             | "insider"
             | "ito"
             | "janken"
+            | "jinrou"
             | "justone"
             | "koikoi"
             | "liardice"

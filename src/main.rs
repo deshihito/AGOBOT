@@ -78,6 +78,9 @@ async fn event_handler(
                 let _ =
                     agobot::features::game::shiritori::handle_message(ctx, new_message, data).await;
                 let _ = agobot::features::game::flash::handle_message(ctx, new_message, data).await;
+                // 人狼の発言制限・議長の合図（バッチ AT）。
+                let _ =
+                    agobot::features::game::jinrou::handle_message(ctx, new_message, data).await;
             }
         }
         // サーバーアシストの永続 View 相当（custom_id で振り分け）
@@ -91,6 +94,10 @@ async fn event_handler(
                             ctx, data, component,
                         )
                         .await;
+                    } else if component.data.custom_id.starts_with("jinrou:") {
+                        // 人狼の永続ボタン（役職確認・フェーズヘルプ）。
+                        agobot::features::game::jinrou::handle_component(ctx, data, component)
+                            .await;
                     } else {
                         support::handle_component(ctx, data, component).await;
                     }
