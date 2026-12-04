@@ -3,6 +3,7 @@
 pub mod game;
 pub mod general;
 pub mod support;
+pub mod vc;
 
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::AtomicBool;
@@ -120,6 +121,8 @@ pub struct Data {
     pub ai: crate::features::general::ai::AiFeature,
     /// MIQ (引用画像) の実行時状態（元: core/general/miq/、バッチ AW）。
     pub miq: Mutex<crate::features::general::miq::MiqFeature>,
+    /// VC 配線（Songbird 実行部、バッチ AZ）。タスクと共有するため Arc。
+    pub vc: Arc<vc::VcState>,
 }
 
 impl Default for Data {
@@ -214,6 +217,7 @@ impl Data {
             )),
             ai: crate::features::general::ai::AiFeature::load_default(),
             miq: Mutex::new(crate::features::general::miq::MiqFeature::load_default()),
+            vc: Arc::new(vc::VcState::new()),
         }
     }
 

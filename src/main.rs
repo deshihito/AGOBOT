@@ -87,6 +87,8 @@ async fn event_handler(
                 // MIQ: 返信して `@BOT miq` での引用生成（バッチ AW）。
                 let _ =
                     agobot::features::general::miq::handle_message(ctx, new_message, data).await;
+                // TTS: 読み上げ対象チャンネルの発言を自動で読み上げる（バッチ AZ）。
+                agobot::features::vc::tts::handle_message(ctx, new_message, data).await;
             }
             // サーバーアシストのイベント実行部（バッチ BA）。Bot 投稿への
             // 判定は各機能側で行うため、上の Bot 除外ブロックの外で呼ぶ
@@ -121,6 +123,10 @@ async fn event_handler(
                 new,
             )
             .await;
+            // VC: 誰もいなくなったら自動退出する（バッチ AZ）。
+            if let Some(guild_id) = new.guild_id {
+                agobot::features::vc::voice::handle_voice_state_update(ctx, data, guild_id).await;
+            }
         }
         // サーバーアシストの永続 View 相当（custom_id で振り分け）
         serenity::FullEvent::InteractionCreate { interaction } => {
@@ -226,6 +232,7 @@ async fn main() -> Result<(), Error> {
                 commands.extend(agobot::features::general::commands());
                 commands.extend(agobot::features::game::commands());
                 commands.extend(agobot::features::support::commands());
+                commands.extend(agobot::features::vc::commands());
                 commands
             },
             // Python 版 config.PREFIX = "!"（プレフィックスコマンド用）
@@ -263,8 +270,14 @@ async fn main() -> Result<(), Error> {
         })
         .build();
 
+    // Songbird（音声実行部、バッチ AZ）。録音・文字起こしのため
+    // 受信音声を復号する設定で登録する。
+    use songbird::SerenityInit;
+    let songbird_config =
+        songbird::Config::default().decode_mode(songbird::driver::DecodeMode::Decode);
     let client = serenity::ClientBuilder::new(token, intents)
         .framework(framework)
+        .register_songbird_from_config(songbird_config)
         .await;
     client.unwrap().start().await?;
     Ok(())
