@@ -157,8 +157,10 @@ fn lock_for(path: &Path) -> Arc<Mutex<()>> {
 /// KvStore の生成オプション（Python 版 KVStore のキーワード引数）。
 #[derive(Clone, Default)]
 pub struct KvOptions {
-    /// 遠隔クライアント。None は「自前API 未設定」（Python 版で
-    /// config.db_api が無い場合）に相当する。
+    /// 遠隔クライアント。None なら既定の遠隔（env で BOT 自前 API が
+    /// 設定されていればそのバックエンド、未設定ならローカル専用）に
+    /// 倒れる。Python 版で client 未指定時に config.db_api を使う
+    /// ことに相当する。
     pub backend: Option<Arc<dyn KvBackend>>,
     /// ローカルファイルのパス。None なら環境変数 BOT_KV_FILE、
     /// それも無ければ DEFAULT_PATH（bot_kv.json）。
@@ -179,10 +181,27 @@ pub struct KvStore {
     local_versions: HashMap<String, u64>,
 }
 
+/// 既定の遠隔バックエンド（差し替え層）。env（BOT_API_BASE_URL /
+/// BOT_API_KEY）が設定されていれば BOT 自前 API の bot_kv テーブルを
+/// 使い、未設定なら None（ローカル専用）になる。Python 版で
+/// KVStore の client 既定値が config.db_api だったことに相当し、
+/// 初回に一度だけ解決して使い回す。
+fn default_backend() -> Option<Arc<dyn KvBackend>> {
+    static BACKEND: OnceLock<Option<Arc<dyn KvBackend>>> = OnceLock::new();
+    BACKEND
+        .get_or_init(|| {
+            crate::shared::bot_api::shared_client().map(|client| {
+                Arc::new(crate::shared::bot_api::BotApiKvBackend::new(client)) as Arc<dyn KvBackend>
+            })
+        })
+        .clone()
+}
+
 impl KvStore {
     /// Python 版の既定生成（クライアントは config.db_api、パスは
-    /// 環境変数 BOT_KV_FILE か bot_kv.json）。Rust 版では遠隔は
-    /// 未設定として作るため、実質ローカル専用になる。
+    /// 環境変数 BOT_KV_FILE か bot_kv.json）。遠隔は env が設定されて
+    /// いれば [`default_backend`] 経由で BOT 自前 API につながり、
+    /// 未設定ならローカル専用になる。
     pub fn new(namespace: &str) -> Self {
         Self::with_options(namespace, KvOptions::default())
     }
@@ -194,9 +213,12 @@ impl KvStore {
                 Ok(value) if !value.is_empty() => PathBuf::from(value),
                 _ => PathBuf::from(DEFAULT_PATH),
             });
+        // backend が明示されなければ既定の遠隔（env 次第）に倒す。
+        // 明示された backend（テストの MemoryBackend 等）はそのまま使う。
+        let backend = options.backend.or_else(default_backend);
         let mut store = KvStore {
             namespace: namespace.to_string(),
-            backend: options.backend,
+            backend,
             path,
             remote_only: options.remote_only,
             remote_disabled: false,
