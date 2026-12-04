@@ -8,31 +8,43 @@
 //!
 //! 構成:
 //! - `voice`: 接続の土台（参加/退出/状態）と /vc パネル・/voice グループ
-//! - `music`: /music（再生・キュー・パネル）
+//! - `music`: /music（再生・キュー・パネル、seek/playlist/history/autoplay）
 //! - `tts`: 読み上げ（開始/停止・1回読み上げ・設定、発言の自動読み上げ）
 //! - `rec`: 録音（開始/停止/状態/音程解析）
 //! - `transcription`: 文字起こし（Sarashina ASR）
-//! - `receive`: Songbird の受信音声を rec / transcription へ配る土台
-//! - `globalvc`: グローバルVC（未配線の入口のみ。下記 TODO）
+//! - `receive`: Songbird の受信音声を各機能へ配る土台
+//! - `live`: ライブ PCM 注入（受信音声の加工・中継の再生口）
+//! - `echo`: やまびこ（遅延再生）
+//! - `voicechanger`: ボイスチェンジャー（ピッチ変換）
+//! - `karaoke`: カラオケ採点（Sarashina ASR）
+//! - `radio`: 24/7 ラジオ（スーパーバイザー付き）
+//! - `trigger`: 音声トリガー（単語→音声再生）
+//! - `saito`: ランダム通話（サーバー間マッチング・中継）
+//! - `globalvc`: グローバルVC（ルーム制のサーバー間中継）
+//! - `auto_start`: セッション新規作成時の機能自動開始
 //!
 //! TODO（未配線・既知の差分）:
-//! - globalvc の音声中継そのもの（サーバー間ミックス/ジッタバッファ）は
-//!   未配線。入口は「利用できません」を返す（globalvc.rs 参照）。
-//! - voicechanger / karaoke / trigger / saito（ランダム通話）は未配線。
-//!   /voice の該当サブコマンドは「利用できません」を返す。
-//! - music の seek / speed / eq / spatial / playlist / files は未配線
-//!   （Songbird には ffmpeg フィルタ相当の実行部が無いため）。
+//! - music の speed / eq / spatial / files は未配線（Songbird には
+//!   ffmpeg フィルタ相当の実行部が無いため）。
 //! - セッションの再起動復旧（voice_restore / *_restore）は未配線。
 //! - パネルは Components V2 ではなく Embed＋ボタン/セレクトで送る
 //!   （AGOBOT の既定方針）。
 
+pub mod auto_start;
+pub mod echo;
 pub mod globalvc;
+pub mod karaoke;
+pub mod live;
 pub mod music;
+pub mod radio;
 pub mod rec;
 pub mod receive;
+pub mod saito;
 pub mod transcription;
+pub mod trigger;
 pub mod tts;
 pub mod voice;
+pub mod voicechanger;
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex};
@@ -57,6 +69,8 @@ pub struct VcState {
     pub session_text_channels: Mutex<HashMap<u64, u64>>,
     /// ギルドごとの音楽状態（元: VoiceCog.states）。
     pub music: Mutex<HashMap<u64, Arc<Mutex<music::MusicGuild>>>>,
+    /// 再生履歴（元: history.py の MusicHistoryStore。メモリ上のみ）。
+    pub music_history: Mutex<crate::logic::vc::music::MusicHistoryStore>,
     /// 読み上げの状態（元: TTSCog の settings / read_channels / queues）。
     pub tts: tts::TtsState,
     /// 録音セッション（元: RecordingCog.sessions）。
@@ -69,6 +83,28 @@ pub struct VcState {
     pub receive_registered: Mutex<HashSet<u64>>,
     /// Songbird の入力（YoutubeDl / HttpRequest）用 reqwest 0.11 クライアント。
     pub songbird_client: reqwest011::Client,
+    /// ライブ PCM フィード（ギルド, 機能キー）→ バッファ＋ハンドル。
+    pub live_feeds: Mutex<HashMap<(u64, String), live::LiveFeed>>,
+    /// 音声中継タップ（送信元ギルド → タップ群。saito / globalvc 用）。
+    pub relays: Mutex<HashMap<u64, Vec<Arc<live::RelayTap>>>>,
+    /// やまびこセッション（ギルドごと）。
+    pub echo: Mutex<HashMap<u64, Arc<echo::EchoSession>>>,
+    /// ボイスチェンジャーセッション（ギルドごと）。
+    pub changer: Mutex<HashMap<u64, Arc<voicechanger::ChangerSession>>>,
+    /// カラオケセッション（ギルドごと）。
+    pub karaoke: Mutex<HashMap<u64, Arc<karaoke::KaraokeSession>>>,
+    /// ラジオの実行状態（ギルドごと）。
+    pub radio: Mutex<HashMap<u64, radio::RadioGuild>>,
+    /// ラジオのスーパーバイザーを起動済みか。
+    pub radio_supervisor: Mutex<bool>,
+    /// 音声トリガーの保存（ディスク遅延ロード）。
+    pub triggers: trigger::TriggerStore,
+    /// ランダム通話のマッチング状態。
+    pub match_state: Mutex<saito::MatchState>,
+    /// グローバルVCの状態。
+    pub gvc: Mutex<globalvc::GvcState>,
+    /// 自動開始の自前開始控え（元: auto_start.note_self_started）。
+    pub auto_start_notes: Mutex<crate::logic::vc::auto_start::SelfStartedNotes>,
 }
 
 impl VcState {
@@ -78,12 +114,24 @@ impl VcState {
             sessions: Mutex::new(HashMap::new()),
             session_text_channels: Mutex::new(HashMap::new()),
             music: Mutex::new(HashMap::new()),
+            music_history: Mutex::new(crate::logic::vc::music::MusicHistoryStore::new(0.0)),
             tts: tts::TtsState::load(),
             rec: Mutex::new(HashMap::new()),
             transcription: Mutex::new(HashMap::new()),
             ssrc_users: Mutex::new(HashMap::new()),
             receive_registered: Mutex::new(HashSet::new()),
             songbird_client: reqwest011::Client::new(),
+            live_feeds: Mutex::new(HashMap::new()),
+            relays: Mutex::new(HashMap::new()),
+            echo: Mutex::new(HashMap::new()),
+            changer: Mutex::new(HashMap::new()),
+            karaoke: Mutex::new(HashMap::new()),
+            radio: Mutex::new(HashMap::new()),
+            radio_supervisor: Mutex::new(false),
+            triggers: trigger::TriggerStore::new(),
+            match_state: Mutex::new(saito::MatchState::new()),
+            gvc: Mutex::new(globalvc::GvcState::new()),
+            auto_start_notes: Mutex::new(crate::logic::vc::auto_start::SelfStartedNotes::new()),
         }
     }
 }
@@ -155,6 +203,7 @@ pub async fn acquire_connection(
 ) -> Result<(), String> {
     let state = &data.vc;
     let now = state.now();
+    let mut fresh = false;
     {
         let mut sessions = state.sessions.lock().unwrap();
         match sessions.get_mut(&guild_id) {
@@ -196,6 +245,7 @@ pub async fn acquire_connection(
                 }
             }
             None => {
+                fresh = true;
                 sessions.insert(
                     guild_id,
                     SessionState::new(
@@ -232,6 +282,20 @@ pub async fn acquire_connection(
             .map_err(|e| format!("ボイスチャンネルへ接続できませんでした: {e}"))?;
     }
     receive::ensure_receiver_registered(&data.vc, guild_id, &call).await;
+    if fresh {
+        // 新規セッションのときだけ自動開始を発動する
+        // （元: auto_start.on_fresh_session）。
+        auto_start::on_fresh_session(
+            ctx,
+            data,
+            guild_id,
+            channel_id,
+            user_id,
+            user_name,
+            text_channel_id,
+        )
+        .await;
+    }
     Ok(())
 }
 
@@ -264,6 +328,7 @@ pub async fn release_connection(
             .unwrap()
             .remove(&guild_id);
         state.ssrc_users.lock().unwrap().remove(&guild_id);
+        cleanup_guild_audio(state, guild_id);
         if let Some(manager) = songbird(ctx).await {
             let _ = manager.leave(GuildId::new(guild_id)).await;
         }
@@ -271,6 +336,38 @@ pub async fn release_connection(
         music::on_connection_released(data, guild_id);
     }
     outcome
+}
+
+/// 接続の全解放に伴う機能側セッションの後片付け
+/// （やまびこ/ボイチェン/カラオケ/ラジオ/ライブフィード）。
+pub fn cleanup_guild_audio(state: &Arc<VcState>, guild_id: u64) {
+    state.echo.lock().unwrap().remove(&guild_id);
+    state.changer.lock().unwrap().remove(&guild_id);
+    state.karaoke.lock().unwrap().remove(&guild_id);
+    state.relays.lock().unwrap().remove(&guild_id);
+    {
+        let mut radios = state.radio.lock().unwrap();
+        if let Some(entry) = radios.get_mut(&guild_id) {
+            entry.logic.desired = false;
+            entry
+                .alive
+                .store(false, std::sync::atomic::Ordering::SeqCst);
+            if let Some(handle) = entry.handle.take() {
+                let _ = handle.stop();
+            }
+        }
+    }
+    let feed_keys: Vec<String> = state
+        .live_feeds
+        .lock()
+        .unwrap()
+        .keys()
+        .filter(|(gid, _)| *gid == guild_id)
+        .map(|(_, key)| key.clone())
+        .collect();
+    for key in feed_keys {
+        live::stop_feed(state, guild_id, &key);
+    }
 }
 
 /// VC カテゴリの poise コマンド一覧（main.rs の登録用）。

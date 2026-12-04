@@ -88,7 +88,7 @@ pub fn wav_16k_mono(pcm16: &[u8]) -> Vec<u8> {
 
 /// Sarashina ASR へ multipart で送る（元: sarashina.transcribe_audio）。
 /// 戻り値: Ok(Some(text)) / Ok(None)=結果なし / Err(status) は HTTP エラー。
-async fn transcribe_audio(wav: &[u8]) -> Result<Option<String>, u16> {
+pub(crate) async fn transcribe_audio(wav: &[u8]) -> Result<Option<String>, u16> {
     let env = |key: &str| std::env::var(key).ok();
     let keys = sarashina::api_keys(&env);
     let Some(key) = keys.first() else {
@@ -145,7 +145,7 @@ async fn transcribe_audio(wav: &[u8]) -> Result<Option<String>, u16> {
 
 /// ワーカー: 発話の区切りを拾って ASR へ送り、Webhook へ投稿する
 /// （元: sink.py の _run_transcription と session.py の _build_sender）。
-async fn worker(
+pub(crate) async fn worker(
     ctx: serenity::Context,
     state: Arc<super::VcState>,
     guild_id: u64,
@@ -232,7 +232,7 @@ async fn worker(
 
 /// 対象チャンネルの Webhook「STT-Transcriber」を取得/作成する
 /// （元: _get_or_create_webhook）。
-async fn get_or_create_webhook(
+pub(crate) async fn get_or_create_webhook(
     ctx: &serenity::Context,
     channel_id: ChannelId,
 ) -> Result<Webhook, Error> {
