@@ -18,6 +18,15 @@
 //!   終了処理へ進む（原本は集計まで進むことがある）。
 //! - 実況ログの順序は原本に合わせたが、夜の役職ログは参加順で安定させる
 //!   （原本は dict の挿入順＝クリック順）。
+//! - グローバル対局（バッチ BY）: 単一の共有セッションを
+//!   Data.jinrou_global に保持し、送信は参加全チャンネルへ配信する
+//!   （元: GlobalChannelProxy）。パネルは全チャンネルにコピーを置き、
+//!   操作は全コピーから集める。発言中継は mod.rs の Webhook 中継。
+//!   原本との差分: 再戦ボタンは発信チャンネルのコピーでのみ待つ
+//!   （原本は全コピーの View が同じコールバックを受ける）。
+//! - スナップショット復旧（バッチ BY）: フェーズ境界で snapshot.rs が
+//!   game_restore へ保存し、起動時に restore_session が再開パネルを
+//!   送って resume_loop を回す（元: gameloop.restore_jinrou_sessions）。
 
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::Ordering;
@@ -38,8 +47,10 @@ use crate::logic::game::jinrou as logic;
 
 use super::ai_fill;
 use super::autoplay;
+use super::snapshot;
 use super::{
-    record_team_result, record_team_result_ai, send_dm, JinrouSession, ReviewEntry, GAME_ID,
+    jinrou_deps, record_team_result, record_team_result_ai, send_dm, JinrouDeps, JinrouSession,
+    ReviewEntry, GAME_ID,
 };
 use crate::features::game::board;
 use crate::features::game::party;
@@ -50,10 +61,12 @@ use crate::logic::game::jinrou::night as night_consts;
 // ---------------------------------------------------------------------------
 
 /// 進行一式の共有参照。
+/// Data 本体でなく JinrouDeps（Arc の束）を持つので、復旧タスクが
+/// 所有権を持って組み立てられる（from_parts）。
 pub struct Run<'a> {
     http: &'a serenity::Context,
     shard: serenity::ShardMessenger,
-    data: &'a Data,
+    deps: JinrouDeps,
     channel_id: serenity::ChannelId,
     guild_id: u64,
     session: Arc<JinrouSession>,
@@ -62,11 +75,28 @@ pub struct Run<'a> {
 
 impl<'a> Run<'a> {
     fn new(ctx: Context<'a>, session: Arc<JinrouSession>, guild_id: u64) -> Self {
+        Self::from_parts(
+            ctx.serenity_context(),
+            jinrou_deps(ctx.data()),
+            ctx.channel_id(),
+            guild_id,
+            session,
+        )
+    }
+
+    /// poise の Context を介さず組み立てる（復旧タスク用）。
+    pub fn from_parts(
+        http: &'a serenity::Context,
+        deps: JinrouDeps,
+        channel_id: serenity::ChannelId,
+        guild_id: u64,
+        session: Arc<JinrouSession>,
+    ) -> Self {
         Self {
-            http: ctx.serenity_context(),
-            shard: ctx.serenity_context().shard.clone(),
-            data: ctx.data(),
-            channel_id: ctx.channel_id(),
+            http,
+            shard: http.shard.clone(),
+            deps,
+            channel_id,
             guild_id,
             session,
             rng: Mutex::new(
@@ -84,11 +114,63 @@ impl<'a> Run<'a> {
         self.session.name_of(user_id)
     }
 
+    /// 配信先チャンネル（元: GlobalChannelProxy。グローバル対局では
+    /// 参加全チャンネル、ローカル対局では発信チャンネルのみ）。
+    fn broadcast_channels(&self) -> Vec<serenity::ChannelId> {
+        if self.session.with_game(|g| g.is_global) {
+            let channels = self.session.channels.lock().unwrap().clone();
+            if !channels.is_empty() {
+                return channels
+                    .iter()
+                    .map(|&c| serenity::ChannelId::new(c))
+                    .collect();
+            }
+        }
+        vec![self.channel_id]
+    }
+
+    /// 全配信先へ送り、発信チャンネルの Message を返す
+    /// （元: GlobalChannelProxy.send。発信以外への失敗は無視する）。
+    async fn send_builder(&self, builder: CreateMessage) -> Result<Message, Error> {
+        let channels = self.broadcast_channels();
+        let mut origin = None;
+        for (index, channel) in channels.iter().enumerate() {
+            match channel.send_message(self.http, builder.clone()).await {
+                Ok(message) => {
+                    if index == 0 {
+                        origin = Some(message);
+                    }
+                }
+                Err(error) => {
+                    if index == 0 {
+                        return Err(error.into());
+                    }
+                }
+            }
+        }
+        Ok(origin.expect("発信チャンネルへの送信結果"))
+    }
+
+    /// 全配信先へ送り、成功したコピーを全部返す（パネル用）。
+    async fn send_builder_multi(&self, builder: CreateMessage) -> Result<Vec<Message>, Error> {
+        let channels = self.broadcast_channels();
+        let mut out = Vec::new();
+        for (index, channel) in channels.iter().enumerate() {
+            match channel.send_message(self.http, builder.clone()).await {
+                Ok(message) => out.push(message),
+                Err(error) => {
+                    if index == 0 {
+                        return Err(error.into());
+                    }
+                }
+            }
+        }
+        Ok(out)
+    }
+
     async fn send(&self, content: &str) -> Result<Message, Error> {
-        Ok(self
-            .channel_id
-            .send_message(self.http, CreateMessage::new().content(content))
-            .await?)
+        self.send_builder(CreateMessage::new().content(content))
+            .await
     }
 
     async fn send_panel(
@@ -97,20 +179,95 @@ impl<'a> Run<'a> {
         body: &str,
         components: Vec<CreateActionRow>,
     ) -> Result<Message, Error> {
-        Ok(self
-            .channel_id
-            .send_message(
-                self.http,
-                CreateMessage::new()
-                    .embed(CreateEmbed::new().title(title).description(body))
-                    .components(components),
-            )
-            .await?)
+        self.send_builder(
+            CreateMessage::new()
+                .embed(CreateEmbed::new().title(title).description(body))
+                .components(components),
+        )
+        .await
+    }
+
+    /// パネルを全配信先へ送り、コピーを全部返す。
+    async fn send_panel_multi(
+        &self,
+        title: &str,
+        body: &str,
+        components: Vec<CreateActionRow>,
+    ) -> Result<Vec<Message>, Error> {
+        self.send_builder_multi(
+            CreateMessage::new()
+                .embed(CreateEmbed::new().title(title).description(body))
+                .components(components),
+        )
+        .await
     }
 
     /// 終了すべき状態か（強制終了の要求、または対局の停止）。
     fn stop(&self) -> bool {
         self.session.end_requested() || !self.session.with_game(|g| g.is_running)
+    }
+}
+
+/// パネルのコピー全部からコンポーネント操作を集める受け口。
+/// 転送タスクが各コピーのコレクタを回して1つのチャネルへ流す。
+/// ローカル対局ではコピーは1枚で、従来のコレクタと等価に動く。
+struct PanelInbox {
+    rx: tokio::sync::mpsc::Receiver<ComponentInteraction>,
+    tasks: Vec<tokio::task::JoinHandle<()>>,
+}
+
+fn panel_inbox(shard: &serenity::ShardMessenger, panels: &[Message]) -> PanelInbox {
+    let (tx, rx) = tokio::sync::mpsc::channel(64);
+    let mut tasks = Vec::new();
+    for panel in panels {
+        let tx = tx.clone();
+        let mut stream = Box::pin(panel.await_component_interactions(shard).stream());
+        tasks.push(tokio::spawn(async move {
+            while let Some(interaction) = stream.next().await {
+                if tx.send(interaction).await.is_err() {
+                    break;
+                }
+            }
+        }));
+    }
+    PanelInbox { rx, tasks }
+}
+
+impl PanelInbox {
+    /// 次の操作を最大 wait まで待つ。時間切れ・全送信側終了で None。
+    async fn next_in(&mut self, wait: Duration) -> Option<ComponentInteraction> {
+        tokio::time::timeout(wait, self.rx.recv())
+            .await
+            .ok()
+            .flatten()
+    }
+
+    /// 1スライス（最大2秒）の残り時間を返すための締切。
+    fn slice_deadline() -> tokio::time::Instant {
+        tokio::time::Instant::now() + Duration::from_secs(2)
+    }
+
+    fn close(self) {
+        for task in self.tasks {
+            task.abort();
+        }
+    }
+}
+
+/// スライスの残り時間（切れていれば None）。
+fn slice_remaining(deadline: tokio::time::Instant) -> Option<Duration> {
+    let remaining = deadline.saturating_duration_since(tokio::time::Instant::now());
+    if remaining.is_zero() {
+        None
+    } else {
+        Some(remaining)
+    }
+}
+
+/// パネルのコピーを全部消す。
+async fn delete_panels(http: &serenity::Context, panels: &[Message]) {
+    for panel in panels {
+        let _ = panel.delete(http).await;
     }
 }
 
@@ -600,15 +757,15 @@ fn recruit_embed(session: &JinrouSession, note: Option<&str>) -> CreateEmbed {
 /// 募集を回す。開始されたら参加者 ID 列、取り消し・強制終了なら None。
 /// 募集に時間制限は無い（Python 版 RecruitView は timeout=None）。
 async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u64>>, Error> {
-    let panel = run
-        .channel_id
-        .send_message(
-            run.http,
+    let panels = run
+        .send_builder_multi(
             CreateMessage::new()
                 .embed(recruit_embed(&run.session, note))
                 .components(recruit_components(&run.session)),
         )
         .await?;
+    let panel = panels[0].clone();
+    let mut inbox = panel_inbox(&run.shard, &panels);
     let host_id = run.session.with_game(|g| g.host_id).unwrap_or(0);
     loop {
         if run.session.end_requested() {
@@ -616,17 +773,17 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
             let _ = panel
                 .edit(run.http, EditMessage::new().components(vec![]))
                 .await;
+            inbox.close();
             return Ok(None);
         }
         // 2秒スライスで回し、強制終了（end_request）への反応を速くする。
-        let mut stream = Box::pin(
-            panel
-                .await_component_interactions(&run.shard)
-                .timeout(Duration::from_secs(2))
-                .stream(),
-        );
+        // グローバル対局では全チャンネルのコピーから操作を集める。
+        let deadline = PanelInbox::slice_deadline();
         let mut started = false;
-        while let Some(interaction) = stream.next().await {
+        while let Some(remaining) = slice_remaining(deadline) {
+            let Some(interaction) = inbox.next_in(remaining).await else {
+                break;
+            };
             let uid = interaction.user.id.get();
             match interaction.data.custom_id.as_str() {
                 "jinrou:recruit:join" => {
@@ -756,6 +913,7 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
                             vec![],
                         )
                         .await?;
+                        inbox.close();
                         return Ok(None);
                     }
                 }
@@ -788,6 +946,7 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
             break;
         }
     }
+    inbox.close();
     Ok(Some(run.session.with_game(|g| g.players.clone())))
 }
 
@@ -810,8 +969,8 @@ async fn discussion(run: &Run<'_>, seconds: u64, title: &str) -> Result<(), Erro
     } else {
         format!("{}分", seconds / 60)
     };
-    let panel = run
-        .send_panel(
+    let panels = run
+        .send_panel_multi(
             &format!("{title}（{minutes}）"),
             "",
             vec![CreateActionRow::Buttons(vec![CreateButton::new(
@@ -847,7 +1006,7 @@ async fn discussion(run: &Run<'_>, seconds: u64, title: &str) -> Result<(), Erro
         }
         if ai_round_at.contains_key(&(elapsed + 1)) {
             let session = run.session.clone();
-            let clients = run.data.ai.clients.clone();
+            let clients = run.deps.ai_clients.clone();
             let http = run.http.clone();
             let channel_id = run.channel_id.get();
             tokio::spawn(async move {
@@ -856,7 +1015,7 @@ async fn discussion(run: &Run<'_>, seconds: u64, title: &str) -> Result<(), Erro
         }
     }
     run.session.with_game(|g| g.in_discussion = false);
-    let _ = panel.delete(run.http).await;
+    delete_panels(run.http, &panels).await;
     if !interrupted {
         run.send(&format!("ーー {title}終了 ーー")).await?;
     }
@@ -872,6 +1031,9 @@ async fn night_phase(run: &Run<'_>) -> Result<(), Error> {
     if !run.session.with_game(|g| g.is_running) {
         return Ok(());
     }
+    // フェーズ境界スナップショット（元: run_night_phase 冒頭、
+    // day_count 加算前）。
+    snapshot::save_boundary(&run.deps.game_restore, &run.session, "night_start");
     let day = run.session.with_game(|game| {
         game.in_night_phase = true;
         game.day_count += 1;
@@ -889,8 +1051,8 @@ async fn night_phase(run: &Run<'_>) -> Result<(), Error> {
         game.day_count
     });
     run.send(&format!("ーー 第{day}夜（1分） ーー")).await?;
-    let panel = run
-        .send_panel(
+    let panels = run
+        .send_panel_multi(
             "夜フェーズ",
             "アクションを選択してください",
             vec![CreateActionRow::Buttons(vec![
@@ -903,11 +1065,12 @@ async fn night_phase(run: &Run<'_>) -> Result<(), Error> {
             ])],
         )
         .await?;
+    let mut inbox = panel_inbox(&run.shard, &panels);
     // AI 補完戦: AI 席の夜行動は人間の入力待ちと並行して生成しておく
     // （元: gameloop.run_night_phase の ai_night_task）。
     let ai_night_task = if run.session.ai.lock().unwrap().has_seats() {
         let session = run.session.clone();
-        let clients = run.data.ai.clients.clone();
+        let clients = run.deps.ai_clients.clone();
         Some(tokio::spawn(async move {
             ai_fill::ai_night_actions(session, clients).await;
         }))
@@ -925,27 +1088,26 @@ async fn night_phase(run: &Run<'_>) -> Result<(), Error> {
         if done {
             break;
         }
-        let mut stream = Box::pin(
-            panel
-                .await_component_interactions(&run.shard)
-                .timeout(Duration::from_secs(2))
-                .stream(),
-        );
-        while let Some(interaction) = stream.next().await {
+        let deadline = PanelInbox::slice_deadline();
+        while let Some(remaining) = slice_remaining(deadline) {
+            let Some(interaction) = inbox.next_in(remaining).await else {
+                break;
+            };
             if interaction.data.custom_id == "jinrou:night:act" {
                 night_act_click(run, &interaction).await?;
             }
         }
         elapsed += 2;
     }
-    let _ = panel.delete(run.http).await;
+    inbox.close();
+    delete_panels(run.http, &panels).await;
     if !run.stop() {
         // 放置した人間の夜行動を代打ちし、AI の生成が残っていれば
         // 最大20秒待ち、間に合わなければ定型処理で埋める（原本どおり）。
         autoplay::autoplay_night(
             run.http,
             run.channel_id,
-            run.data,
+            &run.deps.guild_settings,
             &run.session,
             run.guild_id,
         )
@@ -1405,7 +1567,12 @@ async fn execute(run: &Run<'_>, target: u64) -> Result<bool, Error> {
         // AI 席は戦績に記録しない（元: results.py の _record_wins）。
         let target_is_ai = run.session.ai.lock().unwrap().is_ai(out.actual_target);
         if !target_is_ai {
-            party::record_wins(run.data, run.guild_id, GAME_ID, &[out.actual_target]);
+            party::record_wins_ranking(
+                &run.deps.party_ranking,
+                run.guild_id,
+                GAME_ID,
+                &[out.actual_target],
+            );
         }
     }
     Ok(out.hage_win)
@@ -1430,8 +1597,8 @@ async fn voting_phase(run: &Run<'_>) -> Result<bool, Error> {
         .map(|&p| CreateSelectMenuOption::new(run.name(p), p.to_string()))
         .collect();
     options.push(CreateSelectMenuOption::new("スキップ", "skip"));
-    let panel = run
-        .send_panel(
+    let panels = run
+        .send_panel_multi(
             "投票フェーズ",
             "生存者は投票してください",
             vec![
@@ -1445,11 +1612,12 @@ async fn voting_phase(run: &Run<'_>) -> Result<bool, Error> {
             ],
         )
         .await?;
+    let mut inbox = panel_inbox(&run.shard, &panels);
     // AI 補完戦: AI 席の投票は人間の投票待ちと並行して生成しておく
     // （元: results.run_voting_phase の ai_vote_task）。
     let ai_vote_task = if run.session.ai.lock().unwrap().has_seats() {
         let session = run.session.clone();
-        let clients = run.data.ai.clients.clone();
+        let clients = run.deps.ai_clients.clone();
         Some(tokio::spawn(async move {
             ai_fill::ai_votes(session, clients).await;
         }))
@@ -1461,13 +1629,11 @@ async fn voting_phase(run: &Run<'_>) -> Result<bool, Error> {
         if run.stop() {
             break;
         }
-        let mut stream = Box::pin(
-            panel
-                .await_component_interactions(&run.shard)
-                .timeout(Duration::from_secs(2))
-                .stream(),
-        );
-        while let Some(interaction) = stream.next().await {
+        let deadline = PanelInbox::slice_deadline();
+        while let Some(remaining) = slice_remaining(deadline) {
+            let Some(interaction) = inbox.next_in(remaining).await else {
+                break;
+            };
             if interaction.data.custom_id != "jinrou:vote:select" {
                 continue;
             }
@@ -1513,7 +1679,8 @@ async fn voting_phase(run: &Run<'_>) -> Result<bool, Error> {
         }
         elapsed += 2;
     }
-    let _ = panel.delete(run.http).await;
+    inbox.close();
+    delete_panels(run.http, &panels).await;
     run.session.with_game(|game| {
         let alive: HashSet<u64> = game.alive_players.iter().copied().collect();
         game.silenced_players.retain(|p| !alive.contains(p));
@@ -1526,7 +1693,7 @@ async fn voting_phase(run: &Run<'_>) -> Result<bool, Error> {
     autoplay::autoplay_votes(
         run.http,
         run.channel_id,
-        run.data,
+        &run.deps.guild_settings,
         &run.session,
         run.guild_id,
     )
@@ -1594,8 +1761,8 @@ async fn chairman_vote_phase(run: &Run<'_>) -> Result<bool, Error> {
         .iter()
         .map(|&p| CreateSelectMenuOption::new(run.name(p), p.to_string()))
         .collect();
-    let panel = run
-        .send_panel(
+    let panels = run
+        .send_panel_multi(
             "強制投票（60秒）",
             "**議長のみ**が投票できます。追放する対象を選んでください。",
             vec![
@@ -1612,19 +1779,21 @@ async fn chairman_vote_phase(run: &Run<'_>) -> Result<bool, Error> {
             ],
         )
         .await?;
+    let mut inbox = panel_inbox(&run.shard, &panels);
     let mut voted = false;
     let mut elapsed = 0u64;
     while elapsed < night_consts::CHAIRMAN_VOTE_SECONDS && !voted {
         if run.stop() {
             break;
         }
-        let mut stream = Box::pin(
-            panel
-                .await_component_interactions(&run.shard)
-                .timeout(Duration::from_secs(2))
-                .stream(),
-        );
-        while let Some(interaction) = stream.next().await {
+        let deadline = PanelInbox::slice_deadline();
+        while let Some(remaining) = slice_remaining(deadline) {
+            let Some(interaction) = inbox.next_in(remaining).await else {
+                break;
+            };
+            if voted {
+                break;
+            }
             if interaction.data.custom_id != "jinrou:chairman:select" {
                 continue;
             }
@@ -1662,7 +1831,8 @@ async fn chairman_vote_phase(run: &Run<'_>) -> Result<bool, Error> {
         }
         elapsed += 2;
     }
-    let _ = panel.delete(run.http).await;
+    inbox.close();
+    delete_panels(run.http, &panels).await;
     run.session.with_game(|game| {
         let alive: HashSet<u64> = game.alive_players.iter().copied().collect();
         game.silenced_players.retain(|p| !alive.contains(p));
@@ -1731,11 +1901,11 @@ async fn check_victory(run: &Run<'_>, recorded: &mut bool) -> Result<bool, Error
             if ai_enabled {
                 let ai = run.session.ai.lock().unwrap().clone();
                 run.session.with_game(|g| {
-                    record_team_result_ai(run.data, run.guild_id, g, winner_is_wolf, &ai)
+                    record_team_result_ai(&run.deps, run.guild_id, g, winner_is_wolf, &ai)
                 });
             } else {
                 run.session
-                    .with_game(|g| record_team_result(run.data, run.guild_id, g, winner_is_wolf));
+                    .with_game(|g| record_team_result(&run.deps, run.guild_id, g, winner_is_wolf));
             }
             run.session.with_game(|g| g.is_running = false);
             *recorded = true;
@@ -2027,23 +2197,20 @@ async fn announce_final_roles(run: &Run<'_>) -> Result<Message, Error> {
             })
             .collect::<Vec<_>>()
     });
-    run.channel_id
-        .send_message(
-            run.http,
-            CreateMessage::new()
-                .embed(
-                    CreateEmbed::new()
-                        .title("最終役職開示")
-                        .description(lines.join("\n")),
-                )
-                .components(vec![CreateActionRow::Buttons(vec![CreateButton::new(
-                    "jinrou:replay",
-                )
-                .label("再戦")
-                .style(ButtonStyle::Primary)])]),
-        )
-        .await
-        .map_err(Into::into)
+    run.send_builder(
+        CreateMessage::new()
+            .embed(
+                CreateEmbed::new()
+                    .title("最終役職開示")
+                    .description(lines.join("\n")),
+            )
+            .components(vec![CreateActionRow::Buttons(vec![CreateButton::new(
+                "jinrou:replay",
+            )
+            .label("再戦")
+            .style(ButtonStyle::Primary)])]),
+    )
+    .await
 }
 
 /// 対局本体。終了後は再戦パネルを返す（対局が始まらなかったら None）。
@@ -2100,20 +2267,20 @@ async fn game_loop(run: &Run<'_>) -> Result<Option<Message>, Error> {
         };
         (list, mentions)
     });
-    run.channel_id
-        .send_message(
-            run.http,
-            CreateMessage::new()
-                .embed(CreateEmbed::new().title("ゲーム開始").description(format!(
-"{mentions}\n今回の役職内訳: {roles_list}\n下のボタンで自分の役職確認を行ってください。"
-)))
-                .components(vec![CreateActionRow::Buttons(vec![CreateButton::new(
-                    "jinrou:rolecheck",
-                )
-                .label("役職確認")
-                .style(ButtonStyle::Primary)])]),
-        )
-        .await?;
+    run.send_builder(
+        CreateMessage::new()
+            .embed(CreateEmbed::new().title("ゲーム開始").description(format!(
+                "{mentions}\n今回の役職内訳: {roles_list}\n下のボタンで自分の役職確認を行ってください。"
+            )))
+            .components(vec![CreateActionRow::Buttons(vec![CreateButton::new(
+                "jinrou:rolecheck",
+            )
+            .label("役職確認")
+            .style(ButtonStyle::Primary)])]),
+    )
+    .await?;
+    // フェーズ境界スナップショット（元: assign_roles 直後）。
+    snapshot::save_boundary(&run.deps.game_restore, &run.session, "roles_assigned");
     send_pair_dms(run).await;
     discussion(
         run,
@@ -2123,60 +2290,99 @@ async fn game_loop(run: &Run<'_>) -> Result<Option<Message>, Error> {
     .await?;
     let mut recorded = false;
     let mut hage_recorded = false;
-    'game: loop {
+    play_loop(run, &mut recorded, &mut hage_recorded).await?;
+    finish_game(run, recorded, hage_recorded).await
+}
+
+/// 昼の進行（議長リセット→議論→投票→記録→vote_done 保存）。
+/// 元: gameloop.py の昼パート。対局を終える事情があれば Ended。
+enum DayFlow {
+    Continue,
+    Ended,
+}
+
+async fn day_segment(run: &Run<'_>, hage_recorded: &mut bool) -> Result<DayFlow, Error> {
+    run.session.with_game(|game| {
+        game.chairman_ketsugu_target = None;
+        game.chairman_forced_vote = false;
+    });
+    discussion(
+        run,
+        night_consts::DISCUSSION_SECONDS,
+        "昼のディスカッション",
+    )
+    .await?;
+    if run.stop() {
+        return Ok(DayFlow::Ended);
+    }
+    let before_vote: HashSet<u64> = run
+        .session
+        .with_game(|g| g.alive_players.iter().copied().collect());
+    let forced = run.session.with_game(|g| g.chairman_forced_vote);
+    let hage = if forced {
+        run.session.with_game(|g| g.chairman_forced_vote = false);
+        chairman_vote_phase(run).await?
+    } else {
+        voting_phase(run).await?
+    };
+    let executed: Vec<u64> = run.session.with_game(|game| {
+        game.players
+            .iter()
+            .copied()
+            .filter(|p| before_vote.contains(p) && !game.alive_players.contains(p))
+            .collect()
+    });
+    record_day_review(run, &executed);
+    // フェーズ境界スナップショット（元: record_day の直後）。
+    snapshot::save_boundary(&run.deps.game_restore, &run.session, "vote_done");
+    if hage {
+        *hage_recorded = true;
+        return Ok(DayFlow::Ended);
+    }
+    if run.stop() {
+        return Ok(DayFlow::Ended);
+    }
+    Ok(DayFlow::Continue)
+}
+
+/// 夜→勝敗判定→day_start 保存→昼→勝敗判定の主ループ
+/// （元: gameloop.py の run_game_loop の while 部）。
+async fn play_loop(
+    run: &Run<'_>,
+    recorded: &mut bool,
+    hage_recorded: &mut bool,
+) -> Result<(), Error> {
+    loop {
         if run.stop() {
-            break 'game;
+            break;
         }
         night_phase(run).await?;
         if run.stop() {
-            break 'game;
+            break;
         }
-        if check_victory(run, &mut recorded).await? {
-            break 'game;
+        if check_victory(run, recorded).await? {
+            break;
         }
-        run.session.with_game(|game| {
-            game.chairman_ketsugu_target = None;
-            game.chairman_forced_vote = false;
-        });
-        discussion(
-            run,
-            night_consts::DISCUSSION_SECONDS,
-            "昼のディスカッション",
-        )
-        .await?;
-        if run.stop() {
-            break 'game;
+        // フェーズ境界スナップショット（元: 夜が明けて昼に入る時点）。
+        snapshot::save_boundary(&run.deps.game_restore, &run.session, "day_start");
+        match day_segment(run, hage_recorded).await? {
+            DayFlow::Ended => break,
+            DayFlow::Continue => {}
         }
-        let before_vote: HashSet<u64> = run
-            .session
-            .with_game(|g| g.alive_players.iter().copied().collect());
-        let forced = run.session.with_game(|g| g.chairman_forced_vote);
-        let hage = if forced {
-            run.session.with_game(|g| g.chairman_forced_vote = false);
-            chairman_vote_phase(run).await?
-        } else {
-            voting_phase(run).await?
-        };
-        let executed: Vec<u64> = run.session.with_game(|game| {
-            game.players
-                .iter()
-                .copied()
-                .filter(|p| before_vote.contains(p) && !game.alive_players.contains(p))
-                .collect()
-        });
-        record_day_review(run, &executed);
-        if hage {
-            hage_recorded = true;
-            break 'game;
-        }
-        if run.stop() {
-            break 'game;
-        }
-        if check_victory(run, &mut recorded).await? {
-            break 'game;
+        if check_victory(run, recorded).await? {
+            break;
         }
     }
-    // 終了処理（Python 版の finally 相当）。
+    Ok(())
+}
+
+/// 終了処理（元: gameloop.py の finally 相当＋最終開示）。
+/// 再戦パネルを返す（役職が配られていなければ None）。
+async fn finish_game(
+    run: &Run<'_>,
+    recorded: bool,
+    hage_recorded: bool,
+) -> Result<Option<Message>, Error> {
     let end_user = run.session.end_request.lock().unwrap().take();
     if let Some(user) = end_user {
         if !recorded && !hage_recorded {
@@ -2188,11 +2394,11 @@ async fn game_loop(run: &Run<'_>) -> Result<Option<Message>, Error> {
                 if ai_enabled {
                     let ai = run.session.ai.lock().unwrap().clone();
                     run.session.with_game(|g| {
-                        record_team_result_ai(run.data, run.guild_id, g, winner_is_wolf, &ai)
+                        record_team_result_ai(&run.deps, run.guild_id, g, winner_is_wolf, &ai)
                     });
                 } else {
                     run.session.with_game(|g| {
-                        record_team_result(run.data, run.guild_id, g, winner_is_wolf)
+                        record_team_result(&run.deps, run.guild_id, g, winner_is_wolf)
                     });
                 }
             }
@@ -2204,6 +2410,8 @@ async fn game_loop(run: &Run<'_>) -> Result<Option<Message>, Error> {
         game.in_night_phase = false;
         game.started = false;
     });
+    // 対局が終わったらスナップショットは消す（元: clear_safely）。
+    snapshot::clear_snapshot(&run.deps.game_restore, &run.session);
     let has_roles = run.session.with_game(|g| !g.roles.is_empty());
     let mut replay_panel = None;
     if has_roles {
@@ -2214,6 +2422,148 @@ async fn game_loop(run: &Run<'_>) -> Result<Option<Message>, Error> {
     }
     run.session.with_game(|g| g.is_running = false);
     Ok(replay_panel)
+}
+
+/// スナップショットからの再開ループ（元: gameloop.resume_game_loop）。
+/// 境界ごとに開始フェーズが変わる以外は通常対局と同じ部品で回す。
+async fn resume_loop(run: &Run<'_>, boundary: &str) -> Result<Option<Message>, Error> {
+    let mut recorded = false;
+    let mut hage_recorded = false;
+    match boundary {
+        "roles_assigned" => {
+            // 役職を配った直後: 特別ディスカッションから。
+            discussion(
+                run,
+                night_consts::DISCUSSION_SECONDS,
+                "特別ディスカッション",
+            )
+            .await?;
+        }
+        "day_start" => {
+            // 夜が明けて昼に入る時点: 昼の議論から。
+            match day_segment(run, &mut hage_recorded).await? {
+                DayFlow::Ended => return finish_game(run, recorded, hage_recorded).await,
+                DayFlow::Continue => {}
+            }
+            if check_victory(run, &mut recorded).await? {
+                return finish_game(run, recorded, hage_recorded).await;
+            }
+        }
+        "vote_done" => {
+            // 投票が確定した直後: 勝敗判定から。
+            if check_victory(run, &mut recorded).await? {
+                return finish_game(run, recorded, hage_recorded).await;
+            }
+        }
+        _ => {
+            // night_start: そのまま夜から（night_phase 冒頭で境界を
+            // 保存し直す。原本の run_night_phase も同じ）。
+        }
+    }
+    play_loop(run, &mut recorded, &mut hage_recorded).await?;
+    finish_game(run, recorded, hage_recorded).await
+}
+
+/// スナップショットからの対局復旧（元: gameloop.restore_jinrou_sessions /
+/// _restore_jinrou_session）。成功したら再開パネルを送り、対局タスクを
+/// 起動して true。失敗時は false（呼び出し側がエントリを破棄する）。
+pub async fn restore_session(
+    http: &serenity::Context,
+    data: &Data,
+    channel_id: u64,
+    guild_id: u64,
+    state: &crate::logic::support::common::Json,
+) -> bool {
+    use crate::logic::support::common::Json;
+    let boundary = match state.get("boundary") {
+        Some(Json::Str(text)) => text.clone(),
+        _ => return false,
+    };
+    if !snapshot::BOUNDARIES.contains(&boundary.as_str()) {
+        return false;
+    }
+    if data
+        .jinrou_sessions
+        .lock()
+        .unwrap()
+        .contains_key(&channel_id)
+    {
+        return false;
+    }
+    let host_id = match state.get("host_id") {
+        Some(Json::Int(n)) if *n > 0 => *n as u64,
+        _ => 0,
+    };
+    let session = Arc::new(JinrouSession::new(guild_id, channel_id, host_id));
+    if !snapshot::apply_state(&session, state) {
+        return false;
+    }
+    {
+        let mut map = data.jinrou_sessions.lock().unwrap();
+        if map.contains_key(&channel_id) {
+            return false;
+        }
+        map.insert(channel_id, session.clone());
+    }
+    // 再開パネル（元: _restore_jinrou_session の RoleCheckView 付き送信）。
+    let ai_state = session.ai.lock().unwrap().clone();
+    let (mentions, day_count) = session.with_game(|game| {
+        let mentions = game
+            .players
+            .iter()
+            .map(|&p| {
+                if ai_state.is_ai(p) {
+                    format!("🤖{}", session.name_of(p))
+                } else {
+                    format!("<@{p}>")
+                }
+            })
+            .collect::<Vec<_>>()
+            .join(" ");
+        (mentions, game.day_count)
+    });
+    let body = format!(
+        "{mentions}\n{} 再起動前に進行中だった人狼を、{}（第{day_count}日）から再開します。\n※ フェーズの途中経過（その夜のアクションや発言）は失われ、直近の境界まで巻き戻っています。役職は「役職確認」ボタンで確認し直してください。",
+        crate::logic::support::emojis::RESTART,
+        snapshot::boundary_label(&boundary),
+    );
+    let sent = serenity::ChannelId::new(channel_id)
+        .send_message(
+            http,
+            CreateMessage::new()
+                .embed(
+                    CreateEmbed::new()
+                        .title("人狼を再開します")
+                        .description(body),
+                )
+                .components(vec![CreateActionRow::Buttons(vec![CreateButton::new(
+                    "jinrou:rolecheck",
+                )
+                .label("役職確認")
+                .style(ButtonStyle::Primary)])]),
+        )
+        .await;
+    if sent.is_err() {
+        data.jinrou_sessions.lock().unwrap().remove(&channel_id);
+        return false;
+    }
+    // 対局タスク（Deps を所有して回す）。
+    let deps = jinrou_deps(data);
+    let http = http.clone();
+    tokio::spawn(async move {
+        let run = Run::from_parts(
+            &http,
+            deps.clone(),
+            serenity::ChannelId::new(channel_id),
+            guild_id,
+            session,
+        );
+        if let Ok(Some(panel)) = resume_loop(&run, &boundary).await {
+            let _ = continue_replays(&run, panel).await;
+        }
+        deps.sessions.lock().unwrap().remove(&channel_id);
+    });
+    true
 }
 
 /// 再戦ボタンを待つ（元: views.py の ReplayView、timeout=300）。
@@ -2270,41 +2620,58 @@ fn replay_note(run: &Run<'_>) -> String {
     })
 }
 
-/// 募集→対局→再戦の全体を回す。
-async fn run_all(run: &Run<'_>, first_note: Option<String>) -> Result<(), Error> {
-    let mut note = first_note;
+/// 再戦の準備（前回と同じ設定で新しいゲームを用意する。
+/// 元: ReplayView._on_replay の game 作り直し）。
+fn reset_for_replay(run: &Run<'_>) {
+    run.session.with_game(|game| {
+        let mode = game.game_mode;
+        let required = game.required_roles.clone();
+        let excluded = game.excluded_roles.clone();
+        let host_id = game.host_id;
+        game.reset_for_new_game();
+        game.is_running = true;
+        game.game_mode = mode;
+        game.required_roles = required;
+        game.excluded_roles = excluded;
+        game.host_id = host_id;
+    });
+    {
+        let mut review = run.session.review.lock().unwrap();
+        review.entries.clear();
+        review.divines.clear();
+    }
+    // AI 補完の状態も作り直す（Python 版は新しい game になる）。
+    run.session.ai.lock().unwrap().reset();
+}
+
+/// 再戦ボタン→募集→対局を繰り返す。
+async fn continue_replays(run: &Run<'_>, panel: Message) -> Result<(), Error> {
+    let mut panel = panel;
     loop {
-        let Some(_members) = recruit_phase(run, note.as_deref()).await? else {
-            return Ok(());
-        };
-        let Some(panel) = game_loop(run).await? else {
-            return Ok(());
-        };
         if !wait_replay(run, &panel).await? {
             return Ok(());
         }
-        // 再戦: 前回と同じ設定で新しいゲームを用意する。
-        run.session.with_game(|game| {
-            let mode = game.game_mode;
-            let required = game.required_roles.clone();
-            let excluded = game.excluded_roles.clone();
-            let host_id = game.host_id;
-            game.reset_for_new_game();
-            game.is_running = true;
-            game.game_mode = mode;
-            game.required_roles = required;
-            game.excluded_roles = excluded;
-            game.host_id = host_id;
-        });
-        {
-            let mut review = run.session.review.lock().unwrap();
-            review.entries.clear();
-            review.divines.clear();
-        }
-        // AI 補完の状態も作り直す（Python 版は新しい game になる）。
-        run.session.ai.lock().unwrap().reset();
-        note = Some(replay_note(run));
+        reset_for_replay(run);
+        let note = replay_note(run);
+        let Some(_members) = recruit_phase(run, Some(&note)).await? else {
+            return Ok(());
+        };
+        let Some(next) = game_loop(run).await? else {
+            return Ok(());
+        };
+        panel = next;
     }
+}
+
+/// 募集→対局→再戦の全体を回す。
+async fn run_all(run: &Run<'_>, first_note: Option<String>) -> Result<(), Error> {
+    let Some(_members) = recruit_phase(run, first_note.as_deref()).await? else {
+        return Ok(());
+    };
+    let Some(panel) = game_loop(run).await? else {
+        return Ok(());
+    };
+    continue_replays(run, panel).await
 }
 
 // ---------------------------------------------------------------------------
@@ -2370,15 +2737,44 @@ pub async fn start_from_hub(
     let channel_id = interaction.channel_id.get();
     let guild_id = ctx.guild_id().map(|g| g.get()).unwrap_or(0);
     let host_id = interaction.user.id.get();
-    if mode == "global" {
-        // グローバル対局（複数サーバーの合流・Webhook 中継）は未対応。
-        ephemeral_text(
-http,
-interaction,
-"全体（他サーバーとマッチング）はまだ利用できません。モードを「このサーバー」にして始めてください。",
-)
-.await?;
-        return Ok(HubStart::Continue);
+    let is_global = mode == "global";
+    if is_global {
+        // 進行中のグローバル対局があれば、このチャンネルを参加
+        // チャンネルへ加えて合流パネルを出す（元: start_recruit の
+        // グローバル分岐。参加ボタンは永続ハンドラが受ける）。
+        let existing = ctx
+            .data()
+            .jinrou_global
+            .lock()
+            .unwrap()
+            .clone()
+            .filter(|session| session.with_game(|g| g.is_running));
+        if let Some(session) = existing {
+            {
+                let mut channels = session.channels.lock().unwrap();
+                if !channels.contains(&channel_id) {
+                    channels.push(channel_id);
+                }
+            }
+            let origin = session.channel_id;
+            serenity::ChannelId::new(channel_id)
+                .send_message(
+                    http,
+                    CreateMessage::new()
+                        .embed(
+                            CreateEmbed::new()
+                                .title("グローバル人狼ゲーム（合流）")
+                                .description("既に他サーバーで起動中のグローバル人狼ゲームがあります。\n参加ボタンを押して合流してください。"),
+                        )
+                        .components(vec![CreateActionRow::Buttons(vec![
+                            CreateButton::new(format!("jinrou:global:join:{origin}"))
+                                .label("参加する")
+                                .style(ButtonStyle::Success),
+                        ])]),
+                )
+                .await?;
+            return Ok(HubStart::Started);
+        }
     }
     let Some(session) = register_session(ctx.data(), guild_id, channel_id, host_id) else {
         ephemeral_text(
@@ -2389,6 +2785,11 @@ interaction,
         .await?;
         return Ok(HubStart::Continue);
     };
+    if is_global {
+        session.with_game(|g| g.is_global = true);
+        *ctx.data().jinrou_global.lock().unwrap() = Some(session.clone());
+    }
+    let session_ref = session.clone();
     session.set_name(host_id, display_name(interaction));
     let run = Run::new(ctx, session, guild_id);
     let (embed, components) = setup_stage1();
@@ -2406,6 +2807,7 @@ interaction,
     let message_id = interaction.get_response(http).await?.id;
     let Some(done) = setup_phase(&run, message_id, host_id).await else {
         unregister_session(ctx.data(), channel_id);
+        clear_global_registration(ctx.data(), &session_ref);
         return Ok(HubStart::Continue);
     };
     apply_setup(&run, &done);
@@ -2416,6 +2818,18 @@ interaction,
         .await;
     let result = run_all(&run, None).await;
     unregister_session(ctx.data(), channel_id);
+    clear_global_registration(ctx.data(), &session_ref);
     result?;
     Ok(HubStart::Started)
+}
+
+/// グローバル対局の登録を（自分が登録したものなら）外す。
+fn clear_global_registration(data: &Data, session: &Arc<JinrouSession>) {
+    let mut global = data.jinrou_global.lock().unwrap();
+    if global
+        .as_ref()
+        .is_some_and(|current| Arc::ptr_eq(current, session))
+    {
+        *global = None;
+    }
 }
