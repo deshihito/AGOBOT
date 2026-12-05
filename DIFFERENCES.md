@@ -1,5 +1,17 @@
 # DIFFERENCES.md — Python 原本との動作差分台帳（バッチ BL）
 
+- 2026-12-06 の本番切り替え試行で判明した差分（修正済み）: グローバルコマンド
+  登録の対象と定義が Python 本番と食い違っていた。Python 本番の公開スラッシュは
+  ハブ6本（game/general/help/quick/support/vc）＋メッセージコンテキスト2本のみで、
+  Rust 側は個別機能81本まで登録しようとしていた上、ハブの説明文が開発メモ文面に
+  なっており、/general に余計な genre 引数が付いていた。登録対象を8本に絞り、
+  説明文・引数を本番登録内容（実物取得して照合）と一致させ、回帰テスト
+  （main.rs の global_registration_matches_python_production）で固定した。
+  あわせて Entry Point コマンド（type=4、launch）を保持しない一括更新が
+  Discord 50240 で全体拒否される問題へ、Python 版 sync_application_commands と
+  同じ保持方式で対応。登録は起動を止めないバックグラウンド実行にし、
+  手動の !sync（管理者のみ）も移植した。
+
 AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、ユーザーに見える
 動作差分を一覧化したもの。`src/` 配下の TODO・差分・代替・未配線コメント
 （467 行 / 219 ファイル）とファイル冒頭コメントを全件抽出し、原本と照合した。

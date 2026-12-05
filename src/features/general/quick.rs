@@ -342,7 +342,9 @@ pub async fn handle_panel_commit_support(
     .await
 }
 
-/// /quick: 全機能から検索して直接実行する（原本 QuickCog.quick）。
+/// 全機能から検索して直接実行します
+///
+/// （原本 QuickCog.quick）
 #[poise::command(slash_command)]
 pub async fn quick(
     ctx: Context<'_>,

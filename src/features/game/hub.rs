@@ -141,6 +141,8 @@ fn select_label(g: &GameGuide) -> String {
     }
 }
 
+/// ゲームの操作パネルを表示します
+///
 /// ハブの開始コマンド（/game）。
 #[poise::command(slash_command, rename = "game")]
 pub async fn game(ctx: Context<'_>) -> Result<(), Error> {

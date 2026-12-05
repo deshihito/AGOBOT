@@ -240,6 +240,8 @@ fn missing_name(selected: &str) -> String {
     action_label(selected).unwrap_or(selected).to_string()
 }
 
+/// サポート機能の操作パネルを表示します
+///
 /// /support コマンド本体（Python 版 SupportCog.support）。
 #[poise::command(slash_command, guild_only)]
 pub async fn support(ctx: Context<'_>) -> Result<(), Error> {

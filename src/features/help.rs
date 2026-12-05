@@ -626,7 +626,9 @@ async fn autocomplete_command(
         .collect()
 }
 
-/// /help: コマンドの一覧と使い方を表示します（元: HelpCog.help）。
+/// コマンドの一覧と使い方を表示します
+///
+/// （元: HelpCog.help）
 #[poise::command(slash_command, rename = "help")]
 pub async fn help(
     ctx: Context<'_>,

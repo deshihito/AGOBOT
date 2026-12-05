@@ -499,7 +499,9 @@ fn action_row(genre: &str) -> Option<CreateActionRow> {
     Some(CreateActionRow::SelectMenu(action_menu))
 }
 
-/// 音楽・ボイス機能の操作パネル（元: /vc、VoicePanelView）。
+/// 音楽・ボイス機能の操作パネルを表示します
+///
+/// （元: /vc、VoicePanelView）
 #[poise::command(slash_command, rename = "vc")]
 pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
     // 永続パネル: コレクタに制限時間を付けない（台帳49）。表示は

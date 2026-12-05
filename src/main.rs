@@ -451,29 +451,127 @@ async fn event_handler(
     Ok(())
 }
 
+/// グローバル登録の対象（Python 版 main.py の tree と一致させる）。
+/// Python 版の公開スラッシュはハブ6本＋メッセージコンテキスト2本のみで、
+/// 個別機能はハブのパネルから辿る（スラッシュとしては公開しない）。
+/// 個別機能の poise コマンドはプレフィックス実行専用として残す。
+const GLOBAL_COMMAND_NAMES: [&str; 8] = [
+    "game",
+    "general",
+    "help",
+    "quick",
+    "support",
+    "vc",
+    "引用画像にする",
+    "meme画像にする",
+];
+
+/// 登録対象だけを抜き出して CreateCommand 群を作る。コンテキストメニュー
+/// コマンドは階層のどこにあっても拾う（poise 本家 create_application_commands
+/// と同じ方針）。integration_types は Python 版の登録値 [Guild, User] に
+/// 合わせる（未指定だと Guild のみに狭まる）。
+fn global_command_builders(
+    commands: &[poise::Command<Data, Error>],
+) -> Vec<serenity::CreateCommand> {
+    fn collect(commands: &[poise::Command<Data, Error>], out: &mut Vec<serenity::CreateCommand>) {
+        for cmd in commands {
+            if GLOBAL_COMMAND_NAMES.contains(&cmd.name.as_str()) {
+                if let Some(builder) = cmd.create_as_slash_command() {
+                    out.push(builder.integration_types(vec![
+                        serenity::model::application::InstallationContext::Guild,
+                        serenity::model::application::InstallationContext::User,
+                    ]));
+                }
+            }
+            if let Some(cm_name) = &cmd.context_menu_name {
+                if GLOBAL_COMMAND_NAMES.contains(&cm_name.as_str()) {
+                    if let Some(builder) = cmd.create_as_context_menu_command() {
+                        out.push(builder.integration_types(vec![
+                            serenity::model::application::InstallationContext::Guild,
+                            serenity::model::application::InstallationContext::User,
+                        ]));
+                    }
+                }
+            }
+            collect(&cmd.subcommands, out);
+        }
+    }
+    let mut out = Vec::new();
+    collect(commands, &mut out);
+    out
+}
+
 /// グローバルコマンドの一括登録。Discord の Entry Point コマンド
 /// （アクティビティ起動用、type=4）を持つアプリでは、一括更新にその
 /// コマンドを含めないと Discord が 50240 で更新全体を拒否する
-/// （Python 版 discord.py は sync 時に既存の Entry Point を保持して
-/// いた）。既存コマンドを取得し、Entry Point があれば同内容で含める。
-async fn register_global_commands(
-    ctx: &serenity::Context,
-    commands: &[poise::Command<Data, Error>],
-) -> Result<(), serenity::Error> {
-    let mut builders = poise::builtins::create_application_commands(commands);
-    if let Ok(existing) = serenity::model::application::Command::get_global_commands(ctx).await {
+/// （Python 版 main.py の sync_application_commands も既存の Entry Point
+/// を保持してから bulk upsert していた）。既存コマンドを取得し、
+/// Entry Point があれば同内容で含める。戻り値は登録した件数。
+async fn put_global_commands(
+    http: &serenity::Http,
+    mut builders: Vec<serenity::CreateCommand>,
+) -> Result<usize, serenity::Error> {
+    if let Ok(existing) = serenity::model::application::Command::get_global_commands(http).await {
         for cmd in &existing {
             if cmd.kind == serenity::model::application::CommandType::PrimaryEntryPoint {
-                let mut builder =
-                    serenity::builder::CreateCommand::new(cmd.name.clone()).kind(cmd.kind);
+                let mut builder = serenity::builder::CreateCommand::new(cmd.name.clone())
+                    .kind(cmd.kind)
+                    .description(cmd.description.clone());
                 if let Some(handler) = cmd.handler {
                     builder = builder.handler(handler);
+                }
+                if !cmd.integration_types.is_empty() {
+                    builder = builder.integration_types(cmd.integration_types.clone());
+                }
+                if let Some(contexts) = &cmd.contexts {
+                    builder = builder.contexts(contexts.clone());
                 }
                 builders.push(builder);
             }
         }
     }
-    serenity::model::application::Command::set_global_commands(ctx, builders).await?;
+    let count = builders.len();
+    serenity::model::application::Command::set_global_commands(http, builders).await?;
+    Ok(count)
+}
+
+async fn register_global_commands(
+    ctx: &serenity::Context,
+    commands: &[poise::Command<Data, Error>],
+) -> Result<usize, serenity::Error> {
+    put_global_commands(&ctx.http, global_command_builders(commands)).await
+}
+
+/// フレームワークへ渡す全コマンド（登録対象の選別は global_command_builders）。
+fn all_commands() -> Vec<poise::Command<Data, Error>> {
+    let mut commands = vec![ping(), sync_commands()];
+    commands.extend(agobot::features::general::commands());
+    commands.extend(agobot::features::game::commands());
+    commands.extend(agobot::features::support::commands());
+    commands.extend(agobot::features::vc::commands());
+    commands.extend(agobot::features::help::commands());
+    commands
+}
+
+/// スラッシュコマンドの手動同期（元: main.py の !sync、管理者のみ）
+#[poise::command(prefix_command, rename = "sync")]
+async fn sync_commands(ctx: Context<'_>) -> Result<(), Error> {
+    let admins = std::env::var("BOT_ADMIN_IDS").unwrap_or_default();
+    let me = ctx.author().id.get().to_string();
+    if !admins.split(',').any(|id| id.trim() == me) {
+        return Ok(());
+    }
+    match register_global_commands(ctx.serenity_context(), &ctx.framework().options().commands)
+        .await
+    {
+        Ok(n) => {
+            ctx.say(format!("✅ {n} 個のスラッシュコマンドを同期しました！"))
+                .await?;
+        }
+        Err(e) => {
+            ctx.say(format!("❌ 同期失敗: {e}")).await?;
+        }
+    }
     Ok(())
 }
 
@@ -506,15 +604,7 @@ async fn main() -> Result<(), Error> {
 
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {
-            commands: {
-                let mut commands = vec![ping()];
-                commands.extend(agobot::features::general::commands());
-                commands.extend(agobot::features::game::commands());
-                commands.extend(agobot::features::support::commands());
-                commands.extend(agobot::features::vc::commands());
-                commands.extend(agobot::features::help::commands());
-                commands
-            },
+            commands: all_commands(),
             // Python 版 config.PREFIX = "!"（プレフィックスコマンド用）
             prefix_options: poise::PrefixFrameworkOptions {
                 prefix: Some("!".into()),
@@ -530,10 +620,25 @@ async fn main() -> Result<(), Error> {
         .setup(|ctx, ready, framework| {
             Box::pin(async move {
                 tracing::info!("logged in as {}", ready.user.name);
-                // グローバル登録。失敗しても Bot は止めない（Python 版も
-                // sync 失敗時はログだけで稼働継続していた）。
-                if let Err(e) = register_global_commands(ctx, &framework.options().commands).await {
-                    tracing::error!("グローバルコマンド登録に失敗（稼働は継続）: {e:?}");
+                // グローバル登録はバックグラウンドで行う（Discord 側の
+                // レート制限等で応答が遅くても setup を止めない）。
+                // 失敗しても Bot は止めない（Python 版も sync は手動で、
+                // 失敗時はログだけで稼働継続していた）。
+                {
+                    let http = ctx.http.clone();
+                    let builders = global_command_builders(&framework.options().commands);
+                    tokio::spawn(async move {
+                        match put_global_commands(&http, builders).await {
+                            Ok(n) => {
+                                tracing::info!("グローバルコマンドを登録しました（{n}件）");
+                            }
+                            Err(e) => {
+                                tracing::error!(
+                                    "グローバルコマンド登録に失敗（稼働は継続）: {e:?}"
+                                );
+                            }
+                        }
+                    });
                 }
                 let data = Data::new();
                 // /help のカタログを登録コマンドから組み立てる（バッチ BI）。
@@ -617,4 +722,63 @@ async fn main() -> Result<(), Error> {
         .await;
     client.unwrap().start().await?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    /// グローバル登録のペイロードが Python 版本番の登録内容（ハブ6本＋
+    /// コンテキスト2本、説明文・引数まで）と一致することの回帰ガード。
+    /// 2026-12-06 の本番切り替えで、個別機能まで一括登録してしまう差分と
+    /// ハブ説明文の開発メモ混入が見つかったため固定する。
+    #[test]
+    fn global_registration_matches_python_production() {
+        let builders = super::global_command_builders(&super::all_commands());
+        let json = serde_json::to_value(&builders).unwrap();
+        let arr = json.as_array().unwrap();
+        let mut names: Vec<&str> = arr.iter().map(|c| c["name"].as_str().unwrap()).collect();
+        names.sort();
+        assert_eq!(
+            names,
+            vec![
+                "game",
+                "general",
+                "help",
+                "meme画像にする",
+                "quick",
+                "support",
+                "vc",
+                "引用画像にする",
+            ]
+        );
+        let by_name = |n: &str| arr.iter().find(|c| c["name"] == n).unwrap();
+        let expected_desc = [
+            ("game", "ゲームの操作パネルを表示します"),
+            ("general", "一般機能の操作パネルを表示します"),
+            ("help", "コマンドの一覧と使い方を表示します"),
+            ("quick", "全機能から検索して直接実行します"),
+            ("support", "サポート機能の操作パネルを表示します"),
+            ("vc", "音楽・ボイス機能の操作パネルを表示します"),
+        ];
+        for (name, desc) in expected_desc {
+            let c = by_name(name);
+            assert_eq!(c["description"], desc, "{name} の説明文");
+            assert_eq!(c["integration_types"], serde_json::json!([0, 1]), "{name}");
+        }
+        // /general は引数なし、/quick は action 必須+補完、/help は command 任意+補完。
+        assert!(by_name("general")
+            .get("options")
+            .map(|o| o.as_array().unwrap().is_empty())
+            .unwrap_or(true));
+        let quick_opts = by_name("quick")["options"].as_array().unwrap();
+        assert_eq!(quick_opts.len(), 1);
+        assert_eq!(quick_opts[0]["name"], "action");
+        assert_eq!(quick_opts[0]["required"], true);
+        assert_eq!(quick_opts[0]["autocomplete"], true);
+        let help_opts = by_name("help")["options"].as_array().unwrap();
+        assert_eq!(help_opts.len(), 1);
+        assert_eq!(help_opts[0]["name"], "command");
+        assert_eq!(help_opts[0]["autocomplete"], true);
+        // /support は guild_only（contexts=[0]）。
+        assert_eq!(by_name("support")["contexts"], serde_json::json!([0]));
+    }
 }

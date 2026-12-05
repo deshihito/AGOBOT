@@ -189,16 +189,16 @@ pub fn panel_components(state: &GeneralPanelState) -> Vec<CreateActionRow> {
     rows
 }
 
-/// 一般機能パネル。
+/// 一般機能の操作パネルを表示します
+///
+/// 一般機能パネル。Python 版 /general は引数なし（ジャンル選択は
+/// パネル内で行う）ため、スラッシュ引数は持たない。
 #[poise::command(slash_command)]
-pub async fn general(
-    ctx: Context<'_>,
-    #[description = "ジャンル（任意）"] genre: Option<String>,
-) -> Result<(), Error> {
+pub async fn general(ctx: Context<'_>) -> Result<(), Error> {
     let data = ctx.data();
     let http = ctx.serenity_context();
     let owner = ctx.author().id.get();
-    let state = GeneralPanelState::new(genre.as_deref(), None, None, false);
+    let state = GeneralPanelState::new(None, None, None, false);
     let message = crate::features::panel_v2::send_panel_initial(
         ctx,
         panel_embed(&state),
