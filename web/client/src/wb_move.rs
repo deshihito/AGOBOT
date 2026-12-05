@@ -18,6 +18,7 @@ pub const SWIM_DASH_SPEED: f64 = 5.4;
 /// プレイヤーの当たり半径（タイル）。
 pub const PLAYER_RADIUS: f64 = 0.32;
 
+#[allow(dead_code)]
 fn is_solid_for(tx: i64, ty: i64, swim: bool) -> bool {
     let id = world_tile_at(tx, ty);
     if swim && id == T_WATER {
@@ -26,7 +27,86 @@ fn is_solid_for(tx: i64, ty: i64, swim: bool) -> bool {
     is_solid_map_tile(id)
 }
 
+/// 任意の固体述語での円衝突（空間ごとにタイル源を差し替えるための汎用版）。
+pub fn circle_hits_solid_with(cx: f64, cy: f64, r: f64, solid: &dyn Fn(i64, i64) -> bool) -> bool {
+    let x0 = (cx - r).floor() as i64;
+    let x1 = (cx + r).floor() as i64;
+    let y0 = (cy - r).floor() as i64;
+    let y1 = (cy + r).floor() as i64;
+    for ty in y0..=y1 {
+        for tx in x0..=x1 {
+            if !solid(tx, ty) {
+                continue;
+            }
+            let closest_x = (tx as f64).max((cx).min(tx as f64 + 1.0));
+            let closest_y = (ty as f64).max((cy).min(ty as f64 + 1.0));
+            let dx = cx - closest_x;
+            let dy = cy - closest_y;
+            if dx * dx + dy * dy < r * r {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// 汎用版 stepMove（軸分離）。
+pub fn step_move_with(
+    x: f64,
+    y: f64,
+    vx: f64,
+    vy: f64,
+    dt: f64,
+    solid: &dyn Fn(i64, i64) -> bool,
+) -> MoveResult {
+    let r = PLAYER_RADIUS;
+    let (mut x, mut y) = (x, y);
+    let mut hit_x = false;
+    let mut hit_y = false;
+    let nx = x + vx * dt;
+    if circle_hits_solid_with(nx, y, r, solid) {
+        hit_x = true;
+    } else {
+        x = nx;
+    }
+    let ny = y + vy * dt;
+    if circle_hits_solid_with(x, ny, r, solid) {
+        hit_y = true;
+    } else {
+        y = ny;
+    }
+    MoveResult { x, y, hit_x, hit_y }
+}
+
+/// 汎用版 canStandAt。
+pub fn can_stand_at_with(x: f64, y: f64, solid: &dyn Fn(i64, i64) -> bool) -> bool {
+    !circle_hits_solid_with(x, y, PLAYER_RADIUS, solid)
+}
+
+/// 汎用版 findFreeNear。
+pub fn find_free_near_with(x: f64, y: f64, solid: &dyn Fn(i64, i64) -> bool) -> (f64, f64) {
+    if can_stand_at_with(x, y, solid) {
+        return (x, y);
+    }
+    for ring in 1..=8i64 {
+        for dy in -ring..=ring {
+            for dx in -ring..=ring {
+                if dx.abs().max(dy.abs()) != ring {
+                    continue;
+                }
+                let cx = x + dx as f64;
+                let cy = y + dy as f64;
+                if can_stand_at_with(cx, cy, solid) {
+                    return (cx, cy);
+                }
+            }
+        }
+    }
+    (x, y)
+}
+
 /// 円（中心 cx, cy・半径 r）が固体タイルに触れているか。
+#[allow(dead_code)]
 pub fn circle_hits_solid(cx: f64, cy: f64, r: f64, swim: bool) -> bool {
     let x0 = (cx - r).floor() as i64;
     let x1 = (cx + r).floor() as i64;
@@ -59,6 +139,7 @@ pub struct MoveResult {
 }
 
 /// 速度 vel（タイル/秒）で dt 秒進める。軸分離で壁に沿って滑る。
+#[allow(dead_code)]
 pub fn step_move(x: f64, y: f64, vx: f64, vy: f64, dt: f64, swim: bool) -> MoveResult {
     let r = PLAYER_RADIUS;
     let (mut x, mut y) = (x, y);
@@ -83,11 +164,13 @@ pub fn step_move(x: f64, y: f64, vx: f64, vy: f64, dt: f64, swim: bool) -> MoveR
 }
 
 /// その地点に立てるか（固体にめり込んでいないか）。
+#[allow(dead_code)]
 pub fn can_stand_at(x: f64, y: f64, swim: bool) -> bool {
     !circle_hits_solid(x, y, PLAYER_RADIUS, swim)
 }
 
 /// 固体に埋まっていたら、近くの立てる場所を探す（ロード時の救済）。
+#[allow(dead_code)]
 pub fn find_free_near(x: f64, y: f64, swim: bool) -> (f64, f64) {
     if can_stand_at(x, y, swim) {
         return (x, y);
@@ -110,6 +193,7 @@ pub fn find_free_near(x: f64, y: f64, swim: bool) -> (f64, f64) {
 }
 
 /// その地点の足元が水か（中心タイルで判定）。
+#[allow(dead_code)]
 pub fn is_water_at(x: f64, y: f64) -> bool {
     world_tile_at(x.floor() as i64, y.floor() as i64) == T_WATER
 }

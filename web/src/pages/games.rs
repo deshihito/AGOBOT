@@ -389,9 +389,67 @@ border:1px solid rgba(255,255,255,0.35);background:rgba(0,0,0,0.25);pointer-even
 top:calc(58px + env(safe-area-inset-top, 0px));gap:6px;padding:8px;border-radius:10px;\
 background:rgba(0,0,0,0.72);color:#fff;z-index:8;max-height:calc(100% - 68px);\
 max-width:calc(100% - 20px);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y\">\
-<div data-wb-menu-season=\"1\" style=\"font-size:12px;opacity:0.85;padding:2px 4px\"></div>\
-<button type=\"button\" data-wb-menu-map=\"1\" style=\"{btn}\">マップを隠す</button>\
-<button type=\"button\" data-wb-menu-close=\"1\" style=\"{btn}\">閉じる</button>\
+<div data-wb-menu-actions=\"1\" style=\"display:contents\"></div>\
+<button type=\"button\" data-wb-menu-settings=\"1\" aria-expanded=\"false\" \
+style=\"{btn};background:rgba(255,255,255,0.10)\">設定</button>\
+<div data-wb-menu-settings-sub=\"1\" style=\"display:none;padding-left:14px;gap:6px\">\
+<button type=\"button\" data-wb-set-bgm=\"1\" style=\"{btn};background:rgba(255,255,255,0.10)\">BGMを切る</button>\
+<button type=\"button\" data-wb-set-se=\"1\" style=\"{btn};background:rgba(255,255,255,0.10)\">効果音を切る</button>\
+<button type=\"button\" data-wb-set-report=\"1\" style=\"{btn};background:rgba(255,255,255,0.10)\">通報する</button>\
+</div>\
+<div style=\"display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,0.18);\
+padding-top:6px;font-size:12px\">\
+<span data-wb-menu-season=\"1\"></span><span data-wb-menu-season-days=\"1\"></span></div>\
+<div data-wb-menu-events=\"1\" style=\"display:none\"></div>\
+<div data-wb-menu-collection=\"1\" style=\"display:none\"></div>\
+</div>\
+<div data-wb-superseded=\"1\" style=\"display:none;position:absolute;left:50%;\
+top:calc(48px + env(safe-area-inset-top, 0px));transform:translateX(-50%);\
+padding:6px 14px;border-radius:10px;background:rgba(120,20,20,0.85);\
+color:#fff;font-size:13px;white-space:nowrap;z-index:5;\
+max-width:calc(100% - 16px);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis\">\
+別のタブで開いています（このタブは無効）</div>\
+<div data-wb-tile-msg=\"1\" role=\"status\" style=\"display:none;position:absolute;left:50%;\
+bottom:calc(58px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);\
+padding:4px 12px;border-radius:10px;background:rgba(0,0,0,0.6);\
+color:#fff;font-size:13px;white-space:nowrap;z-index:4;\
+max-width:calc(100% - 16px);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis\"></div>\
+<div data-wb-station-chip=\"1\" style=\"display:none;position:absolute;left:50%;\
+bottom:calc(10px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);\
+gap:8px;align-items:center;padding:6px 8px 6px 14px;border-radius:10px;\
+background:rgba(0,0,0,0.6);color:#fff;font-size:13px;white-space:nowrap;z-index:4;\
+animation:wb-chip-pop 240ms ease-out\">\
+<span data-wb-station-label=\"1\"></span>\
+<span data-wb-station-msg=\"1\" role=\"status\" style=\"display:none\"></span>\
+<button type=\"button\" data-wb-station-btn=\"1\" style=\"display:none;{btn};min-height:32px;padding:2px 10px\"></button>\
+</div>\
+<div data-wb-rail-panel=\"1\" class=\"wb-panel\" style=\"display:none;position:absolute;left:50%;top:50%;\
+transform:translate(-50%,-50%);width:min(330px,calc(100% - 20px));max-height:calc(100% - 20px);\
+overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:12px;border-radius:12px;z-index:6;\
+text-align:left;border:1px solid rgba(255,255,255,0.22);background:rgba(10,12,18,0.93);color:#f2f2f2;\
+box-shadow:0 12px 36px rgba(0,0,0,0.5)\">\
+<div style=\"display:flex;align-items:center;gap:8px\">\
+<strong>線路</strong>\
+<span data-wb-rail-connected=\"1\" style=\"display:none;font-size:12px;opacity:0.8\">首都と接続</span>\
+<button type=\"button\" data-wb-rail-close=\"1\" style=\"{btn};margin-left:auto\">閉じる</button>\
+</div>\
+<div data-wb-rail-msg=\"1\" role=\"status\" style=\"font-size:13px;min-height:1.2em\"></div>\
+<div data-wb-rail-stops=\"1\" style=\"display:grid;gap:6px;max-height:260px;overflow-y:auto\"></div>\
+</div>\
+<div data-wb-mapview=\"1\" class=\"wb-panel\" style=\"display:none;position:absolute;left:50%;top:50%;\
+transform:translate(-50%,-50%);width:min(600px,calc(100% - 20px));max-height:calc(100% - 20px);\
+overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:12px;border-radius:12px;z-index:6;\
+text-align:left;border:1px solid rgba(255,255,255,0.22);background:rgba(10,12,18,0.93);color:#f2f2f2;\
+box-shadow:0 12px 36px rgba(0,0,0,0.5)\">\
+<div style=\"display:flex;align-items:center;gap:8px;flex-wrap:wrap\">\
+<strong>マップ</strong>\
+<span data-wb-mapview-coords=\"1\" style=\"font-size:12px\"></span>\
+<button type=\"button\" data-wb-mapview-porter=\"1\" style=\"display:none;{btn}\"></button>\
+<button type=\"button\" data-wb-mapview-home=\"1\" style=\"display:none;{btn}\"></button>\
+<button type=\"button\" data-wb-mapview-close=\"1\" style=\"{btn};margin-left:auto\">閉じる</button>\
+</div>\
+<canvas data-wb-mapview-canvas=\"1\" width=\"512\" height=\"512\" \
+style=\"width:100%;height:auto;display:block;touch-action:none\"></canvas>\
 </div>\
 </div></div></div>"
     )
@@ -526,6 +584,25 @@ mod tests {
         assert!(html.contains("data-wb-fs-btn=\"1\""));
         assert!(html.contains("data-wb-minimap=\"1\""));
         assert!(html.contains("data-wb-menu=\"1\""));
+        // メニューの原本構成（アクション列・設定サブメニュー・季節フッター・
+        // イベント・コレクション）と、鉄道/全体マップパネル、ステーション
+        // チップ、トースト、別タブ通知。
+        assert!(html.contains("data-wb-menu-actions=\"1\""));
+        assert!(html.contains("data-wb-menu-settings=\"1\""));
+        assert!(html.contains("data-wb-set-bgm=\"1\""));
+        assert!(html.contains("data-wb-set-se=\"1\""));
+        assert!(html.contains("data-wb-set-report=\"1\""));
+        assert!(html.contains("data-wb-menu-season=\"1\""));
+        assert!(html.contains("data-wb-menu-season-days=\"1\""));
+        assert!(html.contains("data-wb-menu-events=\"1\""));
+        assert!(html.contains("data-wb-menu-collection=\"1\""));
+        assert!(html.contains("data-wb-rail-panel=\"1\""));
+        assert!(html.contains("data-wb-rail-stops=\"1\""));
+        assert!(html.contains("data-wb-mapview=\"1\""));
+        assert!(html.contains("data-wb-mapview-canvas=\"1\""));
+        assert!(html.contains("data-wb-station-chip=\"1\""));
+        assert!(html.contains("data-wb-tile-msg=\"1\""));
+        assert!(html.contains("data-wb-superseded=\"1\""));
         // 初期状態ではステージとメニューは隠れている。
         assert!(html.contains("data-wb-stage-wrap=\"1\" style=\"display:none"));
         assert!(html.contains("data-wb-menu=\"1\" style=\"display:none"));
