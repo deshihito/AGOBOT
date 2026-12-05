@@ -844,8 +844,7 @@ async fn dispatch(
         }
         "items" => {
             defer(http, interaction).await?;
-            let (embed, attachment) =
-                items::items_embed_with_image(&data.items, owner, now_secs());
+            let (embed, attachment) = items::items_embed_with_image(&data.items, owner, now_secs());
             let files: Vec<CreateAttachment> = attachment.into_iter().collect();
             if let Some(sub) = send_sub_panel_with_files(
                 http,
