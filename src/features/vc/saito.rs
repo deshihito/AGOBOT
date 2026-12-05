@@ -10,14 +10,16 @@
 //! - Python 版は Opus パケットをそのまま転送する。Rust 版は Songbird の
 //!   復号済み PCM を GlobalAudioSource でミックスして転送する。
 //! - 通話の再起動復旧は未配線。
-//! - 「参加メンバーを表示」ボタン（押した人だけに見える参加者ボード）は
-//!   コンポーネント応答の配線が要るため未実装。開始カード画像は送る。
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
 use poise::serenity_prelude as serenity;
-use serenity::{ChannelId, CreateAttachment, CreateEmbed, CreateMessage, GuildId};
+use serenity::{
+    ButtonStyle, ChannelId, ComponentInteraction, CreateActionRow, CreateAttachment, CreateButton,
+    CreateEmbed, CreateInteractionResponse, CreateInteractionResponseFollowup,
+    CreateInteractionResponseMessage, CreateMessage, GuildId,
+};
 
 use crate::features::game::board::load_board_font;
 use crate::features::{Context, Data, Error};
@@ -31,6 +33,9 @@ use crate::shared::image::{
     decode_image, draw_ellipse_outline_box, draw_filled_ellipse_box, draw_filled_polygon,
     draw_filled_rect_box, draw_line, draw_text, new_canvas, paste, resize_exact, rgba,
     to_png_bytes, TextFont,
+};
+use crate::shared::leaderboard::{
+    board_safe_name, fetch_avatar_bytes, render_leaderboard_png, BoardRow,
 };
 
 use super::live::RelayTap;
@@ -508,10 +513,14 @@ pub async fn start_impl(ctx: Context<'_>) -> Result<(), Error> {
                 .color(0xFFFFFF)
                 .description(description)
                 .image("attachment://match_card.png");
+            // 「参加メンバーを表示」ボタンは両サーバーとも同じ
+            // (guild_a, guild_b) の順で付ける（元: MatchMembersView）。
+            let buttons = members_button_row(gid, peer_gid);
             ctx.send(
                 poise::CreateReply::default()
                     .embed(embed.clone())
-                    .attachment(CreateAttachment::bytes(png.clone(), "match_card.png")),
+                    .attachment(CreateAttachment::bytes(png.clone(), "match_card.png"))
+                    .components(buttons.clone()),
             )
             .await?;
             if let Some(peer_text) = peer_text {
@@ -520,7 +529,8 @@ pub async fn start_impl(ctx: Context<'_>) -> Result<(), Error> {
                         ctx.serenity_context(),
                         CreateMessage::new()
                             .embed(embed)
-                            .add_file(CreateAttachment::bytes(png, "match_card.png")),
+                            .add_file(CreateAttachment::bytes(png, "match_card.png"))
+                            .components(buttons),
                     )
                     .await;
             }
@@ -620,6 +630,175 @@ pub async fn dispatch(ctx: Context<'_>, action: &str) -> Result<(), Error> {
         "stop" => stop_impl(ctx).await,
         _ => start_impl(ctx).await,
     }
+}
+
+/// 参加者ボードの総表示上限（元: MEMBERS_BOARD_MAX）。
+const MEMBERS_BOARD_MAX: usize = 60;
+
+/// 開始カードへ付ける「参加メンバーを表示」ボタン（元: MatchMembersView）。
+fn members_button_row(guild_a: u64, guild_b: u64) -> Vec<CreateActionRow> {
+    vec![CreateActionRow::Buttons(vec![CreateButton::new(format!(
+        "saito:members:{guild_a}:{guild_b}"
+    ))
+    .label("参加メンバーを表示")
+    .style(ButtonStyle::Secondary)])]
+}
+
+/// 参加者ボードの生成結果。
+enum MembersBoard {
+    Png(Vec<u8>),
+    Text(String),
+}
+
+/// 参加者1人分（ユーザーID・表示名・ユーザー名）。
+type MemberEntry = (u64, String, String);
+
+/// 参加者ボードを組み立てる（元: _members_png）。
+/// リンクが切れている・チャンネルが引けない場合は None。
+/// 並び順は Python 版では VC の参加順だが、Rust 版はキャッシュから
+/// 参加順を復元できないためユーザー ID 順で安定化する。
+async fn build_members_board(
+    ctx: &serenity::Context,
+    data: &Data,
+    guild_a: u64,
+    guild_b: u64,
+) -> Option<MembersBoard> {
+    let channels = {
+        let state = data.vc.match_state.lock().unwrap();
+        if state.links.peer_of(guild_a as i64) != Some(guild_b as i64) {
+            return None;
+        }
+        let a = *state.voice_channels.get(&guild_a)?;
+        let b = *state.voice_channels.get(&guild_b)?;
+        (a, b)
+    };
+    // (ギルド名, [参加者])。
+    let mut sections: Vec<(String, Vec<MemberEntry>)> = Vec::new();
+    let mut user_ids: Vec<u64> = Vec::new();
+    let mut total = 0usize;
+    for (gid, channel_id) in [(guild_a, channels.0), (guild_b, channels.1)] {
+        let guild = ctx.cache.guild(GuildId::new(gid))?;
+        let mut members: Vec<MemberEntry> = Vec::new();
+        for voice_state in guild.voice_states.values() {
+            if voice_state.channel_id != Some(ChannelId::new(channel_id)) {
+                continue;
+            }
+            let Some(member) = voice_state
+                .member
+                .as_ref()
+                .or_else(|| guild.members.get(&voice_state.user_id))
+            else {
+                continue;
+            };
+            if member.user.bot {
+                continue;
+            }
+            members.push((
+                member.user.id.get(),
+                member.display_name().to_string(),
+                member.user.name.clone(),
+            ));
+        }
+        members.sort_by_key(|(user_id, _, _)| *user_id);
+        let mut rows = Vec::new();
+        for member in members {
+            if total >= MEMBERS_BOARD_MAX {
+                break;
+            }
+            total += 1;
+            user_ids.push(member.0);
+            rows.push(member);
+        }
+        sections.push((guild.name.clone(), rows));
+    }
+    let Some(font) = load_board_font() else {
+        // フォントが無い環境ではテキスト一覧で代替する。
+        let mut lines = vec!["🎙️ ランダム通話 参加メンバー".to_string()];
+        for (name, rows) in &sections {
+            lines.push(format!("\n**{name}**"));
+            if rows.is_empty() {
+                lines.push("だれもいません。".to_string());
+            }
+            for (_, display, username) in rows {
+                let shown = if username.is_empty() {
+                    display.clone()
+                } else {
+                    format!("{display}（@{username}）")
+                };
+                lines.push(format!("- {shown}"));
+            }
+        }
+        return Some(MembersBoard::Text(lines.join("\n")));
+    };
+    let board_sections: Vec<(Option<String>, Vec<BoardRow>)> = sections
+        .iter()
+        .map(|(name, rows)| {
+            (
+                Some(name.clone()),
+                rows.iter()
+                    .map(|(user_id, display, username)| {
+                        let value = if username.is_empty() {
+                            user_id.to_string()
+                        } else {
+                            format!("@{username}")
+                        };
+                        BoardRow::new(board_safe_name(&font, display, username), value)
+                            .with_user(*user_id)
+                    })
+                    .collect(),
+            )
+        })
+        .collect();
+    let avatars = fetch_avatar_bytes(ctx, &user_ids).await;
+    let png = render_leaderboard_png(
+        &font,
+        "ランダム通話 参加メンバー",
+        &board_sections,
+        (37, 99, 235),
+        "",
+        false,
+        None,
+        &avatars,
+        "だれもいません。",
+        "match-members",
+    );
+    Some(MembersBoard::Png(png))
+}
+
+/// 「参加メンバーを表示」ボタンの応答（元: MatchMembersView.show_members）。
+/// 押した人だけに見える参加者ボードを返す。main.rs の
+/// InteractionCreate から custom_id `saito:` で呼ばれる。
+pub async fn handle_component(
+    ctx: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+) -> Result<(), Error> {
+    let mut parts = interaction.data.custom_id.split(':');
+    let _ = parts.next(); // "saito"
+    let _ = parts.next(); // "members"
+    let guild_a: u64 = parts.next().and_then(|p| p.parse().ok()).unwrap_or(0);
+    let guild_b: u64 = parts.next().and_then(|p| p.parse().ok()).unwrap_or(0);
+    interaction
+        .create_response(
+            ctx,
+            CreateInteractionResponse::Defer(
+                CreateInteractionResponseMessage::new().ephemeral(true),
+            ),
+        )
+        .await?;
+    let followup = match build_members_board(ctx, data, guild_a, guild_b).await {
+        Some(MembersBoard::Png(png)) => CreateInteractionResponseFollowup::new()
+            .ephemeral(true)
+            .add_file(CreateAttachment::bytes(png, "match_members.png")),
+        Some(MembersBoard::Text(text)) => CreateInteractionResponseFollowup::new()
+            .content(text)
+            .ephemeral(true),
+        None => CreateInteractionResponseFollowup::new()
+            .content("通話は終了しています。")
+            .ephemeral(true),
+    };
+    interaction.create_followup(ctx, followup).await?;
+    Ok(())
 }
 
 #[cfg(test)]

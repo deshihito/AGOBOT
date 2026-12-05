@@ -700,6 +700,20 @@ async fn restore_guild_music(
             autoplay_next(ctx, &data.vc, guild_id).await;
         }
     }
+    // 音楽パネルの再装着: 保存済みメッセージを取り直して駆動ループを
+    // 付け直す。取れない場合は参照を落とす。新規投稿はしない
+    // （元: restore.py の panel_message 再取得）。
+    if let Some((panel_channel_id, panel_message_id)) = snapshot.panel {
+        match ChannelId::new(panel_channel_id)
+            .message(&ctx.http, serenity::MessageId::new(panel_message_id))
+            .await
+        {
+            Ok(message) => attach_panel_driver(ctx, &data.vc, guild_id, message),
+            Err(_) => {
+                guild_state.lock().unwrap().panel_ref = None;
+            }
+        }
+    }
     save_music_snapshot(&data.vc, guild_id);
     true
 }
@@ -749,27 +763,98 @@ pub fn on_connection_released_for_state(state: &Arc<super::VcState>, guild_id: u
     write_music_snapshot_entry(guild_id, None);
 }
 
+/// impl 群の応答口（元: Responder の2形態）。
+/// - Poise: /music コマンド文脈。say はフォローアップ投稿、ephemeral は
+///   本人だけに見える応答。
+/// - Channel: serenity 文脈（自動開始・復旧時のパネル駆動）。対象
+///   チャンネルへの通常投稿に落ち、ephemeral 指定も通常投稿になる
+///   （Python 版 _PostingContext の Responder と同じ）。
+pub enum MusicReply<'a> {
+    Poise(Context<'a>),
+    Channel(ChannelId),
+}
+
+impl MusicReply<'_> {
+    /// 全員に見える返信（元: Responder.send の通常形）。
+    async fn say(&self, serenity_ctx: &serenity::Context, content: &str) -> Result<(), Error> {
+        match self {
+            MusicReply::Poise(ctx) => {
+                ctx.say(content).await?;
+            }
+            MusicReply::Channel(channel_id) => {
+                channel_id.say(&serenity_ctx.http, content).await?;
+            }
+        }
+        Ok(())
+    }
+
+    /// 本人だけに見える返信（serenity 文脈では通常投稿に落とす）。
+    async fn ephemeral(
+        &self,
+        serenity_ctx: &serenity::Context,
+        content: &str,
+    ) -> Result<(), Error> {
+        match self {
+            MusicReply::Poise(ctx) => {
+                ctx.send(
+                    poise::CreateReply::default()
+                        .content(content)
+                        .ephemeral(true),
+                )
+                .await?;
+            }
+            MusicReply::Channel(channel_id) => {
+                channel_id.say(&serenity_ctx.http, content).await?;
+            }
+        }
+        Ok(())
+    }
+}
+
+/// impl 群の実行環境（poise / serenity 両文脈の共通化）。
+/// パネル駆動・自動開始・復旧の serenity 経路からも同じ impl を
+/// 呼べるようにするための束ね。
+pub struct MusicEnv<'a> {
+    pub vc: &'a Arc<super::VcState>,
+    pub serenity: &'a serenity::Context,
+    /// 操作したユーザー（同一チャンネル確認の対象。パネルでは
+    /// ボタンを押した人。元: _require_same_vc(interaction)）。
+    pub author_id: serenity::UserId,
+    pub reply: MusicReply<'a>,
+}
+
+impl<'a> MusicEnv<'a> {
+    /// poise 文脈から作る（/music コマンドと、その文脈で開くパネル）。
+    pub fn from_poise(ctx: Context<'a>) -> Self {
+        MusicEnv {
+            vc: &ctx.data().vc,
+            serenity: ctx.serenity_context(),
+            author_id: ctx.author().id,
+            reply: MusicReply::Poise(ctx),
+        }
+    }
+
+    async fn say(&self, content: &str) -> Result<(), Error> {
+        self.reply.say(self.serenity, content).await
+    }
+
+    async fn ephemeral(&self, content: &str) -> Result<(), Error> {
+        self.reply.ephemeral(self.serenity, content).await
+    }
+}
+
 /// ユーザーが Bot と同じ VC にいることを要求する（元: is_same_voice_channel）。
 /// だめなときは理由を返信して Err を返す。
-async fn ensure_same_channel(ctx: Context<'_>) -> Result<(), Error> {
-    let guild_id = ctx.guild_id().ok_or("サーバーの中で実行してください。")?;
-    let Some(bot_channel) = super::bot_voice_channel(ctx.serenity_context(), guild_id).await else {
-        ctx.send(
-            poise::CreateReply::default()
-                .content("ボットはボイスチャンネルに参加していません。")
-                .ephemeral(true),
-        )
-        .await?;
+async fn ensure_same_channel(env: &MusicEnv<'_>, guild_id: GuildId) -> Result<(), Error> {
+    let Some(bot_channel) = super::bot_voice_channel(env.serenity, guild_id).await else {
+        env.ephemeral("ボットはボイスチャンネルに参加していません。")
+            .await?;
         return Err("not connected".into());
     };
-    let user_channel = super::user_voice_channel(ctx.serenity_context(), guild_id, ctx.author().id);
+    let user_channel = super::user_voice_channel(env.serenity, guild_id, env.author_id);
     if user_channel != Some(bot_channel) {
-        ctx.send(
-            poise::CreateReply::default()
-                .content("Bot と同じボイスチャンネルに参加してください。")
-                .ephemeral(true),
-        )
-        .await?;
+        env.ephemeral("Bot と同じボイスチャンネルに参加してください。")
+            .await?;
         return Err("different channel".into());
     }
     Ok(())
@@ -1669,12 +1754,12 @@ pub async fn music(
     match action {
         MusicAction::Play => play_impl(ctx, guild_id, query, file).await,
         MusicAction::Panel => panel_impl(ctx, guild_id).await,
-        MusicAction::Pause => pause_impl(ctx, guild_id).await,
-        MusicAction::Skip => skip_impl(ctx, guild_id).await,
-        MusicAction::Stop => stop_impl(ctx, guild_id).await,
+        MusicAction::Pause => pause_impl(&MusicEnv::from_poise(ctx), guild_id).await,
+        MusicAction::Skip => skip_impl(&MusicEnv::from_poise(ctx), guild_id).await,
+        MusicAction::Stop => stop_impl(&MusicEnv::from_poise(ctx), guild_id).await,
         MusicAction::Queue => queue_impl(ctx, guild_id).await,
-        MusicAction::Loop => loop_impl(ctx, guild_id, query).await,
-        MusicAction::Shuffle => shuffle_impl(ctx, guild_id).await,
+        MusicAction::Loop => loop_impl(&MusicEnv::from_poise(ctx), guild_id, query).await,
+        MusicAction::Shuffle => shuffle_impl(&MusicEnv::from_poise(ctx), guild_id).await,
         MusicAction::Volume => volume_impl(ctx, guild_id, value).await,
         MusicAction::Search => search_impl(ctx, guild_id, query).await,
         MusicAction::Seek => seek_impl(ctx, guild_id, value).await,
@@ -1866,9 +1951,9 @@ async fn play_impl(
     Ok(())
 }
 
-async fn pause_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
-    ensure_same_channel(ctx).await?;
-    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+async fn pause_impl(env: &MusicEnv<'_>, guild_id: GuildId) -> Result<(), Error> {
+    ensure_same_channel(env, guild_id).await?;
+    let guild_state = env.vc.music_guild(guild_id.get());
     let message = {
         let mut guild = guild_state.lock().unwrap();
         match guild.current_handle.as_ref() {
@@ -1888,23 +1973,18 @@ async fn pause_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
     };
     match message {
         None => {
-            ctx.send(
-                poise::CreateReply::default()
-                    .content("再生中の曲がありません。")
-                    .ephemeral(true),
-            )
-            .await?;
+            env.ephemeral("再生中の曲がありません。").await?;
         }
         Some(message) => {
-            ctx.say(message).await?;
+            env.say(message).await?;
         }
     }
     Ok(())
 }
 
-async fn skip_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
-    ensure_same_channel(ctx).await?;
-    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+async fn skip_impl(env: &MusicEnv<'_>, guild_id: GuildId) -> Result<(), Error> {
+    ensure_same_channel(env, guild_id).await?;
+    let guild_state = env.vc.music_guild(guild_id.get());
     let (had_current, next) = {
         let mut guild = guild_state.lock().unwrap();
         if guild.current.is_none() {
@@ -1920,13 +2000,8 @@ async fn skip_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
             // スキップとして履歴へ結果を記録する（元: _note_track_finished）。
             if let Some(finished) = &finished {
                 let key = track_key(Some(&finished.input), None, finished.is_yt);
-                let mut history = ctx.data().vc.music_history.lock().unwrap();
-                history.record_outcome(
-                    finished.requester_id as i64,
-                    &key,
-                    false,
-                    ctx.data().vc.now(),
-                );
+                let mut history = env.vc.music_history.lock().unwrap();
+                history.record_outcome(finished.requester_id as i64, &key, false, env.vc.now());
             }
             // スキップでは1曲ループでも次へ進む（Python 版 _skip_impl と同じ）。
             let next = match guild.loop_mode {
@@ -1942,33 +2017,22 @@ async fn skip_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
         }
     };
     if !had_current {
-        ctx.send(
-            poise::CreateReply::default()
-                .content("再生中の曲がありません。")
-                .ephemeral(true),
-        )
-        .await?;
+        env.ephemeral("再生中の曲がありません。").await?;
         return Ok(());
     }
-    flush_music_history_if_needed(&ctx.data().vc);
+    flush_music_history_if_needed(env.vc);
     if let Some(track) = next {
-        start_track(
-            ctx.serenity_context(),
-            &ctx.data().vc,
-            guild_id.get(),
-            track,
-        )
-        .await;
+        start_track(env.serenity, env.vc, guild_id.get(), track).await;
     } else {
-        save_music_snapshot(&ctx.data().vc, guild_id.get());
+        save_music_snapshot(env.vc, guild_id.get());
     }
-    ctx.say("⏭️ スキップしました。").await?;
+    env.say("⏭️ スキップしました。").await?;
     Ok(())
 }
 
-async fn stop_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
-    ensure_same_channel(ctx).await?;
-    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+async fn stop_impl(env: &MusicEnv<'_>, guild_id: GuildId) -> Result<(), Error> {
+    ensure_same_channel(env, guild_id).await?;
+    let guild_state = env.vc.music_guild(guild_id.get());
     {
         let mut guild = guild_state.lock().unwrap();
         if let Some(handle) = guild.current_handle.take() {
@@ -1980,8 +2044,8 @@ async fn stop_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
         guild.paused = false;
     }
     // 停止で復旧対象は無くなる（スナップショットは削除される）。
-    save_music_snapshot(&ctx.data().vc, guild_id.get());
-    ctx.say("完全に停止し、キューをクリアしました。").await?;
+    save_music_snapshot(env.vc, guild_id.get());
+    env.say("完全に停止し、キューをクリアしました。").await?;
     Ok(())
 }
 
@@ -2043,8 +2107,12 @@ async fn queue_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
     Ok(())
 }
 
-async fn loop_impl(ctx: Context<'_>, guild_id: GuildId, mode: Option<String>) -> Result<(), Error> {
-    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+async fn loop_impl(
+    env: &MusicEnv<'_>,
+    guild_id: GuildId,
+    mode: Option<String>,
+) -> Result<(), Error> {
+    let guild_state = env.vc.music_guild(guild_id.get());
     let new_mode = {
         let mut guild = guild_state.lock().unwrap();
         match mode.as_deref() {
@@ -2053,31 +2121,27 @@ async fn loop_impl(ctx: Context<'_>, guild_id: GuildId, mode: Option<String>) ->
             Some("queue") => guild.loop_mode = LoopMode::Queue,
             Some(_) => {
                 drop(guild);
-                ctx.send(
-                    poise::CreateReply::default()
-                        .content("ループは off / track / queue のいずれかで指定してください。")
-                        .ephemeral(true),
-                )
-                .await?;
+                env.ephemeral("ループは off / track / queue のいずれかで指定してください。")
+                    .await?;
                 return Ok(());
             }
             None => guild.loop_mode = guild.loop_mode.next(),
         }
         guild.loop_mode
     };
-    ctx.say(format!("🔁 ループモード: **{}**", new_mode.label()))
+    env.say(&format!("🔁 ループモード: **{}**", new_mode.label()))
         .await?;
     Ok(())
 }
 
-async fn shuffle_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
-    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+async fn shuffle_impl(env: &MusicEnv<'_>, guild_id: GuildId) -> Result<(), Error> {
+    let guild_state = env.vc.music_guild(guild_id.get());
     let on = {
         let mut guild = guild_state.lock().unwrap();
         guild.shuffle = !guild.shuffle;
         guild.shuffle
     };
-    ctx.say(format!(
+    env.say(&format!(
         "🔀 シャッフル: **{}**",
         if on { "ON" } else { "OFF" }
     ))
@@ -2753,9 +2817,49 @@ fn panel_components() -> Vec<CreateActionRow> {
     ])]
 }
 
+/// パネルのボタン操作を実行する（戻り値 true でパネルを閉じる）。
+/// poise 文脈・serenity 文脈の両駆動ループから使う共通処理。
+/// 同一チャンネル確認は押した人に対して行う（元: _require_same_vc）。
+async fn handle_panel_action(env: &MusicEnv<'_>, guild_id: GuildId, action: &str) -> bool {
+    match action {
+        "music:pause" => {
+            let _ = pause_impl(env, guild_id).await;
+            false
+        }
+        "music:skip" => {
+            let _ = skip_impl(env, guild_id).await;
+            false
+        }
+        "music:stop" => {
+            let _ = stop_impl(env, guild_id).await;
+            true
+        }
+        "music:loop" => {
+            let _ = loop_impl(env, guild_id, None).await;
+            false
+        }
+        "music:shuffle" => {
+            let _ = shuffle_impl(env, guild_id).await;
+            false
+        }
+        _ => false,
+    }
+}
+
 /// 操作パネル（元: panel.py / ui.py の VoiceControlView）。
 async fn panel_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
     use poise::futures_util::StreamExt;
+    // この操作で新規接続した場合はパネルをここで出すので、VC参加時の
+    // 自動開始（ミュージックパネル）が二重に投稿しないよう控えを残す
+    // （元: _panel_impl の note_self_started）。
+    {
+        let now = ctx.data().vc.now();
+        ctx.data().vc.auto_start_notes.lock().unwrap().note(
+            guild_id.get() as i64,
+            "music_panel",
+            now,
+        );
+    }
     let guild_state = ctx.data().vc.music_guild(guild_id.get());
     let embed = {
         let guild = guild_state.lock().unwrap();
@@ -2771,6 +2875,9 @@ async fn panel_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
     let mut message = reply.into_message().await?;
     // パネル参照を復旧スナップショット用に保持する（元: panel_message）。
     guild_state.lock().unwrap().panel_ref = Some((ctx.channel_id().get(), message.id.get()));
+    // スナップショットへ新しいパネル参照を反映する（元: _panel_impl の
+    // _save_music_snapshot）。
+    save_music_snapshot(&ctx.data().vc, guild_id.get());
     let shard = ctx.serenity_context().shard.clone();
     let mut stream = Box::pin(
         message
@@ -2788,26 +2895,13 @@ async fn panel_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
                 serenity::CreateInteractionResponse::Acknowledge,
             )
             .await;
-        let mut close = false;
-        match action.as_str() {
-            "music:pause" => {
-                let _ = pause_impl(ctx, guild_id).await;
-            }
-            "music:skip" => {
-                let _ = skip_impl(ctx, guild_id).await;
-            }
-            "music:stop" => {
-                let _ = stop_impl(ctx, guild_id).await;
-                close = true;
-            }
-            "music:loop" => {
-                let _ = loop_impl(ctx, guild_id, None).await;
-            }
-            "music:shuffle" => {
-                let _ = shuffle_impl(ctx, guild_id).await;
-            }
-            _ => {}
-        }
+        let env = MusicEnv {
+            vc: &ctx.data().vc,
+            serenity: ctx.serenity_context(),
+            author_id: interaction.user.id,
+            reply: MusicReply::Poise(ctx),
+        };
+        let close = handle_panel_action(&env, guild_id, &action).await;
         let embed = {
             let guild = guild_state.lock().unwrap();
             queue_embed(&guild)
@@ -2825,6 +2919,108 @@ async fn panel_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
         }
     }
     Ok(())
+}
+
+/// 操作パネルを serenity レベルで投稿し、駆動ループを別タスクで回す
+/// （元: auto_start の _start_music_panel → _panel_impl の投稿部分）。
+/// 戻り値は投稿したパネルメッセージ。パネル参照はスナップショットへ
+/// 反映済み（呼び出し側は panel_ref の有無で成否を検証できる）。
+pub async fn post_panel_serenity(
+    ctx: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    channel_id: u64,
+) -> Result<serenity::Message, Error> {
+    let guild_state = data.vc.music_guild(guild_id);
+    let embed = {
+        let guild = guild_state.lock().unwrap();
+        queue_embed(&guild)
+    };
+    let message = ChannelId::new(channel_id)
+        .send_message(
+            ctx,
+            CreateMessage::new()
+                .embed(embed)
+                .components(panel_components()),
+        )
+        .await?;
+    guild_state.lock().unwrap().panel_ref = Some((channel_id, message.id.get()));
+    save_music_snapshot(&data.vc, guild_id);
+    spawn_panel_driver(ctx.clone(), data.vc.clone(), guild_id, message.clone());
+    Ok(message)
+}
+
+/// 既存のパネルメッセージへ駆動ループを付け直す（復旧時の再装着。
+/// 元: restore.py が panel_message を取り直して View を付け直す部分）。
+/// 新規投稿はしない。
+pub fn attach_panel_driver(
+    ctx: &serenity::Context,
+    vc: &Arc<super::VcState>,
+    guild_id: u64,
+    message: serenity::Message,
+) {
+    spawn_panel_driver(ctx.clone(), vc.clone(), guild_id, message);
+}
+
+/// パネル駆動ループを別タスクで起動する（serenity 文脈専用）。
+fn spawn_panel_driver(
+    ctx: serenity::Context,
+    vc: Arc<super::VcState>,
+    guild_id: u64,
+    message: serenity::Message,
+) {
+    tokio::spawn(async move {
+        drive_panel_loop(ctx, vc, guild_id, message).await;
+    });
+}
+
+/// serenity 文脈のパネル駆動ループ。フィードバックはパネルの
+/// チャンネルへの通常投稿（MusicReply::Channel）。
+async fn drive_panel_loop(
+    ctx: serenity::Context,
+    vc: Arc<super::VcState>,
+    guild_id: u64,
+    mut message: serenity::Message,
+) {
+    use poise::futures_util::StreamExt;
+    let shard = ctx.shard.clone();
+    let mut stream = Box::pin(
+        message
+            .await_component_interactions(&shard)
+            .timeout(Duration::from_secs(
+                crate::logic::vc::music::PANEL_TIMEOUT_SECONDS,
+            ))
+            .stream(),
+    );
+    while let Some(interaction) = stream.next().await {
+        let action = interaction.data.custom_id.clone();
+        let _ = interaction
+            .create_response(&ctx, serenity::CreateInteractionResponse::Acknowledge)
+            .await;
+        let env = MusicEnv {
+            vc: &vc,
+            serenity: &ctx,
+            author_id: interaction.user.id,
+            reply: MusicReply::Channel(message.channel_id),
+        };
+        let close = handle_panel_action(&env, GuildId::new(guild_id), &action).await;
+        let embed = {
+            let guild = vc.music_guild(guild_id);
+            let guild = guild.lock().unwrap();
+            queue_embed(&guild)
+        };
+        let _ = message
+            .edit(
+                &ctx,
+                serenity::EditMessage::new()
+                    .embed(embed)
+                    .components(panel_components()),
+            )
+            .await;
+        if close {
+            break;
+        }
+    }
 }
 
 // ---------------------------------------------------------------- seek

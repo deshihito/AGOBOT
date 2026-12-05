@@ -27,6 +27,10 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
   実行委譲（ShortcutMessageInteraction 相当の抽象待ち）、luna_ai の
   ストリーミング等、ops の PTY・all_stats、panels2 の分析画像・地震地図、
   server_setup のパネルボタン、public_ranking の DB 由来行。
+- 2026-12-05 のバッチ BV（port/compat-ranking）で public_ranking の DB 由来行
+  （コイン／RTA／サーバーボード＋名前解決＋updated_at の UTC 化）、auto_start の
+  music_panel 本体、music 復旧時のパネル再装着、saito の参加者ボードを解消した。
+  各行の現状欄に詳細を記載。
 
 ## ゲーム系
 
@@ -61,19 +65,19 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | vc/music | `/music` の speed（再生速度）・eq・spatial（立体音響）・files（音声ファイルID一覧）が ffmpeg フィルタ／HRTF／DB 連携で動作する | speed／eq／files はバッチ BN で実装済み。spatial は状態・パネル・eq='spatial' の保持まで実装済みで、再生音声への立体音響 DSP 本体（spatial.py の WFS/FDN 処理）のみ未移植 | 方式限界（DSP 本体のみ） |
 | vc/music | Spotify プレイリストの URL を渡すと展開して全曲をキューへ投入する | バッチ BR で修正済み（認証不要の embed スクレイピングで曲目を取得し、原本どおり ytsearch1 変換・上限50件・ステータス文言でキューへ投入） | 修正可能 |
 | vc/music | 再生履歴は `data/music_history.json` に永続化され、Bot 再起動後も残る | バッチ BR で修正済み（原本形式で永続化し、5件／10秒のフラッシュ判定で書き出す） | 修正可能 |
-| vc/music | Bot 再起動時、スナップショットから再生状態（キュー等）を、人が残っている VC へ通知なしで自動復旧する | バッチ BR で修正済み（節目保存＋30秒定期保存、起動時に復旧）。保存済みパネルへの View 再装着はコレクタ方式のため未再現（パネル参照の保存のみ） | 修正可能 |
+| vc/music | Bot 再起動時、スナップショットから再生状態（キュー等）を、人が残っている VC へ通知なしで自動復旧する | バッチ BR で修正済み（節目保存＋30秒定期保存、起動時に復旧）。保存済みパネルへの再装着もバッチ BV で修正済み（保存済みメッセージを取り直して駆動ループを付け直す。取れない場合は参照を落とし、新規投稿はしない＝原本 restore.py の作法どおり） | 修正可能 |
 | vc/voice（/vc パネル） | パネルは timeout=None の永続 View で、時間が経っても操作できる | バッチ BR で修正済み（コレクタの制限時間を撤去し無期限化） | 修正可能 |
 | vc/voice（/vc パネル） | パネルから music_search（楽曲検索・追加）／tts_say／tts_config を実行できる | バッチ BR で修正済み（music_search を配線し、再生開始まで music 側へ委ねる。tts_say／tts_config は配線済みだったことを確認） | 修正可能 |
 | vc/tts | say／settings はモーダルで入力する | バッチ BN で修正済み（モーダル方式） | 修正可能 |
 | vc/tts | tts.quest の API キーが Python 版に内蔵され、常にキー付きで合成 API を呼ぶ | 環境変数 `TTS_QUEST_API_KEY` が無ければキー無しで呼ぶため、キー無し時の制限・可否の範囲で挙動が変わりうる | 要実機 |
 | vc/auto_start | 新規セッション時に各機能の `_xxx_impl` を実行し、開始メッセージをまとめて中継投稿する | バッチ BR でまとめ中継の形式（成功行・失敗行の Embed 中継、失敗理由の整形、排他／無人ガード）は原本に合わせた。各機能の開始は poise Context の構造上 `_xxx_impl` 直呼びができず、serenity レベルの等価な開始処理を実行する | 方式限界（開始呼び出しの形のみ） |
-| vc/auto_start | music_panel の自動開始ではミュージックパネル本体を出す | 未解消。パネル駆動（pause／skip 等の impl 群）が poise Context 前提のため serenity レベルで呼べる投稿関数が無く、バッチ BR で案内メッセージ＋まとめ通知に失敗理由を出す形へ是正したのみ。本体投稿は music パネル駆動の serenity 化が前提 | 修正可能 |
+| vc/auto_start | music_panel の自動開始ではミュージックパネル本体を出す | バッチ BV で修正済み（パネル駆動の impl 群を応答口の抽象で poise／serenity 両対応にし、serenity レベルの投稿関数 post_panel_serenity＋駆動ループで本体をそのまま出す。成否は原本どおりパネル参照が立ったかで検証。同一チャンネル確認はパネルを開いた人でなくボタンを押した人に対して行う形に是正し、_panel_impl の note_self_started とスナップショット保存も追加） | 修正可能 |
 | vc/globalvc | テキスト中継は Webhook で投稿者名・アバターを再現して投稿する | バッチ BN で修正済み（Webhook 中継） | 修正可能 |
 | vc/globalvc | Bot 再起動後は restore.py が保存済みの参加状態からルーム接続を自動復旧する | バッチ BR で修正済み（参加詳細を保存し、起動時にルーム接続を自動復旧。通知は送らない） | 修正可能 |
 | vc/karaoke | ASR はローカル Vosk モデルで、API キー不要（モデルがあれば開始できる）。認識結果で歌詞一致率を採点する | Sarashina ASR を使うためキー未設定時は開始自体できず、認識・採点結果も ASR エンジン差で変わりうる。Vosk はネイティブ libvosk とモデル素材が前提で、現行の Rust スタックには無いため再現不可 | 方式限界 |
 | vc/karaoke | 字幕・結果は Webhook「Karaoke-Lyrics」から字幕風に投稿する | バッチ BR で修正済み（Webhook「Karaoke-Lyrics」を find-or-create し、原本形式で字幕投稿する） | 修正可能 |
 | vc/karaoke・vc/rec・vc/transcription・vc/voicechanger・vc/echo（vc_feature_restore） | Bot 再起動後、人が VC に残っていれば、保存した設定で各機能のセッションを新規に再開する | バッチ BR で修正済み（5機能ともスナップショット保存＋起動時再開を配線し、接続の全解放時にもクリアする）。なお echo は Python 原本に restore.py が無く、共通形式で新規実装した（原本に無い挙動の追加） | 修正可能 |
-| vc/saito | マッチ開始時に参加メンバー一覧の画像カードを送る | バッチ BR で修正済み（match_image 準拠のカード画像を両サーバーへ送信）。「参加メンバーを表示」ボタンで出す参加者ボードのみ未実装 | 修正可能 |
+| vc/saito | マッチ開始時に参加メンバー一覧の画像カードを送る | バッチ BR で修正済み（match_image 準拠のカード画像を両サーバーへ送信）。「参加メンバーを表示」ボタンと参加者ボードもバッチ BV で実装済み（開始カード画像にのみボタンを両サーバーへ付け、押した人だけに見える leaderboard 形式ボードを ephemeral で返す。両セクション合計60件上限・accent (37, 99, 235)。並び順は原本の VC 参加順をキャッシュから復元できないためユーザー ID 順で安定化） | 修正可能 |
 | vc/saito | 音声は Opus パケットをそのまま相手サーバーへ転送する | Songbird の復号済み PCM をミックスして転送するため、音質・遅延が変わりうる | 方式限界 |
 | vc/radio | ストリーム切断時は FFmpeg の `-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5` が一次復旧する | バッチ BR で修正済み（FFmpeg 子プロセス入力に原本の再接続オプションを付けて一次復旧させ、プロセス終了時はスーパーバイザーが引き継ぐ。ffmpeg が無い環境では HttpRequest にフォールバック） | 修正可能 |
 | vc/radio | スーパーバイザーが全ギルドの設定を走査するため、Bot 再起動直後から 24/7 ラジオの復帰が始まる | バッチ BR で修正済み（監視対象を実行状態のあるギルド ∪ radio 設定を持つ全ギルドにし、起動直後から復帰が始まる） | 修正可能 |
@@ -181,7 +185,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | support/welcome | ウェルカムカードには参加者のアバター実画像が合成される | 解消済み（BQ: アバターを取得し円形マスクで合成） | 解消済み |
 | support/welcome | フォント素材が配置されていればウェルカムカード画像が添付される | フォント候補（assets/fonts 配下等）が見つからなければカードなしで Embed のみ送る | 要素材 |
 | support/daily_report | 日報 DM には items／workshop 由来の行も含まれる | 解消済み（BQ: items / workshop を Arc 化し日報ドライバへ渡して行を追加） | 解消済み |
-| support/public_ranking | Web /ranking には bump／up／rta とサーバーボードの行も DB から出る | データ源がローカルの EXP／ウォレットのみで、bump／up／rta とサーバーボードは空で出る | 修正可能 |
+| support/public_ranking | Web /ranking には bump／up／rta とサーバーボードの行も DB から出る | 解消済み（BV: コイン行は BOT 自前 API 経由で users テーブルを balance 降順・上位50件、RTA は bump_rta_events をサービス9種×fast／slow で elapsed 方向に1000件×最大3ページ走査し代表記録化。取得は同期クライアントのため spawn_blocking で実行し、コイン取得失敗時は原本どおりその周期の書き出し自体をスキップ、RTA のボード単位失敗は空で続行。サーバーボードは原本どおりローカルの server_analytics 日次集計から構築し、在籍ギルドのみ・オプトアウト除外・guild_info は上位50件分だけキャッシュから引く。名前解決も user_names 相当（TTL 1時間キャッシュ→キャッシュ→fetch 最大25件→フォールバック表記）に是正し、updated_at は UTC isoformat に統一。API 未設定時は保存層のフォールバック方針どおりコイン=ウォレットファイル、RTA=data/rta.json の蓄積記録から組む） | 解消済み |
 | support/quest | フィードが非JSON（RSS 2.0）の場合は RSS フォールバックで解釈して通知する | 解消済み（BQ: sns の parse_rss_feed を共用） | 解消済み |
 | support/sns | 巡回送信が失敗した分は未読のまま残り、次回巡回で再送される | 解消済み（BQ: 送信成功分だけ seen へ追加し、失敗時はエラー文言を残して止める） | 解消済み |
 | support/mod（guild_settings） | 設定は自前API経由の guild_settings が正で、Web ダッシュボード等で保存した設定が Bot に効く | 解消済み（BK の shared KV 遠隔バックエンドで接続済み。env BOT_API_BASE_URL / BOT_API_KEY 設定時に対象になり、未設定時はローカル。実接続の疎通確認は未実施） | 解消済み（実接続は要実機） |

@@ -929,7 +929,7 @@ pub fn spawn_drivers(ctx: serenity::Context, data: &Data) {
     let settings = data.guild_settings.clone();
     spawn_status_updater(ctx.clone(), ops.clone());
     spawn_bot_status(ctx.clone(), ops.clone());
-    spawn_public_ranking(ctx.clone(), data.exp.clone());
+    spawn_public_ranking(ctx.clone(), data.exp.clone(), settings.clone());
     spawn_muted_expiry(ctx.clone(), ops.clone());
     spawn_daily_report(
         ctx.clone(),
@@ -1086,6 +1086,7 @@ fn spawn_bot_status(ctx: serenity::Context, ops: Arc<SupportOpsState>) {
 fn spawn_public_ranking(
     ctx: serenity::Context,
     exp_feature: Arc<std::sync::Mutex<crate::features::general::exp::ExpFeature>>,
+    settings: Arc<GuildSettingsStore>,
 ) {
     use crate::logic::support::public_ranking as logic;
     tokio::spawn(async move {
@@ -1095,68 +1096,459 @@ fn spawn_public_ranking(
         loop {
             interval.tick().await;
             sync_guild_registry(&ctx);
-            // EXP 行（全体合算）。
-            let exp_rows: Vec<logic::Json> = {
-                let exp = exp_feature.lock().unwrap();
-                crate::features::general::exp::build_rows(&exp, "general", None)
-                    .iter()
-                    .map(|row| {
-                        logic::Json::Obj(vec![
-                            ("user_id".to_string(), logic::Json::Int(row.user_id as i64)),
-                            ("value".to_string(), logic::Json::Int(row.value)),
-                            (
-                                "general_level".to_string(),
-                                logic::Json::Int(row.general_level),
-                            ),
-                        ])
-                    })
-                    .collect()
+            let Some(snapshot) = collect_public_ranking(&ctx, &exp_feature, &settings).await else {
+                // コイン取得の失敗時はこの周期の書き出し自体を
+                // スキップする（元: cog が例外を握って次回周期で
+                // 再試行する）。
+                continue;
             };
-            // コイン行（ウォレットファイルの全残高）。
-            let coin_rows: Vec<logic::Json> = {
-                let path = crate::features::game::data_file("wallet_local.json");
-                let mut rows = Vec::new();
-                if let Some(CommonJson::Obj(pairs)) =
-                    crate::shared::json_store::read_json_file(&path)
-                {
-                    for (user_id, value) in pairs {
-                        if let (Ok(uid), CommonJson::Int(balance)) = (user_id.parse::<i64>(), value)
-                        {
-                            rows.push(logic::Json::Obj(vec![
-                                ("user_id".to_string(), logic::Json::Int(uid)),
-                                ("balance".to_string(), logic::Json::Int(balance)),
-                            ]));
-                        }
-                    }
-                }
-                rows
-            };
-            // 名前はキャッシュのメンバーから引ける分だけ。
-            let mut names: Vec<(i64, String)> = Vec::new();
-            for guild_id in ctx.cache.guilds() {
-                if let Some(guild) = ctx.cache.guild(guild_id) {
-                    for member in guild.members.values() {
-                        names.push((member.user.id.get() as i64, member.user.name.clone()));
-                    }
-                }
-            }
-            names.sort();
-            names.dedup();
-            let now_text = earthquake::isoformat_jst(now_unix());
-            let snapshot = logic::build_snapshot(
-                &exp_rows,
-                &coin_rows,
-                &names,
-                &now_text,
-                &[],
-                &[],
-                None,
-                None,
-                &[],
-            );
             store.put("snapshot", super::ops_state::from_public_ranking(&snapshot));
         }
     });
+}
+
+/// 公開ランキングのスナップショットを実データから集計する
+/// （元: snapshot.collect_snapshot）。コイン取得に失敗した場合は
+/// None（この周期は書き出さない）。
+async fn collect_public_ranking(
+    ctx: &serenity::Context,
+    exp_feature: &Arc<std::sync::Mutex<crate::features::general::exp::ExpFeature>>,
+    settings: &Arc<GuildSettingsStore>,
+) -> Option<crate::logic::support::public_ranking::Json> {
+    use crate::logic::support::public_ranking as logic;
+    // EXP 行（全体合算、ローカル EXP）。
+    let exp_rows: Vec<logic::Json> = {
+        let exp = exp_feature.lock().unwrap();
+        crate::features::general::exp::build_rows(&exp, "general", None)
+            .iter()
+            .map(|row| {
+                logic::Json::Obj(vec![
+                    ("user_id".to_string(), logic::Json::Int(row.user_id as i64)),
+                    ("value".to_string(), logic::Json::Int(row.value)),
+                    (
+                        "general_level".to_string(),
+                        logic::Json::Int(row.general_level),
+                    ),
+                ])
+            })
+            .collect()
+    };
+    // コイン行と RTA ボード。原本は DB（BOT 自前 API 経由で users /
+    // bump_rta_events を取得する。同期クライアントのため
+    // spawn_blocking へ逃がす（Python 版の to_thread 相当）。
+    // API 未設定時は保存層のフォールバック方針に合わせてローカル
+    // 記録（ウォレットファイル＋data/rta.json）から組む。
+    let remote = tokio::task::spawn_blocking(fetch_remote_ranking)
+        .await
+        .unwrap_or(RemoteRanking::Failed);
+    let (coin_rows, rta_boards) = match remote {
+        RemoteRanking::Ok(remote) => (remote.coin_rows, remote.rta_boards),
+        RemoteRanking::Failed => return None,
+        RemoteRanking::NoClient => local_ranking_rows(),
+    };
+    // サーバーボード（データ源はローカルの server_analytics 日次集計）。
+    let (server_boards, guild_info) = collect_server_boards(ctx, settings);
+    // 名前解決の対象を原本と同じ順（EXP→コイン→RTA）で集める。
+    let mut user_ids: Vec<i64> = Vec::new();
+    let mut push_id = |user_id: i64| {
+        if user_id != 0 && !user_ids.contains(&user_id) {
+            user_ids.push(user_id);
+        }
+    };
+    for row in exp_rows.iter().take(logic::TOP_N) {
+        push_id(logic::as_int(row.get("user_id")));
+    }
+    for row in &coin_rows {
+        push_id(logic::as_int(row.get("user_id")));
+    }
+    for service in logic::RTA_SERVICE_TYPES {
+        for key in ["fast", "slow"] {
+            if let Some(logic::Json::Arr(rows)) =
+                rta_boards.get(service).and_then(|board| board.get(key))
+            {
+                for row in rows {
+                    push_id(logic::as_int(row.get("user_id")));
+                }
+            }
+        }
+    }
+    drop(push_id);
+    let names = resolve_ranking_names(ctx, &user_ids).await;
+    // updated_at は UTC の isoformat（原本どおり）。
+    let now_text = crate::shared::bot_api::utc_now_iso();
+    Some(logic::build_snapshot(
+        &exp_rows,
+        &coin_rows,
+        &names,
+        &now_text,
+        &[],
+        &[],
+        Some(&rta_boards),
+        Some(&server_boards),
+        &guild_info,
+    ))
+}
+
+/// DB API からの取得結果（コイン行＋RTA ボード）。
+struct RemoteRankingData {
+    coin_rows: Vec<crate::logic::support::public_ranking::Json>,
+    rta_boards: crate::logic::support::public_ranking::Json,
+}
+
+enum RemoteRanking {
+    /// API 未設定（ローカル記録へフォールバックする）。
+    NoClient,
+    /// コイン取得に失敗（この周期は書き出さない）。
+    Failed,
+    Ok(RemoteRankingData),
+}
+
+/// コイン行と RTA ボードを BOT 自前 API から同期取得する
+/// （元: collect_snapshot の _fetch_coins / _fetch_rta_board）。
+fn fetch_remote_ranking() -> RemoteRanking {
+    use crate::logic::support::public_ranking as logic;
+    use crate::shared::bot_api::{BotApiOrder, QueryAction, QueryBody};
+    let Some(client) = crate::shared::bot_api::shared_client() else {
+        return RemoteRanking::NoClient;
+    };
+    // コイン行: users テーブルを balance 降順・上位 TOP_N 件。
+    let mut body = QueryBody::new("users", QueryAction::Select);
+    body.columns = Some("user_id, balance".to_string());
+    body.order = vec![BotApiOrder::new("balance", true)];
+    body.limit = Some(logic::TOP_N as u64);
+    let coin_rows = match client.query(&body) {
+        Ok(rows) => rows
+            .iter()
+            .map(super::ops_state::to_public_ranking)
+            .collect(),
+        Err(_) => return RemoteRanking::Failed,
+    };
+    // RTA ボード: サービス×fast/slow。ボード単位の失敗は空で続行する。
+    let mut boards: Vec<(String, logic::Json)> = Vec::new();
+    for service in logic::RTA_SERVICE_TYPES {
+        let mut entry: Vec<(String, logic::Json)> = Vec::new();
+        for (key, slowest) in [("fast", false), ("slow", true)] {
+            let rows = fetch_rta_board(&client, service, slowest).unwrap_or_default();
+            entry.push((key.to_string(), logic::Json::Arr(rows)));
+        }
+        boards.push((service.to_string(), logic::Json::Obj(entry)));
+    }
+    RemoteRanking::Ok(RemoteRankingData {
+        coin_rows,
+        rta_boards: logic::Json::Obj(boards),
+    })
+}
+
+/// RTA 1ボード分を取得する（元: _fetch_rta_board）。
+/// elapsed の方向に1000件×最大3ページ走査し、ユーザーごとの
+/// 代表記録（最初の1件）を TOP_N 人ぶん拾う。
+fn fetch_rta_board(
+    client: &Arc<crate::shared::bot_api::BotApiClient>,
+    event_type: &str,
+    slowest: bool,
+) -> Option<Vec<crate::logic::support::public_ranking::Json>> {
+    use crate::logic::support::public_ranking as logic;
+    use crate::shared::bot_api::{BotApiFilter, BotApiOrder, QueryAction, QueryBody};
+    const PAGE_SIZE: u64 = 1000;
+    let mut events: Vec<logic::Json> = Vec::new();
+    let mut picked: Vec<logic::Json> = Vec::new();
+    for page in 0..3u64 {
+        let mut body = QueryBody::new("bump_rta_events", QueryAction::Select);
+        body.columns = Some("user_id, elapsed_ms, completed_at".to_string());
+        body.filters = vec![BotApiFilter::eq(
+            "event_type",
+            CommonJson::Str(event_type.to_string()),
+        )];
+        body.order = vec![
+            BotApiOrder::new("elapsed_ms", slowest),
+            BotApiOrder::new("completed_at", false),
+        ];
+        body.limit = Some(PAGE_SIZE);
+        body.offset = Some(page * PAGE_SIZE);
+        let rows = client.query(&body).ok()?;
+        let fetched = rows.len() as u64;
+        events.extend(rows.iter().map(super::ops_state::to_public_ranking));
+        picked = logic::best_rta_rows(&events, logic::TOP_N);
+        if picked.len() >= logic::TOP_N || fetched < PAGE_SIZE {
+            break;
+        }
+    }
+    Some(picked)
+}
+
+/// API 未設定時のローカル行: コインはウォレットファイルの全残高、
+/// RTA は data/rta.json の蓄積記録（RtaFeature と同じファイル）を
+/// kind 別に整列して代表記録化する。
+fn local_ranking_rows() -> (
+    Vec<crate::logic::support::public_ranking::Json>,
+    crate::logic::support::public_ranking::Json,
+) {
+    use crate::logic::support::public_ranking as logic;
+    let coin_rows: Vec<logic::Json> = {
+        let path = crate::features::game::data_file("wallet_local.json");
+        let mut rows = Vec::new();
+        if let Some(CommonJson::Obj(pairs)) = crate::shared::json_store::read_json_file(&path) {
+            for (user_id, value) in pairs {
+                if let (Ok(uid), CommonJson::Int(balance)) = (user_id.parse::<i64>(), value) {
+                    rows.push(logic::Json::Obj(vec![
+                        ("user_id".to_string(), logic::Json::Int(uid)),
+                        ("balance".to_string(), logic::Json::Int(balance)),
+                    ]));
+                }
+            }
+        }
+        rows
+    };
+    // (user_id, elapsed_ms, at) を kind 別に集める。
+    let mut by_kind: std::collections::HashMap<String, Vec<(i64, i64, i64)>> =
+        std::collections::HashMap::new();
+    let rta_path = std::path::PathBuf::from("data/rta.json");
+    if let Some(root) = crate::shared::json_store::read_json_file(&rta_path) {
+        if let Some(CommonJson::Arr(records)) = root.get("records") {
+            for record in records {
+                let Some(CommonJson::Str(kind)) = record.get("kind") else {
+                    continue;
+                };
+                by_kind.entry(kind.clone()).or_default().push((
+                    common_json_i64(record.get("user_id")),
+                    common_json_i64(record.get("elapsed_ms")),
+                    common_json_i64(record.get("at")),
+                ));
+            }
+        }
+    }
+    let mut boards: Vec<(String, logic::Json)> = Vec::new();
+    for service in logic::RTA_SERVICE_TYPES {
+        let records = by_kind.get(service).cloned().unwrap_or_default();
+        let mut entry: Vec<(String, logic::Json)> = Vec::new();
+        for (key, slowest) in [("fast", false), ("slow", true)] {
+            let mut sorted = records.clone();
+            sorted.sort_by(|a, b| {
+                let elapsed = if slowest {
+                    b.1.cmp(&a.1)
+                } else {
+                    a.1.cmp(&b.1)
+                };
+                elapsed
+                    .then_with(|| a.2.cmp(&b.2))
+                    .then_with(|| a.0.cmp(&b.0))
+            });
+            let rows: Vec<logic::Json> = sorted
+                .iter()
+                .map(|(user_id, elapsed_ms, at)| {
+                    logic::Json::Obj(vec![
+                        ("user_id".to_string(), logic::Json::Int(*user_id)),
+                        ("elapsed_ms".to_string(), logic::Json::Int(*elapsed_ms)),
+                        (
+                            "completed_at".to_string(),
+                            logic::Json::Str(utc_iso_from_epoch(*at)),
+                        ),
+                    ])
+                })
+                .collect();
+            entry.push((
+                key.to_string(),
+                logic::Json::Arr(logic::best_rta_rows(&rows, logic::TOP_N)),
+            ));
+        }
+        boards.push((service.to_string(), logic::Json::Obj(entry)));
+    }
+    (coin_rows, logic::Json::Obj(boards))
+}
+
+/// サーバー対抗ボードの集計（元: _collect_server_boards）。
+/// Bot が在籍するギルドのみに絞り、オプトアウトは build_rows 側で
+/// 除外する。guild_info は行の上位 TOP_N 件分だけキャッシュから引く。
+fn collect_server_boards(
+    ctx: &serenity::Context,
+    settings: &Arc<GuildSettingsStore>,
+) -> (
+    crate::logic::support::public_ranking::Json,
+    Vec<(i64, crate::logic::support::public_ranking::Json)>,
+) {
+    use crate::features::general::server_ranking as sr;
+    use crate::logic::support::public_ranking as logic;
+    let in_guild: std::collections::HashSet<String> = ctx
+        .cache
+        .guilds()
+        .iter()
+        .map(|g| g.get().to_string())
+        .collect();
+    let snapshots: Vec<(String, crate::logic::general::server_ranking::GuildSnapshot)> =
+        sr::load_snapshots()
+            .into_iter()
+            .filter(|(gid, _)| in_guild.contains(gid))
+            .collect();
+    let opted_out: Vec<String> = settings
+        .all_raw_sections("server_analytics")
+        .into_iter()
+        .filter(|(_, section)| {
+            matches!(section.get("ranking_optout"), Some(CommonJson::Bool(true)))
+        })
+        .map(|(gid, _)| gid)
+        .collect();
+    let today = sr::today_jst();
+    let mut boards: Vec<(String, logic::Json)> = Vec::new();
+    let mut period_rows: Vec<Vec<crate::logic::general::server_ranking::RankingRow>> = Vec::new();
+    for period in logic::SERVER_PERIODS {
+        let rows = crate::logic::general::server_ranking::build_rows(
+            &snapshots, period, today, &opted_out,
+        );
+        boards.push((
+            period.to_string(),
+            logic::Json::Arr(
+                rows.iter()
+                    .map(|row| {
+                        logic::Json::Obj(vec![
+                            ("guild_id".to_string(), logic::Json::Int(row.guild_id)),
+                            ("points".to_string(), logic::Json::Int(row.points)),
+                            ("actives".to_string(), logic::Json::Int(row.actives)),
+                            ("messages".to_string(), logic::Json::Int(row.messages)),
+                            ("vc_seconds".to_string(), logic::Json::Int(row.vc_seconds)),
+                        ])
+                    })
+                    .collect(),
+            ),
+        ));
+        period_rows.push(rows);
+    }
+    let mut guild_info: Vec<(i64, logic::Json)> = Vec::new();
+    for rows in &period_rows {
+        for row in rows.iter().take(logic::TOP_N) {
+            if guild_info.iter().any(|(gid, _)| *gid == row.guild_id) {
+                continue;
+            }
+            let Some(guild) = ctx.cache.guild(GuildId::new(row.guild_id as u64)) else {
+                continue;
+            };
+            let icon = guild
+                .icon_url()
+                .map(logic::Json::Str)
+                .unwrap_or(logic::Json::Null);
+            guild_info.push((
+                row.guild_id,
+                logic::Json::Obj(vec![
+                    ("name".to_string(), logic::Json::Str(guild.name.clone())),
+                    ("icon".to_string(), icon),
+                ]),
+            ));
+        }
+    }
+    (logic::Json::Obj(boards), guild_info)
+}
+
+/// CommonJson から整数を取り出す（数値・数値文字列のみ、失敗時は 0）。
+fn common_json_i64(value: Option<&CommonJson>) -> i64 {
+    match value {
+        Some(CommonJson::Int(n)) => *n,
+        Some(CommonJson::Num(n)) => *n as i64,
+        Some(CommonJson::Str(s)) => s.trim().parse().unwrap_or(0),
+        _ => 0,
+    }
+}
+
+/// 名前解決用モジュールキャッシュ（元: user_names の _CACHE、TTL 1時間）。
+static RANKING_NAME_CACHE: std::sync::Mutex<
+    Option<std::collections::HashMap<i64, (String, std::time::Instant)>>,
+> = std::sync::Mutex::new(None);
+
+fn ranking_name_cache_get(user_id: i64) -> Option<String> {
+    let guard = RANKING_NAME_CACHE.lock().unwrap();
+    let (name, saved_at) = guard.as_ref()?.get(&user_id)?;
+    if saved_at.elapsed() <= Duration::from_secs(3600) {
+        Some(name.clone())
+    } else {
+        None
+    }
+}
+
+fn ranking_name_cache_put(user_id: i64, name: &str) {
+    if name.is_empty() {
+        return;
+    }
+    let mut guard = RANKING_NAME_CACHE.lock().unwrap();
+    guard
+        .get_or_insert_with(std::collections::HashMap::new)
+        .insert(user_id, (name.to_string(), std::time::Instant::now()));
+}
+
+/// 名前が一切解決できない場合の統一フォールバック表記
+/// （元: user_names.fallback_name）。
+fn fallback_ranking_name(user_id: i64) -> String {
+    let text = user_id.to_string();
+    let tail = &text[text.len().saturating_sub(4)..];
+    format!("ユーザー(…{tail:0>4})")
+}
+
+/// 表示名の一括解決（元: user_names.resolve_display_names）。
+/// モジュールキャッシュ → serenity キャッシュ（global_name 優先）→
+/// fetch（未解決分を最大25件）→ フォールバック表記。
+async fn resolve_ranking_names(ctx: &serenity::Context, user_ids: &[i64]) -> Vec<(i64, String)> {
+    let mut resolved: Vec<(i64, String)> = Vec::new();
+    let mut pending: Vec<i64> = Vec::new();
+    for &user_id in user_ids {
+        if let Some(name) = ranking_name_cache_get(user_id) {
+            resolved.push((user_id, name));
+            continue;
+        }
+        if let Some(user) = ctx.cache.user(UserId::new(user_id as u64)) {
+            let name = user
+                .global_name
+                .clone()
+                .unwrap_or_else(|| user.name.clone());
+            ranking_name_cache_put(user_id, &name);
+            resolved.push((user_id, name));
+            continue;
+        }
+        pending.push(user_id);
+    }
+    let mut fetched: std::collections::HashMap<i64, String> = std::collections::HashMap::new();
+    for &user_id in pending.iter().take(25) {
+        if let Ok(user) = UserId::new(user_id as u64).to_user(&ctx.http).await {
+            let name = user
+                .global_name
+                .clone()
+                .unwrap_or_else(|| user.name.clone());
+            ranking_name_cache_put(user_id, &name);
+            fetched.insert(user_id, name);
+        }
+    }
+    for &user_id in &pending {
+        let name = fetched
+            .get(&user_id)
+            .cloned()
+            .unwrap_or_else(|| fallback_ranking_name(user_id));
+        resolved.push((user_id, name));
+    }
+    resolved
+}
+
+/// エポック秒 → UTC の ISO8601（秒精度・+00:00）。
+/// ローカル RTA 記録の completed_at 表記用。
+fn utc_iso_from_epoch(secs: i64) -> String {
+    let days = secs.div_euclid(86_400);
+    let rem = secs.rem_euclid(86_400);
+    let (year, month, day) = civil_from_days_utc(days);
+    format!(
+        "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}+00:00",
+        rem / 3600,
+        (rem % 3600) / 60,
+        rem % 60
+    )
+}
+
+/// 日数（1970-01-01 起点）から年月日を求める（Howard Hinnant の変換）。
+fn civil_from_days_utc(z: i64) -> (i64, u32, u32) {
+    let z = z + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
+    (if m <= 2 { y + 1 } else { y }, m, d)
 }
 
 /// guild_registry の同期（元: guild_registry.sync_all）。
