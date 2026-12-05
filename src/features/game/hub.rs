@@ -1349,7 +1349,7 @@ pub async fn restore_on_startup(http: &serenity::Context, data: &Data) {
         };
         let entries: Vec<(String, Json)> = section.clone();
         for (key, entry) in entries {
-            restore_entry(http, &ctx, game_id, &key, &entry).await;
+            restore_entry(http, &ctx, data, game_id, &key, &entry).await;
         }
     }
 }
@@ -1357,6 +1357,7 @@ pub async fn restore_on_startup(http: &serenity::Context, data: &Data) {
 async fn restore_entry(
     http: &serenity::Context,
     ctx: &RestoreCtx,
+    data: &Data,
     game_id: &str,
     key: &str,
     entry: &Json,
@@ -1453,6 +1454,14 @@ async fn restore_entry(
                     );
                 }
                 _ => clear_restore_entry(ctx, game_id, key),
+            }
+        }
+        "jinrou" => {
+            // 人狼は再開パネル送信＋対局タスク起動まで行う復旧
+            // （Deps が要るため Data 経由で呼ぶ）。
+            if !super::jinrou::flow::restore_session(http, data, channel_id, guild_id, state).await
+            {
+                clear_restore_entry(ctx, game_id, key);
             }
         }
         // 復旧ドライバの無いゲームは、有効なエントリを残す。

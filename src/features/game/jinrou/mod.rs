@@ -10,23 +10,28 @@
 //! レート台帳だけを持つ。
 //!
 //! 原本との主な差分（詳細は flow.rs 冒頭）:
-//! - グローバル対局（他サーバーとのマッチング・Webhook 中継）は未対応。
-//!   ハブで「全体」を選ぶと未対応の案内を返す。
+//! - グローバル対局（他サーバーとのマッチング・Webhook 中継）は
+//!   バッチ BY で配線済み。残る差分は flow.rs 冒頭に記載
+//!   （再戦ボタンは発信チャンネルのコピーのみで待つ等）。
 //! - AI 補完（ai_fill.py の LLM 席）と放置時の代打ち（autoplay.py）は
 //!   ai_fill.rs / autoplay.rs で配線済み（生成は DeepAI Code 経由、
 //!   代打ちは d1 エンドポイント経由）。
 //! - レートは原本では Supabase の jinrou_ratings テーブル。ここでは
 //!   data/jinrou_ratings.json に同じ項目（rating/wins/losses/games_played）
 //!   で保持するローカル台帳で代替する。
-//! - 役職確認の画像（Assets の役職 PNG）は素材が未配置のため付けない。
+//! - 役職確認の画像（Assets の役職 PNG）はバッチ BY で原本から
+//!   取り込み済み。原本は MediaGallery、こちらは Embed の画像で表示する。
 //! - 役職確認ボタンは原本では最初の議論パネルに差し替えられて消えるが、
 //!   ここでは対局中ずっと使えるよう独立メッセージで残す（復旧時の原本の
 //!   挙動はこちらに近い）。
-//! - 対局スナップショットによる再起動復旧（jinrou_snapshot.py）は未配線。
+//! - 対局スナップショットによる再起動復旧（jinrou_snapshot.py）は
+//!   バッチ BY で snapshot.rs に配線済み（フェーズ境界のみ・
+//!   グローバル対局は対象外、という原本仕様どおり）。
 
 pub mod ai_fill;
 pub mod autoplay;
 pub mod flow;
+pub mod snapshot;
 
 pub use flow::{jinrou, start_from_hub, HubStart};
 
@@ -37,8 +42,8 @@ use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ComponentInteraction, CreateEmbed, CreateInteractionResponse, CreateInteractionResponseMessage,
-    CreateMessage, Message,
+    ComponentInteraction, CreateAttachment, CreateEmbed, CreateInteractionResponse,
+    CreateInteractionResponseMessage, CreateMessage, CreateWebhook, ExecuteWebhook, Message,
 };
 
 use crate::features::{Data, Error};
@@ -87,6 +92,12 @@ pub struct JinrouSession {
     pub review: Mutex<ReviewLog>,
     /// AI 補完の状態（トグル・AI 席・私的情報・公開ログ）。
     pub ai: Mutex<ai_fill::AiFillState>,
+    /// 配信先チャンネル一覧（元: JinrouGame.channels。ローカル対局は
+    /// 発信チャンネルのみ、グローバル対局は合流した全チャンネル）。
+    pub channels: Mutex<Vec<u64>>,
+    /// グローバル発言中継の Webhook キャッシュ {チャンネルID: Webhook}
+    /// （元: JinrouCog.webhook_cache）。
+    pub webhooks: Mutex<HashMap<u64, serenity::Webhook>>,
     pub guild_id: u64,
     pub channel_id: u64,
 }
@@ -103,6 +114,8 @@ impl JinrouSession {
             end_request: Mutex::new(None),
             review: Mutex::new(ReviewLog::default()),
             ai: Mutex::new(ai_fill::AiFillState::default()),
+            channels: Mutex::new(vec![channel_id]),
+            webhooks: Mutex::new(HashMap::new()),
             guild_id,
             channel_id,
         }
@@ -141,6 +154,51 @@ pub fn session_of(data: &Data, channel_id: u64) -> Option<Arc<JinrouSession>> {
         .unwrap()
         .get(&channel_id)
         .cloned()
+}
+
+/// 発言・ボタン操作の解決用にセッションを引く（元: JinrouCog.get_game）。
+/// そのチャンネルのローカル対局を優先し、無ければ参加チャンネルに
+/// そのチャンネルを含むグローバル対局を返す。
+pub fn find_session(data: &Data, channel_id: u64) -> Option<Arc<JinrouSession>> {
+    if let Some(session) = session_of(data, channel_id) {
+        return Some(session);
+    }
+    let global = data.jinrou_global.lock().unwrap().clone()?;
+    if global.channels.lock().unwrap().contains(&channel_id) {
+        Some(global)
+    } else {
+        None
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 対局ループが Data から必要とする共有状態の束（バッチ BY）
+// ---------------------------------------------------------------------------
+
+/// 復旧タスクが所有権を持って対局を回せるよう、必要な Arc だけを
+/// 束ねたもの。Data から `jinrou_deps` で作る。
+#[derive(Clone)]
+pub struct JinrouDeps {
+    pub ai_clients: Arc<crate::features::general::ai_client::AiClients>,
+    pub guild_settings: Arc<crate::features::support::GuildSettingsStore>,
+    pub party_ranking: Arc<Mutex<crate::logic::game::hub::party_ranking::PartyRanking>>,
+    pub ratings: Arc<Mutex<JinrouRatings>>,
+    pub game_restore: Arc<Mutex<JsonStore>>,
+    pub sessions: Arc<Mutex<HashMap<u64, Arc<JinrouSession>>>>,
+    pub global: Arc<Mutex<Option<Arc<JinrouSession>>>>,
+}
+
+/// Data から対局ループ用の依存束を作る。
+pub fn jinrou_deps(data: &Data) -> JinrouDeps {
+    JinrouDeps {
+        ai_clients: data.ai.clients.clone(),
+        guild_settings: data.guild_settings.clone(),
+        party_ranking: data.party_ranking.clone(),
+        ratings: data.jinrou_ratings.clone(),
+        game_restore: data.game_restore.clone(),
+        sessions: data.jinrou_sessions.clone(),
+        global: data.jinrou_global.clone(),
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -308,17 +366,22 @@ pub fn rating_embed(data: &Data, user_id: u64, user_name: &str) -> CreateEmbed {
 // ---------------------------------------------------------------------------
 
 /// 陣営勝利の記録: party_ranking への勝利記録＋Elo 更新。
-pub fn record_team_result(data: &Data, guild_id: u64, game: &JinrouGame, winner_is_wolf: bool) {
+pub fn record_team_result(
+    deps: &JinrouDeps,
+    guild_id: u64,
+    game: &JinrouGame,
+    winner_is_wolf: bool,
+) {
     let winners = team_winners(game, winner_is_wolf);
-    party::record_wins(data, guild_id, GAME_ID, &winners);
-    process_elo(data, game, winner_is_wolf);
+    party::record_wins_ranking(&deps.party_ranking, guild_id, GAME_ID, &winners);
+    process_elo(deps, game, winner_is_wolf);
 }
 
 /// AI 補完戦の陣営勝利の記録（元: results.py の _record_wins が AI 席を
 /// 除外し、entry.py の _process_elo_ratings が AI 補完戦をレート対象外
 /// にする）。勝利記録は人間の勝者だけ、Elo は更新しない。
 pub fn record_team_result_ai(
-    data: &Data,
+    deps: &JinrouDeps,
     guild_id: u64,
     game: &JinrouGame,
     winner_is_wolf: bool,
@@ -328,16 +391,16 @@ pub fn record_team_result_ai(
         .into_iter()
         .filter(|pid| !ai.is_ai(*pid))
         .collect();
-    party::record_wins(data, guild_id, GAME_ID, &winners);
+    party::record_wins_ranking(&deps.party_ranking, guild_id, GAME_ID, &winners);
 }
 
 /// Elo レーティングの更新（元: _process_elo_ratings）。
 /// 全員の現在レートを先に読み、平均との対戦として1回だけ計算する。
-pub fn process_elo(data: &Data, game: &JinrouGame, winner_is_wolf: bool) {
+pub fn process_elo(deps: &JinrouDeps, game: &JinrouGame, winner_is_wolf: bool) {
     if game.players.is_empty() {
         return;
     }
-    let mut store = data.jinrou_ratings.lock().unwrap();
+    let mut store = deps.ratings.lock().unwrap();
     let before: HashMap<u64, f64> = game
         .players
         .iter()
@@ -406,6 +469,8 @@ pub fn force_end(data: &Data, channel_id: u64, user_id: u64, has_admin_perms: bo
             session
                 .chairman_skip
                 .store(true, std::sync::atomic::Ordering::SeqCst);
+            // 元: force_end の clear_safely。復旧対象から外す。
+            snapshot::clear_snapshot(&data.game_restore, &session);
             result
         }
         Some(result) => result,
@@ -528,6 +593,43 @@ _ => ("❓ このフェーズ", "画面の案内に従ってください。"),
 // ---------------------------------------------------------------------------
 // 役職確認（元: views.py の RoleCheckView._on_check）
 // ---------------------------------------------------------------------------
+
+/// 表示用役職 → 役職確認画像のファイル名（元: views.py の role_image_map）。
+/// Assets/ 配下の実ファイル名そのまま。
+pub fn role_image_file(display_role: &str) -> Option<&'static str> {
+    Some(match display_role {
+        "一般通過あごむに" => "NOMAL.PNG",
+        "人狼" => "JINROU.PNG",
+        "マサイ族" => "MASAI.PNG",
+        "メンヘラ" => "MENHERA.PNG",
+        "入狼" => "NYUROU.PNG",
+        "騎士" => "KISHI.PNG",
+        "占い師" => "URANAI.PNG",
+        "霊媒師" => "REIBAI.PNG",
+        "パン屋" => "PANYA.PNG",
+        "狂人" => "KYOJIN.PNG",
+        "ハゲ" => "HAGE.PNG",
+        "デカ狼" => "DEKAROU.PNG",
+        "あごむに破道砲" => "AGOMUNIHADOHOU.PNG",
+        "ワンころ" => "WANKORO.PNG",
+        "タフむに" => "TAHUMUNI.PNG",
+        "狂信者" => "KYOUSINSYA.PNG",
+        "罠師" => "WANASI.PNG",
+        "議長" => "GITYO.PNG",
+        "ビー玉ブレイカー" => "BI-BURE.PNG",
+        "リア充" => "RIAJUU.PNG",
+        "貴族" => "KIZOKU.PNG",
+        "奴隷" => "DOREI.PNG",
+        "コウモリむに" => "KOUMORI.PNG",
+        "大霊媒師" => "DAIREIBAI.PNG",
+        "陽キャ" => "765f556c89af682d.png",
+        "ミュージシャン" => "246d72bdb68e5372.png",
+        "もくもく" => "cd60d2fa8afdb21f.png",
+        "ネット民" => "af863387bd48b0f5.png",
+        "アホ" => "NOMAL.PNG",
+        _ => return None,
+    })
+}
 
 /// 役職確認パネルの (タイトル, 本文)。参加者でなければ None。
 pub fn role_check_panel(session: &JinrouSession, user_id: u64) -> Option<(String, String)> {
@@ -669,6 +771,13 @@ pub async fn handle_component(
     let custom_id = interaction.data.custom_id.as_str();
     let result = match custom_id {
         "jinrou:rolecheck" => handle_role_check(ctx, data, interaction).await,
+        id if id.starts_with("jinrou:global:join:") => {
+            let origin = id
+                .strip_prefix("jinrou:global:join:")
+                .and_then(|value| value.parse::<u64>().ok())
+                .unwrap_or(0);
+            handle_global_join(ctx, data, interaction, origin).await
+        }
         id if id.starts_with("jinrou:help:") => {
             let phase = id.strip_prefix("jinrou:help:").unwrap_or("");
             handle_phase_help(ctx, data, interaction, phase).await
@@ -686,12 +795,130 @@ async fn handle_role_check(
     interaction: &ComponentInteraction,
 ) -> Result<(), Error> {
     let user_id = interaction.user.id.get();
-    let panel = session_of(data, interaction.channel_id.get())
-        .and_then(|session| role_check_panel(&session, user_id));
-    match panel {
-        Some((title, body)) => respond_ephemeral_embed(ctx, interaction, &title, &body).await,
-        None => {
-            respond_ephemeral_text(ctx, interaction, "あなたはゲームに参加していません。").await
+    let session = find_session(data, interaction.channel_id.get());
+    let panel = session
+        .as_ref()
+        .and_then(|session| role_check_panel(session, user_id));
+    let Some((title, body)) = panel else {
+        return respond_ephemeral_text(ctx, interaction, "あなたはゲームに参加していません。")
+            .await;
+    };
+    // 役職画像（元: RoleCheckView._on_check の MediaGallery）。
+    // 素材が読めた場合だけ Embed 画像＋添付で付ける。
+    let image = session.as_ref().and_then(|session| {
+        session.with_game(|game| {
+            game.role_of(user_id)?;
+            role_image_file(game.display_role(user_id, false))
+        })
+    });
+    let bytes = image.and_then(|file| std::fs::read(format!("Assets/{file}")).ok());
+    let mut embed = CreateEmbed::new().title(title).description(body);
+    let mut message = CreateInteractionResponseMessage::new().ephemeral(true);
+    if let Some(bytes) = bytes {
+        embed = embed.image("attachment://role_img.png");
+        message = message.add_file(CreateAttachment::bytes(bytes, "role_img.png"));
+    }
+    interaction
+        .create_response(
+            ctx,
+            CreateInteractionResponse::Message(message.embed(embed)),
+        )
+        .await?;
+    Ok(())
+}
+
+/// グローバル対局への合流ボタン（元: views.py の GlobalJoinView._on_join）。
+async fn handle_global_join(
+    ctx: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    origin_channel_id: u64,
+) -> Result<(), Error> {
+    let user_id = interaction.user.id.get();
+    let display_name = interaction
+        .member
+        .as_ref()
+        .and_then(|member| member.nick.clone())
+        .filter(|nick| !nick.is_empty())
+        .or_else(|| interaction.user.global_name.clone())
+        .unwrap_or_else(|| interaction.user.name.clone());
+    let channel_id = interaction.channel_id.get();
+    // 元: cog.games["global"] is not self.game の同一性チェック。
+    // パネルを出した対局と現在のグローバル対局が食い違えば終了扱い。
+    let Some(session) = data.jinrou_global.lock().unwrap().clone() else {
+        return respond_ephemeral_text(ctx, interaction, "この募集は既に終了しています。").await;
+    };
+    if session.channel_id != origin_channel_id {
+        return respond_ephemeral_text(ctx, interaction, "この募集は既に終了しています。").await;
+    }
+    enum Join {
+        Ended,
+        Started,
+        Already,
+        Full,
+        Joined,
+    }
+    let outcome = session.with_game(|game| {
+        if !game.is_running {
+            return Join::Ended;
+        }
+        if game.started {
+            return Join::Started;
+        }
+        if game.players.contains(&user_id) {
+            return Join::Already;
+        }
+        if game.players.len() >= crate::logic::game::jinrou::MAX_PLAYERS {
+            return Join::Full;
+        }
+        if !session.channels.lock().unwrap().contains(&channel_id) {
+            session.channels.lock().unwrap().push(channel_id);
+        }
+        game.players.push(user_id);
+        Join::Joined
+    });
+    match outcome {
+        Join::Ended => {
+            respond_ephemeral_text(ctx, interaction, "この募集は既に終了しています。").await
+        }
+        Join::Started => {
+            respond_ephemeral_text(ctx, interaction, "ゲームは既に開始されています。").await
+        }
+        Join::Already => respond_ephemeral_text(ctx, interaction, "既に参加しています。").await,
+        Join::Full => {
+            respond_ephemeral_text(ctx, interaction, "参加人数が上限に達しています。").await
+        }
+        Join::Joined => {
+            session.set_name(user_id, display_name.clone());
+            interaction
+                .create_response(
+                    ctx,
+                    CreateInteractionResponse::Message(
+                        CreateInteractionResponseMessage::new()
+                            .content(format!("{display_name} さんが参加しました。")),
+                    ),
+                )
+                .await?;
+            // 他の参加チャンネルへ別サーバーからの参加を通知する。
+            let notice = format!(
+                "{}{display_name} さんが別のサーバーから参加しました。",
+                crate::logic::support::emojis::AGOMUNIMUNI
+            );
+            let channels = session.channels.lock().unwrap().clone();
+            for other in channels {
+                if other == channel_id {
+                    continue;
+                }
+                let _ = serenity::ChannelId::new(other)
+                    .send_message(
+                        ctx,
+                        CreateMessage::new()
+                            .content(&notice)
+                            .allowed_mentions(serenity::CreateAllowedMentions::new()),
+                    )
+                    .await;
+            }
+            Ok(())
         }
     }
 }
@@ -703,7 +930,7 @@ async fn handle_phase_help(
     phase: &str,
 ) -> Result<(), Error> {
     let user_id = interaction.user.id.get();
-    let role = session_of(data, interaction.channel_id.get()).and_then(|session| {
+    let role = find_session(data, interaction.channel_id.get()).and_then(|session| {
         session.with_game(|game| {
             game.role_of(user_id)
                 .map(|_| game.display_role(user_id, false))
@@ -714,13 +941,94 @@ async fn handle_phase_help(
 }
 
 // ---------------------------------------------------------------------------
-// 発言制限（元: lifecycle.py の on_message。ローカル対局分）
+// 発言制限（元: lifecycle.py の on_message）
 // ---------------------------------------------------------------------------
 
+/// メンション無効化（元: discord.utils.escape_mentions）。
+pub fn escape_mentions(content: &str) -> String {
+    content
+        .replace("@everyone", "@\u{200b}everyone")
+        .replace("@here", "@\u{200b}here")
+        .replace("<@", "<@\u{200b}")
+}
+
+/// グローバル対局の発言を他チャンネルへ Webhook 中継する
+/// （元: lifecycle.py の on_message のグローバル中継部）。
+/// Webhook 名は "Jinrou-Global"、チャンネルごとに取得/作成して
+/// セッションにキャッシュする。
+async fn relay_global_message(ctx: &serenity::Context, session: &JinrouSession, msg: &Message) {
+    let content = escape_mentions(&msg.content);
+    if content.is_empty() {
+        return;
+    }
+    let display_name = msg
+        .member
+        .as_ref()
+        .and_then(|member| member.nick.clone())
+        .filter(|nick| !nick.is_empty())
+        .unwrap_or_else(|| msg.author.name.clone());
+    let guild_name = msg
+        .guild_id
+        .and_then(|guild_id| ctx.cache.guild(guild_id).map(|guild| guild.name.clone()))
+        .unwrap_or_default();
+    let username = format!("{display_name} ({guild_name})");
+    let avatar = msg.author.face();
+    let targets: Vec<u64> = session
+        .channels
+        .lock()
+        .unwrap()
+        .iter()
+        .copied()
+        .filter(|channel| *channel != msg.channel_id.get())
+        .collect();
+    for target in targets {
+        let channel = serenity::ChannelId::new(target);
+        let webhook = {
+            let cache = session.webhooks.lock().unwrap();
+            cache.get(&target).cloned()
+        };
+        let webhook = match webhook {
+            Some(webhook) => Some(webhook),
+            None => {
+                let found = match channel.webhooks(ctx).await {
+                    Ok(list) => list
+                        .into_iter()
+                        .find(|hook| hook.name.as_deref() == Some("Jinrou-Global")),
+                    Err(_) => None,
+                };
+                let hook = match found {
+                    Some(hook) => Some(hook),
+                    None => channel
+                        .create_webhook(ctx, CreateWebhook::new("Jinrou-Global"))
+                        .await
+                        .ok(),
+                };
+                if let Some(hook) = &hook {
+                    session
+                        .webhooks
+                        .lock()
+                        .unwrap()
+                        .insert(target, hook.clone());
+                }
+                hook
+            }
+        };
+        if let Some(webhook) = webhook {
+            let builder = ExecuteWebhook::new()
+                .content(&content)
+                .username(&username)
+                .avatar_url(&avatar)
+                .allowed_mentions(serenity::CreateAllowedMentions::new());
+            let _ = webhook.execute(ctx, false, builder).await;
+        }
+    }
+}
+
 /// チャンネル内の発言への介入。削除すべき発言は削除し、議長の
-/// 「スキップ」「強制投票」は合図として処理する。
+/// 「スキップ」「強制投票」は合図として処理する。グローバル対局では
+/// 議論中の発言を他チャンネルへ中継する。
 pub async fn handle_message(ctx: &serenity::Context, msg: &Message, data: &Data) {
-    let Some(session) = session_of(data, msg.channel_id.get()) else {
+    let Some(session) = find_session(data, msg.channel_id.get()) else {
         return;
     };
     let author_id = msg.author.id.get();
@@ -781,6 +1089,29 @@ pub async fn handle_message(ctx: &serenity::Context, msg: &Message, data: &Data)
                     }
                 }
             }
+            // グローバル対局: 議論中の発言を他チャンネルへ中継する。
+            // 1 秒の発言間隔制限に触れたら削除して中継しない
+            // （元: lifecycle.py の last_speak_time チェック）。
+            let (is_global_talk, too_fast) = session.with_game(|game| {
+                if !(game.is_global && game.in_discussion) {
+                    return (false, false);
+                }
+                let now = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|d| d.as_secs_f64())
+                    .unwrap_or(0.0);
+                let last = game.last_speak_time.get(&author_id).copied().unwrap_or(0.0);
+                if now - last < 1.0 {
+                    return (true, true);
+                }
+                game.last_speak_time.insert(author_id, now);
+                (true, false)
+            });
+            if too_fast {
+                let _ = msg.delete(ctx).await;
+            } else if is_global_talk {
+                relay_global_message(ctx, &session, msg).await;
+            }
         }
         Act::Delete => {
             let _ = msg.delete(ctx).await;
@@ -836,6 +1167,24 @@ pub async fn send_dm(http: &serenity::Context, user_id: u64, content: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn escape_mentions_neutralizes() {
+        assert_eq!(escape_mentions("@everyone やあ"), "@\u{200b}everyone やあ");
+        assert_eq!(escape_mentions("@here"), "@\u{200b}here");
+        assert_eq!(escape_mentions("<@123>"), "<@\u{200b}123>");
+        assert_eq!(escape_mentions("通常の文"), "通常の文");
+    }
+
+    #[test]
+    fn role_image_file_covers_map() {
+        assert_eq!(role_image_file("一般通過あごむに"), Some("NOMAL.PNG"));
+        assert_eq!(role_image_file("人狼"), Some("JINROU.PNG"));
+        assert_eq!(role_image_file("アホ"), Some("NOMAL.PNG"));
+        assert_eq!(role_image_file("陽キャ"), Some("765f556c89af682d.png"));
+        assert_eq!(role_image_file("ネット民"), Some("af863387bd48b0f5.png"));
+        assert_eq!(role_image_file("存在しない役職"), None);
+    }
 
     #[test]
     fn format_rating_commas() {

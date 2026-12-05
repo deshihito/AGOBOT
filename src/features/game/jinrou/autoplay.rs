@@ -57,6 +57,26 @@ pub fn autoplay_enabled_in(
     guild_settings::autoplay_enabled(&raw)
 }
 
+/// 代打ちの通知を送る。グローバル対局では参加全チャンネルへ
+/// （元: game_channel = GlobalChannelProxy 経由の送信）。
+async fn send_notice(
+    http: &serenity::Context,
+    channel_id: serenity::ChannelId,
+    session: &JinrouSession,
+    notice: &str,
+) {
+    let channels: Vec<u64> = if session.with_game(|g| g.is_global) {
+        session.channels.lock().unwrap().clone()
+    } else {
+        vec![channel_id.get()]
+    };
+    for target in channels {
+        let _ = serenity::ChannelId::new(target)
+            .send_message(http, CreateMessage::new().content(notice))
+            .await;
+    }
+}
+
 // ---------------------------------------------------------------------
 // d1 への問い合わせ（元: hub/autoplay.py）
 // ---------------------------------------------------------------------
@@ -317,7 +337,7 @@ enum PickOutcome {
 async fn autoplay_pick_target(
     http: &serenity::Context,
     channel_id: serenity::ChannelId,
-    data: &Data,
+    settings: &crate::features::support::GuildSettingsStore,
     session: &JinrouSession,
     guild_id: u64,
     player_id: u64,
@@ -347,9 +367,8 @@ async fn autoplay_pick_target(
     });
     let state = autoplay_state(session, player_id, phase);
     let player_name = member_name(session, player_id);
-    let Some((action, notice)) = take_idle_turn(
-        data,
-        guild_id,
+    let Some((action, notice)) = take_idle_turn_enabled(
+        autoplay_enabled_in(settings, guild_id),
         &player_name,
         &state,
         &legal,
@@ -361,9 +380,7 @@ async fn autoplay_pick_target(
     else {
         return PickOutcome::Disabled;
     };
-    let _ = channel_id
-        .send_message(http, CreateMessage::new().content(notice))
-        .await;
+    send_notice(http, channel_id, session, &notice).await;
     match names.iter().find(|(_, label)| *label == action) {
         Some((target, _)) => PickOutcome::Chosen(*target),
         None => PickOutcome::NoAction,
@@ -375,7 +392,7 @@ async fn autoplay_pick_target(
 pub async fn autoplay_night(
     http: &serenity::Context,
     channel_id: serenity::ChannelId,
-    data: &Data,
+    settings: &crate::features::support::GuildSettingsStore,
     session: &JinrouSession,
     guild_id: u64,
 ) {
@@ -413,7 +430,7 @@ pub async fn autoplay_night(
                 match autoplay_pick_target(
                     http,
                     channel_id,
-                    data,
+                    settings,
                     session,
                     guild_id,
                     wolves[0],
@@ -458,7 +475,7 @@ pub async fn autoplay_night(
         match autoplay_pick_target(
             http,
             channel_id,
-            data,
+            settings,
             session,
             guild_id,
             pid,
@@ -542,7 +559,7 @@ async fn notify_autoplay_night(
 pub async fn autoplay_votes(
     http: &serenity::Context,
     channel_id: serenity::ChannelId,
-    data: &Data,
+    settings: &crate::features::support::GuildSettingsStore,
     session: &JinrouSession,
     guild_id: u64,
 ) {
@@ -578,9 +595,8 @@ pub async fn autoplay_votes(
         };
         let state = autoplay_state(session, pid, "vote");
         let player_name = member_name(session, pid);
-        let Some((action, notice)) = take_idle_turn(
-            data,
-            guild_id,
+        let Some((action, notice)) = take_idle_turn_enabled(
+            autoplay_enabled_in(settings, guild_id),
             &player_name,
             &state,
             &legal,
@@ -592,9 +608,7 @@ pub async fn autoplay_votes(
         else {
             return;
         };
-        let _ = channel_id
-            .send_message(http, CreateMessage::new().content(notice))
-            .await;
+        send_notice(http, channel_id, session, &notice).await;
         if let Some((key, _)) = names.iter().find(|(_, label)| *label == action) {
             let key = key.clone();
             session.with_game(|game| {

@@ -185,11 +185,21 @@ pub async fn followup_ephemeral(
 
 /// party_ranking へ勝者を記録する（元: party_ranking.shared().record_win）。
 pub fn record_wins(data: &Data, guild_id: u64, game_id: &str, winners: &[u64]) {
+    record_wins_ranking(&data.party_ranking, guild_id, game_id, winners);
+}
+
+/// ランキングストアを直接受ける版（Data を持たない復旧タスク等から使う）。
+pub fn record_wins_ranking(
+    party_ranking: &std::sync::Mutex<crate::logic::game::hub::party_ranking::PartyRanking>,
+    guild_id: u64,
+    game_id: &str,
+    winners: &[u64],
+) {
     if winners.is_empty() {
         return;
     }
     let month = current_month_key();
-    let mut ranking = data.party_ranking.lock().unwrap();
+    let mut ranking = party_ranking.lock().unwrap();
     for winner in winners {
         ranking.record_win(guild_id as i64, *winner as i64, game_id, &month);
     }

@@ -226,3 +226,4 @@
 - general/judgement: 配線済みだが分類エンジン(Needle)未移植のため利用不可メッセージを返す（Python版の NEEDLE_AVAILABLE=False と同挙動）
 - general/mood: 配線済みだが Groq API 呼び出し（HTTPクライアント依存追加）が未実装でエラー文を返す
 - 配線済みゲームの残高は当面 LocalWallet（data/wallet_local.json）で代替。実 wallet（Supabase users＋CAS）の配線時に差し替え
+- game/jinrou: ローカル対局・AI 補完・代打ちに加え、バッチ BY でグローバル対局（合流・全チャンネル配信・Webhook 発言中継）、フェーズ境界スナップショットによる再起動復旧、役職確認の画像（Assets 28点を取り込み）を配線済み。残件は実機確認のみ: 実サーバー間の中継疎通と実機での再起動復旧は未実施（モック／単体テスト検証まで）。差分の詳細は DIFFERENCES.md の jinrou 行を参照

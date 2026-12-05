@@ -111,9 +111,15 @@ pub struct Data {
     pub poker_active_channels: Mutex<HashSet<u64>>,
     /// 人狼の開催中セッション（元: JinrouCog.games。バッチ AT）。
     /// 発言制限・役職確認・強制終了はこの索引経由でセッションを引く。
-    pub jinrou_sessions: Mutex<HashMap<u64, Arc<crate::features::game::jinrou::JinrouSession>>>,
+    /// 復旧タスクが所有権を持って対局を再開できるよう Arc 化（バッチ BY）。
+    pub jinrou_sessions:
+        Arc<Mutex<HashMap<u64, Arc<crate::features::game::jinrou::JinrouSession>>>>,
     /// 人狼のレート台帳（元: jinrou_ratings テーブル。ローカル JSON で代替）。
-    pub jinrou_ratings: Mutex<crate::features::game::jinrou::JinrouRatings>,
+    /// 復旧タスク共有のため Arc 化（バッチ BY）。
+    pub jinrou_ratings: Arc<Mutex<crate::features::game::jinrou::JinrouRatings>>,
+    /// 進行中のグローバル人狼セッション（元: JinrouCog.games["global"]。
+    /// バッチ BY）。他サーバーからの合流・発言中継の解決に使う。
+    pub jinrou_global: Arc<Mutex<Option<Arc<crate::features::game::jinrou::JinrouSession>>>>,
     /// アイテム所持ストア（元: ItemsCog.store、バッチ AU）。
     /// 日報ドライバと共有するため Arc。
     pub items: Arc<Mutex<crate::features::general::items::ItemsFeature>>,
@@ -302,8 +308,11 @@ impl Data {
             poker_custody: Mutex::new(crate::features::game::poker::ChipCustodyStore::load()),
             poker_refunded: AtomicBool::new(false),
             poker_active_channels: Mutex::new(HashSet::new()),
-            jinrou_sessions: Mutex::new(HashMap::new()),
-            jinrou_ratings: Mutex::new(crate::features::game::jinrou::JinrouRatings::load()),
+            jinrou_sessions: Arc::new(Mutex::new(HashMap::new())),
+            jinrou_ratings: Arc::new(Mutex::new(
+                crate::features::game::jinrou::JinrouRatings::load(),
+            )),
+            jinrou_global: Arc::new(Mutex::new(None)),
             items: Arc::new(Mutex::new(
                 crate::features::general::items::ItemsFeature::load_default(),
             )),
