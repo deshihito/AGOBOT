@@ -11,9 +11,10 @@
 //! 時間帯分析はロジック層 seizon.rs（average_hourly_profile）を使う。
 //!
 //! Python 版との差分:
-//! - ランキング盤面・分析グラフの PNG は未移植のためテキストで代替。
-//! - PRESENCE 検知は serenity のイベント接続が main.rs 側の責務のため
-//!   未接続（handle_message / handle_voice_state_update のみ用意）。
+//! - ランキング盤面・分析グラフの PNG は移植済み（フォントが無い
+//!   環境ではテキストへフォールバック）。
+//! - PRESENCE 検知は main.rs の PresenceUpdate フックから記録する
+//!   （GUILD_PRESENCES インテントが必要）。
 //! - 督促（check_duo_pester）の DM 送信は行い、失敗時は警報チャンネルへ
 //!   送る原本のフォールバックを踏襲する。
 
@@ -32,7 +33,10 @@ use super::econ::now_epoch;
 use crate::features::game::data_file;
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::{Context, Data, Error};
-use crate::logic::game::seizon::{average_hourly_profile, ActivityRecord, DetectedAt};
+use crate::logic::game::seizon::{
+    average_hourly_profile, chart_layout, ActivityRecord, DetectedAt, HourlyProfile, COLOR_BAR,
+    COLOR_BAR_PEAK, COLOR_BG, COLOR_FG, COLOR_GRID, COLOR_SUB,
+};
 use crate::logic::general::wallet::fmt_thousands;
 use crate::logic::support::common::Json;
 use crate::shared::json_store::{DirtyFlush, JsonStore};
@@ -186,6 +190,9 @@ pub struct SeizonFeature {
     pub activities: Vec<SeizonActivity>,
     /// ユーザーごとの最終記録時刻（間引き用、メモリのみ）。
     last_record: BTreeMap<u64, f64>,
+    /// 直前に観測したプレゼンス状態（変化検出用、メモリのみ）。
+    /// serenity の PresenceUpdate には旧状態が含まれないため自前で持つ。
+    last_presence: BTreeMap<u64, String>,
 }
 
 fn json_i64(value: Option<&Json>) -> i64 {
@@ -266,6 +273,7 @@ impl SeizonFeature {
             users,
             activities,
             last_record: BTreeMap::new(),
+            last_presence: BTreeMap::new(),
         }
     }
 
@@ -538,6 +546,31 @@ async fn respond_embed(
     Ok(())
 }
 
+/// Embed＋画像ファイルで応答する（盤面・グラフ用）。
+async fn respond_embed_with_file(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    embed: CreateEmbed,
+    bytes: Vec<u8>,
+    filename: &str,
+) -> Result<(), Error> {
+    interaction
+        .create_response(
+            http,
+            CreateInteractionResponse::Message(
+                CreateInteractionResponseMessage::new()
+                    .embed(embed)
+                    .add_file(serenity::CreateAttachment::bytes(
+                        bytes,
+                        filename.to_string(),
+                    ))
+                    .ephemeral(true),
+            ),
+        )
+        .await?;
+    Ok(())
+}
+
 /// /general パネルからの入口。value は panel の dispatch 値そのまま
 /// （"fujo_register" 等）。entry.py は接頭辞を外して fujo(interaction,
 /// action, None, "active", None, None) へ渡す。
@@ -651,39 +684,67 @@ true,
                     .collect();
                 average_hourly_profile(&records, (now * 1_000_000.0) as i64)
             };
-            let embed = match profile {
-None => simple_embed(
-"fujo分析",
-"まだデータが少ないため、時間帯の傾向は出せません。検知が数日分たまると、どの時間帯によく検知されるかを1日平均で見られるようになります。",
-0x95A5A6,
-),
-Some(profile) => {
-// TODO: PNG グラフ（render_hourly_chart）は未移植。
-// ロジック側 chart_layout の数値をテキストで代替する。
-let peak_avg = profile.averages[profile.peak_hour];
-let bars: Vec<String> = (0..24)
-.map(|hour| format!("{hour}時: {:.1}回", profile.averages[hour]))
-.collect();
-simple_embed(
-"fujo分析",
-&format!(
-"直近30日のうち検知のあった{}日分の、時間帯ごとの1日あたり平均検知回数です（今日の分は含みません）。\n最も活動的な時間帯は **{}時台**（1日平均 {peak_avg:.1} 回）です。\n\n{}",
-profile.days,
-profile.peak_hour,
-bars.join("\n")
-),
-0x2ECC71,
-)
-}
-};
-            respond_embed(http, interaction, embed).await
+            match profile {
+                None => {
+                    let embed = simple_embed(
+                        "fujo分析",
+                        "まだデータが少ないため、時間帯の傾向は出せません。検知が数日分たまると、どの時間帯によく検知されるかを1日平均で見られるようになります。",
+                        0x95A5A6,
+                    );
+                    respond_embed(http, interaction, embed).await
+                }
+                Some(profile) => {
+                    let peak_avg = profile.averages[profile.peak_hour];
+                    let body = format!(
+                        "直近30日のうち検知のあった{}日分の、時間帯ごとの1日あたり平均検知回数です（今日の分は含みません）。\n最も活動的な時間帯は **{}時台**（1日平均 {peak_avg:.1} 回）です。",
+                        profile.days, profile.peak_hour,
+                    );
+                    let display_name = interaction
+                        .member
+                        .as_ref()
+                        .and_then(|member| member.nick.clone())
+                        .unwrap_or_else(|| interaction.user.name.clone());
+                    match render_hourly_chart_png(&profile, &format!("fujo分析 - {display_name}"))
+                    {
+                        Some(png) => {
+                            let embed = simple_embed("fujo分析", &body, 0x2ECC71)
+                                .image("attachment://fujo_analysis.png");
+                            respond_embed_with_file(
+                                http,
+                                interaction,
+                                embed,
+                                png,
+                                "fujo_analysis.png",
+                            )
+                            .await
+                        }
+                        None => {
+                            // フォントが無い環境では数値テキストで代替する。
+                            let bars: Vec<String> = (0..24)
+                                .map(|hour| format!("{hour}時: {:.1}回", profile.averages[hour]))
+                                .collect();
+                            let embed = simple_embed(
+                                "fujo分析",
+                                &format!("{body}\n\n{}", bars.join("\n")),
+                                0x2ECC71,
+                            );
+                            respond_embed(http, interaction, embed).await
+                        }
+                    }
+                }
+            }
         }
         "ranking" => {
-            let embed = {
-                let feature = data.seizon.lock().unwrap();
-                ranking_embed(&feature, interaction.guild_id.map(|g| g.get()), now)
-            };
-            respond_embed(http, interaction, embed).await
+            let (embed, png) =
+                ranking_board_response(http, data, interaction.guild_id.map(|g| g.get()), now)
+                    .await;
+            match png {
+                Some(bytes) => {
+                    respond_embed_with_file(http, interaction, embed, bytes, "fujo_leaderboard.png")
+                        .await
+                }
+                None => respond_embed(http, interaction, embed).await,
+            }
         }
         "freeze" => {
             // ガードを await の前に落とすため、更新はブロック内で済ませる。
@@ -757,6 +818,51 @@ bars.join("\n")
 
 /// 高度ランキング Embed（テキスト版、TOP5）。
 /// guild_id がある場合はそのギルドのメンバーに絞るのが原本だが、
+/// 現在の高度1位（活動ボード用、Python 版 FujoSurvival.altitude_top）。
+/// 母集団は登録者 ∩ member_ids（None なら登録者全体）、計算は
+/// compute_altitude で窓内の記録から行う。(user_id, 高度, 高度帯ラベル)。
+pub fn altitude_top(
+    feature: &SeizonFeature,
+    member_ids: Option<&std::collections::HashSet<u64>>,
+    now_secs: f64,
+) -> Option<(u64, f64, &'static str)> {
+    let since = now_secs - ALTITUDE_WINDOW_DAYS * 86_400.0;
+    let mut by_user: BTreeMap<u64, Vec<AltitudeRecord>> = BTreeMap::new();
+    for activity in &feature.activities {
+        if activity.at_secs < since {
+            continue;
+        }
+        if !feature.users.contains_key(&activity.user_id.to_string()) {
+            continue;
+        }
+        if let Some(members) = member_ids {
+            if !members.contains(&activity.user_id) {
+                continue;
+            }
+        }
+        by_user
+            .entry(activity.user_id)
+            .or_default()
+            .push(AltitudeRecord {
+                at_secs: activity.at_secs,
+                signal_type: activity.signal_type.clone(),
+            });
+    }
+    let mut best: Option<(u64, f64)> = None;
+    for (uid, records) in by_user {
+        let altitude = compute_altitude(&records, now_secs);
+        if best.map(|(_, top)| altitude > top).unwrap_or(true) {
+            best = Some((uid, altitude));
+        }
+    }
+    best.map(|(uid, altitude)| (uid, altitude, altitude_band(altitude).0))
+}
+
+/// 高度の表示文字列（Python 版 f"{altitude:,.0f}"）。
+pub fn format_altitude(altitude: f64) -> String {
+    fmt_m(altitude)
+}
+
 /// メンバー全件取得は配線側の都合で省略し登録者全体で集計する（差分）。
 pub fn ranking_embed(
     feature: &SeizonFeature,
@@ -806,6 +912,199 @@ pub fn ranking_embed(
     simple_embed("高度ランキング TOP5", &lines.join("\n"), 0x2ECC71)
 }
 
+/// 時間帯グラフ PNG（Python 版 analysis.render_hourly_chart の移植）。
+/// フォントが無ければ None。
+pub fn render_hourly_chart_png(profile: &HourlyProfile, title: &str) -> Option<Vec<u8>> {
+    use crate::shared::image::{
+        draw_filled_rect_box, draw_line, draw_text, new_canvas, rgba, to_png_bytes,
+    };
+    let font = crate::features::game::board::load_board_font()?;
+    let layout = chart_layout(profile);
+    let mut img = new_canvas(layout.width, layout.height, COLOR_BG);
+    let fg = rgba(COLOR_FG);
+    let sub = rgba(COLOR_SUB);
+    let grid = rgba(COLOR_GRID);
+    let base_y = layout.base_y as i32;
+    let margin_left = 64;
+    let width = layout.width as i32;
+    draw_text(&mut img, margin_left, 16, title, &font, 30.0, fg);
+    draw_text(
+        &mut img,
+        margin_left,
+        58,
+        &layout.subtitle,
+        &font,
+        17.0,
+        sub,
+    );
+    // 横グリッド 0 / 半分 / 最大と Y 軸ラベル。
+    let plot_h = base_y - 112;
+    for frac in [0.0f64, 0.5, 1.0] {
+        let y = base_y - (plot_h as f64 * frac) as i32;
+        draw_line(&mut img, margin_left, y, width - 20, y, grid, 1);
+        let label = format!("{:.1}", layout.y_max * frac);
+        let label_w = font.text_width(&label, 17.0) as i32;
+        draw_text(
+            &mut img,
+            margin_left - 10 - label_w,
+            y - 9,
+            &label,
+            &font,
+            17.0,
+            sub,
+        );
+    }
+    draw_text(&mut img, 8, 112 - 26, "回/日", &font, 17.0, sub);
+    for bar in &layout.bars {
+        if bar.height > 0.0 {
+            let color = rgba(if bar.is_peak {
+                COLOR_BAR_PEAK
+            } else {
+                COLOR_BAR
+            });
+            draw_filled_rect_box(
+                &mut img,
+                bar.x0 as i32,
+                base_y - bar.height as i32,
+                bar.x1 as i32,
+                base_y,
+                color,
+            );
+            if let Some(value) = &bar.value_label {
+                let value_w = font.text_width(value, 17.0);
+                let vx = bar.x0 + ((bar.x1 - bar.x0) - value_w as f64) / 2.0;
+                draw_text(
+                    &mut img,
+                    vx as i32,
+                    base_y - bar.height as i32 - 22,
+                    value,
+                    &font,
+                    17.0,
+                    fg,
+                );
+            }
+        }
+        let hour_label = bar.hour.to_string();
+        let label_w = font.text_width(&hour_label, 20.0);
+        let slot = (width - margin_left - 20) as f64 / 24.0;
+        let hx = margin_left as f64 + slot * bar.hour as f64 + (slot - label_w as f64) / 2.0;
+        draw_text(
+            &mut img,
+            hx as i32,
+            base_y + 8,
+            &hour_label,
+            &font,
+            20.0,
+            sub,
+        );
+    }
+    draw_text(
+        &mut img,
+        width - 20 - 30,
+        base_y + 30,
+        "時",
+        &font,
+        17.0,
+        sub,
+    );
+    Some(to_png_bytes(&img))
+}
+
+/// 高度ランキングの盤面つき応答（Python 版 ranking の active 分岐）。
+/// 盤面 PNG を作れたら (Embed, Some(PNG))、無ければテキスト Embed。
+pub async fn ranking_board_response(
+    http: &serenity::Context,
+    data: &Data,
+    guild_id: Option<u64>,
+    now_secs: f64,
+) -> (CreateEmbed, Option<Vec<u8>>) {
+    let scored = {
+        let feature = data.seizon.lock().unwrap();
+        scored_altitudes(&feature, now_secs)
+    };
+    if scored.is_empty() {
+        return (
+            simple_embed(
+                "高度ランキング TOP5",
+                "まだ誰も離陸していません。",
+                0x2ECC71,
+            ),
+            None,
+        );
+    }
+    let Some(font) = crate::features::game::board::load_board_font() else {
+        let feature = data.seizon.lock().unwrap();
+        return (ranking_embed(&feature, guild_id, now_secs), None);
+    };
+    let top: Vec<(u64, f64)> = scored.into_iter().take(5).collect();
+    let ids: Vec<u64> = top.iter().map(|(uid, _)| *uid).collect();
+    let mut names: std::collections::HashMap<u64, String> = std::collections::HashMap::new();
+    for uid in &ids {
+        let raw = match UserId::new(*uid).to_user(http).await {
+            Ok(user) => user.global_name.clone().unwrap_or(user.name),
+            Err(_) => String::new(),
+        };
+        names.insert(
+            *uid,
+            crate::shared::leaderboard::board_safe_name(&font, &raw, "ユーザー"),
+        );
+    }
+    let avatars = crate::shared::leaderboard::fetch_avatar_bytes(http, &ids).await;
+    let board_rows: Vec<crate::shared::leaderboard::BoardRow> = top
+        .iter()
+        .map(|(uid, altitude)| {
+            crate::shared::leaderboard::BoardRow::new(
+                names.get(uid).cloned().unwrap_or_default(),
+                format!("{} m", fmt_m(*altitude)),
+            )
+            .with_user(*uid)
+            .with_sub(altitude_band(*altitude).0)
+        })
+        .collect();
+    let png = crate::shared::leaderboard::render_leaderboard_png(
+        &font,
+        "高度ランキング",
+        &[(None, board_rows)],
+        (22, 163, 74),
+        "TOP5",
+        true,
+        None,
+        &avatars,
+        "まだ記録がありません。",
+        "fujo-altitude",
+    );
+    if png.is_empty() {
+        let feature = data.seizon.lock().unwrap();
+        return (ranking_embed(&feature, guild_id, now_secs), None);
+    }
+    let embed = simple_embed("高度ランキング TOP5", "", 0x2ECC71)
+        .image("attachment://fujo_leaderboard.png");
+    (embed, Some(png))
+}
+
+/// 高度の集計（ranking_embed と盤面版で共用）。
+fn scored_altitudes(feature: &SeizonFeature, now_secs: f64) -> Vec<(u64, f64)> {
+    let since = now_secs - ALTITUDE_WINDOW_DAYS * 86_400.0;
+    let mut by_user: BTreeMap<u64, Vec<AltitudeRecord>> = BTreeMap::new();
+    for activity in &feature.activities {
+        if activity.at_secs >= since {
+            by_user
+                .entry(activity.user_id)
+                .or_default()
+                .push(AltitudeRecord {
+                    at_secs: activity.at_secs,
+                    signal_type: activity.signal_type.clone(),
+                });
+        }
+    }
+    let mut scored: Vec<(u64, f64)> = by_user
+        .into_iter()
+        .map(|(uid, records)| (uid, compute_altitude(&records, now_secs)))
+        .collect();
+    scored.sort_by(|a, b| b.1.total_cmp(&a.1));
+    scored
+}
+
 // ---------------------------------------------------------------------------
 // 検知フック（main.rs の Message / VoiceState フックから呼ぶ想定）
 // ---------------------------------------------------------------------------
@@ -834,6 +1133,49 @@ pub async fn handle_voice_state_update(
     }
     let mut feature = data.seizon.lock().unwrap();
     feature.record_activity(new.user_id.get(), "VOICE", "online", now_epoch());
+}
+
+/// プレゼンス変化検知（原本 on_presence_update）。
+/// Bot・オフラインへの変化・ステータス不変の更新は記録しない。
+pub async fn handle_presence_update(
+    ctx: &serenity::Context,
+    new: &serenity::Presence,
+    data: &Data,
+) {
+    use serenity::OnlineStatus;
+    if new.status == OnlineStatus::Offline {
+        return;
+    }
+    let user_id = new.user.id;
+    if ctx
+        .cache
+        .user(user_id)
+        .map(|user| user.bot)
+        .unwrap_or(false)
+    {
+        return;
+    }
+    let status = match new.status {
+        OnlineStatus::Online => "online",
+        OnlineStatus::Idle => "idle",
+        OnlineStatus::DoNotDisturb => "dnd",
+        OnlineStatus::Invisible => "invisible",
+        _ => "offline",
+    };
+    let mut feature = data.seizon.lock().unwrap();
+    // 状態が変わっていない更新（アクティビティ変更など）は記録しない。
+    if feature
+        .last_presence
+        .get(&user_id.get())
+        .map(String::as_str)
+        == Some(status)
+    {
+        return;
+    }
+    feature
+        .last_presence
+        .insert(user_id.get(), status.to_string());
+    feature.record_activity(user_id.get(), "PRESENCE", status, now_epoch());
 }
 
 // ---------------------------------------------------------------------------
@@ -1023,6 +1365,33 @@ pub fn spawn_checks(ctx: serenity::Context, seizon: Arc<Mutex<SeizonFeature>>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hourly_chart_png_dimensions_when_font_available() {
+        let mut averages = [0.0f64; 24];
+        averages[3] = 2.0;
+        averages[15] = 1.0;
+        let profile = HourlyProfile {
+            averages,
+            days: 5,
+            total: 15,
+            peak_hour: 3,
+            window_start: crate::logic::game::seizon::Date {
+                year: 2026,
+                month: 11,
+                day: 1,
+            },
+            window_end: crate::logic::game::seizon::Date {
+                year: 2026,
+                month: 11,
+                day: 30,
+            },
+        };
+        if let Some(png) = render_hourly_chart_png(&profile, "fujo分析 - test") {
+            let img = image::load_from_memory(&png).expect("png");
+            assert_eq!((img.width(), img.height()), (960, 520));
+        }
+    }
 
     fn feature() -> (SeizonFeature, PathBuf) {
         let path =

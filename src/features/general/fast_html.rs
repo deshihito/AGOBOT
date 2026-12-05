@@ -24,7 +24,8 @@
 //! - 待ちの競合は tokio::select!（cancel 優先の biased）で解く。
 //!   ロジック層 attachment_wait::race_outcome の優先順位（cancel >
 //!   message > timeout）と一致させる。
-//! - 結果 View の timeout（TTL 3600 秒での自動無効化）は持たない。
+//! - 結果 View の timeout（TTL 3600 秒）はレコードに有効期限を持たせ、
+//!   到達後は自動無効化として扱う（原本 View の timeout 到達相当）。
 //!   無効化はボタンのみ（レコードは再起動でも消えるインメモリ保持）。
 
 use std::collections::{HashMap, HashSet};
@@ -67,6 +68,9 @@ pub struct FastHtmlResult {
     pub source_channel_id: u64,
     /// 元の投稿メッセージ ID（無効化時に削除を試みる）。
     pub source_message_id: u64,
+    /// View の timeout 到達時刻（単調時計）。これを過ぎた結果は
+    /// FastHtmlResultView の timeout=TTL と同じく自動無効化される。
+    pub expires_at_mono: f64,
 }
 
 /// fastHTML 配線の実行時状態（Python 版 Cog の _fast_html_waits /
@@ -84,6 +88,12 @@ pub struct FastHtmlFeature {
 impl FastHtmlFeature {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// 期限切れの結果レコードを落とす（View の timeout 到達相当）。
+    pub fn purge_expired(&mut self, now: f64) {
+        self.results
+            .retain(|_, result| result.expires_at_mono > now);
     }
 }
 
@@ -414,6 +424,8 @@ async fn issue(
             owner_id: owner,
             source_channel_id: msg.channel_id.get(),
             source_message_id: msg.id.get(),
+            expires_at_mono: data.monotonic_now()
+                + crate::logic::general::fast_html::FAST_HTML_TTL_SECONDS as f64,
         },
     );
     edit_prompt(http, prompt, "fastHTMLを発行しました。").await;
@@ -435,6 +447,11 @@ pub async fn handle_component(
     if component.data.custom_id != DISABLE_CUSTOM_ID {
         return false;
     }
+    // TTL 到達済みの結果は View の timeout と同じく自動無効化済み。
+    data.fast_html
+        .lock()
+        .unwrap()
+        .purge_expired(data.monotonic_now());
     let result = data
         .fast_html
         .lock()
@@ -517,6 +534,21 @@ mod tests {
                 owner_id: 20,
                 source_channel_id: 10,
                 source_message_id: 30,
+                expires_at_mono: 100.0,
+            },
+        );
+        // TTL 内は残り、過ぎたら purge で落ちる。
+        feature.purge_expired(50.0);
+        assert!(feature.results.contains_key(&99));
+        feature.purge_expired(100.0);
+        assert!(!feature.results.contains_key(&99));
+        feature.results.insert(
+            99,
+            FastHtmlResult {
+                owner_id: 20,
+                source_channel_id: 10,
+                source_message_id: 30,
+                expires_at_mono: 100.0,
             },
         );
         let removed = feature.results.remove(&99).unwrap();

@@ -13,9 +13,12 @@
 //! root の dispatch 委譲先も同様に未接続。
 //!
 //! Python 版との差分:
-//! - レジストリは general / vc / help のビルダから構築する。game は
-//!   ゲームカタログ、support はサポートパネルの正リストが供給元で、
-//!   どちらも配線層に未接続のため現状は含まれない（TODO）。
+//! - レジストリは general / vc / help / game / support の全 root を
+//!   供給する（game は GAME_GUIDES、support は SUPPORT_ACTIONS 系）。
+//! - 実行委譲だけが未接続: Python 版は Interaction をそのまま
+//!   dispatch_general 等へ渡すが、Rust 版の dispatch は
+//!   ComponentInteraction 前提で、スラッシュ/メッセージ経由の
+//!   実行には ShortcutMessageInteraction 相当の抽象が要る。
 //! - 補完ビューのボタンは custom_id ベース（Python 版は永続 View）。
 
 use std::time::Duration;
@@ -33,12 +36,14 @@ use crate::features::game::lobby::respond_ephemeral;
 use crate::features::game::party::{modal_field, prompt_modal, respond_modal_ephemeral};
 use crate::features::{Context, Data, Error};
 use crate::logic::general::action_registry::{
-    build_help_actions, build_vc_actions, default_general_specs,
+    build_game_actions, build_help_actions, build_support_actions, build_vc_actions,
+    default_general_specs, SupportChoice,
 };
 use crate::logic::general::quick::{
     autocomplete_choices, convert_param_input, missing_params_text, resolve_action,
     validate_params, ActionSpec, ParamValue, QuickResolution, NOT_FOUND_MESSAGE,
 };
+use crate::logic::support::common::{SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES};
 
 const PANEL_TIMEOUT: Duration = Duration::from_secs(300);
 /// モーダルに入れられる入力欄の上限（Discord の制約、Python 版も最大5件）。
@@ -46,7 +51,9 @@ const MAX_MODAL_PARAMS: usize = 5;
 
 /// 既定レジストリのスペック一覧を構築する（Python 版 default_registry 相当）。
 ///
-/// general / vc / help のみ。game / support は供給元未接続のため含まない。
+/// general / vc / help に加え、game はゲームカタログ（GAME_GUIDES）、
+/// support はサポートパネルの正リスト（SUPPORT_ACTIONS 系）から供給する
+/// （help.rs の panel_specs と同じ供給元）。
 pub fn default_registry_specs() -> Vec<ActionSpec> {
     let mut specs = Vec::new();
     if let Ok(general) = default_general_specs() {
@@ -57,6 +64,32 @@ pub fn default_registry_specs() -> Vec<ActionSpec> {
     }
     if let Ok(help) = build_help_actions() {
         specs.extend(help);
+    }
+    let games: Vec<(&str, &str)> = crate::features::game::hub_guides::GAME_GUIDES
+        .iter()
+        .map(|guide| (guide.id, guide.name))
+        .collect();
+    if let Ok(game) = build_game_actions(&games) {
+        specs.extend(game);
+    }
+    let support_actions: Vec<SupportChoice> = SUPPORT_ACTIONS
+        .iter()
+        .map(|(name, value)| SupportChoice {
+            name: name.to_string(),
+            value: value.to_string(),
+        })
+        .collect();
+    let support_genres: Vec<(&str, (&str, &str))> = SUPPORT_GENRES
+        .iter()
+        .map(|(id, label, desc)| (*id, (*label, *desc)))
+        .collect();
+    if let Ok(support) = build_support_actions(
+        &support_actions,
+        SUPPORT_ACTIONS_BY_GENRE,
+        &support_genres,
+        &std::collections::BTreeMap::new(),
+    ) {
+        specs.extend(support);
     }
     specs
 }
@@ -292,6 +325,99 @@ pub fn autocomplete_response(query: &str, specs: &[ActionSpec]) -> CreateAutocom
         response = response.add_string_choice(choice.name, choice.value);
     }
     response
+}
+
+// ---------------------------------------------------------------------------
+// 利用履歴（action_usage）の配線
+// ---------------------------------------------------------------------------
+
+/// support 共通 Json → action_usage 用 Json へ変換する。
+fn usage_json_from_common(
+    value: &crate::logic::support::common::Json,
+) -> crate::logic::support::data_paths::Json {
+    use crate::logic::support::common::Json as Common;
+    use crate::logic::support::data_paths::Json as Paths;
+    match value {
+        Common::Null => Paths::Null,
+        Common::Bool(b) => Paths::Bool(*b),
+        Common::Int(n) => Paths::Int(*n),
+        Common::Num(n) => Paths::Float(*n),
+        Common::Str(s) => Paths::Str(s.clone()),
+        Common::Arr(items) => Paths::Array(items.iter().map(usage_json_from_common).collect()),
+        Common::Obj(pairs) => Paths::Object(
+            pairs
+                .iter()
+                .map(|(k, v)| (k.clone(), usage_json_from_common(v)))
+                .collect(),
+        ),
+    }
+}
+
+/// action_usage 用 Json → support 共通 Json へ変換する。
+fn usage_json_to_common(
+    value: &crate::logic::support::data_paths::Json,
+) -> crate::logic::support::common::Json {
+    use crate::logic::support::common::Json as Common;
+    use crate::logic::support::data_paths::Json as Paths;
+    match value {
+        Paths::Null => Common::Null,
+        Paths::Bool(b) => Common::Bool(*b),
+        Paths::Int(n) => Common::Int(*n),
+        Paths::Float(n) => Common::Num(*n),
+        Paths::Str(s) => Common::Str(s.clone()),
+        Paths::Array(items) => Common::Arr(items.iter().map(usage_json_to_common).collect()),
+        Paths::Object(pairs) => Common::Obj(
+            pairs
+                .iter()
+                .map(|(k, v)| (k.clone(), usage_json_to_common(v)))
+                .collect(),
+        ),
+    }
+}
+
+/// 利用を1回分記録する（Python 版 action_usage.record の配線）。
+/// レジストリに無い action id は保存しない（ロジック側の仕様）。
+pub fn record_action_usage(data: &Data, guild_id: i64, user_id: i64, action_id: &str) {
+    let specs = default_registry_specs();
+    let is_registered = specs.iter().any(|spec| spec.id == action_id);
+    if !is_registered {
+        return;
+    }
+    let section = data
+        .guild_settings
+        .get_raw_section(guild_id, crate::logic::general::action_usage::SECTION);
+    let paths = usage_json_from_common(&section);
+    let Some(updated) =
+        crate::logic::general::action_usage::apply_record(&paths, user_id, action_id, true)
+    else {
+        return;
+    };
+    let updated_common = usage_json_to_common(&updated);
+    if let Some(entry) = updated_common.get(&user_id.to_string()) {
+        data.guild_settings.update_raw_section(
+            guild_id,
+            crate::logic::general::action_usage::SECTION,
+            &[(user_id.to_string(), Some(entry.clone()))],
+            data.monotonic_now(),
+        );
+    }
+}
+
+/// パネルの「よく使う／最近」履歴スペックを返す
+/// （Python 版 history_panel_specs の配線）。
+pub fn history_specs_for(
+    data: &Data,
+    guild_id: i64,
+    user_id: i64,
+    root: &str,
+    limit: usize,
+) -> Vec<ActionSpec> {
+    let section = data
+        .guild_settings
+        .get_raw_section(guild_id, crate::logic::general::action_usage::SECTION);
+    let paths = usage_json_from_common(&section);
+    let specs = default_registry_specs();
+    crate::logic::general::action_usage::history_panel_specs(&paths, user_id, root, limit, &specs)
 }
 
 #[cfg(test)]

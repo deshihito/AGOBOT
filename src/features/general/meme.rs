@@ -23,10 +23,6 @@
 //!   （上限は meme 側の 8MB。miq 配線と同じ方針）。
 //! - レンダリングの同時実行制限 (_levelup_sem) は設けていない
 //!   （miq 配線と同じ）。
-//! - 折り返しは文字単位の貪欲法のみで、Python 版 _miq_wrap の
-//!   行頭禁則・英単語優先は未再現。
-//! - PIL の convert("RGB") と違い、透過画像は RGBA のまま描く
-//!   （文字描画はアルファ合成される）。
 //! - フォントが1つも見つからない場合は Python 版の load_default
 //!   フォールバックが無く、生成エラーとして返す。
 
@@ -269,28 +265,49 @@ fn meme_font_for(data: &Data, user_id: u64) -> Option<String> {
 // 描画 (render_meme_png)
 // ------------------------------------------------------------
 
-/// 幅測り関数を差し替えられる折り返し（文字単位の貪欲法）。
-/// Python 版 _miq_wrap の簡略版（禁則・単語優先なし）。
+/// 行頭禁則文字（Python 版 _MIQ_NO_LINE_START）。
+const NO_LINE_START: &str =
+    "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；";
+
+/// 幅測り関数を差し替えられる折り返し（Python 版 _miq_wrap の移植）。
+/// 日本語は文字単位、英数字は単語単位を優先し、行頭禁則つき。
 fn wrap_with_width(text: &str, max_w: f32, width: &dyn Fn(&str) -> f32) -> Vec<String> {
     let mut lines = Vec::new();
     for para in text.split('\n') {
         let mut line = String::new();
         for ch in para.chars() {
-            if line.is_empty() {
-                line.push(ch);
+            let test = format!("{line}{ch}");
+            if line.is_empty() || width(&test) <= max_w {
+                line = test;
                 continue;
             }
-            let test = format!("{line}{ch}");
-            if width(&test) <= max_w {
-                line = test;
+            if NO_LINE_START.contains(ch) && line.chars().count() > 1 {
+                // 行頭禁則: 直前の1文字ごと次の行へ送る。
+                let mut chars: Vec<char> = line.chars().collect();
+                let last = chars.pop().unwrap_or_default();
+                let head: String = chars.iter().collect::<String>().trim_end().to_string();
+                lines.push(head);
+                line = format!("{last}{ch}");
+                continue;
+            }
+            let prev = line.chars().last().unwrap_or_default();
+            if ch.is_ascii_alphanumeric() && prev.is_ascii_alphanumeric() && line.contains(' ') {
+                // 英単語優先: 最後のスペースで割って単語を次行へ送る。
+                let split = line.rfind(' ').unwrap_or(0);
+                let head = line[..split].trim_end().to_string();
+                let tail = line[split + 1..].to_string();
+                lines.push(head);
+                line = format!("{tail}{ch}");
             } else {
-                lines.push(std::mem::take(&mut line));
-                line.push(ch);
+                lines.push(line.trim_end().to_string());
+                line = if ch.is_whitespace() {
+                    String::new()
+                } else {
+                    ch.to_string()
+                };
             }
         }
-        if !line.is_empty() {
-            lines.push(line);
-        }
+        lines.push(line.trim_end().to_string());
     }
     lines
 }
@@ -405,6 +422,11 @@ pub fn render_meme_png(
     let decoded = image::load_from_memory(image_bytes)
         .map_err(|_| "画像として読み込めませんでした".to_string())?;
     let mut img = decoded.to_rgba8();
+    // PIL の convert("RGB") 相当: 透過は破棄して不透明化する
+    // （RGB 値はそのまま、アルファだけを落とす）。
+    for pixel in img.pixels_mut() {
+        pixel.0[3] = 255;
+    }
     let layout = meme_layout(img.width() as i64, img.height() as i64).map_err(|e| e.to_string())?;
     if img.width() as i64 != layout.width || img.height() as i64 != layout.height {
         img = image::imageops::resize(
@@ -830,7 +852,18 @@ mod tests {
             wrap_with_width("ab", 5.0, &width),
             vec!["a".to_string(), "b".to_string()]
         );
-        assert!(wrap_with_width("", 30.0, &width).is_empty());
+        // 空文字列は Python 版と同じく空行1つになる。
+        assert_eq!(wrap_with_width("", 30.0, &width), vec![String::new()]);
+        // 行頭禁則: 「。」は行頭に来ないよう直前の1文字と一緒に送る。
+        assert_eq!(
+            wrap_with_width("あいう。", 30.0, &width),
+            vec!["あい".to_string(), "う。".to_string()]
+        );
+        // 英単語優先: スペースで割って単語ごと次行へ送る。
+        assert_eq!(
+            wrap_with_width("hello world", 80.0, &width),
+            vec!["hello".to_string(), "world".to_string()]
+        );
     }
 
     #[test]

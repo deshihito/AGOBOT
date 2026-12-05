@@ -379,12 +379,55 @@ fn closes_text(round: &LotteryRound) -> String {
     )
 }
 
+/// 表示名キャッシュ（Python 版 user_names のモジュール内キャッシュ相当）。
+fn name_cache() -> &'static std::sync::Mutex<crate::logic::general::user_names::NameCache> {
+    static CACHE: std::sync::OnceLock<
+        std::sync::Mutex<crate::logic::general::user_names::NameCache>,
+    > = std::sync::OnceLock::new();
+    CACHE.get_or_init(|| std::sync::Mutex::new(crate::logic::general::user_names::NameCache::new()))
+}
+
+/// 前回結果の当選者表示名を解決する（Python 版 cached_display_name）。
+/// fetch はせず、serenity のユーザークッシュ（bot.get_user 相当）と
+/// 名前キャッシュだけで解決し、引けなければフォールバック名になる。
+pub fn winner_names(
+    http: &serenity::Context,
+    data: &Data,
+    user_id: u64,
+) -> std::collections::HashMap<u64, String> {
+    let (_, _, last) = lottery_snapshot(data, user_id);
+    let mut names = std::collections::HashMap::new();
+    if let Some(last) = last {
+        let mut cache = name_cache().lock().unwrap();
+        for winner in &last.winners {
+            let Ok(uid) = winner.user_id.parse::<u64>() else {
+                continue;
+            };
+            let bot_name = http
+                .cache
+                .user(serenity::UserId::new(uid))
+                .map(|user| user.name.clone());
+            let name = crate::logic::general::user_names::cached_display_name(
+                &mut cache,
+                &winner.user_id,
+                None,
+                bot_name.as_deref(),
+                now_secs() as f64,
+            );
+            names.insert(uid, name);
+        }
+    }
+    names
+}
+
 /// パネル PNG の (hero, sections) を組み立てる
 /// （Python 版 lottery_panel_content 相当）。
+/// 当選者のラベルは names の表示名（Python 版 cached_display_name）。
 pub fn lottery_panel_content(
     round: &LotteryRound,
     tickets: i64,
     last: Option<&LotteryResult>,
+    names: &std::collections::HashMap<u64, String>,
 ) -> (PanelHero, Vec<PanelSection>) {
     let hero = PanelHero::new(
         format!("第{}回 賞金プール", round.id),
@@ -407,20 +450,22 @@ pub fn lottery_panel_content(
             ));
         } else {
             for winner in &last.winners {
+                let label = winner
+                    .user_id
+                    .parse::<u64>()
+                    .ok()
+                    .and_then(|uid| names.get(&uid).cloned())
+                    .unwrap_or_else(|| {
+                        crate::logic::general::user_names::fallback_name(&winner.user_id)
+                    });
                 rows.push(
-                    PanelRow::new(
-                        format!("<@{}>", winner.user_id),
-                        format!("{} AGO", fmt_thousands(winner.prize)),
-                    )
-                    .with_sub(format!("{} 枚", winner.tickets)),
+                    PanelRow::new(label, format!("{} AGO", fmt_thousands(winner.prize)))
+                        .with_sub(format!("{} 枚", winner.tickets)),
                 );
             }
         }
         if last.boost > 0 {
-            rows.push(
-                PanelRow::new("ブースト", format!("+{} AGO", fmt_thousands(last.boost)))
-                    .with_sub(format!("プール {} AGO", fmt_thousands(last.pool))),
-            );
+            rows.push(PanelRow::new("国庫からの放出で賞金が上乗せされました", ""));
         }
         sections.push(PanelSection::new(
             Some(format!("前回（第{}回）の結果", last.round_id)),
@@ -436,8 +481,9 @@ pub fn render_lottery_panel(
     round: &LotteryRound,
     tickets: i64,
     last: Option<&LotteryResult>,
+    names: &std::collections::HashMap<u64, String>,
 ) -> Vec<u8> {
-    let (hero, sections) = lottery_panel_content(round, tickets, last);
+    let (hero, sections) = lottery_panel_content(round, tickets, last, names);
     render_panel_png(
         font,
         "宝くじ",
@@ -453,10 +499,20 @@ pub fn render_lottery_panel(
 }
 
 /// Data からパネル PNG を生成する。フォントが無ければ None。
-pub fn lottery_panel_png(data: &Data, user_id: u64) -> Option<Vec<u8>> {
+pub fn lottery_panel_png(
+    data: &Data,
+    user_id: u64,
+    names: &std::collections::HashMap<u64, String>,
+) -> Option<Vec<u8>> {
     let font = load_board_font()?;
     let (round, tickets, last) = lottery_snapshot(data, user_id);
-    Some(render_lottery_panel(&font, &round, tickets, last.as_ref()))
+    Some(render_lottery_panel(
+        &font,
+        &round,
+        tickets,
+        last.as_ref(),
+        names,
+    ))
 }
 
 /// 画像参照だけを持つ Embed（Python 版 _lottery_embed(image=True)）。
@@ -470,18 +526,28 @@ pub fn lottery_embed_image() -> CreateEmbed {
 
 /// パネルの (Embed, 添付) を返す。PNG が生成できれば画像版、
 /// できなければ従来のテキスト Embed（添付なし）。
-pub fn lottery_message_parts(data: &Data, user_id: u64) -> (CreateEmbed, Option<CreateAttachment>) {
-    match lottery_panel_png(data, user_id) {
+pub fn lottery_message_parts(
+    http: &serenity::Context,
+    data: &Data,
+    user_id: u64,
+) -> (CreateEmbed, Option<CreateAttachment>) {
+    let names = winner_names(http, data, user_id);
+    match lottery_panel_png(data, user_id, &names) {
         Some(png) => (
             lottery_embed_image(),
             Some(CreateAttachment::bytes(png, LOTTERY_FILENAME.to_string())),
         ),
-        None => (lottery_embed(data, user_id), None),
+        None => (lottery_embed(data, user_id, &names), None),
     }
 }
 
 /// 宝くじパネルの Embed（Python 版 _lottery_embed のテキスト版）。
-pub fn lottery_embed(data: &Data, user_id: u64) -> CreateEmbed {
+/// 当選者は names の表示名で出す（Python 版と同じ並び）。
+pub fn lottery_embed(
+    data: &Data,
+    user_id: u64,
+    names: &std::collections::HashMap<u64, String>,
+) -> CreateEmbed {
     let (round, tickets, last) = lottery_snapshot(data, user_id);
     let closes = closes_text(&round);
     let mut embed = CreateEmbed::new()
@@ -505,9 +571,16 @@ pub fn lottery_embed(data: &Data, user_id: u64) -> CreateEmbed {
             lines.push("購入がなかったため、プールは次回へ繰り越しました".to_string());
         } else {
             for winner in &last.winners {
+                let label = winner
+                    .user_id
+                    .parse::<u64>()
+                    .ok()
+                    .and_then(|uid| names.get(&uid).cloned())
+                    .unwrap_or_else(|| {
+                        crate::logic::general::user_names::fallback_name(&winner.user_id)
+                    });
                 lines.push(format!(
-                    "・<@{}> — **{} AGO**（{}枚）",
-                    winner.user_id,
+                    "・{label} — **{} AGO**（{}枚）",
                     fmt_thousands(winner.prize),
                     winner.tickets
                 ));
@@ -562,7 +635,7 @@ pub async fn drive_lottery_panel(
                     )
                     .await?;
                 settle_lottery(data);
-                let (embed, attachment) = lottery_message_parts(data, owner);
+                let (embed, attachment) = lottery_message_parts(http, data, owner);
                 let mut edit = serenity::EditMessage::new()
                     .embed(embed)
                     .components(lottery_components())
@@ -615,7 +688,7 @@ pub async fn drive_lottery_panel(
                     continue;
                 };
                 drive_buy_panel(ctx, data, buy_message, owner).await?;
-                let (embed, attachment) = lottery_message_parts(data, owner);
+                let (embed, attachment) = lottery_message_parts(http, data, owner);
                 let mut edit = serenity::EditMessage::new()
                     .embed(embed)
                     .components(lottery_components())
@@ -770,11 +843,18 @@ mod tests {
                 prize: 7_200,
             }],
         };
-        let (hero, sections) = lottery_panel_content(&round, 2, Some(&last));
+        let (hero, sections) =
+            lottery_panel_content(&round, 2, Some(&last), &std::collections::HashMap::new());
         assert_eq!(hero.label, "第3回 賞金プール");
         assert_eq!(hero.value, "12,300 AGO");
         assert_eq!(sections.len(), 2);
-        let png = render_lottery_panel(&font, &round, 2, Some(&last));
+        let png = render_lottery_panel(
+            &font,
+            &round,
+            2,
+            Some(&last),
+            &std::collections::HashMap::new(),
+        );
         let img = image::load_from_memory(&png).unwrap();
         assert_eq!(img.width(), 1000);
     }

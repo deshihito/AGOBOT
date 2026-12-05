@@ -977,6 +977,25 @@ async fn recruit(
             super::jinrou::HubStart::Continue => Ok(HubFlow::Continue),
         };
     }
+    // BOT fixer のコマンド制限と利用履歴（Python 版 start_game の入口）。
+    let action_id = format!("game:game:{game_id}");
+    if !crate::features::support::guard::guard_component(http, ctx.data(), interaction, &action_id)
+        .await
+    {
+        return Ok(HubFlow::Continue);
+    }
+    {
+        let mut usage = ctx.data().support_ops.usage.lock().unwrap();
+        usage.record_action(&action_id, crate::features::support::ops_state::now_unix());
+    }
+    if let Some(guild_id) = interaction.guild_id {
+        crate::features::general::quick::record_action_usage(
+            ctx.data(),
+            guild_id.get() as i64,
+            interaction.user.id.get() as i64,
+            &action_id,
+        );
+    }
     if !is_wired(&game_id) {
         let name = guide(&game_id).map(|g| g.name).unwrap_or(&game_id);
         respond_ephemeral(http, interaction, &format!("{name} は現在利用できません。")).await?;

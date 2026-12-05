@@ -6,9 +6,8 @@
 //! 対象外: HTTP 取得（QuestFetcher.fetch の通信部）、Discord への送信と
 //! 設定パネル（QuestNotifyPanel 等の View）、ギルド言語の取得経路
 //! （quest_guild_language はストア/配線側。言語コード→国集合の変換は移植）。
-//! parse_quest_feed の RSS 2.0 フォールバックは core/support/sns.py の
-//! parse_rss_feed に依存するため未移植で、非JSON入力は Python 版が
-//! RSS 解釈に失敗したときと同じ QuestError を返す。
+//! parse_quest_feed の RSS 2.0 フォールバックは sns 側の
+//! parse_rss_feed（core/support/sns.py と同じ）を共用する。
 //!
 //! Python 版との差分:
 //! - 日時は文字列（ends_at）のまま保持し、epoch 変換（sns_epoch）は
@@ -776,15 +775,27 @@ fn json_feed_error(size: usize, detail: &str) -> QuestError {
     ))
 }
 
-/// parse_quest_feed: フィード（JSON）を QuestItem のリストにする。
-/// 非JSON入力は RSS 未移植のため QuestError（モジュール冒頭の差分を参照）。
+/// parse_quest_feed: フィード（JSON / RSS 2.0）を QuestItem のリストにする。
 pub fn parse_quest_feed(data: &[u8]) -> Result<Vec<QuestItem>, QuestError> {
     let data = strip_bom(data);
     let first = data.iter().find(|b| !b.is_ascii_whitespace());
     if first != Some(&b'{') && first != Some(&b'[') {
-        return Err(QuestError(
-            "フィードを解析できませんでした（JSONまたはRSS 2.0に対応）。".to_string(),
-        ));
+        // RSS 2.0 フォールバック（Python 版 parse_rss_feed 共用）。
+        let text = std::str::from_utf8(data).map_err(|_| {
+            QuestError("フィードを解析できませんでした（JSONまたはRSS 2.0に対応）。".to_string())
+        })?;
+        let (_, rss_items) = super::sns::parse_rss_feed(text).map_err(|_| {
+            QuestError("フィードを解析できませんでした（JSONまたはRSS 2.0に対応）。".to_string())
+        })?;
+        return Ok(rss_items
+            .iter()
+            .map(|item| QuestItem {
+                id: take_chars(&item.id, 100),
+                title: take_chars(item.title.lines().next().unwrap_or(""), 200),
+                url: quest_http_url(Some(&Json::Str(item.url.clone()))).unwrap_or_default(),
+                ..Default::default()
+            })
+            .collect());
     }
     let text =
         std::str::from_utf8(data).map_err(|e| json_feed_error(data.len(), &e.to_string()))?;
@@ -1287,11 +1298,25 @@ mod tests {
             "Questの形式を認識できませんでした（先頭項目のキー: foo）。"
         );
         assert_eq!(parse_quest_feed(b"[]").unwrap().len(), 0);
-        // 非JSONは RSS 未移植のためエラー
+        // 非JSONは RSS 2.0 フォールバックで解釈する（空の RSS は空リスト、
+        // 壊れた XML は Python 版と同じエラー文）。
+        assert_eq!(parse_quest_feed(b"<rss></rss>").unwrap().len(), 0);
         assert_eq!(
-            parse_quest_feed(b"<rss></rss>").unwrap_err().0,
+            parse_quest_feed(b"<rss><channel>").unwrap_err().0,
             "フィードを解析できませんでした（JSONまたはRSS 2.0に対応）。"
         );
+        let rss = concat!(
+            "<rss version=\"2.0\"><channel><title>Quests</title>",
+            "<item><title>First line\nsecond</title>",
+            "<link>https://example.com/status/123</link>",
+            "<pubDate>Mon, 01 Jan 2026 00:00:00 GMT</pubDate></item>",
+            "</channel></rss>"
+        );
+        let items = parse_quest_feed(rss.as_bytes()).unwrap();
+        assert_eq!(items.len(), 1);
+        assert_eq!(items[0].id, "123");
+        assert_eq!(items[0].title, "First line");
+        assert_eq!(items[0].url, "https://example.com/status/123");
     }
 
     #[test]

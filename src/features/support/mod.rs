@@ -15,12 +15,12 @@
 //!   （server_assist_polls 等）＋メモリキャッシュ（`EntryStore`）。
 //!
 //! TODO(未配線):
-//! - guild_settings の遠隔バックエンド（自前API）は shared KV の
-//!   KvBackend 実装待ち。現在はローカルファイル（bot_kv.json）で
-//!   Python 版と同じ形式・意味論で読み書きする。
-//! - /support パネルの「よく使う／最近」履歴セレクトとジャンルワープは
-//!   利用履歴（action_usage）・他ルートパネルの配線待ちのため未実装
-//!   （Python 版も履歴が無いときはセレクト自体を出さない）。
+//! - guild_settings は shared KV 経由で、env（BOT_API_BASE_URL /
+//!   BOT_API_KEY）設定時は BOT 自前 API の bot_kv が正になる（BK 基盤）。
+//!   未設定時はローカルファイル（bot_kv.json）で Python 版と同じ
+//!   形式・意味論で読み書きする。
+//! - /support パネルのジャンルワープは他ルートパネルを開き直す
+//!   抽象が無いため未実装（履歴セレクトは配線済み）。
 //! - パネルは Components V2 ではなく Embed＋ボタン/セレクトで送る
 //!   （AGOBOT の既定方針。panel_v2 の見た目は再現しない）。
 

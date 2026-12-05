@@ -1,8 +1,9 @@
 //! gambling の Discord 配線（パネルとモーダル）。
 //!
-//! Python 版の入口は /general パネルの action（general:slot 等）だったが、
+//! Python 版の入口は /general パネルの action（general:slot 等）で、
+//! そちらは open_from_panel 経由で同じループへ接続している。加えて
 //! AGOBOT 配線の前例（highlow / twochoice 等）に合わせ、ゲームごとに
-//! スラッシュコマンド＋ボタン付きパネルで公開する。ボタンの custom_id は
+//! スラッシュコマンド＋ボタン付きパネルでも公開する。ボタンの custom_id は
 //! `gambling:<game>:<action>`、モーダルは Python 版の custom_id
 //! （gambling:slot_start / gambling:bet:<game> / gambling:dice /
 //! gambling:duel_create）を踏襲する。
@@ -91,22 +92,17 @@ async fn update_panel(
 /// 次のボタン押下を待つ。所有者以外は ephemeral で弾いて待ち続ける。
 /// タイムアウトで None。
 async fn wait_action(
-    ctx: &Context<'_>,
+    ctx: &serenity::Context,
     message: &serenity::Message,
     owner_id: u64,
 ) -> Option<ComponentInteraction> {
     let mut stream = message
-        .await_component_interactions(&ctx.serenity_context().shard)
+        .await_component_interactions(&ctx.shard)
         .timeout(PANEL_TIMEOUT)
         .stream();
     while let Some(interaction) = stream.next().await {
         if interaction.user.id.get() != owner_id {
-            let _ = respond_ephemeral(
-                ctx.serenity_context(),
-                &interaction,
-                "これは他の人のパネルです。",
-            )
-            .await;
+            let _ = respond_ephemeral(ctx, &interaction, "これは他の人のパネルです。").await;
             continue;
         }
         return Some(interaction);
@@ -116,18 +112,15 @@ async fn wait_action(
 
 /// モーダルを開いて送信を待つ（Python 版 BettingModal 相当）。
 async fn prompt_modal(
-    ctx: &Context<'_>,
+    ctx: &serenity::Context,
     interaction: &ComponentInteraction,
     modal: CreateModal,
     custom_id: &str,
     owner_id: u64,
 ) -> Option<ModalInteraction> {
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = ctx.shard.clone();
     interaction
-        .create_response(
-            &ctx.serenity_context().http,
-            CreateInteractionResponse::Modal(modal),
-        )
+        .create_response(&ctx.http, CreateInteractionResponse::Modal(modal))
         .await
         .ok()?;
     let custom_id = custom_id.to_string();
@@ -177,24 +170,29 @@ pub async fn slot(ctx: Context<'_>) -> Result<(), Error> {
     refund_orphaned(ctx.data());
     let owner = ctx.author().id.get();
     let data = ctx.data();
-    let mut last_result: Option<String> = None;
-    let mut session_pnl: Option<i64> = None;
     let (embed, components) = {
         let mut feature = data.gambling.lock().unwrap();
         (
-            feature.slot_embed(
-                owner,
-                last_result.as_deref(),
-                Some(display_balance(data, owner)),
-                None,
-            ),
+            feature.slot_embed(owner, None, Some(display_balance(data, owner)), None),
             slot_components(&feature, owner),
         )
     };
-    let mut message =
+    let message =
         crate::features::panel_v2::send_panel_initial(ctx, embed, components, false).await?;
+    run_slot_panel(ctx.serenity_context(), data, message, owner).await
+}
+
+/// slot パネルを既存メッセージで回す本体（/general・マネーパネル dispatch 用）。
+async fn run_slot_panel(
+    ctx: &serenity::Context,
+    data: &Data,
+    mut message: serenity::Message,
+    owner: u64,
+) -> Result<(), Error> {
+    let mut last_result: Option<String> = None;
+    let mut session_pnl: Option<i64> = None;
     loop {
-        let Some(interaction) = wait_action(&ctx, &message, owner).await else {
+        let Some(interaction) = wait_action(ctx, &message, owner).await else {
             // タイムアウト: 現在の表示のままボタンだけ無効化する
             // （Python 版 _disable_on_timeout 相当）。
             let (embed, components) = {
@@ -210,7 +208,7 @@ pub async fn slot(ctx: Context<'_>) -> Result<(), Error> {
                 )
             };
             let _ = crate::shared::cv2::edit_message(
-                &ctx.serenity_context().http,
+                &ctx.http,
                 message.channel_id,
                 message.id,
                 &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &components),
@@ -218,14 +216,14 @@ pub async fn slot(ctx: Context<'_>) -> Result<(), Error> {
             .await;
             return Ok(());
         };
-        let http = ctx.serenity_context().http.clone();
+        let http = ctx.http.clone();
         match interaction.data.custom_id.as_str() {
             "gambling:slot:rules" => {
                 show_rules(&http, &interaction, "slot").await?;
             }
             "gambling:slot:start" => {
                 if let Some(failure) = prison_failure(data, owner) {
-                    respond_ephemeral(ctx.serenity_context(), &interaction, &failure).await?;
+                    respond_ephemeral(ctx, &interaction, &failure).await?;
                     continue;
                 }
                 let modal =
@@ -241,7 +239,7 @@ pub async fn slot(ctx: Context<'_>) -> Result<(), Error> {
                         ),
                     ]);
                 let Some(submit) =
-                    prompt_modal(&ctx, &interaction, modal, "gambling:slot_start", owner).await
+                    prompt_modal(ctx, &interaction, modal, "gambling:slot_start", owner).await
                 else {
                     continue;
                 };
@@ -302,7 +300,7 @@ pub async fn slot(ctx: Context<'_>) -> Result<(), Error> {
             }
             "gambling:slot:spin" | "gambling:slot:bulk" => {
                 if let Some(failure) = prison_failure(data, owner) {
-                    respond_ephemeral(ctx.serenity_context(), &interaction, &failure).await?;
+                    respond_ephemeral(ctx, &interaction, &failure).await?;
                     continue;
                 }
                 let bulk = interaction.data.custom_id == "gambling:slot:bulk";
@@ -374,22 +372,28 @@ pub async fn double_up(ctx: Context<'_>) -> Result<(), Error> {
     refund_orphaned(ctx.data());
     let owner = ctx.author().id.get();
     let data = ctx.data();
-    let mut last_result: Option<String> = None;
     let (embed, components) = {
         let mut feature = data.gambling.lock().unwrap();
         (
-            feature.double_embed(
-                owner,
-                last_result.as_deref(),
-                Some(display_balance(data, owner)),
-            ),
+            feature.double_embed(owner, None, Some(display_balance(data, owner))),
             double_components(&feature, owner),
         )
     };
-    let mut message =
+    let message =
         crate::features::panel_v2::send_panel_initial(ctx, embed, components, false).await?;
+    run_double_panel(ctx.serenity_context(), data, message, owner).await
+}
+
+/// double_up パネルを既存メッセージで回す本体（/general・マネーパネル dispatch 用）。
+async fn run_double_panel(
+    ctx: &serenity::Context,
+    data: &Data,
+    mut message: serenity::Message,
+    owner: u64,
+) -> Result<(), Error> {
+    let mut last_result: Option<String> = None;
     loop {
-        let Some(interaction) = wait_action(&ctx, &message, owner).await else {
+        let Some(interaction) = wait_action(ctx, &message, owner).await else {
             // タイムアウト: 現在の表示のままボタンだけ無効化する
             // （Python 版 _disable_on_timeout 相当）。
             let (embed, components) = {
@@ -404,7 +408,7 @@ pub async fn double_up(ctx: Context<'_>) -> Result<(), Error> {
                 )
             };
             let _ = crate::shared::cv2::edit_message(
-                &ctx.serenity_context().http,
+                &ctx.http,
                 message.channel_id,
                 message.id,
                 &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &components),
@@ -412,18 +416,18 @@ pub async fn double_up(ctx: Context<'_>) -> Result<(), Error> {
             .await;
             return Ok(());
         };
-        let http = ctx.serenity_context().http.clone();
+        let http = ctx.http.clone();
         match interaction.data.custom_id.as_str() {
             "gambling:double:rules" => {
                 show_rules(&http, &interaction, "double").await?;
             }
             "gambling:double:start" => {
                 if let Some(failure) = prison_failure(data, owner) {
-                    respond_ephemeral(ctx.serenity_context(), &interaction, &failure).await?;
+                    respond_ephemeral(ctx, &interaction, &failure).await?;
                     continue;
                 }
                 let Some(submit) = prompt_modal(
-                    &ctx,
+                    ctx,
                     &interaction,
                     bet_modal("gambling:bet:double", "ダブルアップ ベット"),
                     "gambling:bet:double",
@@ -480,7 +484,7 @@ pub async fn double_up(ctx: Context<'_>) -> Result<(), Error> {
             }
             "gambling:double:go" | "gambling:double:cashout" => {
                 if let Some(failure) = prison_failure(data, owner) {
-                    respond_ephemeral(ctx.serenity_context(), &interaction, &failure).await?;
+                    respond_ephemeral(ctx, &interaction, &failure).await?;
                     continue;
                 }
                 let message_text = {
@@ -542,22 +546,28 @@ pub async fn blackjack(ctx: Context<'_>) -> Result<(), Error> {
     refund_orphaned(ctx.data());
     let owner = ctx.author().id.get();
     let data = ctx.data();
-    let mut last_result: Option<String> = None;
     let (embed, components) = {
         let mut feature = data.gambling.lock().unwrap();
         (
-            feature.blackjack_embed(
-                owner,
-                last_result.as_deref(),
-                Some(display_balance(data, owner)),
-            ),
+            feature.blackjack_embed(owner, None, Some(display_balance(data, owner))),
             blackjack_components(&feature, owner),
         )
     };
-    let mut message =
+    let message =
         crate::features::panel_v2::send_panel_initial(ctx, embed, components, false).await?;
+    run_blackjack_panel(ctx.serenity_context(), data, message, owner).await
+}
+
+/// blackjack パネルを既存メッセージで回す本体（/general・マネーパネル dispatch 用）。
+async fn run_blackjack_panel(
+    ctx: &serenity::Context,
+    data: &Data,
+    mut message: serenity::Message,
+    owner: u64,
+) -> Result<(), Error> {
+    let mut last_result: Option<String> = None;
     loop {
-        let Some(interaction) = wait_action(&ctx, &message, owner).await else {
+        let Some(interaction) = wait_action(ctx, &message, owner).await else {
             // タイムアウト: 現在の表示のままボタンだけ無効化する
             // （Python 版 _disable_on_timeout 相当）。
             let (embed, components) = {
@@ -572,7 +582,7 @@ pub async fn blackjack(ctx: Context<'_>) -> Result<(), Error> {
                 )
             };
             let _ = crate::shared::cv2::edit_message(
-                &ctx.serenity_context().http,
+                &ctx.http,
                 message.channel_id,
                 message.id,
                 &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &components),
@@ -580,18 +590,18 @@ pub async fn blackjack(ctx: Context<'_>) -> Result<(), Error> {
             .await;
             return Ok(());
         };
-        let http = ctx.serenity_context().http.clone();
+        let http = ctx.http.clone();
         match interaction.data.custom_id.as_str() {
             "gambling:blackjack:rules" => {
                 show_rules(&http, &interaction, "blackjack").await?;
             }
             "gambling:blackjack:start" => {
                 if let Some(failure) = prison_failure(data, owner) {
-                    respond_ephemeral(ctx.serenity_context(), &interaction, &failure).await?;
+                    respond_ephemeral(ctx, &interaction, &failure).await?;
                     continue;
                 }
                 let Some(submit) = prompt_modal(
-                    &ctx,
+                    ctx,
                     &interaction,
                     bet_modal("gambling:bet:blackjack", "ブラックジャック ベット"),
                     "gambling:bet:blackjack",
@@ -648,7 +658,7 @@ pub async fn blackjack(ctx: Context<'_>) -> Result<(), Error> {
             }
             "gambling:blackjack:hit" | "gambling:blackjack:stand" => {
                 if let Some(failure) = prison_failure(data, owner) {
-                    respond_ephemeral(ctx.serenity_context(), &interaction, &failure).await?;
+                    respond_ephemeral(ctx, &interaction, &failure).await?;
                     continue;
                 }
                 let message_text = {
@@ -699,15 +709,25 @@ pub async fn gamble_dice(ctx: Context<'_>) -> Result<(), Error> {
     refund_orphaned(ctx.data());
     let owner = ctx.author().id.get();
     let data = ctx.data();
-    let mut last_result: Option<String> = None;
     let embed = {
         let feature = data.gambling.lock().unwrap();
-        feature.dice_embed(last_result.as_deref(), Some(display_balance(data, owner)))
+        feature.dice_embed(None, Some(display_balance(data, owner)))
     };
-    let mut message =
+    let message =
         crate::features::panel_v2::send_panel_initial(ctx, embed, dice_components(), false).await?;
+    run_dice_panel(ctx.serenity_context(), data, message, owner).await
+}
+
+/// gamble_dice パネルを既存メッセージで回す本体（/general・マネーパネル dispatch 用）。
+async fn run_dice_panel(
+    ctx: &serenity::Context,
+    data: &Data,
+    mut message: serenity::Message,
+    owner: u64,
+) -> Result<(), Error> {
+    let mut last_result: Option<String> = None;
     loop {
-        let Some(interaction) = wait_action(&ctx, &message, owner).await else {
+        let Some(interaction) = wait_action(ctx, &message, owner).await else {
             // タイムアウト: 現在の表示のままボタンだけ無効化する
             // （Python 版 _disable_on_timeout 相当）。
             let (embed, components) = {
@@ -718,7 +738,7 @@ pub async fn gamble_dice(ctx: Context<'_>) -> Result<(), Error> {
                 )
             };
             let _ = crate::shared::cv2::edit_message(
-                &ctx.serenity_context().http,
+                &ctx.http,
                 message.channel_id,
                 message.id,
                 &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &components),
@@ -726,14 +746,14 @@ pub async fn gamble_dice(ctx: Context<'_>) -> Result<(), Error> {
             .await;
             return Ok(());
         };
-        let http = ctx.serenity_context().http.clone();
+        let http = ctx.http.clone();
         match interaction.data.custom_id.as_str() {
             "gambling:dice:rules" => {
                 show_rules(&http, &interaction, "dice").await?;
             }
             "gambling:dice:roll" => {
                 if let Some(failure) = prison_failure(data, owner) {
-                    respond_ephemeral(ctx.serenity_context(), &interaction, &failure).await?;
+                    respond_ephemeral(ctx, &interaction, &failure).await?;
                     continue;
                 }
                 let modal = CreateModal::new("gambling:dice", "ダイスベット").components(vec![
@@ -754,7 +774,7 @@ pub async fn gamble_dice(ctx: Context<'_>) -> Result<(), Error> {
                     ),
                 ]);
                 let Some(submit) =
-                    prompt_modal(&ctx, &interaction, modal, "gambling:dice", owner).await
+                    prompt_modal(ctx, &interaction, modal, "gambling:dice", owner).await
                 else {
                     continue;
                 };
@@ -881,22 +901,30 @@ pub async fn bj_duel(ctx: Context<'_>) -> Result<(), Error> {
     refund_orphaned(ctx.data());
     let owner = ctx.author().id.get();
     let data = ctx.data();
-    let mut last_result: Option<String> = None;
     let (embed, components) = {
         let feature = data.gambling.lock().unwrap();
         (
-            feature.duel_embed(
-                owner,
-                last_result.as_deref(),
-                Some(display_balance(data, owner)),
-            ),
+            feature.duel_embed(owner, None, Some(display_balance(data, owner))),
             duel_components(&feature, owner),
         )
     };
-    let mut message =
+    let message =
         crate::features::panel_v2::send_panel_initial(ctx, embed, components, false).await?;
+    run_duel_panel(ctx.serenity_context(), data, message, owner).await
+}
+
+/// bj_duel パネルを既存メッセージで回す本体（/general・マネーパネル dispatch 用）。
+async fn run_duel_panel(
+    ctx: &serenity::Context,
+    data: &Data,
+    mut message: serenity::Message,
+    owner: u64,
+) -> Result<(), Error> {
+    // 初期表示は呼び出し側で済んでいるため、結果は各操作で必ず
+    // 代入されてから読まれる（初期値 None は読まれない）。
+    let mut last_result: Option<String>;
     loop {
-        let Some(interaction) = wait_action(&ctx, &message, owner).await else {
+        let Some(interaction) = wait_action(ctx, &message, owner).await else {
             // タイムアウト: 対決があれば中断する（Python 版
             // _cancel_duel_timeout。逮捕中でも中断は行われる）。
             let cancel_message = {
@@ -912,7 +940,7 @@ pub async fn bj_duel(ctx: Context<'_>) -> Result<(), Error> {
                 )
             };
             let _ = crate::shared::cv2::edit_message(
-                &ctx.serenity_context().http,
+                &ctx.http,
                 message.channel_id,
                 message.id,
                 &crate::shared::cv2::panel_edit_data(&embed, &[]),
@@ -920,7 +948,7 @@ pub async fn bj_duel(ctx: Context<'_>) -> Result<(), Error> {
             .await;
             return Ok(());
         };
-        let http = ctx.serenity_context().http.clone();
+        let http = ctx.http.clone();
         let custom_id = interaction.data.custom_id.clone();
         if custom_id == "gambling:duel:rules" {
             show_rules(&http, &interaction, "bj_duel").await?;
@@ -929,13 +957,13 @@ pub async fn bj_duel(ctx: Context<'_>) -> Result<(), Error> {
         // 中断だけは逮捕中でも通す（Python 版も prison チェックなし）。
         if custom_id != "gambling:duel:cancel" {
             if let Some(failure) = prison_failure(data, owner) {
-                respond_ephemeral(ctx.serenity_context(), &interaction, &failure).await?;
+                respond_ephemeral(ctx, &interaction, &failure).await?;
                 continue;
             }
         }
         if custom_id == "gambling:duel:create" {
             let Some(submit) = prompt_modal(
-                &ctx,
+                ctx,
                 &interaction,
                 bet_modal("gambling:duel_create", "対決を作成"),
                 "gambling:duel_create",
@@ -1020,5 +1048,60 @@ pub async fn bj_duel(ctx: Context<'_>) -> Result<(), Error> {
             )
         };
         update_panel(&http, &interaction, embed, components).await?;
+    }
+}
+
+/// /general パネル・マネーパネルの dispatch からギャンブルパネルを
+/// 開く入口（Python 版 GamblingCog.show_* 相当）。呼び出し側で
+/// 元インタラクションを Defer 済みの前提で、チャンネルへ新規
+/// メッセージとしてパネルを出し、そのまま操作ループを回す。
+pub async fn open_from_panel(
+    ctx: &serenity::Context,
+    data: &Data,
+    channel_id: serenity::ChannelId,
+    owner: u64,
+    game: &str,
+) -> Result<(), Error> {
+    refund_orphaned(data);
+    let (embed, components) = {
+        let mut feature = data.gambling.lock().unwrap();
+        match game {
+            "slot" => (
+                feature.slot_embed(owner, None, Some(display_balance(data, owner)), None),
+                slot_components(&feature, owner),
+            ),
+            "double" => (
+                feature.double_embed(owner, None, Some(display_balance(data, owner))),
+                double_components(&feature, owner),
+            ),
+            "blackjack" => (
+                feature.blackjack_embed(owner, None, Some(display_balance(data, owner))),
+                blackjack_components(&feature, owner),
+            ),
+            "dice" => (
+                feature.dice_embed(None, Some(display_balance(data, owner))),
+                dice_components(),
+            ),
+            _ => (
+                feature.duel_embed(owner, None, Some(display_balance(data, owner))),
+                duel_components(&feature, owner),
+            ),
+        }
+    };
+    let Ok(message) = crate::shared::cv2::send_message(
+        &ctx.http,
+        channel_id,
+        &crate::shared::cv2::panel_data(&embed, &components),
+    )
+    .await
+    else {
+        return Ok(());
+    };
+    match game {
+        "slot" => run_slot_panel(ctx, data, message, owner).await,
+        "double" => run_double_panel(ctx, data, message, owner).await,
+        "blackjack" => run_blackjack_panel(ctx, data, message, owner).await,
+        "dice" => run_dice_panel(ctx, data, message, owner).await,
+        _ => run_duel_panel(ctx, data, message, owner).await,
     }
 }

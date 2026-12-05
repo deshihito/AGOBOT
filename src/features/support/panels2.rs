@@ -6439,14 +6439,25 @@ pub async fn handle_welcome_component(
     };
     let gid = guild_id.get() as i64;
     match action {
-        "game" | "music" | "help" | "money" => {
+        "help" => {
+            // /help は概要パネルを ephemeral で実際に開く。
+            if crate::features::help::open_panel_ephemeral(ctx, data, interaction).await {
+                return Ok(());
+            }
+            super::respond_ephemeral(
+                ctx,
+                interaction,
+                "パネルを再表示できませんでした。お手数ですが、/help コマンドを実行してください。",
+            )
+            .await
+        }
+        "game" | "music" | "money" => {
             // Python 版は該当パネルをその場で開く。Rust 側は各パネルの
             // 起動が poise コマンド文脈に結びついているため、Python 版で
             // パネルを再表示できない場合の文面で案内する（既知の差分）。
             let command = match action {
                 "game" => "/game",
                 "music" => "/vc",
-                "help" => "/help",
                 _ => "/general",
             };
             super::respond_ephemeral(

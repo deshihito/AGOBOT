@@ -10,9 +10,8 @@
 //! /general パネル本体は別バッチのため、本バッチでは /money も入口にする。
 //!
 //! 採掘・宝くじ・ガチャ・クランは wiring-rest2 バッチで接続済み。
-//! ロールショップ・プレイヤー状況・コイン保有ランキング・日報DM は
-//! 未配線のため、ボタンは「この機能は現在利用できません。」を返す。
-//! ギャンブル系ボタンも dispatch の都合で未配線（/game ハブ側で利用可能）。
+//! ロールショップ・プレイヤー状況・コイン保有ランキング・日報DM と
+//! ギャンブル系ボタンは dispatch 委譲で接続済み。
 //! TODO: 取引履歴（starter_grant / daily_bonus）は DB 依存のため未記録。
 
 use std::path::PathBuf;
@@ -38,6 +37,7 @@ use super::lottery;
 use super::market;
 use super::mining;
 use super::pay;
+use super::role_shop;
 use super::workshop;
 use crate::features::game::board::load_board_font;
 use crate::features::game::hub;
@@ -1078,15 +1078,17 @@ pub async fn drive_panel(
                     )
                     .await?;
                 let owned = workshop::craftable_inventory(data, owner, now_secs());
-                if let Ok(sub) = channel_id
-                    .send_message(
-                        http,
-                        CreateMessage::new()
-                            .embed(workshop::craft_embed(data, owner, now_secs(), false))
-                            .components(workshop::craft_components(&owned)),
-                    )
-                    .await
-                {
+                let (embed, png) = workshop::craft_embed_with_image(data, owner, now_secs(), false);
+                let mut message = CreateMessage::new()
+                    .embed(embed)
+                    .components(workshop::craft_components(&owned));
+                if let Some(bytes) = png {
+                    message = message.add_file(serenity::CreateAttachment::bytes(
+                        bytes,
+                        workshop::CRAFT_FILENAME,
+                    ));
+                }
+                if let Ok(sub) = channel_id.send_message(http, message).await {
                     workshop::drive_craft_panel(ctx, data, sub, owner, false).await?;
                 }
             }
@@ -1112,28 +1114,31 @@ pub async fn drive_panel(
                         }
                     }
                     "items" => {
-                        if let Ok(sub) = channel_id
-                            .send_message(
-                                http,
-                                CreateMessage::new()
-                                    .embed(items::items_embed(&data.items, owner, now_secs()))
-                                    .components(items::items_components()),
-                            )
-                            .await
-                        {
+                        let (embed, attachment) =
+                            items::items_embed_with_image(&data.items, owner, now_secs());
+                        let mut message = CreateMessage::new()
+                            .embed(embed)
+                            .components(items::items_components());
+                        if let Some(file) = attachment {
+                            message = message.add_file(file);
+                        }
+                        if let Ok(sub) = channel_id.send_message(http, message).await {
                             items::drive_items_panel(ctx, data, sub, owner).await?;
                         }
                     }
                     "workshop" => {
-                        if let Ok(sub) = channel_id
-                            .send_message(
-                                http,
-                                CreateMessage::new()
-                                    .embed(workshop::workshop_embed(data, owner, now_secs()))
-                                    .components(workshop::workshop_components()),
-                            )
-                            .await
-                        {
+                        let (embed, png) =
+                            workshop::workshop_embed_with_image(data, owner, now_secs());
+                        let mut message = CreateMessage::new()
+                            .embed(embed)
+                            .components(workshop::workshop_components());
+                        if let Some(bytes) = png {
+                            message = message.add_file(serenity::CreateAttachment::bytes(
+                                bytes,
+                                workshop::WORKSHOP_FILENAME,
+                            ));
+                        }
+                        if let Ok(sub) = channel_id.send_message(http, message).await {
                             workshop::drive_workshop_panel(ctx, data, sub, owner).await?;
                         }
                     }
@@ -1152,7 +1157,7 @@ pub async fn drive_panel(
                     }
                     "lottery" => {
                         lottery::settle_lottery(data);
-                        let (embed, attachment) = lottery::lottery_message_parts(data, owner);
+                        let (embed, attachment) = lottery::lottery_message_parts(http, data, owner);
                         let mut message = CreateMessage::new()
                             .embed(embed)
                             .components(lottery::lottery_components());
@@ -1204,6 +1209,35 @@ pub async fn drive_panel(
                         }
                     }
                 }
+            }
+            // ---- 他機能への dispatch（Python 版 _dispatch 委譲） ----
+            "role_shop" => {
+                role_shop::open_panel(ctx, data, &interaction, owner).await?;
+            }
+            "status" => {
+                let status = collect_status(data, owner);
+                interaction
+                    .create_response(
+                        http,
+                        CreateInteractionResponse::Message(
+                            CreateInteractionResponseMessage::new()
+                                .embed(status_embed(&status))
+                                .ephemeral(true),
+                        ),
+                    )
+                    .await?;
+            }
+            "slot" | "double" | "blackjack" | "dice" | "bj_duel" => {
+                interaction
+                    .create_response(
+                        http,
+                        CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
+                    )
+                    .await?;
+                crate::features::game::gambling::open_from_panel(
+                    http, data, channel_id, owner, action,
+                )
+                .await?;
             }
             // ---- 未配線 ----
             _ => {

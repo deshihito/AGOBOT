@@ -923,8 +923,7 @@ pub fn toggle_daily_report(data: &Data, user_id: u64) -> bool {
 }
 
 /// 全ドライバを起動する（main.rs の setup から1回呼ぶ）。
-/// Data 全体は Arc 化できないため、各ドライバには必要な Arc 部品だけを
-/// 渡す（日報の items/workshop 由来の行はそのため省略する。TODO 参照）。
+/// Data 全体は Arc 化できないため、各ドライバには必要な Arc 部品だけを渡す。
 pub fn spawn_drivers(ctx: serenity::Context, data: &Data) {
     let ops = data.support_ops.clone();
     let settings = data.guild_settings.clone();
@@ -937,6 +936,8 @@ pub fn spawn_drivers(ctx: serenity::Context, data: &Data) {
         ops.clone(),
         data.wallet.clone(),
         data.market.clone(),
+        data.items.clone(),
+        data.workshop.clone(),
     );
     spawn_earthquake(ctx.clone(), ops.clone(), settings.clone());
     spawn_quest(ctx.clone(), ops.clone(), settings.clone());
@@ -1359,13 +1360,15 @@ fn spawn_muted_expiry(ctx: serenity::Context, ops: Arc<SupportOpsState>) {
 }
 
 /// 日報の送信（元: daily_report.py、1分ごと・JST 21時以降）。
-/// ステータスはウォレットと市場から組み立てる（items / workshop 由来の
-/// 行は collect_status が Data 全体を要求するため省略。TODO）。
+/// ステータスは collect_status と同じ部品（ウォレット・市場・
+/// items・workshop）から組み立てる。
 fn spawn_daily_report(
     ctx: serenity::Context,
     ops: Arc<SupportOpsState>,
     wallet: Arc<crate::features::game::wallet::LocalWallet>,
     market: Arc<std::sync::Mutex<crate::features::general::market::MarketFeature>>,
+    items: Arc<std::sync::Mutex<crate::features::general::items::ItemsFeature>>,
+    workshop: Arc<std::sync::Mutex<crate::features::general::workshop::WorkshopFeature>>,
 ) {
     use crate::logic::support::daily_report as logic;
     tokio::spawn(async move {
@@ -1388,7 +1391,44 @@ fn spawn_daily_report(
                     let market = market.lock().unwrap();
                     (Some(market.rate()), market.token_balance(user_id))
                 };
-                let status_json = daily_status_json(balance, rate, tokens);
+                let now = now_unix();
+                let uid = user_id.to_string();
+                let (items_total, items_kinds, boxes, haste) = {
+                    let mut items = items.lock().unwrap();
+                    let inventory = items.inventory(&uid, now);
+                    let total: i64 = inventory.values().sum();
+                    let kinds = inventory.len() as i64;
+                    let boxes = inventory.get("treasure_box").copied().unwrap_or(0);
+                    let haste = items.has_effect(
+                        &uid,
+                        crate::logic::general::items::WORKSHOP_HASTE_EFFECT,
+                        now,
+                    );
+                    (total, kinds, boxes, haste)
+                };
+                let (machines, pending_cycles, commissions_ready) = {
+                    let time_scale = if haste { 2.0 } else { 1.0 };
+                    let mut workshop = workshop.lock().unwrap();
+                    let machines = workshop.machines(&uid).len() as i64;
+                    let pending = workshop.total_pending(&uid, now, time_scale);
+                    let ready = workshop
+                        .commissions(&uid)
+                        .iter()
+                        .filter(|(_, _, ready_at)| *ready_at <= now)
+                        .count() as i64;
+                    (machines, pending, ready)
+                };
+                let status_json = daily_status_json(
+                    balance,
+                    rate,
+                    tokens,
+                    items_total,
+                    items_kinds,
+                    boxes,
+                    machines,
+                    pending_cycles,
+                    commissions_ready,
+                );
                 let lines = logic::build_report_lines(&status_json, now_unix() as f64);
                 let text = lines.join("\n");
                 let user = UserId::new(user_id);
@@ -1403,11 +1443,18 @@ fn spawn_daily_report(
     });
 }
 
-/// 日報ロジックの読む dict 形式（ウォレット・市場分のみ）。
+/// 日報ロジックの読む dict 形式（collect_status の日報分）。
+#[allow(clippy::too_many_arguments)]
 fn daily_status_json(
     balance: i64,
     rate: Option<f64>,
     tokens: f64,
+    items_total: i64,
+    items_kinds: i64,
+    boxes: i64,
+    machines: i64,
+    pending_cycles: i64,
+    commissions_ready: i64,
 ) -> crate::logic::support::daily_report::Json {
     use crate::logic::support::daily_report::Json;
     Json::Obj(vec![
@@ -1420,6 +1467,15 @@ fn daily_status_json(
             },
         ),
         ("tokens".to_string(), Json::Num(tokens)),
+        ("items_total".to_string(), Json::Int(items_total)),
+        ("items_kinds".to_string(), Json::Int(items_kinds)),
+        ("boxes".to_string(), Json::Int(boxes)),
+        ("machines".to_string(), Json::Int(machines)),
+        ("pending_cycles".to_string(), Json::Int(pending_cycles)),
+        (
+            "commissions_ready".to_string(),
+            Json::Int(commissions_ready),
+        ),
     ])
 }
 
@@ -1722,9 +1778,13 @@ async fn poll_sns(
                         sns_settings.live_enabled,
                         sns_settings.uploads_enabled,
                     );
-                    let mut sent = 0usize;
+                    // 送信に成功した分だけ seen へ追加する。失敗したら
+                    // そこで止め、残りは未読のまま次回巡回で再送する
+                    // （Python 版 _sns_poll_guild と同じ）。
+                    let mut sent_ids: Vec<String> = Vec::new();
+                    let mut send_error = false;
                     for item in &fresh {
-                        if sent >= logic::SNS_MAX_SEND_PER_CYCLE {
+                        if sent_ids.len() >= logic::SNS_MAX_SEND_PER_CYCLE {
                             break;
                         }
                         let role_id = if item.live && sns_settings.live_role_id.is_some() {
@@ -1733,12 +1793,21 @@ async fn poll_sns(
                             sns_settings.role_id
                         };
                         let message = panels2::sns_notification(sub, item, role_id);
-                        if channel_id.send_message(&ctx.http, message).await.is_ok() {
-                            sent += 1;
+                        match channel_id.send_message(&ctx.http, message).await {
+                            Ok(_) => sent_ids.push(item.id.clone()),
+                            Err(_) => {
+                                send_error = true;
+                                break;
+                            }
                         }
                     }
-                    sub.seen = next_seen;
-                    if sub.error.is_some() {
+                    sub.seen = logic::append_sent_seen(&next_seen, &sent_ids);
+                    if send_error {
+                        sub.error = Some(
+                            "通知メッセージの送信に失敗しました。Botの権限を確認してください。"
+                                .to_string(),
+                        );
+                    } else if sub.error.is_some() {
                         sub.error = None;
                     }
                     changed = true;

@@ -52,25 +52,66 @@ pub async fn handle_member_remove(
     user: &User,
     member: Option<&Member>,
 ) {
-    let Some(member) = member else {
-        return;
+    // イベントにメンバーが付いていない場合はキャッシュのギルド
+    // メンバー表から引く（discord.py は state の Member を渡す）。
+    let cached_member;
+    let member = match member {
+        Some(member) => member,
+        None => {
+            cached_member = ctx
+                .cache
+                .guild(guild_id)
+                .and_then(|guild| guild.members.get(&user.id).cloned());
+            match &cached_member {
+                Some(member) => member,
+                None => return,
+            }
+        }
     };
     data.guild_settings.ensure_loaded(data.monotonic_now());
     let gid = guild_id.get() as i64;
     let current = stickyroles::settings(&data.guild_settings.get_section(gid, stickyroles::KEY));
     let plan = {
-        let Some(guild) = ctx.cache.guild(guild_id) else {
-            return;
-        };
         let bot_id = ctx.cache.current_user().id;
-        let (_, top) = guild_role_infos(&guild, bot_id);
+        // ロール表と Bot 最上位はキャッシュ→API の順で引く。
+        // キャッシュ参照（CacheRef は Send でない）を await の前に落とす。
+        let cached_roles = ctx.cache.guild(guild_id).map(|guild| {
+            let (infos, top) = guild_role_infos(&guild, bot_id);
+            let _ = infos;
+            (guild.roles.clone(), top)
+        });
+        let (roles, top) = match cached_roles {
+            Some(pair) => pair,
+            None => {
+                let Ok(partial) = guild_id.to_partial_guild(&ctx.http).await else {
+                    return;
+                };
+                let top = match guild_id.member(ctx, bot_id).await {
+                    Ok(bot_member) => {
+                        let mut top = partial
+                            .roles
+                            .get(&RoleId::new(guild_id.get()))
+                            .map(|role| i32::from(role.position))
+                            .unwrap_or(0);
+                        for role_id in &bot_member.roles {
+                            if let Some(role) = partial.roles.get(role_id) {
+                                top = top.max(i32::from(role.position));
+                            }
+                        }
+                        Some(top)
+                    }
+                    Err(_) => None,
+                };
+                (partial.roles, top)
+            }
+        };
         // Python 版 member.roles は @everyone を含む一覧。
         let mut member_roles: Vec<Option<RoleInfo>> = Vec::new();
-        if let Some(everyone) = guild.roles.get(&RoleId::new(guild_id.get())) {
+        if let Some(everyone) = roles.get(&RoleId::new(guild_id.get())) {
             member_roles.push(Some(role_info(gid, everyone)));
         }
         for role_id in &member.roles {
-            member_roles.push(guild.roles.get(role_id).map(|role| role_info(gid, role)));
+            member_roles.push(roles.get(role_id).map(|role| role_info(gid, role)));
         }
         stickyroles::plan_remove(&current, user.bot, &member_roles, top)
     };

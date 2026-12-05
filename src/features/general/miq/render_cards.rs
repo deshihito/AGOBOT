@@ -11,8 +11,8 @@
 //! Python 版との主な差分 (render.rs / render_styles.rs の差分に加えて):
 //! - レアリティ/配色の抽選列は Python の random と一致しない
 //!   (重みと分布は同一)。
-//! - note の写真の傾けは imageproc の回転で近似し、expand 分の
-//!   キャンバス拡張は行わない。
+//! - note の写真の傾けは expand 付きで imageproc の回転を使う
+//!   （補間は Bilinear で PIL の Bicubic とは厳密には一致しない）。
 
 use image::{Rgba, RgbaImage};
 use rand::Rng;
@@ -1125,8 +1125,10 @@ pub fn render_note(
     save_png(&img)
 }
 
-/// 写真の傾け (PIL の rotate(expand=True) の近似)。
-/// 拡張キャンバスに中心を合わせて回す。
+/// 写真の傾け (PIL の rotate(expand=True) 相当)。
+/// 拡張キャンバスに中心を合わせて回す。角度は PIL の規約
+/// （反時計回りが正）で受け、時計回りが正の imageproc へは符号を
+/// 反転して渡す（従来は符号が逆で傾き方向が Python 版と逆だった）。
 fn rotate_photo(img: &RgbaImage, degrees: f32) -> RgbaImage {
     let (w, h) = (img.width() as f32, img.height() as f32);
     let rad = degrees.abs().to_radians();
@@ -1138,7 +1140,7 @@ fn rotate_photo(img: &RgbaImage, degrees: f32) -> RgbaImage {
     paste_alpha(&mut canvas, img, ox, oy);
     imageproc::geometric_transformations::rotate_about_center(
         &canvas,
-        degrees.to_radians(),
+        -degrees.to_radians(),
         imageproc::geometric_transformations::Interpolation::Bilinear,
         Rgba([0, 0, 0, 0]),
     )

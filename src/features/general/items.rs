@@ -16,7 +16,8 @@
 //! TODO(他配線への依存):
 //! - transaction_history への記録は DB 配線時に追加する
 //!   （LocalWallet 側の既存 TODO と同じ）。
-//! - パネル画像（items_panel_png）はテキスト Embed で代替する。
+//! - パネル画像（items_panel_png）は render_panel_png で描き、
+//!   フォントが無い環境でのみテキスト Embed にフォールバックする。
 //!
 //! Python 版との差分:
 //! - 保存のフラッシュは DirtyFlush（20件/60秒）でなく変更のたびに行う。
@@ -639,6 +640,122 @@ fn effect_label(effect_id: &str) -> String {
         .unwrap_or_else(|| effect_id.to_string())
 }
 
+/// パネル画像のファイル名（Python 版 ITEMS_FILENAME）。
+pub const ITEMS_FILENAME: &str = "items_panel.png";
+/// パネル画像のアクセント色（Python 版 ITEMS_ACCENT）。
+pub const ITEMS_ACCENT: (u8, u8, u8) = (230, 126, 34);
+
+/// ショップの画像行（Python 版 _shop_rows と同じ並び・価格・説明）。
+fn shop_rows() -> (
+    Vec<crate::shared::economy_image::PanelRow>,
+    Vec<crate::shared::economy_image::PanelRow>,
+) {
+    use crate::shared::economy_image::PanelRow;
+    let mut plain = Vec::new();
+    let mut consumables = Vec::new();
+    for definition in ITEM_DEFS {
+        if !definition.purchasable {
+            continue;
+        }
+        let mut sub = format!("売却 {} AGO", fmt_thousands(definition.sell_price()));
+        let row = PanelRow::new(
+            definition.name,
+            format!("{} AGO", fmt_thousands(definition.price)),
+        );
+        if definition.kind == ItemKind::Consumable {
+            sub.push_str(&format!("／{}", definition.desc));
+            consumables.push(row.with_sub(sub));
+        } else {
+            plain.push(row.with_sub(sub));
+        }
+    }
+    (plain, consumables)
+}
+
+/// アイテムパネルの画像（Python 版 items_panel_png）。
+/// フォントが読めない環境では None（テキスト版にフォールバック）。
+pub fn items_panel_png(items: &Mutex<ItemsFeature>, user_id: u64, now: i64) -> Option<Vec<u8>> {
+    use crate::shared::economy_image::{render_panel_png, PanelRow, PanelSection};
+    let font = crate::features::game::board::load_board_font()?;
+    let mut items = items.lock().unwrap();
+    let uid = user_id.to_string();
+    let inventory = items.inventory(&uid, now);
+    let inventory_rows: Vec<PanelRow> = inventory
+        .iter()
+        .map(|(item_id, count)| PanelRow::new(item_name(item_id), format!("×{count}")))
+        .collect();
+    let mut sections = vec![PanelSection::new(
+        Some("所持アイテム".to_string()),
+        inventory_rows,
+    )];
+    let effects = items.active_effects(&uid, now);
+    if !effects.is_empty() {
+        let rows: Vec<PanelRow> = effects
+            .iter()
+            .map(|(effect_id, expires)| {
+                PanelRow::new(
+                    effect_label(effect_id),
+                    format!("あと{}", format_remaining((*expires - now).max(0) as f64)),
+                )
+            })
+            .collect();
+        sections.push(PanelSection::new(Some("発動中の効果".to_string()), rows));
+    }
+    drop(items);
+    let (plain, consumables) = shop_rows();
+    if !plain.is_empty() {
+        let columns = if plain.len() > 10 { 2 } else { 1 };
+        sections.push(PanelSection::with_columns(
+            Some("ショップ（素材ほか）".to_string()),
+            plain,
+            columns,
+        ));
+    }
+    if !consumables.is_empty() {
+        let columns = if consumables.len() > 10 { 2 } else { 1 };
+        sections.push(PanelSection::with_columns(
+            Some("ショップ（効果・消費）".to_string()),
+            consumables,
+            columns,
+        ));
+    }
+    Some(render_panel_png(
+        &font,
+        "アイテム",
+        &sections,
+        ITEMS_ACCENT,
+        "",
+        "",
+        None,
+        &std::collections::HashMap::new(),
+        "データがありません。",
+        "items-panel",
+    ))
+}
+
+/// パネルの (Embed, 添付) を返す。画像が描ければ画像版 Embed＋添付、
+/// 描けなければ従来のテキスト Embed（Python 版 _items_embed の切替）。
+pub fn items_embed_with_image(
+    items: &Mutex<ItemsFeature>,
+    user_id: u64,
+    now: i64,
+) -> (CreateEmbed, Option<serenity::CreateAttachment>) {
+    match items_panel_png(items, user_id, now) {
+        Some(png) => {
+            let embed = CreateEmbed::new()
+                .title("アイテム")
+                .color(ITEMS_COLOR)
+                .image(format!("attachment://{ITEMS_FILENAME}"))
+                .footer(CreateEmbedFooter::new(ITEMS_FOOTER));
+            (
+                embed,
+                Some(serenity::CreateAttachment::bytes(png, ITEMS_FILENAME)),
+            )
+        }
+        None => (items_embed(items, user_id, now), None),
+    }
+}
+
 /// アイテムパネルの Embed（Python 版 _items_embed のテキスト版）。
 pub fn items_embed(items: &Mutex<ItemsFeature>, user_id: u64, now: i64) -> CreateEmbed {
     let mut items = items.lock().unwrap();
@@ -974,13 +1091,14 @@ pub async fn run_sell_modal(
 pub async fn items(ctx: Context<'_>) -> Result<(), Error> {
     let owner = ctx.author().id.get();
     let data = ctx.data();
-    let reply = ctx
-        .send(
-            CreateReply::default()
-                .embed(items_embed(&data.items, owner, now_secs()))
-                .components(items_components()),
-        )
-        .await?;
+    let (embed, attachment) = items_embed_with_image(&data.items, owner, now_secs());
+    let mut reply_builder = CreateReply::default()
+        .embed(embed)
+        .components(items_components());
+    if let Some(file) = attachment {
+        reply_builder = reply_builder.attachment(file);
+    }
+    let reply = ctx.send(reply_builder).await?;
     let message = reply.message().await?.into_owned();
     drive_items_panel(&ctx, data, message, owner).await
 }

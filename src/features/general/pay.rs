@@ -4,7 +4,7 @@
 //! 確認ビュー（ephemeral・本人のみ・180秒）で宛先と金額を確認してから
 //! 送金する。送金本体は LocalWallet の CAS フォールバック経路
 //! （原子送金 RPC は DB 依存のため未配線、TODO）。
-//! 完了通知の画像（coin_embed）は未移植のためテキストで代替する。
+//! 完了通知は coin_embed（コイン画像サムネイル付き Embed）で送る。
 //! パネル経由の入口に加え、Python 版 WalletCog の /pay に対応する
 //! スラッシュコマンドも登録する。
 //!
@@ -16,8 +16,8 @@ use poise::serenity_prelude as serenity;
 use poise::CreateReply;
 use serenity::{
     ButtonStyle, ChannelId, ComponentInteraction, CreateActionRow, CreateButton, CreateInputText,
-    CreateInteractionResponse, CreateInteractionResponseMessage, CreateModal, InputTextStyle,
-    Message, UserId,
+    CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage, CreateModal,
+    InputTextStyle, Message, UserId,
 };
 
 use super::econ::{disable_components, wait_owner_action};
@@ -35,6 +35,33 @@ const CONFIRM_TIMEOUT: Duration = Duration::from_secs(180);
 pub struct PayResult {
     pub ephemeral_text: String,
     pub public_text: Option<String>,
+    /// 成功時の coin_embed 通知（本人向け／全体向け／コイン画像）。
+    /// Python 版は完了通知をテキストでなく coin_embed で送る。
+    pub success_embeds: Option<(
+        serenity::CreateEmbed,
+        serenity::CreateEmbed,
+        Option<Vec<u8>>,
+    )>,
+}
+
+/// コインのサムネイル付き Embed を作る（Python 版 coin_embed）。
+/// Assets/COIN.png があれば attachment://coin.png をサムネイルにし、
+/// ファイルバイト列も返す（無い環境では Embed のみ）。
+pub fn coin_embed(title: &str, description: &str) -> (serenity::CreateEmbed, Option<Vec<u8>>) {
+    let mut embed = serenity::CreateEmbed::new()
+        .title(title)
+        .description(description)
+        .color(crate::logic::general::wallet::COIN_COLOR);
+    match std::fs::read("Assets/COIN.png") {
+        Ok(bytes) => {
+            embed = embed.thumbnail(format!(
+                "attachment://{}",
+                crate::logic::general::wallet::COIN_FILENAME
+            ));
+            (embed, Some(bytes))
+        }
+        Err(_) => (embed, None),
+    }
 }
 
 /// 送金本体（Python 版 WalletCog.pay の CAS フォールバック経路）。
@@ -48,6 +75,7 @@ pub fn execute_pay(
     let fail = |text: String| PayResult {
         ephemeral_text: text,
         public_text: None,
+        success_embeds: None,
     };
     if let Some(blocked) = prison_block(data, sender_id) {
         return fail(blocked);
@@ -89,6 +117,26 @@ pub fn execute_pay(
             };
         }
     }
+    // 完了通知は Python 版どおり coin_embed（本人向けは残高フィールド付き）。
+    let (mine, file) = coin_embed(
+        "送金しました",
+        &format!(
+            "<@{receiver_id}> に **{} AGO** を送りました。",
+            fmt_thousands(amount)
+        ),
+    );
+    let mine = mine.field(
+        "あなたの残高",
+        format!("{} AGO", fmt_thousands(debit)),
+        true,
+    );
+    let (public, _file2) = coin_embed(
+        "送金完了",
+        &format!(
+            "<@{sender_id}> さんが <@{receiver_id}> に **{} AGO** コインを送金しました。",
+            fmt_thousands(amount)
+        ),
+    );
     PayResult {
         ephemeral_text: format!(
             "送金しました\n<@{receiver_id}> に **{} AGO** を送りました。\nあなたの残高: {} AGO",
@@ -99,6 +147,7 @@ pub fn execute_pay(
             "送金完了\n<@{sender_id}> さんが <@{receiver_id}> に **{} AGO** コインを送金しました。",
             fmt_thousands(amount)
         )),
+        success_embeds: Some((mine, public, file)),
     }
 }
 
@@ -151,14 +200,37 @@ pub async fn drive_pay_confirm(
                 )
                 .await?;
             let result = execute_pay(data, sender_id, receiver_id, receiver_is_bot, amount);
-            interaction
-                .edit_response(
-                    http,
-                    serenity::EditInteractionResponse::new().content(result.ephemeral_text),
-                )
-                .await?;
-            if let Some(public) = result.public_text {
-                let _ = channel_id.say(http, public).await;
+            if let Some((mine, public, file)) = result.success_embeds {
+                // Python 版どおり完了通知は coin_embed で送る
+                // （本人向けは ephemeral followup、全体向けは公開投稿）。
+                let mut followup = serenity::CreateInteractionResponseFollowup::new()
+                    .embed(mine)
+                    .ephemeral(true);
+                if let Some(bytes) = &file {
+                    followup = followup.add_file(serenity::CreateAttachment::bytes(
+                        bytes.clone(),
+                        crate::logic::general::wallet::COIN_FILENAME,
+                    ));
+                }
+                let _ = interaction.create_followup(http, followup).await;
+                let mut public_message = CreateMessage::new().embed(public);
+                if let Some(bytes) = &file {
+                    public_message = public_message.add_file(serenity::CreateAttachment::bytes(
+                        bytes.clone(),
+                        crate::logic::general::wallet::COIN_FILENAME,
+                    ));
+                }
+                let _ = channel_id.send_message(http, public_message).await;
+            } else {
+                interaction
+                    .edit_response(
+                        http,
+                        serenity::EditInteractionResponse::new().content(result.ephemeral_text),
+                    )
+                    .await?;
+                if let Some(public) = result.public_text {
+                    let _ = channel_id.say(http, public).await;
+                }
             }
             disable_components(http, &message).await;
         }

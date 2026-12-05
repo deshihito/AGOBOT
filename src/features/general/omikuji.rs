@@ -12,12 +12,12 @@
 //! 再表示には 30 秒のクールダウンが付き、対象外ユーザーは毎回新規抽選で
 //! クールダウンも適用しない（Python 版 store/cog の仕様どおり）。
 //!
-//! TODO(未移植への依存):
-//! - 結果画像（render.py の PNG/GIF 描画）が未移植のため、Embed テキストで代替する。
-//! - guild_locale は言語設定ストア（guild_settings）未配線のため、Python 版の
-//!   既定値である "ja" として扱う（未設定サーバーでは Python 版も ja で発動する）。
-//! - BOT fixer のコマンド制限（command_control.guard_message、アクション
-//!   general:omikuji）は command_control の配線待ち。制限中でも発動し得る。
+//! 結果画像（render.py の PNG/GIF 描画）も移植済みで、フォントが
+//! 無い環境でのみ Embed テキストへフォールバックする。透かし素材
+//! （web/public/img/nomal.png）が無い場合は Python 版同様に透かし無し。
+//! guild_locale は guild_settings の保存ロケールで判定する。
+//! BOT fixer のコマンド制限は main.rs のメッセージフック側で
+//! guard 経由で配線済み。
 
 use poise::serenity_prelude as serenity;
 use serenity::{CreateEmbed, CreateMessage};
@@ -118,7 +118,10 @@ pub async fn handle_message(
     if !msg.content.contains(TRIGGER_PHRASE) {
         return Ok(());
     }
-    // TODO: guild_locale は設定ストア未配線のため既定の "ja" 扱い（常に発動側）。
+    // 日本語設定（guild_locale = ja）のサーバーでのみ発動する。
+    if crate::features::support::panels2::saved_locale(data, guild_id.get() as i64) != "ja" {
+        return Ok(());
+    }
     if !check_and_mark(data, guild_id.get(), msg.author.id.get()) {
         return Ok(());
     }
@@ -128,10 +131,17 @@ pub async fn handle_message(
         .as_ref()
         .and_then(|m| m.nick.clone())
         .unwrap_or_else(|| msg.author.display_name().to_string());
-    let message = CreateMessage::new()
+    let mut message = CreateMessage::new()
         .reference_message(msg)
-        .allowed_mentions(serenity::CreateAllowedMentions::new())
-        .embed(fortune_embed(&fortune, &name));
+        .allowed_mentions(serenity::CreateAllowedMentions::new());
+    match render_omikuji_image(&fortune) {
+        Some((bytes, filename)) => {
+            message = message.add_file(serenity::CreateAttachment::bytes(bytes, filename));
+        }
+        None => {
+            message = message.embed(fortune_embed(&fortune, &name));
+        }
+    }
     msg.channel_id.send_message(ctx, message).await?;
     Ok(())
 }
@@ -163,14 +173,418 @@ pub async fn omikuji(ctx: Context<'_>) -> Result<(), Error> {
         Some(member) => member.display_name().to_string(),
         None => author.display_name().to_string(),
     };
-    ctx.send(poise::CreateReply::default().embed(fortune_embed(&fortune, &name)))
-        .await?;
+    let reply = match render_omikuji_image(&fortune) {
+        Some((bytes, filename)) => poise::CreateReply::default()
+            .content(format!("{name} のおみくじ"))
+            .attachment(serenity::CreateAttachment::bytes(bytes, filename)),
+        None => poise::CreateReply::default().embed(fortune_embed(&fortune, &name)),
+    };
+    ctx.send(reply).await?;
     Ok(())
+}
+
+// ---------------------------------------------------------------------
+// 札画像（元: core/general/omikuji/render.py）
+// ---------------------------------------------------------------------
+
+/// おみくじ用フォント（ZenOldMincho 優先、無ければ盤面フォント）。
+fn omikuji_font() -> Option<crate::shared::image::TextFont> {
+    let mut entries: Vec<std::path::PathBuf> = Vec::new();
+    if let Ok(read_dir) = std::fs::read_dir("assets/fonts") {
+        for entry in read_dir.flatten() {
+            entries.push(entry.path());
+        }
+    }
+    entries.sort();
+    for path in &entries {
+        let name = path
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        if name.contains("ZenOldMincho") {
+            if let Some(font) = crate::shared::image::TextFont::load(path) {
+                return Some(font);
+            }
+        }
+    }
+    crate::features::game::board::load_board_font()
+}
+
+/// 1〜100 を漢数字にする（札の「第○番」用）。
+pub fn kanji_number(number: u32) -> String {
+    const DIGITS: [char; 9] = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
+    if number == 100 {
+        return "百".to_string();
+    }
+    let (tens, ones) = (number / 10, number % 10);
+    let mut out = String::new();
+    if tens > 0 {
+        if tens > 1 {
+            out.push(DIGITS[(tens - 1) as usize]);
+        }
+        out.push('十');
+    }
+    if ones > 0 {
+        out.push(DIGITS[(ones - 1) as usize]);
+    }
+    out
+}
+
+/// テーマ（フォーマット別の紙色・文字色・差し色・透かし色・見出し・枠幅）。
+struct OmikujiTheme {
+    paper: (u8, u8, u8),
+    ink: (u8, u8, u8),
+    accent: (u8, u8, u8),
+    watermark_tint: (u8, u8, u8),
+    header: &'static str,
+    frame_outer_w: i32,
+    frame_inner_w: i32,
+}
+
+fn rainbow_color(phase: f32) -> (u8, u8, u8) {
+    // colorsys.hsv_to_rgb(phase, 0.78, 0.88) 相当。
+    let h = (phase.rem_euclid(1.0) * 6.0) as i32;
+    let f = phase.rem_euclid(1.0) * 6.0 - h as f32;
+    let (s, v) = (0.78f32, 0.88f32);
+    let p = v * (1.0 - s);
+    let q = v * (1.0 - s * f);
+    let t = v * (1.0 - s * (1.0 - f));
+    let (r, g, b) = match h % 6 {
+        0 => (v, t, p),
+        1 => (q, v, p),
+        2 => (p, v, t),
+        3 => (p, q, v),
+        4 => (t, p, v),
+        _ => (v, p, q),
+    };
+    ((r * 255.0) as u8, (g * 255.0) as u8, (b * 255.0) as u8)
+}
+
+fn omikuji_theme(format: &str) -> OmikujiTheme {
+    match format {
+        "luxury" => OmikujiTheme {
+            paper: (36, 28, 20),
+            ink: (238, 210, 140),
+            accent: (205, 164, 74),
+            watermark_tint: (96, 79, 50),
+            header: "黄金おみくじ",
+            frame_outer_w: 9,
+            frame_inner_w: 2,
+        },
+        "spicy" => OmikujiTheme {
+            paper: (252, 252, 250),
+            ink: (38, 36, 33),
+            accent: (38, 36, 33),
+            watermark_tint: (229, 229, 225),
+            header: "おみくじ",
+            frame_outer_w: 4,
+            frame_inner_w: 1,
+        },
+        "gaming" => OmikujiTheme {
+            paper: (247, 242, 231),
+            ink: (43, 39, 34),
+            accent: rainbow_color(0.0),
+            watermark_tint: (208, 196, 175),
+            header: "ゲーミングおみくじ",
+            frame_outer_w: 7,
+            frame_inner_w: 2,
+        },
+        _ => OmikujiTheme {
+            paper: (247, 242, 231),
+            ink: (43, 39, 34),
+            accent: (176, 54, 42),
+            watermark_tint: (208, 196, 175),
+            header: "おみくじ",
+            frame_outer_w: 7,
+            frame_inner_w: 2,
+        },
+    }
+}
+
+const OMIKUJI_W: i32 = 920;
+const OMIKUJI_H: i32 = 1980;
+
+/// 1列の縦書きを描く（Python 版 _draw_vertical）。
+/// 空白は読み飛ばし、句読点は右上、小書き仮名は少し寄せる。
+#[allow(clippy::too_many_arguments)]
+fn draw_vertical(
+    img: &mut image::RgbaImage,
+    font: &crate::shared::image::TextFont,
+    cx: i32,
+    y_top: i32,
+    text: &str,
+    size: f32,
+    pitch: i32,
+    color: image::Rgba<u8>,
+) {
+    const PUNCT: [char; 4] = ['、', '。', '，', '．'];
+    const SMALL_KANA: &str = "ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ";
+    let chars: Vec<char> = text.chars().filter(|c| *c != ' ' && *c != '　').collect();
+    for (i, ch) in chars.iter().enumerate() {
+        let mut x = cx as f32;
+        let mut y = (y_top + i as i32 * pitch + pitch / 2) as f32;
+        if PUNCT.contains(ch) {
+            x += pitch as f32 * 0.30;
+            y -= pitch as f32 * 0.30;
+        } else if SMALL_KANA.contains(*ch) {
+            x += pitch as f32 * 0.14;
+            y -= pitch as f32 * 0.14;
+        }
+        crate::shared::image::draw_text_centered(
+            img,
+            x as i32,
+            y as i32,
+            &ch.to_string(),
+            font,
+            size,
+            color,
+        );
+    }
+}
+
+/// 縦書き用に文字列を最大 max_columns 列へ均等分割（_split_columns）。
+fn split_columns(text: &str, max_columns: usize) -> Vec<String> {
+    let cleaned: Vec<char> = text.chars().filter(|c| *c != ' ' && *c != '　').collect();
+    if cleaned.is_empty() {
+        return Vec::new();
+    }
+    let chunk = cleaned.len().div_ceil(max_columns);
+    cleaned
+        .chunks(chunk)
+        .map(|part| part.iter().collect())
+        .collect()
+}
+
+/// 背景中央へ AGO アイコンの透かしを敷く（素材が無ければ何もしない）。
+fn apply_watermark(img: &mut image::RgbaImage, tint: (u8, u8, u8)) {
+    let Ok(icon) = image::open("web/public/img/nomal.png") else {
+        return;
+    };
+    let gray = icon.to_luma8();
+    let resized = image::imageops::resize(&gray, 680, 680, image::imageops::FilterType::Lanczos3);
+    let ox = OMIKUJI_W / 2 - 340;
+    let oy = OMIKUJI_H / 2 - 340;
+    for (x, y, pixel) in resized.enumerate_pixels() {
+        let alpha = pixel.0[0] as f32 / 255.0 * 0.15;
+        let px = ox + x as i32;
+        let py = oy + y as i32;
+        if px < 0 || py < 0 || px >= OMIKUJI_W || py >= OMIKUJI_H {
+            continue;
+        }
+        let base = img.get_pixel(px as u32, py as u32).0;
+        img.put_pixel(
+            px as u32,
+            py as u32,
+            image::Rgba([
+                (base[0] as f32 * (1.0 - alpha) + tint.0 as f32 * alpha) as u8,
+                (base[1] as f32 * (1.0 - alpha) + tint.1 as f32 * alpha) as u8,
+                (base[2] as f32 * (1.0 - alpha) + tint.2 as f32 * alpha) as u8,
+                255,
+            ]),
+        );
+    }
+}
+
+/// 土台（紙・透かし・ink 色の要素）を描く。
+fn draw_omikuji_base(
+    fortune: &Fortune,
+    theme: &OmikujiTheme,
+    font: &crate::shared::image::TextFont,
+) -> image::RgbaImage {
+    use crate::shared::image::{draw_text_centered, new_canvas, rgba};
+    let ink = rgba(theme.ink);
+    let mut img = new_canvas(OMIKUJI_W as u32, OMIKUJI_H as u32, theme.paper);
+    apply_watermark(&mut img, theme.watermark_tint);
+    draw_text_centered(
+        &mut img,
+        OMIKUJI_W / 2,
+        148,
+        &format!("第{}番", kanji_number(fortune.number)),
+        font,
+        62.0,
+        ink,
+    );
+    let rank_size = if fortune.rank.chars().count() <= 2 {
+        168.0
+    } else {
+        148.0
+    };
+    draw_text_centered(
+        &mut img,
+        OMIKUJI_W / 2,
+        308,
+        &fortune.rank,
+        font,
+        rank_size,
+        ink,
+    );
+    // 和歌（右2列）と総合（最大3列）。
+    draw_vertical(&mut img, font, 796, 452, &fortune.waka.0, 40.0, 46, ink);
+    draw_vertical(&mut img, font, 704, 452, &fortune.waka.1, 40.0, 46, ink);
+    for (i, column) in split_columns(&fortune.summary, 3).iter().enumerate() {
+        draw_vertical(
+            &mut img,
+            font,
+            566 - i as i32 * 68,
+            452,
+            column,
+            31.0,
+            38,
+            ink,
+        );
+    }
+    // 項目別運勢の本文（右から左へ）。
+    for (i, (_name, text)) in fortune.items.iter().enumerate() {
+        draw_vertical(
+            &mut img,
+            font,
+            828 - i as i32 * 80,
+            1276 + 100,
+            text,
+            29.0,
+            34,
+            ink,
+        );
+    }
+    img
+}
+
+/// 差し色レイヤー（枠・見出し・区切り線・項目見出し・フッター）を
+/// 白で描いた透明レイヤー。色は合成時に付ける。
+fn draw_omikuji_accent_layer(
+    fortune: &Fortune,
+    theme: &OmikujiTheme,
+    font: &crate::shared::image::TextFont,
+) -> image::RgbaImage {
+    use crate::shared::image::{draw_filled_rect_box, draw_line, draw_text, draw_text_centered};
+    let white = image::Rgba([255, 255, 255, 255]);
+    let mut layer = image::RgbaImage::new(OMIKUJI_W as u32, OMIKUJI_H as u32);
+    // 二重枠。
+    for (inset, width) in [(26, theme.frame_outer_w), (46, theme.frame_inner_w)] {
+        let edge_x = OMIKUJI_W - inset;
+        let edge_y = OMIKUJI_H - inset;
+        draw_filled_rect_box(&mut layer, inset, inset, edge_x, inset + width - 1, white);
+        draw_filled_rect_box(&mut layer, inset, edge_y - width + 1, edge_x, edge_y, white);
+        draw_filled_rect_box(&mut layer, inset, inset, inset + width - 1, edge_y, white);
+        draw_filled_rect_box(&mut layer, edge_x - width + 1, inset, edge_x, edge_y, white);
+    }
+    draw_text_centered(
+        &mut layer,
+        OMIKUJI_W / 2,
+        84,
+        theme.header,
+        font,
+        30.0,
+        white,
+    );
+    for y in [196, 412, 1236] {
+        draw_line(&mut layer, 70, y, OMIKUJI_W - 70, y, white, 3);
+        draw_line(&mut layer, 70, y + 8, OMIKUJI_W - 70, y + 8, white, 1);
+    }
+    for (i, (name, _text)) in fortune.items.iter().enumerate() {
+        draw_vertical(
+            &mut layer,
+            font,
+            828 - i as i32 * 80,
+            1276,
+            name,
+            36.0,
+            45,
+            white,
+        );
+    }
+    draw_text(
+        &mut layer,
+        58,
+        OMIKUJI_H - 46 - 22 - 13,
+        "AGO",
+        font,
+        26.0,
+        white,
+    );
+    layer
+}
+
+/// 土台へ差し色レイヤーを accent 色で合成する。
+fn compose_omikuji(
+    base: &image::RgbaImage,
+    layer: &image::RgbaImage,
+    accent: (u8, u8, u8),
+) -> image::RgbaImage {
+    let mut img = base.clone();
+    for (x, y, pixel) in layer.enumerate_pixels() {
+        let alpha = pixel.0[3] as f32 / 255.0;
+        if alpha <= 0.0 {
+            continue;
+        }
+        let base_pixel = img.get_pixel(x, y).0;
+        img.put_pixel(
+            x,
+            y,
+            image::Rgba([
+                (base_pixel[0] as f32 * (1.0 - alpha) + accent.0 as f32 * alpha) as u8,
+                (base_pixel[1] as f32 * (1.0 - alpha) + accent.1 as f32 * alpha) as u8,
+                (base_pixel[2] as f32 * (1.0 - alpha) + accent.2 as f32 * alpha) as u8,
+                255,
+            ]),
+        );
+    }
+    img
+}
+
+/// 投稿用に (画像バイト列, ファイル名) を返す（render_omikuji_image）。
+/// ゲーミングだけ GIF。フォントが無ければ None。
+pub fn render_omikuji_image(fortune: &Fortune) -> Option<(Vec<u8>, &'static str)> {
+    let font = omikuji_font()?;
+    let theme = omikuji_theme(&fortune.format);
+    let base = draw_omikuji_base(fortune, &theme, &font);
+    let layer = draw_omikuji_accent_layer(fortune, &theme, &font);
+    if fortune.format == "gaming" {
+        // 枠の差し色だけ色相を回す16フレーム GIF（1周 1.6 秒）。
+        let mut bytes: Vec<u8> = Vec::new();
+        {
+            let mut encoder = image::codecs::gif::GifEncoder::new(&mut bytes);
+            encoder
+                .set_repeat(image::codecs::gif::Repeat::Infinite)
+                .ok()?;
+            for i in 0..16 {
+                let frame_img = compose_omikuji(&base, &layer, rainbow_color(i as f32 / 16.0));
+                let delay = image::Delay::from_numer_denom_ms(100, 1);
+                let frame = image::Frame::from_parts(frame_img, 0, 0, delay);
+                encoder.encode_frame(frame).ok()?;
+            }
+        }
+        Some((bytes, "omikuji.gif"))
+    } else {
+        let img = compose_omikuji(&base, &layer, theme.accent);
+        Some((crate::shared::image::to_png_bytes(&img), "omikuji.png"))
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn kanji_number_matches_python() {
+        assert_eq!(kanji_number(1), "一");
+        assert_eq!(kanji_number(9), "九");
+        assert_eq!(kanji_number(10), "十");
+        assert_eq!(kanji_number(11), "十一");
+        assert_eq!(kanji_number(23), "二十三");
+        assert_eq!(kanji_number(40), "四十");
+        assert_eq!(kanji_number(100), "百");
+    }
+
+    #[test]
+    fn omikuji_png_dimensions_when_font_available() {
+        let fortune = draw_for(111, 222, "2026-12-04");
+        if let Some((bytes, filename)) = render_omikuji_image(&fortune) {
+            assert_eq!(filename, "omikuji.png");
+            let img = image::load_from_memory(&bytes).expect("png");
+            assert_eq!((img.width(), img.height()), (920, 1980));
+        }
+    }
 
     #[test]
     fn civil_from_days_known_dates() {

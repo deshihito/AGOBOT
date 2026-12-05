@@ -113,9 +113,11 @@ pub struct Data {
     /// 人狼のレート台帳（元: jinrou_ratings テーブル。ローカル JSON で代替）。
     pub jinrou_ratings: Mutex<crate::features::game::jinrou::JinrouRatings>,
     /// アイテム所持ストア（元: ItemsCog.store、バッチ AU）。
-    pub items: Mutex<crate::features::general::items::ItemsFeature>,
+    /// 日報ドライバと共有するため Arc。
+    pub items: Arc<Mutex<crate::features::general::items::ItemsFeature>>,
     /// 工房ストア（元: WorkshopCog.workshop_store、バッチ AU）。
-    pub workshop: Mutex<crate::features::general::workshop::WorkshopFeature>,
+    /// 日報ドライバと共有するため Arc。
+    pub workshop: Arc<Mutex<crate::features::general::workshop::WorkshopFeature>>,
     /// マーケット（元: MarketCog.store、バッチ AU）。tick タスクと共有するため Arc。
     pub market: Arc<Mutex<crate::features::general::market::MarketFeature>>,
     /// 盗みの状態ストア（元: CirculationCog.steal_store、バッチ AU）。
@@ -160,7 +162,7 @@ pub struct Data {
     /// 植物栽培ストア（元: GardenCog.store、バッチ BF）。
     pub garden: Mutex<crate::features::general::garden::GardenFeature>,
     /// ロールショップの期限ストア（元: RoleShopCog.store、バッチ BF）。
-    pub role_shop: Mutex<crate::features::general::role_shop::RoleShopFeature>,
+    pub role_shop: Arc<Mutex<crate::features::general::role_shop::RoleShopFeature>>,
     /// fastHTML の実行時状態（元: FastHtmlCog、バッチ BF）。
     pub fast_html: Mutex<crate::features::general::fast_html::FastHtmlFeature>,
     /// 背景透過の実行時状態（元: BgCutoutCog、バッチ BF）。
@@ -272,10 +274,12 @@ impl Data {
             poker_active_channels: Mutex::new(HashSet::new()),
             jinrou_sessions: Mutex::new(HashMap::new()),
             jinrou_ratings: Mutex::new(crate::features::game::jinrou::JinrouRatings::load()),
-            items: Mutex::new(crate::features::general::items::ItemsFeature::load_default()),
-            workshop: Mutex::new(
+            items: Arc::new(Mutex::new(
+                crate::features::general::items::ItemsFeature::load_default(),
+            )),
+            workshop: Arc::new(Mutex::new(
                 crate::features::general::workshop::WorkshopFeature::load_default(),
-            ),
+            )),
             market: Arc::new(Mutex::new(
                 crate::features::general::market::MarketFeature::load_default(),
             )),
@@ -307,9 +311,9 @@ impl Data {
                 crate::features::general::news::NewsFeature::load_default(),
             )),
             garden: Mutex::new(crate::features::general::garden::GardenFeature::load_default()),
-            role_shop: Mutex::new(
+            role_shop: Arc::new(Mutex::new(
                 crate::features::general::role_shop::RoleShopFeature::load_default(),
-            ),
+            )),
             fast_html: Mutex::new(crate::features::general::fast_html::FastHtmlFeature::new()),
             bg_cutout: Mutex::new(crate::features::general::bg_cutout::BgCutoutFeature::new()),
             meme: Mutex::new(crate::features::general::meme::MemeFeature::new()),
