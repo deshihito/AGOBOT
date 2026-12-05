@@ -213,6 +213,16 @@ pub fn draw_text_centered(
     draw_text(img, x, y, text, font, size, color);
 }
 
+/// 角円の中心区間 [lo, hi] へ値をクランプする。区間が反転している
+/// （radius が半分以上で中心が交差する）場合は中央 mid を返す。
+fn clamp_to_centers(value: i32, lo: i32, hi: i32, mid: i32) -> i32 {
+    if lo <= hi {
+        value.clamp(lo, hi)
+    } else {
+        mid
+    }
+}
+
 fn rounded_rect_contains(px: i32, py: i32, x: i32, y: i32, w: i32, h: i32, radius: i32) -> bool {
     if px < x || px >= x + w || py < y || py >= y + h {
         return false;
@@ -221,8 +231,10 @@ fn rounded_rect_contains(px: i32, py: i32, x: i32, y: i32, w: i32, h: i32, radiu
         return true;
     }
     // 角の円の中心へクランプした点との距離で判定する。
-    let cx = (px).clamp(x + radius, x + w - 1 - radius);
-    let cy = (py).clamp(y + radius, y + h - 1 - radius);
+    // radius が幅/高さの半分以上（カプセル形）のときは左右（上下）の中心が
+    // 交差してクランプ範囲が反転する。その場合の最近中心は箱の中央になる。
+    let cx = clamp_to_centers(px, x + radius, x + w - 1 - radius, x + (w - 1) / 2);
+    let cy = clamp_to_centers(py, y + radius, y + h - 1 - radius, y + (h - 1) / 2);
     let dx = px - cx;
     let dy = py - cy;
     dx * dx + dy * dy <= radius * radius

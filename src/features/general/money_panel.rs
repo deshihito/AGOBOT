@@ -909,10 +909,7 @@ async fn refresh_panel(
     category: &str,
 ) {
     let (embed, attachment, status) = status_message_parts(http, data, owner).await;
-    let payload = crate::shared::cv2::panel_edit_data(
-        &embed,
-        &panel_components(category, &status),
-    );
+    let payload = crate::shared::cv2::panel_edit_data(&embed, &panel_components(category, &status));
     match attachment {
         Some(file) => {
             let _ = crate::shared::cv2::edit_message_with_files(
@@ -966,10 +963,8 @@ pub async fn drive_panel(
                 }
             }
             let (embed, attachment, status) = status_message_parts(http, data, owner).await;
-            let payload = crate::shared::cv2::panel_edit_data(
-                &embed,
-                &panel_components(&category, &status),
-            );
+            let payload =
+                crate::shared::cv2::panel_edit_data(&embed, &panel_components(&category, &status));
             match attachment {
                 Some(file) => {
                     crate::shared::cv2::respond_update_with_files(
@@ -981,8 +976,7 @@ pub async fn drive_panel(
                     .await?;
                 }
                 None => {
-                    crate::shared::cv2::respond_update(&http.http, &interaction, &payload)
-                        .await?;
+                    crate::shared::cv2::respond_update(&http.http, &interaction, &payload).await?;
                 }
             }
             continue;
@@ -1235,10 +1229,7 @@ pub async fn open_panel(
         )
         .await?;
     let (embed, attachment, status) = status_message_parts(http, data, owner).await;
-    let payload = crate::shared::cv2::panel_data(
-        &embed,
-        &panel_components(category, &status),
-    );
+    let payload = crate::shared::cv2::panel_data(&embed, &panel_components(category, &status));
     let sub = match attachment {
         Some(file) => {
             crate::shared::cv2::send_message_with_files(
@@ -1250,8 +1241,7 @@ pub async fn open_panel(
             .await?
         }
         None => {
-            crate::shared::cv2::send_message(&http.http, interaction.channel_id, &payload)
-                .await?
+            crate::shared::cv2::send_message(&http.http, interaction.channel_id, &payload).await?
         }
     };
     drive_panel(ctx, data, sub, owner, category.to_string()).await

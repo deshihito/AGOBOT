@@ -426,7 +426,7 @@ mod tests {
     fn own_text_branches() {
         // find_row は圏外判定に使う（own_text の内部 rival_info と対）。
         use crate::logic::general::server_ranking::find_row;
-        let rows = vec![row(100, 500, 1), row(200, 300, 2)];
+        let rows = [row(100, 500, 1), row(200, 300, 2)];
         assert!(own_text(&rows, 100, "today", false).contains("首位"));
         let second = own_text(&rows, 200, "week", false);
         assert!(second.contains("2位") && second.contains("200 pt"));
@@ -458,7 +458,7 @@ mod tests {
     #[test]
     fn server_board_rows_render_png() {
         let Some(font) = test_font() else { return };
-        let rows = vec![row(100, 500, 1), row(200, 300, 2)];
+        let rows = [row(100, 500, 1), row(200, 300, 2)];
         let top_points = rows.first().map(|row| row.points).unwrap_or(0);
         let board_rows: Vec<BoardRow> = rows
             .iter()

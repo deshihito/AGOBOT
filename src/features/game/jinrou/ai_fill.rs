@@ -1262,6 +1262,11 @@ mod tests {
     fn preset_roles_cover_all_players() {
         let (mut game, _ai, _names) = test_snapshot();
         game.players = vec![1, 2, 3, 4, 5, 6, 7];
+        // スナップショットの旧プレイヤー分の役職を引き継がない
+        // （原本でも配布は新規ゲームの空の roles に対して行われる）。
+        game.roles.clear();
+        game.display_roles.clear();
+        game.ura_reveal_triggers.clear();
         let mut rng = rand::rngs::StdRng::seed_from_u64(42);
         assign_preset_roles(&mut game, &mut rng);
         assert_eq!(game.roles.len(), 7);

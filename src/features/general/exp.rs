@@ -458,6 +458,7 @@ pub fn levelup_safe_name(name: &str) -> String {
 
 /// 字間（tracking）を加えてテキストを描く。戻り値は描画幅
 /// （Python 版 _levelup_draw_tracked の左寄せ描画）。
+#[allow(clippy::too_many_arguments)]
 fn draw_tracked_text(
     img: &mut image::RgbaImage,
     x: i32,

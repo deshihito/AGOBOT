@@ -871,6 +871,17 @@ fn docx_paragraph_text(xml: &[u8]) -> Option<String> {
                     }
                 }
             }
+            Ok(Event::GeneralRef(event)) => {
+                // quick-xml 0.42 では &amp; 等の実体参照は Text に含まれず
+                // GeneralRef として別に届く。ElementTree の itertext は
+                // 解決済みの文字列を返すので、ここで参照を復号して連結する。
+                if let Some(text) = &mut current {
+                    let reference = format!("&{};", event.into_inner());
+                    if let Ok(decoded) = quick_xml::escape::unescape(&reference) {
+                        text.push_str(&decoded);
+                    }
+                }
+            }
             Ok(Event::CData(event)) => {
                 if let Some(text) = &mut current {
                     text.push_str(&event.into_inner());
@@ -1435,10 +1446,9 @@ panel_failure_reply(&AiFailure::Omni(OmniFailure::LoginRequired(
         let objects: Vec<String> = vec![
             "<< /Type /Catalog /Pages 2 0 R >>".to_string(),
             "<< /Type /Pages /Kids [3 0 R] /Count 1 >>".to_string(),
-            format!(
-                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] \
-                 /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>"
-            ),
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] \
+             /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>"
+                .to_string(),
             format!(
                 "<< /Length {} >>\nstream\n{content}\nendstream",
                 content.len()

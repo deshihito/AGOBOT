@@ -27,7 +27,7 @@ pub async fn send_panel_initial(
         poise::Context::Application(app) => {
             let message = cv2::respond_initial(
                 &app.serenity_context.http,
-                &app.interaction,
+                app.interaction,
                 &cv2::panel_data(&embed, &rows),
                 ephemeral,
             )
@@ -59,7 +59,7 @@ pub async fn send_panel_initial_with_files(
         poise::Context::Application(app) => {
             let message = cv2::respond_initial_with_files(
                 &app.serenity_context.http,
-                &app.interaction,
+                app.interaction,
                 &cv2::panel_data(&embed, &rows),
                 ephemeral,
                 files,
@@ -93,7 +93,7 @@ pub async fn send_game_panel_initial(
         poise::Context::Application(app) => {
             let message = cv2::respond_initial(
                 &app.serenity_context.http,
-                &app.interaction,
+                app.interaction,
                 &cv2::game_data(&embed, &rows),
                 ephemeral,
             )

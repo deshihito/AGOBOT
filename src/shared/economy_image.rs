@@ -164,7 +164,7 @@ pub fn wrap_text(
 
 /// 行の高さ（economy_image._row_height）。
 fn row_height(sub_lines: usize) -> i32 {
-    78 + 30 * sub_lines.max(0) as i32
+    78 + 30 * sub_lines as i32
 }
 
 fn panel_cache() -> &'static Mutex<BoardCache> {
@@ -253,6 +253,7 @@ fn layout_rows(
 }
 
 #[allow(clippy::too_many_arguments)]
+#[allow(clippy::type_complexity)]
 fn draw_panel(
     font: &TextFont,
     title: &str,
@@ -645,7 +646,7 @@ pub fn render_market_chart_png(
     if buckets.is_empty() {
         return None;
     }
-    let mut hash_input = format!("{token_name}");
+    let mut hash_input = token_name.to_string();
     for bucket in buckets {
         hash_input.push_str(&format!(
             "|{}|{}|{}|{}|{}",

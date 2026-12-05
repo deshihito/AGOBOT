@@ -2405,31 +2405,43 @@ mod tests {
 
     #[test]
     fn filter_chain_follows_python_rules() {
-        // 既定（速度1・flat）は音量のみ。
+        // 既定（速度1・flat）でも原本 build_atempo_filters は atempo を
+        // 必ず先頭に付ける（atempo=1.000000）＋音量。ffmpeg 経路の要否は別判定。
         let guild = MusicGuild::default();
-        assert_eq!(build_filter_chain(&guild), vec!["volume=1.000".to_string()]);
+        assert_eq!(
+            build_filter_chain(&guild),
+            vec!["atempo=1.000000".to_string(), "volume=1.000".to_string()]
+        );
         assert!(!needs_ffmpeg(&guild, 0.0));
         // 速度を変えると atempo が付き、ffmpeg 経路になる。
-        let mut guild = MusicGuild::default();
-        guild.speed = 2.0;
+        let guild = MusicGuild {
+            speed: 2.0,
+            ..Default::default()
+        };
         let chain = build_filter_chain(&guild);
         assert!(chain.iter().any(|f| f.starts_with("atempo")), "{chain:?}");
         assert!(needs_ffmpeg(&guild, 0.0));
         // リアルタイムプリセット EQ が付く。
-        let mut guild = MusicGuild::default();
-        guild.eq = "bass".to_string();
+        let guild = MusicGuild {
+            eq: "bass".to_string(),
+            ..Default::default()
+        };
         let chain = build_filter_chain(&guild);
         assert!(chain.iter().any(|f| f.contains("bass=g=10")), "{chain:?}");
         // spatial では音量も EQ も付けない（速度のみ）。
-        let mut guild = MusicGuild::default();
-        guild.eq = "spatial".to_string();
-        guild.speed = 1.5;
+        let guild = MusicGuild {
+            eq: "spatial".to_string(),
+            speed: 1.5,
+            ..Default::default()
+        };
         let chain = build_filter_chain(&guild);
         assert!(chain.iter().all(|f| f.starts_with("atempo")), "{chain:?}");
         // 危険なカスタムフィルタは通らない。
-        let mut guild = MusicGuild::default();
-        guild.eq = "custom".to_string();
-        guild.custom_eq_filter = Some("volume=1,unknownfilter=2".to_string());
+        let guild = MusicGuild {
+            eq: "custom".to_string(),
+            custom_eq_filter: Some("volume=1,unknownfilter=2".to_string()),
+            ..Default::default()
+        };
         assert!(!needs_ffmpeg(&guild, 0.0));
     }
 

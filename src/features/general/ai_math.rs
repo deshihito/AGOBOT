@@ -1241,7 +1241,7 @@ mod tests {
         }
         let outcome = process_latex("答えは $$x = \\frac{-b}{2a}$$ です");
         assert_eq!(outcome.images.len(), 1);
-        assert!(outcome.text.contains("****"), "{}", outcome.text);
+        assert!(outcome.text.contains("**【数式 1】**"), "{}", outcome.text);
         let composed = compose(&outcome.images).expect("compose");
         assert_eq!(&composed.0[..8], b"\x89PNG\r\n\x1a\n");
     }

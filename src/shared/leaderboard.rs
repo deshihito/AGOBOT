@@ -197,6 +197,7 @@ pub fn draw_bar(
 
 /// カード矩形（影＋本体＋枠。leaderboard_image._card_rect）。
 /// box は PIL 形式の (x0, y0, x1, y1)（両端含む）。
+#[allow(clippy::too_many_arguments)]
 pub fn card_rect(
     img: &mut RgbaImage,
     x0: i32,
