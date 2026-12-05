@@ -14,13 +14,17 @@
 //! 原本は Tailwind を使わず globals.css 1ファイルで全ページを担うため、
 //! サーバー描画でも CSS をそのまま使えば見た目が一致する。
 
+pub mod admin;
 pub mod content;
 pub mod dashboard;
+pub mod folio;
 pub mod games;
 pub mod guides;
+pub mod guides_overrides;
 pub mod home;
 pub mod jinrou_roles_data;
 pub mod ranking;
+pub mod services;
 
 use std::sync::Arc;
 
@@ -132,6 +136,16 @@ pub struct PageMeta {
     pub noindex: bool,
     /// 共通クローム（ヘッダー/フッター）を出さない独立シェルか。
     pub chromeless: bool,
+    /// favicon の差し替え（原本で data URI の icon を出すページ用）。
+    pub icon: Option<String>,
+    /// og:site_name の差し替え（独立シェルのページ用）。
+    pub og_site_name: Option<String>,
+    /// og:url の差し替え（指定が無ければサイト URL 固定＝既存ページの挙動）。
+    pub og_url: Option<String>,
+    /// twitter:card の差し替え（指定が無ければ summary_large_image）。
+    pub twitter_card: Option<String>,
+    /// og:image を出さない（原本で og 画像を持たないページ用）。
+    pub omit_og_image: bool,
 }
 
 /// ヘッダーに出すログインユーザー（原本 SiteNav の useHeaderUser 相当を
@@ -447,25 +461,40 @@ pub fn render_page(
             footer_html(),
         )
     };
+    let icon = meta.icon.as_deref().unwrap_or("/img/nomal.png");
+    let og_url = meta.og_url.as_deref().unwrap_or(SITE_URL);
+    let og_site_name = meta.og_site_name.as_deref().unwrap_or("AGOBOT");
+    let og_image = if meta.omit_og_image {
+        ""
+    } else {
+        "<meta property=\"og:image\" content=\"/img/ogp.png\" />"
+    };
+    let twitter_card = meta
+        .twitter_card
+        .as_deref()
+        .unwrap_or("summary_large_image");
     let html = format!(
         "<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\" />\
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\
 <title>{}</title><meta name=\"description\" content=\"{}\" />{robots}\
-<link rel=\"canonical\" href=\"{}\" /><link rel=\"icon\" href=\"/img/nomal.png\" />\
+<link rel=\"canonical\" href=\"{}\" /><link rel=\"icon\" href=\"{}\" />\
 <meta property=\"og:type\" content=\"website\" /><meta property=\"og:locale\" content=\"ja_JP\" />\
-<meta property=\"og:url\" content=\"{}\" /><meta property=\"og:site_name\" content=\"AGOBOT\" />\
+<meta property=\"og:url\" content=\"{}\" /><meta property=\"og:site_name\" content=\"{}\" />\
 <meta property=\"og:title\" content=\"{}\" /><meta property=\"og:description\" content=\"{}\" />\
-<meta property=\"og:image\" content=\"/img/ogp.png\" />\
-<meta name=\"twitter:card\" content=\"summary_large_image\" />\
+{og_image}\
+<meta name=\"twitter:card\" content=\"{}\" />\
 <link rel=\"stylesheet\" href=\"/assets/site.css\" />\
 <script async src=\"{}\" crossorigin=\"anonymous\"></script></head>\
 <body>{header}{banner}<main>{body}</main>{cta}{footer}</body></html>",
         esc(&title),
         esc(&description),
         esc(&canonical),
-        esc(SITE_URL),
+        esc(icon),
+        esc(og_url),
+        esc(og_site_name),
         esc(&title),
         esc(&description),
+        esc(twitter_card),
         ADSENSE_SCRIPT_SRC,
     );
     (
@@ -534,6 +563,43 @@ pub fn pages_router() -> Router<Arc<AppState>> {
         .route(
             "/commands/{command}",
             axum::routing::get(content::command_page),
+        )
+        .route(
+            "/commands/{command}/{genre}",
+            axum::routing::get(content::genre_page),
+        )
+        .route(
+            "/activity/music",
+            axum::routing::get(services::activity_music_page),
+        )
+        .route("/admin", axum::routing::get(admin::admin_page))
+        .route("/admin/ads", axum::routing::get(admin::admin_ads_page))
+        .route(
+            "/dashboard/ads",
+            axum::routing::get(admin::dashboard_ads_page),
+        )
+        .route(
+            "/dashboard/admin/ads",
+            axum::routing::get(admin::dashboard_admin_ads_page),
+        )
+        .route("/coder", axum::routing::get(services::coder_page))
+        .route("/bgcut/{token}", axum::routing::get(services::bgcut_page))
+        .route(
+            "/folio/deshihito",
+            axum::routing::get(folio::deshihito_page),
+        )
+        .route("/folio/tadanoen", axum::routing::get(folio::tadanoen_page))
+        .route(
+            "/one-prompter",
+            axum::routing::get(services::one_prompter_page),
+        )
+        .route(
+            "/viewslopper",
+            axum::routing::get(services::viewslopper_page),
+        )
+        .route(
+            "/viewslopper/history",
+            axum::routing::get(services::viewslopper_history_page),
         )
         .route(
             "/jinrou/roles",
@@ -666,5 +732,180 @@ mod tests {
         );
         assert_eq!(format_date_time("2026-11-30T15:30:00Z"), "2026/12/1 00:30");
         assert_eq!(format_date_time("not-a-date"), "not-a-date");
+    }
+
+    #[tokio::test]
+    async fn rest_pages_render_and_gate() {
+        use axum::body::Body;
+        use axum::http::Request;
+        use tower::ServiceExt;
+
+        use crate::auth::session::{create_session, AuthProvider, DiscordUser};
+
+        let config = crate::config::Config {
+            build_status_path: std::env::temp_dir().join("no-such-status.json"),
+            static_dir: std::env::temp_dir(),
+            discord_client_secret: Some("test-secret".to_string()),
+            owner_discord_id: Some("123456789".to_string()),
+            bot_api_key: Some("test-bot-api-key".to_string()),
+            ..Default::default()
+        };
+        let app = crate::app(config);
+        async fn fetch(
+            app: axum::Router,
+            path: &str,
+            cookie: Option<String>,
+        ) -> (StatusCode, String, Option<String>) {
+            let mut builder = Request::get(path);
+            if let Some(cookie) = cookie {
+                builder = builder.header("cookie", cookie);
+            }
+            let response = app
+                .oneshot(builder.body(Body::empty()).unwrap())
+                .await
+                .unwrap();
+            let status = response.status();
+            let location = response
+                .headers()
+                .get("location")
+                .and_then(|v| v.to_str().ok())
+                .map(str::to_string);
+            let body = axum::body::to_bytes(response.into_body(), usize::MAX)
+                .await
+                .unwrap();
+            (status, String::from_utf8_lossy(&body).to_string(), location)
+        }
+        let session_cookie = |id: &str, sid: Option<&str>| {
+            let user = DiscordUser {
+                id: id.to_string(),
+                username: "owner".to_string(),
+                avatar: None,
+                provider: Some(AuthProvider::Discord),
+            };
+            let token = create_session(&user, sid, "test-secret", unix_ms_now()).unwrap();
+            format!("{SESSION_COOKIE}={token}")
+        };
+
+        // activity/music は /games へのリダイレクトスタブ。
+        let (status, _, location) = fetch(app.clone(), "/activity/music", None).await;
+        assert_eq!(status, StatusCode::SEE_OTHER);
+        assert_eq!(location.as_deref(), Some("/games"));
+
+        // 未ログイン: /admin 系は 404、/dashboard 配下と /coder は /login。
+        for path in ["/admin", "/admin/ads"] {
+            let (status, _, _) = fetch(app.clone(), path, None).await;
+            assert_eq!(status, StatusCode::NOT_FOUND, "GET {path}");
+        }
+        for path in ["/dashboard/ads", "/dashboard/admin/ads", "/coder"] {
+            let (status, _, location) = fetch(app.clone(), path, None).await;
+            assert_eq!(status, StatusCode::SEE_OTHER, "GET {path}");
+            assert_eq!(location.as_deref(), Some("/login"), "GET {path}");
+        }
+
+        // オーナー以外は /admin が 404 のまま。
+        let (status, _, _) = fetch(
+            app.clone(),
+            "/admin",
+            Some(session_cookie("999999999", Some(&"b".repeat(64)))),
+        )
+        .await;
+        assert_eq!(status, StatusCode::NOT_FOUND);
+
+        // オーナー＋sid あり: 管理メニューと審査ページの初期描画。
+        let owner = session_cookie("123456789", Some(&"a".repeat(64)));
+        let (status, text, _) = fetch(app.clone(), "/admin", Some(owner.clone())).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("管理メニュー"));
+        assert!(text.contains("href=\"/admin/ads\""));
+        for path in ["/admin/ads", "/dashboard/admin/ads"] {
+            let (status, text, _) = fetch(app.clone(), path, Some(owner.clone())).await;
+            assert_eq!(status, StatusCode::OK, "GET {path}");
+            assert!(text.contains("広告申請の審査"), "GET {path}");
+            assert!(text.contains("読み込み中…"), "GET {path}");
+        }
+        // /coder はログインできれば開ける。
+        let (status, text, _) = fetch(app.clone(), "/coder", Some(owner.clone())).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("AGO Coder"));
+        assert!(text.contains("<button type=\"submit\" disabled>送信</button>"));
+        // /dashboard/ads は context 取得に失敗してエラーパネルになる（Bot API 未接続）。
+        let (status, text, _) = fetch(app.clone(), "/dashboard/ads", Some(owner.clone())).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("サーバー一覧を取得できませんでした"));
+
+        // オーナーでも sid が無ければ再ログインパネル。
+        let (status, text, _) = fetch(
+            app.clone(),
+            "/admin",
+            Some(session_cookie("123456789", None)),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("管理には再ログインが必要です"));
+
+        // bgcut: 検証基盤はあるがトークンが不正。
+        let (status, text, _) = fetch(app.clone(), "/bgcut/not-a-token", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("リンクが正しくありません"));
+        assert!(text.contains("背景透過"));
+
+        // コマンドのジャンル別ページ。
+        let (status, text, _) = fetch(app.clone(), "/commands/game/games", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("<h1>ゲーム一覧</h1>"));
+        assert!(text.contains("人狼"));
+        assert!(text.contains("49件"));
+        let (status, text, _) = fetch(app.clone(), "/commands/general/money", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("<title>マネー | /general | AGOBOT</title>"));
+        assert!(text.contains("マネーパネル"));
+        let (status, text, _) = fetch(app.clone(), "/commands/support/moderation", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("サーバー内のみ"));
+        for path in ["/commands/game/nosuch", "/commands/nosuch/games"] {
+            let (status, _, _) = fetch(app.clone(), path, None).await;
+            assert_eq!(status, StatusCode::NOT_FOUND, "GET {path}");
+        }
+        // コマンドページにはジャンルカードが出る。
+        let (status, text, _) = fetch(app.clone(), "/commands/game", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("href=\"/commands/game/games\""));
+        assert!(text.contains("49件の機能を見る"));
+
+        // folio は共通クロームなしの独立ページ。
+        let (status, text, _) = fetch(app.clone(), "/folio/deshihito", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("<title>deshihito / lunamOOn</title>"));
+        assert!(text.contains("通称：でし"));
+        assert!(text.contains("© deshihito"));
+        assert!(!text.contains("<footer>"));
+        let (status, text, _) = fetch(app.clone(), "/folio/tadanoen", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("<title>tadanoen</title>"));
+        assert!(text.contains("folio-fa-bubbles"));
+        assert!(text.contains("folio-fa-backdrop"));
+        assert!(text.contains("© tadanoen"));
+        assert!(text.contains("Diego Delso"));
+        assert!(!text.contains("<footer>"));
+
+        // one-prompter / viewslopper の独立シェル。
+        let (status, text, _) = fetch(app.clone(), "/one-prompter", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("<title>One Prompter</title>"));
+        assert!(text.contains("op-shell"));
+        assert!(text.contains("雑な意見を、神プロンプトに。"));
+        assert!(text.contains("op-menu-button"));
+        assert!(text.contains("質問に答える"));
+        assert!(!text.contains("<footer>"));
+        let (status, text, _) = fetch(app.clone(), "/viewslopper", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("<title>viewslopper</title>"));
+        assert!(text.contains("vs-shell"));
+        assert!(text.contains("そのページ、どれだけ Slop か暴いてやる。"));
+        assert!(text.contains("href=\"/viewslopper/history\""));
+        let (status, text, _) = fetch(app.clone(), "/viewslopper/history", None).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(text.contains("晒し上げの記録"));
+        assert!(text.contains("読み込み中…"));
     }
 }

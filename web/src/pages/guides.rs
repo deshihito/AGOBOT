@@ -1,12 +1,13 @@
 //! コマンド解説（/commands）のサイト側メタ情報。
 //!
-//! 原本: deshihito/BOT web/lib/command-guides.ts の ROOT_META と定数。
-//! 機能一覧・ジャンル構成の正は Bot 側レジストリから生成される
-//! web/data/action-guides.json だが、その生成ファイルは棚卸しキャッシュに
-//! 含まれていないため、ここではルート（コマンド）単位のメタ情報だけを持つ。
-//! TOTAL_FUNCTIONS / GAME_COUNT は生成データの件数から導出される値で、
-//! Bot レジストリの規模（アクション256件・ゲーム48本）を置いている。
-//! ジャンル別ページ（/commands/{command}/{genre}）は生成データが要るため未実装。
+//! 原本: deshihito/BOT web/lib/command-guides.ts の ROOT_META と定数、
+//! および生成データ web/data/action-guides.json（Bot 側レジストリからの
+//! 生成物で、原本リポに実物があるためそのまま同梱している）。
+//! TOTAL_FUNCTIONS / GAME_COUNT は生成データの件数（total / game_count）。
+
+use std::sync::OnceLock;
+
+use super::guides_overrides::{FUNCTION_OVERRIDES, GENRE_DESCRIPTIONS};
 
 /// 原本: TOTAL_FUNCTIONS（生成データの総機能数）。
 pub const TOTAL_FUNCTIONS: i64 = 256;
@@ -77,4 +78,173 @@ pub const COMMAND_GUIDES: &[CommandGuide] = &[
 
 pub fn get_command_guide(slug: &str) -> Option<&'static CommandGuide> {
     COMMAND_GUIDES.iter().find(|g| g.slug == slug)
+}
+
+/// ジャンル1件分の解説（原本 lib/command-guides.ts の GenreGuide）。
+#[derive(Debug, Clone)]
+pub struct GenreGuide {
+    pub slug: String,
+    pub title: String,
+    pub description: String,
+    pub functions: Vec<FunctionGuide>,
+}
+
+/// 機能1件分の解説（原本 lib/command-guides.ts の FunctionGuide）。
+#[derive(Debug, Clone)]
+pub struct FunctionGuide {
+    pub id: String,
+    pub title: String,
+    pub description: String,
+    pub note: Option<String>,
+}
+
+/// 生成データの実物（原本リポ web/data/action-guides.json と同一バイト）。
+const ACTION_GUIDES_JSON: &str = include_str!("action-guides.json");
+
+fn action_roots() -> &'static Vec<serde_json::Value> {
+    static ROOTS: OnceLock<Vec<serde_json::Value>> = OnceLock::new();
+    ROOTS.get_or_init(|| {
+        let parsed: serde_json::Value =
+            serde_json::from_str(ACTION_GUIDES_JSON).expect("action-guides.json は生成物の実物");
+        parsed["roots"].as_array().cloned().unwrap_or_default()
+    })
+}
+
+fn genre_description_fallback(key: &str) -> Option<&'static str> {
+    GENRE_DESCRIPTIONS
+        .iter()
+        .find(|(k, _)| *k == key)
+        .map(|(_, v)| *v)
+}
+
+fn function_override(id: &str) -> Option<(Option<&'static str>, Option<&'static str>)> {
+    FUNCTION_OVERRIDES
+        .iter()
+        .find(|(k, _, _)| *k == id)
+        .map(|(_, d, n)| (*d, *n))
+}
+
+/// 原本 buildCommandGuides の1ルート分（ジャンルと機能の合成）。
+/// 生成データにルートが無い場合は None。
+pub fn command_genres(root: &CommandGuide) -> Option<Vec<GenreGuide>> {
+    let raw = action_roots()
+        .iter()
+        .find(|r| r["root"].as_str() == Some(root.slug))?;
+    let genres = raw["genres"].as_array()?;
+    let mut out = Vec::with_capacity(genres.len());
+    for genre in genres {
+        let key = genre["key"].as_str().unwrap_or_default();
+        let mut description = genre["description"]
+            .as_str()
+            .unwrap_or_default()
+            .to_string();
+        if description.is_empty() {
+            if let Some(fallback) = genre_description_fallback(&format!("{}:{}", root.slug, key)) {
+                description = fallback.to_string();
+            }
+        }
+        let mut functions = Vec::new();
+        if let Some(features) = genre["functions"].as_array() {
+            for feature in features {
+                let id = feature["id"].as_str().unwrap_or_default().to_string();
+                let raw_title = feature["title"].as_str().unwrap_or_default();
+                let title = if root.slug == "game" {
+                    raw_title.replacen("ゲーム開始: ", "", 1)
+                } else {
+                    raw_title.to_string()
+                };
+                let mut description = feature["description"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string();
+                let mut note = feature["note"].as_str().map(str::to_string);
+                if let Some((desc_override, note_override)) = function_override(&id) {
+                    if let Some(d) = desc_override {
+                        description = d.to_string();
+                    }
+                    if let Some(n) = note_override {
+                        note = Some(n.to_string());
+                    }
+                }
+                functions.push(FunctionGuide {
+                    id,
+                    title,
+                    description,
+                    note,
+                });
+            }
+        }
+        out.push(GenreGuide {
+            slug: key.to_string(),
+            title: genre["label"].as_str().unwrap_or_default().to_string(),
+            description,
+            functions,
+        });
+    }
+    Some(out)
+}
+
+/// 原本 getGenreGuide（未知のコマンド/ジャンルは None＝404）。
+pub fn get_genre_guide(command: &CommandGuide, genre_slug: &str) -> Option<GenreGuide> {
+    command_genres(command)?
+        .into_iter()
+        .find(|g| g.slug == genre_slug)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn action_guides_totals_match_constants() {
+        let parsed: serde_json::Value = serde_json::from_str(ACTION_GUIDES_JSON).unwrap();
+        assert_eq!(parsed["total"].as_i64(), Some(TOTAL_FUNCTIONS));
+        assert_eq!(parsed["game_count"].as_i64(), Some(GAME_COUNT));
+        let total: usize = COMMAND_GUIDES
+            .iter()
+            .filter_map(command_genres)
+            .map(|genres| genres.iter().map(|g| g.functions.len()).sum::<usize>())
+            .sum();
+        assert_eq!(total as i64, TOTAL_FUNCTIONS);
+    }
+
+    #[test]
+    fn genre_guides_build_like_original() {
+        let game = get_command_guide("game").unwrap();
+        let games = get_genre_guide(game, "games").unwrap();
+        assert_eq!(games.title, "ゲーム一覧");
+        assert_eq!(games.functions.len(), 49);
+        // game ルートではタイトル先頭の「ゲーム開始: 」が落ちる。
+        assert!(games
+            .functions
+            .iter()
+            .all(|f| !f.title.starts_with("ゲーム開始: ")));
+        let jinrou = games
+            .functions
+            .iter()
+            .find(|f| f.id == "game:game:jinrou")
+            .unwrap();
+        assert_eq!(jinrou.title, "人狼");
+        assert_eq!(
+            jinrou.note.as_deref(),
+            Some("5人以上（おすすめ6〜12人）／15〜40分")
+        );
+
+        let general = get_command_guide("general").unwrap();
+        let money = get_genre_guide(general, "money").unwrap();
+        assert_eq!(money.title, "マネー");
+        // ジャンル説明は生成データが空のため GENRE_DESCRIPTIONS で補完される。
+        assert_eq!(
+            money.description,
+            "コイン残高の確認や送金、受け取り、クランなど、AGOコインの基本機能をまとめています。"
+        );
+        // 機能説明は FUNCTION_OVERRIDES が生成データの空説明を上書きする。
+        let panel = money
+            .functions
+            .iter()
+            .find(|f| f.id == "general:money_panel")
+            .unwrap();
+        assert!(panel.description.starts_with("残高やレート"));
+        assert!(get_genre_guide(general, "no-such-genre").is_none());
+    }
 }

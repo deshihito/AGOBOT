@@ -4,8 +4,8 @@
 //! - about / faq / credits / terms / privacy / intents: 原本の文面をそのまま写す。
 //! - features: 紹介文とコマンド別セクションまで（ジャンル絞り込みの
 //!   FeaturesExplorer はクライアント部品のため対象外）。
-//! - commands / commands/{command}: ルート（コマンド）単位まで。
-//!   ジャンル別ページは生成データ（action-guides.json）が要るため未実装。
+//! - commands / commands/{command} / commands/{command}/{genre}:
+//!   生成データ（action-guides.json の実物）＋サイト側上書き表で合成する。
 //! - jinrou/roles: 役職データは jinrou_roles_data（原本 TS から機械抽出）。
 
 use std::sync::Arc;
@@ -15,7 +15,9 @@ use axum::http::HeaderMap;
 use axum::response::Response;
 use serde::Deserialize;
 
-use super::guides::{get_command_guide, COMMAND_GUIDES, TOTAL_FUNCTIONS};
+use super::guides::{
+    command_genres, get_command_guide, get_genre_guide, COMMAND_GUIDES, TOTAL_FUNCTIONS,
+};
 use super::jinrou_roles_data::{find_role, JINROU_ROLES};
 use super::{
     breadcrumbs_labels, current_user, esc, facts_strip, header_user, redirect_to, render_not_found,
@@ -265,17 +267,31 @@ pub async fn command_page(
     let Some(guide) = get_command_guide(&command) else {
         return render_not_found(&state, &format!("/commands/{command}"), user.as_ref());
     };
+    let genres = command_genres(guide).unwrap_or_default();
+    let function_count: usize = genres.iter().map(|g| g.functions.len()).sum();
     let guild_note = if guide.guild_only {
         "<p class=\"quiet-note\">このコマンドはサーバー内で使えます。</p>"
     } else {
         ""
     };
+    let mut genre_cards = String::new();
+    for genre in &genres {
+        genre_cards.push_str(&format!(
+            "<a href=\"/commands/{}/{}\" class=\"genre-card\"><div><h2>{}</h2><p>{}</p>\
+<span class=\"detail-count\">{}件の機能を見る</span></div>\
+<span class=\"card-arrow\" aria-hidden=\"true\">→</span></a>",
+            esc(guide.slug),
+            esc(&genre.slug),
+            esc(&genre.title),
+            esc(&genre.description),
+            genre.functions.len(),
+        ));
+    }
     let body = format!(
         "{}\
 <div class=\"page-heading compact-heading\"><code class=\"command-code\">{}</code>\
 <h1>{}</h1><p class=\"muted\">{}</p>{guild_note}</div>{}\
-<section><h2>{} とは</h2><p>{}</p>\
-<p class=\"quiet-note\">ジャンルごとの機能一覧は、Bot 側レジストリから生成されるデータの連携後に表示されます。</p></section>",
+<div class=\"genre-list\" aria-label=\"{}のジャンル\">{genre_cards}</div>",
         breadcrumbs_labels(&[
             ("コマンド", Some("/commands")),
             (&format!("{} {}", guide.command, guide.title), None),
@@ -285,6 +301,8 @@ pub async fn command_page(
         esc(guide.description),
         facts_strip(
             &[
+                ("ジャンル", format!("{}件", genres.len())),
+                ("機能", format!("{function_count}件")),
                 ("呼び出し方", guide.command.to_string()),
                 (
                     "使える場所",
@@ -297,8 +315,7 @@ pub async fn command_page(
             ],
             &format!("{} の判断材料", guide.command)
         ),
-        esc(guide.command),
-        esc(guide.intro)
+        esc(guide.title),
     );
     render_page(
         &state,
@@ -307,6 +324,85 @@ pub async fn command_page(
             &format!("{} {}", guide.command, guide.title),
             guide.description,
             &format!("/commands/{}", guide.slug),
+        ),
+        user.as_ref(),
+        &body,
+    )
+}
+
+/// GET /commands/{command}/{genre} （原本: app/commands/[command]/[genre]/page.tsx）
+pub async fn genre_page(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path((command, genre)): Path<(String, String)>,
+) -> Response {
+    let user = header_user(&state, &headers);
+    let path = format!("/commands/{command}/{genre}");
+    let Some(command_guide) = get_command_guide(&command) else {
+        return render_not_found(&state, &path, user.as_ref());
+    };
+    let Some(genre_guide) = get_genre_guide(command_guide, &genre) else {
+        return render_not_found(&state, &path, user.as_ref());
+    };
+    let mut cards = String::new();
+    for feature in &genre_guide.functions {
+        cards.push_str(&format!(
+            "<article class=\"function-card\"><h2>{}</h2>",
+            esc(&feature.title)
+        ));
+        if !feature.description.is_empty() {
+            cards.push_str(&format!("<p>{}</p>", esc(&feature.description)));
+        }
+        if let Some(note) = &feature.note {
+            if !note.is_empty() {
+                cards.push_str(&format!("<p class=\"function-note\">{}</p>", esc(note)));
+            }
+        }
+        cards.push_str("</article>");
+    }
+    let body = format!(
+        "{}\
+<div class=\"page-heading compact-heading\"><code class=\"command-code\">{}</code>\
+<h1>{}</h1><p class=\"muted\">{}</p></div>{}\
+<section class=\"function-list\" aria-label=\"{}の機能説明\">{cards}</section>\
+<a class=\"back-link\" href=\"/commands/{}\">← {} のジャンル一覧へ戻る</a>",
+        breadcrumbs_labels(&[
+            ("コマンド", Some("/commands")),
+            (
+                command_guide.command,
+                Some(&format!("/commands/{}", command_guide.slug))
+            ),
+            (&genre_guide.title, None),
+        ]),
+        esc(command_guide.command),
+        esc(&genre_guide.title),
+        esc(&genre_guide.description),
+        facts_strip(
+            &[
+                ("機能", format!("{}件", genre_guide.functions.len())),
+                ("呼び出し方", format!("{} から選択", command_guide.command)),
+                (
+                    "使える場所",
+                    if command_guide.guild_only {
+                        "サーバー内のみ".to_string()
+                    } else {
+                        "Discord内".to_string()
+                    },
+                ),
+            ],
+            &format!("{} の判断材料", genre_guide.title)
+        ),
+        esc(&genre_guide.title),
+        esc(command_guide.slug),
+        esc(command_guide.command),
+    );
+    render_page(
+        &state,
+        &path,
+        &meta(
+            &format!("{} | {}", genre_guide.title, command_guide.command),
+            &genre_guide.description,
+            &format!("/commands/{}/{}", command_guide.slug, genre_guide.slug),
         ),
         user.as_ref(),
         &body,
