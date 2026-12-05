@@ -822,6 +822,16 @@ pub fn section_spec(section: &str) -> Option<SectionSpec> {
         .find(|spec| spec.section == section)
 }
 
+/// セクション定義の生 JSON（options の label 等、型付き表現で落ちる情報を
+/// 含む完全な形）。設定フォームの描画と WASM への受け渡しに使う。
+pub fn section_spec_json(section: &str) -> Option<Value> {
+    sections_data()["sections"]
+        .as_array()?
+        .iter()
+        .find(|spec| spec.get("section").and_then(|v| v.as_str()) == Some(section))
+        .cloned()
+}
+
 /// 原本: categoryOf。
 pub fn category_of(section: &str) -> Option<SectionCategory> {
     section_categories()

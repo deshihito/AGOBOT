@@ -1,10 +1,10 @@
 //! ゲーム一覧とゲーム詳細。
 //!
 //! 原本: deshihito/BOT web/app/games/page.tsx と app/games/[id]/page.tsx。
-//! 一覧の検索・絞り込み・ランダム選出と、各ゲーム本体（*Client）は
-//! クライアント側処理のため WASM 化バッチの担当。ここではカタログからの
-//! サーバー描画（ジャンルセクション・デイリー帯・全カード）と、
-//! 詳細ページのヘッダー＋プレースホルダまでを担う。
+//! 一覧の検索・絞り込み・ランダム選出は WASM クライアント（games_grid）が
+//! 担い、サーバーはカタログからの描画（ジャンルセクション・デイリー帯・
+//! 全カード＋ツールバー）とカードの判定材料（data-* 属性）を出す。
+//! 各ゲーム本体（*Client）は未移植で、詳細ページはヘッダー＋プレースホルダ。
 
 use std::sync::Arc;
 
@@ -49,8 +49,35 @@ fn tile_color(game: &WebGame) -> &'static str {
         .unwrap_or("#4e7a51")
 }
 
+/// WASM の絞り込み・検索が使う判定材料（原本 GamesGrid の state 相当）。
+fn card_data_attrs(game: &WebGame, daily: bool) -> String {
+    let mut attrs = format!(
+        " data-game-card=\"1\" data-slug=\"{}\" data-title=\"{}\" data-title-l=\"{}\" \
+data-desc-l=\"{}\" data-players=\"{}\" data-genre=\"{}\"",
+        esc(game.slug),
+        esc(game.title),
+        esc(&game.title.to_lowercase()),
+        esc(&game.description.to_lowercase()),
+        esc(game.players),
+        esc(game.genre.unwrap_or(""))
+    );
+    if game.demoted {
+        attrs.push_str(" data-demoted=\"1\"");
+    }
+    if game.status == WebGameStatus::Playable {
+        attrs.push_str(" data-playable=\"1\"");
+    }
+    if game.external_href.is_some() {
+        attrs.push_str(" data-external=\"1\"");
+    }
+    if daily {
+        attrs.push_str(" data-daily-card=\"1\"");
+    }
+    attrs
+}
+
 /// 原本 GamesGrid の GameCard。
-fn game_card(game: &WebGame) -> String {
+fn game_card(game: &WebGame, daily: bool) -> String {
     let first = game.title.chars().next().unwrap_or_default();
     let mut meta = format!("<span>{}</span>", esc(game.players));
     if game.activity {
@@ -73,28 +100,74 @@ fn game_card(game: &WebGame) -> String {
         esc(game.title),
         esc(game.description)
     );
+    let attrs = card_data_attrs(game, daily);
     if game.status != WebGameStatus::Playable {
-        format!("<div class=\"game-card game-card-disabled\">{inner}</div>")
+        format!("<div class=\"game-card game-card-disabled\"{attrs}>{inner}</div>")
     } else if let Some(href) = game.external_href {
         format!(
-            "<a class=\"game-card\" href=\"{}\" target=\"_blank\" rel=\"noreferrer\">{inner}</a>",
+            "<a class=\"game-card\" href=\"{}\" target=\"_blank\" rel=\"noreferrer\"{attrs}>{inner}</a>",
             esc(href)
         )
     } else {
         format!(
-            "<a class=\"game-card\" href=\"/games/{}\">{inner}</a>",
+            "<a class=\"game-card\" href=\"/games/{}\"{attrs}>{inner}</a>",
             esc(game.slug)
         )
     }
 }
 
-fn games_grid(games: &[&WebGame]) -> String {
-    let mut out = String::from("<div class=\"games-grid\">");
+fn games_grid(games: &[&WebGame], grid_attrs: &str, daily: bool) -> String {
+    let mut out = format!("<div class=\"games-grid\"{grid_attrs}>");
     for game in games {
-        out.push_str(&game_card(game));
+        out.push_str(&game_card(game, daily));
     }
     out.push_str("</div>");
     out
+}
+
+/// 絞り込みツールバー（原本 GamesGrid のツールバー。初期状態は filter=all）。
+fn games_toolbar() -> String {
+    let button_style = "min-height:40px;padding:8px 16px;border-radius:999px;\
+border:1px solid var(--line, #d8d8d8);cursor:pointer;font-size:14px";
+    let mut buttons = String::new();
+    for (key, label) in [
+        ("worldbox", "WORLD BOX"),
+        ("all", "すべて"),
+        ("solo", "1人用"),
+        ("cpu", "CPU対戦"),
+        ("online", "オンライン"),
+    ] {
+        let active = key == "all";
+        buttons.push_str(&format!(
+            "<button type=\"button\" data-filter=\"{key}\" aria-pressed=\"{}\" \
+style=\"{button_style};background:{};color:{}\">{label}</button>",
+            if active { "true" } else { "false" },
+            if active {
+                "var(--ink, #222)"
+            } else {
+                "transparent"
+            },
+            if active {
+                "var(--paper, #fff)"
+            } else {
+                "inherit"
+            }
+        ));
+    }
+    format!(
+        "<div data-games-toolbar=\"1\" style=\"display:flex;flex-wrap:wrap;gap:8px;\
+align-items:center;margin:0 0 16px\">{buttons}\
+<input data-games-search=\"1\" type=\"search\" placeholder=\"ゲーム名で検索\" \
+aria-label=\"ゲーム名で検索\" value=\"\" \
+style=\"flex:1 1 160px;max-width:280px;min-height:40px;padding:8px 12px;\
+border-radius:999px;border:1px solid var(--line, #d8d8d8);font-size:14px\" />\
+<button type=\"button\" data-games-random=\"1\" \
+style=\"min-height:40px;padding:8px 16px;border-radius:999px;\
+border:1px solid #d8d8d8;background:transparent;color:inherit;cursor:pointer;\
+font-size:14px\">ランダムで1本</button></div>\
+<p class=\"muted\" data-games-empty=\"1\" style=\"display:none\">\
+条件に合うゲームがありません。絞り込みや検索を変えてみてください。</p>"
+    )
 }
 
 /// JST の日付ラベル（例: 2026年12月5日（金））。原本 DailyStrip の label。
@@ -143,20 +216,24 @@ Discord のボイスチャンネルでアクティビティとして起動して
             continue;
         }
         body.push_str(&format!(
-            "<section aria-label=\"{}\" style=\"margin:0 0 28px\">\
+            "<section data-genre-section=\"{}\" aria-label=\"{}\" style=\"margin:0 0 28px\">\
 <p class=\"eyebrow\">GENRE</p><h2 style=\"margin:0 0 4px\">{}</h2>\
 <p class=\"muted\" style=\"margin:0 0 14px\">{}</p>{}</section>",
+            esc(genre.id),
             esc(genre.label),
             esc(genre.label),
             esc(genre.description),
-            games_grid(&games)
+            games_grid(&games, "", false)
         ));
     }
 
-    // 今日のデイリー帯（原本 DailyStrip。ワードルの連勝数は端末内記録のため出さない）。
+    // 今日のデイリー帯（原本 DailyStrip。ワードルの連勝バッジは WASM が
+    // 端末内記録から付ける）。
     let label = jst_date_label(now_ms);
     let picks = daily_picks(now_ms);
-    body.push_str("<section aria-label=\"今日のデイリー\" style=\"margin:0 0 28px\">");
+    body.push_str(
+        "<section data-daily-strip=\"1\" aria-label=\"今日のデイリー\" style=\"margin:0 0 28px\">",
+    );
     body.push_str("<p class=\"eyebrow\">DAILY</p><h2 style=\"margin:0 0 4px\">今日のデイリー</h2>");
     body.push_str(&format!(
         "<p class=\"muted\" style=\"margin:0 0 14px\">{}のラインアップです。毎日0時（JST）に切り替わります。</p>",
@@ -165,11 +242,11 @@ Discord のボイスチャンネルでアクティビティとして起動して
     if let Some(wordle) = get_web_game("wordle") {
         let first = wordle.title.chars().next().unwrap_or_default();
         body.push_str(&format!(
-            "<a class=\"game-card\" href=\"/games/{}\" style=\"margin:0 0 14px\">\
+            "<a class=\"game-card\" data-daily-card=\"1\" href=\"/games/{}\" style=\"margin:0 0 14px\">\
 <div class=\"game-card-tile\" style=\"background:{}\" aria-hidden=\"true\">{}</div>\
 <div class=\"game-card-body\"><h2>今日のワードル</h2>\
 <p>{}の答えは全員共通です。6回以内に当ててみましょう。</p>\
-<div class=\"game-card-meta\"><span>デイリー</span></div></div>\
+<div class=\"game-card-meta\" data-wordle-meta=\"1\"><span>デイリー</span></div></div>\
 <span class=\"card-arrow\" aria-hidden=\"true\">→</span></a>",
             wordle.slug,
             tile_color(wordle),
@@ -181,9 +258,12 @@ Discord のボイスチャンネルでアクティビティとして起動して
         body.push_str(
             "<p class=\"muted\" style=\"margin:0 0 10px;font-size:14px\">日替わりおすすめ</p>",
         );
-        body.push_str(&games_grid(&picks));
+        body.push_str(&games_grid(&picks, "", true));
     }
     body.push_str("</section>");
+
+    // 絞り込みツールバー（原本 GamesGrid。帯と結果の間）。
+    body.push_str(&games_toolbar());
 
     // 全タイトル（ジャンル所属を除き、通常→格下げの順）。
     let all = web_games();
@@ -196,13 +276,13 @@ Discord のボイスチャンネルでアクティビティとして起動して
         .filter(|g| g.demoted && g.genre.is_none())
         .collect();
     if !primary.is_empty() {
-        body.push_str(&games_grid(&primary));
+        body.push_str(&games_grid(&primary, " data-primary-grid=\"1\"", false));
     }
     if !demoted.is_empty() {
         body.push_str(&format!(
-            "<section aria-label=\"その他のゲーム\" style=\"margin-top:36px\">\
+            "<section data-demoted-section=\"1\" aria-label=\"その他のゲーム\" style=\"margin-top:36px\">\
 <h2 style=\"margin:0 0 14px\">その他のゲーム</h2>{}</section>",
-            games_grid(&demoted)
+            games_grid(&demoted, "", false)
         ));
     }
 
@@ -303,9 +383,15 @@ pub async fn game_detail_page(
     // 独立シェル組（worldbox / lll / dreaming）はヘッダーも出さない（原本どおり）。
     if meta.chromeless {
         // 原本はクライアント本体のみを返す（見出し等の前置きなし）。画面本体は
-        // WASM 化バッチの担当で、ここでは案内だけを素の section で出す。
+        // 未移植のため、ここでは案内だけを素の section で出す。lll / dreaming は
+        // 原本クライアントが個別 CSS を import するため、その配信リンクを先行配線する。
+        let css_link = match game.slug {
+            "lll" => "<link rel=\"stylesheet\" href=\"/assets/lll.css\" />",
+            "dreaming" => "<link rel=\"stylesheet\" href=\"/assets/dreaming.css\" />",
+            _ => "",
+        };
         let body = format!(
-            "<section aria-label=\"{}\"><p>このゲーム画面はクライアント（WASM）化バッチで実装されます。</p>\
+            "{css_link}<section aria-label=\"{}\"><p>このゲーム画面はクライアント（WASM）化バッチで実装されます。</p>\
 <p><a href=\"/games\">ゲーム一覧へ戻る</a></p></section>",
             esc(game.title)
         );
@@ -344,15 +430,28 @@ mod tests {
     #[test]
     fn card_renders_playable_and_coming_soon() {
         let playable = get_web_game("chess").unwrap();
-        let html = game_card(playable);
+        let html = game_card(playable, false);
         assert!(html.contains("href=\"/games/chess\""));
+        // WASM の絞り込み用に data-* 属性が付く。
+        assert!(html.contains("data-game-card=\"1\""));
+        assert!(html.contains("data-slug=\"chess\""));
         // カタログ現行データに準備中タイトルは無いため、合成データで確認する。
         let soon_owned = WebGame {
             status: WebGameStatus::ComingSoon,
             ..*playable
         };
-        let html = game_card(&soon_owned);
+        let html = game_card(&soon_owned, false);
         assert!(html.contains("game-card-disabled"));
         assert!(html.contains("準備中"));
+    }
+
+    #[test]
+    fn toolbar_has_all_filters() {
+        let html = games_toolbar();
+        for key in ["worldbox", "all", "solo", "cpu", "online"] {
+            assert!(html.contains(&format!("data-filter=\"{key}\"")));
+        }
+        assert!(html.contains("data-games-search=\"1\""));
+        assert!(html.contains("data-games-random=\"1\""));
     }
 }

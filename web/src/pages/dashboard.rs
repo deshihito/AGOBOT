@@ -3,9 +3,9 @@
 //! 原本: deshihito/BOT web/app/dashboard/page.tsx、
 //! app/dashboard/[guildId]/page.tsx（概要）、同 layout.tsx（サイドバー枠）、
 //! app/dashboard/[guildId]/[section]/page.tsx（モジュール設定）。
-//! 設定の編集フォーム（SettingsForm）はクライアント部品のため、
-//! セクションページでは現在値の読み取り表示＋フォームのプレースホルダに留める
-//! （保存は移植済みの PUT /api/dashboard/guilds/{guildId} が担う）。
+//! 設定の編集フォーム（SettingsForm）は原本と同じ構造でサーバー描画し、
+//! 入力状態と保存は WASM クライアントが担う（保存先は PUT
+//! /api/dashboard/guilds/{guildId}、原本どおり）。
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -22,12 +22,12 @@ use super::{
 use crate::auth::session::{read_cookie, read_session_info, SessionInfo, SESSION_COOKIE};
 use crate::dashboard::{
     load_bump_rta_settings, load_guild_registry, load_guild_settings, load_guild_structure,
-    DashboardContext, GuildRegistryEntry,
+    DashboardContext, GuildRegistryEntry, GuildStructure,
 };
 use crate::db::bot_api::unix_ms_now;
 use crate::weblib::dashboard_core::{
     guild_icon_url, is_snowflake, module_enabled, section_categories, section_spec,
-    setting_sections, user_avatar_url, SectionSpec,
+    section_spec_json, setting_sections, unwrap_id, user_avatar_url, SectionSpec,
 };
 use crate::AppState;
 
@@ -456,25 +456,602 @@ pub async fn guild_overview_page(
     )
 }
 
-/// 設定値を表示用テキストへ（原本 SettingsForm の初期値の読み取り表示）。
-fn format_value(value: &Value) -> String {
-    match value {
-        Value::Null => "（未設定）".to_string(),
-        Value::Bool(b) => {
-            if *b {
-                "有効".to_string()
-            } else {
-                "無効".to_string()
-            }
-        }
-        Value::Number(n) => n.to_string(),
-        Value::String(s) => s.clone(),
-        other => serde_json::to_string_pretty(other).unwrap_or_else(|_| other.to_string()),
+/// JS の数値→文字列（整数は小数点なし）。
+fn js_num_string(value: f64) -> String {
+    if value == value.trunc() && value.abs() < 1e15 {
+        format!("{}", value as i64)
+    } else {
+        format!("{value}")
     }
 }
 
+// 設定フォームの初期値変換（原本 SettingsForm.tsx の initial* 群と WASM
+// クライアント settings_form の移植と同一規則。ここはコントロールの
+// 初期表示値のためだけに使う）。
+
+fn form_initial_text(value: &Value) -> String {
+    let unwrapped = unwrap_id(value);
+    if !unwrapped.is_empty() {
+        return unwrapped;
+    }
+    value.as_str().unwrap_or_default().to_string()
+}
+
+fn form_initial_list(value: &Value) -> String {
+    let Some(items) = value.as_array() else {
+        return String::new();
+    };
+    items
+        .iter()
+        .map(unwrap_id)
+        .filter(|item| !item.is_empty())
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+fn form_initial_rate_map(value: &Value) -> String {
+    let Some(map) = value.as_object() else {
+        return String::new();
+    };
+    let mut lines = Vec::new();
+    for (key, rate) in map {
+        if let Some(rate) = rate.as_object() {
+            if let (Some(count), Some(window)) = (
+                rate.get("count").and_then(|v| v.as_f64()),
+                rate.get("window_seconds").and_then(|v| v.as_f64()),
+            ) {
+                lines.push(format!(
+                    "{key} {} {}",
+                    js_num_string(count),
+                    js_num_string(window)
+                ));
+            }
+        }
+    }
+    lines.join("\n")
+}
+
+fn form_initial_emoji_role_map(value: &Value) -> String {
+    let Some(map) = value.as_object() else {
+        return String::new();
+    };
+    map.iter()
+        .map(|(emoji, role)| format!("{emoji}={}", unwrap_id(role)))
+        .filter(|line| !line.ends_with('='))
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+fn form_initial_level_role_map(value: &Value) -> String {
+    let Some(map) = value.as_object() else {
+        return String::new();
+    };
+    let mut entries: Vec<(&String, &Value)> = map.iter().collect();
+    entries.sort_by(|a, b| {
+        let na = a.0.parse::<f64>().unwrap_or(f64::NAN);
+        let nb = b.0.parse::<f64>().unwrap_or(f64::NAN);
+        na.partial_cmp(&nb).unwrap_or(std::cmp::Ordering::Equal)
+    });
+    entries
+        .iter()
+        .map(|(level, role)| format!("{level}={}", unwrap_id(role)))
+        .filter(|line| !line.ends_with('='))
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+fn form_initial_schedule_list(value: &Value) -> String {
+    let Some(items) = value.as_array() else {
+        return String::new();
+    };
+    items
+        .iter()
+        .filter_map(|item| {
+            let time = item.get("time")?.as_str()?;
+            let message = item.get("message")?.as_str()?;
+            Some(format!("{time} {message}"))
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+fn form_initial_bot_rule_map(section_values: &Map<String, Value>) -> String {
+    let mut lines = Vec::new();
+    for (bot_id, entry) in section_values {
+        let channels: Vec<String> = entry
+            .get("allowed_channel_ids")
+            .and_then(|v| v.as_array())
+            .map(|items| {
+                items
+                    .iter()
+                    .map(unwrap_id)
+                    .filter(|item| !item.is_empty())
+                    .collect()
+            })
+            .unwrap_or_default();
+        if channels.is_empty() {
+            continue;
+        }
+        let unwrapped = unwrap_id(&Value::String(bot_id.clone()));
+        let id = if unwrapped.is_empty() {
+            bot_id.clone()
+        } else {
+            unwrapped
+        };
+        let mut line = format!("{id} {}", channels.join(","));
+        if let Some(rate) = entry.get("rate").and_then(|v| v.as_object()) {
+            if let (Some(count), Some(window)) = (
+                rate.get("count").and_then(|v| v.as_f64()),
+                rate.get("window_seconds").and_then(|v| v.as_f64()),
+            ) {
+                line.push_str(&format!(
+                    " {} {}",
+                    js_num_string(count),
+                    js_num_string(window)
+                ));
+            }
+        }
+        lines.push(line);
+    }
+    lines.join("\n")
+}
+
+fn option_value_string(option: &Value) -> String {
+    match option.get("value") {
+        Some(Value::String(text)) => text.clone(),
+        Some(Value::Number(number)) => js_num_string(number.as_f64().unwrap_or(0.0)),
+        Some(Value::Bool(on)) => if *on { "true" } else { "false" }.to_string(),
+        _ => String::new(),
+    }
+}
+
+/// フィールドの初期テキスト（原本 SettingsForm の useState 初期化の文字列分）。
+fn field_initial_text(field: &Value, values: &Map<String, Value>) -> String {
+    let name = field.get("name").and_then(|v| v.as_str()).unwrap_or("");
+    let kind = field.get("type").and_then(|v| v.as_str()).unwrap_or("");
+    let raw = values.get(name).cloned().unwrap_or(Value::Null);
+    let default = field.get("default").cloned().unwrap_or(Value::Null);
+    match kind {
+        "role_list" | "id_list" => form_initial_list(&raw),
+        "rate_map" => form_initial_rate_map(&raw),
+        "emoji_role_map" => form_initial_emoji_role_map(&raw),
+        "level_role_map" => form_initial_level_role_map(&raw),
+        "schedule_list" => form_initial_schedule_list(&raw),
+        "bot_rule_map" => form_initial_bot_rule_map(values),
+        "text_list" => match raw.as_array() {
+            Some(items) => items
+                .iter()
+                .filter_map(|item| item.as_str())
+                .collect::<Vec<_>>()
+                .join("\n"),
+            None => String::new(),
+        },
+        "number" | "enum_number" => {
+            if let Some(number) = raw.as_f64() {
+                js_num_string(number)
+            } else if let Some(number) = default.as_f64() {
+                js_num_string(number)
+            } else {
+                String::new()
+            }
+        }
+        "enum" => {
+            if let Some(text) = raw.as_str() {
+                text.to_string()
+            } else if let Some(text) = default.as_str() {
+                text.to_string()
+            } else {
+                field
+                    .get("options")
+                    .and_then(|v| v.as_array())
+                    .and_then(|options| options.first())
+                    .map(option_value_string)
+                    .unwrap_or_default()
+            }
+        }
+        "preset" => {
+            let first_option = field
+                .get("options")
+                .and_then(|v| v.as_array())
+                .and_then(|options| options.first())
+                .map(option_value_string)
+                .unwrap_or_default();
+            if let Some(presets) = field.get("presetValues").and_then(|v| v.as_object()) {
+                for (name, preset) in presets {
+                    let Some(entries) = preset.as_object() else {
+                        continue;
+                    };
+                    if entries
+                        .iter()
+                        .all(|(key, value)| values.get(key) == Some(value))
+                    {
+                        return name.clone();
+                    }
+                }
+            }
+            first_option
+        }
+        "text" => {
+            if let Some(text) = raw.as_str() {
+                text.to_string()
+            } else if let Some(text) = default.as_str() {
+                text.to_string()
+            } else {
+                String::new()
+            }
+        }
+        _ => form_initial_text(&raw),
+    }
+}
+
+fn field_initial_bool(field: &Value, values: &Map<String, Value>) -> bool {
+    let name = field.get("name").and_then(|v| v.as_str()).unwrap_or("");
+    match values.get(name) {
+        Some(Value::Bool(on)) => *on,
+        _ => field.get("default") == Some(&Value::Bool(true)),
+    }
+}
+
+fn split_ws_comma(text: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut current = String::new();
+    for ch in text.chars() {
+        if ch.is_whitespace() || ch == ',' {
+            if !current.is_empty() {
+                out.push(std::mem::take(&mut current));
+            }
+        } else {
+            current.push(ch);
+        }
+    }
+    if !current.is_empty() {
+        out.push(current);
+    }
+    out
+}
+
+fn structure_json(structure: Option<&GuildStructure>) -> Value {
+    match structure {
+        Some(structure) => json!({
+            "channels": structure.channels.iter()
+                .map(|(id, name, ty)| json!({"id": id, "name": name, "type": ty}))
+                .collect::<Vec<_>>(),
+            "roles": structure.roles.iter()
+                .map(|(id, name)| json!({"id": id, "name": name}))
+                .collect::<Vec<_>>(),
+            "bots": structure.bots.iter()
+                .map(|(id, name)| json!({"id": id, "name": name}))
+                .collect::<Vec<_>>(),
+        }),
+        None => Value::Null,
+    }
+}
+
+/// 設定フォームの描画（原本 SettingsForm.tsx の JSX と同じ構造）。
+/// 入力の保持と保存は WASM クライアント（settings_form）が担う。
+fn settings_form_html(
+    spec_json: &Value,
+    values: &Map<String, Value>,
+    structure: Option<&GuildStructure>,
+    guild_id: &str,
+) -> String {
+    let section = spec_json
+        .get("section")
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
+    let label = spec_json
+        .get("label")
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
+    let description = spec_json
+        .get("description")
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
+    let fields: Vec<&Value> = spec_json
+        .get("fields")
+        .and_then(|v| v.as_array())
+        .map(|arr| arr.iter().collect())
+        .unwrap_or_default();
+    let toggle = fields.iter().find(|field| {
+        field.get("type").and_then(|v| v.as_str()) == Some("bool")
+            && matches!(
+                field.get("name").and_then(|v| v.as_str()),
+                Some("enabled") | Some("notifications_enabled") | Some("welcome_enabled")
+            )
+    });
+    let toggle_on = toggle.map(|field| field_initial_bool(field, values));
+    let toggle_name = toggle
+        .and_then(|field| field.get("name"))
+        .and_then(|v| v.as_str());
+
+    let payload = json!({
+        "guildId": guild_id,
+        "section": section,
+        "spec": spec_json,
+        "initial": Value::Object(values.clone()),
+        "structure": structure_json(structure),
+    });
+    let mut out = format!(
+        "<script type=\"application/json\" data-settings-payload=\"1\">{}</script>",
+        payload.to_string().replace("</", "<\\/")
+    );
+    out.push_str("<form class=\"settings-form\" data-settings-form=\"1\">");
+    out.push_str(&format!(
+        "<div class=\"page-heading compact-heading settings-head\"><div><h2>{}</h2>\
+<p class=\"muted\">{}</p></div>",
+        esc(label),
+        esc(description)
+    ));
+    if let (Some(field), Some(on)) = (toggle, toggle_on) {
+        let name = field.get("name").and_then(|v| v.as_str()).unwrap_or("");
+        out.push_str(&format!(
+            "<label class=\"module-toggle\"><input type=\"checkbox\" data-field=\"{}\" \
+data-kind=\"bool\" data-toggle=\"1\"{} /><span>{}</span></label>",
+            esc(name),
+            if on { " checked" } else { "" },
+            if on { "有効" } else { "無効" }
+        ));
+    }
+    out.push_str("</div>");
+    out.push_str(&format!(
+        "<div class=\"{}\">",
+        if toggle_on == Some(false) {
+            "settings-fields module-off"
+        } else {
+            "settings-fields"
+        }
+    ));
+
+    // チャンネル種別の絞り込み（原本 channelOptions）。
+    fn filtered_channels<'a>(
+        structure: Option<&'a GuildStructure>,
+        kind: Option<&str>,
+    ) -> Vec<&'a (String, String, f64)> {
+        let types: &[f64] = match kind {
+            Some("voice") => &[2.0, 13.0],
+            Some("category") => &[4.0],
+            _ => &[0.0, 5.0, 15.0, 16.0],
+        };
+        match structure {
+            Some(structure) => structure
+                .channels
+                .iter()
+                .filter(|(_, _, ty)| types.contains(ty))
+                .collect(),
+            None => Vec::new(),
+        }
+    }
+    fn filtered_roles<'a>(
+        structure: Option<&'a GuildStructure>,
+        guild_id: &str,
+    ) -> Vec<&'a (String, String)> {
+        match structure {
+            Some(structure) => structure
+                .roles
+                .iter()
+                .filter(|(id, _)| id != guild_id)
+                .collect(),
+            None => Vec::new(),
+        }
+    }
+
+    for field in &fields {
+        let name = field.get("name").and_then(|v| v.as_str()).unwrap_or("");
+        if Some(name) == toggle_name {
+            continue;
+        }
+        let kind = field.get("type").and_then(|v| v.as_str()).unwrap_or("");
+        let field_label = field.get("label").and_then(|v| v.as_str()).unwrap_or("");
+        let field_desc = field.get("description").and_then(|v| v.as_str());
+        out.push_str("<div class=\"settings-field\">");
+        if kind == "bool" {
+            out.push_str(&format!(
+                "<label class=\"settings-check\"><input type=\"checkbox\" data-field=\"{}\" \
+data-kind=\"bool\"{} /><span>{}</span></label>",
+                esc(name),
+                if field_initial_bool(field, values) {
+                    " checked"
+                } else {
+                    ""
+                },
+                esc(field_label)
+            ));
+        } else {
+            let id = format!("{section}-{name}");
+            out.push_str(&format!(
+                "<label for=\"{}\">{}</label>",
+                esc(&id),
+                esc(field_label)
+            ));
+            if kind == "bot_rule_map" {
+                if let Some(structure) = structure {
+                    if !structure.bots.is_empty() {
+                        let bots = structure
+                            .bots
+                            .iter()
+                            .map(|(id, name)| format!("{name}（{id}）"))
+                            .collect::<Vec<_>>()
+                            .join("、");
+                        out.push_str(&format!(
+                            "<p class=\"settings-note\">サーバー内のBot: {}</p>",
+                            esc(&bots)
+                        ));
+                    }
+                }
+            }
+            let current = field_initial_text(field, values);
+            let data_attrs = format!("data-field=\"{}\" data-kind=\"{}\"", esc(name), esc(kind));
+            match kind {
+                "enum" | "enum_number" | "preset" => {
+                    out.push_str(&format!("<select id=\"{}\" {data_attrs}>", esc(&id)));
+                    if let Some(options) = field.get("options").and_then(|v| v.as_array()) {
+                        for option in options {
+                            let value = option_value_string(option);
+                            let option_label =
+                                option.get("label").and_then(|v| v.as_str()).unwrap_or("");
+                            out.push_str(&format!(
+                                "<option value=\"{}\"{}>{}</option>",
+                                esc(&value),
+                                if value == current { " selected" } else { "" },
+                                esc(option_label)
+                            ));
+                        }
+                    }
+                    out.push_str("</select>");
+                }
+                "channel"
+                    if structure.is_some()
+                        && !filtered_channels(
+                            structure,
+                            field.get("channelKind").and_then(|v| v.as_str()),
+                        )
+                        .is_empty() =>
+                {
+                    let channels = filtered_channels(
+                        structure,
+                        field.get("channelKind").and_then(|v| v.as_str()),
+                    );
+                    out.push_str(&format!("<select id=\"{}\" {data_attrs}>", esc(&id)));
+                    out.push_str("<option value=\"\">未設定</option>");
+                    let mut found = false;
+                    for (ch_id, ch_name, _) in &channels {
+                        if *ch_id == current {
+                            found = true;
+                        }
+                        out.push_str(&format!(
+                            "<option value=\"{}\"{}>#{}</option>",
+                            esc(ch_id),
+                            if *ch_id == current { " selected" } else { "" },
+                            esc(ch_name)
+                        ));
+                    }
+                    if !current.is_empty() && !found {
+                        out.push_str(&format!(
+                            "<option value=\"{}\" selected>（一覧にないID: {}）</option>",
+                            esc(&current),
+                            esc(&current)
+                        ));
+                    }
+                    out.push_str("</select>");
+                }
+                "role"
+                    if structure.is_some() && !filtered_roles(structure, guild_id).is_empty() =>
+                {
+                    let roles = filtered_roles(structure, guild_id);
+                    out.push_str(&format!("<select id=\"{}\" {data_attrs}>", esc(&id)));
+                    out.push_str("<option value=\"\">未設定</option>");
+                    let mut found = false;
+                    for (role_id, role_name) in &roles {
+                        if *role_id == current {
+                            found = true;
+                        }
+                        out.push_str(&format!(
+                            "<option value=\"{}\"{}>{}</option>",
+                            esc(role_id),
+                            if *role_id == current { " selected" } else { "" },
+                            esc(role_name)
+                        ));
+                    }
+                    if !current.is_empty() && !found {
+                        out.push_str(&format!(
+                            "<option value=\"{}\" selected>（一覧にないID: {}）</option>",
+                            esc(&current),
+                            esc(&current)
+                        ));
+                    }
+                    out.push_str("</select>");
+                }
+                "role_list"
+                    if structure.is_some() && !filtered_roles(structure, guild_id).is_empty() =>
+                {
+                    let roles = filtered_roles(structure, guild_id);
+                    let size = (roles.len()).clamp(3, 8);
+                    let picked = split_ws_comma(&current);
+                    out.push_str(&format!(
+                        "<select id=\"{}\" {data_attrs} multiple size=\"{size}\">",
+                        esc(&id)
+                    ));
+                    for (role_id, role_name) in &roles {
+                        out.push_str(&format!(
+                            "<option value=\"{}\"{}>{}</option>",
+                            esc(role_id),
+                            if picked.iter().any(|p| p == role_id) {
+                                " selected"
+                            } else {
+                                ""
+                            },
+                            esc(role_name)
+                        ));
+                    }
+                    out.push_str("</select>");
+                }
+                _ if matches!(
+                    kind,
+                    "role_list"
+                        | "id_list"
+                        | "text_list"
+                        | "rate_map"
+                        | "bot_rule_map"
+                        | "emoji_role_map"
+                        | "level_role_map"
+                        | "schedule_list"
+                ) || field.get("multiline") == Some(&Value::Bool(true)) =>
+                {
+                    let rows = match kind {
+                        "role_list" | "id_list" | "rate_map" | "bot_rule_map"
+                        | "emoji_role_map" | "level_role_map" | "schedule_list" => 4,
+                        _ => 3,
+                    };
+                    let placeholder = match kind {
+                        "role_list" => " placeholder=\"ロールIDを1行に1つずつ\"",
+                        "id_list" => " placeholder=\"IDを1行に1つずつ\"",
+                        _ => "",
+                    };
+                    out.push_str(&format!(
+                        "<textarea id=\"{}\" {data_attrs} rows=\"{rows}\"{placeholder}>{}</textarea>",
+                        esc(&id),
+                        esc(&current)
+                    ));
+                }
+                _ => {
+                    let input_type = if kind == "number" { "number" } else { "text" };
+                    let inputmode = if matches!(kind, "channel" | "role" | "message") {
+                        " inputmode=\"numeric\""
+                    } else {
+                        ""
+                    };
+                    let placeholder = match kind {
+                        "channel" => " placeholder=\"チャンネルID（空欄で未設定）\"",
+                        "role" => " placeholder=\"ロールID（空欄で未設定）\"",
+                        "message" => " placeholder=\"メッセージID（空欄で未設定）\"",
+                        _ => "",
+                    };
+                    out.push_str(&format!(
+                        "<input id=\"{}\" {data_attrs} type=\"{input_type}\"{inputmode} \
+value=\"{}\"{} />",
+                        esc(&id),
+                        esc(&current),
+                        placeholder
+                    ));
+                }
+            }
+        }
+        if let Some(desc) = field_desc {
+            if !desc.is_empty() {
+                out.push_str(&format!("<p class=\"settings-note\">{}</p>", esc(desc)));
+            }
+        }
+        out.push_str("</div>");
+    }
+    out.push_str("</div>");
+    out.push_str(
+        "<div class=\"settings-actions\"><button type=\"submit\">保存する</button></div></form>",
+    );
+    out
+}
+
 /// GET /dashboard/{guildId}/{section} （原本: app/dashboard/[guildId]/[section]/page.tsx）
-/// 編集フォームはクライアント部品のため、現在値の一覧表示に留める。
+/// 設定フォームは原本 SettingsForm と同じ構造で描画し、保存は WASM が担う。
 pub async fn guild_section_page(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
@@ -507,16 +1084,7 @@ pub async fn guild_section_page(
             ));
         }
     }
-    // 原本 SettingsForm.tsx の構造（form.settings-form > settings-head + settings-fields）。
-    // 編集フォーム自体は WASM 化バッチの担当で、ここでは現在値を同じ構造で読み取り表示する。
-    children.push_str("<div class=\"settings-form\">");
-    children.push_str(&format!(
-        "<div class=\"page-heading compact-heading settings-head\"><div><h2>{}</h2><p class=\"muted\">{}</p></div></div>",
-        esc(&spec.label),
-        esc(&spec.description)
-    ));
-
-    // 現在値（読み取り表示）。保存は API 経由で行う。
+    // 現在値（原本 [section]/page.tsx の initial）。
     let values: Map<String, Value> = if spec.external.as_deref() == Some("bump_rta") {
         match client {
             Some(client) => match load_bump_rta_settings(client, &guild_id).await {
@@ -550,34 +1118,14 @@ pub async fn guild_section_page(
             None => Map::new(),
         }
     };
-    children.push_str("<div class=\"settings-fields\">");
-    if spec.fields.is_empty() {
-        children.push_str(&format!(
-            "<div class=\"settings-field\"><label>現在の設定</label><pre>{}</pre></div>",
-            esc(&format_value(&Value::Object(values.clone())))
-        ));
-    } else {
-        for field in &spec.fields {
-            let value = values.get(&field.name);
-            let shown = match value {
-                Some(v) => format_value(v),
-                None => match &field.default {
-                    Some(d) => format!("{}（既定）", format_value(d)),
-                    None => "（未設定）".to_string(),
-                },
-            };
-            children.push_str(&format!(
-                "<div class=\"settings-field\"><label>{}</label><pre>{}</pre></div>",
-                esc(&field.label),
-                esc(&shown)
-            ));
-        }
-    }
-    children.push_str("</div></div>");
-    children.push_str(
-        "<p class=\"quiet-note\">設定の編集フォームはクライアント（WASM）化バッチで実装されます。\
-保存自体は API（PUT /api/dashboard/guilds/）で提供済みです。</p>",
-    );
+    // 原本 SettingsForm と同じ構造のフォームを描画する（操作・保存は WASM）。
+    let spec_json = section_spec_json(&section).unwrap_or(Value::Null);
+    children.push_str(&settings_form_html(
+        &spec_json,
+        &values,
+        structure.as_ref(),
+        &guild_id,
+    ));
 
     let body = guild_shell(&session, &guild, &entry, Some(&spec.section), &children);
     render_page(
@@ -587,4 +1135,49 @@ pub async fn guild_section_page(
         user.as_ref(),
         &body,
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn settings_form_renders_original_structure() {
+        let spec = json!({
+            "section": "general",
+            "label": "一般",
+            "description": "基本設定",
+            "fields": [
+                {"name": "enabled", "type": "bool", "label": "有効化"},
+                {"name": "notice_channel_id", "type": "channel", "label": "通知チャンネル"},
+                {"name": "mode", "type": "enum", "label": "モード",
+                 "options": [{"value": "a", "label": "A"}, {"value": "b", "label": "B"}]},
+                {"name": "note", "type": "text", "label": "メモ", "description": "補足"}
+            ]
+        });
+        let mut values = Map::new();
+        values.insert("enabled".to_string(), Value::Bool(true));
+        values.insert(
+            "notice_channel_id".to_string(),
+            Value::String("#int:123".to_string()),
+        );
+        values.insert("mode".to_string(), Value::String("b".to_string()));
+        let html = settings_form_html(&spec, &values, None, "999");
+        // トグルは head 側へ分離され、対象フィールドは一覧に出ない。
+        assert!(html.contains("data-settings-form=\"1\""));
+        assert!(html.contains("data-toggle=\"1\""));
+        assert!(html.contains("<span>有効</span>"));
+        // channel は構造なしでは ID 入力（inputmode numeric）。
+        assert!(html.contains("id=\"general-notice_channel_id\""));
+        assert!(html.contains("inputmode=\"numeric\""));
+        assert!(html.contains("value=\"123\""));
+        // enum は選択肢ラベル付き select で現在値が選択される。
+        assert!(html.contains("<option value=\"b\" selected>B</option>"));
+        // 説明は settings-note。
+        assert!(html.contains("<p class=\"settings-note\">補足</p>"));
+        // WASM 用 payload が埋まる。
+        assert!(html.contains("data-settings-payload=\"1\""));
+        assert!(html.contains("\"guildId\":\"999\""));
+    }
 }

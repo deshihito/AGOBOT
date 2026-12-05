@@ -3,8 +3,10 @@
 //! 原本: deshihito/BOT web/app/ 配下の各 page.tsx と app/layout.tsx。
 //! Next.js のサーバーコンポーネント相当を Axum ハンドラで描画し、
 //! データは移植済みの weblib / dashboard / db のロジックを直接呼ぶ。
-//! クライアント側の対話処理（ゲーム本体・設定フォーム・チャート操作等）は
-//! WASM 化バッチの担当で、ここではサーバー描画できる範囲＋プレースホルダに留める。
+//! クライアント側の対話処理は WASM クライアント（web/client/）が担い、
+//! 全ページ末尾で /assets/client-loader.js を読み込む（ビルド帯・設定
+//! フォーム・ゲーム一覧の絞り込み・ステータスチャート・ホーム演出）。
+//! ゲーム本体など未移植の対話処理は各ページ側のプレースホルダに留める。
 //!
 //! レイアウト（layout.tsx）: ヘッダー（SiteNav）・フッター（FOOTER_GROUPS）・
 //! 最終CTA帯（PageChrome）・ビルド帯（BuildStatusBanner）の出し分けは
@@ -32,7 +34,6 @@ use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use axum::Router;
 
-use crate::api::build_status::{load_build_status, BuildState};
 use crate::auth::session::{read_cookie, read_session, DiscordUser, SESSION_COOKIE};
 use crate::db::bot_api::unix_ms_now;
 use crate::weblib::site::{
@@ -44,11 +45,6 @@ use crate::AppState;
 pub const SITE_TITLE: &str = "AGOBOT | 使いたいこと、全部このボットでいい。";
 const ADSENSE_SCRIPT_SRC: &str =
     "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8881841779482492";
-/// 原本 lib/build-status.ts の BUILDING_STALE_MS。
-const BUILDING_STALE_MS: i64 = 30 * 60 * 1000;
-/// 原本 lib/build-status.ts の GITHUB_REPO_URL + prUrl。
-const GITHUB_REPO_URL: &str = "https://github.com/deshihito/BOT";
-
 pub fn site_description() -> String {
     format!(
         "AGOBOTは、ゲーム{}種・音楽とVC・コイン経済・サーバー運営・AIまで、{}の機能を6つのスラッシュコマンドに集約した多機能Discordボットです。",
@@ -273,49 +269,9 @@ pub fn breadcrumbs_labels(items: &[(&str, Option<&str>)]) -> String {
     out
 }
 
-/// ビルド帯（原本 app/BuildStatusBanner.tsx の初期表示相当。
-/// ポーリングはクライアント側の役割のため、サーバー描画では表示のみ）。
-fn build_banner(state: &AppState) -> String {
-    let Some(status) = load_build_status(&state.config.build_status_path) else {
-        return String::new();
-    };
-    if status.state != BuildState::Building {
-        return String::new();
-    }
-    let started_ms = crate::weblib::parse_iso8601_ms(&status.started_at);
-    let active = started_ms
-        .map(|ms| unix_ms_now() - ms <= BUILDING_STALE_MS)
-        .unwrap_or(false);
-    if !active {
-        return String::new();
-    }
-    let mut text = String::new();
-    if status.prs.is_empty() {
-        text.push_str("新しいバージョンをビルド中…");
-    } else {
-        for (i, pr) in status.prs.iter().enumerate() {
-            if i > 0 {
-                text.push('・');
-            }
-            text.push_str(&format!(
-                "<a href=\"{}/pull/{}\" target=\"_blank\" rel=\"noreferrer\">PR #{}</a>",
-                GITHUB_REPO_URL, pr.number, pr.number
-            ));
-        }
-        text.push_str(" をビルド中…");
-    }
-    if let Some(first) = status.prs.iter().find(|pr| !pr.title.is_empty()) {
-        text.push_str(&format!(
-            "<span class=\"build-banner-title\">{}</span>",
-            esc(&first.title)
-        ));
-    }
-    format!(
-        "<div class=\"build-banner\" role=\"status\"><div class=\"build-banner-inner\">\
-<span class=\"build-banner-dot\" aria-hidden=\"true\"></span>\
-<p class=\"build-banner-text\">{text}</p></div></div>"
-    )
-}
+// ビルド帯（原本 app/BuildStatusBanner.tsx）はクライアント専用
+// （初期状態 null・15秒ポーリング）ため、サーバー描画では出さない。
+// WASM クライアントの banner モジュールが header の直後へ挿入する。
 
 fn header_html(path: &str, user: Option<&HeaderUser>) -> String {
     let mut nav_primary = String::new();
@@ -424,7 +380,7 @@ fn cta_band_html() -> String {
 
 /// 1ページ分の完全な HTML を組み立てる（原本 app/layout.tsx 相当）。
 pub fn render_page(
-    state: &AppState,
+    _state: &AppState,
     path: &str,
     meta: &PageMeta,
     user: Option<&HeaderUser>,
@@ -452,7 +408,7 @@ pub fn render_page(
     } else {
         (
             header_html(path, user),
-            build_banner(state),
+            String::new(),
             if shows_cta_band(path) {
                 cta_band_html()
             } else {
@@ -485,7 +441,8 @@ pub fn render_page(
 <meta name=\"twitter:card\" content=\"{}\" />\
 <link rel=\"stylesheet\" href=\"/assets/site.css\" />\
 <script async src=\"{}\" crossorigin=\"anonymous\"></script></head>\
-<body>{header}{banner}<main>{body}</main>{cta}{footer}</body></html>",
+<body>{header}{banner}<main>{body}</main>{cta}{footer}\
+<script type=\"module\" src=\"/assets/client-loader.js\"></script></body></html>",
         esc(&title),
         esc(&description),
         esc(&canonical),
@@ -533,10 +490,35 @@ async fn serve_css() -> Response {
         .into_response()
 }
 
+/// ゲーム個別 CSS（原本 app/games/lll/lll.css。クライアントが import する）。
+async fn serve_lll_css() -> Response {
+    (
+        StatusCode::OK,
+        [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
+        LLL_CSS,
+    )
+        .into_response()
+}
+
+/// ゲーム個別 CSS（原本 app/games/dreaming/dreaming.css）。
+async fn serve_dreaming_css() -> Response {
+    (
+        StatusCode::OK,
+        [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
+        DREAMING_CSS,
+    )
+        .into_response()
+}
+
 /// ページ系ルート一式。/api より外側（ルート直下）にマージする。
 pub fn pages_router() -> Router<Arc<AppState>> {
     Router::new()
         .route("/assets/site.css", axum::routing::get(serve_css))
+        .route("/assets/lll.css", axum::routing::get(serve_lll_css))
+        .route(
+            "/assets/dreaming.css",
+            axum::routing::get(serve_dreaming_css),
+        )
         .route("/", axum::routing::get(home::home_page))
         .route("/games", axum::routing::get(games::games_page))
         .route("/games/{id}", axum::routing::get(games::game_detail_page))
@@ -612,6 +594,8 @@ pub fn pages_router() -> Router<Arc<AppState>> {
 }
 
 const SITE_CSS: &str = include_str!("site.css");
+const LLL_CSS: &str = include_str!("lll.css");
+const DREAMING_CSS: &str = include_str!("dreaming.css");
 
 #[cfg(test)]
 mod tests {
@@ -722,6 +706,17 @@ mod tests {
         // スタイルシート配信。
         let response = get("/assets/site.css").await.unwrap();
         assert_eq!(response.status(), StatusCode::OK);
+        for css in ["/assets/lll.css", "/assets/dreaming.css"] {
+            let response = get(css).await.unwrap();
+            assert_eq!(response.status(), StatusCode::OK, "GET {css}");
+        }
+
+        // WASM クライアントのローダーが全ページに入る。
+        let response = get("/").await.unwrap();
+        let body = axum::body::to_bytes(response.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        assert!(String::from_utf8_lossy(&body).contains("/assets/client-loader.js"));
     }
 
     #[test]
