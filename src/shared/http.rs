@@ -122,10 +122,45 @@ impl std::fmt::Display for HttpError {
 
 impl std::error::Error for HttpError {}
 
+/// ストリーミング応答。ステータスとヘッダーは確定済みで、本文は
+/// チャンク列として届く（Python 版 aiohttp の逐次読み相当）。
+pub struct StreamResponse {
+    pub status: u16,
+    pub headers: Vec<(String, String)>,
+    pub chunks: tokio::sync::mpsc::Receiver<Result<Vec<u8>, HttpError>>,
+}
+
+impl StreamResponse {
+    /// ヘッダーを大文字小文字を区別せず引く。
+    pub fn header(&self, name: &str) -> Option<&str> {
+        self.headers
+            .iter()
+            .find(|(key, _)| key.eq_ignore_ascii_case(name))
+            .map(|(_, value)| value.as_str())
+    }
+}
+
 /// HTTP 実行の差し替え境界。実運用は [`ReqwestTransport`]、テストは
 /// [`MockTransport`]。
 pub trait HttpTransport: Send + Sync {
     fn request(&self, req: HttpRequest) -> BoxFuture<'_, Result<HttpResponse, HttpError>>;
+
+    /// ストリーミング受信。既定実装は通常リクエストに倒し、本文全体を
+    /// 1チャンクとして流す（モック・簡易 transport 用）。
+    fn request_stream(&self, req: HttpRequest) -> BoxFuture<'_, Result<StreamResponse, HttpError>> {
+        Box::pin(async move {
+            let response = self.request(req).await?;
+            let (tx, rx) = tokio::sync::mpsc::channel(4);
+            if !response.body.is_empty() {
+                let _ = tx.try_send(Ok(response.body));
+            }
+            Ok(StreamResponse {
+                status: response.status,
+                headers: response.headers,
+                chunks: rx,
+            })
+        })
+    }
 }
 
 /// reqwest による実 transport。リクエストごとにタイムアウトと
@@ -184,6 +219,74 @@ impl HttpTransport for ReqwestTransport {
                 status,
                 headers,
                 body,
+            })
+        })
+    }
+
+    fn request_stream(&self, req: HttpRequest) -> BoxFuture<'_, Result<StreamResponse, HttpError>> {
+        Box::pin(async move {
+            let policy = if req.follow_redirects {
+                reqwest::redirect::Policy::limited(10)
+            } else {
+                reqwest::redirect::Policy::none()
+            };
+            let client = reqwest::Client::builder()
+                .timeout(req.timeout)
+                .redirect(policy)
+                .build()
+                .map_err(|e| HttpError {
+                    message: e.to_string(),
+                })?;
+            let method =
+                reqwest::Method::from_bytes(req.method.as_bytes()).map_err(|_| HttpError {
+                    message: format!("不正なメソッドです: {}", req.method),
+                })?;
+            let mut builder = client.request(method, &req.url);
+            for (name, value) in &req.headers {
+                builder = builder.header(name.as_str(), value.as_str());
+            }
+            if let Some(body) = req.body {
+                builder = builder.body(body);
+            }
+            let mut response = builder.send().await.map_err(|e| HttpError {
+                message: e.to_string(),
+            })?;
+            let status = response.status().as_u16();
+            let headers = response
+                .headers()
+                .iter()
+                .map(|(name, value)| {
+                    (
+                        name.as_str().to_string(),
+                        value.to_str().unwrap_or_default().to_string(),
+                    )
+                })
+                .collect();
+            let (tx, rx) = tokio::sync::mpsc::channel::<Result<Vec<u8>, HttpError>>(8);
+            tokio::spawn(async move {
+                loop {
+                    match response.chunk().await {
+                        Ok(Some(chunk)) => {
+                            if tx.send(Ok(chunk.to_vec())).await.is_err() {
+                                break;
+                            }
+                        }
+                        Ok(None) => break,
+                        Err(error) => {
+                            let _ = tx
+                                .send(Err(HttpError {
+                                    message: error.to_string(),
+                                }))
+                                .await;
+                            break;
+                        }
+                    }
+                }
+            });
+            Ok(StreamResponse {
+                status,
+                headers,
+                chunks: rx,
             })
         })
     }
@@ -266,6 +369,24 @@ mod tests {
             .await
             .unwrap_err();
         assert!(err.message.contains("応答が登録されていません"));
+    }
+
+    #[tokio::test]
+    async fn mock_stream_delivers_body_as_chunks() {
+        let mock = MockTransport::new(vec![Ok(HttpResponse {
+            status: 200,
+            headers: vec![("Content-Type".to_string(), "text/event-stream".to_string())],
+            body: b"data: {\"a\":1}\n\n".to_vec(),
+        })]);
+        let mut stream = mock
+            .request_stream(HttpRequest::get("https://example.invalid/sse"))
+            .await
+            .unwrap();
+        assert_eq!(stream.status, 200);
+        assert_eq!(stream.header("content-type"), Some("text/event-stream"));
+        let chunk = stream.chunks.recv().await.unwrap().unwrap();
+        assert_eq!(chunk, b"data: {\"a\":1}\n\n".to_vec());
+        assert!(stream.chunks.recv().await.is_none());
     }
 
     #[test]

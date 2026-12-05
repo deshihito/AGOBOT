@@ -297,13 +297,15 @@ async fn judge_history(clients: &AiClients, choice: &ProviderChoice, prompt: &st
 // コンテキスト構築（ai_context.build_context）
 // ---------------------------------------------------------------------
 
-struct LinkOutcome {
-    url: String,
-    final_url: String,
-    title: String,
-    text: String,
-    error: Option<String>,
-    truncated: bool,
+/// リンク読み取りの結果（ai_context の LinkResult）。Luna の資料取得
+/// （fetch_links）も同じ読み取りを使うため pub(crate) で共有する。
+pub(crate) struct LinkOutcome {
+    pub(crate) url: String,
+    pub(crate) final_url: String,
+    pub(crate) title: String,
+    pub(crate) text: String,
+    pub(crate) error: Option<String>,
+    pub(crate) truncated: bool,
 }
 
 struct BuiltContext {
@@ -481,7 +483,7 @@ async fn collect_history(
 }
 
 /// リンク1件の読み込み（ai_context の _download + _read_link）。
-async fn read_link(clients: &AiClients, url: &str) -> LinkOutcome {
+pub(crate) async fn read_link(clients: &AiClients, url: &str) -> LinkOutcome {
     let mut outcome = LinkOutcome {
         url: url.to_string(),
         final_url: String::new(),
@@ -835,7 +837,7 @@ async fn download_attachments(clients: &AiClients, message: &Message) -> Vec<ai_
 
 /// PDF のテキスト抽出（元: ai_input.py / ai_context.py の pypdf 経路。
 /// Rust では pdf-extract クレートで全ページ抽出して連結する）。
-fn extract_pdf(data: &[u8]) -> Result<String, String> {
+pub(crate) fn extract_pdf(data: &[u8]) -> Result<String, String> {
     pdf_extract::extract_text_from_mem(data).map_err(|error| error.to_string())
 }
 
@@ -843,7 +845,7 @@ fn extract_pdf(data: &[u8]) -> Result<String, String> {
 /// zip 内の word/document.xml を読み、w:p 段落ごとに内部テキストを
 /// 連結して改行でつなぐ。document.xml が大きすぎる場合は失敗にする
 /// （Python 版ではその例外も外側で捕捉され汎用の失敗文言になる）。
-fn extract_docx(data: &[u8]) -> Result<String, String> {
+pub(crate) fn extract_docx(data: &[u8]) -> Result<String, String> {
     use std::io::Read as _;
     let mut archive =
         zip::ZipArchive::new(std::io::Cursor::new(data)).map_err(|error| error.to_string())?;

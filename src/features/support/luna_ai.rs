@@ -8,20 +8,15 @@
 //! luna_ai_memories テーブル）に保存し、未統合15件または10分のアイドルで
 //! 記憶統合を回す。判定・整形はすべてロジック側の純関数を使う。
 //!
-//! Python 版との差分:
-//! - 生成は非ストリーミング（ai_client の実行層を利用）。プロバイダー
-//!   選択（LUNA_AI_PROVIDER）とモデル解決は Python 版どおり。
-//! - Sarashina 経路は ai_client に無いため、このモジュールで
-//!   Chat Completions を直接叩く（キーは失敗時に次のキーへ回す。
-//!   Python 版のキー別クールダウン管理は簡略化）。
-//! - リンク本文の抽出は簡易実装（タイトル＋タグ除去）。Python 版
-//!   ai_context の抽出より粗い。
-//! - 添付の PDF / DOCX 抽出は未移植のため、失敗時は本文のみで続行する
-//!   （Python 版の AttachmentInputError 時の挙動に寄せる）。
-//! - 同梱アイコンアセットは AGOBOT に未配置のため、Webhook アバターは
-//!   カスタムアイコン URL が引けた場合だけ付く。
-//! - RAG コーパスはゲームガイド＋コマンド体系の静的チャンクのみ
-//!   （Python 版のアクションレジストリ由来チャンクは未移植）。
+//! 生成は Python 版どおり SSE ストリーミングで受け、全文が揃って
+//! から一括で返す（逐次表示はしない）。Sarashina はリクエストごとに
+//! 開始キーをローテーションし、デルタ発生前の 429 だけ次のキーへ
+//! 切り替える。KiosAPI はモデル上書きを使わず内部の model_name() で
+//! 固定する。DeepAI は非ストリーミングのまま、目録から決めた出力
+//! 予算（_deepai_output_budget）で呼ぶ。リンク本文は !ai と同じ
+//! ai_context の読み取り（read_link）を流用し、添付の PDF / DOCX
+//! 抽出も !ai と同じ実装を使う。同梱アイコンは Assets/ の実物
+//! （無ければ .b64 復号）を Webhook アバターの既定にする。
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -732,12 +727,12 @@ async fn integrate_memory(wctx: &WorkerCtx, runtime: &Arc<LunaRuntime>) {
             ("content", AiJson::Str(prompt)),
         ]),
     ];
-    let Ok(new_memory) = chat_text(&wctx.clients, provider, &model, &messages, 4000).await else {
+    let Ok(outcome) = chat_text(&wctx.clients, provider, &model, &messages, 4000).await else {
         // 429（全キー）を含め、失敗時はターンを未統合のまま次回へ回す。
         tracing::warn!("Luna AI の記憶統合に失敗しました: channel={channel_id}");
         return;
     };
-    let new_memory = strip_code_fence(new_memory.trim());
+    let new_memory = strip_code_fence(outcome.text.trim());
     if new_memory.is_empty() {
         return;
     }
@@ -829,6 +824,8 @@ async fn generate_and_send(wctx: &WorkerCtx, runtime: &Arc<LunaRuntime>, batch: 
 }
 
 async fn generate_inner(wctx: &WorkerCtx, runtime: &Arc<LunaRuntime>, batch: &[Message]) {
+    // 応答時間ログ（Python 版 _generate_and_send の計測点）。
+    let started_at = mono();
     let channel_id = runtime.channel_id as i64;
     let prompt_text = batch
         .iter()
@@ -866,6 +863,7 @@ async fn generate_inner(wctx: &WorkerCtx, runtime: &Arc<LunaRuntime>, batch: &[M
             turns = loaded;
         }
     }
+    let db_ready_at = mono();
     let mut context_text = luna::build_context_text(
         &memory_text,
         &turns,
@@ -890,6 +888,7 @@ async fn generate_inner(wctx: &WorkerCtx, runtime: &Arc<LunaRuntime>, batch: &[M
         link_text = luna::link_blocks(&links);
     }
     let mut web_text = String::new();
+    let search_started_at = mono();
     if let Some(query) = luna::search_query_for(&prompt_text) {
         if let Ok(results) = wctx
             .clients
@@ -900,19 +899,20 @@ async fn generate_inner(wctx: &WorkerCtx, runtime: &Arc<LunaRuntime>, batch: &[M
             web_text = luna::search_blocks(&converted, luna::SEARCH_BUDGET_CHARS);
         }
     }
+    let search_seconds = mono() - search_started_at;
     let has_sources = !(rag_text.is_empty() && link_text.is_empty() && web_text.is_empty());
     let mut sections: Vec<String> = Vec::new();
     if !context_text.is_empty() {
         sections.push(context_text);
     }
     if !rag_text.is_empty() {
-        sections.push(format!("\n{rag_text}"));
+        sections.push(format!("【AGO BOT資料】\n{rag_text}"));
     }
     if !link_text.is_empty() {
         sections.push(link_text);
     }
     if !web_text.is_empty() {
-        sections.push(format!("\n{web_text}"));
+        sections.push(format!("【Web検索結果】\n{web_text}"));
     }
     sections.push("直近の会話の流れ（誰が誰に何を言ったか）を踏まえて、最後の発言に続けて、Lunaとして自然に返信して".to_string());
     let user_prompt = sections.join("\n\n");
@@ -931,14 +931,15 @@ async fn generate_inner(wctx: &WorkerCtx, runtime: &Arc<LunaRuntime>, batch: &[M
             ("content", user_content),
         ]),
     ];
-    let reply = match chat_text(&wctx.clients, provider, &model, &messages, 800).await {
-        Ok(reply) => reply,
+    let outcome = match chat_text(&wctx.clients, provider, &model, &messages, 800).await {
+        Ok(outcome) => outcome,
         Err(error) => {
             // 失敗時はチャンネルにエラー文を出さず見送る。
             tracing::warn!("Luna AI の生成に失敗しました: channel={channel_id}: {error:?}");
             return;
         }
     };
+    let reply = outcome.text;
     if reply.trim().is_empty() {
         return;
     }
@@ -947,6 +948,18 @@ async fn generate_inner(wctx: &WorkerCtx, runtime: &Arc<LunaRuntime>, batch: &[M
         tracing::warn!("Luna AI の送信に失敗しました: channel={channel_id}: {error}");
         return;
     }
+    // 応答時間ログ（Python 版 _generate_and_send の logger.info）。
+    let sent_at = mono();
+    tracing::info!(
+        "Luna AI 応答時間: channel={} total={:.2}s db={:.2}s search={:.2}s ttft={:.2}s gen={:.2}s send={:.2}s",
+        channel_id,
+        sent_at - started_at,
+        db_ready_at - started_at,
+        search_seconds,
+        outcome.ttft,
+        (outcome.total - outcome.ttft).max(0.0),
+        sent_at - db_ready_at - outcome.total - search_seconds,
+    );
     if wctx.luna.db().is_some() {
         let luna_turn = assist_obj(vec![
             ("author_name", AssistJson::Str(persona.name.clone())),
@@ -1013,13 +1026,80 @@ async fn build_user_content(
         prompt,
         &attachments,
         true,
-        &|_| Err("PDFの抽出は未対応です".to_string()),
-        &|_| Err("DOCXの抽出は未対応です".to_string()),
+        &crate::features::general::ai::extract_pdf,
+        &crate::features::general::ai::extract_docx,
     ) {
         Ok(ai_input::UserContent::Text(text)) => AiJson::Str(text),
         Ok(ai_input::UserContent::Parts(parts)) => AiJson::Arr(parts),
         Err(_) => AiJson::Str(prompt.to_string()),
     }
+}
+
+/// 生成結果（Python 版 `_chat_text` の戻り値 (本文, ttft, 全体秒)）。
+struct ChatOutcome {
+    text: String,
+    ttft: f64,
+    total: f64,
+}
+
+/// SSE ストリームを最後まで読み、デルタを連結した結果。
+struct StreamCollected {
+    status: u16,
+    text: String,
+    ttft: f64,
+    total: f64,
+}
+
+/// SSE ストリームの収集（Python 版の async generator 消費相当）。
+/// ステータスが 400 以上の場合は本文を読まずステータスだけ返す
+/// （Python 版は応答開始時点で HTTP エラーを上げるため、デルタは
+/// 常に未発生）。通信エラーは生成失敗として上げる。
+async fn collect_sse_stream(
+    clients: &AiClients,
+    request: HttpRequest,
+) -> Result<StreamCollected, AiFailure> {
+    let started = Instant::now();
+    let mut stream = clients
+        .transport_request_stream(request)
+        .await
+        .map_err(|_| AiFailure::Failed)?;
+    let status = stream.status;
+    if status >= 400 {
+        return Ok(StreamCollected {
+            status,
+            text: String::new(),
+            ttft: 0.0,
+            total: started.elapsed().as_secs_f64(),
+        });
+    }
+    let mut parser = luna::SseDeltaParser::new();
+    let mut parts: Vec<String> = Vec::new();
+    let mut first_at: Option<f64> = None;
+    while let Some(chunk) = stream.chunks.recv().await {
+        let chunk = chunk.map_err(|_| AiFailure::Failed)?;
+        for delta in parser.feed(&chunk) {
+            if first_at.is_none() {
+                first_at = Some(started.elapsed().as_secs_f64());
+            }
+            parts.push(delta);
+        }
+        if parser.is_done() {
+            break;
+        }
+    }
+    for delta in parser.finish() {
+        if first_at.is_none() {
+            first_at = Some(started.elapsed().as_secs_f64());
+        }
+        parts.push(delta);
+    }
+    let total = started.elapsed().as_secs_f64();
+    Ok(StreamCollected {
+        status,
+        text: parts.concat().trim().to_string(),
+        ttft: first_at.unwrap_or(total),
+        total,
+    })
 }
 
 /// プロバイダー別の生成（Python 版 `_chat_text`）。
@@ -1029,220 +1109,277 @@ async fn chat_text(
     model: &str,
     messages: &[AiJson],
     max_tokens: i64,
-) -> Result<String, AiFailure> {
+) -> Result<ChatOutcome, AiFailure> {
     match provider {
-        "deepai" => {
-            let data = clients
-                .deepai_chat_completion(
-                    model,
-                    messages,
-                    max_tokens,
-                    None,
-                    None,
-                    Some(Duration::from_secs(120)),
-                )
-                .await?;
-            let content = data
-                .get("choices")
-                .and_then(|choices| choices.as_arr())
-                .and_then(|items| items.first())
-                .and_then(|choice| choice.get("message"))
-                .and_then(|message| message.get("content"))
-                .and_then(|content| match content {
-                    AiJson::Str(text) => Some(text.clone()),
-                    _ => None,
-                });
-            content.ok_or(AiFailure::Failed)
-        }
-        "kiosapi" => {
-            let answer = clients
-                .router_chat_with_model("kiosapi", model, messages, None, max_tokens)
-                .await?;
-            Ok(answer.text)
-        }
-        "sarashina" => sarashina_chat(clients, model, messages, max_tokens).await,
+        "deepai" => deepai_chat_text(clients, model, messages, max_tokens).await,
+        // KiosAPI 経路に統合モデルの ID は無いので model 上書きは使わない。
+        "kiosapi" => kiosapi_chat_stream(clients, messages, max_tokens).await,
+        "sarashina" => sarashina_chat_stream(clients, model, messages, max_tokens).await,
         _ => Err(AiFailure::Failed),
     }
 }
 
-/// reasoning_effort を送ってよい思考モデル（Python 版
-/// `SARASHINA_THINKING_MODELS`。非思考モデルに送ると 400 になる）。
-const SARASHINA_THINKING_MODELS: [&str; 1] = ["sarashina3.2-mini-thinking"];
-/// 思考モデルでは思考トークンも上限に含まれるため、Sarashina 思考経路の
-/// 予算の下限として広げる（Python 版 `SARASHINA_MIN_COMPLETION_TOKENS`）。
-const SARASHINA_MIN_COMPLETION_TOKENS: i64 = 4000;
-/// 返信速度優先で思考レベルは low に固定（Python 版 `SARASHINA_REASONING_EFFORT`）。
-const SARASHINA_REASONING_EFFORT: &str = "low";
-
-/// Sarashina Chat Completions（Python 版 `_sarashina_chat_stream` の
-/// 非ストリーミング版）。429 のときは次のキーへ回す。
-async fn sarashina_chat(
+/// DeepAI Code 経路（Python 版 `_deepai_chat_stream`）。非ストリーミング
+/// のため ttft は全体時間と同じ。出力予算は目録から決める。
+async fn deepai_chat_text(
     clients: &AiClients,
     model: &str,
     messages: &[AiJson],
     max_tokens: i64,
-) -> Result<String, AiFailure> {
+) -> Result<ChatOutcome, AiFailure> {
+    use crate::logic::general::ai::deepai_code;
+    let started = Instant::now();
+    // 目録が取得できない・モデルが見つからない場合は下限方式に倒す
+    // （取得失敗をエラーにしない）。
+    let models = clients.deepai_fetch_models().await.unwrap_or_default();
+    let bare = model.strip_prefix(deepai_code::PREFIX).unwrap_or(model);
+    let entry = models.iter().find(|entry| entry.id == bare);
+    let budget = deepai_code::deepai_budget_from_catalog(entry, messages, max_tokens);
+    let data = clients
+        .deepai_chat_completion(
+            model,
+            messages,
+            budget,
+            None,
+            None,
+            Some(Duration::from_secs(120)),
+        )
+        .await?;
+    let content = data
+        .get("choices")
+        .and_then(|choices| choices.as_arr())
+        .and_then(|items| items.first())
+        .and_then(|choice| choice.get("message"))
+        .and_then(|message| message.get("content"));
+    let text = match content {
+        Some(AiJson::Str(text)) => text.clone(),
+        Some(AiJson::Arr(parts)) => parts
+            .iter()
+            .filter_map(|part| match part.get("text") {
+                Some(AiJson::Str(text)) => Some(text.clone()),
+                _ => None,
+            })
+            .collect::<Vec<_>>()
+            .join("\n"),
+        Some(AiJson::Null) | None => String::new(),
+        Some(other) => ai_logic::py_str(other),
+    };
+    let text = text.trim().to_string();
+    if text.is_empty() {
+        return Err(AiFailure::Failed);
+    }
+    let total = started.elapsed().as_secs_f64();
+    Ok(ChatOutcome {
+        text,
+        ttft: total,
+        total,
+    })
+}
+
+/// KiosAPI 経路（Python 版 `_kiosapi_chat_stream`）。env は !ai
+/// ルーターと同じ（AI_KIOSAPI_API_KEY → KIOSAPI_API_KEY）。
+async fn kiosapi_chat_stream(
+    clients: &AiClients,
+    messages: &[AiJson],
+    max_tokens: i64,
+) -> Result<ChatOutcome, AiFailure> {
+    let key = real_env("AI_KIOSAPI_API_KEY")
+        .filter(|value| !value.trim().is_empty())
+        .or_else(|| real_env("KIOSAPI_API_KEY"))
+        .map(|value| value.trim().to_string())
+        .unwrap_or_default();
+    if key.is_empty() {
+        return Err(AiFailure::Failed);
+    }
+    let base = real_env("AI_KIOSAPI_BASE_URL")
+        .map(|value| value.trim().trim_end_matches('/').to_string())
+        .filter(|value| !value.is_empty())
+        .unwrap_or_else(|| "https://kiosapi.com/v1".to_string());
+    // モデルは呼び出し側の指定ではなく model_name()（返信モデル）。
+    let model = luna::model_name("kiosapi", real_env("LUNA_AI_MODEL").as_deref());
+    let payload = serde_json::json!({
+        "model": model,
+        "messages": messages.iter().map(crate::features::general::ai_client::to_serde).collect::<Vec<_>>(),
+        "max_tokens": max_tokens,
+        "stream": true,
+    });
+    let request = HttpRequest::post_json(format!("{base}/chat/completions"), &payload)
+        .with_header("Authorization", format!("Bearer {key}"))
+        .with_header("Accept", "text/event-stream")
+        .timeout(Duration::from_secs(120));
+    let collected = collect_sse_stream(clients, request).await?;
+    if collected.status >= 400 {
+        return Err(AiFailure::Failed);
+    }
+    Ok(ChatOutcome {
+        text: collected.text,
+        ttft: collected.ttft,
+        total: collected.total,
+    })
+}
+
+/// Sarashina のキーローテーション位置（Python 版 `_sarashina_key_cursor`）。
+static SARASHINA_KEY_CURSOR: AtomicU64 = AtomicU64::new(0);
+
+/// Sarashina 経路（Python 版 `_sarashina_chat_stream`）。
+/// リクエストごとに開始キーをローテーションし、429 のときだけ
+/// 次のキーへ切り替える（HTTP エラーはデルタ発生前に確定するため、
+/// 本文が始まった後の切替は起きない）。429 以外のエラーは即失敗。
+async fn sarashina_chat_stream(
+    clients: &AiClients,
+    model: &str,
+    messages: &[AiJson],
+    max_tokens: i64,
+) -> Result<ChatOutcome, AiFailure> {
     use crate::logic::general::ai::sarashina;
     let keys = sarashina::api_keys(&real_env);
     if keys.is_empty() {
         return Err(AiFailure::Failed);
     }
     let base = sarashina::base_url(&real_env);
+    let start = SARASHINA_KEY_CURSOR.fetch_add(1, Ordering::SeqCst) as usize;
+    let order = luna::sarashina_key_order(keys.len(), start);
+    let (budget, effort) = luna::sarashina_completion(model, max_tokens);
     let mut payload = serde_json::json!({
-    "model": model,
-    "messages": messages.iter().map(crate::features::general::ai_client::to_serde).collect::<Vec<_>>(),
-    "stream": false,
-    "max_completion_tokens": max_tokens,
+        "model": model,
+        "messages": messages.iter().map(crate::features::general::ai_client::to_serde).collect::<Vec<_>>(),
+        "stream": true,
+        "max_completion_tokens": budget,
     });
-    if SARASHINA_THINKING_MODELS.contains(&model) {
-        let budget = max_tokens.max(SARASHINA_MIN_COMPLETION_TOKENS);
-        payload["max_completion_tokens"] = serde_json::json!(budget);
-        payload["reasoning_effort"] = serde_json::json!(SARASHINA_REASONING_EFFORT);
+    if let Some(effort) = effort {
+        payload["reasoning_effort"] = serde_json::json!(effort);
     }
-    for key in &keys {
+    for (pos, index) in order.iter().enumerate() {
         let request = HttpRequest::post_json(format!("{base}/chat/completions"), &payload)
-            .with_header("Authorization", format!("Bearer {key}"))
+            .with_header("Authorization", format!("Bearer {}", keys[*index]))
+            .with_header("Accept", "text/event-stream")
             .timeout(Duration::from_secs(120));
-        let response = clients
-            .transport_request(request)
-            .await
-            .map_err(|_| AiFailure::Failed)?;
-        if response.status == 429 {
+        let collected = collect_sse_stream(clients, request).await?;
+        if collected.status == 429 {
+            if pos + 1 < order.len() {
+                tracing::warn!(
+                    "Sarashina APIキー #{} が HTTP 429 のため、キー #{} へ切り替えます",
+                    index + 1,
+                    order[pos + 1] + 1
+                );
+            } else {
+                tracing::warn!(
+                    "Sarashina APIキーがすべて HTTP 429 を返しました（最後はキー #{}）",
+                    index + 1
+                );
+            }
             continue;
         }
-        if response.status >= 400 {
+        if collected.status >= 400 {
             return Err(AiFailure::Failed);
         }
-        let parsed = response.json().ok_or(AiFailure::Failed)?;
-        let content = parsed
-            .get("choices")
-            .and_then(|choices| choices.as_array())
-            .and_then(|items| items.first())
-            .and_then(|choice| choice.get("message"))
-            .and_then(|message| message.get("content"))
-            .and_then(|content| content.as_str())
-            .map(|text| text.trim().to_string());
-        return content.ok_or(AiFailure::Failed);
+        return Ok(ChatOutcome {
+            text: collected.text,
+            ttft: collected.ttft,
+            total: collected.total,
+        });
     }
     Err(AiFailure::Failed)
 }
 
-/// リンク本文の取得（Python 版 ai_context.fetch_links の簡易版）。
+/// リンク本文の取得（Python 版 ai_context.fetch_links）。
+/// !ai と同じ read_link（手動リダイレクト追従＋都度 URL 検査・
+/// 10秒タイムアウト・2MB上限・文字コード判定・HTML テキスト化・
+/// PDF 抽出）を使う。本文への追加の切り詰めはしない（build_context
+/// 側の上限は luna には適用されない）。
 async fn fetch_links(clients: &AiClients, urls: &[String]) -> Vec<luna::LinkInfo> {
     let mut links = Vec::new();
     for url in urls {
-        let mut info = luna::LinkInfo {
-            url: url.clone(),
-            final_url: None,
-            title: None,
-            text: String::new(),
-            error: None,
-        };
-        if let Err(message) = ai_context::check_url(url) {
-            info.error = Some(message);
-            links.push(info);
-            continue;
-        }
-        let request = HttpRequest::get(url.clone()).timeout(Duration::from_secs(15));
-        match clients.transport_request(request).await {
-            Ok(response) if response.status < 400 => {
-                let body = response.text();
-                let content_type = response.header("Content-Type").unwrap_or("").to_lowercase();
-                if content_type.contains("html") {
-                    info.title = extract_html_title(&body);
-                    info.text = truncate_chars(&strip_html(&body), 4000);
-                } else {
-                    info.text = truncate_chars(body.trim(), 4000);
-                }
-            }
-            Ok(response) => {
-                info.error = Some(format!("HTTP {}", response.status));
-            }
-            Err(error) => {
-                info.error = Some(error.message);
-            }
-        }
-        links.push(info);
+        let outcome = crate::features::general::ai::read_link(clients, url).await;
+        links.push(luna::LinkInfo {
+            url: outcome.url,
+            final_url: if outcome.final_url.is_empty() {
+                None
+            } else {
+                Some(outcome.final_url)
+            },
+            title: if outcome.title.is_empty() {
+                None
+            } else {
+                Some(outcome.title)
+            },
+            text: outcome.text,
+            error: outcome.error,
+        });
     }
     links
 }
 
-fn extract_html_title(html: &str) -> Option<String> {
-    let lower = html.to_lowercase();
-    let start = lower.find("<title>")? + "<title>".len();
-    let end = lower[start..].find("</title>")? + start;
-    let title = html[start..end].trim();
-    if title.is_empty() {
-        None
-    } else {
-        Some(title.to_string())
-    }
-}
-
-/// タグ除去の簡易テキスト化（script/style の中身は落とす）。
-fn strip_html(html: &str) -> String {
-    let mut out = String::new();
-    let chars = html.chars();
-    let mut in_tag = false;
-    let mut tag_name = String::new();
-    let mut skip_depth = 0usize;
-    for c in chars {
-        if in_tag {
-            if c == '>' {
-                in_tag = false;
-                let name = tag_name.trim().to_lowercase();
-                if name == "script" || name == "style" {
-                    skip_depth += 1;
-                } else if name == "/script" || name == "/style" {
-                    skip_depth = skip_depth.saturating_sub(1);
-                }
-                tag_name.clear();
-            } else {
-                tag_name.push(c);
-            }
-            continue;
-        }
-        if c == '<' {
-            in_tag = true;
-            continue;
-        }
-        if skip_depth == 0 {
-            out.push(c);
-        }
-    }
-    out.split_whitespace().collect::<Vec<_>>().join(" ")
-}
-
-// ---------------------------------------------------------------------
 // Webhook 送信
 // ---------------------------------------------------------------------
 
-/// カスタムアイコンのバイト列解決（Python 版 `_resolve_avatar_bytes`）。
-/// 同梱アイコンは AGOBOT に未配置のため、URL が引けない場合は None。
-async fn resolve_avatar_bytes(
-    wctx: &WorkerCtx,
-    persona: &luna::EffectivePersona,
-) -> Option<Vec<u8>> {
-    let url = persona.icon_url.as_ref()?;
-    {
-        let cache = wctx.luna.icon_cache.lock().unwrap();
-        if let Some(cached) = cache.get(url) {
-            return cached.clone();
-        }
+/// 同梱アイコンのバイト列（Python 版 `icon_bytes`）。
+/// Assets/luna_ai_icon.jpg を読み、無ければ luna_ai_icon.jpg.b64 を
+/// base64 復号する。読めた場合だけ結果をキャッシュする。
+fn icon_bytes() -> Option<Vec<u8>> {
+    static CACHE: Mutex<Option<Vec<u8>>> = Mutex::new(None);
+    let mut cache = CACHE.lock().unwrap();
+    if let Some(cached) = &*cache {
+        return Some(cached.clone());
     }
-    let fetched = match wctx.clients.download_bytes(url).await {
-        Ok(data) if !data.is_empty() && data.len() <= 2 * 1024 * 1024 => Some(data),
+    let loaded = std::fs::read("Assets/luna_ai_icon.jpg").ok().or_else(|| {
+        let text = std::fs::read_to_string("Assets/luna_ai_icon.jpg.b64").ok()?;
+        ai_logic::b64_decode(&text)
+    });
+    if loaded.is_none() {
+        tracing::warn!("Luna AI: アイコンアセットを読めませんでした: Assets/luna_ai_icon.jpg.b64");
+    } else {
+        *cache = loaded.clone();
+    }
+    loaded
+}
+
+/// カスタムアイコンの取得（Python 版 `_fetch_icon_bytes`）。
+/// 10秒タイムアウト、200 かつ 2MB 以内のときだけ採用する。
+async fn fetch_icon_bytes(wctx: &WorkerCtx, url: &str) -> Option<Vec<u8>> {
+    let request = HttpRequest::get(url.to_string()).timeout(Duration::from_secs(10));
+    match wctx.clients.transport_request(request).await {
+        Ok(response)
+            if response.status == 200
+                && !response.body.is_empty()
+                && response.body.len() <= 2 * 1024 * 1024 =>
+        {
+            Some(response.body)
+        }
         _ => {
             tracing::warn!("Luna AI: カスタムアイコンを取得できませんでした: {url}");
             None
         }
-    };
-    wctx.luna
-        .icon_cache
-        .lock()
-        .unwrap()
-        .insert(url.clone(), fetched.clone());
-    fetched
+    }
+}
+
+/// アバター用バイト列の解決（Python 版 `_resolve_avatar_bytes`）。
+/// カスタム URL → 取得できない場合は同梱アイコンへフォールバック。
+async fn resolve_avatar_bytes(
+    wctx: &WorkerCtx,
+    persona: &luna::EffectivePersona,
+) -> Option<Vec<u8>> {
+    if let Some(url) = &persona.icon_url {
+        {
+            let cache = wctx.luna.icon_cache.lock().unwrap();
+            if let Some(cached) = cache.get(url) {
+                if cached.is_some() {
+                    return cached.clone();
+                }
+                return icon_bytes();
+            }
+        }
+        let fetched = fetch_icon_bytes(wctx, url).await;
+        wctx.luna
+            .icon_cache
+            .lock()
+            .unwrap()
+            .insert(url.clone(), fetched.clone());
+        if fetched.is_some() {
+            return fetched;
+        }
+    }
+    icon_bytes()
 }
 
 /// Webhook を名前で引く／無ければ作る（Python 版 `_get_or_create_webhook`）。
@@ -1257,6 +1394,15 @@ async fn get_or_create_webhook(
             return Ok(webhook.clone());
         }
     }
+    // アバター未指定なら同梱アイコンを既定にする（Python 版と同じ）。
+    let fallback;
+    let avatar = match avatar {
+        Some(bytes) => Some(bytes),
+        None => {
+            fallback = icon_bytes();
+            fallback.as_deref()
+        }
+    };
     let webhooks = parent_id
         .webhooks(&wctx.http)
         .await
@@ -1430,6 +1576,33 @@ fn rag_corpus() -> &'static Vec<AssistJson> {
                 ]));
             }
         }
+        // アクションレジストリ由来チャンク（Python 版 build_rag_corpus
+        // の default_action_specs 取り込み: description のある spec
+        // ごとに1チャンク、source="registry"）。
+        for spec in crate::features::general::quick::default_registry_specs() {
+            if spec.description.is_empty() {
+                continue;
+            }
+            chunks.push(assist_obj(vec![
+                ("title", AssistJson::Str(spec.label.clone())),
+                (
+                    "text",
+                    AssistJson::Str(format!(
+                        "{}: {}（所属: {} / {}）",
+                        spec.label, spec.description, spec.genre_label, spec.id
+                    )),
+                ),
+                (
+                    "keys",
+                    AssistJson::Arr(vec![
+                        AssistJson::Str(spec.label.clone()),
+                        AssistJson::Str(spec.value.clone()),
+                        AssistJson::Str(spec.id.clone()),
+                    ]),
+                ),
+                ("source", AssistJson::Str("registry".to_string())),
+            ]));
+        }
         chunks.push(assist_obj(vec![
             ("title", AssistJson::Str("コマンド体系".to_string())),
             ("text", AssistJson::Str(COMMAND_SYSTEM_TEXT.to_string())),
@@ -1554,12 +1727,35 @@ mod tests {
     }
 
     #[test]
-    fn html_stripping() {
-        assert_eq!(strip_html("<p>hello <b>world</b></p>"), "hello world");
-        assert_eq!(strip_html("<script>var x = 1;</script>本文"), "本文");
-        assert_eq!(
-            extract_html_title("<title> 例 </title>").as_deref(),
-            Some("例")
-        );
+    fn corpus_has_registry_chunks() {
+        // Python 版 build_rag_corpus: レジストリ由来チャンクは
+        // source="registry" で、text が「{label}: {description}（所属: …）」。
+        let corpus = rag_corpus();
+        let registry: Vec<_> = corpus
+            .iter()
+            .filter(|chunk| chunk.get("source") == Some(&AssistJson::Str("registry".to_string())))
+            .collect();
+        assert!(!registry.is_empty());
+        for chunk in registry {
+            let text = match chunk.get("text") {
+                Some(AssistJson::Str(text)) => text.clone(),
+                _ => panic!("registry チャンクに text がありません"),
+            };
+            assert!(text.contains("（所属: "), "text: {text}");
+            match chunk.get("keys") {
+                Some(AssistJson::Arr(keys)) => assert_eq!(keys.len(), 3),
+                _ => panic!("registry チャンクの keys は3要素です"),
+            }
+        }
+    }
+
+    #[test]
+    fn icon_bytes_reads_bundled_asset() {
+        // Assets/luna_ai_icon.jpg.b64（同梱実物）を復号できる。
+        // リポ直下から実行されるテストでのみ検証する。
+        if std::path::Path::new("Assets/luna_ai_icon.jpg.b64").exists() {
+            let bytes = icon_bytes().expect("同梱アイコンが復号できるはずです");
+            assert_eq!(&bytes[..3], &[0xFF, 0xD8, 0xFF]); // JPEG マジック
+        }
     }
 }

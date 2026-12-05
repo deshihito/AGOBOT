@@ -15,9 +15,10 @@
 //!   （AGOBOT の既定方針）。
 //!
 //! TODO / Python 版との差分:
-//! - server_analytics / person_analysis の画像（ヒートマップ・
-//!   グラフ描画）はテキスト表で代替する。
-//! - earthquake の地図画像は付けない（Embed のみ）。
+//! - server_analytics / person_analysis は画像カードで描画する
+//!   （フォントが無い環境ではテキスト表へフォールバック）。
+//! - earthquake は震度バッジ画像＋ Components V2 で投稿する
+//!   （地図画像は Python 版でも未実装のため差分なし）。
 //! - quest / sns の通知メッセージは Components V2 ではなく
 //!   Embed＋リンクボタンで送る（runtime 側）。
 
@@ -142,15 +143,26 @@ pub async fn open_screen(
     let guild_id = interaction.guild_id.map(|g| g.get()).unwrap_or(0);
     let mut state = ScreenState::new(interaction.user.id.get(), guild_id, kind);
     configure(&mut state);
-    let (embed, components) = render(ctx, data, &state);
     // 設定画面は Python 版どおり Components V2（panel_v2）で出す。
-    crate::shared::cv2::respond_message(
-        &ctx.http,
-        interaction,
-        &crate::shared::cv2::panel_data(&embed, &components),
-        true,
-    )
-    .await?;
+    if let Some((embed, components, files)) = render_image_variant(ctx, data, &state).await {
+        crate::shared::cv2::respond_message_with_files(
+            &ctx.http,
+            interaction,
+            &crate::shared::cv2::panel_data(&embed, &components),
+            true,
+            files,
+        )
+        .await?;
+    } else {
+        let (embed, components) = render(ctx, data, &state);
+        crate::shared::cv2::respond_message(
+            &ctx.http,
+            interaction,
+            &crate::shared::cv2::panel_data(&embed, &components),
+            true,
+        )
+        .await?;
+    }
     if let Ok(message) = interaction.get_response(ctx).await {
         data.support_ops
             .ui
@@ -168,6 +180,16 @@ pub async fn rerender(
     interaction: &ComponentInteraction,
     state: &ScreenState,
 ) -> Result<(), Error> {
+    if let Some((embed, components, files)) = render_image_variant(ctx, data, state).await {
+        crate::shared::cv2::respond_update_with_files(
+            &ctx.http,
+            interaction,
+            &crate::shared::cv2::panel_edit_data(&embed, &components),
+            files,
+        )
+        .await?;
+        return Ok(());
+    }
     let (embed, components) = render(ctx, data, state);
     crate::shared::cv2::respond_update(
         &ctx.http,
@@ -186,12 +208,18 @@ pub async fn rerender_after_modal(
     interaction: &ModalInteraction,
     state: ScreenState,
 ) -> Result<(), Error> {
-    let (embed, components) = render(ctx, data, &state);
+    let (embed, components, files) = match render_image_variant(ctx, data, &state).await {
+        Some(variant) => variant,
+        None => {
+            let (embed, components) = render(ctx, data, &state);
+            (embed, components, Vec::new())
+        }
+    };
     let message = crate::shared::cv2::create_followup(
         &ctx.http,
         &interaction.token,
         &crate::shared::cv2::panel_data(&embed, &components),
-        Vec::new(),
+        files,
     )
     .await?;
     data.support_ops
@@ -200,6 +228,327 @@ pub async fn rerender_after_modal(
         .unwrap()
         .insert(message.id.get(), state);
     Ok(())
+}
+
+/// ISO 日時文字列の先頭10文字（Python の started_at[:10] 相当）。
+fn date_head(started_at: &str) -> String {
+    started_at.chars().take(10).collect()
+}
+
+/// user_names.resolve_display_names 相当。キャッシュのメンバー →
+/// キャッシュのユーザー → fetch_user（未解決分を最大25件）の順に
+/// 表示名を引き、引けた分だけを返す（呼び出し側で fallback する）。
+async fn resolve_display_names(
+    ctx: &serenity::Context,
+    guild_id: u64,
+    ids: &[u64],
+) -> std::collections::HashMap<u64, String> {
+    let mut result = std::collections::HashMap::new();
+    let mut pending = Vec::new();
+    for &id in ids {
+        let user_id = UserId::new(id);
+        let member_name = ctx.cache.guild(GuildId::new(guild_id)).and_then(|guild| {
+            guild
+                .members
+                .get(&user_id)
+                .map(|member| member.display_name().to_string())
+        });
+        let name = match member_name {
+            Some(name) => Some(name),
+            None => ctx.cache.user(user_id).map(|user| {
+                user.global_name
+                    .clone()
+                    .unwrap_or_else(|| user.name.clone())
+            }),
+        };
+        match name {
+            Some(name) => {
+                result.insert(id, name);
+            }
+            None => pending.push(id),
+        }
+    }
+    for id in pending.into_iter().take(25) {
+        if let Ok(user) = UserId::new(id).to_user(ctx).await {
+            result.insert(id, user.global_name.clone().unwrap_or(user.name));
+        }
+    }
+    result
+}
+
+/// 人物分析の対象ユーザーの (表示名, ユーザー名) を引く
+/// （person_analysis._resolve_center 相当）。
+async fn resolve_center_names(
+    ctx: &serenity::Context,
+    guild_id: u64,
+    center: u64,
+) -> (String, String) {
+    let user_id = UserId::new(center);
+    let member_pair = ctx.cache.guild(GuildId::new(guild_id)).and_then(|guild| {
+        guild
+            .members
+            .get(&user_id)
+            .map(|member| (member.display_name().to_string(), member.user.name.clone()))
+    });
+    let cached = match member_pair {
+        Some(pair) => Some(pair),
+        None => ctx.cache.user(user_id).map(|user| {
+            (
+                user.global_name
+                    .clone()
+                    .unwrap_or_else(|| user.name.clone()),
+                user.name.clone(),
+            )
+        }),
+    };
+    if let Some(pair) = cached {
+        return pair;
+    }
+    if let Ok(user) = user_id.to_user(ctx).await {
+        return (
+            user.global_name
+                .clone()
+                .unwrap_or_else(|| user.name.clone()),
+            user.name,
+        );
+    }
+    (
+        crate::shared::analytics_image::fallback_name(&center.to_string()),
+        String::new(),
+    )
+}
+
+/// 分析2画面の画像つき描画（Python 版の PIL 画像パネル相当）。
+/// 対象外の画面・収集 OFF・フォントが無いときは None を返し、
+/// 呼び出し側は従来のテキスト描画へフォールバックする。
+async fn render_image_variant(
+    ctx: &serenity::Context,
+    data: &Data,
+    state: &ScreenState,
+) -> Option<(
+    CreateEmbed,
+    Vec<CreateActionRow>,
+    Vec<serenity::CreateAttachment>,
+)> {
+    let font = crate::features::game::board::load_board_font()?;
+    match state.kind {
+        ScreenKind::PersonAnalysis => person_image_variant(ctx, data, state, &font).await,
+        ScreenKind::ServerAnalytics => analytics_image_variant(ctx, data, state, &font).await,
+        _ => None,
+    }
+}
+
+/// 人物分析の画像カード版（person_analysis.cog の prepare + embed）。
+async fn person_image_variant(
+    ctx: &serenity::Context,
+    data: &Data,
+    state: &ScreenState,
+    font: &crate::shared::image::TextFont,
+) -> Option<(
+    CreateEmbed,
+    Vec<CreateActionRow>,
+    Vec<serenity::CreateAttachment>,
+)> {
+    use crate::logic::support::person_analysis::{analyze, peak_hours};
+    use crate::shared::analytics_image::{render_person_card_png, PartnerRow, PersonCard};
+    let guild_id = state.guild_id as i64;
+    if !person_enabled(data, guild_id) {
+        return None;
+    }
+    let center = state
+        .fields
+        .get("center")
+        .and_then(|v| v.parse::<u64>().ok())
+        .unwrap_or(state.owner_id);
+    let (edges, hours, started_at) = person_snapshot(data, guild_id);
+    let metrics = analyze(&edges, center);
+    let hist = hours.get(&center).cloned().unwrap_or_default();
+    let peaks: Vec<i64> = peak_hours(&hist, 3).into_iter().map(|h| h as i64).collect();
+    let (center_name, username) = resolve_center_names(ctx, state.guild_id, center).await;
+    let partner_ids: Vec<u64> = metrics.partners.iter().map(|(id, _, _)| *id).collect();
+    let names = resolve_display_names(ctx, state.guild_id, &partner_ids).await;
+    let mut avatar_ids = vec![center];
+    avatar_ids.extend(partner_ids.iter().copied());
+    let avatars = crate::features::general::exp::fetch_exp_avatars(ctx, &avatar_ids).await;
+    let card = PersonCard {
+        name: center_name,
+        username,
+        user_id: Some(center),
+        cluster_label: metrics.cluster_label.clone(),
+        cluster_size: metrics.cluster_size as i64,
+        received: metrics.received,
+        sent: metrics.sent,
+        pagerank: metrics.pagerank,
+        betweenness: metrics.betweenness,
+        hours: hist.clone(),
+        peaks,
+        partners: metrics
+            .partners
+            .iter()
+            .map(|(id, sent, received)| PartnerRow {
+                name: names.get(id).cloned().unwrap_or_else(|| {
+                    crate::shared::analytics_image::fallback_name(&id.to_string())
+                }),
+                user_id: Some(*id),
+                sent: *sent,
+                received: *received,
+            })
+            .collect(),
+        avatars,
+    };
+    let png = render_person_card_png(font, &card);
+    let mut lines = Vec::new();
+    if !started_at.is_empty() {
+        lines.push(format!("収集開始: {}", date_head(&started_at)));
+    }
+    let has_data = metrics.sent > 0 || metrics.received > 0 || hist.iter().any(|v| *v != 0);
+    if !has_data {
+        lines.push(
+            "この人のデータはまだありません。収集 ON 以降の発言から記録されます。".to_string(),
+        );
+    }
+    let (_, rows) = render_person(data, state);
+    let mut embed = CreateEmbed::new().title("人物分析").color(COLOR);
+    let description = with_notice(state.notice.as_deref(), lines.join("\n"));
+    if !description.is_empty() {
+        embed = embed.description(description);
+    }
+    let embed = embed.image("attachment://person_analysis.png");
+    let file = serenity::CreateAttachment::bytes(png, "person_analysis.png");
+    Some((embed, rows, vec![file]))
+}
+
+/// サーバー分析の画像版（server_analytics.cog の prepare + embed）。
+async fn analytics_image_variant(
+    ctx: &serenity::Context,
+    data: &Data,
+    state: &ScreenState,
+    font: &crate::shared::image::TextFont,
+) -> Option<(
+    CreateEmbed,
+    Vec<CreateActionRow>,
+    Vec<serenity::CreateAttachment>,
+)> {
+    use crate::logic::support::server_analytics::{build_heatmap, build_overview, Date};
+    use crate::shared::analytics_image::{
+        render_heatmap_png, render_overview_png, HeatmapImage, OverviewImage,
+    };
+    let guild_id = state.guild_id as i64;
+    let (enabled, explicit, ranking_optout) = analytics_setting(data, guild_id);
+    if !enabled {
+        return None;
+    }
+    let mode = state
+        .fields
+        .get("mode")
+        .map(|v| v.as_str())
+        .unwrap_or("overview");
+    let snapshot = analytics_snapshot(data, guild_id);
+    let started_at = analytics_started_at(data, guild_id);
+    let (year, month, day) = {
+        let key = super::ops_state::jst_today_key(super::ops_state::now_unix() as f64);
+        let parts: Vec<i64> = key.split('-').filter_map(|p| p.parse().ok()).collect();
+        (parts[0], parts[1], parts[2])
+    };
+    let today = Date {
+        year: year as i32,
+        month: month as u32,
+        day: day as u32,
+    };
+    let overview = build_overview(&snapshot, today, 14, 5);
+    // キャッシュ参照は await をまたぐと Send でなくなるため、先に
+    // 所有値へ落としてから API へフォールバックする。
+    let cached_guild = ctx
+        .cache
+        .guild(GuildId::new(state.guild_id))
+        .map(|guild| (guild.name.clone(), guild.member_count as i64));
+    let (server_name, member_count) = match cached_guild {
+        Some((name, count)) => (name, Some(count)),
+        None => match GuildId::new(state.guild_id)
+            .to_partial_guild(&ctx.http)
+            .await
+        {
+            Ok(guild) => (guild.name, None),
+            Err(_) => (String::new(), None),
+        },
+    };
+    let mut lines = vec![if explicit {
+        "収集: ON".to_string()
+    } else {
+        "収集: ON（既定）".to_string()
+    }];
+    if !started_at.is_empty() {
+        lines.push(format!("収集開始: {}", date_head(&started_at)));
+    }
+    if overview.recorded_days == 0 {
+        lines.push("データはまだありません。収集開始以降の活動から記録されます。".to_string());
+    }
+    let (png, filename) = if mode == "heatmap" {
+        let matrix = build_heatmap(&snapshot, today, 14);
+        let image = HeatmapImage {
+            server_name,
+            started_at,
+            period_start: format!("{}/{}", overview.start.month, overview.start.day),
+            period_end: format!("{}/{}", overview.end.month, overview.end.day),
+            matrix: matrix.iter().map(|row| row.to_vec()).collect(),
+        };
+        (
+            render_heatmap_png(font, &image),
+            "server_analytics_heatmap.png",
+        )
+    } else {
+        let mut ids: Vec<u64> = Vec::new();
+        for pairs in [
+            &overview.top_users,
+            &overview.top_reacted,
+            &overview.top_mentioned,
+        ] {
+            for (uid, _) in pairs {
+                if let Ok(id) = uid.parse::<u64>() {
+                    if !ids.contains(&id) {
+                        ids.push(id);
+                    }
+                }
+            }
+        }
+        let names = resolve_display_names(ctx, state.guild_id, &ids).await;
+        let to_map = |pairs: &[(String, i64)]| {
+            pairs
+                .iter()
+                .filter_map(|(uid, _)| {
+                    uid.parse::<u64>()
+                        .ok()
+                        .and_then(|id| names.get(&id).map(|name| (uid.clone(), name.clone())))
+                })
+                .collect::<std::collections::HashMap<String, String>>()
+        };
+        let image = OverviewImage {
+            server_name,
+            member_count,
+            started_at,
+            top_user_names: to_map(&overview.top_users),
+            top_reacted_names: to_map(&overview.top_reacted),
+            top_mentioned_names: to_map(&overview.top_mentioned),
+            overview,
+        };
+        (
+            render_overview_png(font, &image),
+            "server_analytics_overview.png",
+        )
+    };
+    lines.push(if ranking_optout {
+        "サーバー対抗ランキング: **不参加**（サーバー名・アイコン・活動量は他サーバーに表示されません）".to_string()
+    } else {
+        "サーバー対抗ランキング: **参加中**（サーバー名・アイコン・活動量がランキングに表示されます）".to_string()
+    });
+    let (_, rows) = render_analytics(data, state);
+    let embed = CreateEmbed::new()
+        .title("サーバー分析")
+        .color(COLOR)
+        .description(with_notice(state.notice.as_deref(), lines.join("\n")))
+        .image(format!("attachment://{filename}"));
+    let file = serenity::CreateAttachment::bytes(png, filename);
+    Some((embed, rows, vec![file]))
 }
 
 /// 画面の状態を取り出す（無ければ custom_id の種別から作り直す）。
@@ -5773,6 +6122,17 @@ pub fn analytics_snapshot(
         }
     }
     GuildSnapshot { days }
+}
+
+/// 分析ドキュメントの started_at（収集開始日時、未記録なら空）。
+pub fn analytics_started_at(data: &Data, guild_id: i64) -> String {
+    let store = data.support_ops.analytics.lock().unwrap();
+    let empty = CommonJson::Obj(Vec::new());
+    let doc = store.guild_view(guild_id).unwrap_or(&empty);
+    match doc.get("started_at") {
+        Some(CommonJson::Str(text)) => text.clone(),
+        _ => String::new(),
+    }
 }
 
 fn render_analytics(data: &Data, state: &ScreenState) -> (CreateEmbed, Vec<CreateActionRow>) {

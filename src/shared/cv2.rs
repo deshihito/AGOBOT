@@ -492,6 +492,28 @@ pub async fn respond_update_modal(
         .await
 }
 
+/// コンポーネント操作へファイル付きで新規メッセージで応答する
+/// （type 4、パネル画像の同梱用）。data には attachments メタを差し込む。
+pub async fn respond_message_with_files(
+    http: &Http,
+    interaction: &ComponentInteraction,
+    data: &Value,
+    ephemeral: bool,
+    files: Vec<CreateAttachment>,
+) -> serenity::Result<()> {
+    let mut data = data.clone();
+    if let Some(object) = data.as_object_mut() {
+        object.insert("attachments".to_string(), attachments_meta(&files));
+        if ephemeral {
+            let flags = object.get("flags").and_then(Value::as_u64).unwrap_or(0);
+            object.insert("flags".to_string(), json!(flags | EPHEMERAL));
+        }
+    }
+    let payload = json!({ "type": 4, "data": data });
+    http.create_interaction_response(interaction.id, &interaction.token, &payload, files)
+        .await
+}
+
 /// コンポーネント操作へ新規メッセージで応答する（type 4）。
 /// `ephemeral` のときは data の flags に EPHEMERAL を足す。
 pub async fn respond_message(

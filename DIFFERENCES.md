@@ -24,9 +24,11 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 - 2026-12-05 のバッチ BQ（port/compat-general）で general / support 領域の
   「修正可能」項目を消化し、BM / BN / BO で解消済みだった項目も現状欄を
   更新した。「解消済み」とある行が対象。残る主な項目は quick / shortcuts の
-  実行委譲（ShortcutMessageInteraction 相当の抽象待ち）、luna_ai の
-  ストリーミング等、ops の PTY・all_stats、panels2 の分析画像・地震地図、
+  実行委譲（ShortcutMessageInteraction 相当の抽象待ち）、
   server_setup のパネルボタン、public_ranking の DB 由来行。
+- 2026-12-05 のバッチ BU（port/compat-support2）で luna_ai のストリーミング
+  等5件、ops の PTY・all_stats、panels2 の分析画像、earthquake の投稿形式、
+  pay の COIN 素材、exp のレベルアップカードのテーマ配線を解消した。
 
 ## ゲーム系
 
@@ -98,7 +100,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | general/commentgacha | BOT fixer のコマンド制限（モード判定＋レート制限＋管理者バイパス）が効く | 解消済み（BQ: 共通 guard_message へ委譲） | 解消済み |
 | general/commentgacha | 再投稿時のアバターは投稿者の表示アバター（ギルドアバター優先） | 解消済み（BQ: ギルドメンバーの face() 優先） | 解消済み |
 | general/commentgacha | チャンネル指定は #名前 でも解決できる | 解消済み（BQ: キャッシュが無い場合は API でチャンネル表・スレッドを引く） | 解消済み |
-| general/exp | レベルアップ通知はレベルアップカード画像付き | 解消済み（BM でカード画像化）。ユーザー別テーマ（KV levelup_card_prefs）の取得配線が無く常時 default テーマなのは残差分 | 解消済み（残差分あり） |
+| general/exp | レベルアップ通知はレベルアップカード画像付き | 解消済み（BM でカード画像化。バッチ BU で KV levelup_card_prefs からユーザー別テーマを読む配線も追加し、テーマ切替の循環・ラベルも原本どおり実装） | 解消済み |
 | general/exp | ステータス確認はステータスカード画像で表示する | 解消済み（BM でカード画像化） | 解消済み |
 | general/exp | EXP ランキングはランキングボード画像（白基調リーダーボード）で表示する | 解消済み（BM でボード画像化） | 解消済み |
 | general/exp | サーバー活動ボード（activity_board）が /general パネルから開ける | 解消済み（BQ: activity_board_embed を実装し dispatch 接続） | 解消済み |
@@ -125,7 +127,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | general/omikuji | 結果は札画像（PNG、ゲーミングフォーマットはアニメーション GIF）で表示する | 解消済み（BQ: render.py を移植、テーマ4種＋GIF） | 解消済み |
 | general/omikuji | メッセージ発動は日本語設定（guild_locale = ja）のサーバーでのみ起こる | 解消済み（BQ: guild_settings の localization を読んで判定） | 解消済み |
 | general/omikuji | BOT fixer のコマンド制限（command_control.guard_message）が効く | 解消済み（main.rs のメッセージフックで guard_message 経由。BQ で実物確認） | 解消済み |
-| general/pay | 送金完了通知は coin_embed の画像付きで表示する | 解消済み（BQ: coin_embed を実装）。Assets/COIN.png 素材がリポ未配置のため、素材がある環境でのみサムネイルが付く | 解消済み（一部要素材） |
+| general/pay | 送金完了通知は coin_embed の画像付きで表示する | 解消済み（BQ: coin_embed を実装。バッチ BU で原本リポの Assets/COIN.png 実物を取り込み済み） | 解消済み |
 | general/quick | 選んだアクションは root ごとの既存 dispatch へ委譲されてそのまま実行される | 実行委譲は未接続のまま。各 dispatch が ComponentInteraction 前提のため、Python 版 ShortcutMessageInteraction 相当の抽象の新設が前提条件（BQ で切り分け済み） | 修正可能 |
 | general/quick | レジストリには general / vc / game / support / help の全 root のアクションが含まれ、候補に出る | 解消済み（BQ: game / support の供給元を接続） | 解消済み |
 | general/role_shop | カタログは role_shop_panel_png の画像で表示する | 解消済み（BM で PNG 化） | 解消済み |
@@ -158,19 +160,19 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | support/errorhandler | コマンド／Cog 個別のエラーハンドラーがあればそちらが優先される | poise に相当機構が無く未実装で、全コマンド共通処理の文面になる | 方式限界 |
 | support/errorhandler | 引数不足エラーでは不足した引数の名前を示す | poise のエラーが引数名を持たないため、コマンドの最初の必須引数名で代用し、複数引数では誤った名前が出ることがある | 方式限界 |
 | support/guard（command_control） | AGOコマンド制限（BOT fixer ①）は各ルートの dispatch 入口すべてで執行される | 解消済み（BQ: general / game（start_game）/ vc の各 dispatch 入口にも執行を拡大。あわせて利用履歴 action_usage の記録も全ルートで開始） | 解消済み |
-| support/luna_ai | 生成はストリーミング送信され、返信が逐次表示される | 非ストリーミングで、全文生成後にまとめて送信される | 修正可能 |
-| support/luna_ai | リンク本文は ai_context の抽出（タイトル・本文テキスト）で文脈に入る | 簡易実装（タイトル＋タグ除去）で抽出が粗く、返信内容が変わり得る | 修正可能 |
-| support/luna_ai | PDF／DOCX 添付はテキスト抽出できればその内容を文脈に使う（抽出失敗時のみ本文のみで続行） | PDF／DOCX 抽出が未移植で、読み取れる添付でも内容が常に無視され本文のみで続行する | 修正可能 |
-| support/luna_ai | 同梱アイコンアセットを Webhook アバターに使う | アイコンアセットが未配置で、カスタムアイコン URL が引けた場合だけアバターが付く | 要素材 |
-| support/luna_ai | RAG コーパスにはアクションレジストリ由来チャンクも含まれる | ゲームガイド＋コマンド体系の静的チャンクのみで、レジストリ由来の知識で答えられない | 修正可能 |
+| support/luna_ai | 生成はストリーミング（SSE）で受け、応答時間（TTFT 等）を計測する | 解消済み（バッチ BU: HttpTransport にストリーミング基盤を追加し、deepai/kiosapi/sarashina を SSE 受信に切替。sarashina はキー・ローテーション＋429 フェイルオーバー、deepai は目録ベースのトークン予算も原本どおり。送信自体は原本どおり全文生成後に Webhook で一括） | 解消済み |
+| support/luna_ai | リンク本文は ai_context の抽出（タイトル・本文テキスト）で文脈に入る | 解消済み（バッチ BU: general/ai の read_link を流用し、抽出規則を一本化） | 解消済み |
+| support/luna_ai | PDF／DOCX 添付はテキスト抽出できればその内容を文脈に使う（抽出失敗時のみ本文のみで続行） | 解消済み（バッチ BU: general/ai の extract_pdf / extract_docx を流用） | 解消済み |
+| support/luna_ai | 同梱アイコンアセットを Webhook アバターに使う | 解消済み（バッチ BU: 原本リポの Assets/luna_ai_icon.jpg.b64 を取り込み、.jpg 本体→b64 の順で読む。カスタムアイコン URL の取得結果は成功時のみキャッシュする規則も原本どおり） | 解消済み |
+| support/luna_ai | RAG コーパスにはアクションレジストリ由来チャンクも含まれる | 解消済み（バッチ BU: quick の default_registry_specs からレジストリ由来チャンクを生成してコーパスへ追加） | 解消済み |
 | support/panel | 利用履歴（action_usage）があるとき「よく使う／最近」履歴セレクトが出る | 解消済み（BQ: action_usage の記録・履歴セレクトを配線） | 解消済み |
 | support/panel | ジャンルワープとショートカット登録ボタンがパネルに出る | 他ルートパネル・general 側ショートカットの配線待ちでボタンを出さない | 修正可能 |
 | support/panel | 再起動後は panel_recovery がパネルを復旧し、元の所有者のまま操作できる | 一部解消（BQ: help は押した本人へ新しいパネルを ephemeral で開き直す再表示を実装。support は状態再作成で操作継続可能だが所有者は最初の操作者になる。なお Python 版 panel_recovery の実挙動も「新しいパネルを開き直す」であり、元の所有者の復元は行わない） | 修正可能（一部解消） |
 | support/panel | パネルは Components V2（panel_v2 の見た目）で表示される | 解消済み（BO で CV2 化） | 解消済み |
-| support/ops（terminal） | 擬似ターミナルは PTY 接続で、対話プロンプトのエコー等 PTY 前提の表示が出る | パイプ接続で代替し、PTY 前提の表示は再現しない（逐次表示・スレッド内入力・cancel は同じ） | 修正可能 |
-| support/ops（all_stats） | !all_stats のシステム値は psutil で取得し、プロジェクト構成は .py ファイルで数える | /proc と std で集め（取れない項目は 0／不明）、プロジェクト構成は .rs ファイルで数えるため表示値が異なる | 修正可能 |
-| support/panels2（server_analytics／person_analysis） | 分析結果はヒートマップ・グラフ画像で表示される | 画像はテキスト表で代替される | 修正可能 |
-| support/panels2（earthquake） | 地震通知には地図画像が付く | 地図画像は付けず Embed のみ | 修正可能 |
+| support/ops（terminal） | 擬似ターミナルは PTY 接続で、対話プロンプトのエコー等 PTY 前提の表示が出る | 解消済み（バッチ BU: libc::openpty で PTY 化し、読み取りは専用スレッドでポーリング、入力は master へ書き込む。開始メッセージの送信順も原本どおり spawn 後に変更） | 解消済み |
+| support/ops（all_stats） | !all_stats のシステム値は psutil で取得し、プロジェクト構成は .py ファイルで数える | 解消済み（バッチ BU: CPU は /proc/stat の2回読み（0.5秒間隔）、メモリは psutil の定義式、ディスクは statvfs、Bot プロセス CPU は /proc/self/stat、OS 名は uname で取得。プロジェクト構成は .py ファイルツリーに戻し、経済プール欄とフッターアイコン・タイムスタンプも追加。バージョン行と読み込み済みモジュール行は Rust 版の実態表示を維持） | 解消済み |
+| support/panels2（server_analytics／person_analysis） | 分析結果はヒートマップ・グラフ画像で表示される | 解消済み（バッチ BU: shared/analytics_image に Overview／Heatmap／人物カードの描画を移植し、名前・アバター解決つきで画像パネル表示。フォントが無い環境では従来のテキスト表へフォールバック。絵文字キーはカラー絵文字フォントが使えないため通常フォントのテキスト描画になる点のみ描画方式の差として残る） | 解消済み |
+| support/panels2（earthquake） | 地震通知には地図画像が付く | 差分なし（原本でも map_render.render_map_png は v1 で常時 None を返す仕様で、地図は付かない。バッチ BU で投稿形式自体を原本どおり震度バッジ画像＋ Components V2 に統一済み） | 解消済み |
 | support/panels2（quest／sns） | 通知メッセージは Components V2 で送られる | Embed＋リンクボタンで送られる | 方式限界 |
 | support/server_setup（welcome パネル） | 参加時パネルの game／music／help／money ボタンで該当パネルをその場で開く | 一部解消（BQ: help は概要パネルを実際に開く。game／music／money は起動が poise コマンド文脈に結びつくため案内文のまま） | 修正可能（一部解消） |
 | support/panel_recovery | general／vc／help の常駐パネルも再起動後に復旧・再表示される | 一部解消（BQ: help は再表示フォールバックを実装。general／vc のパネルはコレクタ方式で panel: 始まりの custom_id 自体を出さないため、再起動後の旧パネルは応答しないまま） | 修正可能（一部解消） |

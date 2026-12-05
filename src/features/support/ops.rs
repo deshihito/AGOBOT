@@ -6,28 +6,22 @@
 //! core/support/worldbox/cog.py（!wbstate）。
 //!
 //! Python 版との差分:
-//! - 擬似ターミナルは PTY（pty モジュール）ではなくパイプ接続で
-//!   代替する（出力の逐次表示・スレッド内入力・cancel は同じ）。
-//!   対話プロンプトのエコー等、PTY 前提の表示は再現しない。
-//! - all_stats のシステム値は psutil の代わりに /proc と std で
-//!   集める（Linux 前提。取れない項目は 0/不明に倒す）。
-//!   プロジェクト構成は .py ではなく .rs ファイルで数える。
+//! - 擬似ターミナルは PTY（openpty）で接続する（Python 版と同じ。
+//!   出力の送出タイミングも 0.2 秒ポーリング＋無データ時に送出の
+//!   原本規則どおり）。
+//! - all_stats のシステム値は psutil と同じ定義で /proc・statvfs・
+//!   uname から集める（CPU は 0.5 秒間隔の2回読み差分、メモリ使用量は
+//!   total-free-buffers-cached、ディスクは statvfs、Bot プロセスの
+//!   CPU 使用率は前回計測からの差分）。プロジェクト構成は原本どおり
+//!   .py ファイルで数える。バージョン行だけは実行系が違うため
+//!   Rust 表記に読み替える（読み込み済みモジュール名も同様）。
 //! - !logs の保持ログは tracing のリングバッファ（`LogLayer`）を
 //!   main.rs で登録して貯める（Python 版 bot.log_buffer 相当）。
 //! - /clear の一括削除は Discord の一括削除 API の制約（14日以内・
 //!   2件以上）に従い、対象が1件だけのときは単体削除する。
 
-use std::process::Stdio;
 use std::sync::Arc;
 use std::time::Duration;
-
-use poise::serenity_prelude as serenity;
-use serenity::{
-    ButtonStyle, ChannelId, ComponentInteraction, CreateActionRow, CreateAttachment, CreateButton,
-    CreateEmbed, CreateInteractionResponse, CreateMessage, CreateModal, CreateThread, GuildId,
-    InputTextStyle, ModalInteraction, UserId,
-};
-use tokio::io::AsyncWriteExt;
 
 use crate::features::{Context, Data, Error};
 use crate::logic::support::allstats::{
@@ -43,6 +37,12 @@ use crate::logic::support::terminal::{
 };
 use crate::logic::support::worldbox::build_state_lines;
 use crate::shared::kv::KvStore;
+use poise::serenity_prelude as serenity;
+use serenity::{
+    ButtonStyle, ChannelId, ComponentInteraction, CreateActionRow, CreateAttachment, CreateButton,
+    CreateEmbed, CreateInteractionResponse, CreateMessage, CreateModal, CreateThread, GuildId,
+    InputTextStyle, ModalInteraction, UserId,
+};
 
 use super::ops_state::TerminalSession;
 
@@ -260,29 +260,76 @@ fn target_dir() -> String {
     format!("{home}/BOT")
 }
 
-/// 子プロセスの出力ストリームを文字列片として流す。
-fn pump_output<R>(mut reader: R, tx: tokio::sync::mpsc::Sender<String>)
-where
-    R: tokio::io::AsyncRead + Unpin + Send + 'static,
-{
-    use tokio::io::AsyncReadExt;
-    tokio::spawn(async move {
-        let mut chunk = [0u8; 1024];
-        loop {
-            match reader.read(&mut chunk).await {
-                Ok(0) | Err(_) => break,
-                Ok(n) => {
-                    let text = String::from_utf8_lossy(&chunk[..n]).into_owned();
-                    if tx.send(text).await.is_err() {
-                        break;
-                    }
-                }
-            }
-        }
-    });
+/// PTY の master 側（Python 版 pty.openpty + os.set_blocking(False)）。
+/// 戻り値: (master, slave) の raw fd。失敗時は -1。
+fn open_pty_pair() -> (i32, i32) {
+    let mut master: libc::c_int = -1;
+    let mut slave: libc::c_int = -1;
+    let rc = unsafe {
+        libc::openpty(
+            &mut master,
+            &mut slave,
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+        )
+    };
+    if rc != 0 {
+        return (-1, -1);
+    }
+    unsafe {
+        let flags = libc::fcntl(master, libc::F_GETFL);
+        libc::fcntl(master, libc::F_SETFL, flags | libc::O_NONBLOCK);
+    }
+    (master, slave)
 }
 
-/// ターミナルセッションを実行する（パイプ接続の対話ターミナル）。
+/// PTY 読み取りスレッド（Python 版 read_output 相当）: 0.2 秒ポーリング
+/// で master を読み、データが無いポーリングでバッファを送出する
+/// （空白だけのバッファは送らない）。プロセス終了＋データ無しで
+/// ループを抜け、子プロセスを回収してからチャンネルを閉じる。
+fn pty_reader_loop(
+    master: std::fs::File,
+    child: std::sync::Arc<std::sync::Mutex<std::process::Child>>,
+    out_tx: tokio::sync::mpsc::Sender<String>,
+) {
+    use std::io::Read;
+    let mut reader = &master;
+    let mut buffer = String::new();
+    let mut chunk = [0u8; 1024];
+    loop {
+        let data = match reader.read(&mut chunk) {
+            Ok(0) => None,
+            Ok(n) => Some(String::from_utf8_lossy(&chunk[..n]).into_owned()),
+            Err(_) => None, // WouldBlock / EIO は「データ無し」として扱う
+        };
+        let has_data = data.is_some();
+        if let Some(text) = data {
+            buffer.push_str(&text);
+        }
+        if !buffer.is_empty() && !has_data {
+            let text = std::mem::take(&mut buffer);
+            if !text.trim().is_empty() && out_tx.blocking_send(text).is_err() {
+                break;
+            }
+        }
+        let exited = child
+            .lock()
+            .map(|mut child| child.try_wait().map(|s| s.is_some()).unwrap_or(false))
+            .unwrap_or(false);
+        if exited && !has_data {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(200));
+    }
+    if let Ok(mut child) = child.lock() {
+        let _ = child.wait();
+    }
+}
+
+/// ターミナルセッションを実行する（PTY 接続の対話ターミナル。
+/// Python 版 run_interactive_terminal と同じ: PTY のエコー・
+/// プロンプト表示を含め、端末前提の対話がそのまま動く）。
 fn spawn_terminal(
     ctx: serenity::Context,
     data: &Data,
@@ -291,6 +338,7 @@ fn spawn_terminal(
     cmd: String,
     normal: bool,
 ) {
+    use std::os::unix::io::FromRawFd;
     let full = build_full_command(&target_dir(), &cmd, normal);
     let (tx, mut rx) = tokio::sync::mpsc::channel::<String>(32);
     data.support_ops.terminal.lock().unwrap().insert(
@@ -302,22 +350,33 @@ fn spawn_terminal(
     );
     let ops = data.support_ops.clone();
     tokio::spawn(async move {
-        let _ = thread_id
-            .send_message(
-                &ctx,
-                CreateMessage::new().content(start_message(&cmd, normal)),
-            )
-            .await;
-        let spawned = tokio::process::Command::new("/bin/bash")
-            .arg("-c")
-            .arg(&full)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn();
-        let mut child = match spawned {
-            Ok(child) => child,
+        let (master_fd, slave_fd) = open_pty_pair();
+        if master_fd < 0 {
+            let _ = thread_id
+                .send_message(
+                    &ctx,
+                    CreateMessage::new().content("PTYを開けませんでした。"),
+                )
+                .await;
+            ops.terminal.lock().unwrap().remove(&thread_id.get());
+            return;
+        }
+        let spawned = unsafe {
+            let stdin = std::process::Stdio::from_raw_fd(libc::dup(slave_fd));
+            let stdout = std::process::Stdio::from_raw_fd(libc::dup(slave_fd));
+            let stderr = std::process::Stdio::from_raw_fd(slave_fd);
+            std::process::Command::new("/bin/bash")
+                .arg("-c")
+                .arg(&full)
+                .stdin(stdin)
+                .stdout(stdout)
+                .stderr(stderr)
+                .spawn()
+        };
+        let child = match spawned {
+            Ok(child) => std::sync::Arc::new(std::sync::Mutex::new(child)),
             Err(error) => {
+                unsafe { libc::close(master_fd) };
                 let _ = thread_id
                     .send_message(
                         &ctx,
@@ -329,95 +388,73 @@ fn spawn_terminal(
                 return;
             }
         };
-        let mut stdin = child.stdin.take();
-        let stdout = child.stdout.take();
-        let stderr = child.stderr.take();
-        let output_ctx = ctx.clone();
-        let output_thread = thread_id;
+        let master = std::sync::Arc::new(unsafe { std::fs::File::from_raw_fd(master_fd) });
         let (out_tx, mut out_rx) = tokio::sync::mpsc::channel::<String>(64);
-        if let Some(stdout) = stdout {
-            pump_output(stdout, out_tx.clone());
-        }
-        if let Some(stderr) = stderr {
-            pump_output(stderr, out_tx.clone());
-        }
-        drop(out_tx);
-        let reader = tokio::spawn(async move {
-            let mut buffer = String::new();
-            let mut last_flush = tokio::time::Instant::now();
-            loop {
-                tokio::select! {
-                    piece = out_rx.recv() => {
-                        match piece {
-                            Some(text) => {
-                                buffer.push_str(&text);
-                                if buffer.chars().count() > 1900 {
-                                    let text = std::mem::take(&mut buffer);
-                                    let _ = output_thread
-                                        .send_message(
-                                            &output_ctx,
-                                            CreateMessage::new()
-                                                .content(output_block(&truncate_output(&text))),
-                                        )
-                                        .await;
-                                    last_flush = tokio::time::Instant::now();
-                                }
-                            }
-                            None => break,
-                        }
-                    }
-                    _ = tokio::time::sleep(Duration::from_millis(400)) => {
-                        if !buffer.is_empty() && last_flush.elapsed() >= Duration::from_millis(400) {
-                            let text = std::mem::take(&mut buffer);
-                            let _ = output_thread
-                                .send_message(&output_ctx, CreateMessage::new().content(output_block(&truncate_output(&text))))
-                                .await;
-                            last_flush = tokio::time::Instant::now();
-                        }
-                    }
-                }
+        match master.try_clone() {
+            Ok(reader_file) => {
+                let child = child.clone();
+                std::thread::spawn(move || pty_reader_loop(reader_file, child, out_tx));
             }
-            if !buffer.trim().is_empty() {
-                let _ = output_thread
-                    .send_message(
-                        &output_ctx,
-                        CreateMessage::new().content(output_block(&truncate_output(&buffer))),
-                    )
-                    .await;
-            }
-        });
-        let mut killed = false;
+            // 複製できない場合は読み取りスレッドなし（チャンネルが
+            // すぐ閉じて終了処理へ進む）。
+            Err(_) => drop(out_tx),
+        }
+        let _ = thread_id
+            .send_message(
+                &ctx,
+                CreateMessage::new().content(start_message(&cmd, normal)),
+            )
+            .await;
+        let mut writer_alive = true;
         loop {
             tokio::select! {
+                piece = out_rx.recv() => {
+                    match piece {
+                        Some(text) => {
+                            let _ = thread_id
+                                .send_message(
+                                    &ctx,
+                                    CreateMessage::new()
+                                        .content(output_block(&truncate_output(&text))),
+                                )
+                                .await;
+                        }
+                        // 読み取りスレッド終了 = プロセス終了。
+                        None => break,
+                    }
+                }
                 input = rx.recv() => {
                     match input {
                         Some(text) => {
                             if crate::logic::support::terminal::is_cancel_input(&text) {
-                                let _ = child.kill().await;
+                                if let Ok(mut child) = child.lock() {
+                                    let _ = child.kill();
+                                }
                                 let _ = thread_id
                                     .send_message(&ctx, CreateMessage::new().content("プロセスの実行を強制終了しました。"))
                                     .await;
-                                killed = true;
-                                break;
+                                // 終了は読み取りスレッド側のチャンネル
+                                // クローズで検出する（Python 版は wait 後に
+                                // タスクを畳む）。
+                                continue;
                             }
-                            if let Some(stdin) = stdin.as_mut() {
-                                let _ = stdin.write_all(format!("{text}\n").as_bytes()).await;
-                                let _ = stdin.flush().await;
+                            if writer_alive {
+                                use std::io::Write;
+                                let mut file = &*master;
+                                if file.write_all(format!("{text}\n").as_bytes()).is_err() {
+                                    writer_alive = false;
+                                }
                             }
                         }
+                        // 入力チャンネルが閉じてもプロセスは走らせ続ける
+                        // （Python 版のリスナーはセッション終了まで生きる）。
                         None => break,
                     }
                 }
-                status = child.wait() => {
-                    let _ = status;
-                    break;
-                }
             }
         }
-        if !killed {
-            let _ = child.wait().await;
-        }
-        reader.abort();
+        // Python 版: process.wait() の後に 0.5 秒待ってから畳む。
+        tokio::time::sleep(Duration::from_millis(500)).await;
         ops.terminal.lock().unwrap().remove(&thread_id.get());
         let _ = thread_id
             .send_message(&ctx, CreateMessage::new().content("処理が終了しました。"))
@@ -443,81 +480,157 @@ pub fn forward_terminal_input(data: &Data, channel_id: u64, author_id: u64, cont
 // !all_stats（core/support/allstats/cog.py）
 // ---------------------------------------------------------------------
 
-fn read_proc_stat() -> (f64, i64) {
-    // (CPU 使用率の目安, コア数)。使用率は /proc/stat の2回読み差分が
-    // 必要なため、ここでは負荷平均から倒す簡易値を返す代わりに
-    // loadavg / コア数 を使う（Python 版 psutil.cpu_percent とは
-    // 測定方法が違う近似）。
-    let cores = std::thread::available_parallelism()
-        .map(|n| n.get() as i64)
-        .unwrap_or(0);
-    let load = std::fs::read_to_string("/proc/loadavg")
-        .ok()
-        .and_then(|text| text.split_whitespace().next()?.parse::<f64>().ok())
-        .unwrap_or(0.0);
-    let percent = if cores > 0 {
-        (load / cores as f64 * 100.0).min(100.0)
-    } else {
-        0.0
-    };
-    (percent, cores)
+/// Python の float 表示（round 済み値を str() した形）。末尾の 0 は
+/// 落とすが小数第1位は残す（42.0 → "42.0"、3.70 → "3.7"、3.75 → "3.75"）。
+fn py_float(value: f64, digits: usize) -> String {
+    let text = format!("{value:.digits$}");
+    if let Some(dot) = text.find('.') {
+        let trimmed = text.trim_end_matches('0');
+        if trimmed.len() <= dot + 1 {
+            return format!("{}.0", &text[..dot]);
+        }
+        return trimmed.to_string();
+    }
+    text
+}
+
+/// /proc/stat の cpu 行 → (合計, idle+iowait)。psutil の cpu_times 相当。
+fn parse_cpu_times(text: &str) -> Option<(u64, u64)> {
+    let line = text.lines().find(|l| l.starts_with("cpu "))?;
+    let fields: Vec<u64> = line[3..]
+        .split_whitespace()
+        .filter_map(|part| part.parse().ok())
+        .collect();
+    if fields.len() < 5 {
+        return None;
+    }
+    let total: u64 = fields.iter().take(10).sum();
+    Some((total, fields[3] + fields[4]))
+}
+
+/// 2回の cpu サンプル間の使用率（psutil.cpu_percent(interval=0.5) 相当）。
+fn cpu_percent_between(before: (u64, u64), after: (u64, u64)) -> f64 {
+    let total = after.0 as f64 - before.0 as f64;
+    if total <= 0.0 {
+        return 0.0;
+    }
+    let idle = after.1 as f64 - before.1 as f64;
+    ((100.0 * (1.0 - idle / total) * 10.0).round() / 10.0).max(0.0)
 }
 
 fn read_meminfo() -> (f64, f64, f64) {
-    // (総量 GB, 使用 GB, 使用率 %)
+    // (総量 GB, 使用 GB, 使用率 %) — psutil.virtual_memory 相当。
+    // used = total - free - buffers - cached（cached は SReclaimable
+    // 込み）、percent = (total - available) / total * 100。
     let text = std::fs::read_to_string("/proc/meminfo").unwrap_or_default();
-    let mut total = 0f64;
-    let mut available = 0f64;
-    for line in text.lines() {
-        if let Some(rest) = line.strip_prefix("MemTotal:") {
-            total = rest
-                .trim()
-                .trim_end_matches("kB")
-                .trim()
-                .parse::<f64>()
-                .unwrap_or(0.0);
+    let field = |name: &str| -> f64 {
+        for line in text.lines() {
+            if let Some(rest) = line.strip_prefix(name) {
+                return rest
+                    .trim()
+                    .trim_end_matches("kB")
+                    .trim()
+                    .parse::<f64>()
+                    .unwrap_or(0.0);
+            }
         }
-        if let Some(rest) = line.strip_prefix("MemAvailable:") {
-            available = rest
-                .trim()
-                .trim_end_matches("kB")
-                .trim()
-                .parse::<f64>()
-                .unwrap_or(0.0);
-        }
-    }
-    let used = (total - available).max(0.0);
+        0.0
+    };
+    let total = field("MemTotal:");
+    let free = field("MemFree:");
+    let available = field("MemAvailable:");
+    let buffers = field("Buffers:");
+    let cached = field("Cached:") + field("SReclaimable:");
+    let used = (total - free - buffers - cached).max(0.0);
     let percent = if total > 0.0 {
-        used / total * 100.0
+        (total - available) / total * 100.0
     } else {
         0.0
     };
-    (
-        total / 1_048_576.0,
-        used / 1_048_576.0,
-        (percent * 10.0).round() / 10.0,
-    )
+    (total / 1_048_576.0, used / 1_048_576.0, percent)
 }
 
 fn read_disk() -> (f64, f64, f64) {
-    // (総量 GB, 空き GB, 使用率 %) — statvfs を df の出力で代替する。
-    let output = std::process::Command::new("df")
-        .arg("--output=size,avail,pcent")
-        .arg("/")
-        .output();
-    if let Ok(output) = output {
-        let text = String::from_utf8_lossy(&output.stdout);
-        if let Some(line) = text.lines().nth(1) {
-            let parts: Vec<&str> = line.split_whitespace().collect();
-            if parts.len() == 3 {
-                let size = parts[0].parse::<f64>().unwrap_or(0.0) / 1_048_576.0;
-                let avail = parts[1].parse::<f64>().unwrap_or(0.0) / 1_048_576.0;
-                let percent = parts[2].trim_end_matches('%').parse::<f64>().unwrap_or(0.0);
-                return (size, avail, percent);
+    // (総量 GB, 空き GB, 使用率 %) — psutil.disk_usage("/") 相当。
+    // statvfs: total=f_blocks、free=f_bavail、used=f_blocks-f_bfree、
+    // percent=used/(used+free)。
+    let total;
+    let free;
+    let used;
+    unsafe {
+        let path = std::ffi::CString::new("/").unwrap();
+        let mut st: libc::statvfs = std::mem::zeroed();
+        if libc::statvfs(path.as_ptr(), &mut st) != 0 {
+            return (0.0, 0.0, 0.0);
+        }
+        let frsize = st.f_frsize as f64;
+        total = st.f_blocks as f64 * frsize;
+        free = st.f_bavail as f64 * frsize;
+        used = (st.f_blocks as f64 - st.f_bfree as f64) * frsize;
+    }
+    let percent = if used + free > 0.0 {
+        used / (used + free) * 100.0
+    } else {
+        0.0
+    };
+    (total / 1_073_741_824.0, free / 1_073_741_824.0, percent)
+}
+
+/// 自プロセスの累計 CPU 時間（秒）。/proc/self/stat の utime+stime。
+fn process_cpu_seconds() -> f64 {
+    let text = std::fs::read_to_string("/proc/self/stat").unwrap_or_default();
+    // comm は括弧内に空白を含みうるため、最後の ')' 以降を数える。
+    let after = text.rsplit(')').next().unwrap_or("");
+    let fields: Vec<&str> = after.split_whitespace().collect();
+    // fields[0]=state（全体の3番目）なので utime(14番目)=fields[11]、
+    // stime(15番目)=fields[12]。
+    let ticks = |index: usize| {
+        fields
+            .get(index)
+            .and_then(|value| value.parse::<f64>().ok())
+            .unwrap_or(0.0)
+    };
+    let hz = unsafe { libc::sysconf(libc::_SC_CLK_TCK) } as f64;
+    (ticks(11) + ticks(12)) / if hz > 0.0 { hz } else { 100.0 }
+}
+
+/// psutil.Process().cpu_percent(interval=None) 相当: 初回は 0.0、
+/// 以降は前回計測からの CPU 時間増分 ÷ 実時間増分 × 100（コア数で
+/// 割らないため 100% を超えうる）。
+fn process_cpu_percent() -> f64 {
+    static LAST: std::sync::Mutex<Option<(f64, std::time::Instant)>> = std::sync::Mutex::new(None);
+    let ticks = process_cpu_seconds();
+    let now = std::time::Instant::now();
+    let mut last = LAST.lock().unwrap();
+    let percent = match *last {
+        Some((prev_ticks, prev_at)) => {
+            let dt = now.duration_since(prev_at).as_secs_f64();
+            if dt > 0.0 {
+                ((ticks - prev_ticks) / dt * 100.0 * 10.0).round() / 10.0
+            } else {
+                0.0
             }
         }
+        None => 0.0,
+    };
+    *last = Some((ticks, now));
+    percent.max(0.0)
+}
+
+/// platform.system() + platform.release() 相当（uname）。
+fn os_name_release() -> String {
+    unsafe {
+        let mut uts: libc::utsname = std::mem::zeroed();
+        if libc::uname(&mut uts) == 0 {
+            let text = |field: &[libc::c_char]| {
+                std::ffi::CStr::from_ptr(field.as_ptr())
+                    .to_string_lossy()
+                    .into_owned()
+            };
+            return format!("{} {}", text(&uts.sysname), text(&uts.release));
+        }
     }
-    (0.0, 0.0, 0.0)
+    String::new()
 }
 
 fn process_rss_mb() -> f64 {
@@ -553,77 +666,44 @@ fn git_info() -> String {
     }
 }
 
-fn rs_file_tree() -> String {
-    // Python 版 _get_py_file_tree の .rs 版（同じ木表記・950字で省略）。
-    fn has_rs_descendant(path: &std::path::Path) -> bool {
-        let Ok(entries) = std::fs::read_dir(path) else {
-            return false;
-        };
-        for entry in entries.flatten() {
-            let p = entry.path();
-            if p.is_dir() {
-                if has_rs_descendant(&p) {
-                    return true;
-                }
-            } else if entry.file_name().to_string_lossy().ends_with(".rs") {
-                return true;
-            }
-        }
-        false
+/// カレントディレクトリ以下を走査して logic 側のツリーモデルを作る
+/// （Python 版 _get_py_file_tree の入力側）。表示の絞り込み・並び替え・
+/// 省略は logic::support::allstats::py_file_tree が原本どおりに行う。
+/// 走査コスト抑制のため、非表示ディレクトリと巨大なビルド成果物
+/// （target）には降りない（表示結果は変わらない範囲の実用上の prune）。
+fn fs_tree_entries(
+    dir: &std::path::Path,
+    depth: usize,
+) -> Vec<crate::logic::support::allstats::TreeEntry> {
+    use crate::logic::support::allstats::TreeEntry;
+    if depth > 16 {
+        return Vec::new();
     }
-    fn build(dir: &std::path::Path, prefix: &str, lines: &mut Vec<String>) {
-        let Ok(entries) = std::fs::read_dir(dir) else {
-            return;
+    let Ok(read) = std::fs::read_dir(dir) else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for entry in read.flatten() {
+        let name = entry.file_name().to_string_lossy().to_string();
+        let path = entry.path();
+        let is_dir = path.is_dir();
+        let pruned = name.starts_with('.')
+            || matches!(
+                name.as_str(),
+                "target" | ".venv" | "venv" | "__pycache__" | ".pytest_cache" | "env"
+            );
+        let children = if is_dir && !pruned {
+            fs_tree_entries(&path, depth + 1)
+        } else {
+            Vec::new()
         };
-        let mut entries: Vec<_> = entries.flatten().collect();
-        entries.sort_by_key(|e| {
-            let p = e.path();
-            (!p.is_dir(), e.file_name())
+        out.push(TreeEntry {
+            name,
+            is_dir,
+            children,
         });
-        let filtered: Vec<_> = entries
-            .into_iter()
-            .filter(|e| {
-                let name = e.file_name().to_string_lossy().to_string();
-                if name.starts_with('.') || name == "target" {
-                    return false;
-                }
-                let p = e.path();
-                if p.is_dir() {
-                    has_rs_descendant(&p)
-                } else {
-                    name.ends_with(".rs")
-                }
-            })
-            .collect();
-        let count = filtered.len();
-        for (idx, entry) in filtered.into_iter().enumerate() {
-            let is_last = idx == count - 1;
-            let connector = if is_last { "└── " } else { "├── " };
-            let name = entry.file_name().to_string_lossy().to_string();
-            let p = entry.path();
-            if p.is_dir() {
-                lines.push(format!("{prefix}{connector}{name}/"));
-                let new_prefix = format!("{prefix}{}", if is_last { "    " } else { "│   " });
-                build(&p, &new_prefix, lines);
-            } else {
-                lines.push(format!("{prefix}{connector}{name}"));
-            }
-        }
     }
-    let mut lines = Vec::new();
-    build(std::path::Path::new("src"), "", &mut lines);
-    let mut text = lines.join("\n");
-    if text.chars().count() > 950 {
-        text = format!(
-            "{}\n... (省略されました)",
-            text.chars().take(900).collect::<String>()
-        );
-    }
-    if text.is_empty() {
-        "`.rs` ファイルが見つかりません".to_string()
-    } else {
-        format!("```\n{text}\n```")
-    }
+    out
 }
 
 /// システム＆Bot 総合ステータス（許可ユーザーのみ）。
@@ -636,10 +716,25 @@ pub async fn all_stats(ctx: Context<'_>) -> Result<(), Error> {
     }
     let data = ctx.data();
     let uptime = format_uptime(data.started_at.elapsed().as_secs() as i64);
-    let (cpu_percent, cpu_count) = read_proc_stat();
+    // psutil.cpu_percent(interval=0.5) 相当: 0.5 秒間隔の2回読み差分。
+    let cpu_before = std::fs::read_to_string("/proc/stat")
+        .ok()
+        .and_then(|text| parse_cpu_times(&text));
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    let cpu_after = std::fs::read_to_string("/proc/stat")
+        .ok()
+        .and_then(|text| parse_cpu_times(&text));
+    let cpu_percent = match (cpu_before, cpu_after) {
+        (Some(before), Some(after)) => cpu_percent_between(before, after),
+        _ => 0.0,
+    };
+    let cpu_count = std::thread::available_parallelism()
+        .map(|n| n.get() as i64)
+        .unwrap_or(0);
     let (mem_total, mem_used, mem_percent) = read_meminfo();
     let (disk_total, disk_free, disk_percent) = read_disk();
     let bot_mem = (process_rss_mb() * 100.0).round() / 100.0;
+    let bot_cpu = process_cpu_percent();
     let (guild_count, user_count) = {
         let cache = &ctx.serenity_context().cache;
         let ids: Vec<GuildId> = cache.guilds().to_vec();
@@ -663,16 +758,21 @@ pub async fn all_stats(ctx: Context<'_>) -> Result<(), Error> {
         cog_names.len()
     );
     let scale_value = cog_list_value(&scale_head, &cog_names);
-    let os = format!(
-        "{} {}",
-        std::env::consts::OS,
-        std::fs::read_to_string("/proc/sys/kernel/osrelease")
-            .map(|s| s.trim().to_string())
-            .unwrap_or_default()
+    let os = os_name_release();
+    // 経済プール（Python 版 CirculationCog.economy_store.snapshot() 相当）。
+    let pool = data.gambling.lock().unwrap().pool_snapshot();
+    let pool_value = format!(
+        "**採掘プール:** `{} AGO`\n**国庫:** `{} AGO`\n**還流累計:** `{} AGO`\n**国庫からの還流累計:** `{} AGO`\n**バンクロール支払累計:** `{} AGO`",
+        crate::logic::general::wallet::fmt_thousands(pool.pool),
+        crate::logic::general::wallet::fmt_thousands(pool.treasury),
+        crate::logic::general::wallet::fmt_thousands(pool.total_recycled),
+        crate::logic::general::wallet::fmt_thousands(pool.total_released),
+        crate::logic::general::wallet::fmt_thousands(pool.total_house_paid),
     );
     let embed = CreateEmbed::new()
         .title("システム＆Bot総合ステータス")
         .color(0x3498DB)
+        .timestamp(serenity::Timestamp::now())
         .field(
             "Bot状態",
             format!(
@@ -684,26 +784,44 @@ pub async fn all_stats(ctx: Context<'_>) -> Result<(), Error> {
         .field(
             "サーバースペック (全体)",
             format!(
-                "**OS:** `{os}`\n**CPU使用率:** `{cpu_percent:.1}%` ({cpu_count} Cores)\n**RAM:** `{mem_used:.2} GB / {mem_total:.2} GB` ({mem_percent}%)\n**Disk:** `{disk_free:.2} GB 空き / {disk_total:.2} GB` ({disk_percent}%)"
+                "**OS:** `{os}`\n**CPU使用率:** `{}%` ({cpu_count} Cores)\n**RAM:** `{} GB / {} GB` ({}%)\n**Disk:** `{} GB 空き / {} GB` ({}%)",
+                py_float(cpu_percent, 1),
+                py_float(mem_used, 2),
+                py_float(mem_total, 2),
+                py_float(mem_percent, 1),
+                py_float(disk_free, 2),
+                py_float(disk_total, 2),
+                py_float(disk_percent, 1),
             ),
             true,
         )
         .field(
             "Botプロセス (単体)",
-            format!("**メモリ使用量:** `{bot_mem:.2} MB`"),
+            format!(
+                "**メモリ使用量:** `{} MB`\n**CPU使用率:** `{}%`",
+                py_float(bot_mem, 2),
+                py_float(bot_cpu, 1),
+            ),
             true,
         )
         .field("Discord接続規模", limit_field_value(&scale_value, FIELD_VALUE_LIMIT), false)
+        .field("経済プール", pool_value, false)
         .field("最新Gitコミット", limit_field_value(&git_info(), FIELD_VALUE_LIMIT), false)
         .field(
-            "プロジェクト .rs ファイル構成",
-            limit_field_value(&rs_file_tree(), FIELD_VALUE_LIMIT),
+            "プロジェクト .py ファイル構成",
+            limit_field_value(
+                &crate::logic::support::allstats::py_file_tree(&fs_tree_entries(
+                    std::path::Path::new("."),
+                    0,
+                )),
+                FIELD_VALUE_LIMIT,
+            ),
             false,
         )
-        .footer(serenity::CreateEmbedFooter::new(format!(
-            "Requested by {}",
-            ctx.author().name
-        )));
+        .footer(
+            serenity::CreateEmbedFooter::new(format!("Requested by {}", ctx.author().name))
+                .icon_url(ctx.author().face()),
+        );
     ctx.send(poise::CreateReply::default().embed(embed)).await?;
     Ok(())
 }
@@ -972,9 +1090,32 @@ mod tests {
 
     #[test]
     fn proc_readers_do_not_panic() {
-        let _ = read_proc_stat();
         let _ = read_meminfo();
+        let _ = read_disk();
         let _ = process_rss_mb();
+        let _ = process_cpu_seconds();
+        let _ = os_name_release();
+    }
+
+    #[test]
+    fn py_float_matches_python_str() {
+        assert_eq!(py_float(42.0, 1), "42.0");
+        assert_eq!(py_float(42.3, 1), "42.3");
+        assert_eq!(py_float(3.7, 2), "3.7");
+        assert_eq!(py_float(3.75, 2), "3.75");
+        assert_eq!(py_float(0.0, 2), "0.0");
+        assert_eq!(py_float(100.0, 1), "100.0");
+    }
+
+    #[test]
+    fn cpu_percent_uses_idle_and_iowait() {
+        // user nice system idle iowait irq softirq steal guest guest_nice
+        let before = parse_cpu_times("cpu  100 0 100 800 0 0 0 0 0 0\n").unwrap();
+        let after = parse_cpu_times("cpu  200 0 200 1600 100 0 0 0 0 0\n").unwrap();
+        // total Δ=1100、idle+iowait Δ=900 → busy 200/1100 = 18.2%
+        assert_eq!(cpu_percent_between(before, after), 18.2);
+        assert_eq!(cpu_percent_between(after, after), 0.0);
+        assert!(parse_cpu_times("cpu0 1 2 3\n").is_none());
     }
 
     #[test]

@@ -14,6 +14,7 @@
 //! - `leaderboard`: 白基調リーダーボード画像（core/leaderboard_image.py）
 //! - `economy_image`: 経済系パネル/チャート画像（core/economy_image.py）
 
+pub mod analytics_image;
 pub mod bot_api;
 pub mod cv2;
 pub mod economy_image;

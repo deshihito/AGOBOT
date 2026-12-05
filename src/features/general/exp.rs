@@ -14,10 +14,9 @@
 //! - 通知先チャンネルの投稿可否は Python 版の権限チェックの代わりに
 //!   「設定チャンネルへ送信を試み、失敗したら EXP が入った場所へ送る」
 //!   ことで近似する。
-//! - レベルアップカード: ユーザー別テーマ設定（KV levelup_card_prefs）の
-//!   取得配線が Rust 側に無いため、常に default テーマで描く。2倍解像度の
-//!   スーパーサンプリング（SS=2）は行わず 1 倍で描く。見出しフォントは
-//!   ディスプレイフォント候補が無いためボード用フォントで代替する。
+//! - レベルアップカード: 2倍解像度のスーパーサンプリング（SS=2）は
+//!   行わず 1 倍で描く。見出しフォントはディスプレイフォント候補が
+//!   無いためボード用フォントで代替する。
 //! - ステータスカードの枠線は Python 版 width=3 に対し基盤の角丸矩形の
 //!   1px 枠で近似する。
 
@@ -92,7 +91,7 @@ fn load_exp_font() -> Option<TextFont> {
 /// Send フューチャから呼べないため、ここでは URL 文字列だけを
 /// キャッシュから取り出し（ガードは文の終わりで落ちる）、残りは
 /// HTTP 取得で賄う同等実装を持つ。取得は先頭25件まで、失敗は None。
-async fn fetch_exp_avatars(
+pub(crate) async fn fetch_exp_avatars(
     http: &serenity::Context,
     user_ids: &[u64],
 ) -> HashMap<u64, Option<Vec<u8>>> {
@@ -375,8 +374,57 @@ pub struct LevelupPalette {
     pub ring: (u8, u8, u8),
 }
 
+/// テーマキーの並び（Python 版 levelup_card.THEMES の定義順）。
+pub const LEVELUP_THEME_KEYS: [&str; 6] =
+    ["default", "ocean", "sakura", "forest", "sunset", "midnight"];
+
+/// テーマの表示名（Python 版 levelup_card.theme_label）。
+pub fn levelup_theme_label(theme: &str) -> &'static str {
+    match theme {
+        "ocean" => "オーシャン",
+        "sakura" => "サクラ",
+        "forest" => "フォレスト",
+        "sunset" => "サンセット",
+        "midnight" => "ミッドナイト",
+        _ => "デフォルト",
+    }
+}
+
+/// 次のテーマ（Python 版 levelup_card.next_theme: 未知の現在値は
+/// 2番目のテーマから始める）。
+pub fn next_levelup_theme(current: &str) -> &'static str {
+    match LEVELUP_THEME_KEYS.iter().position(|key| *key == current) {
+        Some(index) => LEVELUP_THEME_KEYS[(index + 1) % LEVELUP_THEME_KEYS.len()],
+        None => LEVELUP_THEME_KEYS[1],
+    }
+}
+
+/// 保存済み値からテーマキーを取り出す純関数（levelup_card.get_theme の
+/// 検証部分: dict で theme が既知キーのときだけ採用、それ以外は default）。
+pub fn levelup_theme_from_value(value: Option<&Json>) -> String {
+    if let Some(Json::Obj(fields)) = value {
+        if let Some(Json::Str(theme)) = fields
+            .iter()
+            .find(|(key, _)| key == "theme")
+            .map(|(_, value)| value)
+        {
+            if LEVELUP_THEME_KEYS.contains(&theme.as_str()) {
+                return theme.clone();
+            }
+        }
+    }
+    "default".to_string()
+}
+
+/// ユーザーのレベルアップカードテーマを KV（levelup_card_prefs）から
+/// 読む（Python 版 levelup_card.get_theme: load_local ベース）。
+pub fn levelup_user_theme(user_id: u64) -> String {
+    let store = crate::shared::kv::KvStore::new("levelup_card_prefs");
+    let map = store.load_local();
+    levelup_theme_from_value(map.get(&user_id.to_string()))
+}
+
 /// テーマ名からパレットを引く（不明な名前は default）。
-/// 現状の呼び出し側は常に "default"（KV 取得配線が無いため）。
 pub fn levelup_palette(theme: &str) -> LevelupPalette {
     let (bg, ink, mute, line, accent, ring) = match theme {
         "ocean" => (
@@ -752,7 +800,8 @@ pub async fn notify_levelup(
         );
         // レベルアップカード（Python 版 render_levelup_image）。
         // 呼び出し側が EXP を持っている場合のみ XP 進捗付きで描く。
-        // テーマは KV（levelup_card_prefs）の取得配線が無いため default 固定。
+        // テーマは KV（levelup_card_prefs）のユーザー別設定を使う
+        // （Python 版 levelup.py: theme=levelup_card.get_theme(user.id)）。
         let mut attachment_png: Option<Vec<u8>> = None;
         if let (Some(font), Some(exp)) = (load_exp_font(), user_exp) {
             let bot_id = http.http.get_current_user().await.ok().map(|u| u.id.get());
@@ -766,6 +815,7 @@ pub async fn notify_levelup(
                 Err(_) => String::new(),
             };
             let xp = levelup_xp_info(exp.chat_exp, exp.vc_exp);
+            let theme = levelup_user_theme(user_id.get());
             let png = render_levelup_card(
                 &font,
                 avatars.get(&user_id.get()).and_then(|data| data.as_deref()),
@@ -773,7 +823,7 @@ pub async fn notify_levelup(
                 &name,
                 before,
                 after,
-                "default",
+                &theme,
                 Some(xp),
             );
             if !png.is_empty() {
@@ -1569,6 +1619,31 @@ pub async fn exp_ranking(ctx: Context<'_>) -> Result<(), Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn levelup_theme_cycle_and_labels() {
+        // Python 版 levelup_card.next_theme / theme_label の順序と表示名。
+        assert_eq!(next_levelup_theme("default"), "ocean");
+        assert_eq!(next_levelup_theme("ocean"), "sakura");
+        assert_eq!(next_levelup_theme("midnight"), "default");
+        assert_eq!(next_levelup_theme("unknown"), "ocean");
+        assert_eq!(levelup_theme_label("default"), "デフォルト");
+        assert_eq!(levelup_theme_label("sunset"), "サンセット");
+        assert_eq!(levelup_theme_label("unknown"), "デフォルト");
+    }
+
+    #[test]
+    fn levelup_theme_from_value_validates() {
+        let obj =
+            |theme: &str| Json::Obj(vec![("theme".to_string(), Json::Str(theme.to_string()))]);
+        assert_eq!(levelup_theme_from_value(Some(&obj("sakura"))), "sakura");
+        assert_eq!(levelup_theme_from_value(Some(&obj("bogus"))), "default");
+        assert_eq!(
+            levelup_theme_from_value(Some(&Json::Str("ocean".into()))),
+            "default"
+        );
+        assert_eq!(levelup_theme_from_value(None), "default");
+    }
 
     fn feature() -> (ExpFeature, PathBuf) {
         let path =

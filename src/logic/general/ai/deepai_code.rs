@@ -116,13 +116,29 @@ pub fn is_free(theos_per_request: Option<&Json>) -> bool {
 
 /// 正規化済みの目録エントリ。
 /// 原本は目録 dict の全フィールドを保持するが、ここでは後段の判定に使う
-/// フィールドだけを型に残す。
+/// フィールドだけを型に残す。max_tokens / context_window は Luna の
+/// 出力予算（_deepai_budget_from_catalog）が使うため保持する。
 #[derive(Debug, Clone, PartialEq)]
 pub struct ModelEntry {
     pub id: String,
     pub name: String,
     pub supports_images: bool,
     pub free: bool,
+    /// 目録の maxTokens（出力上限）。数値として読めなければ None。
+    pub max_tokens: Option<i64>,
+    /// 目録の contextWindow（文脈窓）。数値として読めなければ None。
+    pub context_window: Option<i64>,
+}
+
+/// 目録の数値フィールドを読む（Python 版 `int(entry.get(...) or 0)` の
+/// 失敗時フォールバック込み: 読めなければ None）。
+fn catalog_int(item: &Json, key: &str) -> Option<i64> {
+    match item.get(key) {
+        Some(Json::Int(n)) => Some(*n),
+        Some(Json::Num(n)) => Some(*n as i64),
+        Some(Json::Str(s)) => s.trim().parse::<i64>().ok(),
+        _ => None,
+    }
 }
 
 /// 目録を正規化する。Responses 専用モデルと free でないモデルは除外する。
@@ -167,6 +183,8 @@ pub fn parse_models(payload: &Json) -> Vec<ModelEntry> {
             model_id.clone()
         };
         models.push(ModelEntry {
+            max_tokens: catalog_int(item, "maxTokens"),
+            context_window: catalog_int(item, "contextWindow"),
             id: model_id,
             name,
             supports_images,
@@ -175,6 +193,65 @@ pub fn parse_models(payload: &Json) -> Vec<ModelEntry> {
     }
     models.sort_by_key(|m| m.id.to_lowercase());
     models
+}
+
+/// Luna の DeepAI 出力予算の下限（luna_ai.DEEPAI_MIN_COMPLETION_TOKENS）。
+pub const LUNA_MIN_COMPLETION_TOKENS: i64 = 6000;
+/// 文脈窓から差し引くマージン（luna_ai.DEEPAI_CONTEXT_MARGIN_TOKENS）。
+pub const LUNA_CONTEXT_MARGIN_TOKENS: i64 = 1024;
+
+/// 出力予算を決める（luna_ai._deepai_budget_from_catalog の純関数移植）。
+///
+/// - 基本は目録の maxTokens（モデルの出力上限）をそのまま使う。推論
+///   トークンも上限に含まれるため、呼び出し側の小さな予算では推論が
+///   本文を食い潰して空返信になる。
+/// - 入力＋出力が文脈窓を超える場合は、窓から入力推定とマージンを
+///   引いた分まで出力をリサイズする。入力推定は1文字=1トークン。
+/// - 目録に上限情報が無い場合は下限方式（max(max_tokens, 6000））。
+pub fn deepai_budget_from_catalog(
+    entry: Option<&ModelEntry>,
+    messages: &[Json],
+    max_tokens: i64,
+) -> i64 {
+    let fallback = max_tokens.max(LUNA_MIN_COMPLETION_TOKENS);
+    let Some(entry) = entry else {
+        return fallback;
+    };
+    let cap = entry.max_tokens.unwrap_or(0);
+    let window = entry.context_window.unwrap_or(0);
+    if cap <= 0 && window <= 0 {
+        return fallback;
+    }
+    let mut budget = if cap > 0 { cap } else { window };
+    if window > 0 {
+        let input_estimate: i64 = messages
+            .iter()
+            .map(|message| content_chars(message.get("content")))
+            .sum();
+        budget = budget.min(window - input_estimate - LUNA_CONTEXT_MARGIN_TOKENS);
+    }
+    if budget <= 0 {
+        return fallback;
+    }
+    budget
+}
+
+/// メッセージ本文の文字数（Python 版 `len(str(m.get("content", "")))`
+/// の本文近似: 文字列はそのまま、パート列は text の合計、その他は
+/// py_str 化した長さ）。
+fn content_chars(content: Option<&Json>) -> i64 {
+    match content {
+        Some(Json::Str(text)) => text.chars().count() as i64,
+        Some(Json::Arr(parts)) => parts
+            .iter()
+            .map(|part| match part.get("text") {
+                Some(Json::Str(text)) => text.chars().count() as i64,
+                _ => 0,
+            })
+            .sum(),
+        Some(other) => py_str(other).chars().count() as i64,
+        None => 0,
+    }
 }
 
 /// 先頭が system/developer でない場合だけ最小の system を補う。
@@ -397,19 +474,25 @@ mod tests {
                     id: "a-model".into(),
                     name: "a-model".into(),
                     supports_images: false,
-                    free: true
+                    free: true,
+                    max_tokens: None,
+                    context_window: None
                 },
                 ModelEntry {
                     id: "b-model".into(),
                     name: "B".into(),
                     supports_images: true,
-                    free: true
+                    free: true,
+                    max_tokens: None,
+                    context_window: None
                 },
                 ModelEntry {
                     id: "d-model".into(),
                     name: "d-model".into(),
                     supports_images: false,
-                    free: true
+                    free: true,
+                    max_tokens: None,
+                    context_window: None
                 },
             ]
         );
@@ -419,6 +502,56 @@ mod tests {
         let keyed = parse_json_str(r#"{"models": [{"id": "y", "theosPerRequest": 0}]}"#).unwrap();
         assert_eq!(parse_models(&keyed)[0].id, "y");
         assert_eq!(parse_models(&Json::Int(42)), Vec::new());
+        // maxTokens / contextWindow は予算計算用に保持する。
+        let capped = parse_json_str(
+            r#"[{"id": "z", "theosPerRequest": 0, "maxTokens": 8192, "contextWindow": "200000"}]"#,
+        )
+        .unwrap();
+        let entry = &parse_models(&capped)[0];
+        assert_eq!(entry.max_tokens, Some(8192));
+        assert_eq!(entry.context_window, Some(200000));
+    }
+
+    #[test]
+    fn deepai_budget_matches_python_rules() {
+        let entry = |max_tokens: Option<i64>, context_window: Option<i64>| ModelEntry {
+            id: "m".into(),
+            name: "m".into(),
+            supports_images: false,
+            free: true,
+            max_tokens,
+            context_window,
+        };
+        let messages = vec![super::super::obj(vec![(
+            "content",
+            Json::Str("x".repeat(1000)),
+        )])];
+        // 目録なし・上限情報なしは下限方式。
+        assert_eq!(deepai_budget_from_catalog(None, &messages, 800), 6000);
+        assert_eq!(
+            deepai_budget_from_catalog(Some(&entry(None, None)), &messages, 800),
+            6000
+        );
+        // 基本は目録の maxTokens。窓が十分大きければそのまま。
+        assert_eq!(
+            deepai_budget_from_catalog(Some(&entry(Some(8192), Some(200_000))), &messages, 800),
+            8192
+        );
+        // 窓を超える分はリサイズ: 3000 - 1000 - 1024 = 976。
+        assert_eq!(
+            deepai_budget_from_catalog(Some(&entry(Some(8192), Some(3000))), &messages, 800),
+            976
+        );
+        // リサイズで 0 以下なら下限方式。
+        assert_eq!(
+            deepai_budget_from_catalog(Some(&entry(Some(8192), Some(1500))), &messages, 800),
+            6000
+        );
+        // maxTokens が無ければ窓そのものが予算。
+        assert_eq!(
+            deepai_budget_from_catalog(Some(&entry(None, Some(50_000))), &messages, 800),
+            50_000 - 1000 - 1024
+        );
     }
 
     #[test]

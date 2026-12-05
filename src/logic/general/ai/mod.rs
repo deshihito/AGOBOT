@@ -499,6 +499,16 @@ pub fn b64_urlsafe_decode(text: &str) -> Option<Vec<u8>> {
     decode_with(text, B64_URLSAFE_ALPHABET)
 }
 
+/// 標準 base64 デコード（`base64.b64decode`。validate=False 相当で
+/// アルファベット外の文字（改行など）は読み飛ばす。失敗は None）。
+pub fn b64_decode(text: &str) -> Option<Vec<u8>> {
+    let filtered: String = text
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || *c == '+' || *c == '/' || *c == '=')
+        .collect();
+    decode_with(&filtered, B64_ALPHABET)
+}
+
 fn encode_with(data: &[u8], alphabet: &[u8; 64]) -> String {
     let mut out = String::new();
     for chunk in data.chunks(3) {
@@ -637,5 +647,11 @@ mod tests {
         assert_eq!(quote_plus("a b&c"), "a+b%26c");
         assert_eq!(percent_decode("a%20b+c", true), "a b c");
         assert_eq!(percent_decode("a%20b+c", false), "a b+c");
+        // 標準デコードは改行を読み飛ばす（b64decode の validate=False）。
+        assert_eq!(
+            b64_decode("aHR0\ncHM6 Ly9leGFtcGxl").as_deref(),
+            Some(b"https://example".as_slice())
+        );
+        assert_eq!(b64_decode("a"), None);
     }
 }

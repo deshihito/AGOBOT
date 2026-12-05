@@ -78,6 +78,7 @@ dependencies = [
  "image",
  "imageproc",
  "indexmap",
+ "libc",
  "pdf-extract",
  "poise",
  "quick-xml",

@@ -161,6 +161,14 @@ impl AiClients {
         self.transport.request(req).await
     }
 
+    /// transport のストリーミング受信への素通し（Luna の SSE 生成用）。
+    pub async fn transport_request_stream(
+        &self,
+        req: HttpRequest,
+    ) -> Result<crate::shared::http::StreamResponse, crate::shared::http::HttpError> {
+        self.transport.request_stream(req).await
+    }
+
     /// APINEX の無料モデル目録（元: ai._fetch_apinex_models、バッチ BI）。
     /// キーが無ければ空。失敗時も空（Python 版と同じく握りつぶす）。
     pub async fn fetch_apinex_models(&self) -> Vec<Json> {

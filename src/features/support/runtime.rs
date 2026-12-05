@@ -10,7 +10,7 @@ use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ChannelId, CreateEmbed, CreateMessage, CreateWebhook, ExecuteWebhook, GuildId, Message,
+    ChannelId, CreateAttachment, CreateMessage, CreateWebhook, ExecuteWebhook, GuildId, Message,
     Reaction, UserId, VoiceState,
 };
 
@@ -504,6 +504,13 @@ async fn record_analytics_message(_ctx: &serenity::Context, data: &Data, msg: &M
         let hour = super::ops_state::jst_hour(now_unix() as f64);
         let mut store_inner = data.support_ops.analytics.lock().unwrap();
         let entry = store_inner.guild_entry(gid);
+        if entry.get("started_at").is_none() {
+            super::ops_state::set_obj_field(
+                entry,
+                "started_at",
+                CommonJson::Str(earthquake::isoformat_jst(now_unix())),
+            );
+        }
         record_day(entry, &date, |day| {
             bump(day, "messages");
             bump_user(day, "users", msg.author.id.get());
@@ -1480,7 +1487,9 @@ fn daily_status_json(
 }
 
 /// 地震情報のポーリング（元: earthquake.py、30秒ごと）。
-/// 地図画像は送らない（テキスト代替。既知の差分）。
+/// 投稿は Components V2（EarthquakePostView）で、震度バッジ画像を
+/// 添付する。地図画像は原本 v1 でも常に None（安定参照できる公式
+/// 静的画像 URL が無いため未実装が仕様）で、差分ではない。
 fn spawn_earthquake(
     ctx: serenity::Context,
     ops: Arc<SupportOpsState>,
@@ -1537,7 +1546,9 @@ async fn poll_earthquake(
     }
     let sections = settings.all_raw_sections("earthquake");
     for post in &posts {
-        let embed = earthquake_embed(post);
+        // バッジは投稿ごとに1回だけ描く（Python 版は to_thread で描画）。
+        let badge = earthquake_badge_png(post.max_scale);
+        let data = earthquake_post_data(post, badge.is_some());
         for (_gid_text, section) in &sections {
             let enabled = matches!(section.get("enabled"), Some(CommonJson::Bool(true)));
             let channel_id = match section.get("channel_id") {
@@ -1551,58 +1562,112 @@ async fn poll_earthquake(
             if !enabled || channel_id <= 0 {
                 continue;
             }
-            let max_scale = post
-                .points
-                .iter()
-                .map(|point| point.scale)
-                .max()
-                .unwrap_or(0);
-            if max_scale < min_scale {
+            // 最小震度の判定は event.max_scale（Python 版 _deliver）。
+            if post.max_scale < min_scale {
                 continue;
             }
-            let builder = CreateMessage::new().embed(embed.clone());
-            let _ = ChannelId::new(channel_id as u64)
-                .send_message(&ctx.http, builder)
-                .await;
+            let channel = ChannelId::new(channel_id as u64);
+            let _ = match &badge {
+                Some(png) => {
+                    let files = vec![CreateAttachment::bytes(png.clone(), "earthquake_badge.png")];
+                    crate::shared::cv2::send_message_with_files(&ctx.http, channel, &data, files)
+                        .await
+                }
+                None => crate::shared::cv2::send_message(&ctx.http, channel, &data).await,
+            };
         }
     }
 }
 
-fn earthquake_embed(event: &earthquake::QuakeEvent) -> CreateEmbed {
-    let groups = earthquake::group_points(&event.points, 8);
-    let mut lines: Vec<String> = Vec::new();
-    for (scale, names, _count) in &groups {
-        lines.push(format!(
-            "**{}**: {}",
-            earthquake::scale_label(*scale),
-            names.join("、")
-        ));
+/// 震度バッジ PNG（badge.render_badge_png: 480×480 を震度色で塗り、
+/// 「最大震度」56pt と震度ラベル 250/190pt を中央に描く）。
+/// フォントが読めない場合は None（バッジなしで投稿する）。
+fn earthquake_badge_png(max_scale: i64) -> Option<Vec<u8>> {
+    let font = crate::features::game::board::load_board_font()?;
+    let color = earthquake::scale_color(max_scale);
+    let mut img = crate::shared::image::new_canvas(480, 480, color);
+    let dark = earthquake::scale_dark_text(max_scale);
+    let ink = if dark { (27, 31, 42) } else { (255, 255, 255) };
+    let sub_ink = if dark { (90, 96, 110) } else { (235, 238, 245) };
+    draw_badge_text(&mut img, &font, 240, 84, "最大震度", 56.0, sub_ink);
+    let label = earthquake::scale_label(max_scale);
+    let label_size = if label.chars().count() <= 1 {
+        250.0
+    } else {
+        190.0
+    };
+    draw_badge_text(&mut img, &font, 240, 168, label, label_size, ink);
+    Some(crate::shared::image::to_png_bytes(&img))
+}
+
+/// 横中央そろえでテキストを描く（badge._centered 相当）。
+fn draw_badge_text(
+    img: &mut image::RgbaImage,
+    font: &crate::shared::image::TextFont,
+    cx: i32,
+    y: i32,
+    text: &str,
+    size: f32,
+    color: (u8, u8, u8),
+) {
+    let width = font.text_width(text, size);
+    let x = cx - (width / 2.0).round() as i32;
+    crate::shared::image::draw_text(
+        img,
+        x,
+        y,
+        text,
+        font,
+        size,
+        crate::shared::image::rgba(color),
+    );
+}
+
+/// 地震情報の投稿ペイロード（render.EarthquakePostView）。
+/// Container（accent=震度色）の中に、本文 TextDisplay、バッジの
+/// MediaGallery、地域 TextDisplay、Separator、出典、JMA リンク
+/// ボタンの順で並べる。
+fn earthquake_post_data(event: &earthquake::QuakeEvent, badge: bool) -> serde_json::Value {
+    let (r, g, b) = earthquake::scale_color(event.max_scale);
+    let accent = ((r as u32) << 16) | ((g as u32) << 8) | b as u32;
+    let mut children: Vec<serde_json::Value> = Vec::new();
+    children.push(serde_json::json!({
+        "type": 10,
+        "content": earthquake::post_lines(event).join("\n"),
+    }));
+    if badge {
+        children.push(serde_json::json!({
+            "type": 12,
+            "items": [{ "media": { "url": "attachment://earthquake_badge.png" } }],
+        }));
     }
-    let max_scale = event.points.iter().map(|p| p.scale).max().unwrap_or(0);
-    let mut description = String::new();
-    if let Some(occurred) = event.occurred_at {
-        description.push_str(&format!(
-            "発生時刻: {}",
-            earthquake::isoformat_jst(occurred)
-        ));
+    let areas = earthquake::areas_text(event);
+    if !areas.is_empty() {
+        children.push(serde_json::json!({ "type": 10, "content": areas }));
     }
-    if !event.hypocenter_name.is_empty() {
-        description.push_str(&format!("\n震源: {}", event.hypocenter_name));
-    }
-    description.push_str(&format!(
-        "\nマグニチュード: {}\n深さ: {}\n最大震度: {}",
-        earthquake::format_magnitude(event.magnitude),
-        earthquake::format_depth(event.depth_km),
-        earthquake::scale_label(max_scale),
-    ));
-    if !lines.is_empty() {
-        description.push_str("\n\n");
-        description.push_str(&lines.join("\n"));
-    }
-    CreateEmbed::new()
-        .title("地震情報")
-        .description(description)
-        .color(earthquake::scale_color(max_scale))
+    children.push(serde_json::json!({ "type": 14, "divider": true, "spacing": 1 }));
+    children.push(serde_json::json!({
+        "type": 10,
+        "content": "-# 出典: 気象庁の発表（P2P地震情報を経由して取得）",
+    }));
+    children.push(serde_json::json!({
+        "type": 1,
+        "components": [{
+            "type": 2,
+            "style": 5,
+            "label": "気象庁の地震情報ページ",
+            "url": earthquake::JMA_QUAKE_URL,
+        }],
+    }));
+    serde_json::json!({
+        "flags": crate::shared::cv2::IS_COMPONENTS_V2,
+        "components": [{
+            "type": 17,
+            "accent_color": accent,
+            "components": children,
+        }],
+        "allowed_mentions": { "parse": [] },
+    })
 }
 
 /// Discord Quest のポーリング（元: quest.py、900秒ごと）。

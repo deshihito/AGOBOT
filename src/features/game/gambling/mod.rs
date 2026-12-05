@@ -443,6 +443,14 @@ impl GamblingFeature {
     }
 
     // ------------------------------------------------------------ 状態参照
+    /// 経済プールの現在高スナップショット（all_stats の経済プール表示用。
+    /// Python 版 CirculationCog.economy_store.snapshot() 相当）。
+    pub fn pool_snapshot(
+        &self,
+    ) -> crate::logic::general::circulation::economy_pool::EconomyPoolState {
+        self.pool.snapshot()
+    }
+
     /// 進行中セッション（表示用）。
     pub fn session(&self, user_id: u64) -> Option<core::Session> {
         self.store.session(&user_id.to_string())

@@ -576,6 +576,74 @@ pub fn group_points(points: &[QuakePoint], max_names: usize) -> Vec<(i64, Vec<St
     groups
 }
 
+/// 発生時刻の表示（render._occurred_text）。時刻が無ければ event.key。
+pub fn occurred_text(event: &QuakeEvent) -> String {
+    let Some(epoch) = event.occurred_at else {
+        return event.key.clone();
+    };
+    let iso = isoformat_jst(epoch);
+    let field = |range: std::ops::Range<usize>| {
+        iso.get(range)
+            .and_then(|part| part.parse::<i64>().ok())
+            .unwrap_or(0)
+    };
+    format!(
+        "{}月{}日 {}時{:02}分ごろ",
+        field(5..7),
+        field(8..10),
+        field(11..13),
+        field(14..16)
+    )
+}
+
+/// 投稿の本文ブロック（render.post_lines）。
+pub fn post_lines(event: &QuakeEvent) -> Vec<String> {
+    let mut lines = vec![
+        "## 地震情報".to_string(),
+        format!(
+            "最大震度 **{}** の地震がありました。",
+            scale_label(event.max_scale)
+        ),
+        format!("発生時刻: {}", occurred_text(event)),
+    ];
+    if !event.hypocenter_name.is_empty() {
+        lines.push(format!("震源: {}", event.hypocenter_name));
+    }
+    lines.push(format!(
+        "規模: {} ／ 深さ: {}",
+        format_magnitude(event.magnitude),
+        format_depth(event.depth_km)
+    ));
+    let tsunami = tsunami_text(&event.domestic_tsunami);
+    if !tsunami.is_empty() {
+        lines.push(tsunami.to_string());
+    }
+    lines
+}
+
+/// 震度別の観測地域ブロック（render.areas_text）。2000字で切り詰める。
+pub fn areas_text(event: &QuakeEvent) -> String {
+    let groups = group_points(&event.points, 10);
+    if groups.is_empty() {
+        return String::new();
+    }
+    let mut parts: Vec<String> = Vec::new();
+    for (scale, names, total) in &groups {
+        let mut text = format!("**震度{}** {}", scale_label(*scale), names.join("、"));
+        let rest = total - names.len();
+        if rest > 0 {
+            text.push_str(&format!(" ほか{rest}件"));
+        }
+        parts.push(text);
+    }
+    let text = parts.join("\n");
+    if text.chars().count() > 2000 {
+        let truncated: String = text.chars().take(1999).collect();
+        return format!("{truncated}…");
+    }
+    text
+}
+
 pub fn format_magnitude(magnitude: Option<f64>) -> String {
     match magnitude {
         None => "―".to_string(),
@@ -775,6 +843,25 @@ mod tests {
         // 対象外レコード
         assert!(parse_report(&obj(vec![("code", Json::Num(551.0))])).is_none());
         assert_eq!(parse_history(&Json::Null), Vec::<QuakeEvent>::new());
+    }
+
+    #[test]
+    fn post_lines_and_areas_oracle() {
+        let events = parse_history(&sample_payload());
+        let e = &events[1];
+        // render.post_lines: 見出し・最大震度・発生時刻・震源・規模/深さ。
+        let lines = post_lines(e);
+        assert_eq!(lines[0], "## 地震情報");
+        assert_eq!(lines[1], "最大震度 **5弱** の地震がありました。");
+        assert_eq!(lines[2], "発生時刻: 11月10日 6時16分ごろ");
+        assert!(lines.iter().any(|line| line == "規模: M5.2 ／ 深さ: 50km"));
+        // render.areas_text: 震度グループごとに「、」連結＋ほかN件。
+        let areas = areas_text(e);
+        assert!(areas.starts_with("**震度5弱**"), "areas: {areas}");
+        // 発生時刻が無い場合は key をそのまま出す。
+        let mut no_time = e.clone();
+        no_time.occurred_at = None;
+        assert_eq!(occurred_text(&no_time), no_time.key);
     }
 
     #[test]

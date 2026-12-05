@@ -1064,6 +1064,146 @@ pub fn integration_model_name(
     model_name(provider, model_override)
 }
 
+// ---------------------------------------------------------------------
+// SSE ストリーミング（Python 版 _sse_deltas / _sarashina_key_order /
+// _sarashina_payload の純粋部分）
+// ---------------------------------------------------------------------
+
+/// 思考モデル（reasoning_effort を送ってよいモデル）。
+pub const SARASHINA_THINKING_MODELS: [&str; 1] = ["sarashina3.2-mini-thinking"];
+/// 思考モデルの出力予算の下限。
+pub const SARASHINA_MIN_COMPLETION_TOKENS: i64 = 4000;
+/// 思考レベル（速度優先で low 固定）。
+pub const SARASHINA_REASONING_EFFORT: &str = "low";
+
+/// Sarashina ペイロードの (max_completion_tokens, reasoning_effort)。
+/// 思考モデルは思考トークンも上限に含まれるため予算を下限まで広げ、
+/// reasoning_effort="low" を付ける（非思考モデルに送ると 400）。
+pub fn sarashina_completion(model: &str, max_tokens: i64) -> (i64, Option<&'static str>) {
+    if SARASHINA_THINKING_MODELS.contains(&model) {
+        (
+            max_tokens.max(SARASHINA_MIN_COMPLETION_TOKENS),
+            Some(SARASHINA_REASONING_EFFORT),
+        )
+    } else {
+        (max_tokens, None)
+    }
+}
+
+/// キーの試行順（0 始まりインデックス列）。呼び出しごとに開始位置を
+/// 1つずらすローテーションの純粋部分（カーソルは呼び出し側が保持）。
+pub fn sarashina_key_order(count: usize, start: usize) -> Vec<usize> {
+    if count == 0 {
+        return Vec::new();
+    }
+    let start = start % count;
+    (0..count).map(|i| (start + i) % count).collect()
+}
+
+enum SseLine {
+    Delta(String),
+    Done,
+    Skip,
+}
+
+fn sse_line(line: &[u8]) -> SseLine {
+    let text = String::from_utf8_lossy(line);
+    let line = text.trim();
+    let Some(rest) = line.strip_prefix("data:") else {
+        return SseLine::Skip;
+    };
+    let data = rest.trim();
+    if data == "[DONE]" {
+        return SseLine::Done;
+    }
+    let Ok(event) = serde_json::from_str::<serde_json::Value>(data) else {
+        return SseLine::Skip;
+    };
+    let Some(choices) = event.get("choices").and_then(|c| c.as_array()) else {
+        return SseLine::Skip;
+    };
+    let Some(first) = choices.first() else {
+        return SseLine::Skip;
+    };
+    if !first.is_object() {
+        return SseLine::Skip;
+    }
+    let Some(content) = first.get("delta").and_then(|delta| delta.get("content")) else {
+        return SseLine::Skip;
+    };
+    match content {
+        serde_json::Value::String(text) if !text.is_empty() => SseLine::Delta(text.clone()),
+        serde_json::Value::Array(parts) => {
+            let joined: String = parts
+                .iter()
+                .filter_map(|part| part.get("text").and_then(|t| t.as_str()))
+                .collect();
+            if joined.is_empty() {
+                SseLine::Skip
+            } else {
+                SseLine::Delta(joined)
+            }
+        }
+        _ => SseLine::Skip,
+    }
+}
+
+/// OpenAI 互換 SSE の増分パーサ（Python 版 `_sse_deltas`）。
+/// バイト片を投入すると、完成した data: 行からの本文デルタを返す。
+/// [DONE] で打ち切り、壊れた JSON 行は捨てる。delta.content が
+/// list 形式の場合は text を連結し、reasoning 系デルタは混ぜない。
+#[derive(Debug, Default)]
+pub struct SseDeltaParser {
+    buffer: Vec<u8>,
+    done: bool,
+}
+
+impl SseDeltaParser {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn is_done(&self) -> bool {
+        self.done
+    }
+
+    pub fn feed(&mut self, bytes: &[u8]) -> Vec<String> {
+        if self.done {
+            return Vec::new();
+        }
+        self.buffer.extend_from_slice(bytes);
+        let mut deltas = Vec::new();
+        while let Some(pos) = self.buffer.iter().position(|b| *b == b'\n') {
+            let line: Vec<u8> = self.buffer.drain(..=pos).collect();
+            match sse_line(&line) {
+                SseLine::Delta(delta) => deltas.push(delta),
+                SseLine::Done => {
+                    self.done = true;
+                    break;
+                }
+                SseLine::Skip => {}
+            }
+        }
+        deltas
+    }
+
+    /// 末尾の改行なし最終行を処理する（ストリーム終了時）。
+    pub fn finish(&mut self) -> Vec<String> {
+        if self.done || self.buffer.is_empty() {
+            return Vec::new();
+        }
+        let line = std::mem::take(&mut self.buffer);
+        match sse_line(&line) {
+            SseLine::Delta(delta) => vec![delta],
+            SseLine::Done => {
+                self.done = true;
+                Vec::new()
+            }
+            SseLine::Skip => Vec::new(),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::obj;
@@ -1490,6 +1630,55 @@ link_blocks(&links),
         assert_eq!(prompt, format!("人格文\n{}", CONTEXT_GUARD));
         let prompt = build_system_prompt("人格文", true, "HINT");
         assert_eq!(prompt, format!("人格文\n{}\nHINT", CONTEXT_GUARD));
+    }
+
+    #[test]
+    fn sse_parser_extracts_deltas() {
+        let mut parser = SseDeltaParser::new();
+        // 行の途中で割れても、完成した行からだけデルタを出す。
+        let mut deltas = parser.feed("data: {\"choices\": [{\"delta\": {\"content\": \"こん\"}}]}\ndata: {\"choices\": [{\"delta\": {\"content\": \"にち".as_bytes());
+        assert_eq!(deltas, vec!["こん".to_string()]);
+        deltas = parser.feed("は\"}}]}\n".as_bytes());
+        assert_eq!(deltas, vec!["にちは".to_string()]);
+        // reasoning 系デルタは混ぜない・壊れた JSON は捨てる・空デルタは捨てる。
+        deltas = parser.feed(
+            "data: {\"choices\": [{\"delta\": {\"reasoning_content\": \"思考\"}}]}\ndata: broken\ndata: {\"choices\": [{\"delta\": {\"content\": \"\"}}]}\n"
+                .as_bytes(),
+        );
+        assert!(deltas.is_empty());
+        // list 形式の content は text を連結する。
+        deltas = parser.feed(
+            b"data: {\"choices\": [{\"delta\": {\"content\": [{\"text\": \"a\"}, {\"text\": \"b\"}, {\"type\": \"x\"}]}}]}\n",
+        );
+        assert_eq!(deltas, vec!["ab".to_string()]);
+        // [DONE] で打ち切り、以後は無視する。
+        deltas = parser
+            .feed(b"data: [DONE]\ndata: {\"choices\": [{\"delta\": {\"content\": \"x\"}}]}\n");
+        assert!(deltas.is_empty());
+        assert!(parser.is_done());
+        // 改行なしの最終行は finish で処理する。
+        let mut parser = SseDeltaParser::new();
+        assert!(parser
+            .feed(b"data: {\"choices\": [{\"delta\": {\"content\": \"end\"}}]}")
+            .is_empty());
+        assert_eq!(parser.finish(), vec!["end".to_string()]);
+    }
+
+    #[test]
+    fn sarashina_completion_and_key_order() {
+        assert_eq!(
+            sarashina_completion("sarashina3.2-mini-thinking", 800),
+            (4000, Some("low"))
+        );
+        assert_eq!(
+            sarashina_completion("sarashina3.2-mini-thinking", 9000),
+            (9000, Some("low"))
+        );
+        assert_eq!(sarashina_completion("sarashina3-nano", 800), (800, None));
+        assert_eq!(sarashina_key_order(3, 0), vec![0, 1, 2]);
+        assert_eq!(sarashina_key_order(3, 1), vec![1, 2, 0]);
+        assert_eq!(sarashina_key_order(3, 4), vec![1, 2, 0]);
+        assert!(sarashina_key_order(0, 0).is_empty());
     }
 
     #[test]
