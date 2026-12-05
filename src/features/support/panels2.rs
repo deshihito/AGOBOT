@@ -19,8 +19,8 @@
 //!   （フォントが無い環境ではテキスト表へフォールバック）。
 //! - earthquake は震度バッジ画像＋ Components V2 で投稿する
 //!   （地図画像は Python 版でも未実装のため差分なし）。
-//! - quest / sns の通知メッセージは Components V2 ではなく
-//!   Embed＋リンクボタンで送る（runtime 側）。
+//! - quest / sns の通知メッセージは Python 版と同じく
+//!   Components V2（Container＋TextDisplay＋MediaGallery）で送る。
 
 use poise::serenity_prelude as serenity;
 use serenity::{
@@ -5163,46 +5163,90 @@ pub fn save_quest_settings_store(
     );
 }
 
-/// Quest 通知メッセージ（Embed＋リンクボタン）を組み立てる。
-/// 元: QuestNotifyMessage（Components V2 を Embed で代替）。
+fn notify_text(content: impl Into<String>) -> serde_json::Value {
+    serde_json::json!({ "type": 10, "content": content.into() })
+}
+
+fn notify_gallery(urls: &[&str]) -> serde_json::Value {
+    let items: Vec<serde_json::Value> = urls
+        .iter()
+        .map(|url| serde_json::json!({ "media": { "url": url } }))
+        .collect();
+    serde_json::json!({ "type": 12, "items": items })
+}
+
+fn notify_link_row(label: &str, url: &str) -> serde_json::Value {
+    serde_json::json!({
+        "type": 1,
+        "components": [{
+            "type": 2,
+            "style": 5,
+            "label": label,
+            "url": url,
+        }],
+    })
+}
+
+fn notify_data(children: Vec<serde_json::Value>, accent_color: u32) -> serde_json::Value {
+    serde_json::json!({
+        "flags": crate::shared::cv2::IS_COMPONENTS_V2,
+        "components": [{
+            "type": 17,
+            "accent_color": accent_color,
+            "components": children,
+        }],
+    })
+}
+
+fn notify_role_child(role_id: Option<i64>, children: &mut Vec<serde_json::Value>) {
+    if let Some(role_id) = role_id {
+        children.push(notify_text(format!("<@&{role_id}>")));
+    }
+}
+
+/// Quest 通知メッセージ（Components V2）を組み立てる。
+/// 元: QuestNotifyMessage。
 pub fn quest_notification(
     item: &crate::logic::support::quest::QuestItem,
     role_id: Option<i64>,
-) -> CreateMessage {
-    let title = if item.title.is_empty() {
+) -> serde_json::Value {
+    let mut children = Vec::new();
+    notify_role_child(role_id, &mut children);
+    children.push(notify_text("### 🎯 新しい Discord Quest"));
+
+    let escaped_title = crate::logic::support::common::escape_markdown(&item.title);
+    let title = crate::logic::support::server_assist::truncate_chars(&escaped_title, 200);
+    let title = if title.is_empty() {
         "(タイトルなし)".to_string()
     } else {
-        crate::logic::support::server_assist::truncate_chars(&item.title, 200)
+        title
     };
     let mut lines = vec![format!("**{title}**")];
     if !item.game.is_empty() {
-        lines.push(format!("ゲーム: {}", item.game));
+        lines.push(format!(
+            "ゲーム: {}",
+            crate::logic::support::common::escape_markdown(&item.game)
+        ));
     }
     if !item.reward.is_empty() {
-        lines.push(format!("報酬: {}", item.reward));
+        lines.push(format!(
+            "報酬: {}",
+            crate::logic::support::common::escape_markdown(&item.reward)
+        ));
     }
-    if let Some(ends) = &item.ends_at {
-        if let Some(epoch) = crate::logic::support::sns::sns_epoch(Some(ends)) {
-            lines.push(format!("期限: <t:{epoch}:f>（<t:{epoch}:R>）"));
-        }
+    if let Some(epoch) = crate::logic::support::sns::sns_epoch(item.ends_at.as_deref()) {
+        lines.push(format!("期限: <t:{epoch}:f>（<t:{epoch}:R>）"));
     }
-    let mut embed = CreateEmbed::new()
-        .title("🎯 新しい Discord Quest")
-        .description(lines.join("\n"))
-        .color(0x5865F2);
+    children.push(notify_text(lines.join("\n")));
+
     if let Some(image) = &item.image {
-        embed = embed.image(image.clone());
-    }
-    let mut message = CreateMessage::new().embed(embed);
-    if let Some(role_id) = role_id {
-        message = message.content(format!("<@&{role_id}>"));
+        children.push(notify_gallery(&[image.as_str()]));
     }
     if !item.url.is_empty() {
-        message = message.components(vec![CreateActionRow::Buttons(vec![
-            CreateButton::new_link(item.url.clone()).label("詳細を開く"),
-        ])]);
+        children.push(serde_json::json!({ "type": 14, "divider": true, "spacing": 1 }));
+        children.push(notify_link_row("詳細を開く", &item.url));
     }
-    message
+    notify_data(children, 0x5865F2)
 }
 
 /// Quest 通知を送信先へ送る（手動・ポーリング共用）。
@@ -5217,12 +5261,13 @@ pub async fn send_quest_item(
     if item.title.is_empty() {
         return Err("Quest名を入力してください。".to_string());
     }
-    ChannelId::new(channel_id as u64)
-        .send_message(ctx, quest_notification(item, settings.role_id))
-        .await
-        .map_err(|_| {
-            "通知メッセージの送信に失敗しました。Botの権限を確認してください。".to_string()
-        })?;
+    crate::shared::cv2::send_message(
+        &ctx.http,
+        ChannelId::new(channel_id as u64),
+        &quest_notification(item, settings.role_id),
+    )
+    .await
+    .map_err(|_| "通知メッセージの送信に失敗しました。Botの権限を確認してください。".to_string())?;
     Ok(())
 }
 
@@ -5488,46 +5533,70 @@ pub fn save_sns_settings_store(
     );
 }
 
-/// SNS 通知メッセージ（Embed＋リンクボタン）を組み立てる。
+/// SNS 通知メッセージ（Components V2）を組み立てる。
+/// 元: SnsNotifyMessage。
 pub fn sns_notification(
     sub: &crate::logic::support::sns::SnsSub,
     item: &crate::logic::support::sns::SnsItem,
     role_id: Option<i64>,
-) -> CreateMessage {
+) -> serde_json::Value {
     let meta = crate::logic::support::sns::platform_meta(&sub.platform);
-    let (label, emoji, color, open_label) = match &meta {
-        Some(meta) => (meta.label, meta.emoji, meta.color, meta.open),
-        None => (sub.platform.as_str(), "", 0xFFFFFF, "開く"),
+    let (emoji, color, noun, open_label) = match &meta {
+        Some(meta) => (meta.emoji, meta.color, meta.noun, meta.open),
+        None => ("", 0xFFFFFF, "投稿", "開く"),
     };
-    let mut embed = CreateEmbed::new()
-        .title(crate::logic::support::server_assist::truncate_chars(
-            &item.title,
-            256,
-        ))
-        .description(format!("{emoji} **{}** の新しい{}", sub.name, {
-            match &meta {
-                Some(meta) => meta.noun,
-                None => "投稿",
-            }
-        }))
-        .color(color);
+    let mut children = Vec::new();
+    notify_role_child(role_id, &mut children);
+
+    let escaped_name = crate::logic::support::common::escape_markdown(&sub.name);
+    let mut header = if item.live && sub.platform == "youtube" {
+        format!("### 🔴 {escaped_name} がライブ配信を開始しました")
+    } else {
+        format!("### {emoji} {escaped_name} の新着{noun}")
+    };
+    if let Some(epoch) = crate::logic::support::sns::sns_epoch(item.published.as_deref()) {
+        header.push_str(&format!("\n-# <t:{epoch}:R>"));
+    }
+    children.push(notify_text(header));
+
+    if matches!(sub.platform.as_str(), "youtube" | "github" | "rss") {
+        let escaped_title = crate::logic::support::common::escape_markdown(&item.title);
+        let title = crate::logic::support::server_assist::truncate_chars(&escaped_title, 200);
+        let title = if title.is_empty() {
+            "(タイトルなし)".to_string()
+        } else {
+            title
+        };
+        children.push(notify_text(format!("**{title}**")));
+        if let Some(thumbnail) = &item.thumbnail {
+            children.push(notify_gallery(&[thumbnail.as_str()]));
+        }
+    } else {
+        let body = if item.title.is_empty() {
+            "(本文なし)".to_string()
+        } else {
+            crate::logic::support::server_assist::truncate_chars(&item.title, 1500)
+        };
+        children.push(notify_text(body));
+        if !item.media.is_empty() {
+            let urls: Vec<&str> = item
+                .media
+                .iter()
+                .take(10)
+                .map(|media| media.url.as_str())
+                .collect();
+            children.push(notify_gallery(&urls));
+        }
+        if let Some(metrics) = crate::logic::support::sns::sns_metrics_text(item) {
+            children.push(notify_text(metrics));
+        }
+    }
+
+    children.push(serde_json::json!({ "type": 14, "divider": true, "spacing": 1 }));
     if !item.url.is_empty() {
-        embed = embed.url(item.url.clone());
+        children.push(notify_link_row(open_label, &item.url));
     }
-    if let Some(thumbnail) = &item.thumbnail {
-        embed = embed.image(thumbnail.clone());
-    }
-    embed = embed.footer(serenity::CreateEmbedFooter::new(label));
-    let mut message = CreateMessage::new().embed(embed);
-    if let Some(role_id) = role_id {
-        message = message.content(format!("<@&{role_id}>"));
-    }
-    if !item.url.is_empty() {
-        message = message.components(vec![CreateActionRow::Buttons(vec![
-            CreateButton::new_link(item.url.clone()).label(open_label),
-        ])]);
-    }
-    message
+    notify_data(children, color)
 }
 
 fn render_sns(data: &Data, state: &ScreenState) -> (CreateEmbed, Vec<CreateActionRow>) {

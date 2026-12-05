@@ -6,13 +6,12 @@
 //! 一意性チェックは解の数え上げ（2つ見つけたら打ち切り）で行う。
 //! デイリーは日付文字列をシードにした決定的生成で、全員が同じ問題になる。
 //!
-//! 注意: daily_seed の値自体は Python 版と一致する（SHA-256 ベース）が、
-//! 乱数生成器の実装が Python（Mersenne Twister）と Rust で異なるため、
-//! 生成されるデイリー問題は Python 版とは一致しない。
+//! デイリー生成は CPython `random.Random(daily_seed)` の MT19937 と
+//! shuffle を再現した専用 RNG（PyRandom）を使うため、生成される
+//! デイリー問題は Python 版と完全一致する（オラクル照合済み）。
 
 use rand::seq::SliceRandom;
 use rand::Rng;
-use rand::SeedableRng;
 
 pub const SIZE: usize = 9;
 
@@ -142,13 +141,25 @@ pub fn solve(grid: &Grid) -> Option<Grid> {
     }
 }
 
-fn full_solution<R: Rng>(rng: &mut R) -> Grid {
-    fn fill<R: Rng>(grid: &mut Grid, rng: &mut R) -> bool {
+/// 生成が使う shuffle の抽象。rand の RNG と CPython 再現 RNG の
+/// 両方を受けられるようにするための内部トレイト。
+trait Shuffle {
+    fn shuffle<T>(&mut self, values: &mut [T]);
+}
+
+impl<R: Rng> Shuffle for R {
+    fn shuffle<T>(&mut self, values: &mut [T]) {
+        values.shuffle(self);
+    }
+}
+
+fn full_solution<S: Shuffle>(rng: &mut S) -> Grid {
+    fn fill<S: Shuffle>(grid: &mut Grid, rng: &mut S) -> bool {
         let Some(((r, c), cands)) = find_empty_mrv(grid) else {
             return true;
         };
         let mut order = cands;
-        order.shuffle(rng);
+        rng.shuffle(&mut order);
         for n in order {
             grid[r][c] = n;
             if fill(grid, rng) {
@@ -163,9 +174,7 @@ fn full_solution<R: Rng>(rng: &mut R) -> Grid {
     grid
 }
 
-/// (問題, 解) を返す。唯一解を保ちながら目標数まで穴を開ける。
-/// 未知の難易度キーは panic する（Python版は KeyError）。
-pub fn generate<R: Rng>(rng: &mut R, difficulty_key: &str) -> (Grid, Grid) {
+fn generate_with<S: Shuffle>(rng: &mut S, difficulty_key: &str) -> (Grid, Grid) {
     let target = difficulty(difficulty_key)
         .unwrap_or_else(|| panic!("unknown difficulty: {difficulty_key}"))
         .target;
@@ -174,7 +183,7 @@ pub fn generate<R: Rng>(rng: &mut R, difficulty_key: &str) -> (Grid, Grid) {
     let mut cells: Vec<(usize, usize)> = (0..SIZE)
         .flat_map(|r| (0..SIZE).map(move |c| (r, c)))
         .collect();
-    cells.shuffle(rng);
+    rng.shuffle(&mut cells);
     let mut removed = 0;
     for (r, c) in cells {
         if removed >= target {
@@ -191,6 +200,12 @@ pub fn generate<R: Rng>(rng: &mut R, difficulty_key: &str) -> (Grid, Grid) {
     (puzzle, solution)
 }
 
+/// (問題, 解) を返す。唯一解を保ちながら目標数まで穴を開ける。
+/// 未知の難易度キーは panic する（Python版は KeyError）。
+pub fn generate<R: Rng>(rng: &mut R, difficulty_key: &str) -> (Grid, Grid) {
+    generate_with(rng, difficulty_key)
+}
+
 /// デイリー用シード。Python版 daily_seed と同じ値になる。
 pub fn daily_seed(date_key: &str) -> u64 {
     let digest = sha256(format!("sudoku-daily:{date_key}").as_bytes());
@@ -201,11 +216,128 @@ pub fn daily_seed(date_key: &str) -> u64 {
     value
 }
 
+/// CPython `random.Random(int_seed)` の MT19937 再現。
+/// シードは絶対値を 32bit ワード列（リトルエンディアン）に分解して
+/// init_by_array へ渡す（CPython の random_seed と同じ規則）。
+/// daily_seed は最大48bit なので最大2ワードになる。
+struct PyRandom {
+    mt: [u32; 624],
+    index: usize,
+}
+
+impl PyRandom {
+    fn new(seed: u64) -> Self {
+        // シードを 32bit ワード列へ（0 のときは [0] の1ワード）。
+        let mut key: Vec<u32> = Vec::new();
+        let mut rest = seed;
+        loop {
+            key.push((rest & 0xffff_ffff) as u32);
+            rest >>= 32;
+            if rest == 0 {
+                break;
+            }
+        }
+        let mut mt = [0u32; 624];
+        // init_genrand(19650218)
+        mt[0] = 19650218;
+        for i in 1..624 {
+            mt[i] = 1812433253u32
+                .wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30))
+                .wrapping_add(i as u32);
+        }
+        // init_by_array(key)
+        let mut i = 1usize;
+        let mut j = 0usize;
+        for _ in 0..624.max(key.len()) {
+            mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1664525)))
+                .wrapping_add(key[j])
+                .wrapping_add(j as u32);
+            i += 1;
+            j += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+            if j >= key.len() {
+                j = 0;
+            }
+        }
+        for _ in 0..623 {
+            mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1566083941)))
+                .wrapping_sub(i as u32);
+            i += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+        }
+        mt[0] = 0x8000_0000;
+        Self { mt, index: 624 }
+    }
+
+    fn next_u32(&mut self) -> u32 {
+        if self.index >= 624 {
+            self.twist();
+        }
+        let mut y = self.mt[self.index];
+        self.index += 1;
+        y ^= y >> 11;
+        y ^= (y << 7) & 0x9d2c_5680;
+        y ^= (y << 15) & 0xefc6_0000;
+        y ^= y >> 18;
+        y
+    }
+
+    fn twist(&mut self) {
+        for i in 0..624 {
+            let y = (self.mt[i] & 0x8000_0000) | (self.mt[(i + 1) % 624] & 0x7fff_ffff);
+            let mut xa = y >> 1;
+            if y & 1 != 0 {
+                xa ^= 0x9908_b0df;
+            }
+            self.mt[i] = self.mt[(i + 397) % 624] ^ xa;
+        }
+        self.index = 0;
+    }
+
+    /// CPython の getrandbits(k)（k<=32）。
+    fn getrandbits(&mut self, k: u32) -> u32 {
+        if k == 0 {
+            return 0;
+        }
+        self.next_u32() >> (32 - k)
+    }
+
+    /// CPython の _randbelow(n)。
+    fn randbelow(&mut self, n: usize) -> usize {
+        let k = 32 - (n as u32).leading_zeros(); // n.bit_length()（n>=1 前提）
+        loop {
+            let r = self.getrandbits(k) as usize;
+            if r < n {
+                return r;
+            }
+        }
+    }
+}
+
+impl Shuffle for PyRandom {
+    /// CPython の random.shuffle（Fisher-Yates、後ろから _randbelow）。
+    fn shuffle<T>(&mut self, values: &mut [T]) {
+        if values.len() <= 1 {
+            return;
+        }
+        for i in (1..values.len()).rev() {
+            let j = self.randbelow(i + 1);
+            values.swap(i, j);
+        }
+    }
+}
+
 /// デイリー問題（日付文字列から決定的に生成）。
-/// 乱数生成器の違いにより、盤面は Python 版とは一致しない（モジュール冒頭の注意参照）。
+/// CPython 互換 RNG で生成するため、盤面は Python 版と完全一致する。
 pub fn daily_puzzle(date_key: &str) -> (Grid, Grid) {
-    let mut rng = rand::rngs::StdRng::seed_from_u64(daily_seed(date_key));
-    generate(&mut rng, "daily")
+    let mut rng = PyRandom::new(daily_seed(date_key));
+    generate_with(&mut rng, "daily")
 }
 
 /// 全マスが埋まり、行・列・ブロックに重複が無いか。
@@ -456,6 +588,70 @@ mod tests {
         let holes = puzzle.iter().flatten().filter(|&&v| v == 0).count();
         assert!(holes <= 36);
         assert!(holes >= 20);
+    }
+
+    #[test]
+    fn daily_puzzle_matches_python_oracle() {
+        // Python 原本（core/game/sudoku/sudoku.py）の daily_puzzle を
+        // 実際に実行して得た盤面（2026-12-04 / 2026-12-05）。
+        let (puzzle, solution) = daily_puzzle("2026-12-04");
+        assert_eq!(
+            solution,
+            [
+                [2, 7, 3, 5, 6, 9, 1, 8, 4],
+                [4, 5, 6, 8, 3, 1, 7, 2, 9],
+                [9, 8, 1, 7, 2, 4, 5, 6, 3],
+                [8, 4, 9, 2, 5, 3, 6, 1, 7],
+                [7, 6, 5, 1, 9, 8, 3, 4, 2],
+                [1, 3, 2, 6, 4, 7, 9, 5, 8],
+                [3, 2, 7, 4, 1, 6, 8, 9, 5],
+                [6, 9, 4, 3, 8, 5, 2, 7, 1],
+                [5, 1, 8, 9, 7, 2, 4, 3, 6],
+            ]
+        );
+        assert_eq!(
+            puzzle,
+            [
+                [0, 7, 3, 5, 6, 9, 0, 8, 4],
+                [4, 0, 0, 8, 3, 0, 7, 0, 0],
+                [9, 8, 1, 0, 0, 0, 0, 6, 0],
+                [0, 0, 9, 0, 0, 3, 0, 1, 0],
+                [7, 6, 0, 1, 0, 0, 0, 0, 0],
+                [1, 0, 2, 6, 0, 7, 0, 0, 8],
+                [0, 0, 0, 4, 0, 0, 8, 0, 5],
+                [6, 9, 4, 0, 0, 5, 0, 0, 1],
+                [0, 0, 0, 9, 0, 2, 4, 0, 0],
+            ]
+        );
+        let (puzzle2, solution2) = daily_puzzle("2026-12-05");
+        assert_eq!(
+            solution2,
+            [
+                [3, 5, 8, 2, 6, 7, 4, 9, 1],
+                [4, 1, 6, 3, 8, 9, 7, 5, 2],
+                [2, 9, 7, 5, 4, 1, 8, 3, 6],
+                [1, 4, 5, 9, 7, 6, 2, 8, 3],
+                [8, 3, 9, 4, 5, 2, 1, 6, 7],
+                [7, 6, 2, 8, 1, 3, 5, 4, 9],
+                [5, 7, 3, 6, 2, 4, 9, 1, 8],
+                [9, 8, 1, 7, 3, 5, 6, 2, 4],
+                [6, 2, 4, 1, 9, 8, 3, 7, 5],
+            ]
+        );
+        assert_eq!(
+            puzzle2,
+            [
+                [0, 0, 0, 2, 0, 0, 0, 9, 0],
+                [4, 0, 0, 0, 8, 9, 7, 0, 0],
+                [0, 9, 0, 5, 4, 1, 0, 0, 0],
+                [0, 0, 0, 0, 7, 6, 0, 0, 0],
+                [8, 0, 9, 0, 5, 2, 1, 6, 7],
+                [7, 0, 2, 0, 1, 3, 5, 0, 0],
+                [0, 7, 0, 0, 0, 4, 9, 1, 0],
+                [0, 0, 0, 0, 3, 5, 0, 2, 0],
+                [6, 2, 4, 1, 0, 8, 0, 0, 5],
+            ]
+        );
     }
 
     #[test]

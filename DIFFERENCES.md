@@ -40,12 +40,19 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
   （コイン／RTA／サーバーボード＋名前解決＋updated_at の UTC 化）、auto_start の
   music_panel 本体、music 復旧時のパネル再装着、saito の参加者ボードを解消した。
   各行の現状欄に詳細を記載。
+- 2026-12-05 のバッチ BW（port/compat-final）で残項目を最終掃討した:
+  doubt のメイン画面 CV2 化＋共通トランプ描画基盤の新設、shogi の座標
+  モーダル配線、sudoku のデイリー問題の Python 完全一致、ai_ui / optout /
+  translation / quest・sns 通知 / radio パネルの CV2 化、フォント素材
+  一式の取り込み（welcome / meme を解消）。miq のカラー絵文字と
+  shortcuts の vc/game メッセージ実行は方式限界へ再分類した。
+  hoshi の詰み挙動は再現是非の判断待ちとして残置（判断材料を同行に追記）。
 
 ## ゲーム系
 
 | 機能 | 原本の挙動 | Rust版の現状 | 分類 |
 |---|---|---|---|
-| doubt（ダウト） | ロビー最大99人。手番タイマー無し（本人が出すまで待つ）。手札セレクトは25枚×最大5行に分割し待ち時間180秒。勝者は party_ranking に記録 | 本バッチで修正済み（99人・タイマー撤去・分割セレクト180秒・記録追加）。場の山の画像表示のみ未配線でテキスト表示 | 要素材 |
+| doubt（ダウト） | ロビー最大99人。手番タイマー無し（本人が出すまで待つ）。手札セレクトは25枚×最大5行に分割し待ち時間180秒。勝者は party_ranking に記録 | 本バッチで修正済み（99人・タイマー撤去・分割セレクト180秒・記録追加）。バッチ BW で残りも修正済み（メイン画面を GameControlView 形の CV2 にし、ボタン4つ常時表示・本文を原本形式に統一。場の山は doubt_field.png、手札確認は doubt_hand.png、審議結果は doubt_reveal.png の画像付き。共通トランプ描画基盤 card_image を新設） | 解消済み |
 | uno | ロビー最大99人 | 本バッチで修正済み（99人） | 修正可能 |
 | liardice（ライアーダイス） | 宣言 View の60秒のみ。時間切れの自動チャレンジは無い | 本バッチで修正済み（180秒自動チャレンジを撤去、宣言モーダル60秒） | 修正可能 |
 | mendou | 無操作で終了しない。PassView 60秒 | 本バッチで修正済み（300秒無操作終了を撤去、60秒） | 修正可能 |
@@ -55,14 +62,14 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | daifugo（大富豪） | 終了文面は結果行の列挙＋自動終了時の前置文＋人間2人未満の注記。条件を満たせば勝者を記録 | 本バッチで修正済み（文面と記録を原本形式に統一） | 修正可能 |
 | 復旧セッション（shinkei/gomoku/connect4/othello） | 再起動で復旧した対局も通常対局と同じ手番タイマーで進む | 本バッチで修正済み（復旧セッションにも手番タイマーを実装。shinkei 30秒で手番スキップ・連続時間切れで終了、gomoku/connect4 60秒でランダム着手、othello 60秒でパス扱い） | 修正可能 |
 | shinkei（神経衰弱） | 時間切れは d1 代打ち（core/autoplay、失敗時はフォールバック） | バッチ BS で修正済み（通常対局・復旧セッションとも d1 代打ちを配線。オフ・不発時は原本どおり手番スキップ。接続コードまで実装、実疎通は未実施） | 修正可能（d1 は要実機） |
-| hoshi（星取り） | フェーズパネルの期限が切れるとボタンが押せなくなり進行不能になる | 期限切れでも新しいパネルを出し直して継続できる（原本の詰み挙動は再現していない） | 修正可能（再現の是非は要判断） |
-| shogi（将棋） | 打ち筋は盤面のボタンで入力する | 座標入力モーダルで代用する | 方式限界 |
+| hoshi（星取り） | フェーズパネルの期限が切れるとボタンが押せなくなり進行不能になる | 期限切れでも新しいパネルを出し直して継続できる（原本の詰み挙動は再現していない）。判断材料（バッチ BW 追記）: 再現すると期限切れのたびに対局参加者全員が進行不能になり、得られるのは「原本どおり」という一点のみで利用者側の利益は無い。再現自体は容易（期限切れで新パネルを出さずボタンを無効化するだけ）。再現するかはユーザー判断待ちとし、本バッチでは実装していない | 修正可能（再現の是非は要判断） |
+| shogi（将棋） | 打ち筋は番号セレクト（ShogiMoveSelect）が主入力で、座標入力モーダル（ShogiCoordinateModal）が補助導線。パネルは GamePanelView（V2） | バッチ BW で修正済み（台帳の従来記述が実態と逆だったため訂正: 主入力の番号セレクトは実装済みで、未配線だった座標モーダル導線を配線し、初期パネルも GamePanelView 形の CV2 に統一） | 解消済み |
 | wordwolf（ワードウルフ） | チャレンジはメンションで指名する。60秒ごとに経過報告（残り時間・チャレンジ残り・生存者）を告知する | バッチ BS で修正済み（チャットメンション方式に書き換え、notice 方式の告知・60秒ごとの経過報告・ワード確認パネル（CV2）・判定/結果の文面を原本どおりに。ロビーは最大99人） | 修正可能 |
 | hub（ゲームハブのオプション） | daifugo のルール選択・koikoi のモード・wordwolf のお題リストがロビー設定に反映される | バッチ BS で修正済み（daifugo の 8切り/スペ3返し（ロビー備考にも表示）、koikoi の CPU モード即時開始（難易度は原本でも未使用のため受け取るだけ）、wordwolf のワードリストを反映） | 修正可能 |
 | jinrou（人狼） | 強制終了ボタンは即時終了する。実況ログは時系列順 | バッチ BS で修正済み（force_end で即時に終了状態へ倒し、各フェーズの待ちスライスを最大2秒に短縮。夜の実況ログは night_actions の挿入順（IndexMap 化）で出力。終了メッセージも原本文面に統一） | 修正可能 |
 | gambling（ギャンブル） | 所持アイテムの効果が賭けに反映される | バッチ BS で修正済み（スロットのお祓い棒（6の重み抑制）・没収ガード（消費してペナルティ変換）・悪魔的な報酬（25%で没収額の2倍をバンクロールから支払い）を items ストアへ配線） | 修正可能 |
 | bingo | カード・全体盤は画像で表示する | バッチ BM で修正済み（カード・全体盤とも PNG 画像で表示） | 修正可能 |
-| sudoku | デイリー問題は日付シード（SHA-256 ベース）から `random.Random` で決定的に生成され、その日の問題は固定 | daily_seed の値は一致するが RNG 実装が異なるため、その日に出るデイリー問題自体が Python 版とは別物になる | 方式限界 |
+| sudoku | デイリー問題は日付シード（SHA-256 ベース）から `random.Random` で決定的に生成され、その日の問題は固定 | バッチ BW で修正済み（CPython 互換の乱数列＝init_by_array によるシード展開＋`_randbelow` 方式の shuffle を実装し、デイリー問題が Python 版と完全一致。原本を実実行したオラクル照合テスト付き） | 解消済み |
 | insider | お題当て判定の正規化は unicodedata の NFKC で、互換文字や一部の分解も変換される | バッチ BS で修正済み（unicode-normalization クレートの本物 NFKC に置換） | 修正可能 |
 | justone | ヒントの重複判定と回答判定の正規化は unicodedata の NFKC | バッチ BS で修正済み（unicode-normalization クレートの本物 NFKC に置換） | 修正可能 |
 | liequiz | 嘘の答えと本物の一致判定の正規化は unicodedata の NFKC | バッチ BS で修正済み（unicode-normalization クレートの本物 NFKC に置換） | 修正可能 |
@@ -78,7 +85,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | vc/voice（/vc パネル） | パネルは timeout=None の永続 View で、時間が経っても操作できる | バッチ BR で修正済み（コレクタの制限時間を撤去し無期限化） | 修正可能 |
 | vc/voice（/vc パネル） | パネルから music_search（楽曲検索・追加）／tts_say／tts_config を実行できる | バッチ BR で修正済み（music_search を配線し、再生開始まで music 側へ委ねる。tts_say／tts_config は配線済みだったことを確認） | 修正可能 |
 | vc/tts | say／settings はモーダルで入力する | バッチ BN で修正済み（モーダル方式） | 修正可能 |
-| vc/tts | tts.quest の API キーが Python 版に内蔵され、常にキー付きで合成 API を呼ぶ | 環境変数 `TTS_QUEST_API_KEY` が無ければキー無しで呼ぶため、キー無し時の制限・可否の範囲で挙動が変わりうる | 要実機 |
+| vc/tts | tts.quest の API キーが Python 版に内蔵され、常にキー付きで合成 API を呼ぶ | 環境変数 `TTS_QUEST_API_KEY` の読み取りは配線済み（バッチ BW で確認）。キーが無ければキー無しで呼ぶため、キー無し時の制限・可否の範囲で挙動が変わりうる。残るのは実キーでの疎通確認のみ | 要実機 |
 | vc/auto_start | 新規セッション時に各機能の `_xxx_impl` を実行し、開始メッセージをまとめて中継投稿する | バッチ BR でまとめ中継の形式（成功行・失敗行の Embed 中継、失敗理由の整形、排他／無人ガード）は原本に合わせた。各機能の開始は poise Context の構造上 `_xxx_impl` 直呼びができず、serenity レベルの等価な開始処理を実行する | 方式限界（開始呼び出しの形のみ） |
 | vc/auto_start | music_panel の自動開始ではミュージックパネル本体を出す | バッチ BV で修正済み（パネル駆動の impl 群を応答口の抽象で poise／serenity 両対応にし、serenity レベルの投稿関数 post_panel_serenity＋駆動ループで本体をそのまま出す。成否は原本どおりパネル参照が立ったかで検証。同一チャンネル確認はパネルを開いた人でなくボタンを押した人に対して行う形に是正し、_panel_impl の note_self_started とスナップショット保存も追加） | 修正可能 |
 | vc/globalvc | テキスト中継は Webhook で投稿者名・アバターを再現して投稿する | バッチ BN で修正済み（Webhook 中継） | 修正可能 |
@@ -97,7 +104,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | vc/karaoke（logic） | 歌詞整形 clean_text は Python の `\w`（Unicode 単語文字）で判定する | バッチ BR で修正済み（Python `\w` の Unicode 15.0 セマンティクスに完全一致する範囲表を実装し、全コードポイント照合で不一致0件。あわせて原本に無い小文字化を撤去）。本番 Python の Unicode が 15.1 以降だと新規割当文字で差が出うる | 修正可能 |
 | vc/trigger | 登録音声は EnCodec（6kbps）で圧縮保存され、登録済みの `.ecdc` ファイルがそのまま再生される | WAV のまま保存する形式に変わり、Python 版で登録した既存の `.ecdc` ファイルは Rust 版では再生できない。復号には EnCodec のニューラルモデルと推論ランタイムが要り、現行スタックには無いため再現不可 | 方式限界 |
 | vc/trigger | トリガー音声は共有ミキサーへ "trigger" ソースとして重ねて再生され、音楽再生中でも同時に鳴る | Songbird の通常トラックとして再生するため、音楽再生中はキューの都合で重ならない場合がある。Songbird は通話ごとに1トラック再生が前提で、音楽トラックと独立した重ね再生の口が無い | 方式限界 |
-| vc（パネル全般） | パネルは Components V2 で表示する | 主要パネルはバッチ BO で、/vc パネルはバッチ BR で Components V2 化済み。radio パネル等の一部は Embed＋ボタン／セレクトのまま | 修正可能 |
+| vc（パネル全般） | パネルは Components V2 で表示する | 主要パネルはバッチ BO で、/vc パネルはバッチ BR で Components V2 化済み。radio パネルもバッチ BW で PanelLayoutView 形に CV2 化済み | 解消済み |
 
 ## general 系
 
@@ -106,7 +113,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | general/ai | 数式を含む回答は matplotlib の PNG 画像を添付して表示する | 解消済み（BN の ai_math で PNG 画像化）。自前 mathtext サブセットのため matplotlib とピクセル単位では一致しない | 方式限界（残差分） |
 | general/ai | PDF / DOCX 添付は pypdf / python-docx でテキスト抽出して AI に渡す | 解消済み（BN で抽出を実装）。改行位置等が完全一致しない場合がある | 解消済み |
 | general/ai | リンク本文は charset 推定を行って読み取る | 解消済み（BQ: encoding_rs で候補順に厳密デコード） | 解消済み |
-| general/bg_cutout | 結果レコードは bot_kv（遠隔バックエンド含む）経由で Web から Bot へ渡り、30秒ポーリングで発行元チャンネルへ投稿される | KvStore に遠隔バックエンドが注入されておらず、現状はローカルファイル（bot_kv.json）が受け渡し媒体。Web が自前 API 経由で書く運用では結果が届かない可能性がある | 要実機 |
+| general/bg_cutout | 結果レコードは bot_kv（遠隔バックエンド含む）経由で Web から Bot へ渡り、30秒ポーリングで発行元チャンネルへ投稿される | バッチ BW で実態に合わせて更新: KvStore は env BOT_API_BASE_URL / BOT_API_KEY 設定時に既定で遠隔バックエンドへ接続し、ポーリングの load_all も遠隔 fetch_all を読む（コード側の接続は完了済みだった）。残るのは Web が書いた結果を Bot が実際に拾えるかの実機疎通確認のみ | 要実機（コード側は解消済み） |
 | general/commentgacha | 抽選窓はピボットの直後50件（古い側から） | 解消済み（BQ: discord.py の after 意味論を実物確認し、単発取得＋ID昇順整列で同じ窓集合に） | 解消済み |
 | general/commentgacha | BOT fixer のコマンド制限（モード判定＋レート制限＋管理者バイパス）が効く | 解消済み（BQ: 共通 guard_message へ委譲） | 解消済み |
 | general/commentgacha | 再投稿時のアバターは投稿者の表示アバター（ギルドアバター優先） | 解消済み（BQ: ギルドメンバーの face() 優先） | 解消済み |
@@ -125,8 +132,8 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | general/market | パネルには matplotlib のチャート画像（market_chart.png）が付く | 解消済み（BM でチャート画像化） | 解消済み |
 | general/meme | テキスト折り返しは _miq_wrap の行頭禁則・英単語優先で行う | 解消済み（BQ: _miq_wrap を移植） | 解消済み |
 | general/meme | ベース画像は PIL の convert("RGB") で RGB 化してから描く | 解消済み（BQ: 全ピクセルのアルファを 255 に落としてから描画） | 解消済み |
-| general/meme | フォントが見つからない場合は PIL の load_default フォールバックで生成を続ける | フォントが1つも見つからない場合は生成エラーになる | 要素材 |
-| general/miq | カラー絵文字は Noto Color Emoji のビットマップフォントで描画される | ab_glyph では描けないため、描けない単位は落とす（カラー絵文字が画像から消える） | 要素材 |
+| general/meme | フォントが見つからない場合は PIL の load_default フォールバックで生成を続ける | バッチ BW でフォント素材一式（assets/fonts 18書体＋ルート font.ttf）を原本リポから取り込み済みのため、配布状態では同梱フォントが常に見つかり、生成エラー経路には到達しない。PIL load_default 相当のフォントレス描画フォールバック自体は未実装（素材が皆無の環境では生成エラーになる） | 解消済み（素材取り込み） |
+| general/miq | カラー絵文字は Noto Color Emoji のビットマップフォントで描画される | NotoColorEmoji.ttf は原本リポに実在するが、ab_glyph は CBDT ビットマップフォントを描画できないため、素材を取り込んでも描画できない（バッチ BW で確認し方式限界へ再分類）。描けない単位は落とす（カラー絵文字が画像から消える） | 方式限界 |
 | general/miq | 引用文中のロール/チャンネルメンションは実名に置換される（clean_content） | 解消済み（BQ: ロール一覧・チャンネルを API でも引く） | 解消済み |
 | general/miq | レアリティ・配色・散布系（星空/ハート等）の抽選は Python random の列で決まる | 乱数列が Python と一致しない（重み・分布・範囲は同一、MD5 由来の決定的値は一致） | 方式限界 |
 | general/miq | note フォーマットの写真は expand 付きで傾けて配置される | 解消済み（BQ: expand 拡張＋回転方向を PIL に一致）。補間が Bilinear で PIL の Bicubic とは厳密には一致しない | 解消済み（残差分あり） |
@@ -147,16 +154,16 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | general/seizon | on_presence_update でオンライン状態の変化も活動として記録し、高度・分析に反映する | 解消済み（BQ: PresenceUpdate フックから記録）。Discord 開発者ポータルで Presence Intent の有効化が必要 | 解消済み（要ポータル設定） |
 | general/server_ranking | 盤面は PNG（board.py）で、サーバーアイコン付きで表示する | 解消済み（盤面 PNG は実装済みだった。BQ で実物確認） | 解消済み |
 | general/server_ranking | サーバー分析の収集（メッセージ/VC の記録）が常時走り、ランキングにデータが貯まる | 解消済み（support runtime が同じ server_analytics.json へ記録。BQ で実物確認） | 解消済み |
-| general/shortcuts | 登録したトリガーメッセージを送るとショートカットが実行される | 一部解消（BT: general / support / help は ActionSource::Message で Python 版 ShortcutMessageInteraction 相当に実行。vc / game は開始系が poise Context 本体のためメッセージ起点では実行できず、案内文「このショートカットはメッセージからは実行できません。/quick かパネルから実行してください。」を送る） | 修正可能（一部解消） |
+| general/shortcuts | 登録したトリガーメッセージを送るとショートカットが実行される | 一部解消（BT: general / support / help は ActionSource::Message で Python 版 ShortcutMessageInteraction 相当に実行。vc / game は開始系が poise Context 本体のためメッセージ起点では実行できず、案内文「このショートカットはメッセージからは実行できません。/quick かパネルから実行してください。」を送る）。残る vc / game は、開始系が poise Context 本体（コマンド実行文脈）を要求し、メッセージ起点ではそれを捏造できないため方式限界（バッチ BW で再分類） | 方式限界（vc/game のメッセージ実行のみ） |
 | general/story54 | 54字ぴったりなら原稿用紙風 PNG を公開投稿する | 解消済み（BQ: 原稿用紙風 PNG を移植） | 解消済み |
 | general/translation | 再投稿時のアバターは display_avatar（ギルドアバター優先） | 解消済み（BQ: メンバー取得で face() を優先） | 解消済み |
-| general/translation | 設定パネルは /general 本体の V2 パネルで表示する | ephemeral の Embed＋セレクト/ボタンで代替 | 方式限界 |
+| general/translation | 設定パネルは /general 本体の V2 パネルで表示する | バッチ BW で修正済み（Components V2（PanelLayoutView 形）の ephemeral パネルで表示・再描画。タイムアウト時は原本 PanelLayoutView の既定動作どおりメッセージを削除） | 解消済み |
 | general/weather | 予報はカード PNG 画像（render_forecast_png、定時投稿の全国天気は render_national_png）で出す | 解消済み（BM でカード画像化） | 解消済み |
 | general/workshop | パネルは workshop_panel_png / craft_panel_png の画像付きで表示する | 解消済み（BQ: 両パネルを PNG 化） | 解消済み |
 | general/workshop | 合成するとクランへ貢献ポイント（clan.award_points）が入る | 解消済み（BQ: 合成成功時に award_points を接続） | 解消済み |
 | general/judgement | 分類はローカルライブラリ Needle（重み needle3.cact をローカル実行）で行う | Needle を Rust から呼べないため、HTTP 経由の LLM 分類に置換済み（スキーマは原本どおりプロンプト化）。分類結果が原本と一致する保証はない | 方式限界 |
-| general/ai_ui | AI 既定モデル／思考強度のパネルは Components V2 で表示する | Embed＋セレクト/ボタンで代替 | 方式限界 |
-| general/optout | オプトアウト設定パネルは Components V2 で表示する | Embed＋ボタンで代替 | 方式限界 |
+| general/ai_ui | AI 既定モデル／思考強度のパネルは Components V2 で表示する | バッチ BW で修正済み（Components V2（PanelLayoutView 形）で表示し、ページ切替も CV2 の更新応答で再描画） | 解消済み |
+| general/optout | オプトアウト設定パネルは Components V2 で表示する | バッチ BW で修正済み（Components V2（PanelLayoutView 形）で表示し、切替のたびに CV2 の更新応答で再描画） | 解消済み |
 | help | パネルは Components V2 で表示する | 解消済み（BO で CV2 化） | 解消済み |
 | help | View はタイムアウト（600秒）でメッセージが削除される | 解消済み（BQ: 600秒無操作でメッセージ削除＋状態破棄） | 解消済み |
 | help | プレフィックスコマンドの usage は signature から型情報付きで組み立てる | poise が signature を持たないため引数列から組み立て、オプションの型名は取得できず "string" 固定になる | 方式限界 |
@@ -184,7 +191,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | support/ops（all_stats） | !all_stats のシステム値は psutil で取得し、プロジェクト構成は .py ファイルで数える | 解消済み（バッチ BU: CPU は /proc/stat の2回読み（0.5秒間隔）、メモリは psutil の定義式、ディスクは statvfs、Bot プロセス CPU は /proc/self/stat、OS 名は uname で取得。プロジェクト構成は .py ファイルツリーに戻し、経済プール欄とフッターアイコン・タイムスタンプも追加。バージョン行と読み込み済みモジュール行は Rust 版の実態表示を維持） | 解消済み |
 | support/panels2（server_analytics／person_analysis） | 分析結果はヒートマップ・グラフ画像で表示される | 解消済み（バッチ BU: shared/analytics_image に Overview／Heatmap／人物カードの描画を移植し、名前・アバター解決つきで画像パネル表示。フォントが無い環境では従来のテキスト表へフォールバック。絵文字キーはカラー絵文字フォントが使えないため通常フォントのテキスト描画になる点のみ描画方式の差として残る） | 解消済み |
 | support/panels2（earthquake） | 地震通知には地図画像が付く | 差分なし（原本でも map_render.render_map_png は v1 で常時 None を返す仕様で、地図は付かない。バッチ BU で投稿形式自体を原本どおり震度バッジ画像＋ Components V2 に統一済み） | 解消済み |
-| support/panels2（quest／sns） | 通知メッセージは Components V2 で送られる | Embed＋リンクボタンで送られる | 方式限界 |
+| support/panels2（quest／sns） | 通知メッセージは Components V2 で送られる | バッチ BW で修正済み（QuestNotifyMessage / SnsNotifyMessage と同じく Container（accent 色付き）＋TextDisplay＋MediaGallery＋Separator＋リンクボタンの Components V2 で送信。文面も原本形式に統一） | 解消済み |
 | support/server_setup（welcome パネル） | 参加時パネルの game／music／help／money ボタンで該当パネルをその場で開く | 解消済み（BT: game／music／money も panel_open 共通入口で該当パネルを ephemeral で実際に開く。money は general の money ジャンル。開けない場合のみ従来の案内文） | 解消済み |
 | support/panel_recovery | general／vc／help の常駐パネルも再起動後に復旧・再表示される | 解消済み（BT: general／vc の custom_id を Python 版どおり panel: 形式へ統一し、生存コレクタの有無を台帳で判定。状態がある再表示パネルは状態駆動で操作継続、状態が無ければ押した本人へ開き直す。game ハブも同じ仕組みで復旧する） | 解消済み |
 | support/starboard | 転載 Embed の著者アイコンは display_avatar（ギルドアバター優先） | 解消済み（BQ: メンバーの face() を優先） | 解消済み |
@@ -192,7 +199,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | support/stickyroles | 退出イベントで常にメンバーを受け取り、退出時のロールを保存して再参加時に復元する | 解消済み（BQ: キャッシュのメンバー表→API の順で引く） | 解消済み |
 | support/tempvoice | 一時VCの作成処理はメンバーが引ける前提で進む | 解消済み（既にイベントのメンバー→API の順で解決していた。BQ で実物確認） | 解消済み |
 | support/welcome | ウェルカムカードには参加者のアバター実画像が合成される | 解消済み（BQ: アバターを取得し円形マスクで合成） | 解消済み |
-| support/welcome | フォント素材が配置されていればウェルカムカード画像が添付される | フォント候補（assets/fonts 配下等）が見つからなければカードなしで Embed のみ送る | 要素材 |
+| support/welcome | フォント素材が配置されていればウェルカムカード画像が添付される | バッチ BW で素材を取り込み済み（assets/fonts 18書体＋ルート font.ttf を原本リポ deshihito/BOT から同梱）。フォント候補が常に見つかるためウェルカムカード画像が添付される | 解消済み |
 | support/daily_report | 日報 DM には items／workshop 由来の行も含まれる | 解消済み（BQ: items / workshop を Arc 化し日報ドライバへ渡して行を追加） | 解消済み |
 | support/public_ranking | Web /ranking には bump／up／rta とサーバーボードの行も DB から出る | 解消済み（BV: コイン行は BOT 自前 API 経由で users テーブルを balance 降順・上位50件、RTA は bump_rta_events をサービス9種×fast／slow で elapsed 方向に1000件×最大3ページ走査し代表記録化。取得は同期クライアントのため spawn_blocking で実行し、コイン取得失敗時は原本どおりその周期の書き出し自体をスキップ、RTA のボード単位失敗は空で続行。サーバーボードは原本どおりローカルの server_analytics 日次集計から構築し、在籍ギルドのみ・オプトアウト除外・guild_info は上位50件分だけキャッシュから引く。名前解決も user_names 相当（TTL 1時間キャッシュ→キャッシュ→fetch 最大25件→フォールバック表記）に是正し、updated_at は UTC isoformat に統一。API 未設定時は保存層のフォールバック方針どおりコイン=ウォレットファイル、RTA=data/rta.json の蓄積記録から組む） | 解消済み |
 | support/quest | フィードが非JSON（RSS 2.0）の場合は RSS フォールバックで解釈して通知する | 解消済み（BQ: sns の parse_rss_feed を共用） | 解消済み |

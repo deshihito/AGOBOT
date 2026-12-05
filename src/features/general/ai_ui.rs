@@ -5,8 +5,8 @@
 //! /general パネルの dispatch から開く。Python 版と同じく応答は
 //! ephemeral で、選択の保存結果も ephemeral で返す（パネル自体は
 //! 残り、ページ送りや選び直しができる）。タイムアウトは 300 秒。
-//! パネルは Components V2 ではなく Embed＋セレクト/ボタン
-//! （AGOBOT の既定方針）。
+//! パネルは Python 版と同じく Components V2（PanelLayoutView 形）で
+//! 送る。
 
 use std::time::Duration;
 
@@ -39,6 +39,29 @@ fn respond_ephemeral(
     CreateInteractionResponseMessage::new()
         .content(content)
         .ephemeral(true)
+}
+
+/// ephemeral な followup 用の CV2 パネルデータ。メッセージ起点では
+/// EPHEMERAL フラグを付けない（通常送信になるため）。
+fn panel_followup_data(
+    source: &crate::features::action_source::ActionSource<'_>,
+    embed: &CreateEmbed,
+    rows: &[CreateActionRow],
+) -> serde_json::Value {
+    let mut data = crate::shared::cv2::panel_data(embed, rows);
+    if !source.is_message() {
+        if let Some(object) = data.as_object_mut() {
+            let flags = object
+                .get("flags")
+                .and_then(serde_json::Value::as_u64)
+                .unwrap_or(0);
+            object.insert(
+                "flags".to_string(),
+                serde_json::json!(flags | crate::shared::cv2::EPHEMERAL),
+            );
+        }
+    }
+    data
 }
 
 async fn send_ephemeral(
@@ -194,13 +217,14 @@ pub async fn open_ai_default(
         .saved_model(owner)
         .unwrap_or_else(|| deepai_code::default_prefixed_model(&real_env));
     let Some(message) = source
-        .followup_with(
+        .followup_cv2(
             http,
-            None,
-            Some(default_embed(data, &models, page, owner)),
-            default_components(&models, page, &current),
+            &panel_followup_data(
+                source,
+                &default_embed(data, &models, page, owner),
+                &default_components(&models, page, &current),
+            ),
             Vec::new(),
-            true,
         )
         .await
     else {
@@ -245,16 +269,15 @@ pub async fn open_ai_default(
                             .ai
                             .saved_model(owner)
                             .unwrap_or_else(|| deepai_code::default_prefixed_model(&real_env));
-                        let _ = action
-                            .create_response(
-                                http,
-                                CreateInteractionResponse::UpdateMessage(
-                                    CreateInteractionResponseMessage::new()
-                                        .embed(default_embed(data, &models, page, owner))
-                                        .components(default_components(&models, page, &current)),
-                                ),
-                            )
-                            .await;
+                        let _ = crate::shared::cv2::respond_update(
+                            &http.http,
+                            &action,
+                            &crate::shared::cv2::panel_edit_data(
+                                &default_embed(data, &models, page, owner),
+                                &default_components(&models, page, &current),
+                            ),
+                        )
+                        .await;
                     }
                     Err(message) => {
                         send_ephemeral(http, &action, &message).await;
@@ -303,20 +326,18 @@ pub async fn open_reasoning(
             &efforts,
         ))
         .color(0xFFFFFF);
+    let rows = vec![CreateActionRow::SelectMenu(
+        CreateSelectMenu::new(
+            REASONING_SELECT_ID,
+            CreateSelectMenuKind::String { options },
+        )
+        .placeholder("思考強度を選択"),
+    )];
     let Some(message) = source
-        .followup_with(
+        .followup_cv2(
             http,
-            None,
-            Some(embed),
-            vec![CreateActionRow::SelectMenu(
-                CreateSelectMenu::new(
-                    REASONING_SELECT_ID,
-                    CreateSelectMenuKind::String { options },
-                )
-                .placeholder("思考強度を選択"),
-            )],
+            &panel_followup_data(source, &embed, &rows),
             Vec::new(),
-            true,
         )
         .await
     else {

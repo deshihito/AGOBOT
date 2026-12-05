@@ -6,16 +6,14 @@
 //! 状態は KV 名前空間 optout_preferences（キー=ユーザーID、値=
 //! {feature: bool}）で、読み取りは features/general/commentgacha.rs の
 //! opted_out と同じ形式。MIQ 分だけは MIQ prefs の refuse が正。
-//! パネルは Components V2 ではなく Embed＋ボタン（AGOBOT の既定方針）。
+//! パネルは Python 版と同じく Components V2（PanelLayoutView 形）で
+//! 送る。
 
 use std::collections::HashMap;
 use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
-use serenity::{
-    ButtonStyle, CreateActionRow, CreateButton, CreateEmbed, CreateInteractionResponse,
-    CreateInteractionResponseMessage,
-};
+use serenity::{ButtonStyle, CreateActionRow, CreateButton, CreateEmbed};
 
 use crate::features::{Data, Error};
 use crate::logic::general::optout::{
@@ -123,12 +121,9 @@ pub async fn open_panel(
 ) -> Result<(), Error> {
     let mut state = load_state(data, owner);
     let Some(message) = source
-        .respond_with(
+        .respond_cv2(
             http,
-            None,
-            Some(panel_embed(&state)),
-            panel_components(&state),
-            Vec::new(),
+            &crate::shared::cv2::panel_data(&panel_embed(&state), &panel_components(&state)),
             true,
         )
         .await
@@ -153,16 +148,12 @@ pub async fn open_panel(
             save_optout(&mut store, owner, &key, new_value)
         };
         state = load_state(data, owner);
-        let _ = action
-            .create_response(
-                http,
-                CreateInteractionResponse::UpdateMessage(
-                    CreateInteractionResponseMessage::new()
-                        .embed(panel_embed(&state))
-                        .components(panel_components(&state)),
-                ),
-            )
-            .await;
+        let _ = crate::shared::cv2::respond_update(
+            &http.http,
+            &action,
+            &crate::shared::cv2::panel_edit_data(&panel_embed(&state), &panel_components(&state)),
+        )
+        .await;
         if !ok {
             let _ = action
                 .create_followup(

@@ -7,8 +7,8 @@
 //! 設定は guild_settings の `radio` セクションに保存し、スーパーバイザー
 //! タスクが logic::vc::radio::supervise_action の判定で再接続・復帰を行う。
 //!
-//! 既知の差分:
-//! - パネルは Components V2 ではなく Embed＋セレクト/ボタン（既定方針）。
+//! パネルは Python 版と同じく Components V2（PanelLayoutView 形）で
+//! 送る。プレフィックス文脈では panel_v2 の共通入口が従来送信へ倒す。
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -435,17 +435,16 @@ pub async fn open_panel(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error
         CreateButton::new("radio:stop").label("⏹ 停止"),
         CreateButton::new("radio:always_on").label("24/7 切替"),
     ];
-    let reply = ctx
-        .send(
-            poise::CreateReply::default()
-                .embed(status_embed(ctx.data(), guild_id.get()))
-                .components(vec![
-                    CreateActionRow::SelectMenu(station_menu),
-                    CreateActionRow::Buttons(buttons),
-                ]),
-        )
-        .await?;
-    let message = reply.into_message().await?;
+    let message = crate::features::panel_v2::send_panel_initial(
+        ctx,
+        status_embed(ctx.data(), guild_id.get()),
+        vec![
+            CreateActionRow::SelectMenu(station_menu),
+            CreateActionRow::Buttons(buttons),
+        ],
+        false,
+    )
+    .await?;
     let shard = ctx.serenity_context().shard.clone();
     let mut stream = Box::pin(
         message

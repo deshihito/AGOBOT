@@ -17,9 +17,11 @@
 //! - 盤面画像は Python 版の専用レンダラに対し、ここでは shared/image
 //!   基盤で盤と駒（漢字）を描画する。後手の駒は反転表示せず背景色で
 //!   区別する（盤面の意味・番号の対応は同一）。
-//! - 座標入力モーダル（Python 版の追加導線）は未配線。番号セレクトで
-//!   全ての手に到達できる。
-//! - パネルは Components V2 の代替として Embed＋セレクト/ボタンで送る。
+//! - 座標入力モーダル（Python 版 ShogiCoordinateModal の追加導線）も
+//!   配線済み。番号セレクトと座標入力のどちらからでも全ての手に
+//!   到達できる。
+//! - パネルは Python 版と同じく Components V2（GamePanelView 形）で
+//!   送る。
 
 use std::collections::HashMap;
 use std::time::Duration;
@@ -30,8 +32,10 @@ use poise::futures_util::{Stream, StreamExt};
 use poise::serenity_prelude as serenity;
 use rand::SeedableRng;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateMessage,
-    CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, Message,
+    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateInputText,
+    CreateInteractionResponse, CreateInteractionResponseFollowup, CreateInteractionResponseMessage,
+    CreateMessage, CreateModal, CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption,
+    InputTextStyle, Message, ModalInteraction,
 };
 
 use crate::features::{Context, Data, Error};
@@ -44,10 +48,10 @@ use crate::shared::image::{draw_text_centered, rgba, to_png_bytes, TextFont};
 
 use super::board::{
     board_attachment, clear_session, defer_update, edit_board_panel, load_board_font,
-    member_ref_json, save_session, select_value,
+    member_ref_json, save_session, select_value, send_board_panel,
 };
 use super::current_month_key;
-use super::lobby::{respond_ephemeral, run_lobby, LobbyMember};
+use super::lobby::{prompt_modal, respond_ephemeral, run_lobby, LobbyMember};
 
 pub const GAME_ID: &str = "shogi";
 const RECRUIT_SECONDS: u64 = 45;
@@ -358,7 +362,11 @@ fn panel_embed(body: &str) -> CreateEmbed {
         .image(format!("attachment://{BOARD_FILE}"))
 }
 
-fn select_components(labels: &[(String, String)], custom_id: &str) -> Vec<CreateActionRow> {
+fn select_components(
+    labels: &[(String, String)],
+    custom_id: &str,
+    stage: Stage,
+) -> Vec<CreateActionRow> {
     let mut rows: Vec<CreateActionRow> = labels
         .chunks(SELECT_PAGE_SIZE)
         .map(|page| {
@@ -372,15 +380,78 @@ fn select_components(labels: &[(String, String)], custom_id: &str) -> Vec<Create
             )
         })
         .collect();
-    rows.push(CreateActionRow::Buttons(vec![
-        CreateButton::new("shogi:hand")
-            .label("持ち駒を使う")
-            .style(ButtonStyle::Primary),
-        CreateButton::new("shogi:cancel")
-            .label("戻る")
-            .style(ButtonStyle::Secondary),
-    ]));
+    // ボタン行は Python 版 ShogiMovePanel の状態別構成に合わせる:
+    // 駒選択では「持ち駒を使う」、それ以外では「戻る」。座標入力は
+    // 駒選択／移動先／打ち場所の3状態に出る（持ち駒選択では出ない）。
+    let hand_button = CreateButton::new("shogi:hand")
+        .label("持ち駒を使う")
+        .style(ButtonStyle::Primary);
+    let cancel_button = CreateButton::new("shogi:cancel")
+        .label("戻る")
+        .style(ButtonStyle::Secondary);
+    let coord_button = CreateButton::new("shogi:coord")
+        .label("座標を入力")
+        .style(ButtonStyle::Secondary);
+    let buttons = match stage {
+        Stage::Piece => vec![hand_button, coord_button],
+        Stage::Dest | Stage::DropDest => vec![cancel_button, coord_button],
+        Stage::Hand => vec![cancel_button],
+        Stage::Promote => vec![],
+    };
+    if !buttons.is_empty() {
+        rows.push(CreateActionRow::Buttons(buttons));
+    }
     rows
+}
+
+/// 座標モーダルの送信値（custom_id "coordinate"）を取り出す。
+fn modal_coordinate(submit: &ModalInteraction) -> String {
+    for row in &submit.data.components {
+        for component in &row.components {
+            if let serenity::ActionRowComponent::InputText(input) = component {
+                if input.custom_id == "coordinate" {
+                    return input.value.clone().unwrap_or_default();
+                }
+            }
+        }
+    }
+    String::new()
+}
+
+/// モーダル送信への followup（ephemeral）。defer 済みの送信に対して
+/// エラーを本人だけに知らせる（元: handle_coordinate_input の
+/// interaction.followup.send(..., ephemeral=True)）。
+async fn modal_followup_ephemeral(
+    http: &serenity::Context,
+    submit: &ModalInteraction,
+    content: &str,
+) {
+    let _ = submit
+        .create_followup(
+            http,
+            CreateInteractionResponseFollowup::new()
+                .content(content)
+                .ephemeral(true),
+        )
+        .await;
+}
+
+/// 座標モーダル（元: ShogiCoordinateModal）。
+/// 座標表記は X/Y 統一: 1桁目が X（横・左から）、2桁目が Y（縦・上から）。
+fn coordinate_modal() -> CreateModal {
+    CreateModal::new("shogi:coord", "盤面の座標を入力").components(vec![
+        CreateActionRow::InputText(
+            CreateInputText::new(
+                InputTextStyle::Short,
+                "座標 X・Y（横・縦）（例: 44 / 18）",
+                "coordinate",
+            )
+            .placeholder("X（左から）→Y（上から）の順に1〜9の数字を2桁で入力")
+            .min_length(2)
+            .max_length(2)
+            .required(true),
+        ),
+    ])
 }
 
 /// 将棋の募集と対戦を進行します（元: Shogi.start_recruit）
@@ -488,17 +559,17 @@ async fn run_game(ctx: Context<'_>, guild_id: u64, mut session: Session) -> Resu
     let channel_id = ctx.channel_id();
     let font = load_board_font();
     let mut rng = rand::rngs::StdRng::from_entropy();
-    let mut panel = channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(panel_embed("将棋を開始します。先手が初手です。"))
-                .add_file(board_attachment(
-                    render_board(&session.game, &[], None, font.as_ref()),
-                    BOARD_FILE,
-                )),
-        )
-        .await?;
+    let mut panel = send_board_panel(
+        http,
+        channel_id,
+        panel_embed("将棋を開始します。先手が初手です。"),
+        Vec::new(),
+        board_attachment(
+            render_board(&session.game, &[], None, font.as_ref()),
+            BOARD_FILE,
+        ),
+    )
+    .await?;
     let mut stream = Box::pin(panel.await_component_interactions(&shard).stream());
     let mut result_text: Option<String> = None;
     let mut idle = 0usize;
@@ -550,7 +621,7 @@ async fn run_game(ctx: Context<'_>, guild_id: u64, mut session: Session) -> Resu
         // 人の番
         let turn = tokio::time::timeout(
             Duration::from_secs(TURN_SECONDS),
-            take_turn(http, &mut session, &mut panel, &mut stream, &font),
+            take_turn(http, &shard, &mut session, &mut panel, &mut stream, &font),
         )
         .await;
         match turn {
@@ -610,6 +681,7 @@ enum Stage {
 /// 1手番分の操作（駒選択→移動先→成り確認／持ち駒→打ち場所）。
 async fn take_turn(
     http: &serenity::Context,
+    shard: &serenity::ShardMessenger,
     session: &mut Session,
     panel: &mut Message,
     stream: &mut (impl Stream<Item = ComponentInteraction> + Unpin),
@@ -636,7 +708,7 @@ async fn take_turn(
                         http,
                         panel,
                         panel_embed(&turn_body(session)),
-                        select_components(&disp, "shogi:select"),
+                        select_components(&disp, "shogi:select", Stage::Piece),
                         Some(board_attachment(
                             render_board(&session.game, &labels, None, font.as_ref()),
                             BOARD_FILE,
@@ -659,7 +731,7 @@ async fn take_turn(
                             "移動先の番号を選んでください（{}箇所）。",
                             dests.len()
                         )),
-                        select_components(&disp, "shogi:select"),
+                        select_components(&disp, "shogi:select", Stage::Dest),
                         Some(board_attachment(
                             render_board(&session.game, &labels, selected, font.as_ref()),
                             BOARD_FILE,
@@ -678,7 +750,7 @@ async fn take_turn(
                         http,
                         panel,
                         panel_embed("持ち駒を選択してください。"),
-                        select_components(&labels, "shogi:select"),
+                        select_components(&labels, "shogi:select", Stage::Hand),
                         Some(board_attachment(
                             render_board(&session.game, &[], None, font.as_ref()),
                             BOARD_FILE,
@@ -698,7 +770,7 @@ async fn take_turn(
                         http,
                         panel,
                         panel_embed("打ち場所を選択してください。"),
-                        select_components(&disp, "shogi:select"),
+                        select_components(&disp, "shogi:select", Stage::DropDest),
                         Some(board_attachment(
                             render_board(&session.game, &labels, None, font.as_ref()),
                             BOARD_FILE,
@@ -744,6 +816,98 @@ async fn take_turn(
             continue;
         }
         match interaction.data.custom_id.as_str() {
+            "shogi:coord" => {
+                // 座標入力（元: ShogiCoordinateButton →
+                // ShogiCoordinateModal → handle_coordinate_input）。
+                // 持ち駒選択と成り確認の状態ではボタン自体が出ない。
+                if !matches!(stage, Stage::Piece | Stage::Dest | Stage::DropDest) {
+                    continue;
+                }
+                let Some(submit) = prompt_modal(
+                    http,
+                    shard,
+                    &interaction,
+                    coordinate_modal(),
+                    "shogi:coord",
+                    current.unwrap_or(0),
+                    Duration::from_secs(TURN_SECONDS),
+                )
+                .await
+                else {
+                    continue;
+                };
+                // Python 版と同じく、まず defer してから followup で
+                // 結果を知らせる。
+                let _ = submit
+                    .create_response(
+                        http,
+                        CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
+                    )
+                    .await;
+                let text = modal_coordinate(&submit);
+                let digits: Vec<char> = text.chars().collect();
+                if digits.len() != 2 || !digits.iter().all(|c| c.is_ascii_digit()) {
+                    continue;
+                }
+                // 入力順は X（横・左から）→ Y（縦・上から）。
+                let col = digits[0] as i64 - '1' as i64;
+                let row = digits[1] as i64 - '1' as i64;
+                if !(0..9).contains(&row) || !(0..9).contains(&col) {
+                    modal_followup_ephemeral(
+                        http,
+                        &submit,
+                        "座標は11〜99の範囲で入力してください。",
+                    )
+                    .await;
+                    continue;
+                }
+                let pos: Pos = (row as usize, col as usize);
+                match stage {
+                    Stage::Piece => {
+                        if session.game.legal_destinations(pos.0, pos.1).is_empty() {
+                            modal_followup_ephemeral(
+                                http,
+                                &submit,
+                                "その座標の駒は選択できません。",
+                            )
+                            .await;
+                            continue;
+                        }
+                        selected = Some(pos);
+                        stage = Stage::Dest;
+                        draw!();
+                    }
+                    Stage::Dest => {
+                        let from = selected.unwrap();
+                        let piece = session.game.board[from.0][from.1];
+                        let needs_choice = match piece {
+                            Some(piece) => {
+                                session.game.can_promote(piece, from.0, pos.0)
+                                    && !is_forced_promotion(Some(piece), pos.0)
+                            }
+                            None => false,
+                        };
+                        if needs_choice {
+                            pending = Some((from, pos));
+                            stage = Stage::Promote;
+                            draw!();
+                            continue;
+                        }
+                        if session.game.make_move(Some(from), pos, false, None) {
+                            return TurnOutcome::Moved;
+                        }
+                        modal_followup_ephemeral(http, &submit, "その手は指せません。").await;
+                    }
+                    Stage::DropDest => {
+                        let pt = selected_drop.unwrap();
+                        if session.game.make_move(None, pos, false, Some(pt)) {
+                            return TurnOutcome::Moved;
+                        }
+                        modal_followup_ephemeral(http, &submit, "その場所には打てません。").await;
+                    }
+                    Stage::Hand | Stage::Promote => {}
+                }
+            }
             "shogi:hand" => {
                 let _ = defer_update(http, &interaction).await;
                 if session.game.get_hand_pieces().is_empty() {

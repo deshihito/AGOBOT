@@ -15,20 +15,19 @@
 //!   （毎回 webhooks() を引く。zeta.rs の get_or_create_webhook と同型）。
 //! - アバターは原本の display_avatar（ギルドアバター優先）相当に
 //!   メンバー経由で解決する。
-//! - パネルは /general 本体の V2 パネルではなく、ephemeral の
-//!   Embed + セレクト/ボタンで再描画する（panel.rs の既存パネルと同型）。
+//! - パネルは /general 本体の V2 パネルと同型に、Components V2
+//!   （PanelLayoutView 形）の ephemeral パネルで再描画する。
 
 use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
     ButtonStyle, ChannelId, ChannelType, CreateActionRow, CreateAllowedMentions, CreateAttachment,
-    CreateButton, CreateEmbed, CreateInteractionResponse, CreateInteractionResponseMessage,
-    CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, CreateWebhook, ExecuteWebhook,
-    Message, ReactionType,
+    CreateButton, CreateEmbed, CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption,
+    CreateWebhook, ExecuteWebhook, Message, ReactionType,
 };
 
-use super::econ::{disable_components, wait_owner_action};
+use super::econ::wait_owner_action;
 use crate::features::{Data, Error};
 use crate::logic::general::libretranslate::{
     interpret_response, resolve_config, translate_payload, translate_url, TranslateOutcome,
@@ -399,12 +398,9 @@ pub async fn open_panel(
     let guild_id = source.guild_id().map(|g| g.get() as i64);
     let mut settings = load_settings(data, owner, guild_id);
     let Some(message) = source
-        .respond_with(
+        .respond_cv2(
             http,
-            None,
-            Some(panel_embed(&settings)),
-            panel_components(&settings),
-            Vec::new(),
+            &crate::shared::cv2::panel_data(&panel_embed(&settings), &panel_components(&settings)),
             true,
         )
         .await
@@ -415,7 +411,9 @@ pub async fn open_panel(
     loop {
         let Some(action) = wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            // タイムアウト時は原本 PanelLayoutView の既定動作どおり
+            // メッセージを削除する（独自 on_timeout を持たないため）。
+            let _ = message.delete(http).await;
             return Ok(());
         };
         match action.data.custom_id.as_str() {
@@ -441,16 +439,15 @@ pub async fn open_panel(
             }
             _ => continue,
         }
-        action
-            .create_response(
-                http,
-                CreateInteractionResponse::UpdateMessage(
-                    CreateInteractionResponseMessage::new()
-                        .embed(panel_embed(&settings))
-                        .components(panel_components(&settings)),
-                ),
-            )
-            .await?;
+        crate::shared::cv2::respond_update(
+            &http.http,
+            &action,
+            &crate::shared::cv2::panel_edit_data(
+                &panel_embed(&settings),
+                &panel_components(&settings),
+            ),
+        )
+        .await?;
     }
 }
 

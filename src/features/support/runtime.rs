@@ -2250,7 +2250,9 @@ async fn poll_sns(
                             sns_settings.role_id
                         };
                         let message = panels2::sns_notification(sub, item, role_id);
-                        match channel_id.send_message(&ctx.http, message).await {
+                        match crate::shared::cv2::send_message(&ctx.http, channel_id, &message)
+                            .await
+                        {
                             Ok(_) => sent_ids.push(item.id.clone()),
                             Err(_) => {
                                 send_error = true;

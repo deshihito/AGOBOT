@@ -8,6 +8,7 @@
 pub mod babanuki;
 pub mod bingo;
 pub mod board;
+pub mod card_image;
 pub mod chess;
 pub mod cipher;
 pub mod clan;
