@@ -25,6 +25,14 @@ mod viewslopper;
 mod vs_core;
 mod vs_history;
 mod vs_result;
+mod wb_daynight;
+mod wb_mapgen;
+mod wb_move;
+mod wb_presence;
+mod wb_save;
+mod wb_stamina;
+mod wb_textures;
+mod worldbox;
 
 use wasm_bindgen::prelude::*;
 
@@ -44,4 +52,5 @@ pub fn main() {
     games_grid::init();
     status_charts::init();
     settings_form::init();
+    worldbox::init();
 }

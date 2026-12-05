@@ -4,7 +4,8 @@
 //! 一覧の検索・絞り込み・ランダム選出は WASM クライアント（games_grid）が
 //! 担い、サーバーはカタログからの描画（ジャンルセクション・デイリー帯・
 //! 全カード＋ツールバー）とカードの判定材料（data-* 属性）を出す。
-//! 各ゲーム本体（*Client）は未移植で、詳細ページはヘッダー＋プレースホルダ。
+//! 各ゲーム本体（*Client）は順次 WASM 化中で、worldbox はコア実装済み
+//! （詳細は PORTING-WEB.md）。
 
 use std::sync::Arc;
 
@@ -345,6 +346,57 @@ fn detail_header(game: &WebGame) -> String {
     out
 }
 
+/// worldbox のシェル（原本: app/games/worldbox/WorldBoxClient.tsx の
+/// ゲート画面とステージ構造）。中身の振る舞いは WASM クライアント
+/// （web/client の worldbox モジュール）が data-wb-* 要素へ足す。
+fn worldbox_shell() -> String {
+    let btn = "min-height:40px;padding:6px 14px;border-radius:10px;cursor:pointer;\
+border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.06);color:inherit;\
+touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none";
+    format!(
+        "<div class=\"wb-shell\" data-worldbox-root=\"1\">\
+<div data-wb-gate=\"1\" style=\"display:flex;flex-direction:column;align-items:center;\
+justify-content:center;gap:14px;padding:20px;box-sizing:border-box;text-align:center;height:100%\">\
+<h1 style=\"font-size:28px;margin:0\">AGO WORLD BOX</h1>\
+<p role=\"status\" style=\"margin:0\" data-wb-gate-status=\"1\">読み込み中…</p>\
+<div data-wb-gate-actions=\"1\" style=\"display:none;flex-direction:column;align-items:center;gap:14px\">\
+<a href=\"/api/auth/discord/authorize?next=/games/worldbox\" \
+style=\"{btn};text-decoration:none;display:inline-flex;align-items:center\">Discordでログイン</a>\
+<a href=\"/games\" style=\"color:#9fd8e8;font-size:13px\">ゲーム一覧へ</a>\
+</div></div>\
+<div data-wb-stage-wrap=\"1\" style=\"display:none;flex-direction:column;height:100%\">\
+<div data-wb-stage=\"1\" style=\"position:relative;touch-action:none;width:100%;flex:1 1 auto;min-height:0\">\
+<canvas data-wb-canvas=\"1\" aria-label=\"AGO WORLD BOX の見下ろしマップ。スティックか WASD で歩けます\" \
+style=\"width:100%;height:100%;display:block;touch-action:none;user-select:none;\
+-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent\"></canvas>\
+<div role=\"status\" data-wb-status=\"1\" style=\"position:absolute;top:calc(10px + env(safe-area-inset-top, 0px));\
+left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:10px;background:rgba(0,0,0,0.55);\
+color:#fff;font-size:12px;line-height:1.5;white-space:nowrap;pointer-events:none;z-index:4;\
+max-width:calc(100% - 176px);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis\"></div>\
+<button type=\"button\" data-wb-menu-btn=\"1\" aria-label=\"メニュー\" aria-expanded=\"false\" \
+style=\"{btn};position:absolute;left:calc(10px + env(safe-area-inset-left, 0px));\
+top:calc(10px + env(safe-area-inset-top, 0px));min-height:40px;min-width:44px;z-index:7;\
+padding:4px 10px;font-size:18px;line-height:1;background:rgba(0,0,0,0.55);color:#fff\">≡</button>\
+<button type=\"button\" data-wb-fs-btn=\"1\" aria-label=\"全画面にする\" aria-pressed=\"false\" \
+style=\"{btn};position:absolute;right:calc(10px + env(safe-area-inset-right, 0px));\
+top:calc(10px + env(safe-area-inset-top, 0px));min-height:40px;z-index:5;\
+padding:4px 12px;font-size:12px;line-height:1;background:rgba(0,0,0,0.55);color:#fff\">全画面</button>\
+<canvas data-wb-minimap=\"1\" width=\"256\" height=\"256\" aria-label=\"周辺マップ\" \
+style=\"position:absolute;right:calc(10px + env(safe-area-inset-right, 0px));\
+top:calc(10px + env(safe-area-inset-top, 0px));width:112px;height:112px;border-radius:10px;\
+border:1px solid rgba(255,255,255,0.35);background:rgba(0,0,0,0.25);pointer-events:none\"></canvas>\
+<div data-wb-menu=\"1\" style=\"display:none;position:absolute;left:calc(10px + env(safe-area-inset-left, 0px));\
+top:calc(58px + env(safe-area-inset-top, 0px));gap:6px;padding:8px;border-radius:10px;\
+background:rgba(0,0,0,0.72);color:#fff;z-index:8;max-height:calc(100% - 68px);\
+max-width:calc(100% - 20px);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y\">\
+<div data-wb-menu-season=\"1\" style=\"font-size:12px;opacity:0.85;padding:2px 4px\"></div>\
+<button type=\"button\" data-wb-menu-map=\"1\" style=\"{btn}\">マップを隠す</button>\
+<button type=\"button\" data-wb-menu-close=\"1\" style=\"{btn}\">閉じる</button>\
+</div>\
+</div></div></div>"
+    )
+}
+
 /// GET /games/{id} （原本: app/games/[id]/page.tsx）
 /// ゲーム本体はクライアント処理のため、ヘッダー＋ステージのプレースホルダを出す。
 /// worldbox / lll / dreaming は原本どおり独立シェル（共通クロームなし）。
@@ -382,6 +434,9 @@ pub async fn game_detail_page(
 
     // 独立シェル組（worldbox / lll / dreaming）はヘッダーも出さない（原本どおり）。
     if meta.chromeless {
+        if game.slug == "worldbox" {
+            return render_page(&state, &path, &meta, user.as_ref(), &worldbox_shell());
+        }
         // 原本はクライアント本体のみを返す（見出し等の前置きなし）。画面本体は
         // 未移植のため、ここでは案内だけを素の section で出す。lll / dreaming は
         // 原本クライアントが個別 CSS を import するため、その配信リンクを先行配線する。
@@ -443,6 +498,27 @@ mod tests {
         let html = game_card(&soon_owned, false);
         assert!(html.contains("game-card-disabled"));
         assert!(html.contains("準備中"));
+    }
+
+    #[test]
+    fn worldbox_shell_has_gate_and_stage() {
+        let html = worldbox_shell();
+        // ゲート画面（原本 WorldBoxClient の !gateOk 描画）。
+        assert!(html.contains("data-worldbox-root=\"1\""));
+        assert!(html.contains("AGO WORLD BOX"));
+        assert!(html.contains("読み込み中…"));
+        assert!(html.contains("/api/auth/discord/authorize?next=/games/worldbox"));
+        assert!(html.contains("Discordでログイン"));
+        // ステージ（canvas・ステータスバー・≡・全画面・ミニマップ・メニュー）。
+        assert!(html.contains("data-wb-canvas=\"1\""));
+        assert!(html.contains("data-wb-status=\"1\""));
+        assert!(html.contains("data-wb-menu-btn=\"1\""));
+        assert!(html.contains("data-wb-fs-btn=\"1\""));
+        assert!(html.contains("data-wb-minimap=\"1\""));
+        assert!(html.contains("data-wb-menu=\"1\""));
+        // 初期状態ではステージとメニューは隠れている。
+        assert!(html.contains("data-wb-stage-wrap=\"1\" style=\"display:none"));
+        assert!(html.contains("data-wb-menu=\"1\" style=\"display:none"));
     }
 
     #[test]
