@@ -10,21 +10,25 @@
 //! 既知の差分:
 //! - Python 版の ASR はローカル Vosk モデル。Rust 版は文字起こしと同じ
 //!   Sarashina ASR を使う（キー未設定時は開始できない）。
-//! - Python 版は Webhook で字幕風に投稿する。Rust 版は通常メッセージ。
-//! - セッションの再起動復旧（restore.py）は未配線。
 
 use std::collections::{HashMap, VecDeque};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
-use serenity::{ChannelId, CreateMessage};
+use serenity::{ChannelId, CreateWebhook, ExecuteWebhook, GuildId, Webhook};
 
-use crate::features::{Context, Error};
+use crate::features::{Context, Data, Error};
 use crate::logic::general::ai::sarashina;
+use crate::logic::support::emojis::MUSIC;
 use crate::logic::vc::karaoke::{
     is_recognizable, score_lyrics, KaraokeSessionState, UtteranceBuffer, UtteranceEvent,
 };
+use crate::logic::vc::vc_feature_restore as feature_restore;
+use crate::logic::vc::vc_feature_restore::Json as RestoreJson;
+
+/// vc_feature_restore での機能名（元: voice_session の機能名 "karaoke"）。
+const FEATURE: &str = "karaoke";
 
 /// カラオケセッション（ギルドごと）。
 pub struct KaraokeSession {
@@ -34,6 +38,12 @@ pub struct KaraokeSession {
     pending: Mutex<VecDeque<(u64, Vec<u8>)>>,
     /// 結果を送るテキストチャンネル。
     pub text_channel_id: u64,
+    /// 字幕送信用 Webhook「Karaoke-Lyrics」。
+    pub webhook: Webhook,
+    /// 歌唱者（開始した本人）の表示名（字幕の投稿者名に使う）。
+    pub owner_name: String,
+    /// 歌唱者のアバター URL（字幕の投稿アイコンに使う）。
+    pub owner_avatar: Option<String>,
     /// ワーカーの世代（停止時に古いワーカーを無効化する）。
     pub generation: u64,
 }
@@ -86,38 +96,224 @@ async fn worker(
         if session.generation != generation {
             return;
         }
-        for (user_id, audio) in session.take_pending() {
+        for (_user_id, audio) in session.take_pending() {
             let wav = super::transcription::wav_16k_mono(&audio);
             let recognized = super::transcription::transcribe_audio(&wav).await;
             let Ok(Some(text)) = recognized else {
                 continue;
             };
-            let (score, average, sung) = {
+            // 採点はセッション状態へ積む（表示は score / stop のとき。
+            // Python 版も採点は _score のオンデマンド表示）。
+            {
                 let mut session_state = session.state.lock().unwrap();
                 let lyrics = session_state.lyrics.clone();
                 let result = score_lyrics(&text, &lyrics);
                 session_state.add_line_score(result.score);
-                (
-                    result,
-                    session_state.average_score(),
-                    session_state.sung_lines,
-                )
-            };
-            let _ = ChannelId::new(session.text_channel_id)
-                .send_message(
-                    &ctx,
-                    CreateMessage::new().content(format!(
-                        "🎤 <@{user_id}> 「{}」\n{} **{:.1} 点**（{} 行目 / 平均 {:.1} 点）",
-                        text.chars().take(100).collect::<String>(),
-                        score.label,
-                        score.score,
-                        sung,
-                        average,
-                    )),
-                )
-                .await;
+            }
+            // 字幕は Webhook「Karaoke-Lyrics」から歌唱者名義で投稿する
+            // （元: session.py の _make_subtitle_sender）。
+            let mut execute = ExecuteWebhook::new()
+                .content(format!("{MUSIC} {text}"))
+                .username(format!("🎤 {}", session.owner_name));
+            if let Some(avatar) = &session.owner_avatar {
+                execute = execute.avatar_url(avatar);
+            }
+            let _ = session.webhook.execute(&ctx, false, execute).await;
         }
     }
+}
+
+/// 対象チャンネルの Webhook「Karaoke-Lyrics」を取得/作成する
+/// （元: session.py の _get_or_create_webhook。作法は文字起こしの
+/// 「STT-Transcriber」と同じ find-or-create）。
+pub(crate) async fn get_or_create_webhook(
+    ctx: &serenity::Context,
+    channel_id: ChannelId,
+) -> Result<Webhook, Error> {
+    let webhooks = channel_id.webhooks(ctx).await?;
+    let bot_id = ctx.cache.current_user().id;
+    for webhook in webhooks {
+        if webhook.name.as_deref() == Some("Karaoke-Lyrics")
+            && webhook.user.as_ref().map(|u| u.id) == Some(bot_id)
+        {
+            return Ok(webhook);
+        }
+    }
+    let webhook = channel_id
+        .create_webhook(ctx, CreateWebhook::new("Karaoke-Lyrics"))
+        .await?;
+    Ok(webhook)
+}
+
+/// 再開用スナップショットを保存する（元: karaoke/restore.py の
+/// _save_resume_snapshot）。歌唱履歴・採点は保存しない。
+fn save_resume_snapshot(
+    guild_id: u64,
+    voice_channel_id: u64,
+    text_channel_id: u64,
+    user_id: u64,
+    user_display_name: Option<&str>,
+    user_name: &str,
+    lyrics: &str,
+) {
+    let entry = feature_restore::build_entry(
+        Some(voice_channel_id),
+        Some(text_channel_id),
+        Some(feature_restore::EntryUser {
+            id: Some(user_id),
+            display_name: user_display_name,
+            name: Some(user_name),
+        }),
+        RestoreJson::Obj(vec![(
+            "target_lyrics".to_string(),
+            RestoreJson::Str(lyrics.to_string()),
+        )]),
+    );
+    feature_restore::save_feature(FEATURE, guild_id as i64, &entry);
+}
+
+/// 指定チャンネルに Bot 以外の人がいるか（元: vc_feature_restore.has_humans）。
+fn channel_has_humans(ctx: &serenity::Context, guild_id: u64, channel_id: u64) -> bool {
+    let Some(guild) = ctx.cache.guild(GuildId::new(guild_id)) else {
+        return false;
+    };
+    guild.voice_states.values().any(|state| {
+        state.channel_id == Some(ChannelId::new(channel_id))
+            && state
+                .member
+                .as_ref()
+                .map(|member| !member.user.bot)
+                .unwrap_or(false)
+    })
+}
+
+/// Bot 再起動後にカラオケを自動再開する（元: restore_after_restart）。
+/// 保存済みエントリごとに、人が VC に残っていれば同じお題の新規
+/// セッションとして再開する。復旧できないギルドはスナップショットを
+/// 掃除する。main.rs の起動フックから呼ばれる想定。
+pub async fn restore_after_restart(ctx: &serenity::Context, data: &Data) {
+    let env = |key: &str| std::env::var(key).ok();
+    let has_key = !sarashina::api_keys(&env).is_empty();
+    for (guild_id, entry) in feature_restore::load_feature_entries(FEATURE) {
+        let restored = has_key && restore_session(ctx, data, guild_id as u64, &entry).await;
+        if !restored {
+            feature_restore::clear_feature(FEATURE, guild_id);
+        }
+    }
+}
+
+/// 1ギルド分の再開（元: karaoke/entry.py の _restore_session）。
+async fn restore_session(
+    ctx: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    entry: &RestoreJson,
+) -> bool {
+    let settings = entry.get("settings");
+    if let Some(settings) = settings {
+        if !settings.is_obj() {
+            return false; // settings が壊れているスナップショットは復旧対象にしない
+        }
+    }
+    let Some(lyrics) = settings
+        .and_then(|s| feature_restore::entry_str(s, "target_lyrics"))
+        .filter(|l| !l.trim().is_empty())
+    else {
+        return false;
+    };
+
+    let Some(voice_channel_id) = feature_restore::entry_id(entry, "voice_channel_id") else {
+        return false;
+    };
+    let Some(text_channel_id) = feature_restore::entry_id(entry, "text_channel_id") else {
+        return false;
+    };
+    if ctx.cache.guild(GuildId::new(guild_id)).is_none() {
+        return false;
+    }
+    if !channel_has_humans(ctx, guild_id, voice_channel_id) {
+        return false;
+    }
+    if data.vc.karaoke.lock().unwrap().contains_key(&guild_id) {
+        return false;
+    }
+    let user_id = feature_restore::entry_id(entry, "user_id").unwrap_or(0);
+    let user_name =
+        feature_restore::fallback_user_name(feature_restore::entry_str(entry, "user_name"))
+            .to_string();
+    let webhook = match get_or_create_webhook(ctx, ChannelId::new(text_channel_id)).await {
+        Ok(webhook) => webhook,
+        Err(_) => return false,
+    };
+    if super::acquire_connection(
+        ctx,
+        data,
+        guild_id,
+        voice_channel_id,
+        FEATURE,
+        user_id,
+        &user_name,
+        text_channel_id,
+    )
+    .await
+    .is_err()
+    {
+        return false;
+    }
+    // 歌唱者（開始者）の表示名とアバターを引き直す。
+    let (owner_name, owner_avatar) = ctx
+        .cache
+        .guild(GuildId::new(guild_id))
+        .and_then(|guild| {
+            guild
+                .voice_states
+                .get(&serenity::UserId::new(user_id))
+                .and_then(|state| state.member.clone())
+                .map(|member| {
+                    (
+                        member.display_name().to_string(),
+                        Some(
+                            member
+                                .user
+                                .avatar_url()
+                                .unwrap_or_else(|| member.user.default_avatar_url()),
+                        ),
+                    )
+                })
+        })
+        .unwrap_or_else(|| (user_name.clone(), None));
+    let generation = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos() as u64)
+        .unwrap_or(0);
+    let session = Arc::new(KaraokeSession {
+        state: Mutex::new(KaraokeSessionState::new(guild_id, user_id, "", lyrics)),
+        buffers: Mutex::new(HashMap::new()),
+        pending: Mutex::new(VecDeque::new()),
+        text_channel_id,
+        webhook,
+        owner_name,
+        owner_avatar,
+        generation,
+    });
+    data.vc.karaoke.lock().unwrap().insert(guild_id, session);
+    save_resume_snapshot(
+        guild_id,
+        voice_channel_id,
+        text_channel_id,
+        user_id,
+        feature_restore::entry_str(entry, "user_name"),
+        &user_name,
+        lyrics,
+    );
+    tokio::spawn(worker(ctx.clone(), data.vc.clone(), guild_id, generation));
+    let _ = ChannelId::new(text_channel_id)
+        .say(
+            ctx,
+            format!("🎤 カラオケを再開しました！\n\n📜 **お題の歌詞:**\n```\n{lyrics}\n```"),
+        )
+        .await;
+    true
 }
 
 /// カラオケ開始（元: _start）。
@@ -185,6 +381,46 @@ pub async fn start_impl(ctx: Context<'_>, lyrics: Option<String>) -> Result<(), 
         ctx.say(message).await?;
         return Ok(());
     }
+    let webhook = match get_or_create_webhook(ctx.serenity_context(), ctx.channel_id()).await {
+        Ok(webhook) => webhook,
+        Err(e) => {
+            super::release_connection(
+                ctx.serenity_context(),
+                ctx.data(),
+                guild_id.get(),
+                Some("karaoke"),
+            )
+            .await;
+            ctx.say(format!(
+                "Webhookの取得に失敗しました（Botに「ウェブフックの管理」権限が必要な場合があります）: {e}"
+            ))
+            .await?;
+            return Ok(());
+        }
+    };
+    // 歌唱者の表示名とアバター（字幕の投稿名義に使う）。
+    let (owner_name, owner_avatar) = ctx
+        .serenity_context()
+        .cache
+        .guild(guild_id)
+        .and_then(|guild| {
+            guild
+                .voice_states
+                .get(&ctx.author().id)
+                .and_then(|state| state.member.clone())
+                .map(|member| {
+                    (
+                        member.display_name().to_string(),
+                        Some(
+                            member
+                                .user
+                                .avatar_url()
+                                .unwrap_or_else(|| member.user.default_avatar_url()),
+                        ),
+                    )
+                })
+        })
+        .unwrap_or_else(|| (ctx.author().name.clone(), None));
     let generation = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_nanos() as u64)
@@ -199,6 +435,9 @@ pub async fn start_impl(ctx: Context<'_>, lyrics: Option<String>) -> Result<(), 
         buffers: Mutex::new(HashMap::new()),
         pending: Mutex::new(VecDeque::new()),
         text_channel_id: ctx.channel_id().get(),
+        webhook,
+        owner_name: owner_name.clone(),
+        owner_avatar,
         generation,
     });
     ctx.data()
@@ -207,6 +446,16 @@ pub async fn start_impl(ctx: Context<'_>, lyrics: Option<String>) -> Result<(), 
         .lock()
         .unwrap()
         .insert(guild_id.get(), session);
+    // 再開用スナップショットを保存する（元: _save_resume_snapshot）。
+    save_resume_snapshot(
+        guild_id.get(),
+        user_channel.get(),
+        ctx.channel_id().get(),
+        ctx.author().id.get(),
+        Some(owner_name.as_str()),
+        &ctx.author().name,
+        &lyrics,
+    );
     tokio::spawn(worker(
         ctx.serenity_context().clone(),
         ctx.data().vc.clone(),
@@ -239,6 +488,7 @@ pub async fn stop_impl(ctx: Context<'_>) -> Result<(), Error> {
         .await?;
         return Ok(());
     };
+    feature_restore::clear_feature(FEATURE, guild_id.get() as i64);
     super::release_connection(
         ctx.serenity_context(),
         ctx.data(),
@@ -315,6 +565,15 @@ mod tests {
             buffers: Mutex::new(HashMap::new()),
             pending: Mutex::new(VecDeque::new()),
             text_channel_id: 7,
+            webhook: serde_json::from_value(serde_json::json!({
+                "id": "1",
+                "type": 1,
+                "channel_id": "7",
+                "token": "test-token"
+            }))
+            .unwrap(),
+            owner_name: "alice".to_string(),
+            owner_avatar: None,
             generation: 1,
         };
         // 他人の発話はバッファにも入らない。

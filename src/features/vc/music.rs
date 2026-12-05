@@ -10,16 +10,24 @@
 //! Songbird の YoutubeDl 入力が再解決する（Python 版 check_queue と同じ）。
 //!
 //! 既知の差分:
-//! - speed / eq は ffmpeg フィルタ経路（RawAdapter への PCM 供給）で
-//!   実装した。立体音響（spatial）の DSP 本体（spatial.py の
+//! - speed / eq / files は実装済み（speed・eq は ffmpeg フィルタ経路＝
+//!   RawAdapter への PCM 供給、files はチャンネル内添付の ID 一覧）。
+//!   立体音響（spatial）の DSP 本体（spatial.py の
 //!   PythonSpatialAudioSource）は未移植で、状態・パネル・引数検証と
 //!   eq='spatial' の保持のみ実装し、再生音声への立体音響処理は
 //!   かからない。spatial 選択時の速度変更は atempo のみ適用される。
-//! - Spotify プレイリストの展開は未配線（API 連携待ち）。YouTube /
-//!   SoundCloud のプレイリストは yt-dlp の flat 抽出で展開する。
-//! - 再生履歴はメモリ上のみ（Python 版はファイルへ永続化する。
-//!   ロジック側 MusicHistoryStore に直列化が無いため）。
-//! - 再起動復旧（restore）は未配線。
+//! - Spotify プレイリストは認証不要の埋め込みページ（open.spotify.com
+//!   の embed）から曲目を取り、YouTube 検索キューへ変換して展開する
+//!   （原本は spotify_scraper 経由）。YouTube / SoundCloud の
+//!   プレイリストは yt-dlp の flat 抽出で展開する。
+//! - 再生履歴は `data/music_history.json` へ永続化する（原本 history.py
+//!   と同じ保存形式・flush 間隔。読み込みは初回利用時に遅延で行う）。
+//! - 再起動復旧（restore.py）: 再生開始・停止・キュー投入などの節目で
+//!   `data/voice_restore.json` の "music" セクションへスナップショットを
+//!   保存し、起動時は [`restore_music_after_restart`] が「人が残っている
+//!   VC」へ通知なしで復旧する（main.rs からの呼び出し配線が前提）。
+//!   原本の30秒定期保存ループに相当する入口として
+//!   [`save_all_music_snapshots`] も用意してある。
 //! - パネルは Components V2 ではなく Embed＋ボタンで送る（既定方針）。
 
 use std::collections::{HashSet, VecDeque};
@@ -38,10 +46,12 @@ use tokio::sync::mpsc;
 
 use crate::features::{Context, Data, Error};
 use crate::logic::vc::music::{
-    format_search_duration, select_autoplay_candidate, serialize_personal_playlist, source_kind,
-    track_key, AutoplayRng, CurrentTrack, QueueItem, MAX_CONSECUTIVE_AUTO, MAX_PLAYLIST_ITEMS,
-    MAX_QUEUE_SIZE,
+    deserialize_music_state, format_search_duration, select_autoplay_candidate,
+    serialize_music_state, serialize_personal_playlist, source_kind, spotify_embed_url,
+    spotify_queue_entry, track_key, AutoplayRng, CurrentTrack, Json as MusicJson, MusicStateView,
+    QueueItem, MAX_CONSECUTIVE_AUTO, MAX_PLAYLIST_ITEMS, MAX_QUEUE_SIZE,
 };
+use crate::shared::http::{HttpRequest as SharedHttpRequest, HttpTransport, ReqwestTransport};
 
 /// /music のアクション（元: VoiceCog.MUSIC_ACTIONS）。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, poise::ChoiceParameter)]
@@ -181,6 +191,12 @@ pub struct MusicGuild {
     pub fdn_wet: Option<f64>,
     /// リバーブ解像度（元: state['fdn_resolution']）。
     pub fdn_resolution: Option<i64>,
+    /// 実行中のプレイリスト一括読込タスク（元: state['playlist_load_task']。
+    /// 新しい読込が始まるときに前回分を中断するために保持する）。
+    pub playlist_load: Option<tokio::task::AbortHandle>,
+    /// 操作パネルのメッセージ参照（チャンネル ID, メッセージ ID。
+    /// 復旧スナップショットの panel 用。元: state['panel_message']）。
+    pub panel_ref: Option<(u64, u64)>,
 }
 
 impl MusicGuild {
@@ -253,6 +269,441 @@ fn py_float(value: f64) -> String {
     }
 }
 
+// ---------------------------------------------------------------- 永続化
+
+/// ロジック層の最小 JSON と serde_json の相互変換。
+fn music_json_to_serde(value: &MusicJson) -> serde_json::Value {
+    match value {
+        MusicJson::Null => serde_json::Value::Null,
+        MusicJson::Bool(b) => serde_json::Value::Bool(*b),
+        MusicJson::Int(n) => serde_json::json!(*n),
+        MusicJson::Num(n) => serde_json::json!(*n),
+        MusicJson::Str(s) => serde_json::Value::String(s.clone()),
+        MusicJson::Arr(items) => {
+            serde_json::Value::Array(items.iter().map(music_json_to_serde).collect())
+        }
+        MusicJson::Obj(pairs) => serde_json::Value::Object(
+            pairs
+                .iter()
+                .map(|(k, v)| (k.clone(), music_json_to_serde(v)))
+                .collect(),
+        ),
+    }
+}
+
+fn music_json_from_serde(value: &serde_json::Value) -> MusicJson {
+    match value {
+        serde_json::Value::Null => MusicJson::Null,
+        serde_json::Value::Bool(b) => MusicJson::Bool(*b),
+        serde_json::Value::Number(n) => match n.as_i64() {
+            Some(i) => MusicJson::Int(i),
+            None => MusicJson::Num(n.as_f64().unwrap_or(0.0)),
+        },
+        serde_json::Value::String(s) => MusicJson::Str(s.clone()),
+        serde_json::Value::Array(items) => {
+            MusicJson::Arr(items.iter().map(music_json_from_serde).collect())
+        }
+        serde_json::Value::Object(map) => MusicJson::Obj(
+            map.iter()
+                .map(|(k, v)| (k.clone(), music_json_from_serde(v)))
+                .collect(),
+        ),
+    }
+}
+
+/// JSON を `<path>.tmp` 経由で原子的に書き出す（既存ストアと同じ手順）。
+fn write_json_file(path: &std::path::Path, value: &serde_json::Value) {
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+    }
+    let tmp = path.with_extension("json.tmp");
+    if std::fs::write(&tmp, value.to_string()).is_ok() {
+        let _ = std::fs::rename(&tmp, path);
+    }
+}
+
+/// 壁時計のエポック秒（スナップショットの saved_at 用）。
+fn epoch_seconds() -> f64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs_f64())
+        .unwrap_or(0.0)
+}
+
+// ------------------------------------------------ 再生履歴の永続化（台帳47）
+
+/// 再生履歴の保存先（元: history.py の default_path）。
+fn history_path() -> std::path::PathBuf {
+    std::env::var("MUSIC_HISTORY_DATA_PATH")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|_| std::path::PathBuf::from("data/music_history.json"))
+}
+
+fn history_loaded_flag() -> &'static std::sync::Mutex<bool> {
+    static FLAG: std::sync::OnceLock<std::sync::Mutex<bool>> = std::sync::OnceLock::new();
+    FLAG.get_or_init(|| std::sync::Mutex::new(false))
+}
+
+fn history_flushed_requests() -> &'static std::sync::Mutex<u32> {
+    static COUNT: std::sync::OnceLock<std::sync::Mutex<u32>> = std::sync::OnceLock::new();
+    COUNT.get_or_init(|| std::sync::Mutex::new(0))
+}
+
+/// 保存済み履歴をメモリストアへ読み込む（初回だけ。元: MusicHistoryStore._load。
+/// 壊れたファイルは `.broken-<時刻>` へ退避して空から始める）。
+pub fn ensure_history_loaded(state: &Arc<super::VcState>) {
+    {
+        let mut loaded = history_loaded_flag().lock().unwrap();
+        if *loaded {
+            return;
+        }
+        *loaded = true;
+    }
+    let path = history_path();
+    let text = match std::fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(_) => return, // ファイルが無ければ空のまま
+    };
+    match serde_json::from_str::<serde_json::Value>(&text) {
+        Ok(value) => {
+            let json = music_json_from_serde(&value);
+            let store = crate::logic::vc::music::MusicHistoryStore::from_json(&json, state.now());
+            *state.music_history.lock().unwrap() = store;
+        }
+        Err(_) => {
+            let broken = path.with_file_name(format!(
+                "{}.broken-{}",
+                path.file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default(),
+                epoch_seconds() as i64
+            ));
+            let _ = std::fs::rename(&path, &broken);
+        }
+    }
+}
+
+/// ロジック側ストアが flush 判定を立てていたらファイルへ書く
+/// （元: DirtyFlushMixin のバッチ flush。5件 / 10秒は history.py の値で、
+/// 判定は MusicHistoryStore.mark_dirty が持つ）。
+fn flush_music_history_if_needed(state: &Arc<super::VcState>) {
+    let payload = {
+        let store = state.music_history.lock().unwrap();
+        let mut last = history_flushed_requests().lock().unwrap();
+        if store.flush_requests == *last {
+            return;
+        }
+        *last = store.flush_requests;
+        music_json_to_serde(&store.to_json())
+    };
+    write_json_file(&history_path(), &payload);
+}
+
+// ------------------------------------------------ 復旧スナップショット（台帳48）
+
+/// 復旧スナップショットの保存先（元: voice_restore.py の default_path）。
+fn voice_restore_path() -> std::path::PathBuf {
+    std::env::var("VOICE_RESTORE_DATA_PATH")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|_| std::path::PathBuf::from("data/voice_restore.json"))
+}
+
+fn load_voice_restore_file() -> serde_json::Value {
+    std::fs::read_to_string(voice_restore_path())
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .filter(|value: &serde_json::Value| value.is_object())
+        .unwrap_or_else(|| serde_json::json!({}))
+}
+
+/// voice_restore ファイルの "music" セクションへ1ギルド分を書く
+/// （None は削除。他セクション・他ギルドは保持する。
+/// 元: VoiceRestoreStore.set_entry("music", ...)＋ flush）。
+fn write_music_snapshot_entry(guild_id: u64, entry: Option<serde_json::Value>) {
+    let mut root = load_voice_restore_file();
+    let root_obj = root.as_object_mut().expect("object root");
+    let section = root_obj
+        .entry("music".to_string())
+        .or_insert_with(|| serde_json::json!({}));
+    if !section.is_object() {
+        *section = serde_json::json!({});
+    }
+    let section = section.as_object_mut().expect("object section");
+    match entry {
+        Some(value) => {
+            section.insert(guild_id.to_string(), value);
+        }
+        None => {
+            section.remove(&guild_id.to_string());
+        }
+    }
+    write_json_file(&voice_restore_path(), &root);
+}
+
+/// 現在の再生状態をスナップショットへ書く（対象が無ければエントリ削除。
+/// 元: restore.py の _save_music_snapshot）。
+pub fn save_music_snapshot(state: &Arc<super::VcState>, guild_id: u64) {
+    let guild_state = state.music_guild(guild_id);
+    let view = {
+        let guild = guild_state.lock().unwrap();
+        // 再生位置は保存時点で確定させる（元: _serialize_music_state）。
+        let mut elapsed = guild.elapsed_offset;
+        if !guild.paused {
+            if let Some(started) = guild.started_at {
+                elapsed += started.elapsed().as_secs_f64() * guild.speed_or_default();
+            }
+        }
+        let current = guild.current.as_ref().map(|track| CurrentTrack {
+            stream_url: track.input.clone(),
+            title: track.title.clone(),
+            duration: track.duration,
+            b62_id: None,
+            is_yt: track.is_yt,
+        });
+        let page_url = guild
+            .current
+            .as_ref()
+            .filter(|track| track.is_yt)
+            .map(|track| track.input.clone());
+        let session = {
+            let text_channel_id = state
+                .session_text_channels
+                .lock()
+                .unwrap()
+                .get(&guild_id)
+                .copied();
+            let sessions = state.sessions.lock().unwrap();
+            sessions.get(&guild_id).map(|session| {
+                (
+                    session.channel_id.map(|id| id as u64),
+                    text_channel_id,
+                    Some(session.user_id as u64),
+                    Some(session.user_name.clone()),
+                )
+            })
+        };
+        MusicStateView {
+            queue: guild
+                .queue
+                .iter()
+                .map(|track| QueueItem {
+                    input: track.input.clone(),
+                    title: track.title.clone(),
+                    b62_id: None,
+                    is_yt: track.is_yt,
+                })
+                .collect(),
+            current,
+            current_yt_page_url: page_url,
+            is_paused: guild.paused,
+            start_time: None,
+            speed: guild.speed_or_default(),
+            elapsed_offset: elapsed,
+            autoplay_enabled: guild.autoplay,
+            volume: guild.volume_or_default() as f64,
+            eq: guild.eq_mode().to_string(),
+            custom_eq_filter: guild.custom_eq_filter.clone(),
+            loop_mode: match guild.loop_mode {
+                LoopMode::Off => "off".to_string(),
+                LoopMode::Track => "track".to_string(),
+                LoopMode::Queue => "queue".to_string(),
+            },
+            shuffle_enabled: guild.shuffle,
+            panel: guild.panel_ref,
+            session,
+        }
+    };
+    let entry =
+        serialize_music_state(&view, epoch_seconds()).map(|json| music_json_to_serde(&json));
+    write_music_snapshot_entry(guild_id, entry);
+}
+
+/// 全ギルド分のスナップショットを保存する（原本 _snapshot_loop の1回分。
+/// 30秒間隔の定期保存を親が配線するときの入口）。
+pub fn save_all_music_snapshots(state: &Arc<super::VcState>) {
+    let guild_ids: Vec<u64> = state.music.lock().unwrap().keys().copied().collect();
+    for guild_id in guild_ids {
+        save_music_snapshot(state, guild_id);
+    }
+    // 履歴の flush 判定が立っていればここでも拾う。
+    flush_music_history_if_needed(state);
+}
+
+/// Bot 再起動時の再生状態復旧（元: restore.py の restore_after_restart）。
+///
+/// 親（main.rs の ready ハンドラ）から1回呼ぶ想定:
+/// `restore_music_after_restart(ctx: &serenity::Context, data: &Data).await`
+///
+/// スナップショットが存在すれば常に reconcile し、復旧できないギルド
+/// （ギルド・チャンネル消滅、人がいない、再接続失敗）はスナップショットを
+/// 掃除する。ユーザーへの通知は送らない。
+pub async fn restore_music_after_restart(ctx: &serenity::Context, data: &Data) {
+    ensure_history_loaded(&data.vc);
+    let root = load_voice_restore_file();
+    let Some(section) = root
+        .get("music")
+        .and_then(|value| value.as_object())
+        .cloned()
+    else {
+        return;
+    };
+    for (guild_key, snapshot) in &section {
+        let Ok(guild_id) = guild_key.parse::<u64>() else {
+            continue;
+        };
+        if !restore_guild_music(ctx, data, guild_id, snapshot).await {
+            write_music_snapshot_entry(guild_id, None);
+        }
+    }
+}
+
+/// 1ギルド分の復旧（元: restore.py の _restore_guild_music）。
+/// 復旧できたら true。
+async fn restore_guild_music(
+    ctx: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    snapshot_json: &serde_json::Value,
+) -> bool {
+    let json = music_json_from_serde(snapshot_json);
+    let Some(snapshot) = deserialize_music_state(&json) else {
+        return false;
+    };
+    let Some(channel_id) = snapshot.voice_channel_id else {
+        return false;
+    };
+    // 復旧先 VC と「人が残っている」ことの確認。
+    let bot_id = ctx.cache.current_user().id;
+    let has_human = {
+        let Some(guild) = ctx.cache.guild(GuildId::new(guild_id)) else {
+            return false;
+        };
+        guild.voice_states.values().any(|state| {
+            state.channel_id == Some(ChannelId::new(channel_id))
+                && state.user_id != bot_id
+                && !guild
+                    .members
+                    .get(&state.user_id)
+                    .map(|member| member.user.bot)
+                    .unwrap_or(false)
+        })
+    };
+    if !has_human {
+        return false;
+    }
+    let user_id = snapshot.user_id.unwrap_or(0);
+    let user_name = snapshot
+        .user_name
+        .clone()
+        .unwrap_or_else(|| "だれか".to_string());
+    let text_channel_id = snapshot.text_channel_id.unwrap_or(channel_id);
+    if super::acquire_connection(
+        ctx,
+        data,
+        guild_id,
+        channel_id,
+        "music",
+        user_id,
+        &user_name,
+        text_channel_id,
+    )
+    .await
+    .is_err()
+    {
+        return false;
+    }
+    ensure_player_task(ctx, &data.vc, guild_id);
+    let guild_state = data.vc.music_guild(guild_id);
+    {
+        let mut guild = guild_state.lock().unwrap();
+        guild.text_channel_id = text_channel_id;
+        if let Some(volume) = snapshot.volume {
+            guild.volume = volume;
+        }
+        if let Some(speed) = snapshot.speed {
+            guild.speed = speed;
+        }
+        if let Some(eq) = &snapshot.eq {
+            guild.eq = eq.clone();
+        }
+        guild.custom_eq_filter = snapshot.custom_eq_filter.clone();
+        if let Some(loop_mode) = &snapshot.loop_mode {
+            guild.loop_mode = match loop_mode.as_str() {
+                "track" => LoopMode::Track,
+                "queue" => LoopMode::Queue,
+                _ => LoopMode::Off,
+            };
+        }
+        guild.shuffle = snapshot.shuffle_enabled;
+        guild.autoplay = snapshot.autoplay_enabled;
+        if user_id != 0 {
+            guild.requesters.insert(user_id);
+        }
+        for item in &snapshot.queue {
+            if guild.queue.len() >= MAX_QUEUE_SIZE {
+                break;
+            }
+            guild.queue.push_back(MusicTrack {
+                input: item.input.clone(),
+                title: item.title.clone(),
+                duration: None,
+                requester_id: user_id,
+                is_yt: item.is_yt,
+            });
+        }
+        guild.panel_ref = snapshot.panel;
+    }
+    if let Some(current) = &snapshot.current {
+        // 再生中だった曲: YouTube はページ URL、それ以外は保存済み
+        // ストリーム URL から再開する（元: _restore_current_track）。
+        let input = if current.is_yt {
+            match &current.page_url {
+                Some(url) => url.clone(),
+                None => return false,
+            }
+        } else {
+            match &current.stream_url {
+                Some(url) => url.clone(),
+                None => return false,
+            }
+        };
+        let track = MusicTrack {
+            input,
+            title: current.filename.clone().unwrap_or_default(),
+            duration: current.duration,
+            requester_id: user_id,
+            is_yt: current.is_yt,
+        };
+        // 一時停止中だった場合は止めたまま組み立て直し、それ以外は
+        // 保存位置（elapsed）から再開する。どちらも通知は送らない。
+        start_track_with(
+            ctx,
+            &data.vc,
+            guild_id,
+            track,
+            current.elapsed,
+            snapshot.is_paused,
+            false,
+        )
+        .await;
+    } else {
+        let next = {
+            let mut guild = guild_state.lock().unwrap();
+            pop_next(&mut guild)
+        };
+        if let Some(track) = next {
+            start_track_with(ctx, &data.vc, guild_id, track, 0.0, false, false).await;
+        } else if snapshot.autoplay_enabled {
+            // 再生予定が無くても自動再生が ON なら補充から再開する。
+            autoplay_next(ctx, &data.vc, guild_id).await;
+        }
+    }
+    save_music_snapshot(&data.vc, guild_id);
+    true
+}
+
 /// 再生時の ffmpeg フィルタ列（元: playback.check_queue の audio_filters）。
 /// 立体音響（spatial）のときは速度フィルタのみ（DSP 本体は未移植）。
 fn build_filter_chain(guild: &MusicGuild) -> Vec<String> {
@@ -293,6 +744,9 @@ pub fn on_connection_released_for_state(state: &Arc<super::VcState>, guild_id: u
         guild.queue.clear();
         guild.paused = false;
     }
+    // 接続が全解放されたら復旧スナップショットも掃除する
+    // （元: state.py の _clear_music_snapshot）。
+    write_music_snapshot_entry(guild_id, None);
 }
 
 /// ユーザーが Bot と同じ VC にいることを要求する（元: is_same_voice_channel）。
@@ -448,11 +902,278 @@ fn is_direct_media_url(value: &str) -> bool {
         || value.contains("media.discordapp.net")
 }
 
+// ---------------------------------------------------------------- Spotify
+
+/// 埋め込みページ HTML から __NEXT_DATA__ の JSON を取り出す。
+fn extract_spotify_embed_json(html: &str) -> Option<serde_json::Value> {
+    let marker = "id=\"__NEXT_DATA__\"";
+    let start = html.find(marker)?;
+    let open_end = html[start..].find('>')? + start + 1;
+    let close = html[open_end..].find("</script>")? + open_end;
+    serde_json::from_str(&html[open_end..close]).ok()
+}
+
+/// JSON 内から trackList を持つプレイリスト entity を再帰的に探す。
+fn find_spotify_entity(value: &serde_json::Value) -> Option<&serde_json::Value> {
+    match value {
+        serde_json::Value::Object(map) => {
+            if matches!(map.get("trackList"), Some(serde_json::Value::Array(_))) {
+                return Some(value);
+            }
+            map.values().find_map(find_spotify_entity)
+        }
+        serde_json::Value::Array(items) => items.iter().find_map(find_spotify_entity),
+        _ => None,
+    }
+}
+
+/// Spotify 埋め込みページ HTML を (プレイリスト名, キュー項目列) へ変換する。
+/// キュー項目は (入力, タイトル) で、変換規則は原本
+/// get_spotify_playlist_entries と同じ（logic 側 spotify_queue_entry）。
+/// 上限 MAX_PLAYLIST_ITEMS まで。曲名の無い項目は読み飛ばす。
+fn parse_spotify_embed_html(html: &str) -> Result<(String, Vec<(String, String)>), String> {
+    let read_error = || {
+        "Spotifyプレイリストを読み込めませんでした。公開されているプレイリストURLを指定してください。"
+            .to_string()
+    };
+    let json = extract_spotify_embed_json(html).ok_or_else(read_error)?;
+    let entity = find_spotify_entity(&json).ok_or_else(read_error)?;
+    let name = entity
+        .get("name")
+        .and_then(|v| v.as_str())
+        .filter(|s| !s.is_empty())
+        .unwrap_or("Spotifyプレイリスト")
+        .to_string();
+    let mut tracks = Vec::new();
+    if let Some(items) = entity.get("trackList").and_then(|v| v.as_array()) {
+        for item in items.iter().take(MAX_PLAYLIST_ITEMS) {
+            let title = item
+                .get("title")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .trim();
+            if title.is_empty() {
+                continue;
+            }
+            // 埋め込み JSON ではアーティストは subtitle（", " 連結済み）
+            // または artists 配列のどちらかで入る。
+            let artists = match item.get("subtitle").and_then(|v| v.as_str()) {
+                Some(subtitle) => subtitle.trim().to_string(),
+                None => item
+                    .get("artists")
+                    .and_then(|v| v.as_array())
+                    .map(|artists| {
+                        artists
+                            .iter()
+                            .filter_map(|a| a.get("name").and_then(|n| n.as_str()))
+                            .filter(|n| !n.is_empty())
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    })
+                    .unwrap_or_default(),
+            };
+            tracks.push(spotify_queue_entry(title, &artists));
+        }
+    }
+    Ok((name, tracks))
+}
+
+/// Spotify プレイリストを認証不要の埋め込みページから取得する
+/// （元: sources.py の get_spotify_playlist_entries。原本は
+/// spotify_scraper・locale ja-JP で公開プレイリストをスクレイピングする）。
+async fn fetch_spotify_playlist(
+    playlist_url: &str,
+) -> Result<(String, Vec<(String, String)>), String> {
+    let Some(playlist_id) = crate::logic::vc::music::spotify_playlist_id(playlist_url) else {
+        return Err("有効なSpotifyプレイリストURLを指定してください。".to_string());
+    };
+    let request = SharedHttpRequest::get(spotify_embed_url(&playlist_id))
+        .with_header("Accept-Language", "ja-JP")
+        .with_header(
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 \
+             (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        );
+    let response = ReqwestTransport
+        .request(request)
+        .await
+        .map_err(|_| {
+            "Spotifyプレイリストを読み込めませんでした。公開されているプレイリストURLを指定してください。"
+                .to_string()
+        })?;
+    if response.status != 200 {
+        return Err(
+            "Spotifyプレイリストを読み込めませんでした。公開されているプレイリストURLを指定してください。"
+                .to_string(),
+        );
+    }
+    parse_spotify_embed_html(&response.text())
+}
+
+/// ステータスメッセージを書き換える（失敗は無視する。原本も同じ）。
+async fn edit_status_message(
+    ctx: &serenity::Context,
+    channel_id: ChannelId,
+    message_id: serenity::MessageId,
+    content: &str,
+) {
+    let _ = channel_id
+        .edit_message(
+            ctx,
+            message_id,
+            serenity::EditMessage::new().content(content),
+        )
+        .await;
+}
+
+/// プレイリストをキュー空き枠へ順次追加する（元: loader.py の
+/// _load_playlist_in_background）。状態表示は5秒間隔で更新する。
+async fn load_playlist_in_background(
+    ctx: &serenity::Context,
+    state: &Arc<super::VcState>,
+    guild_id: u64,
+    channel_id: ChannelId,
+    message_id: serenity::MessageId,
+    tracks: Vec<MusicTrack>,
+    label: &str,
+) {
+    let total = tracks.len();
+    let mut added = 0usize;
+    let mut skipped = 0usize;
+    let mut last_status_update: Option<std::time::Instant> = None;
+    for (index, track) in tracks.into_iter().enumerate() {
+        let index = index + 1;
+        if super::bot_voice_channel(ctx, GuildId::new(guild_id))
+            .await
+            .is_none()
+        {
+            break;
+        }
+        // キューが満杯の間は空きを待つ（原本の while queue.full() 相当）。
+        loop {
+            let full = {
+                let guild = state.music_guild(guild_id);
+                let guild = guild.lock().unwrap();
+                guild.queue.len() >= MAX_QUEUE_SIZE
+            };
+            if !full {
+                break;
+            }
+            tokio::time::sleep(Duration::from_secs(1)).await;
+            if super::bot_voice_channel(ctx, GuildId::new(guild_id))
+                .await
+                .is_none()
+            {
+                state.music_guild(guild_id).lock().unwrap().playlist_load = None;
+                return;
+            }
+        }
+        let (ok, _) = enqueue_track_serenity(ctx, state, guild_id, channel_id.get(), track).await;
+        if ok {
+            added += 1;
+        } else {
+            skipped += 1;
+        }
+        let due = last_status_update
+            .map(|last| last.elapsed() >= Duration::from_secs(5))
+            .unwrap_or(true);
+        if due {
+            last_status_update = Some(std::time::Instant::now());
+            edit_status_message(
+                ctx,
+                channel_id,
+                message_id,
+                &format!(
+                    "プレイリスト `{label}` を読込中: {index}/{total} 件（追加 {added} / スキップ {skipped}）"
+                ),
+            )
+            .await;
+        }
+    }
+    edit_status_message(
+        ctx,
+        channel_id,
+        message_id,
+        &format!(
+            "プレイリスト `{label}` の読込完了: {total} 件中 {added} 件を追加、{skipped} 件をスキップしました。"
+        ),
+    )
+    .await;
+    state.music_guild(guild_id).lock().unwrap().playlist_load = None;
+}
+
+/// Spotify プレイリスト読込のバックグラウンド処理
+/// （元: sources.py の _load_spotify_playlist_in_background）。
+/// ステータス文言と更新順序は原本どおり。
+async fn spotify_load_task(
+    ctx: &serenity::Context,
+    state: &Arc<super::VcState>,
+    guild_id: u64,
+    channel_id: ChannelId,
+    message_id: serenity::MessageId,
+    playlist_url: String,
+    requester_id: u64,
+) {
+    edit_status_message(
+        ctx,
+        channel_id,
+        message_id,
+        "Spotifyプレイリストの曲一覧を取得しています…",
+    )
+    .await;
+    let (title, entries) = match fetch_spotify_playlist(&playlist_url).await {
+        Ok(result) => result,
+        Err(error) => {
+            edit_status_message(
+                ctx,
+                channel_id,
+                message_id,
+                &format!("Spotifyプレイリストの取得に失敗しました: {error}"),
+            )
+            .await;
+            state.music_guild(guild_id).lock().unwrap().playlist_load = None;
+            return;
+        }
+    };
+    if entries.is_empty() {
+        edit_status_message(
+            ctx,
+            channel_id,
+            message_id,
+            "Spotifyプレイリストから再生可能な曲を取得できませんでした。",
+        )
+        .await;
+        state.music_guild(guild_id).lock().unwrap().playlist_load = None;
+        return;
+    }
+    edit_status_message(
+        ctx,
+        channel_id,
+        message_id,
+        &format!(
+            "Spotifyプレイリスト `{title}` を取得しました（全 {} 件）。キューへ追加します…",
+            entries.len()
+        ),
+    )
+    .await;
+    let tracks: Vec<MusicTrack> = entries
+        .into_iter()
+        .map(|(input, title)| MusicTrack {
+            input,
+            title,
+            duration: None,
+            requester_id,
+            is_yt: true,
+        })
+        .collect();
+    load_playlist_in_background(ctx, state, guild_id, channel_id, message_id, tracks, &title).await;
+}
+
 // ---------------------------------------------------------------- 再生制御
 
 /// プレイヤータスクを起動する（未起動なら）。終了通知を受けて次曲へ進める。
-fn ensure_player_task(ctx: &serenity::Context, data: &Data, guild_id: u64) {
-    let guild_state = data.vc.music_guild(guild_id);
+fn ensure_player_task(ctx: &serenity::Context, state: &Arc<super::VcState>, guild_id: u64) {
+    let guild_state = state.music_guild(guild_id);
     let mut guild = guild_state.lock().unwrap();
     if guild.advance_tx.is_some() {
         return;
@@ -461,7 +1182,7 @@ fn ensure_player_task(ctx: &serenity::Context, data: &Data, guild_id: u64) {
     guild.advance_tx = Some(tx);
     drop(guild);
     let sctx = ctx.clone();
-    let vc_state = data.vc.clone();
+    let vc_state = state.clone();
     tokio::spawn(async move {
         while let Some(ended_seq) = rx.recv().await {
             advance(&sctx, &vc_state, guild_id, ended_seq).await;
@@ -640,10 +1361,11 @@ async fn start_track(
     guild_id: u64,
     track: MusicTrack,
 ) {
-    start_track_with(ctx, state, guild_id, track, 0.0, false).await;
+    start_track_with(ctx, state, guild_id, track, 0.0, false, true).await;
 }
 
 /// 再生位置オフセットつきの開始（設定変更時の再開用）。
+/// notify=false は再起動復旧用（原本 restore は通知を送らない）。
 async fn start_track_with(
     ctx: &serenity::Context,
     state: &Arc<super::VcState>,
@@ -651,6 +1373,7 @@ async fn start_track_with(
     track: MusicTrack,
     offset: f64,
     paused: bool,
+    notify: bool,
 ) {
     let guild_state = state.music_guild(guild_id);
     let (seq, volume, text_channel_id, filters, use_ffmpeg) = {
@@ -711,6 +1434,7 @@ async fn start_track_with(
         guild.current_handle = Some(handle);
     }
     // 再生履歴へ記録する（元: history.py の record_play）。
+    ensure_history_loaded(state);
     {
         let key = track_key(Some(&track.input), None, track.is_yt);
         let source = source_kind(Some(&track.input), None, track.is_yt);
@@ -727,7 +1451,11 @@ async fn start_track_with(
             state.now(),
         );
     }
-    if text_channel_id != 0 {
+    flush_music_history_if_needed(state);
+    // 再生開始の節目でスナップショットを保存する（元: enqueue_track /
+    // check_queue の _save_music_snapshot）。
+    save_music_snapshot(state, guild_id);
+    if notify && text_channel_id != 0 {
         let _ = ChannelId::new(text_channel_id)
             .send_message(
                 ctx,
@@ -759,13 +1487,26 @@ async fn advance(
         }
         guild.paused = false;
         let finished = guild.current.take();
+        // 自然終了として履歴へ結果を記録する（元: _note_track_finished）。
+        if let Some(finished) = &finished {
+            let key = track_key(Some(&finished.input), None, finished.is_yt);
+            let mut history = state.music_history.lock().unwrap();
+            history.record_outcome(finished.requester_id as i64, &key, true, state.now());
+        }
         decide_next(&mut guild, finished)
     };
+    flush_music_history_if_needed(state);
     if let Some(track) = next {
         start_track(ctx, state, guild_id, track).await;
         return;
     }
     autoplay_next(ctx, state, guild_id).await;
+    // 再生が続かなかった場合はスナップショットを掃除する
+    // （serialize が None を返し、エントリが削除される）。
+    let still_playing = guild_state.lock().unwrap().current.is_some();
+    if !still_playing {
+        save_music_snapshot(state, guild_id);
+    }
 }
 
 /// 自動再生: キューが尽きたら履歴から1曲補充する（元: autoplay.py）。
@@ -789,6 +1530,7 @@ async fn autoplay_next(ctx: &serenity::Context, state: &Arc<super::VcState>, gui
             guild.current.as_ref().map(|t| t.requester_id as i64),
         )
     };
+    ensure_history_loaded(state);
     let candidate = {
         let history = state.music_history.lock().unwrap();
         let histories: Vec<(i64, Vec<crate::logic::vc::music::HistoryTrack>)> = requesters
@@ -847,18 +1589,25 @@ impl AutoplayRng for RandRng {
     }
 }
 
-/// 曲をキューへ入れる。止まっていれば先頭を開始する。
-/// 戻り値: (キューの位置。1始まり、開始した場合は 0)
-async fn enqueue_and_kick(
-    ctx: Context<'_>,
+/// 曲をキューへ入れる（serenity ベース。バックグラウンド読込・復旧と共用）。
+/// 戻り値: (投入できたか, キューの位置。1始まり、開始した場合は 0)。
+/// キューが上限に達していれば投入せず false を返す
+/// （元: loader.enqueue_track の queue.full() チェック）。
+async fn enqueue_track_serenity(
+    ctx: &serenity::Context,
+    state: &Arc<super::VcState>,
     guild_id: u64,
+    text_channel_id: u64,
     track: MusicTrack,
-) -> Result<usize, Error> {
-    ensure_player_task(ctx.serenity_context(), ctx.data(), guild_id);
-    let guild_state = ctx.data().vc.music_guild(guild_id);
+) -> (bool, usize) {
+    ensure_player_task(ctx, state, guild_id);
+    let guild_state = state.music_guild(guild_id);
     let kick = {
         let mut guild = guild_state.lock().unwrap();
-        guild.text_channel_id = ctx.channel_id().get();
+        if guild.queue.len() >= MAX_QUEUE_SIZE {
+            return (false, guild.queue.len());
+        }
+        guild.text_channel_id = text_channel_id;
         guild.autoplay_consecutive = 0;
         guild.requesters.insert(track.requester_id);
         if guild.current.is_none() {
@@ -875,13 +1624,34 @@ async fn enqueue_and_kick(
             pop_next(&mut guild)
         };
         if let Some(track) = next {
-            start_track(ctx.serenity_context(), &ctx.data().vc, guild_id, track).await;
+            start_track(ctx, state, guild_id, track).await;
         }
-        Ok(0)
+        (true, 0)
     } else {
         let guild = guild_state.lock().unwrap();
-        Ok(guild.queue.len())
+        (true, guild.queue.len())
     }
+}
+
+/// 曲をキューへ入れる。止まっていれば先頭を開始する。
+/// 戻り値: (キューの位置。1始まり、開始した場合は 0)
+pub async fn enqueue_and_kick(
+    ctx: Context<'_>,
+    guild_id: u64,
+    track: MusicTrack,
+) -> Result<usize, Error> {
+    let (_, position) = enqueue_track_serenity(
+        ctx.serenity_context(),
+        &ctx.data().vc,
+        guild_id,
+        ctx.channel_id().get(),
+        track,
+    )
+    .await;
+    // キュー投入の節目でスナップショットを保存する
+    // （元: loader.enqueue_track の _save_music_snapshot）。
+    save_music_snapshot(&ctx.data().vc, guild_id);
+    Ok(position)
 }
 
 // ---------------------------------------------------------------- コマンド
@@ -958,8 +1728,36 @@ async fn play_impl(
     let is_playlist = (input_str.contains("list=") && input_str.contains("youtube"))
         || crate::logic::vc::music::soundcloud_url_kind(&input_str) == Some("set");
     if crate::logic::vc::music::spotify_playlist_id(&input_str).is_some() {
-        ctx.say("Spotify プレイリストの展開は Rust 版ではまだ利用できません。")
+        // 元: sources.py の start_spotify_playlist_load。受付メッセージを
+        // 出し、展開とキュー投入はバックグラウンドで行う。
+        let status = ctx
+            .say(
+                "Spotifyプレイリストの読込を受け付けました。バックグラウンドで曲一覧を取得します。",
+            )
             .await?;
+        let message = status.into_message().await?;
+        let guild_state = ctx.data().vc.music_guild(guild_id.get());
+        if let Some(old) = guild_state.lock().unwrap().playlist_load.take() {
+            old.abort();
+        }
+        let sctx = ctx.serenity_context().clone();
+        let state = ctx.data().vc.clone();
+        let channel_id = ctx.channel_id();
+        let requester_id = ctx.author().id.get();
+        let guild_raw = guild_id.get();
+        let handle = tokio::spawn(async move {
+            spotify_load_task(
+                &sctx,
+                &state,
+                guild_raw,
+                channel_id,
+                message.id,
+                input_str,
+                requester_id,
+            )
+            .await;
+        });
+        guild_state.lock().unwrap().playlist_load = Some(handle.abort_handle());
         return Ok(());
     }
     if is_playlist {
@@ -1119,6 +1917,17 @@ async fn skip_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
             }
             guild.paused = false;
             let finished = guild.current.take();
+            // スキップとして履歴へ結果を記録する（元: _note_track_finished）。
+            if let Some(finished) = &finished {
+                let key = track_key(Some(&finished.input), None, finished.is_yt);
+                let mut history = ctx.data().vc.music_history.lock().unwrap();
+                history.record_outcome(
+                    finished.requester_id as i64,
+                    &key,
+                    false,
+                    ctx.data().vc.now(),
+                );
+            }
             // スキップでは1曲ループでも次へ進む（Python 版 _skip_impl と同じ）。
             let next = match guild.loop_mode {
                 LoopMode::Queue => {
@@ -1141,6 +1950,7 @@ async fn skip_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
         .await?;
         return Ok(());
     }
+    flush_music_history_if_needed(&ctx.data().vc);
     if let Some(track) = next {
         start_track(
             ctx.serenity_context(),
@@ -1149,6 +1959,8 @@ async fn skip_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
             track,
         )
         .await;
+    } else {
+        save_music_snapshot(&ctx.data().vc, guild_id.get());
     }
     ctx.say("⏭️ スキップしました。").await?;
     Ok(())
@@ -1167,6 +1979,8 @@ async fn stop_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
         guild.queue.clear();
         guild.paused = false;
     }
+    // 停止で復旧対象は無くなる（スナップショットは削除される）。
+    save_music_snapshot(&ctx.data().vc, guild_id.get());
     ctx.say("完全に停止し、キューをクリアしました。").await?;
     Ok(())
 }
@@ -1349,6 +2163,7 @@ async fn apply_immediate_setting(ctx: Context<'_>, guild_id: GuildId, elapsed_sp
         track,
         position,
         paused,
+        true,
     )
     .await;
 }
@@ -1954,6 +2769,8 @@ async fn panel_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
         )
         .await?;
     let mut message = reply.into_message().await?;
+    // パネル参照を復旧スナップショット用に保持する（元: panel_message）。
+    guild_state.lock().unwrap().panel_ref = Some((ctx.channel_id().get(), message.id.get()));
     let shard = ctx.serenity_context().shard.clone();
     let mut stream = Box::pin(
         message
@@ -2049,6 +2866,7 @@ async fn seek_impl(ctx: Context<'_>, guild_id: GuildId, value: Option<f64>) -> R
 
 /// 自動再生の切替と再生履歴の表示（元: music_autoplay パネル）。
 pub async fn autoplay_impl(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
+    ensure_history_loaded(&ctx.data().vc);
     let guild_state = ctx.data().vc.music_guild(guild_id.get());
     let now_on = {
         let mut guild = guild_state.lock().unwrap();
@@ -2443,6 +3261,60 @@ mod tests {
             ..Default::default()
         };
         assert!(!needs_ffmpeg(&guild, 0.0));
+    }
+
+    #[test]
+    fn spotify_embed_html_parsing() {
+        // open.spotify.com/embed の __NEXT_DATA__ フィクスチャ。
+        let fixture = serde_json::json!({
+            "props": {"pageProps": {"state": {"data": {"entity": {
+                "name": "テストプレイリスト",
+                "trackList": [
+                    {"title": "曲A", "subtitle": "歌手A, 歌手B"},
+                    {"title": "曲B", "subtitle": ""},
+                    {"title": "", "subtitle": "誰か"},
+                    {"title": "曲C", "artists": [{"name": "歌手C"}, {"name": ""}]}
+                ]
+            }}}}}
+        });
+        let html = format!(
+            "<html><body><script id=\"__NEXT_DATA__\" type=\"application/json\">{fixture}</script></body></html>"
+        );
+        let (name, tracks) = parse_spotify_embed_html(&html).expect("parse");
+        assert_eq!(name, "テストプレイリスト");
+        // 曲名の無い項目は読み飛ばす（原本 get_spotify_playlist_entries）。
+        assert_eq!(tracks.len(), 3);
+        assert_eq!(
+            tracks[0],
+            (
+                "ytsearch1:曲A 歌手A, 歌手B".to_string(),
+                "曲A — 歌手A, 歌手B".to_string()
+            )
+        );
+        assert_eq!(tracks[1], ("ytsearch1:曲B".to_string(), "曲B".to_string()));
+        assert_eq!(
+            tracks[2],
+            ("ytsearch1:曲C 歌手C".to_string(), "曲C — 歌手C".to_string())
+        );
+        // __NEXT_DATA__ が無ければ読み込みエラー文言。
+        let error = parse_spotify_embed_html("<html></html>").unwrap_err();
+        assert!(error.contains("読み込めませんでした"));
+    }
+
+    #[test]
+    fn spotify_embed_html_caps_at_max_items() {
+        let items: Vec<serde_json::Value> = (0..(MAX_PLAYLIST_ITEMS + 5))
+            .map(|i| serde_json::json!({"title": format!("曲{i}"), "subtitle": "歌手"}))
+            .collect();
+        let fixture = serde_json::json!({
+            "props": {"pageProps": {"state": {"data": {"entity": {
+                "name": "大量", "trackList": items
+            }}}}}
+        });
+        let html =
+            format!("<script id=\"__NEXT_DATA__\" type=\"application/json\">{fixture}</script>");
+        let (_, tracks) = parse_spotify_embed_html(&html).expect("parse");
+        assert_eq!(tracks.len(), MAX_PLAYLIST_ITEMS);
     }
 
     #[test]

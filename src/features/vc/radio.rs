@@ -1,17 +1,13 @@
 //! 24/7 ラジオの Discord 配線。
 //! 元: core/vc/radio.py（RadioCog / RadioPanelView / _supervise_guild）
 //!
-//! 仕組み: 局の公式ストリームを Songbird の HttpRequest 入力で再生する。
+//! 仕組み: 局の公式ストリームを FFmpeg 子プロセス入力（再接続
+//! オプションつき）で再生する。ffmpeg が使えない環境では Songbird の
+//! HttpRequest 入力に落とす。
 //! 設定は guild_settings の `radio` セクションに保存し、スーパーバイザー
 //! タスクが logic::vc::radio::supervise_action の判定で再接続・復帰を行う。
 //!
 //! 既知の差分:
-//! - Python 版は FFmpeg の再接続オプション（-reconnect …）に一次対応を
-//!   任せる。Songbird の HttpRequest には相当オプションが無いため、
-//!   切断時はスーパーバイザーのバックオフ再接続のみで復帰する。
-//! - スーパーバイザーが見るのは、このプロセスで一度ラジオを扱った
-//!   ギルドだけ（Python 版は全ギルドを走査する）。Bot 再起動直後の
-//!   24/7 復帰は、そのギルドで最初にラジオ状態へ触れた時点から始まる。
 //! - パネルは Components V2 ではなく Embed＋セレクト/ボタン（既定方針）。
 
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -24,7 +20,7 @@ use serenity::{
     CreateSelectMenuOption, GuildId,
 };
 use songbird::events::{Event, EventContext, EventHandler};
-use songbird::input::HttpRequest;
+use songbird::input::{HttpRequest, Input, RawAdapter};
 use songbird::tracks::TrackHandle;
 
 use crate::features::support::GuildSettingsStore;
@@ -122,6 +118,71 @@ impl EventHandler for RadioEndNotifier {
     }
 }
 
+/// FFmpeg 子プロセスの stdout を Songbird へ流すための MediaSource
+/// （music.rs の FfmpegPipeSource と同じ形。終了時にプロセスを止める）。
+struct FfmpegPipeSource {
+    child: std::process::Child,
+    stdout: std::process::ChildStdout,
+}
+
+impl std::io::Read for FfmpegPipeSource {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        self.stdout.read(buf)
+    }
+}
+
+impl std::io::Seek for FfmpegPipeSource {
+    fn seek(&mut self, _pos: std::io::SeekFrom) -> std::io::Result<u64> {
+        Err(std::io::Error::from(std::io::ErrorKind::Unsupported))
+    }
+}
+
+impl symphonia::core::io::MediaSource for FfmpegPipeSource {
+    fn is_seekable(&self) -> bool {
+        false
+    }
+
+    fn byte_len(&self) -> Option<u64> {
+        None
+    }
+}
+
+impl Drop for FfmpegPipeSource {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+    }
+}
+
+/// FFmpeg の再接続オプション（元: radio.py の FFMPEG_BEFORE_OPTIONS）。
+pub const FFMPEG_RECONNECT_ARGS: [&str; 6] = [
+    "-reconnect",
+    "1",
+    "-reconnect_streamed",
+    "1",
+    "-reconnect_delay_max",
+    "5",
+];
+
+/// 局ストリーム用の FFmpeg 入力を作る（元: make_stream_source の
+/// FFmpegPCMAudio + FFMPEG_BEFORE_OPTIONS）。ストリーム切断時の一次
+/// 復旧は FFmpeg の -reconnect が担い、プロセスごと落ちた場合だけ
+/// スーパーバイザーのバックオフ再接続が効く。ffmpeg を起動できない
+/// 環境では None（呼び出し側が HttpRequest に落とす）。
+fn ffmpeg_stream_input(url: &str) -> Option<Input> {
+    let mut cmd = std::process::Command::new("ffmpeg");
+    cmd.args(FFMPEG_RECONNECT_ARGS);
+    cmd.args([
+        "-i", url, "-vn", "-ar", "48000", "-ac", "2", "-f", "f32le", "pipe:1",
+    ]);
+    cmd.stdout(std::process::Stdio::piped());
+    cmd.stderr(std::process::Stdio::null());
+    cmd.stdin(std::process::Stdio::null());
+    let mut child = cmd.spawn().ok()?;
+    let stdout = child.stdout.take()?;
+    let source = FfmpegPipeSource { child, stdout };
+    Some(RawAdapter::new(source, 48_000, 2).into())
+}
+
 /// ストリームを再生する（既存のラジオトラックは止める）。
 async fn play_stream(
     ctx: &serenity::Context,
@@ -137,10 +198,12 @@ async fn play_stream(
         .get(GuildId::new(guild_id))
         .ok_or_else(|| "ボイスチャンネルに接続していません。".to_string())?;
     let alive = Arc::new(AtomicBool::new(true));
-    let input = HttpRequest::new(state.songbird_client.clone(), station.url.to_string());
+    let input = ffmpeg_stream_input(station.url).unwrap_or_else(|| {
+        HttpRequest::new(state.songbird_client.clone(), station.url.to_string()).into()
+    });
     let handle = {
         let mut handler = call.lock().await;
-        handler.play_input(input.into())
+        handler.play_input(input)
     };
     for event in [
         Event::Track(songbird::events::TrackEvent::End),
@@ -425,7 +488,14 @@ pub async fn open_panel(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error
 
 /// スーパーバイザーを起動する（初回だけ。元: RadioCog.cog_load）。
 pub fn ensure_supervisor(ctx: Context<'_>) {
-    let state = ctx.data().vc.clone();
+    spawn_supervisor(ctx.serenity_context().clone(), ctx.data());
+}
+
+/// スーパーバイザーを起動する（初回だけ）。起動フック用:
+/// main.rs の on_ready から呼ぶと、Bot 再起動直後から全ギルドの
+/// 24/7 復帰が始まる（元: RadioCog.cog_load の tasks.loop 起動）。
+pub fn spawn_supervisor(ctx: serenity::Context, data: &Data) {
+    let state = data.vc.clone();
     {
         let mut started = state.radio_supervisor.lock().unwrap();
         if *started {
@@ -433,9 +503,27 @@ pub fn ensure_supervisor(ctx: Context<'_>) {
         }
         *started = true;
     }
-    let serenity_ctx = ctx.serenity_context().clone();
-    let settings_store = ctx.data().guild_settings.clone();
-    tokio::spawn(supervise_loop(serenity_ctx, state, settings_store));
+    let settings_store = data.guild_settings.clone();
+    tokio::spawn(supervise_loop(ctx, state, settings_store));
+}
+
+/// 監視対象のギルド一覧: 実行状態を持つギルド ∪ guild_settings の
+/// radio セクションを持つ全ギルド（元: _supervisor の
+/// store.all_sections(SECTION) 走査）。設定側だけにあるギルドは
+/// 実行状態を作ってから返す（再起動直後の復帰のため）。
+fn supervised_guild_ids(
+    state: &Arc<super::VcState>,
+    settings_store: &GuildSettingsStore,
+) -> Vec<u64> {
+    let mut guild_ids: Vec<u64> = state.radio.lock().unwrap().keys().copied().collect();
+    for (guild_key, _section) in settings_store.all_raw_sections(SECTION) {
+        if let Ok(guild_id) = guild_key.parse::<u64>() {
+            if !guild_ids.contains(&guild_id) {
+                guild_ids.push(guild_id);
+            }
+        }
+    }
+    guild_ids
 }
 
 /// 24/7 復帰と再接続の監視（元: _supervise_guild の周期実行）。
@@ -446,8 +534,7 @@ async fn supervise_loop(
 ) {
     loop {
         tokio::time::sleep(Duration::from_secs(15)).await;
-        let guild_ids: Vec<u64> = state.radio.lock().unwrap().keys().copied().collect();
-        for guild_id in guild_ids {
+        for guild_id in supervised_guild_ids(&state, &settings_store) {
             supervise_one(&ctx, &state, &settings_store, guild_id).await;
         }
     }
@@ -566,6 +653,15 @@ fn schedule_retry(state: &Arc<super::VcState>, guild_id: u64, now: f64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ffmpeg_reconnect_args_match_python() {
+        // オラクル: radio.py の FFMPEG_BEFORE_OPTIONS
+        assert_eq!(
+            FFMPEG_RECONNECT_ARGS.join(" "),
+            "-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5"
+        );
+    }
 
     #[test]
     fn radio_json_conversion_roundtrip() {

@@ -5,8 +5,11 @@
 //! music_activity.py / playlists.py / restore.py
 //!
 //! 対象外: yt-dlp による取得・再生そのもの、Discord 配線、
-//! 履歴ストアの JSON ファイル読み書き（メモリ上の意味論だけを移植）、
-//! Spotify/SoundCloud プレイリストの取得（URL 判定だけを移植）。
+//! 履歴ストア／復旧スナップショットの JSON ファイル読み書きそのもの
+//! （保存形式へのシリアライズ・復元形式のパースまでをここで担い、
+//! 実ファイル I/O は配線側の責務）、
+//! Spotify/SoundCloud プレイリストの取得（URL 判定と、Spotify の
+//! 曲目→キュー項目変換だけを移植。埋め込みページの取得・解析は配線側）。
 //!
 //! Python 版との差分:
 //! - decode_full_id は 192 ビットを超える入力で上位が落ちる
@@ -224,6 +227,27 @@ pub fn spotify_playlist_id(value: &str) -> Option<String> {
         search_from = host_start + 1;
     }
     None
+}
+
+/// Spotify プレイリストの埋め込みページ URL（認証不要で曲目 JSON が
+/// 取れる形式。配線側がこの URL を取得して __NEXT_DATA__ を解析する）。
+pub fn spotify_embed_url(playlist_id: &str) -> String {
+    format!("https://open.spotify.com/embed/playlist/{playlist_id}?utm_source=generator")
+}
+
+/// Spotify の 1 曲をキュー項目（入力, タイトル）へ変換する。
+/// 元: sources.py の get_spotify_playlist_entries の変換部。
+/// 入力は `ytsearch1:{曲名} {アーティスト}`、タイトルは
+/// `{曲名} — {アーティスト}`（アーティストが無ければ曲名のみ）。
+/// artists は ", " 連結済みの文字列。
+pub fn spotify_queue_entry(name: &str, artists: &str) -> (String, String) {
+    let query = format!("{name} {artists}").trim().to_string();
+    let title = if artists.is_empty() {
+        name.to_string()
+    } else {
+        format!("{name} — {artists}")
+    };
+    (format!("ytsearch1:{query}"), title)
 }
 
 // ---------------------------------------------------------------- FFmpeg まわり
@@ -814,6 +838,59 @@ impl MusicHistoryStore {
             })
         });
         merged
+    }
+
+    /// 保存形式（{"users": {...}}）へ変換する。元: MusicHistoryStore.flush が
+    /// 書く payload（`{"users": self._data}`）の形そのまま。
+    /// tracks は dict（キー＝履歴キー）、recent は list。
+    pub fn to_json(&self) -> Json {
+        let users = self
+            .users
+            .iter()
+            .map(|(user_id, entry)| {
+                let recent = entry
+                    .recent
+                    .iter()
+                    .map(|item| {
+                        Json::Obj(vec![
+                            ("key".into(), Json::Str(item.key.clone())),
+                            ("title".into(), json_str(item.title.as_deref())),
+                            ("at".into(), Json::Num(item.at)),
+                        ])
+                    })
+                    .collect();
+                let tracks = entry
+                    .tracks
+                    .iter()
+                    .map(|track| {
+                        (
+                            track.key.clone(),
+                            Json::Obj(vec![
+                                ("input".into(), json_str(track.input.as_deref())),
+                                ("title".into(), json_str(track.title.as_deref())),
+                                ("artist".into(), json_str(track.artist.as_deref())),
+                                ("source".into(), Json::Str(track.source.clone())),
+                                ("is_yt".into(), Json::Bool(track.is_yt)),
+                                ("b62_id".into(), json_str(track.b62_id.as_deref())),
+                                ("count".into(), Json::Int(track.count)),
+                                ("completed".into(), Json::Int(track.completed)),
+                                ("skipped".into(), Json::Int(track.skipped)),
+                                ("first_played".into(), Json::Num(track.first_played)),
+                                ("last_played".into(), Json::Num(track.last_played)),
+                            ]),
+                        )
+                    })
+                    .collect();
+                (
+                    user_id.clone(),
+                    Json::Obj(vec![
+                        ("recent".into(), Json::Arr(recent)),
+                        ("tracks".into(), Json::Obj(tracks)),
+                    ]),
+                )
+            })
+            .collect();
+        Json::Obj(vec![("users".into(), Json::Obj(users))])
     }
 
     /// そのユーザーの履歴をすべて消す。消えたら true。元: clear_user。
@@ -1569,6 +1646,141 @@ pub fn serialize_music_state(state: &MusicStateView, now: f64) -> Option<Json> {
     ]))
 }
 
+/// 復旧スナップショットの「再生中だった曲」（current の dict 形式）。
+#[derive(Debug, Clone, PartialEq)]
+pub struct RestoredCurrent {
+    pub filename: Option<String>,
+    pub duration: Option<f64>,
+    pub b62_id: Option<String>,
+    pub is_yt: bool,
+    pub page_url: Option<String>,
+    pub stream_url: Option<String>,
+    pub elapsed: f64,
+}
+
+/// パース済みの復旧スナップショット（restore.py の _restore_guild_music が
+/// 読む snapshot dict の形）。
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct RestoredMusicState {
+    pub voice_channel_id: Option<u64>,
+    pub text_channel_id: Option<u64>,
+    pub user_id: Option<u64>,
+    pub user_name: Option<String>,
+    pub queue: Vec<QueueItem>,
+    pub current: Option<RestoredCurrent>,
+    pub is_paused: bool,
+    pub volume: Option<f64>,
+    pub speed: Option<f64>,
+    pub eq: Option<String>,
+    pub custom_eq_filter: Option<String>,
+    pub loop_mode: Option<String>,
+    pub shuffle_enabled: bool,
+    pub autoplay_enabled: bool,
+    /// (チャンネル ID, メッセージ ID)。
+    pub panel: Option<(u64, u64)>,
+}
+
+fn json_u64(v: Option<&Json>) -> Option<u64> {
+    match v {
+        Some(Json::Int(n)) if *n >= 0 => Some(*n as u64),
+        Some(Json::Num(n)) if *n >= 0.0 => Some(*n as u64),
+        _ => None,
+    }
+}
+
+fn json_opt_str(v: Option<&Json>) -> Option<String> {
+    match v {
+        Some(Json::Str(s)) => Some(s.clone()),
+        _ => None,
+    }
+}
+
+fn json_opt_f64(v: Option<&Json>) -> Option<f64> {
+    match v {
+        Some(Json::Int(n)) => Some(*n as f64),
+        Some(Json::Num(n)) => Some(*n),
+        _ => None,
+    }
+}
+
+/// 保存済みスナップショット JSON を復旧用にパースする。
+/// 元: restore.py の _restore_guild_music / _restore_current_track が
+/// snapshot から読む部分。壊れたキュー要素は Python 版と同じく読み飛ばす。
+/// dict でない入力は None。
+pub fn deserialize_music_state(raw: &Json) -> Option<RestoredMusicState> {
+    let Json::Obj(_) = raw else { return None };
+    let mut queue = Vec::new();
+    if let Some(Json::Arr(items)) = raw.get("queue") {
+        for item in items {
+            let Json::Arr(parts) = item else { continue };
+            if parts.len() != 4 {
+                continue;
+            }
+            let (input, title) = match (&parts[0], &parts[1]) {
+                (Json::Str(i), Json::Str(t)) => (i.clone(), t.clone()),
+                _ => continue,
+            };
+            queue.push(QueueItem {
+                input,
+                title,
+                b62_id: json_opt_str(parts.get(2)),
+                is_yt: parts[3].truthy(),
+            });
+        }
+    }
+    let current = match raw.get("current") {
+        Some(Json::Obj(_)) => {
+            let cur = raw.get("current").expect("checked obj");
+            Some(RestoredCurrent {
+                filename: json_opt_str(cur.get("filename")),
+                duration: json_opt_f64(cur.get("duration")),
+                b62_id: json_opt_str(cur.get("b62_id")),
+                is_yt: cur.get("is_yt").map(|v| v.truthy()).unwrap_or(false),
+                page_url: json_opt_str(cur.get("page_url")),
+                stream_url: json_opt_str(cur.get("stream_url")),
+                elapsed: json_opt_f64(cur.get("elapsed")).unwrap_or(0.0).max(0.0),
+            })
+        }
+        _ => None,
+    };
+    let panel = match raw.get("panel") {
+        Some(Json::Obj(_)) => {
+            let panel = raw.get("panel").expect("checked obj");
+            match (
+                json_u64(panel.get("channel_id")),
+                json_u64(panel.get("message_id")),
+            ) {
+                (Some(c), Some(m)) => Some((c, m)),
+                _ => None,
+            }
+        }
+        _ => None,
+    };
+    Some(RestoredMusicState {
+        voice_channel_id: json_u64(raw.get("voice_channel_id")),
+        text_channel_id: json_u64(raw.get("text_channel_id")),
+        user_id: json_u64(raw.get("user_id")),
+        user_name: json_opt_str(raw.get("user_name")),
+        queue,
+        current,
+        is_paused: raw.get("is_paused").map(|v| v.truthy()).unwrap_or(false),
+        volume: json_opt_f64(raw.get("volume")),
+        speed: json_opt_f64(raw.get("speed")),
+        eq: json_opt_str(raw.get("eq")),
+        custom_eq_filter: json_opt_str(raw.get("custom_eq_filter")),
+        loop_mode: json_opt_str(raw.get("loop_mode")),
+        shuffle_enabled: raw
+            .get("shuffle_enabled")
+            .map(|v| v.truthy())
+            .unwrap_or(false),
+        autoplay_enabled: raw
+            .get("autoplay_enabled")
+            .map(|v| v.truthy())
+            .unwrap_or(false),
+        panel,
+    })
+}
+
 // ---------------------------------------------------------------- テスト
 #[cfg(test)]
 mod tests {
@@ -2113,6 +2325,134 @@ mod tests {
         );
         assert_eq!(snap.get("voice_channel_id"), Some(&Json::Int(333)));
         assert!(serialize_music_state(&MusicStateView::default(), 0.0).is_none());
+    }
+
+    #[test]
+    fn history_to_json_roundtrip() {
+        // 保存形式（history.py の {"users": {...}}）へ変換して読み戻せる。
+        let mut store = MusicHistoryStore::new(0.0);
+        store.record_play(
+            111,
+            "src:a",
+            Some("a"),
+            Some("Song A"),
+            Some("Art"),
+            "youtube",
+            true,
+            None,
+            1000.0,
+        );
+        store.record_play(
+            111,
+            "src:b",
+            Some("b"),
+            Some("Song B"),
+            None,
+            "soundcloud",
+            false,
+            Some("id9"),
+            1500.0,
+        );
+        store.record_outcome(111, "src:a", true, 2000.0);
+        let json = store.to_json();
+        let users = json.get("users").expect("users");
+        let entry = users.get("111").expect("user entry");
+        let tracks = entry.get("tracks").expect("tracks");
+        let a = tracks.get("src:a").expect("track a");
+        assert_eq!(a.get("count"), Some(&Json::Int(1)));
+        assert_eq!(a.get("completed"), Some(&Json::Int(1)));
+        assert_eq!(a.get("artist"), Some(&Json::Str("Art".into())));
+        let b = tracks.get("src:b").expect("track b");
+        assert_eq!(b.get("b62_id"), Some(&Json::Str("id9".into())));
+        let recent = entry.get("recent").expect("recent");
+        let Json::Arr(recent_items) = recent else {
+            panic!("recent is list")
+        };
+        assert_eq!(recent_items.len(), 2);
+        assert_eq!(recent_items[0].get("key"), Some(&Json::Str("src:a".into())));
+        // 読み戻しで集計が一致する（tracks は HashMap 由来で順序不定の
+        // ため、キーで引いて照合する）。
+        let restored = MusicHistoryStore::from_json(&json, 0.0);
+        let tracks = restored.user_tracks(111);
+        assert_eq!(tracks.len(), 2);
+        let a = tracks.iter().find(|t| t.key == "src:a").expect("track a");
+        assert_eq!(a.completed, 1);
+        let b = tracks.iter().find(|t| t.key == "src:b").expect("track b");
+        assert_eq!(b.b62_id.as_deref(), Some("id9"));
+    }
+
+    #[test]
+    fn spotify_queue_entry_conversion() {
+        // sources.py の変換: input は ytsearch1:{name} {artists}、
+        // title は "{name} — {artists}"。
+        let (input, title) = spotify_queue_entry("Song", "Artist A, Artist B");
+        assert_eq!(input, "ytsearch1:Song Artist A, Artist B");
+        assert_eq!(title, "Song — Artist A, Artist B");
+        let (input, title) = spotify_queue_entry("Solo", "");
+        assert_eq!(input, "ytsearch1:Solo");
+        assert_eq!(title, "Solo");
+        assert_eq!(
+            spotify_embed_url("37i9dQZF1DXcBWIGoYBM5M"),
+            "https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator"
+        );
+    }
+
+    #[test]
+    fn music_state_deserialize_roundtrip() {
+        let view = MusicStateView {
+            queue: vec![
+                QueueItem {
+                    input: "in".into(),
+                    title: "Q".into(),
+                    b62_id: None,
+                    is_yt: true,
+                },
+                QueueItem {
+                    input: "in2".into(),
+                    title: "Q2".into(),
+                    b62_id: Some("bid".into()),
+                    is_yt: false,
+                },
+            ],
+            current: Some(CurrentTrack {
+                stream_url: "https://stream/x".into(),
+                title: "Cur".into(),
+                duration: Some(100.0),
+                b62_id: None,
+                is_yt: false,
+            }),
+            current_yt_page_url: None,
+            is_paused: true,
+            start_time: None,
+            speed: 1.5,
+            elapsed_offset: 42.0,
+            autoplay_enabled: true,
+            volume: 0.8,
+            eq: "bass".into(),
+            custom_eq_filter: None,
+            loop_mode: "queue".into(),
+            shuffle_enabled: true,
+            panel: Some((111, 222)),
+            session: Some((Some(333), Some(444), Some(555), Some("user".into()))),
+        };
+        let snap = serialize_music_state(&view, 950.0).expect("snapshot");
+        let restored = deserialize_music_state(&snap).expect("restored");
+        assert_eq!(restored.voice_channel_id, Some(333));
+        assert_eq!(restored.text_channel_id, Some(444));
+        assert_eq!(restored.user_id, Some(555));
+        assert_eq!(restored.user_name.as_deref(), Some("user"));
+        assert_eq!(restored.queue.len(), 2);
+        assert_eq!(restored.queue[1].b62_id.as_deref(), Some("bid"));
+        let current = restored.current.expect("current");
+        assert_eq!(current.filename.as_deref(), Some("Cur"));
+        assert_eq!(current.stream_url.as_deref(), Some("https://stream/x"));
+        assert_eq!(current.elapsed, 42.0);
+        assert!(restored.is_paused);
+        assert_eq!(restored.loop_mode.as_deref(), Some("queue"));
+        assert!(restored.shuffle_enabled);
+        assert!(restored.autoplay_enabled);
+        assert_eq!(restored.panel, Some((111, 222)));
+        assert!(deserialize_music_state(&Json::Null).is_none());
     }
 
     #[test]

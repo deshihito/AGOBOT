@@ -341,6 +341,11 @@ pub async fn release_connection(
 /// 接続の全解放に伴う機能側セッションの後片付け
 /// （やまびこ/ボイチェン/カラオケ/ラジオ/ライブフィード）。
 pub fn cleanup_guild_audio(state: &Arc<VcState>, guild_id: u64) {
+    // 再起動復旧スナップショットも消す（元: 各 Cog の cleanup で
+    // vc_feature_restore.clear_feature を呼ぶ作法、バッチ BR）。
+    for feature in ["karaoke", "record", "transcribe", "changer", "echo"] {
+        crate::logic::vc::vc_feature_restore::clear_feature(feature, guild_id as i64);
+    }
     state.echo.lock().unwrap().remove(&guild_id);
     state.changer.lock().unwrap().remove(&guild_id);
     state.karaoke.lock().unwrap().remove(&guild_id);

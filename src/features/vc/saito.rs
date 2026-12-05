@@ -9,19 +9,28 @@
 //! 既知の差分:
 //! - Python 版は Opus パケットをそのまま転送する。Rust 版は Songbird の
 //!   復号済み PCM を GlobalAudioSource でミックスして転送する。
-//! - 参加メンバー一覧の画像（match_image のカード）はテキストで代替。
 //! - 通話の再起動復旧は未配線。
+//! - 「参加メンバーを表示」ボタン（押した人だけに見える参加者ボード）は
+//!   コンポーネント応答の配線が要るため未実装。開始カード画像は送る。
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
 use poise::serenity_prelude as serenity;
-use serenity::{ChannelId, GuildId};
+use serenity::{ChannelId, CreateAttachment, CreateEmbed, CreateMessage, GuildId};
 
+use crate::features::game::board::load_board_font;
 use crate::features::{Context, Data, Error};
 use crate::logic::vc::globalvc::GlobalAudioSource;
+use crate::logic::vc::match_image as match_card;
 use crate::logic::vc::saito::{
     format_match_relay, pick_peer, prune_matching_queue, MatchLinks, QueueEntry,
+};
+use crate::shared::http::{HttpRequest, HttpTransport, ReqwestTransport};
+use crate::shared::image::{
+    decode_image, draw_ellipse_outline_box, draw_filled_ellipse_box, draw_filled_polygon,
+    draw_filled_rect_box, draw_line, draw_text, new_canvas, paste, resize_exact, rgba,
+    to_png_bytes, TextFont,
 };
 
 use super::live::RelayTap;
@@ -59,6 +68,239 @@ fn guild_name(ctx: &serenity::Context, guild_id: u64) -> String {
         .guild(GuildId::new(guild_id))
         .map(|g| g.name.clone())
         .unwrap_or_else(|| format!("サーバー {guild_id}"))
+}
+
+/// 通話開始カード画像（元: match_image.render_match_card）。
+/// レイアウトは logic::vc::match_image の定数・計算に従う。
+fn render_match_card_png(
+    font: &TextFont,
+    name_a: &str,
+    name_b: &str,
+    icon_a: Option<&[u8]>,
+    icon_b: Option<&[u8]>,
+    members_a: i64,
+    members_b: i64,
+) -> Vec<u8> {
+    let mut img = new_canvas(
+        match_card::CARD_W as u32,
+        match_card::CARD_H as u32,
+        match_card::BG,
+    );
+    // 上端のアクセント帯。
+    draw_filled_rect_box(
+        &mut img,
+        0,
+        0,
+        match_card::CARD_W,
+        10,
+        rgba(match_card::ACCENT),
+    );
+    // タイトルとサブタイトル（中央寄せ）。
+    let draw_centered =
+        |img: &mut image::RgbaImage, y: i32, text: &str, size: i32, color: (u8, u8, u8)| {
+            let width = font.text_width(text, size as f32);
+            draw_text(
+                img,
+                ((match_card::CARD_W as f32 - width) / 2.0).round() as i32,
+                y,
+                text,
+                font,
+                size as f32,
+                rgba(color),
+            );
+        };
+    draw_centered(
+        &mut img,
+        30,
+        match_card::TITLE,
+        match_card::TITLE_FONT_SIZE,
+        match_card::INK,
+    );
+    draw_centered(
+        &mut img,
+        88,
+        match_card::SUBTITLE,
+        match_card::SUBTITLE_FONT_SIZE,
+        match_card::SUB,
+    );
+    let sides = [(name_a, icon_a, members_a), (name_b, icon_b, members_b)];
+    for (index, (center, (name, icon, count))) in
+        match_card::CENTERS.iter().zip(sides.iter()).enumerate()
+    {
+        let (cx, cy) = *center;
+        let icon_img = circle_icon(font, *icon, name, match_card::SIDE_COLORS[index]);
+        let (ox, oy) = match_card::icon_origin(*center);
+        paste(&mut img, &icon_img, ox, oy);
+        // 名前（収まるフォントサイズへ落とす）。
+        let display_name = if name.is_empty() {
+            "サーバー"
+        } else {
+            name
+        };
+        let name_size = match_card::fit_font_size(
+            |size| font.text_width(display_name, size as f32).round() as i32,
+            match_card::NAME_FONT_START,
+            match_card::NAME_FONT_MIN,
+            match_card::NAME_MAX_WIDTH,
+        );
+        let width = font.text_width(display_name, name_size as f32);
+        draw_text(
+            &mut img,
+            (cx as f32 - width / 2.0).round() as i32,
+            match_card::name_y(cy),
+            display_name,
+            font,
+            name_size as f32,
+            rgba(match_card::INK),
+        );
+        // 参加人数。
+        let count_text = match_card::member_count_text(*count);
+        let width = font.text_width(&count_text, match_card::COUNT_FONT_SIZE as f32);
+        draw_text(
+            &mut img,
+            (cx as f32 - width / 2.0).round() as i32,
+            match_card::count_y(cy),
+            &count_text,
+            font,
+            match_card::COUNT_FONT_SIZE as f32,
+            rgba(match_card::SUB),
+        );
+    }
+    // 中央の双方向矢印。
+    let cx = match_card::CARD_W / 2;
+    for (dy, direction) in match_card::ARROW_ROWS {
+        let y = 215 + dy;
+        draw_line(
+            &mut img,
+            cx - match_card::ARROW_HALF_LEN,
+            y,
+            cx + match_card::ARROW_HALF_LEN,
+            y,
+            rgba(match_card::SUB),
+            match_card::ARROW_WIDTH as u32,
+        );
+        let tip_x = if direction > 0 {
+            cx + match_card::ARROW_HALF_LEN
+        } else {
+            cx - match_card::ARROW_HALF_LEN
+        };
+        let back = -match_card::ARROW_TIP_BACK * direction;
+        draw_filled_polygon(
+            &mut img,
+            &[(tip_x, y), (tip_x + back, y - 11), (tip_x + back, y + 11)],
+            rgba(match_card::SUB),
+        );
+    }
+    to_png_bytes(&img)
+}
+
+/// サーバーアイコンを円形に切り抜く（元: match_image._circle_icon）。
+/// 無ければ頭文字のプレースホルダ（側の色で塗る）。
+fn circle_icon(
+    font: &TextFont,
+    icon_bytes: Option<&[u8]>,
+    name: &str,
+    color: (u8, u8, u8),
+) -> image::RgbaImage {
+    let size = match_card::ICON_SIZE;
+    if let Some(decoded) = icon_bytes.and_then(decode_image) {
+        let mut img = resize_exact(&decoded, size as u32, size as u32);
+        // 円形マスク（外側を透明にする）。
+        let center = (size as f64 - 1.0) / 2.0;
+        let radius = size as f64 / 2.0;
+        for y in 0..size {
+            for x in 0..size {
+                let dx = (x as f64 - center) / radius;
+                let dy = (y as f64 - center) / radius;
+                if dx * dx + dy * dy > 1.0 {
+                    img.put_pixel(x as u32, y as u32, image::Rgba([0, 0, 0, 0]));
+                }
+            }
+        }
+        draw_ellipse_outline_box(&mut img, 0, 0, size - 1, size - 1, rgba((210, 214, 222)), 3);
+        return img;
+    }
+    let mut img = image::RgbaImage::from_pixel(size as u32, size as u32, image::Rgba([0, 0, 0, 0]));
+    draw_filled_ellipse_box(&mut img, 0, 0, size - 1, size - 1, rgba(color));
+    let initial = match_card::placeholder_initial(name).to_string();
+    let font_size = match_card::placeholder_font_size(size) as f32;
+    let width = font.text_width(&initial, font_size);
+    let height = font.line_height(font_size);
+    draw_text(
+        &mut img,
+        ((size as f32 - width) / 2.0).round() as i32,
+        ((size as f32 - height) / 2.0).round() as i32,
+        &initial,
+        font,
+        font_size,
+        image::Rgba([255, 255, 255, 255]),
+    );
+    img
+}
+
+/// サーバーアイコンの画像バイト列を取得する
+/// （元: match_image.fetch_guild_icon_bytes）。失敗時は None。
+async fn fetch_guild_icon_bytes(ctx: &serenity::Context, guild_id: u64) -> Option<Vec<u8>> {
+    let url = ctx
+        .cache
+        .guild(GuildId::new(guild_id))
+        .and_then(|guild| guild.icon_url())?;
+    if !match_card::icon_url_acceptable(&url) {
+        return None;
+    }
+    let transport = ReqwestTransport;
+    let request = HttpRequest::get(url).timeout(std::time::Duration::from_secs(5));
+    let response = transport.request(request).await.ok()?;
+    if response.status == 200 && !response.body.is_empty() {
+        Some(response.body)
+    } else {
+        None
+    }
+}
+
+/// VC チャンネルの人間メンバー数（キャッシュ参照）。
+fn human_member_count(ctx: &serenity::Context, guild_id: u64, channel_id: u64) -> i64 {
+    let Some(guild) = ctx.cache.guild(GuildId::new(guild_id)) else {
+        return 0;
+    };
+    guild
+        .voice_states
+        .values()
+        .filter(|state| {
+            state.channel_id == Some(ChannelId::new(channel_id))
+                && state
+                    .member
+                    .as_ref()
+                    .map(|member| !member.user.bot)
+                    .unwrap_or(false)
+        })
+        .count() as i64
+}
+
+/// マッチ開始カードの PNG を用意する（元: saito.py の _announce_start の
+/// 画像まわり）。フォントが無い等で失敗したら None（呼び出し側は
+/// テキスト通知に落とす）。
+async fn build_match_card(
+    ctx: &serenity::Context,
+    guild_a: u64,
+    channel_a: u64,
+    guild_b: u64,
+    channel_b: u64,
+) -> Option<Vec<u8>> {
+    let font = load_board_font()?;
+    let (icon_a, icon_b) = tokio::join!(
+        fetch_guild_icon_bytes(ctx, guild_a),
+        fetch_guild_icon_bytes(ctx, guild_b)
+    );
+    Some(render_match_card_png(
+        &font,
+        &guild_name(ctx, guild_a),
+        &guild_name(ctx, guild_b),
+        icon_a.as_deref(),
+        icon_b.as_deref(),
+        human_member_count(ctx, guild_a, channel_a),
+        human_member_count(ctx, guild_b, channel_b),
+    ))
 }
 
 /// そのギルドのボイスチャンネルに人がいるか（キャッシュ参照）。
@@ -245,19 +487,55 @@ pub async fn start_impl(ctx: Context<'_>) -> Result<(), Error> {
 
     let my_name = guild_name(ctx.serenity_context(), gid);
     let peer_name = guild_name(ctx.serenity_context(), peer_gid);
-    ctx.say(format!(
-        "📞 ランダム通話が始まりました！ 相手サーバー: **{peer_name}**\n声もテキストも相手サーバーへ中継されます。終了は `/voice community match stop`。"
-    ))
-    .await?;
-    if let Some(peer_text) = peer_text {
-        let _ = ChannelId::new(peer_text)
-            .send_message(
-                ctx.serenity_context(),
-                serenity::CreateMessage::new().content(format!(
-                    "📞 ランダム通話が始まりました！ 相手サーバー: **{my_name}**\n声もテキストも相手サーバーへ中継されます。"
-                )),
+    // 開始カード（相手サーバーのアイコン・名前・参加人数の画像）を
+    // 両サーバーへ送る（元: _announce_start）。画像で失敗しても
+    // 通話自体は続け、テキスト通知に落とす。
+    let card = build_match_card(
+        ctx.serenity_context(),
+        gid,
+        user_channel.get(),
+        peer_gid,
+        peer_voice.unwrap_or(0),
+    )
+    .await;
+    match card {
+        Some(png) => {
+            let description = format!(
+                "**{my_name}** ⇄ **{peer_name}**\n通話を開始しました。音楽や読み上げの音声も相手に届きます。\nこのチャンネルのチャットは、通話中だけ相手サーバーへ中継されます。"
+            );
+            let embed = CreateEmbed::new()
+                .title("🎙️ ランダム通話")
+                .color(0xFFFFFF)
+                .description(description)
+                .image("attachment://match_card.png");
+            ctx.send(
+                poise::CreateReply::default()
+                    .embed(embed.clone())
+                    .attachment(CreateAttachment::bytes(png.clone(), "match_card.png")),
             )
-            .await;
+            .await?;
+            if let Some(peer_text) = peer_text {
+                let _ = ChannelId::new(peer_text)
+                    .send_message(
+                        ctx.serenity_context(),
+                        CreateMessage::new()
+                            .embed(embed)
+                            .add_file(CreateAttachment::bytes(png, "match_card.png")),
+                    )
+                    .await;
+            }
+        }
+        None => {
+            ctx.say("🎙️ 通話を開始しました。").await?;
+            if let Some(peer_text) = peer_text {
+                let _ = ChannelId::new(peer_text)
+                    .send_message(
+                        ctx.serenity_context(),
+                        CreateMessage::new().content("🎙️ 通話を開始しました。"),
+                    )
+                    .await;
+            }
+        }
     }
     Ok(())
 }
@@ -347,6 +625,22 @@ pub async fn dispatch(ctx: Context<'_>, action: &str) -> Result<(), Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn match_card_png_smoke() {
+        // フォントが無い環境では skip（exp.rs の card_png_smoke と同じ探し方）。
+        let font = load_board_font().or_else(|| {
+            crate::shared::image::TextFont::load_first(&[
+                std::path::Path::new("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+                std::path::Path::new("font.ttf"),
+            ])
+        });
+        let Some(font) = font else { return };
+        let png = render_match_card_png(&font, "サーバーA", "サーバーB", None, None, 3, 5);
+        assert_eq!(&png[..8], b"\x89PNG\r\n\x1a\n");
+        let img = image::load_from_memory(&png).unwrap();
+        assert_eq!((img.width(), img.height()), (920, 400));
+    }
 
     #[test]
     fn match_state_queue_and_links() {

@@ -40,6 +40,25 @@ pub const CLOCK_EMOJI: &str = "<:clock:1563559483257655306>";
 /// やまびこの既定の遅延（秒）。
 pub const DEFAULT_ECHO_DELAY: f64 = 2.0;
 
+/// 録音開始の告知文（session.py の _announce_recording）。
+/// mention は開始者のメンション文字列（`<@id>`）。
+/// Python 版は AllowedMentions.none() で送るためメンションは通知化しないが、
+/// 文面には開始者のメンションがそのまま入る。
+pub fn recording_announcement(mention: &str, channel_name: &str) -> String {
+    format!(
+        "🔴 **録音を開始しました**（開始: {mention}）\nボイスチャンネル **{channel_name}** の音声が録音されます（最長 {} 分）。録音されたくない人は退出してください。",
+        RECORD_LIMIT_SECONDS / 60
+    )
+}
+
+/// 録音再開の告知文（restore.py の再開通知）。
+pub fn recording_resume_announcement(channel_name: &str) -> String {
+    format!(
+        "🔴 **録音を再開しました**（Bot の再起動による自動再開）\nボイスチャンネル **{channel_name}** の音声が録音されます（最長 {} 分）。録音されたくない人は退出してください。\n※ 再起動前に録音していた音声は失われています。新規の録音として開始します。",
+        RECORD_LIMIT_SECONDS / 60
+    )
+}
+
 /// 停止理由 → 表示文（session.py の STOP_REASONS）。
 /// 未知の理由は "stop" に落とす（deliver.py の .get の既定値）。
 pub fn stop_reason(reason: &str) -> String {
@@ -697,6 +716,19 @@ mod tests {
         );
         assert_eq!(stop_reason("unknown"), "💾 録音を停止しました");
         assert_eq!(stop_reason("leave"), "💾 VC退出のため録音を停止しました");
+    }
+
+    #[test]
+    fn announcement_texts_match_python() {
+        // オラクル: session.py の _announce_recording / restore.py の再開通知
+        assert_eq!(
+            recording_announcement("<@42>", "会議室"),
+            "🔴 **録音を開始しました**（開始: <@42>）\nボイスチャンネル **会議室** の音声が録音されます（最長 30 分）。録音されたくない人は退出してください。"
+        );
+        assert_eq!(
+            recording_resume_announcement("会議室"),
+            "🔴 **録音を再開しました**（Bot の再起動による自動再開）\nボイスチャンネル **会議室** の音声が録音されます（最長 30 分）。録音されたくない人は退出してください。\n※ 再起動前に録音していた音声は失われています。新規の録音として開始します。"
+        );
     }
 
     #[test]

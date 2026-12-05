@@ -16,10 +16,9 @@
 //! （元: voice_restore ストアの gvc_rooms / gvc_joins セクション）。
 //!
 //! 既知の差分:
-//! - Bot 再起動後の VC 接続復旧（restore.py）は未配線。参加状態の保存と
-//!   自動接続設定（gvc_auto_connect）の発動のみ行う。テキスト連携は
-//!   保存済みリンクを読み込み直して復旧する（辿れないリンクの掃除は
-//!   中継時の Webhook NotFound 検出で行う）。
+//! - 参加状態の保存には、復旧に要る詳細（VC チャンネル・開始者）も
+//!   同じファイルの join_details に併せて保存する（Python 版の
+//!   gvc_joins エントリ相当）。
 //! - 中継時の表示名/アイコンは PartialMember から組み立てるため、
 //!   サーバー固有アバターは使わずユーザー標準のアバターになる。
 //! - パネルは Components V2 ではなく Embed＋ボタン/セレクト（既定方針）。
@@ -53,11 +52,23 @@ pub struct TextLink {
     pub webhook_url: String,
 }
 
+/// 参加の詳細（元: voice_restore の gvc_joins エントリ）。
+/// 再起動復旧（restore.py）が接続先と開始者を引き直すために使う。
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct JoinDetail {
+    pub voice_channel_id: u64,
+    pub text_channel_id: u64,
+    pub user_id: u64,
+    pub user_name: String,
+}
+
 /// グローバルVC全体の状態（Bot 全体で1つ）。
 pub struct GvcState {
     pub rooms: HashMap<String, RoomConfig>,
     /// ギルド → 参加中ルーム名。
     pub joins: HashMap<u64, String>,
+    /// ギルド → 参加の詳細（復旧用）。
+    pub join_details: HashMap<u64, JoinDetail>,
     /// ギルド → 参加通知に使うテキストチャンネル（参加記録の一部）。
     pub text_channels: HashMap<u64, u64>,
     /// ルーム名 → テキスト中継の連携（元: ROOM_TEXT_LINKS）。
@@ -74,6 +85,7 @@ impl GvcState {
         Self {
             rooms: HashMap::new(),
             joins: HashMap::new(),
+            join_details: HashMap::new(),
             text_channels: HashMap::new(),
             text_links: HashMap::new(),
             channel_to_room: HashMap::new(),
@@ -101,6 +113,27 @@ impl GvcState {
                     if let (Ok(guild_id), Some(room)) = (guild_id.parse::<u64>(), room.as_str()) {
                         self.joins.insert(guild_id, room.to_string());
                     }
+                }
+            }
+            if let Some(details) = saved.get("join_details").and_then(|v| v.as_object()) {
+                for (guild_id, detail) in details {
+                    let Ok(guild_id) = guild_id.parse::<u64>() else {
+                        continue;
+                    };
+                    let get_id = |key: &str| detail.get(key).and_then(|v| v.as_u64()).unwrap_or(0);
+                    self.join_details.insert(
+                        guild_id,
+                        JoinDetail {
+                            voice_channel_id: get_id("voice_channel_id"),
+                            text_channel_id: get_id("text_channel_id"),
+                            user_id: get_id("user_id"),
+                            user_name: detail
+                                .get("user_name")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("")
+                                .to_string(),
+                        },
+                    );
                 }
             }
             // テキスト連携の復旧（元: textlink.py の _restore_text_links）。
@@ -135,9 +168,27 @@ impl GvcState {
                 serde_json::Value::String(room.clone()),
             );
         }
+        // 参加の詳細（元: gvc_joins エントリの形。復旧用）。
+        let mut join_details = serde_json::Map::new();
+        for (guild_id, detail) in &self.join_details {
+            let Some(room) = self.joins.get(guild_id) else {
+                continue;
+            };
+            join_details.insert(
+                guild_id.to_string(),
+                serde_json::json!({
+                    "room_name": room,
+                    "voice_channel_id": detail.voice_channel_id,
+                    "text_channel_id": detail.text_channel_id,
+                    "user_id": detail.user_id,
+                    "user_name": detail.user_name,
+                }),
+            );
+        }
         let value = serde_json::json!({
             "rooms": rooms,
             "joins": joins,
+            "join_details": join_details,
             "text_links": text_links_json(&self.text_links),
         });
         let path = state_file_path();
@@ -364,6 +415,15 @@ pub async fn join_room(
     let peers = {
         let mut state = data.vc.gvc.lock().unwrap();
         state.joins.insert(guild_id, room.name.clone());
+        state.join_details.insert(
+            guild_id,
+            JoinDetail {
+                voice_channel_id,
+                text_channel_id,
+                user_id,
+                user_name: user_name.to_string(),
+            },
+        );
         state.text_channels.insert(guild_id, text_channel_id);
         let peers = state.room_peers(guild_id);
         state.save();
@@ -402,6 +462,121 @@ pub async fn join_room(
     ))
 }
 
+/// Bot 再起動後にルーム参加を自動復旧する（元: globalvc/restore.py の
+/// restore_after_restart）。保存済みの参加状態があれば常に reconcile
+/// し、復旧できないギルド（ルーム・チャンネル消滅、人がいない、
+/// 再接続失敗）は参加スナップショットを掃除する。通知は送らない。
+/// テキスト連携は ensure_loaded で読み込み直し済みの前提。
+/// main.rs の起動フックから呼ばれる想定。
+pub async fn restore_after_restart(ctx: &serenity::Context, data: &Data) {
+    let joins: Vec<(u64, String)> = {
+        let mut state = data.vc.gvc.lock().unwrap();
+        state.ensure_loaded(now_unix());
+        state
+            .joins
+            .iter()
+            .map(|(guild_id, room)| (*guild_id, room.clone()))
+            .collect()
+    };
+    for (guild_id, room_name) in joins {
+        if !restore_join(ctx, data, guild_id, &room_name).await {
+            let mut state = data.vc.gvc.lock().unwrap();
+            state.joins.remove(&guild_id);
+            state.join_details.remove(&guild_id);
+            state.text_channels.remove(&guild_id);
+            state.save();
+        }
+    }
+}
+
+/// 1ギルド分の参加復旧（元: _restore_join）。
+async fn restore_join(
+    ctx: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    room_name: &str,
+) -> bool {
+    let (room, detail) = {
+        let state = data.vc.gvc.lock().unwrap();
+        (
+            state.rooms.get(room_name).cloned(),
+            state.join_details.get(&guild_id).cloned(),
+        )
+    };
+    let Some(room) = room else {
+        return false;
+    };
+    let Some(detail) = detail else {
+        return false;
+    };
+    if detail.voice_channel_id == 0 {
+        return false;
+    }
+    // キャッシュ参照（NotSend）は await を跨がせないため、このブロックの
+    // 中で必要な判定だけを済ませる。
+    let (channel_exists, has_humans) = {
+        let Some(guild) = ctx.cache.guild(GuildId::new(guild_id)) else {
+            return false;
+        };
+        let channel_exists = guild
+            .channels
+            .contains_key(&ChannelId::new(detail.voice_channel_id));
+        // VC に Bot 以外の人がいなければ復旧しない。
+        let has_humans = guild.voice_states.values().any(|state| {
+            state.channel_id == Some(ChannelId::new(detail.voice_channel_id))
+                && state
+                    .member
+                    .as_ref()
+                    .map(|member| !member.user.bot)
+                    .unwrap_or(false)
+        });
+        (channel_exists, has_humans)
+    };
+    if !channel_exists {
+        return false;
+    }
+    if !has_humans {
+        return false;
+    }
+    let text_channel_id = if detail.text_channel_id != 0 {
+        detail.text_channel_id
+    } else {
+        detail.voice_channel_id
+    };
+    let user_name = if detail.user_name.is_empty() {
+        "だれか".to_string()
+    } else {
+        detail.user_name.clone()
+    };
+    // _connect_room 相当: 接続して登録する。参加通知は送らない。
+    if super::acquire_connection(
+        ctx,
+        data,
+        guild_id,
+        detail.voice_channel_id,
+        "global",
+        detail.user_id,
+        &user_name,
+        text_channel_id,
+    )
+    .await
+    .is_err()
+    {
+        return false;
+    }
+    {
+        let mut state = data.vc.gvc.lock().unwrap();
+        state.joins.insert(guild_id, room.name.clone());
+        state.text_channels.insert(guild_id, text_channel_id);
+        state.save();
+    }
+    if room.text_chat && text_channel_id != 0 {
+        auto_link_text_chat(ctx, data, guild_id, text_channel_id, &room).await;
+    }
+    super::live::start_feed(ctx, &data.vc, guild_id, "gvc").await;
+    true
+}
+
 /// ルームから退出する本体。
 pub async fn leave_room(
     ctx: &serenity::Context,
@@ -413,6 +588,7 @@ pub async fn leave_room(
         state.ensure_loaded(now_unix());
         let room = state.joins.remove(&guild_id);
         let peers = state.room_peers(guild_id);
+        state.join_details.remove(&guild_id);
         state.text_channels.remove(&guild_id);
         state
             .mixers
@@ -1701,6 +1877,36 @@ mod tests {
         let value = from_gvc_json(&room.to_dict());
         let back = RoomConfig::from_dict(&to_gvc_json(&value), 0.0).unwrap();
         assert_eq!(back, room);
+    }
+
+    #[test]
+    fn join_details_saved_in_python_join_shape() {
+        // オラクル: rooms.py の _persist_join（gvc_joins エントリの形）
+        let path =
+            std::env::temp_dir().join(format!("agobot-gvc-test-{}.json", std::process::id()));
+        std::env::set_var("GVC_STATE_PATH", &path);
+        let mut state = GvcState::new();
+        state.joins.insert(42, "room-a".into());
+        state.join_details.insert(
+            42,
+            JoinDetail {
+                voice_channel_id: 100,
+                text_channel_id: 200,
+                user_id: 7,
+                user_name: "alice".into(),
+            },
+        );
+        state.save();
+        let text = std::fs::read_to_string(&path).unwrap();
+        let value: serde_json::Value = serde_json::from_str(&text).unwrap();
+        let detail = &value["join_details"]["42"];
+        assert_eq!(detail["room_name"], "room-a");
+        assert_eq!(detail["voice_channel_id"], 100);
+        assert_eq!(detail["text_channel_id"], 200);
+        assert_eq!(detail["user_id"], 7);
+        assert_eq!(detail["user_name"], "alice");
+        std::env::remove_var("GVC_STATE_PATH");
+        let _ = std::fs::remove_file(path);
     }
 
     #[test]

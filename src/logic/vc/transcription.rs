@@ -7,9 +7,9 @@
 //!
 //! 対象外: 音声受信（voice_recv）、WebRTC VAD の実行（webrtcvad。
 //! 判定結果は引数で注入する）、Sarashina ASR の呼び出し、WAV 保存。
-//! リサンプルは scipy の resample_poly が無い環境向けフォールバック経路
-//! （FIR ローパス＋間引き＋ハイパス＋ピーク正規化）を移植している。
-//! resample_poly がある環境の Python とは出力が完全には一致しない。
+//! リサンプルは scipy.signal.resample_poly（48kHz→16kHz、up=1/down=3）を
+//! 移植しており、Python 原本の scipy あり経路と一致する（フィルタ設計・
+//! 畳み込みは f32、検証限界は resample_poly のコメント参照）。
 //! FFT は任意長対応のため Bluestein 法で実装している（f64 演算）。
 
 use std::collections::VecDeque;
@@ -178,9 +178,140 @@ fn dft(x: &[Cx], invert: bool) -> Vec<Cx> {
     out
 }
 
+// ---------------------------------------------------------------- resample_poly
+/// 修正 Bessel 関数 I0(x)（Kaiser 窓の np.i0 相当）。級数
+/// I0(x) = Σ_k (x²/4)^k / (k!)² を f64 で評価する（|x| ≤ 5 で収束）。
+fn bessel_i0(x: f64) -> f64 {
+    let q = x * x / 4.0;
+    let mut sum = 1.0f64;
+    let mut term = 1.0f64;
+    for k in 1..=100u32 {
+        term *= q / (k as f64 * k as f64);
+        sum += term;
+        if term < sum * 1e-18 {
+            break;
+        }
+    }
+    sum
+}
+
+/// Kaiser 窓（scipy.signal.get_window(('kaiser', beta), N, fftbins=False)、
+/// すなわち対称窓）。w[n] = I0(beta * sqrt(1 - ((n-alpha)/alpha)²)) / I0(beta)。
+fn kaiser_window(numtaps: usize, beta: f64) -> Vec<f64> {
+    let alpha = (numtaps - 1) as f64 / 2.0;
+    let denom = bessel_i0(beta);
+    (0..numtaps)
+        .map(|i| {
+            let r = (i as f64 - alpha) / alpha;
+            bessel_i0(beta * (1.0 - r * r).max(0.0).sqrt()) / denom
+        })
+        .collect()
+}
+
+/// scipy.signal.firwin(numtaps, cutoff, window=('kaiser', beta)) の移植。
+/// cutoff は Nyquist 比（fs=2.0 前提）、pass_zero=True（ローパス）、
+/// scale=True（DC ゲインを 1 に正規化）。h = cutoff*sinc(cutoff*m) に
+/// 窓を掛け、合計で割る（scale_frequency=0 のため）。
+fn firwin_lowpass_kaiser(numtaps: usize, cutoff: f64, beta: f64) -> Vec<f64> {
+    let alpha = (numtaps - 1) as f64 / 2.0;
+    let win = kaiser_window(numtaps, beta);
+    let mut h: Vec<f64> = (0..numtaps)
+        .map(|i| {
+            let m = i as f64 - alpha;
+            let x = cutoff * m;
+            let sinc = if x == 0.0 {
+                1.0
+            } else {
+                (std::f64::consts::PI * x).sin() / (std::f64::consts::PI * x)
+            };
+            cutoff * sinc * win[i]
+        })
+        .collect();
+    let s: f64 = h.iter().sum();
+    for v in h.iter_mut() {
+        *v /= s;
+    }
+    h
+}
+
+fn gcd_u(a: usize, b: usize) -> usize {
+    let (mut a, mut b) = (a, b);
+    while b != 0 {
+        let t = a % b;
+        a = b;
+        b = t;
+    }
+    a
+}
+
+/// scipy.signal.resample_poly(x, up, down, window=('kaiser', 5.0),
+/// padtype='constant', cval=0) の移植（汎用 up/down 対応）。
+///
+/// scipy 1.11 の手順どおり: up/down を gcd で約分し、max_rate = max(up, down)、
+/// f_c = 1/max_rate、half_len = 10*max_rate として firwin(2*half_len+1, f_c)
+/// でフィルタを設計し、先頭に (down - half_len % down) 個の 0 を詰めて
+/// 中心を合わせ、upfirdn（ゼロ埋め畳み込み＋間引き）後に先頭
+/// (half_len + n_pre_pad) / down サンプルを取り除く。
+/// Python 側の入力は float32 のため、フィルタ係数は f64 で設計してから
+/// f32 に落とし（firwin(...).astype(x.dtype)）、畳み込みも f32 で積算する。
+/// そのため scipy の出力とは f32 丸めの範囲（実測で最大 0.005 程度、
+/// int16 化後は最大 1 LSB）で一致する。
+pub fn resample_poly(x: &[f32], up: usize, down: usize) -> Vec<f32> {
+    if x.is_empty() || up == 0 || down == 0 {
+        return Vec::new();
+    }
+    let g = gcd_u(up, down);
+    let (up, down) = (up / g, down / g);
+    if up == 1 && down == 1 {
+        return x.to_vec();
+    }
+    let n_in = x.len();
+    let n_out = (n_in * up) / down + usize::from(!(n_in * up).is_multiple_of(down));
+    let max_rate = up.max(down);
+    let f_c = 1.0 / max_rate as f64;
+    let half_len = 10 * max_rate;
+    let mut h: Vec<f32> = firwin_lowpass_kaiser(2 * half_len + 1, f_c, 5.0)
+        .iter()
+        .map(|&v| v as f32)
+        .collect();
+    for v in h.iter_mut() {
+        *v *= up as f32;
+    }
+    // フィルタ先頭へのゼロ詰め（出力サンプルを中心に合わせる）
+    let n_pre_pad = down - half_len % down;
+    let n_pre_remove = (half_len + n_pre_pad) / down;
+    let output_len = |h_len: usize| ((n_in - 1) * up + h_len - 1) / down + 1;
+    let mut n_post_pad = 0usize;
+    while output_len(h.len() + n_pre_pad + n_post_pad) < n_out + n_pre_remove {
+        n_post_pad += 1;
+    }
+    let mut hpad = vec![0.0f32; n_pre_pad];
+    hpad.extend_from_slice(&h);
+    hpad.extend(std::iter::repeat_n(0.0f32, n_post_pad));
+    // upfirdn(hpad, x, up, down) の [n_pre_remove, n_pre_remove + n_out) 区間
+    let mut out = Vec::with_capacity(n_out);
+    for i in 0..n_out {
+        let base = ((n_pre_remove + i) * down) as isize;
+        let mut acc = 0.0f32;
+        for (j, &tap) in hpad.iter().enumerate() {
+            let mm = base - j as isize;
+            if mm >= 0 && (mm as usize).is_multiple_of(up) {
+                let xi = (mm as usize) / up;
+                if xi < n_in {
+                    acc += tap * x[xi];
+                }
+            }
+        }
+        out.push(acc);
+    }
+    out
+}
+
 // ---------------------------------------------------------------- DSP
 /// FIR ローパスのタップ（dsp.py の _lowpass_taps）。
-/// 窓付き sinc を正規化し f32 に落とす。
+/// 窓付き sinc を正規化し f32 に落とす。Python 側で scipy が無い場合の
+/// フォールバック経路専用で、現行の resample_48k_to_16k は使わないが、
+/// 原本の関数として残す。
 pub fn lowpass_taps(num_taps: usize, cutoff_hz: f64, fs: f64) -> Vec<f32> {
     let center = (num_taps - 1) as f64 / 2.0;
     let mut taps: Vec<f64> = (0..num_taps)
@@ -280,9 +411,10 @@ fn highpass(x: &[f32], cutoff_hz: f64, fs: usize) -> Vec<f32> {
 }
 
 /// 48kHz ステレオ 16bit PCM → 16kHz モノラル 16bit PCM。
-/// 元: dsp.py の resample_48k_to_16k のフォールバック経路
-/// （LPF 畳み込み→間引き→ハイパス→ピーク正規化）。
-/// 畳み込みの積算は f32（numpy の convolve と同じ精度）。
+/// 元: dsp.py の resample_48k_to_16k の scipy あり経路
+/// （resample_poly(up=1, down=3) → ハイパス → ピーク正規化）。
+/// ゲイン適用は Python の float32 配列 × float64 スカラ（float64 へ昇格）
+/// に合わせ f64 で行い、最後に切り捨てで int16 化する。
 pub fn resample_48k_to_16k(pcm_data: &[u8]) -> Vec<u8> {
     let total_samples = pcm_data.len() / 2;
     let usable = total_samples - (total_samples % CHANNELS);
@@ -296,31 +428,15 @@ pub fn resample_48k_to_16k(pcm_data: &[u8]) -> Vec<u8> {
         let r = i16::from_le_bytes([pcm_data[i * 4 + 2], pcm_data[i * 4 + 3]]) as f32;
         mono.push((l + r) / 2.0);
     }
-    let taps = lowpass_taps(95, 7200.0, DISCORD_SAMPLE_RATE as f64);
-    // np.convolve(mono, taps, mode="same"): full の中央 len(mono) 個
-    let offset = (taps.len() - 1) / 2;
-    let mut filtered: Vec<f32> = Vec::with_capacity(n);
-    for i in 0..n {
-        let m = i + offset; // full 側の添字
-        let mut acc = 0.0f32;
-        for (k, &tap) in taps.iter().enumerate() {
-            // full[m] = sum_k mono[k] * taps[m-k] → mono の添字は m-k
-            let idx = m as isize - k as isize;
-            if idx >= 0 && (idx as usize) < n {
-                acc += mono[idx as usize] * tap;
-            }
-        }
-        filtered.push(acc);
-    }
-    let decimated: Vec<f32> = filtered.iter().step_by(3).copied().collect();
-    let mut audio = highpass(&decimated, HIGHPASS_HZ, TRANSCRIPTION_SAMPLE_RATE);
-    let peak = audio.iter().map(|v| v.abs()).fold(0.0f32, f32::max) as f64;
+    let resampled = resample_poly(&mono, 1, 3);
+    let audio32 = highpass(&resampled, HIGHPASS_HZ, TRANSCRIPTION_SAMPLE_RATE);
+    let mut audio: Vec<f64> = audio32.iter().map(|&v| v as f64).collect();
+    let peak = audio.iter().map(|v| v.abs()).fold(0.0f64, f64::max);
     if peak > 0.0 {
         let gain = MAX_GAIN.min(TARGET_PEAK * 32767.0 / peak);
         if gain > 1.0 {
-            let g = gain as f32;
             for v in audio.iter_mut() {
-                *v *= g;
+                *v *= gain;
             }
         }
     }
@@ -562,31 +678,342 @@ mod tests {
         assert_eq!(frame_features(&vec![0u8; 3840]), (0.0, 0.0));
     }
 
+    /// バイト列を i32 サンプル列へ。
+    fn to_samples(bytes: &[u8]) -> Vec<i32> {
+        bytes
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|c| i16::from_le_bytes(*c) as i32)
+            .collect()
+    }
+
+    /// オラクル全サンプルと比較する。f32/f64 演算順の差で ±1 LSB の
+    /// ずれはありうるため、各サンプル |差| ≤ 1 かつ不一致数 ≤ 8 を合格とする
+    /// （シミュレーション実測: 不一致は最大 4 サンプル）。
+    fn assert_full_oracle(got: &[i32], want: &[i32]) {
+        assert_eq!(got.len(), want.len());
+        let mut ndiff = 0usize;
+        for (g, w) in got.iter().zip(want.iter()) {
+            assert!((g - w).abs() <= 1, "got {g}, want {w}");
+            if g != w {
+                ndiff += 1;
+            }
+        }
+        assert!(ndiff <= 8, "ndiff={ndiff}");
+    }
+
+    /// 長い波形向け: 長さ・min・max・合計・二乗和・先頭/末尾 16 サンプルで
+    /// オラクルと比較する（許容誤差はシミュレーション実測の数倍に設定）。
+    #[allow(clippy::too_many_arguments)]
+    fn assert_stats_oracle(
+        got: &[i32],
+        len: usize,
+        min: i32,
+        max: i32,
+        sum: i64,
+        sumsq: i64,
+        head: &[i32],
+        tail: &[i32],
+    ) {
+        assert_eq!(got.len(), len);
+        assert!((got.iter().min().copied().unwrap_or(0) - min).abs() <= 1);
+        assert!((got.iter().max().copied().unwrap_or(0) - max).abs() <= 1);
+        let gsum: i64 = got.iter().map(|&v| v as i64).sum();
+        assert!((gsum - sum).abs() <= 16, "sum got {gsum}, want {sum}");
+        let gsumsq: i64 = got.iter().map(|&v| (v as i64) * (v as i64)).sum();
+        let tol = sumsq / 100_000 + 1024;
+        assert!(
+            (gsumsq - sumsq).abs() <= tol,
+            "sumsq got {gsumsq}, want {sumsq}"
+        );
+        for (g, w) in got.iter().zip(head.iter()) {
+            assert!((g - w).abs() <= 1, "head got {g}, want {w}");
+        }
+        for (g, w) in got.iter().rev().zip(tail.iter().rev()) {
+            assert!((g - w).abs() <= 1, "tail got {g}, want {w}");
+        }
+    }
+
+    #[test]
+    fn lowpass_taps_cases() {
+        // Python 原本 _lowpass_taps(95, 7200.0, 48000.0) のオラクル
+        let taps = lowpass_taps(95, 7200.0, 48000.0);
+        assert_eq!(taps.len(), 95);
+        assert!((taps[0] as f64 - 0.00016756393597461283).abs() <= 1e-9);
+        assert!((taps[47] as f64 - 0.3002459704875946).abs() <= 1e-6);
+        assert!((taps[46] as f64 - 0.2574644982814789).abs() <= 1e-6);
+        assert!((taps[94] as f64 - 0.00016756393597461283).abs() <= 1e-9);
+    }
+
+    #[test]
+    fn firwin_taps_match_scipy() {
+        // scipy.signal.firwin(61, 1/3, window=('kaiser', 5.0)) の f32 値
+        let want: [f64; 61] = [
+            -4.773070465844962e-19,
+            -0.0005075758090242743,
+            -0.0007171615143306553,
+            1.2363095201957368e-18,
+            0.001275830902159214,
+            0.0016363257309421897,
+            -2.32963673560862e-18,
+            -0.002551690209656954,
+            -0.003121165791526437,
+            3.7379654952199655e-18,
+            0.0045264228247106075,
+            0.005382746923714876,
+            -5.394486902495703e-18,
+            -0.00746728852391243,
+            -0.008729113265872002,
+            7.188058902381676e-18,
+            0.011807636357843876,
+            0.013690670020878315,
+            -8.973913720742836e-18,
+            -0.01839848794043064,
+            -0.021385829895734787,
+            1.0590672969563456e-17,
+            0.029341038316488266,
+            0.03484134003520012,
+            -1.188119135761255e-17,
+            -0.051828090101480484,
+            -0.06626323610544205,
+            1.2713991835247262e-17,
+            0.13655221462249756,
+            0.2751477360725403,
+            0.33353540301322937,
+            0.2751477360725403,
+            0.13655221462249756,
+            1.2713991835247262e-17,
+            -0.06626323610544205,
+            -0.051828090101480484,
+            -1.188119135761255e-17,
+            0.03484134003520012,
+            0.029341038316488266,
+            1.0590672969563456e-17,
+            -0.021385829895734787,
+            -0.01839848794043064,
+            -8.973913720742836e-18,
+            0.013690670020878315,
+            0.011807636357843876,
+            7.188058902381676e-18,
+            -0.008729113265872002,
+            -0.00746728852391243,
+            -5.394486902495703e-18,
+            0.005382746923714876,
+            0.0045264228247106075,
+            3.7379654952199655e-18,
+            -0.003121165791526437,
+            -0.002551690209656954,
+            -2.32963673560862e-18,
+            0.0016363257309421897,
+            0.001275830902159214,
+            1.2363095201957368e-18,
+            -0.0007171615143306553,
+            -0.0005075758090242743,
+            -4.773070465844962e-19,
+        ];
+        let h = firwin_lowpass_kaiser(61, 1.0 / 3.0, 5.0);
+        assert_eq!(h.len(), 61);
+        for (g, w) in h.iter().zip(want.iter()) {
+            assert!((g - w).abs() <= 1e-6, "tap got {g}, want {w}");
+        }
+    }
+
+    #[test]
+    fn resample_poly_matches_scipy() {
+        // scipy.signal.resample_poly(mono, 1, 3) の生出力（440Hz サイン 1 フレーム）
+        let frame = sine_frame();
+        let mut mono = Vec::with_capacity(960);
+        for i in 0..960 {
+            let l = i16::from_le_bytes([frame[i * 4], frame[i * 4 + 1]]) as f32;
+            let r = i16::from_le_bytes([frame[i * 4 + 2], frame[i * 4 + 3]]) as f32;
+            mono.push((l + r) / 2.0);
+        }
+        let out = resample_poly(&mono, 1, 3);
+        assert_eq!(out.len(), 320);
+        let head_want: [f64; 8] = [
+            156.6688690185547,
+            1695.9764404296875,
+            3394.407470703125,
+            4950.7451171875,
+            6378.5498046875,
+            7605.2060546875,
+            8612.62890625,
+            9358.3701171875,
+        ];
+        for (g, w) in out.iter().zip(head_want.iter()) {
+            assert!((*g as f64 - w).abs() <= 0.01, "got {g}, want {w}");
+        }
+        // 約分と恒等変換
+        assert_eq!(resample_poly(&[1.0, 2.0, 3.0], 2, 2), vec![1.0, 2.0, 3.0]);
+        assert_eq!(resample_poly(&[1.0, 2.0, 3.0], 2, 1).len(), 6);
+        assert_eq!(resample_poly(&[], 1, 3), Vec::<f32>::new());
+    }
+
+    // scipy あり経路の Python オラクル（scipy 1.11.4 / numpy 1.26.4 で生成）
+    static SINE440_ORACLE: [i32; 320] = [
+        -697, 3407, 7937, 12088, 15897, 19170, 21859, 23851, 25109, 25582, 25264, 24159, 22304,
+        19752, 16580, 12883, 8772, 4367, -195, -4782, -9260, -13491, -17351, -20722, -23507,
+        -25620, -27000, -27603, -27413, -26434, -24697, -22250, -19169, -15544, -11482, -7104,
+        -2541, 2069, 6595, 10901, 14855, 18344, 21262, 23525, 25061, 25831, 25807, 24992, 23413,
+        21113, 18165, 14655, 10686, 6382, 1868, -2719, -7246, -11575, -15577, -19133, -22136,
+        -24496, -26141, -27026, -27120, -26420, -24949, -22749, -19884, -16440, -12519, -8238,
+        -3723, 890, 5466, 9869, 13970, 17644, 20783, 23295, 25104, 26159, 26426, 25900, 24595,
+        22552, 19832, 16514, 12701, 8506, 4052, -524, -5088, -9505, -13641, -17373, -20590, -23194,
+        -25108, -26274, -26659, -26249, -25057, -23117, -20488, -17246, -13489, -9328, -4885, -296,
+        4305, 8784, 13004, 16842, 20184, 22929, 24997, 26326, 26876, 26632, 25601, 23815, 21327,
+        18211, 14560, 10481, 6100, 1547, -3045, -7538, -11797, -15698, -19120, -21966, -24145,
+        -25597, -26276, -26163, -25260, -23597, -21218, -18197, -14624, -10604, -6258, -1715, 2888,
+        7417, 11737, 15720, 19245, 22207, 24520, 26113, 26939, 26976, 26218, 24693, 22442, 19533,
+        16055, 12110, 7813, 3296, -1306, -5862, -10232, -14288, -17907, -20982, -23423, -25156,
+        -26131, -26317, -25710, -24328, -22213, -19426, -16054, -12193, -7961, -3484, 1102, 5663,
+        10066, 14175, 17870, 21038, 23587, 25437, 26538, 26853, 26373, 25114, 23111, 20424, 17132,
+        13334, 9142, 4680, 84, -4512, -8974, -13167, -16967, -20260, -22949, -24954, -26216,
+        -26699, -26387, -25290, -23443, -20899, -17735, -14046, -9942, -5545, -990, 3590, 8061,
+        12285, 16139, 19503, 22282, 24389, 25763, 26361, 26166, 25181, 23439, 20988, 17902, 14273,
+        10206, 5824, 1257, -3356, -7885, -12195, -16152, -19643, -22564, -24829, -26367, -27139,
+        -27116, -26304, -24725, -22426, -19479, -15969, -12001, -7697, -3183, 1405, 5932, 10262,
+        14265, 17822, 20827, 23189, 24836, 25722, 25819, 25122, 23653, 21457, 18594, 15154, 11236,
+        6959, 2449, -2160, -6731, -11130, -15226, -18895, -22029, -24535, -26339, -27387, -27649,
+        -27117, -25806, -23756, -21028, -17704, -13884, -9682, -5220, -635, 3936, 8361, 12505,
+        16245, 19470, 22083, 24006, 25181, 25575, 25174, 23991, 22061, 19441, 16208, 12461, 8309,
+        3877, -701, -5293, -9792, -13927, -17897, -20977, -24120, -25530, -27853, -26769, -29490,
+    ];
+    static IMPULSE_ORACLE: [i32; 320] = [
+        -404, -407, -410, -413, -416, -418, -421, -423, -425, -427, -429, -430, -432, -433, -434,
+        -435, -436, -436, -437, -437, -437, -437, -437, -436, -514, -257, -773, 151, -1381, 1057,
+        -2754, 3360, -7629, 29490, 14424, -6053, 2773, -2413, 873, -1219, 87, -678, -258, -448,
+        -389, -385, -381, -377, -372, -368, -363, -358, -353, -348, -343, -338, -332, -326, -321,
+        -315, -309, -303, -296, -290, -284, -277, -270, -264, -257, -250, -243, -235, -228, -221,
+        -213, -206, -198, -190, -183, -175, -167, -159, -151, -143, -135, -126, -118, -110, -102,
+        -93, -85, -76, -68, -59, -51, -42, -34, -25, -17, -8, 0, 8, 17, 25, 34, 42, 51, 59, 68, 76,
+        85, 93, 102, 110, 118, 126, 135, 143, 151, 159, 167, 175, 183, 190, 198, 206, 213, 221,
+        228, 235, 243, 250, 257, 264, 270, 277, 284, 290, 296, 303, 309, 315, 321, 326, 332, 338,
+        343, 348, 353, 358, 363, 368, 372, 377, 381, 385, 389, 448, 258, 678, -87, 1219, -873,
+        2413, -2773, 6053, -14424, -29490, 7629, -3360, 2754, -1057, 1381, -151, 773, 257, 514,
+        436, 437, 437, 437, 437, 437, 436, 436, 435, 434, 433, 432, 430, 429, 427, 425, 423, 421,
+        418, 416, 413, 410, 407, 404, 400, 397, 393, 389, 385, 381, 377, 372, 368, 363, 358, 353,
+        348, 343, 338, 332, 326, 321, 315, 309, 303, 296, 290, 284, 277, 270, 264, 257, 250, 243,
+        235, 228, 221, 213, 206, 198, 190, 183, 175, 167, 159, 151, 143, 135, 126, 118, 110, 102,
+        93, 85, 76, 68, 59, 51, 42, 34, 25, 17, 8, 0, -8, -17, -25, -34, -42, -51, -59, -68, -76,
+        -85, -93, -102, -110, -118, -126, -135, -143, -151, -159, -167, -175, -183, -190, -198,
+        -206, -213, -221, -228, -235, -243, -250, -257, -264, -270, -277, -284, -290, -296, -303,
+        -309, -315, -321, -326, -332, -338, -343, -348, -353, -358, -363, -368, -372, -377, -381,
+        -385, -389, -393, -397, -400,
+    ];
+
     #[test]
     fn resample_cases() {
-        // Python 原本のオラクル（フォールバック経路）
+        // 440Hz サイン 1 フレーム（全サンプル比較）
         let out = resample_48k_to_16k(&sine_frame());
         assert_eq!(out.len(), 640);
-        let head: Vec<i16> = (0..8)
-            .map(|i| i16::from_le_bytes([out[i * 2], out[i * 2 + 1]]))
-            .collect();
-        assert_eq!(head, [-653, 3414, 8131, 12264, 16220, 19491, 22272, 24272]);
+        assert_full_oracle(&to_samples(&out), &SINE440_ORACLE);
         assert_eq!(resample_48k_to_16k(&[]), Vec::<u8>::new());
-        // 静かな音はピーク正規化で持ち上がる（オラクル: 最大 1739）
+
+        // インパルス列（フィルタの過渡応答、全サンプル比較）
+        let mut imp = Vec::with_capacity(3840);
+        for i in 0..960 {
+            let v: i16 = match i {
+                100 => 30000,
+                500 => -30000,
+                _ => 0,
+            };
+            imp.extend_from_slice(&v.to_le_bytes());
+            imp.extend_from_slice(&v.to_le_bytes());
+        }
+        assert_full_oracle(&to_samples(&resample_48k_to_16k(&imp)), &IMPULSE_ORACLE);
+
+        // 5 フレームの微小入力（ハイパス素通し区間）
+        let mut tiny = Vec::new();
+        for i in 0..5i16 {
+            tiny.extend_from_slice(&(i * 1000 - 2000).to_le_bytes());
+            tiny.extend_from_slice(&(2000 - i * 1000).to_le_bytes());
+        }
+        assert_eq!(to_samples(&resample_48k_to_16k(&tiny)), vec![0, 0]);
+
+        // 静かな音（ピーク正規化のゲイン経路、440Hz 振幅 200）
         let mut quiet = Vec::with_capacity(3840);
         for t in 0..960 {
-            let v = (2.0 * std::f64::consts::PI * 440.0 * t as f64 / 48000.0).sin() * 10000.0;
-            // numpy の // は床除算
-            let s = (v as i16 as i32).div_euclid(50) as i16;
+            let v = (2.0 * std::f64::consts::PI * 440.0 * t as f64 / 48000.0).sin() * 200.0;
+            let s = v as i16;
             quiet.extend_from_slice(&s.to_le_bytes());
             quiet.extend_from_slice(&s.to_le_bytes());
         }
-        let outq = resample_48k_to_16k(&quiet);
-        let max = (0..outq.len() / 2)
-            .map(|i| (i16::from_le_bytes([outq[i * 2], outq[i * 2 + 1]]) as i32).abs())
-            .max()
-            .unwrap();
-        assert_eq!(max, 1739);
+        assert_stats_oracle(
+            &to_samples(&resample_48k_to_16k(&quiet)),
+            320,
+            -1767,
+            1615,
+            -2,
+            407984446,
+            &[
+                -43, 199, 471, 721, 951, 1149, 1310, 1426, 1503, 1531, 1513, 1447, 1336, 1183, 991,
+                771,
+            ],
+            &[
+                1165, 967, 742, 494, 228, -41, -312, -582, -833, -1070, -1257, -1444, -1526, -1666,
+                -1601, -1767,
+            ],
+        );
+
+        // マルチトーン 0.1 秒（300/1200/5000Hz、右は半分）
+        let mut multi = Vec::with_capacity(4800 * 4);
+        for t in 0..4800 {
+            let tf = t as f64;
+            let v = (2.0 * std::f64::consts::PI * 300.0 * tf / 48000.0).sin() * 8000.0
+                + (2.0 * std::f64::consts::PI * 1200.0 * tf / 48000.0).sin() * 5000.0
+                + (2.0 * std::f64::consts::PI * 5000.0 * tf / 48000.0).sin() * 2000.0;
+            multi.extend_from_slice(&(v as i16).to_le_bytes());
+            multi.extend_from_slice(&((v * 0.5) as i16).to_le_bytes());
+        }
+        assert_stats_oracle(
+            &to_samples(&resample_48k_to_16k(&multi)),
+            1600,
+            -29490,
+            29479,
+            6,
+            327337726872,
+            &[
+                1535, 10331, 9531, 14479, 21812, 15088, 11168, 14525, 7401, 1394, 7965, 8395, 6196,
+                16718, 22923, 19983,
+            ],
+            &[
+                -25949, -20011, -22952, -16746, -6225, -8424, -7994, -1423, -7430, -14554, -11197,
+                -15117, -21841, -14508, -9560, -10361,
+            ],
+        );
+
+        // xorshift32 擬似ノイズ 0.1 秒（広帯域の最悪ケース）
+        let mut state: u32 = 0x12345678;
+        let mut next_sample = || {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            ((state % 40001) as i32 - 20000) as i16
+        };
+        let mut noise = Vec::with_capacity(4800 * 4);
+        for _ in 0..4800 {
+            let l = next_sample();
+            let r = next_sample();
+            noise.extend_from_slice(&l.to_le_bytes());
+            noise.extend_from_slice(&r.to_le_bytes());
+        }
+        assert_stats_oracle(
+            &to_samples(&resample_48k_to_16k(&noise)),
+            1600,
+            -28977,
+            29490,
+            0,
+            137383688238,
+            &[
+                -13166, 16255, 2439, 14353, 8429, -5486, -4371, -1271, 6890, -14852, -7393, -2392,
+                14427, 4126, -9054, 16905,
+            ],
+            &[
+                -687, -14447, 909, -280, -15325, -629, -2661, -14598, -9319, -8699, -2279, 941,
+                897, -1721, -18213, -6165,
+            ],
+        );
     }
 
     #[test]

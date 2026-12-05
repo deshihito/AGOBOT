@@ -8,20 +8,23 @@
 //! voicechanger / karaoke / radio / trigger / saito / globalvc）へ振る。
 //!
 //! 既知の差分:
-//! - /vc パネルは永続 View ではなく、コマンド応答へのコレクタ方式
-//!   （制限時間 900 秒。Python 版は timeout=None の永続 View）。
+//! - /vc パネルはコレクタ方式だが制限時間は無い（台帳49: Python 版は
+//!   永続 View で時間が経っても操作できるため、900 秒の制限を撤去）。
+//!   パネルは Components V2（PanelLayoutView 形）で送る。
 //! - tts の say / 設定はモーダルではなく /voice tts の引数で受ける。
 
 use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ChannelId, CreateActionRow, CreateEmbed, CreateSelectMenu, CreateSelectMenuKind,
-    CreateSelectMenuOption, GuildId,
+    ChannelId, CreateActionRow, CreateButton, CreateEmbed, CreateInputText, CreateModal,
+    CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, GuildId, InputTextStyle,
+    ModalInteraction,
 };
 
 use crate::features::{Context, Error};
 use crate::logic::vc::common::{actions_of_genre, format_elapsed, VOICE_GENRES};
+use crate::logic::vc::music::{format_search_duration, search_option_label};
 use crate::logic::vc::voice_session::{can_leave, feature_label, stop_hint, MemberRef};
 
 // ---------------------------------------------------------------- 選択肢
@@ -454,11 +457,8 @@ pub async fn handle_voice_state_update(
 
 // ---------------------------------------------------------------- /vc パネル
 
-/// 音楽・ボイス機能の操作パネル（元: /vc、VoicePanelView）
-#[poise::command(slash_command, rename = "vc")]
-pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
-    use poise::futures_util::StreamExt;
-    let guild_id = ctx.guild_id().ok_or("サーバーの中で実行してください。")?;
+/// ジャンルセレクトの行（/vc パネル初期表示）。
+fn genre_row() -> CreateActionRow {
     let genre_menu = CreateSelectMenu::new(
         "vc:genre",
         CreateSelectMenuKind::String {
@@ -475,20 +475,53 @@ pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
         },
     )
     .placeholder("ジャンルを選んでください");
-    let reply = ctx
-        .send(
-            poise::CreateReply::default()
-                .embed(status_embed(ctx, guild_id))
-                .components(vec![CreateActionRow::SelectMenu(genre_menu)]),
-        )
-        .await?;
-    let message = reply.into_message().await?;
+    CreateActionRow::SelectMenu(genre_menu)
+}
+
+/// アクションセレクトの行（ジャンル選択後の /vc パネル）。
+/// 未知のジャンルには None。
+fn action_row(genre: &str) -> Option<CreateActionRow> {
+    let actions = actions_of_genre(genre)?;
+    let action_menu = CreateSelectMenu::new(
+        "vc:action",
+        CreateSelectMenuKind::String {
+            options: actions
+                .iter()
+                .map(|(label, v)| CreateSelectMenuOption::new(*label, *v))
+                .collect(),
+        },
+    )
+    .placeholder("操作を選んでください");
+    Some(CreateActionRow::SelectMenu(action_menu))
+}
+
+/// 音楽・ボイス機能の操作パネル（元: /vc、VoicePanelView）。
+#[poise::command(slash_command, rename = "vc")]
+pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
+    // 永続パネル: コレクタに制限時間を付けない（台帳49）。表示は
+    // Components V2（panel_v2 の PanelLayoutView 形、台帳71の /vc 分）。
+    use poise::futures_util::StreamExt;
+    let guild_id = ctx.guild_id().ok_or("サーバーの中で実行してください。")?;
+    let message = crate::features::panel_v2::send_panel_initial(
+        ctx,
+        status_embed(ctx, guild_id),
+        vec![genre_row()],
+        false,
+    )
+    .await?;
+    // send_panel_initial は生の HTTP で初期応答するため、poise 側の
+    // 「初期応答済み」フラグが立たない。このままだと後続の dispatch
+    // （ctx.send / ctx.say）が初期応答を二重に送ろうとして失敗するので、
+    // defer_response と同じ作法でフラグを立てておく。
+    if let poise::Context::Application(app) = ctx {
+        app.has_sent_initial_response
+            .store(true, std::sync::atomic::Ordering::SeqCst);
+    }
     let shard = ctx.serenity_context().shard.clone();
     let mut stream = Box::pin(
         message
             .await_component_interactions(&shard)
             .author_id(ctx.author().id)
-            .timeout(Duration::from_secs(900))
             .stream(),
     );
     let mut current_genre: Option<String> = None;
@@ -504,27 +537,15 @@ pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
         match interaction.data.custom_id.as_str() {
             "vc:genre" => {
                 current_genre = Some(value.clone());
-                let actions = actions_of_genre(value).unwrap_or(&[]);
-                let action_menu = CreateSelectMenu::new(
-                    "vc:action",
-                    CreateSelectMenuKind::String {
-                        options: actions
-                            .iter()
-                            .map(|(label, v)| CreateSelectMenuOption::new(*label, *v))
-                            .collect(),
-                    },
+                let Some(row) = action_row(value) else {
+                    continue;
+                };
+                let _ = crate::shared::cv2::respond_update(
+                    &ctx.serenity_context().http,
+                    &interaction,
+                    &crate::shared::cv2::panel_edit_data(&status_embed(ctx, guild_id), &[row]),
                 )
-                .placeholder("操作を選んでください");
-                let _ = interaction
-                    .create_response(
-                        ctx.serenity_context(),
-                        serenity::CreateInteractionResponse::UpdateMessage(
-                            serenity::CreateInteractionResponseMessage::new()
-                                .embed(status_embed(ctx, guild_id))
-                                .components(vec![CreateActionRow::SelectMenu(action_menu)]),
-                        ),
-                    )
-                    .await;
+                .await;
             }
             "vc:action" => {
                 let _ = interaction
@@ -542,6 +563,298 @@ pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
     Ok(())
 }
 
+/// 楽曲検索のモーダル（元: hub.MusicSearchModal）。
+fn music_search_modal() -> CreateModal {
+    CreateModal::new("vc:music_search", "楽曲検索・追加（選択式）").components(vec![
+        CreateActionRow::InputText(
+            CreateInputText::new(InputTextStyle::Short, "検索キーワードまたはURL", "keyword")
+                .required(true)
+                .max_length(200),
+        ),
+    ])
+}
+
+/// モーダル送信への ephemeral 応答（未応答時のみ使う）。
+async fn music_search_modal_reply(
+    http: &serenity::Context,
+    submit: &ModalInteraction,
+    content: &str,
+) {
+    let _ = submit
+        .create_response(
+            http,
+            serenity::CreateInteractionResponse::Message(
+                serenity::CreateInteractionResponseMessage::new()
+                    .content(content)
+                    .ephemeral(true),
+            ),
+        )
+        .await;
+}
+
+/// 検索で選んだ曲をキューへ入れる（元: SearchView.select_callback の
+/// enqueue_track 呼び出し）。接続確保は play_impl と同じ
+/// acquire_connection で行い、投入と再生開始（kick）は music 側の
+/// enqueue_and_kick に委ねる（スナップショット保存もそちらで行う）。
+/// 戻り値: Ok(位置。開始した場合は 0) / Err(ユーザー向け文面)。
+async fn enqueue_search_track(
+    ctx: Context<'_>,
+    guild_id: GuildId,
+    track: super::music::MusicTrack,
+) -> Result<usize, String> {
+    let Some(user_channel) =
+        super::user_voice_channel(ctx.serenity_context(), guild_id, ctx.author().id)
+    else {
+        return Err("先にボイスチャンネルに参加してください。".to_string());
+    };
+    super::acquire_connection(
+        ctx.serenity_context(),
+        ctx.data(),
+        guild_id.get(),
+        user_channel.get(),
+        "music",
+        ctx.author().id.get(),
+        &ctx.author().name,
+        ctx.channel_id().get(),
+    )
+    .await?;
+    if ctx
+        .data()
+        .vc
+        .music_guild(guild_id.get())
+        .lock()
+        .unwrap()
+        .queue
+        .len()
+        >= crate::logic::vc::music::MAX_QUEUE_SIZE
+    {
+        return Err(format!(
+            "キューの上限（{}件）に達しています。",
+            crate::logic::vc::music::MAX_QUEUE_SIZE
+        ));
+    }
+    super::music::enqueue_and_kick(ctx, guild_id.get(), track)
+        .await
+        .map_err(|error| error.to_string())
+}
+
+/// /vc パネル経由の楽曲検索・追加（元: hub.dispatch_voice_action の
+/// music_search → MusicSearchModal → music._search_impl / SearchView）。
+///
+/// 流れ: ボタン→モーダルでキーワードを聞き、URL なら yt_extract して
+/// そのままキューへ、キーワードなら公開関数 yt_search の上位10件を
+/// セレクト（制限時間60秒）で出し、選んだ曲をキューへ入れる
+/// （enqueue_search_track。再生開始の kick まで music 側に委ねる）。
+async fn music_search_panel_flow(ctx: Context<'_>, guild_id: GuildId) {
+    use poise::futures_util::StreamExt;
+    let http = ctx.serenity_context();
+    // ボタン→モーダル（tts の say_panel_flow と同じ2段）。
+    let reply = match ctx
+        .send(
+            poise::CreateReply::default()
+                .content("フォームを開きます。")
+                .components(vec![CreateActionRow::Buttons(vec![CreateButton::new(
+                    "vc:music_search_open",
+                )
+                .label("🔍 楽曲検索・追加")])])
+                .ephemeral(true),
+        )
+        .await
+    {
+        Ok(reply) => reply,
+        Err(_) => return,
+    };
+    let Ok(button_message) = reply.into_message().await else {
+        return;
+    };
+    let shard = http.shard.clone();
+    let mut button_stream = Box::pin(
+        button_message
+            .await_component_interactions(&shard)
+            .author_id(ctx.author().id)
+            .timeout(Duration::from_secs(300))
+            .stream(),
+    );
+    let Some(button_interaction) = button_stream.next().await else {
+        return;
+    };
+    let Some(submit) = crate::features::game::lobby::prompt_modal(
+        http,
+        &shard,
+        &button_interaction,
+        music_search_modal(),
+        "vc:music_search",
+        ctx.author().id.get(),
+        Duration::from_secs(300),
+    )
+    .await
+    else {
+        return;
+    };
+    let keyword = crate::features::game::party::modal_field(&submit, "keyword")
+        .trim()
+        .to_string();
+    if keyword.is_empty() {
+        music_search_modal_reply(http, &submit, "検索キーワードを入力してください。").await;
+        return;
+    }
+    // URL は検索を挟まず、そのままキュー追加する
+    // （原本 _search_impl の URL 系分岐と同じ結果）。
+    if keyword.starts_with("http://") || keyword.starts_with("https://") {
+        let message = match super::music::yt_extract(&keyword).await {
+            Ok(info) => {
+                let track = super::music::MusicTrack {
+                    input: if info.webpage_url.is_empty() {
+                        keyword.clone()
+                    } else {
+                        info.webpage_url.clone()
+                    },
+                    title: info.title.clone(),
+                    duration: info.duration,
+                    requester_id: ctx.author().id.get(),
+                    is_yt: true,
+                };
+                match enqueue_search_track(ctx, guild_id, track).await {
+                    Ok(_) => format!("➕ **{}** をキューに追加しました。", info.title),
+                    Err(message) => message,
+                }
+            }
+            Err(error) => format!("取得に失敗しました: {error}"),
+        };
+        music_search_modal_reply(http, &submit, &message).await;
+        return;
+    }
+    let _ = submit
+        .create_response(
+            http,
+            serenity::CreateInteractionResponse::Defer(
+                serenity::CreateInteractionResponseMessage::new(),
+            ),
+        )
+        .await;
+    let results = match super::music::yt_search(&keyword, 10).await {
+        Ok(results) if !results.is_empty() => results,
+        Ok(_) => {
+            let _ = submit
+                .create_followup(
+                    http,
+                    serenity::CreateInteractionResponseFollowup::new()
+                        .content("検索結果が見つかりませんでした。"),
+                )
+                .await;
+            return;
+        }
+        Err(error) => {
+            let _ = submit
+                .create_followup(
+                    http,
+                    serenity::CreateInteractionResponseFollowup::new()
+                        .content(format!("検索中にエラーが発生しました: {error}")),
+                )
+                .await;
+            return;
+        }
+    };
+    // SearchView 相当: 候補一覧＋セレクト（制限時間60秒、原本どおり）。
+    let lines: Vec<String> = results
+        .iter()
+        .enumerate()
+        .map(|(index, info)| {
+            let duration = format_search_duration(info.duration.map(|d| d as i64).unwrap_or(0));
+            format!("**{}.** {} `[{duration}]`", index + 1, info.title)
+        })
+        .collect();
+    let embed = CreateEmbed::new()
+        .title(format!("「{keyword}」の検索結果 (上位10件)"))
+        .description(lines.join("\n"));
+    let select = CreateSelectMenu::new(
+        "vc:music_search_result",
+        CreateSelectMenuKind::String {
+            options: results
+                .iter()
+                .enumerate()
+                .map(|(index, info)| {
+                    CreateSelectMenuOption::new(
+                        search_option_label(index, &info.title),
+                        index.to_string(),
+                    )
+                    .description("この楽曲を再生・キューに追加します")
+                })
+                .collect(),
+        },
+    )
+    .placeholder("再生したい楽曲を選んでください...");
+    let Ok(mut result_message) = submit
+        .create_followup(
+            http,
+            serenity::CreateInteractionResponseFollowup::new()
+                .embed(embed)
+                .components(vec![CreateActionRow::SelectMenu(select)]),
+        )
+        .await
+    else {
+        return;
+    };
+    let mut select_stream = Box::pin(
+        result_message
+            .await_component_interactions(&shard)
+            .author_id(ctx.author().id)
+            .timeout(Duration::from_secs(60))
+            .stream(),
+    );
+    let Some(selection) = select_stream.next().await else {
+        return;
+    };
+    let serenity::ComponentInteractionDataKind::StringSelect { values } = &selection.data.kind
+    else {
+        return;
+    };
+    let Some(index) = values.first().and_then(|v| v.parse::<usize>().ok()) else {
+        return;
+    };
+    let Some(info) = results.get(index) else {
+        return;
+    };
+    let _ = selection
+        .create_response(http, serenity::CreateInteractionResponse::Acknowledge)
+        .await;
+    // 選択後はセレクトを外す（原本 SearchView.disable_all_items 相当）。
+    let _ = result_message
+        .edit(http, serenity::EditMessage::new().components(Vec::new()))
+        .await;
+    let track = super::music::MusicTrack {
+        input: info.webpage_url.clone(),
+        title: info.title.clone(),
+        duration: info.duration,
+        requester_id: ctx.author().id.get(),
+        is_yt: true,
+    };
+    match enqueue_search_track(ctx, guild_id, track).await {
+        Ok(0) => {
+            let _ = ctx
+                .say(format!("➕ **{}** をキューに追加しました。", info.title))
+                .await;
+        }
+        Ok(position) => {
+            let _ = ctx
+                .say(format!(
+                    "➕ **{}** をキューに追加しました（{position} 番目）。",
+                    info.title
+                ))
+                .await;
+        }
+        Err(message) => {
+            let _ = ctx
+                .send(
+                    poise::CreateReply::default()
+                        .content(message)
+                        .ephemeral(true),
+                )
+                .await;
+        }
+    }
+}
+
 /// /vc パネルのアクション振り分け（元: hub.dispatch_voice_action）。
 async fn dispatch_panel_action(ctx: Context<'_>, guild_id: GuildId, value: &str) {
     let _ = guild_id;
@@ -557,6 +870,9 @@ async fn dispatch_panel_action(ctx: Context<'_>, guild_id: GuildId, value: &str)
         }
         "music_panel" => {
             let _ = super::music::open_panel(ctx, guild_id).await;
+        }
+        "music_search" => {
+            music_search_panel_flow(ctx, guild_id).await;
         }
         "music_queue" => {
             let _ = super::music::open_queue(ctx, guild_id).await;
@@ -673,7 +989,6 @@ async fn dispatch_panel_action(ctx: Context<'_>, guild_id: GuildId, value: &str)
             let _ = super::tts::settings_panel_flow(ctx).await;
         }
         _ => {
-            // music_search は未配線。
             let _ = ctx
                 .send(
                     poise::CreateReply::default()
@@ -849,5 +1164,49 @@ mod tests {
             poise::ChoiceParameter::from_name("say"),
             Some(TtsOperation::Say)
         );
+    }
+
+    #[test]
+    fn panel_rows_cover_all_genres() {
+        // ジャンル行は VOICE_GENRES 全件を含み、各ジャンルの
+        // アクション行が作れる（未知ジャンルは None）。
+        let row_json = serde_json::to_value(genre_row()).unwrap();
+        let options = row_json["components"][0]["options"].as_array().unwrap();
+        assert_eq!(options.len(), VOICE_GENRES.len());
+        assert_eq!(row_json["components"][0]["custom_id"], "vc:genre");
+        for (genre, _, _) in VOICE_GENRES {
+            let row = action_row(genre).expect("既知ジャンルの行");
+            let row_json = serde_json::to_value(row).unwrap();
+            assert_eq!(row_json["components"][0]["custom_id"], "vc:action");
+            assert!(!row_json["components"][0]["options"]
+                .as_array()
+                .unwrap()
+                .is_empty());
+        }
+        assert!(action_row("no_such_genre").is_none());
+    }
+
+    #[test]
+    fn panel_v2_payload_shape() {
+        // /vc パネルは Components V2 で送る: panel_data は V2 フラグと
+        // Container（type 17）を持ち、ジャンルセレクトが中に入る。
+        let embed = CreateEmbed::new().title("テスト");
+        let data = crate::shared::cv2::panel_data(&embed, &[genre_row()]);
+        assert_eq!(data["flags"], crate::shared::cv2::IS_COMPONENTS_V2);
+        let container = &data["components"][0];
+        assert_eq!(container["type"], 17);
+        let text = serde_json::to_string(container).unwrap();
+        assert!(text.contains("vc:genre"));
+    }
+
+    #[test]
+    fn music_search_modal_shape() {
+        // MusicSearchModal 相当: keyword 入力1件・必須・上限200字。
+        let modal = serde_json::to_value(music_search_modal()).unwrap();
+        assert_eq!(modal["custom_id"], "vc:music_search");
+        let input = &modal["components"][0]["components"][0];
+        assert_eq!(input["custom_id"], "keyword");
+        assert_eq!(input["required"], true);
+        assert_eq!(input["max_length"], 200);
     }
 }

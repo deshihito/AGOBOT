@@ -469,6 +469,30 @@ async fn main() -> Result<(), Error> {
                 // 抽選の再スケジュールと TRPG セッション復旧（バッチ BE）。
                 agobot::features::game::giveaway::resume(ctx.clone(), &data);
                 agobot::features::game::trpg::restore_sessions(ctx, &data).await;
+                // VC 各機能の再起動復旧（バッチ BR、元: voice_restore /
+                // vc_feature_restore / 各 restore.py）。人が残っている
+                // VC のセッションだけを通知なしで再開する。
+                agobot::features::vc::music::restore_music_after_restart(ctx, &data).await;
+                agobot::features::vc::globalvc::restore_after_restart(ctx, &data).await;
+                agobot::features::vc::transcription::restore_after_restart(ctx, &data).await;
+                agobot::features::vc::rec::restore_after_restart(ctx, &data).await;
+                agobot::features::vc::karaoke::restore_after_restart(ctx, &data).await;
+                agobot::features::vc::voicechanger::restore_after_restart(ctx, &data).await;
+                agobot::features::vc::echo::restore_after_restart(ctx, &data).await;
+                // ラジオのスーパーバイザー（全ギルド走査、バッチ BR）。
+                agobot::features::vc::radio::spawn_supervisor(ctx.clone(), &data);
+                // 音楽スナップショットの30秒定期保存（元: restore.py の
+                // 定期保存ループ相当、バッチ BR）。
+                {
+                    let vc = data.vc.clone();
+                    tokio::spawn(async move {
+                        let mut timer = tokio::time::interval(std::time::Duration::from_secs(30));
+                        loop {
+                            timer.tick().await;
+                            agobot::features::vc::music::save_all_music_snapshots(&vc);
+                        }
+                    });
+                }
                 // 経済系の定期処理（バッチ AU）: 市場の価格 tick と
                 // EXP の VC tick（Python 版の tasks.loop 相当）。
                 agobot::features::general::market::spawn_tick(data.market.clone());

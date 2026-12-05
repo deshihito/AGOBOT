@@ -42,33 +42,33 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 
 | 機能 | 原本の挙動 | Rust版の現状 | 分類 |
 |---|---|---|---|
-| vc/music | `/music` の speed（再生速度）・eq・spatial（立体音響）・files（音声ファイルID一覧）が ffmpeg フィルタ／HRTF／DB 連携で動作する | 未配線で、選ぶと「その操作は Rust 版ではまだ利用できません。」と返る | 方式限界 |
-| vc/music | Spotify プレイリストの URL を渡すと展開して全曲をキューへ投入する | 未配線で「Spotify プレイリストの展開は Rust 版ではまだ利用できません。」と返る（YouTube／SoundCloud のプレイリスト展開は対応） | 修正可能 |
-| vc/music | 再生履歴は `data/music_history.json` に永続化され、Bot 再起動後も残る | 履歴はメモリ上のみで、再起動で消える | 修正可能 |
-| vc/music | Bot 再起動時、スナップショットから再生状態（キュー等）を、人が残っている VC へ通知なしで自動復旧する | restore 未配線で、再起動すると再生は止まったままになる | 修正可能 |
-| vc/voice（/vc パネル） | パネルは timeout=None の永続 View で、時間が経っても操作できる | コレクタ方式で制限時間 900 秒を過ぎるとパネルのボタン／セレクトが使えなくなる | 修正可能 |
-| vc/voice（/vc パネル） | パネルから music_search（楽曲検索・追加）／tts_say／tts_config を実行できる | この3操作はパネル経由では未配線で「その操作は Rust 版ではまだ利用できません。」と返る（スラッシュコマンドの引数版は動作する） | 修正可能 |
-| vc/tts | say／settings はモーダルで入力する | モーダルではなく `/voice tts` のサブコマンド引数で受ける | 修正可能 |
+| vc/music | `/music` の speed（再生速度）・eq・spatial（立体音響）・files（音声ファイルID一覧）が ffmpeg フィルタ／HRTF／DB 連携で動作する | speed／eq／files はバッチ BN で実装済み。spatial は状態・パネル・eq='spatial' の保持まで実装済みで、再生音声への立体音響 DSP 本体（spatial.py の WFS/FDN 処理）のみ未移植 | 方式限界（DSP 本体のみ） |
+| vc/music | Spotify プレイリストの URL を渡すと展開して全曲をキューへ投入する | バッチ BR で修正済み（認証不要の embed スクレイピングで曲目を取得し、原本どおり ytsearch1 変換・上限50件・ステータス文言でキューへ投入） | 修正可能 |
+| vc/music | 再生履歴は `data/music_history.json` に永続化され、Bot 再起動後も残る | バッチ BR で修正済み（原本形式で永続化し、5件／10秒のフラッシュ判定で書き出す） | 修正可能 |
+| vc/music | Bot 再起動時、スナップショットから再生状態（キュー等）を、人が残っている VC へ通知なしで自動復旧する | バッチ BR で修正済み（節目保存＋30秒定期保存、起動時に復旧）。保存済みパネルへの View 再装着はコレクタ方式のため未再現（パネル参照の保存のみ） | 修正可能 |
+| vc/voice（/vc パネル） | パネルは timeout=None の永続 View で、時間が経っても操作できる | バッチ BR で修正済み（コレクタの制限時間を撤去し無期限化） | 修正可能 |
+| vc/voice（/vc パネル） | パネルから music_search（楽曲検索・追加）／tts_say／tts_config を実行できる | バッチ BR で修正済み（music_search を配線し、再生開始まで music 側へ委ねる。tts_say／tts_config は配線済みだったことを確認） | 修正可能 |
+| vc/tts | say／settings はモーダルで入力する | バッチ BN で修正済み（モーダル方式） | 修正可能 |
 | vc/tts | tts.quest の API キーが Python 版に内蔵され、常にキー付きで合成 API を呼ぶ | 環境変数 `TTS_QUEST_API_KEY` が無ければキー無しで呼ぶため、キー無し時の制限・可否の範囲で挙動が変わりうる | 要実機 |
-| vc/auto_start | 新規セッション時に各機能の `_xxx_impl` を実行し、開始メッセージをまとめて中継投稿する | 状態レベルで開始し、まとめの通知を1件だけ出す（開始メッセージの中継形式が異なる） | 修正可能 |
-| vc/auto_start | music_panel の自動開始ではミュージックパネル本体を出す | パネル本体ではなく案内メッセージを出す | 修正可能 |
-| vc/globalvc | テキスト中継は Webhook で投稿者名・アバターを再現して投稿する | 通常メッセージ（名前を前に付けた形式）で代替する | 修正可能 |
-| vc/globalvc | Bot 再起動後は restore.py が保存済みの参加状態からルーム接続を自動復旧する | 復旧は未配線（参加状態の保存と gvc_auto_connect の発動のみ） | 修正可能 |
-| vc/karaoke | ASR はローカル Vosk モデルで、API キー不要（モデルがあれば開始できる）。認識結果で歌詞一致率を採点する | Sarashina ASR を使うためキー未設定時は開始自体できず、認識・採点結果も ASR エンジン差で変わりうる | 方式限界 |
-| vc/karaoke | 字幕・結果は Webhook「Karaoke-Lyrics」から字幕風に投稿する | 通常メッセージで投稿する | 修正可能 |
-| vc/karaoke・vc/rec・vc/transcription・vc/voicechanger・vc/echo（vc_feature_restore） | Bot 再起動後、人が VC に残っていれば、保存した設定で各機能のセッションを新規に再開する | 再起動復旧は全て未配線で、再起動すると各機能は停止したままになる | 修正可能 |
-| vc/saito | マッチ開始時に参加メンバー一覧の画像カードを送る | カード画像ではなくテキストで代替する | 修正可能 |
+| vc/auto_start | 新規セッション時に各機能の `_xxx_impl` を実行し、開始メッセージをまとめて中継投稿する | バッチ BR でまとめ中継の形式（成功行・失敗行の Embed 中継、失敗理由の整形、排他／無人ガード）は原本に合わせた。各機能の開始は poise Context の構造上 `_xxx_impl` 直呼びができず、serenity レベルの等価な開始処理を実行する | 方式限界（開始呼び出しの形のみ） |
+| vc/auto_start | music_panel の自動開始ではミュージックパネル本体を出す | 未解消。パネル駆動（pause／skip 等の impl 群）が poise Context 前提のため serenity レベルで呼べる投稿関数が無く、バッチ BR で案内メッセージ＋まとめ通知に失敗理由を出す形へ是正したのみ。本体投稿は music パネル駆動の serenity 化が前提 | 修正可能 |
+| vc/globalvc | テキスト中継は Webhook で投稿者名・アバターを再現して投稿する | バッチ BN で修正済み（Webhook 中継） | 修正可能 |
+| vc/globalvc | Bot 再起動後は restore.py が保存済みの参加状態からルーム接続を自動復旧する | バッチ BR で修正済み（参加詳細を保存し、起動時にルーム接続を自動復旧。通知は送らない） | 修正可能 |
+| vc/karaoke | ASR はローカル Vosk モデルで、API キー不要（モデルがあれば開始できる）。認識結果で歌詞一致率を採点する | Sarashina ASR を使うためキー未設定時は開始自体できず、認識・採点結果も ASR エンジン差で変わりうる。Vosk はネイティブ libvosk とモデル素材が前提で、現行の Rust スタックには無いため再現不可 | 方式限界 |
+| vc/karaoke | 字幕・結果は Webhook「Karaoke-Lyrics」から字幕風に投稿する | バッチ BR で修正済み（Webhook「Karaoke-Lyrics」を find-or-create し、原本形式で字幕投稿する） | 修正可能 |
+| vc/karaoke・vc/rec・vc/transcription・vc/voicechanger・vc/echo（vc_feature_restore） | Bot 再起動後、人が VC に残っていれば、保存した設定で各機能のセッションを新規に再開する | バッチ BR で修正済み（5機能ともスナップショット保存＋起動時再開を配線し、接続の全解放時にもクリアする）。なお echo は Python 原本に restore.py が無く、共通形式で新規実装した（原本に無い挙動の追加） | 修正可能 |
+| vc/saito | マッチ開始時に参加メンバー一覧の画像カードを送る | バッチ BR で修正済み（match_image 準拠のカード画像を両サーバーへ送信）。「参加メンバーを表示」ボタンで出す参加者ボードのみ未実装 | 修正可能 |
 | vc/saito | 音声は Opus パケットをそのまま相手サーバーへ転送する | Songbird の復号済み PCM をミックスして転送するため、音質・遅延が変わりうる | 方式限界 |
-| vc/radio | ストリーム切断時は FFmpeg の `-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5` が一次復旧する | Songbird の HttpRequest に相当オプションが無く、スーパーバイザーのバックオフ再接続のみで復帰する（復帰が遅れうる） | 方式限界 |
-| vc/radio | スーパーバイザーが全ギルドの設定を走査するため、Bot 再起動直後から 24/7 ラジオの復帰が始まる | このプロセスで一度ラジオ状態に触れたギルドだけが監視対象で、そのギルドで最初にラジオへ触れるまで復帰しない | 修正可能 |
-| vc/rec | 録音開始時に、開始者のメンションと「ボイスチャンネル **○○** の音声が録音されます（最長N分）。録音されたくない人は退出してください。」を含む告知を全員に見えるメッセージで投稿する | `_announce_recording` 相当は未配線で、開始メッセージ（チャンネル名と最長分数のみ）で告知する。開始者メンションと退出の注意書きが無い | 修正可能 |
-| vc/transcription | Sarashina のキーは複数キー規約で集められ、HTTP 429 のときは予備キーへ切り替えて同じリクエストを再試行する | 先頭キーだけを使う簡略版で、429 時に予備キーへ切り替わらない | 修正可能 |
-| vc/transcription | 発話中判定は discord.py の speaking 状態を使う | Songbird の VoiceTick に現れた話者を「発話中」として渡すため、発話の区切り方・投稿単位が変わりうる | 方式限界 |
-| vc/transcription（logic） | scipy がある環境では resample_poly で 48kHz→16kHz 変換して ASR へ送る | resample_poly が無い環境向けのフォールバック経路を移植したため、resample_poly 環境とは波形が完全一致せず、認識結果が変わりうる | 修正可能 |
-| vc/karaoke（logic） | 歌詞整形 clean_text は Python の `\w`（Unicode 単語文字）で判定する | Rust の char 分類との差で、特殊な記号・文字では整形結果がずれ、採点が変わりうる | 修正可能 |
-| vc/trigger | 登録音声は EnCodec（6kbps）で圧縮保存され、登録済みの `.ecdc` ファイルがそのまま再生される | WAV のまま保存する形式に変わり、Python 版で登録した既存の `.ecdc` ファイルは Rust 版では再生できない | 方式限界 |
-| vc/trigger | トリガー音声は共有ミキサーへ "trigger" ソースとして重ねて再生され、音楽再生中でも同時に鳴る | Songbird の通常トラックとして再生するため、音楽再生中はキューの都合で重ならない場合がある | 方式限界 |
-| vc（パネル全般） | パネルは Components V2 で表示する | Embed＋ボタン／セレクトで代替するため、パネルの見た目・構成が異なる | 方式限界 |
+| vc/radio | ストリーム切断時は FFmpeg の `-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5` が一次復旧する | バッチ BR で修正済み（FFmpeg 子プロセス入力に原本の再接続オプションを付けて一次復旧させ、プロセス終了時はスーパーバイザーが引き継ぐ。ffmpeg が無い環境では HttpRequest にフォールバック） | 修正可能 |
+| vc/radio | スーパーバイザーが全ギルドの設定を走査するため、Bot 再起動直後から 24/7 ラジオの復帰が始まる | バッチ BR で修正済み（監視対象を実行状態のあるギルド ∪ radio 設定を持つ全ギルドにし、起動直後から復帰が始まる） | 修正可能 |
+| vc/rec | 録音開始時に、開始者のメンションと「ボイスチャンネル **○○** の音声が録音されます（最長N分）。録音されたくない人は退出してください。」を含む告知を全員に見えるメッセージで投稿する | バッチ BR で修正済み（開始者メンション＋原本文面の告知を全員可視で投稿。原本に追加の告知挙動は無かった） | 修正可能 |
+| vc/transcription | Sarashina のキーは複数キー規約で集められ、HTTP 429 のときは予備キーへ切り替えて同じリクエストを再試行する | バッチ BR で修正済み（429 のときだけ予備キーへ切り替え、Retry-After を尊重してクールダウン。karaoke の ASR も同じ経路で対応） | 修正可能 |
+| vc/transcription | 発話中判定は discord.py の speaking 状態を使う | Songbird の VoiceTick に現れた話者を「発話中」として渡すため、発話の区切り方・投稿単位が変わりうる。受信基盤が VoiceTick ベースの復号済み音声で組み立てられており、speaking イベント駆動への置き換えは基盤の作り替えになる | 方式限界 |
+| vc/transcription（logic） | scipy がある環境では resample_poly で 48kHz→16kHz 変換して ASR へ送る | バッチ BR で修正済み（scipy resample_poly のフィルタ設計を実装し、Python オラクルと照合）。f32／f64 の積算順差により int16 化後に最大1 LSB のずれが少数サンプル（実測最大4/1600）に出うる | 修正可能 |
+| vc/karaoke（logic） | 歌詞整形 clean_text は Python の `\w`（Unicode 単語文字）で判定する | バッチ BR で修正済み（Python `\w` の Unicode 15.0 セマンティクスに完全一致する範囲表を実装し、全コードポイント照合で不一致0件。あわせて原本に無い小文字化を撤去）。本番 Python の Unicode が 15.1 以降だと新規割当文字で差が出うる | 修正可能 |
+| vc/trigger | 登録音声は EnCodec（6kbps）で圧縮保存され、登録済みの `.ecdc` ファイルがそのまま再生される | WAV のまま保存する形式に変わり、Python 版で登録した既存の `.ecdc` ファイルは Rust 版では再生できない。復号には EnCodec のニューラルモデルと推論ランタイムが要り、現行スタックには無いため再現不可 | 方式限界 |
+| vc/trigger | トリガー音声は共有ミキサーへ "trigger" ソースとして重ねて再生され、音楽再生中でも同時に鳴る | Songbird の通常トラックとして再生するため、音楽再生中はキューの都合で重ならない場合がある。Songbird は通話ごとに1トラック再生が前提で、音楽トラックと独立した重ね再生の口が無い | 方式限界 |
+| vc（パネル全般） | パネルは Components V2 で表示する | 主要パネルはバッチ BO で、/vc パネルはバッチ BR で Components V2 化済み。radio パネル等の一部は Embed＋ボタン／セレクトのまま | 修正可能 |
 
 ## general 系
 
