@@ -10,24 +10,19 @@
 //! ブラックリストなし）。
 //!
 //! 既知の差分 / TODO:
-//! - BOT fixer のコマンド制限（general:commentgacha）は imakita と
-//!   同じくモード判定（mode_blocks）だけ配線。レート/管理者は未配線。
 //! - クールダウンとチャンネル別ロックは原本では Cog の dict。Data に
 //!   フィールドが無いためプロセス内 static で保持する。
-//! - serenity の GetMessages には oldest_first が無い。after 取得は
-//!   新しい順に返るため、窓（DRAW_WINDOW 件）は原本の「ピボットの
-//!   直後50件」ではなく「ピボットより後の新しい側50件」になる
-//!   （候補集合が広がる方向の差分。抽選自体は logic 側の
-//!   choose_from_window で行う）。窓が空のときの最古発言フォール
-//!   バックは before ページングで再現する（原本どおり小さい
-//!   チャンネル前提で、ページングは100回で打ち切る）。
+//! - 窓（DRAW_WINDOW 件）は after 取得の集合が原本
+//!   history(oldest_first=True) と一致することを discord.py の
+//!   実装で確認済みで、並び順だけ古い順へ直して使う。窓が空のときの
+//!   最古発言フォールバックは before ページングで再現する
+//!   （原本どおり小さいチャンネル前提で、ページングは100回で打ち切る）。
 //! - Webhook は原本同様チャンネルごとに名前で引く／無ければ作り、
 //!   インスタンス内キャッシュは持たない（zeta.rs と同型）。
-//! - アバターは translation.rs と同じく author.face() を使う
-//!   （ギルドアバターは未反映）。
+//! - アバターは原本 display_avatar 相当（ギルドアバター優先、
+//!   キャッシュのメンバー情報から解決する）。
 //! - ギルド内チャンネル名の解決はキャッシュの guild.channels /
-//!   guild.threads を使う。キャッシュにギルドが無い場合はメンション
-//!   指定のみ解決でき、#名前 指定は Unresolved 扱いになる。
+//!   guild.threads を使い、キャッシュに無い場合は API で引く。
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, OnceLock};
@@ -43,9 +38,7 @@ use serenity::{
 use crate::features::{Data, Error};
 use crate::logic::general::commentgacha as logic;
 use crate::logic::general::optout::{self, RawFlag, FEATURE_COMMENTGACHA, OPTOUT_NAMESPACE};
-use crate::logic::support::command_control::{
-    self, COMMAND_CONTROL_SECTION, COMMENTGACHA_ACTION_ID,
-};
+use crate::logic::support::command_control::COMMENTGACHA_ACTION_ID;
 use crate::logic::support::common::Json as SupportJson;
 use crate::shared::kv::KvStore;
 
@@ -106,13 +99,20 @@ pub fn load_settings(data: &Data, guild_id: i64) -> logic::CommentGachaSettings 
     logic::normalize_settings(Some(&to_logic_json(&raw)))
 }
 
-/// BOT fixer のモード制限で止められるか（レート/管理者は未配線）。
-fn guard_blocks(data: &Data, guild_id: i64, action_id: &str) -> bool {
-    let raw = data
-        .guild_settings
-        .get_raw_section(guild_id, COMMAND_CONTROL_SECTION);
-    let settings = command_control::normalize_settings(&raw);
-    command_control::mode_blocks(&settings, action_id)
+/// BOT fixer のコマンド制限（原本 command_control.guard_message）。
+/// モード判定＋レート制限＋管理者バイパスのフル判定を共通ガードへ委譲する。
+fn guard_allows(ctx: &serenity::Context, data: &Data, message: &Message) -> bool {
+    let member = message
+        .guild_id
+        .and_then(|gid| ctx.cache.guild(gid))
+        .and_then(|guild| guild.members.get(&message.author.id).cloned());
+    crate::features::support::guard::guard_message(
+        data,
+        message.guild_id.map(|gid| gid.get() as i64),
+        message.author.id.get(),
+        member.as_ref(),
+        COMMENTGACHA_ACTION_ID,
+    )
 }
 
 /// ユーザーが feature をオプトアウトしているか（imakita と同型）。
@@ -188,6 +188,30 @@ async fn oldest_message(ctx: &serenity::Context, channel_id: ChannelId) -> Optio
     oldest
 }
 
+/// ピボットの直後 DRAW_WINDOW 件（古い側から）を取る。
+/// Discord の after 取得は「ピボットより大きい最小の N 件」を新しい順で
+/// 返す（discord.py の _after_strategy が data[0]＝ページ内最新 ID を
+/// 次カーソルにする設計からも裏付けられる）。したがって単発の
+/// after 取得で原本 history(limit=50, after=pivot, oldest_first=True)
+/// と同じ窓が得られ、並びだけ古い順へ直す。
+async fn window_after_pivot(
+    ctx: &serenity::Context,
+    channel_id: ChannelId,
+    pivot: u64,
+) -> Option<Vec<Message>> {
+    let mut window = channel_id
+        .messages(
+            ctx,
+            GetMessages::new()
+                .after(MessageId::new(pivot))
+                .limit(logic::DRAW_WINDOW as u8),
+        )
+        .await
+        .ok()?;
+    window.sort_by_key(|message| message.id.get());
+    Some(window)
+}
+
 /// ランダム抽選（原本 draw_random_message）。
 async fn draw_random_message(
     ctx: &serenity::Context,
@@ -217,15 +241,7 @@ async fn draw_random_message(
     let mut rng = StdRng::from_entropy();
     for _ in 0..logic::DRAW_ATTEMPTS {
         let pivot = logic::pick_pivot(floor, latest_id, &mut rng);
-        let Ok(window) = source_channel_id
-            .messages(
-                ctx,
-                GetMessages::new()
-                    .after(MessageId::new(pivot))
-                    .limit(logic::DRAW_WINDOW as u8),
-            )
-            .await
-        else {
+        let Some(window) = window_after_pivot(ctx, source_channel_id, pivot).await else {
             continue;
         };
         let eligible: Vec<&Message> = window
@@ -344,9 +360,21 @@ async fn repost(
         .chars()
         .take(80)
         .collect();
+    // アバターは原本 display_avatar（ギルドアバター優先）。キャッシュの
+    // メンバー情報から引けた場合はそちらを使い、無ければユーザー側に倒す。
+    let avatar_url = source
+        .guild_id
+        .and_then(|gid| ctx.cache.guild(gid))
+        .and_then(|guild| {
+            guild
+                .members
+                .get(&source.author.id)
+                .map(|member| member.face())
+        })
+        .unwrap_or_else(|| source.author.face());
     let mut builder = ExecuteWebhook::new()
         .username(username)
-        .avatar_url(source.author.face())
+        .avatar_url(avatar_url)
         .allowed_mentions(CreateAllowedMentions::new());
     if !content.is_empty() {
         builder = builder.content(content);
@@ -380,7 +408,7 @@ pub async fn handle_message(
     let Some(guild_id) = message.guild_id else {
         return Ok(());
     };
-    if guard_blocks(data, guild_id.get() as i64, COMMENTGACHA_ACTION_ID) {
+    if !guard_allows(ctx, data, message) {
         return Ok(());
     }
     let settings = load_settings(data, guild_id.get() as i64);
@@ -401,8 +429,9 @@ pub async fn handle_message(
         .iter()
         .map(|mention| mention.id.get())
         .collect();
-    let guild_channels: Vec<(u64, String)> = match ctx.cache.guild(guild_id) {
-        Some(guild) => guild
+    // キャッシュ参照（CacheRef は Send でない）を await の前に落とす。
+    let cached_channels: Option<Vec<(u64, String)>> = ctx.cache.guild(guild_id).map(|guild| {
+        guild
             .channels
             .values()
             .map(|channel| (channel.id.get(), channel.name.clone()))
@@ -412,8 +441,27 @@ pub async fn handle_message(
                     .iter()
                     .map(|thread| (thread.id.get(), thread.name.clone())),
             )
-            .collect(),
-        None => Vec::new(),
+            .collect()
+    });
+    let guild_channels: Vec<(u64, String)> = match cached_channels {
+        Some(list) => list,
+        None => {
+            // キャッシュにギルドが無い場合は API でチャンネル表と
+            // アクティブスレッドを引き、#名前 でも解決できるようにする
+            // （原本は guild.channels が常に見える前提）。
+            let mut list: Vec<(u64, String)> = Vec::new();
+            if let Ok(channels) = guild_id.channels(ctx).await {
+                for channel in channels.values() {
+                    list.push((channel.id.get(), channel.name.clone()));
+                }
+            }
+            if let Ok(threads) = guild_id.get_active_threads(ctx).await {
+                for thread in threads.threads {
+                    list.push((thread.id.get(), thread.name.clone()));
+                }
+            }
+            list
+        }
     };
     let source_channel_id =
         match logic::resolve_source_channel(&message.content, &mention_ids, &guild_channels) {

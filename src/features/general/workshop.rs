@@ -17,7 +17,7 @@
 //!
 //! TODO(他配線への依存):
 //! - transaction_history への記録は DB 配線時に追加する。
-//! - 合成時のクラン貢献（clan.award_points）はクラン配線時に追加する。
+//! - 合成時のクラン貢献（clan.award_points）は接続済み。
 //! - パネル画像（workshop_panel_png / craft_panel_png）はテキスト
 //!   Embed で代替する。
 //!
@@ -67,6 +67,7 @@ use crate::logic::support::emojis::SUCCESS;
 use crate::logic::support::messages::{
     craft_action_failed, workshop_action_failed, COIN_UPDATE_FAILED_RETRY, REFUND_FAILED_CONTACT,
 };
+use crate::shared::economy_image::{render_panel_png, PanelRow, PanelSection};
 use crate::shared::json_store::{DirtyFlush, JsonStore};
 
 /// パネルの色（Python 版 WORKSHOP_COLOR）。
@@ -695,6 +696,13 @@ pub fn execute_craft(data: &Data, user_id: u64, item_a: &str, item_b: &str) -> S
         let _ = items.add(&uid, rolled.0, rolled.1, None, now);
         rolled
     };
+    // クラン貢献フック（所属中のみ・失敗しても合成に影響させない）。
+    crate::features::game::clan::award_points(
+        data,
+        &uid,
+        crate::logic::game::clan::POINTS_CRAFT,
+        "craft",
+    );
     let names = format!("{} ＋ {}", item_name(item_a), item_name(item_b));
     let outcome = format!("{} ×{}", item_name(item_id), count);
     if is_rare_outcome(recipe, item_id) {
@@ -795,6 +803,128 @@ fn tier_lines() -> Vec<String> {
             )
         })
         .collect()
+}
+
+/// 工房パネルの画像ファイル名（Python 版 WORKSHOP_FILENAME）。
+pub const WORKSHOP_FILENAME: &str = "workshop_panel.png";
+/// 工房パネルのアクセント色（Python 版 WORKSHOP_ACCENT）。
+pub const WORKSHOP_ACCENT: (u8, u8, u8) = (96, 125, 139);
+
+/// 購入一覧の行（Python 版 _tier_rows）。
+fn tier_rows() -> Vec<PanelRow> {
+    MACHINE_TIERS
+        .iter()
+        .map(|tier| {
+            let materials: Vec<String> = tier
+                .production
+                .iter()
+                .map(|(item_id, _)| item_name(item_id))
+                .collect();
+            PanelRow::new(tier.name, format!("{} AGO", fmt_thousands(tier.price))).with_sub(
+                format!(
+                    "{}時間ごとに {} を生産、貯蔵は{}時間分まで、寿命{}サイクル（満稼働で約{:.0}日）で消える使い捨て",
+                    tier.cycle_hours,
+                    materials.join("・"),
+                    tier.storage_hours,
+                    tier.lifespan_cycles,
+                    lifetime_days(tier.id).unwrap_or(0.0)
+                ),
+            )
+        })
+        .collect()
+}
+
+/// 工房パネル PNG（Python 版 workshop_panel_png）。
+/// フォントが無ければ None。
+pub fn workshop_panel_png(data: &Data, user_id: u64, now: i64) -> Option<Vec<u8>> {
+    let font = crate::features::game::board::load_board_font()?;
+    let uid = user_id.to_string();
+    let today = jst_day_number(now as f64);
+    let mut workshop = data.workshop.lock().unwrap();
+    let mut machine_rows: Vec<PanelRow> = Vec::new();
+    for (tier_id, anchor, cycles_left) in workshop.machines(&uid) {
+        let Some(tier) = machine_tier(&tier_id) else {
+            continue;
+        };
+        let pending = pending_cycles(tier, anchor, cycles_left, now, 1.0);
+        let max_cycles = tier.storage_hours / tier.cycle_hours;
+        let mut state = format!("生産完了 {pending} サイクル分");
+        if pending >= max_cycles {
+            state.push_str("（貯蔵上限で停止中）");
+        }
+        if pending >= cycles_left {
+            state.push_str("（受け取ると寿命が尽きます）");
+        }
+        let lifespan = tier.lifespan_cycles.max(1);
+        machine_rows.push(
+            PanelRow::new(tier.name, format!("残り寿命 {cycles_left} サイクル"))
+                .with_sub(state)
+                .with_bar((cycles_left as f64 / lifespan as f64).clamp(0.0, 1.0)),
+        );
+    }
+    let (streak_days, _) = workshop.streak_status(&uid, today);
+    let banner = if streak_days > 0 {
+        format!("連続稼働ストリーク {streak_days} 日（受け取り続けると生産ボーナスが付きます）")
+    } else {
+        String::new()
+    };
+    let mut sections = vec![PanelSection::new(
+        Some("所有加工機".to_string()),
+        machine_rows,
+    )];
+    let jobs = workshop.commissions(&uid);
+    if !jobs.is_empty() {
+        let rows: Vec<PanelRow> = jobs
+            .iter()
+            .map(|(a, b, ready_at)| {
+                let names = format!("{} ＋ {}", item_name(a), item_name(b));
+                if *ready_at <= now {
+                    PanelRow::new(names, "受け取り可能")
+                } else {
+                    PanelRow::new(
+                        names,
+                        format!("完了まで{}", format_remaining((*ready_at - now) as f64)),
+                    )
+                }
+            })
+            .collect();
+        sections.push(PanelSection::new(Some("委託加工".to_string()), rows));
+    }
+    sections.push(PanelSection::new(
+        Some("加工機（購入）".to_string()),
+        tier_rows(),
+    ));
+    Some(render_panel_png(
+        &font,
+        "工房",
+        &sections,
+        WORKSHOP_ACCENT,
+        "",
+        &banner,
+        None,
+        &std::collections::HashMap::new(),
+        "まだ記録がありません。",
+        "workshop-panel",
+    ))
+}
+
+/// 工房パネルの Embed と画像（Python 版 _workshop_embed(image=True)）。
+/// 画像が描ければ画像参照だけの Embed と PNG を返し、無ければテキスト版。
+pub fn workshop_embed_with_image(
+    data: &Data,
+    user_id: u64,
+    now: i64,
+) -> (CreateEmbed, Option<Vec<u8>>) {
+    match workshop_panel_png(data, user_id, now) {
+        Some(png) => {
+            let embed = CreateEmbed::new()
+                .title("工房")
+                .color(WORKSHOP_COLOR)
+                .image(format!("attachment://{WORKSHOP_FILENAME}"));
+            (embed, Some(png))
+        }
+        None => (workshop_embed(data, user_id, now), None),
+    }
 }
 
 /// 工房パネルの Embed（Python 版 _workshop_embed のテキスト版）。
@@ -988,6 +1118,61 @@ pub fn craftable_inventory(data: &Data, user_id: u64, now: i64) -> Vec<(String, 
         .collect()
 }
 
+/// 合成パネルの画像ファイル名（Python 版 CRAFT_FILENAME 相当）。
+pub const CRAFT_FILENAME: &str = "craft_panel.png";
+
+/// 合成パネル PNG（Python 版 craft_panel_png）。
+/// フォントが無ければ None。
+pub fn craft_panel_png(data: &Data, user_id: u64, now: i64) -> Option<Vec<u8>> {
+    let font = crate::features::game::board::load_board_font()?;
+    let rows: Vec<PanelRow> = craftable_inventory(data, user_id, now)
+        .iter()
+        .map(|(item_id, count)| PanelRow::new(item_name(item_id), format!("×{count}")))
+        .collect();
+    Some(render_panel_png(
+        &font,
+        "合成",
+        &[PanelSection::new(
+            Some("合成に使える所持素材".to_string()),
+            rows,
+        )],
+        WORKSHOP_ACCENT,
+        "",
+        "",
+        None,
+        &std::collections::HashMap::new(),
+        "まだ記録がありません。",
+        "craft-panel",
+    ))
+}
+
+/// 合成パネルの Embed と画像。画像が描ければ画像参照つき Embed と
+/// PNG を返し、無ければテキスト版。
+pub fn craft_embed_with_image(
+    data: &Data,
+    user_id: u64,
+    now: i64,
+    commission: bool,
+) -> (CreateEmbed, Option<Vec<u8>>) {
+    match craft_panel_png(data, user_id, now) {
+        Some(png) => {
+            let mut embed = CreateEmbed::new()
+                .title("合成")
+                .color(WORKSHOP_COLOR)
+                .footer(CreateEmbedFooter::new(CRAFT_FOOTER))
+                .image(format!("attachment://{CRAFT_FILENAME}"));
+            if commission {
+                embed = embed.description(
+                    "委託加工: 素材を2つ選んで「委託する」を押してください。\
+                     時間をかけて、通常の合成よりレアな結果が出やすくなります。",
+                );
+            }
+            (embed, Some(png))
+        }
+        None => (craft_embed(data, user_id, now, commission), None),
+    }
+}
+
 /// 合成パネルの Embed（Python 版 _craft_embed のテキスト版）。
 pub fn craft_embed(data: &Data, user_id: u64, now: i64, commission: bool) -> CreateEmbed {
     let owned = craftable_inventory(data, user_id, now);
@@ -1134,13 +1319,15 @@ pub async fn drive_craft_panel(
 pub async fn workshop(ctx: Context<'_>) -> Result<(), Error> {
     let owner = ctx.author().id.get();
     let data = ctx.data();
-    let reply = ctx
-        .send(
-            CreateReply::default()
-                .embed(workshop_embed(data, owner, now_secs()))
-                .components(workshop_components()),
-        )
-        .await?;
+    let (embed, png) = workshop_embed_with_image(data, owner, now_secs());
+    let mut reply_builder = CreateReply::default()
+        .embed(embed)
+        .components(workshop_components());
+    if let Some(bytes) = png {
+        reply_builder =
+            reply_builder.attachment(serenity::CreateAttachment::bytes(bytes, WORKSHOP_FILENAME));
+    }
+    let reply = ctx.send(reply_builder).await?;
     let message = reply.message().await?.into_owned();
     drive_workshop_panel(&ctx, data, message, owner).await
 }
@@ -1151,13 +1338,15 @@ pub async fn craft(ctx: Context<'_>) -> Result<(), Error> {
     let owner = ctx.author().id.get();
     let data = ctx.data();
     let owned = craftable_inventory(data, owner, now_secs());
-    let reply = ctx
-        .send(
-            CreateReply::default()
-                .embed(craft_embed(data, owner, now_secs(), false))
-                .components(craft_components(&owned)),
-        )
-        .await?;
+    let (embed, png) = craft_embed_with_image(data, owner, now_secs(), false);
+    let mut reply_builder = CreateReply::default()
+        .embed(embed)
+        .components(craft_components(&owned));
+    if let Some(bytes) = png {
+        reply_builder =
+            reply_builder.attachment(serenity::CreateAttachment::bytes(bytes, CRAFT_FILENAME));
+    }
+    let reply = ctx.send(reply_builder).await?;
     let message = reply.message().await?.into_owned();
     drive_craft_panel(&ctx, data, message, owner, false).await
 }

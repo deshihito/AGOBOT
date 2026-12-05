@@ -8,10 +8,8 @@
 //! `/gauge` から同じ流れをコンポーネントコレクタで進行する。
 //! 時間制限も Python 版どおり（募集60秒/ヒント90秒/予想90秒/左右当て20秒）。
 //!
-//! TODO(未移植への依存):
-//! - ゲージ盤面の PNG 描画（core/board_image.render_gauge）は未移植のため、
-//!   パネルはテキスト（軸名・目盛り数値）のみで代替する。
-//! - 勝者の party_ranking 記録（hub 連携）は保存層の配線待ち。
+//! 盤面は Python 版 render_gauge の PNG を添付し、勝者は
+//! party_ranking へ記録する（原本どおり）。
 
 use std::time::Duration;
 
@@ -134,6 +132,124 @@ pub fn reveal_body(game: &GaugeGame, points: i32, counter_point: i32) -> String 
     )
 }
 
+/// 盤面画像のファイル名（Python 版 gauge.png）。
+pub const GAUGE_FILENAME: &str = "gauge.png";
+
+/// ゲージ盤面の PNG 描画（Python 版 board_image.render_gauge）。
+/// 0..=SCALE の帯を描き、center があれば得点帯を色分けし、
+/// guess があれば下にマーカー、center があれば上にマーカーを立てる。
+pub fn render_gauge_png(
+    font: &crate::shared::image::TextFont,
+    center: Option<i32>,
+    guess: Option<i32>,
+    left: &str,
+    right: &str,
+) -> Vec<u8> {
+    use crate::shared::image::{
+        draw_filled_polygon, draw_rounded_rect, draw_text, draw_text_right, new_canvas, rgba,
+        to_png_bytes,
+    };
+    const PAD: i32 = 12;
+    const CELL: i32 = 52;
+    let width = (PAD * 2 + (SCALE + 1) * CELL) as u32;
+    let height = 150u32;
+    let mut img = new_canvas(width, height, (24, 26, 32));
+    let (y0, y1) = (44, 96);
+    for pos in 0..=SCALE {
+        let x = PAD + pos * CELL;
+        let color = match center {
+            None => (70, 76, 90),
+            Some(c) => match (pos - c).abs() {
+                0 => (255, 193, 7),
+                1 => (255, 152, 0),
+                2 => (255, 213, 79),
+                _ => (70, 76, 90),
+            },
+        };
+        draw_rounded_rect(
+            &mut img,
+            x + 2,
+            y0,
+            (CELL - 4) as u32,
+            (y1 - y0) as u32,
+            8,
+            Some(rgba(color)),
+            None,
+        );
+        let label = pos.to_string();
+        let tw = font.text_width(&label, 18.0);
+        draw_text(
+            &mut img,
+            x + ((CELL as f32 - tw) / 2.0) as i32,
+            y0 + 16,
+            &label,
+            font,
+            18.0,
+            rgba((20, 20, 20)),
+        );
+    }
+    if let Some(g) = guess {
+        let x = PAD + g * CELL + CELL / 2;
+        draw_filled_polygon(
+            &mut img,
+            &[(x, y1 + 6), (x - 9, y1 + 24), (x + 9, y1 + 24)],
+            rgba((66, 165, 245)),
+        );
+        draw_text(
+            &mut img,
+            x - 12,
+            y1 + 26,
+            "予想",
+            font,
+            18.0,
+            rgba((66, 165, 245)),
+        );
+    }
+    if let Some(c) = center {
+        let x = PAD + c * CELL + CELL / 2;
+        draw_filled_polygon(
+            &mut img,
+            &[(x, y0 - 6), (x - 9, y0 - 24), (x + 9, y0 - 24)],
+            rgba((255, 193, 7)),
+        );
+    }
+    if !left.is_empty() {
+        draw_text(
+            &mut img,
+            PAD,
+            4,
+            &format!("◀ {left}"),
+            font,
+            18.0,
+            rgba((245, 245, 245)),
+        );
+    }
+    if !right.is_empty() {
+        draw_text_right(
+            &mut img,
+            width as i32 - PAD,
+            4,
+            &format!("{right} ▶"),
+            font,
+            18.0,
+            rgba((245, 245, 245)),
+        );
+    }
+    to_png_bytes(&img)
+}
+
+/// 盤面画像の添付を作る（フォントが無ければ None＝テキストのみ）。
+fn gauge_attachment(
+    center: Option<i32>,
+    guess: Option<i32>,
+    left: &str,
+    right: &str,
+) -> Option<serenity::CreateAttachment> {
+    let font = crate::features::game::board::load_board_font()?;
+    let png = render_gauge_png(&font, center, guess, left, right);
+    Some(serenity::CreateAttachment::bytes(png, GAUGE_FILENAME))
+}
+
 /// 最終結果の本文（Python 版 _finish の文面）。
 pub fn finish_body(game: &GaugeGame) -> String {
     use crate::logic::general::gauge::Winner;
@@ -179,6 +295,32 @@ async fn respond_ephemeral(
         )
         .await?;
     Ok(())
+}
+
+/// 盤面画像付きパネルを送る（Python 版 gauge_panel の結果発表相当）。
+async fn send_panel_with_gauge(
+    ctx: Context<'_>,
+    title: &str,
+    body: &str,
+    center: Option<i32>,
+    guess: Option<i32>,
+    left: &str,
+    right: &str,
+) -> Result<serenity::Message, Error> {
+    let attachment = gauge_attachment(center, guess, left, right);
+    let mut embed = CreateEmbed::new().title(title).description(body);
+    if attachment.is_some() {
+        embed = embed.image(format!("attachment://{GAUGE_FILENAME}"));
+    }
+    let mut message = CreateMessage::new().embed(embed);
+    if let Some(file) = attachment {
+        message = message.add_file(file);
+    }
+    let msg = ctx
+        .channel_id()
+        .send_message(ctx.serenity_context(), message)
+        .await?;
+    Ok(msg)
 }
 
 /// テキストパネル（タイトル＋本文の Embed）をチャンネルへ送る。
@@ -338,30 +480,36 @@ async fn run_game(ctx: Context<'_>) -> Result<(), Error> {
         let (left, right) = game.axis.unwrap_or_default();
         let psychic = game.psychic();
 
-        // 出題パネル（ターゲット確認 / ヒントモーダル）
+        // 出題パネル（ターゲット確認 / ヒントモーダル）。盤面画像付き
+        // （Python 版 gauge_panel、center=None の均一帯）。
+        let topic_attachment = gauge_attachment(None, None, left, right);
+        let mut topic_embed = CreateEmbed::new()
+            .title(format!(
+                "ラウンド{} 軸: {} ⇔ {}",
+                game.round_index + 1,
+                left,
+                right
+            ))
+            .description(psychic_body(&game));
+        if topic_attachment.is_some() {
+            topic_embed = topic_embed.image(format!("attachment://{GAUGE_FILENAME}"));
+        }
+        let mut topic_message = CreateMessage::new().embed(topic_embed);
+        if let Some(file) = topic_attachment {
+            topic_message = topic_message.add_file(file);
+        }
         let panel = ctx
             .channel_id()
             .send_message(
                 ctx.serenity_context(),
-                CreateMessage::new()
-                    .embed(
-                        CreateEmbed::new()
-                            .title(format!(
-                                "ラウンド{} 軸: {} ⇔ {}",
-                                game.round_index + 1,
-                                left,
-                                right
-                            ))
-                            .description(psychic_body(&game)),
-                    )
-                    .components(vec![CreateActionRow::Buttons(vec![
-                        CreateButton::new("gauge:target")
-                            .label("ターゲットを見る")
-                            .style(ButtonStyle::Secondary),
-                        CreateButton::new("gauge:hint")
-                            .label("ヒントを出す")
-                            .style(ButtonStyle::Primary),
-                    ])]),
+                topic_message.components(vec![CreateActionRow::Buttons(vec![
+                    CreateButton::new("gauge:target")
+                        .label("ターゲットを見る")
+                        .style(ButtonStyle::Secondary),
+                    CreateButton::new("gauge:hint")
+                        .label("ヒントを出す")
+                        .style(ButtonStyle::Primary),
+                ])]),
             )
             .await?;
         let hint_deadline = tokio::time::Instant::now() + Duration::from_secs(HINT_SECONDS);
@@ -380,21 +528,30 @@ async fn run_game(ctx: Context<'_>) -> Result<(), Error> {
                             respond_ephemeral(http, &interaction, "見られるのは出題者だけです。")
                                 .await?;
                         } else {
+                            // ターゲット盤面（中心色分け）も画像で見せる
+                            // （Python 版 gauge_panel "あなたのターゲット"）。
+                            let target_attachment =
+                                gauge_attachment(game.center, None, left, right);
+                            let mut target_embed = CreateEmbed::new()
+                                .title("あなたのターゲット")
+                                .description(format!(
+                                    "中心は目盛り **{}**（黄色の帯が得点圏）です。",
+                                    game.center.unwrap_or_default()
+                                ));
+                            if target_attachment.is_some() {
+                                target_embed =
+                                    target_embed.image(format!("attachment://{GAUGE_FILENAME}"));
+                            }
+                            let mut target_response = CreateInteractionResponseMessage::new()
+                                .embed(target_embed)
+                                .ephemeral(true);
+                            if let Some(file) = target_attachment {
+                                target_response = target_response.add_file(file);
+                            }
                             interaction
                                 .create_response(
                                     http,
-                                    CreateInteractionResponse::Message(
-                                        CreateInteractionResponseMessage::new()
-                                            .embed(
-                                                CreateEmbed::new()
-                                                    .title("あなたのターゲット")
-                                                    .description(format!(
-                                                    "中心は目盛り **{}**（黄色の帯が得点圏）です。",
-                                                    game.center.unwrap_or_default()
-                                                )),
-                                            )
-                                            .ephemeral(true),
-                                    ),
+                                    CreateInteractionResponse::Message(target_response),
                                 )
                                 .await?;
                         }
@@ -489,21 +646,26 @@ async fn run_game(ctx: Context<'_>) -> Result<(), Error> {
             .collect();
         let row3 = pos_buttons.split_off(10);
         let row2 = pos_buttons.split_off(5);
+        let guess_attachment = gauge_attachment(None, None, left, right);
+        let mut guess_embed = CreateEmbed::new()
+            .title(format!("ヒント: 「{hint}」"))
+            .description(guess_body(&game));
+        if guess_attachment.is_some() {
+            guess_embed = guess_embed.image(format!("attachment://{GAUGE_FILENAME}"));
+        }
+        let mut guess_message = CreateMessage::new().embed(guess_embed);
+        if let Some(file) = guess_attachment {
+            guess_message = guess_message.add_file(file);
+        }
         let guess_msg = ctx
             .channel_id()
             .send_message(
                 ctx.serenity_context(),
-                CreateMessage::new()
-                    .embed(
-                        CreateEmbed::new()
-                            .title(format!("ヒント: 「{hint}」"))
-                            .description(guess_body(&game)),
-                    )
-                    .components(vec![
-                        CreateActionRow::Buttons(pos_buttons),
-                        CreateActionRow::Buttons(row2),
-                        CreateActionRow::Buttons(row3),
-                    ]),
+                guess_message.components(vec![
+                    CreateActionRow::Buttons(pos_buttons),
+                    CreateActionRow::Buttons(row2),
+                    CreateActionRow::Buttons(row3),
+                ]),
             )
             .await?;
         {
@@ -599,17 +761,30 @@ async fn run_game(ctx: Context<'_>) -> Result<(), Error> {
         let Ok(result) = game.settle(counter) else {
             continue;
         };
-        send_panel(
+        send_panel_with_gauge(
             ctx,
             &format!("結果: 中心は {} でした", result.center),
             &reveal_body(&game, result.points, result.counter_point),
+            game.center,
+            game.guess,
+            left,
+            right,
         )
         .await?;
         tokio::time::sleep(Duration::from_secs(2)).await;
     }
 
-    // TODO: 勝者の party_ranking 記録（hub.rankings）は保存層の配線待ち。
     send_panel(ctx, "価値観ゲージ 最終結果", &finish_body(&game)).await?;
+    // 勝者チーム全員を party_ranking へ記録（Python 版 _finish）。
+    if let Some(guild_id) = ctx.guild_id() {
+        use crate::logic::general::gauge::Winner;
+        let winners: &[u64] = match game.winner {
+            Some(Winner::A) => &game.team_a,
+            Some(Winner::B) => &game.team_b,
+            _ => &[],
+        };
+        crate::features::game::party::record_wins(ctx.data(), guild_id.get(), "gauge", winners);
+    }
     Ok(())
 }
 
@@ -664,5 +839,17 @@ mod tests {
             reveal_body(&g, 4, 0),
             "チームA の得点 +4点\nスコア: A 0点 / B 0点"
         );
+    }
+
+    #[test]
+    fn gauge_png_dimensions_match_python() {
+        // Python 版 render_gauge: width = 12*2 + 11*52 = 596, height = 150。
+        let Some(font) = crate::features::game::board::load_board_font() else {
+            return; // フォントの無い環境ではスキップ（描画自体は任意）。
+        };
+        let png = render_gauge_png(&font, Some(5), Some(3), "冷たい", "熱い");
+        let img = image::load_from_memory(&png).expect("PNG として読める");
+        assert_eq!(img.width(), 596);
+        assert_eq!(img.height(), 150);
     }
 }

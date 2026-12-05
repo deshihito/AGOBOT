@@ -15,8 +15,9 @@
 //! - XML パーサは同梱の最小実装。名前空間は {URI}local 形式に展開し、
 //!   ElementTree の find/findtext/iter の意味論をフィード範囲で再現する。
 //! - sns_x_since_id の isdigit 判定は ASCII／全角数字のみ。
-//! - plan_poll は送信が全て成功する前提で seen の最終形も返す
-//!   （Python 版は送信失敗時に残りを未読のまま残す）。
+//! - plan_poll は送信対象を seen に含めずに返す。送信に成功した分だけ
+//!   呼び出し側が seen へ追加する（Python 版 _sns_poll_guild と同じで、
+//!   送信失敗した新着は未読のまま次回巡回で再送される）。
 
 use std::collections::BTreeSet;
 
@@ -2058,7 +2059,10 @@ pub fn get_sns_settings(raw: Option<&Json>) -> SnsSettings {
 }
 
 /// 巡回1回分の新着選定（_sns_poll_guild の純粋部）。
-/// 戻り値: (送信するアイテム, 送信まで含めた seen の最終形)。
+/// 戻り値: (送信するアイテム, 送信対象を含まない seen の土台)。
+/// 土台には既読分＋振り分け対象外（YouTube 種別）＋送信上限の
+/// あふれ分だけが入る。送信対象は成功した分だけ呼び出し側が
+/// [`append_sent_seen`] で追加する。
 pub fn plan_poll(
     seen: &[String],
     items: &[SnsItem],
@@ -2092,13 +2096,23 @@ pub fn plan_poll(
         }
         fresh = fresh[overflow..].to_vec();
     }
-    for item in &fresh {
-        new_seen.push(item.id.clone());
-    }
     if new_seen.len() > SNS_MAX_SEEN {
         new_seen = new_seen[new_seen.len() - SNS_MAX_SEEN..].to_vec();
     }
     (fresh, new_seen)
+}
+
+/// 送信に成功したアイテムの ID を seen へ追加し、上限で切り詰める
+/// （Python 版 _sns_poll_guild の送信成功時 seen.append と保存時切り詰め）。
+pub fn append_sent_seen(seen: &[String], sent_ids: &[String]) -> Vec<String> {
+    let mut next: Vec<String> = seen.to_vec();
+    for id in sent_ids {
+        next.push(id.clone());
+    }
+    if next.len() > SNS_MAX_SEEN {
+        next = next[next.len() - SNS_MAX_SEEN..].to_vec();
+    }
+    next
 }
 
 // ---------------------------------------------------------------------
@@ -2596,7 +2610,12 @@ mod tests {
             send.iter().map(|i| i.id.as_str()).collect::<Vec<_>>(),
             ["2", "3"]
         );
-        assert_eq!(seen, ["1", "2", "3"]);
+        // 送信対象は seen に含めない（成功分は append_sent_seen で足す）
+        assert_eq!(seen, ["1"]);
+        assert_eq!(
+            append_sent_seen(&seen, &["2".into(), "3".into()]),
+            ["1", "2", "3"]
+        );
         // 5件を超えた分は古い方から既読化し、最新5件だけ送る
         let many: Vec<SnsItem> = (1..=8)
             .map(|n| item(&n.to_string(), &format!("2026-01-0{n}T00:00:00Z")))
@@ -2604,7 +2623,13 @@ mod tests {
         let (send, seen) = plan_poll(&[], &many, "rss", true, true);
         assert_eq!(send.len(), SNS_MAX_SEND_PER_CYCLE);
         assert_eq!(send[0].id, "4");
-        assert_eq!(seen, ["1", "2", "3", "4", "5", "6", "7", "8"]);
+        // 土台はあふれ分（1〜3）のみ。送信成功分を足すと全件既読になる。
+        assert_eq!(seen, ["1", "2", "3"]);
+        let sent_ids: Vec<String> = send.iter().map(|i| i.id.clone()).collect();
+        assert_eq!(
+            append_sent_seen(&seen, &sent_ids),
+            ["1", "2", "3", "4", "5", "6", "7", "8"]
+        );
         // YouTube: ライブ無効なら live は既読化して送らない
         let mut live_item = item("L", "2026-01-05T00:00:00Z");
         live_item.live = true;

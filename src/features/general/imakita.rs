@@ -6,10 +6,6 @@
 //! トリガー発言へ返信する。
 //!
 //! 既知の差分 / TODO:
-//! - BOT fixer のコマンド制限（command_control.guard_message、
-//!   アクション general:imakita）は、ロジック側 command_control の
-//!   モード判定（mode_blocks）だけを配線した。レート制限と管理者
-//!   バイパスは guard の配線待ち（omikuji.rs と同じ未配線領域）。
 //! - クールダウンとチャンネル別ロックは原本では Cog インスタンスの
 //!   dict。Data にフィールドが無いためプロセス内 static で保持する
 //!   （whisper.rs と同方針。Data 化は親の統合時に判断）。
@@ -31,7 +27,7 @@ use crate::features::{Data, Error};
 use crate::logic::general::ai::{self as ai_logic, Json as AiJson};
 use crate::logic::general::imakita as logic;
 use crate::logic::general::optout::{self, RawFlag, FEATURE_IMAKITA, OPTOUT_NAMESPACE};
-use crate::logic::support::command_control::{self, COMMAND_CONTROL_SECTION, IMAKITA_ACTION_ID};
+use crate::logic::support::command_control::IMAKITA_ACTION_ID;
 use crate::logic::support::common::Json;
 use crate::logic::support::localization::{normalize_locale, LANGUAGE_SECTION};
 use crate::shared::http::HttpRequest;
@@ -72,13 +68,20 @@ fn guild_locale(data: &Data, guild_id: i64) -> &'static str {
     }
 }
 
-/// BOT fixer のモード制限で止められるか（レート/管理者は未配線）。
-fn guard_blocks(data: &Data, guild_id: i64, action_id: &str) -> bool {
-    let raw = data
-        .guild_settings
-        .get_raw_section(guild_id, COMMAND_CONTROL_SECTION);
-    let settings = command_control::normalize_settings(&raw);
-    command_control::mode_blocks(&settings, action_id)
+/// BOT fixer のコマンド制限（原本 command_control.guard_message）。
+/// モード判定＋レート制限＋管理者バイパスのフル判定を共通ガードへ委譲する。
+fn guard_allows(ctx: &serenity::Context, data: &Data, message: &Message) -> bool {
+    let member = message
+        .guild_id
+        .and_then(|gid| ctx.cache.guild(gid))
+        .and_then(|guild| guild.members.get(&message.author.id).cloned());
+    crate::features::support::guard::guard_message(
+        data,
+        message.guild_id.map(|gid| gid.get() as i64),
+        message.author.id.get(),
+        member.as_ref(),
+        IMAKITA_ACTION_ID,
+    )
 }
 
 /// ユーザーが feature をオプトアウトしているか（原本 optout.is_opted_out）。
@@ -183,7 +186,7 @@ pub async fn handle_message(
         return Ok(());
     }
     if let Some(guild_id) = message.guild_id {
-        if guard_blocks(data, guild_id.get() as i64, IMAKITA_ACTION_ID) {
+        if !guard_allows(ctx, data, message) {
             return Ok(());
         }
         // 要約プロンプトと返信は日本語固定のため、日本語ギルドでのみ実行。

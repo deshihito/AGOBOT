@@ -20,6 +20,13 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
   auth / ticket 設定 / globalchat 等の共通描画経路）。原本が素の Embed 応答の
   もの（steal のルール表示、チケット担当ピッカー、公開チケットパネル等）は
   原本どおり V1 のまま。
+  合わせたもの。
+- 2026-12-05 のバッチ BQ（port/compat-general）で general / support 領域の
+  「修正可能」項目を消化し、BM / BN / BO で解消済みだった項目も現状欄を
+  更新した。「解消済み」とある行が対象。残る主な項目は quick / shortcuts の
+  実行委譲（ShortcutMessageInteraction 相当の抽象待ち）、luna_ai の
+  ストリーミング等、ops の PTY・all_stats、panels2 の分析画像・地震地図、
+  server_setup のパネルボタン、public_ranking の DB 由来行。
 
 ## ゲーム系
 
@@ -83,62 +90,62 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 
 | 機能 | 原本の挙動 | Rust版の現状 | 分類 |
 |---|---|---|---|
-| general/ai | 数式を含む回答は matplotlib の PNG 画像を添付して表示する | 数式画像が無く、文中数式は Unicode 変換・独立数式は latex コードブロックで表示する（画像添付なし） | 修正可能 |
-| general/ai | PDF / DOCX 添付は pypdf / python-docx でテキスト抽出して AI に渡す | 抽出が未移植で、常に原本の「読み取れませんでした」エラー文言を返す | 修正可能 |
-| general/ai | リンク本文は charset 推定を行って読み取る | charset は UTF-8 前提で読むため、Shift_JIS 等のページは文字化けして AI に渡る | 修正可能 |
+| general/ai | 数式を含む回答は matplotlib の PNG 画像を添付して表示する | 解消済み（BN の ai_math で PNG 画像化）。自前 mathtext サブセットのため matplotlib とピクセル単位では一致しない | 方式限界（残差分） |
+| general/ai | PDF / DOCX 添付は pypdf / python-docx でテキスト抽出して AI に渡す | 解消済み（BN で抽出を実装）。改行位置等が完全一致しない場合がある | 解消済み |
+| general/ai | リンク本文は charset 推定を行って読み取る | 解消済み（BQ: encoding_rs で候補順に厳密デコード） | 解消済み |
 | general/bg_cutout | 結果レコードは bot_kv（遠隔バックエンド含む）経由で Web から Bot へ渡り、30秒ポーリングで発行元チャンネルへ投稿される | KvStore に遠隔バックエンドが注入されておらず、現状はローカルファイル（bot_kv.json）が受け渡し媒体。Web が自前 API 経由で書く運用では結果が届かない可能性がある | 要実機 |
-| general/commentgacha | 抽選窓はピボットの直後50件（古い側から） | serenity の GetMessages に oldest_first が無いため、窓が「ピボットより後の新しい側50件」になり、候補集合が原本と異なる | 修正可能 |
-| general/commentgacha | BOT fixer のコマンド制限（モード判定＋レート制限＋管理者バイパス）が効く | モード判定だけ配線され、レート制限と管理者バイパスは未配線 | 修正可能 |
-| general/commentgacha | 再投稿時のアバターは投稿者の表示アバター（ギルドアバター優先） | author.face()（ユーザーアバター→既定）を使い、ギルドアバターが反映されない | 修正可能 |
-| general/commentgacha | チャンネル指定は #名前 でも解決できる | ギルドのキャッシュが無い場合はメンション指定のみ解決でき、#名前 指定は Unresolved 扱いになる | 修正可能 |
-| general/exp | レベルアップ通知はレベルアップカード画像付き | 画像は未移植で、テキストのみの通知 | 修正可能 |
-| general/exp | ステータス確認はステータスカード画像で表示する | カード画像は未移植で、テキスト Embed で代替 | 修正可能 |
-| general/exp | EXP ランキングはランキングボード画像（白基調リーダーボード）で表示する | ボード画像は未移植で、テキスト一覧で代替 | 修正可能 |
-| general/exp | サーバー活動ボード（activity_board）が /general パネルから開ける | 未移植で、パネルから選んでも「この機能は現在利用できません。」を返す | 修正可能 |
-| general/fast_html | 結果 View は TTL 3600秒で自動無効化され、リンクが失効する | 自動無効化を持たず、無効化はボタンのみ（リンクは再起動まで有効なまま） | 修正可能 |
-| general/garden | 庭は render_garden_png の画像で表示する | 庭画像は未移植で、Embed のテキスト行（鉢ごとの状態行）で代替 | 修正可能 |
-| general/gauge | ゲージ盤面は PNG 画像（render_gauge）で表示する | 盤面 PNG は未移植で、テキスト（軸名・目盛り数値）のみで代替 | 修正可能 |
-| general/gauge | 勝者は party_ranking に記録される | party_ranking 記録は保存層の配線待ちで未記録 | 修正可能 |
-| general/imakita | BOT fixer のコマンド制限（モード判定＋レート制限＋管理者バイパス）が効く | モード判定だけ配線され、レート制限と管理者バイパスは未配線 | 修正可能 |
-| general/items | パネルは items_panel_png の画像付きで表示する | パネル画像は未移植で、テキスト Embed で代替 | 修正可能 |
-| general/lottery | パネルは PNG 画像で表示し、前回結果の当選者はユーザー名テキストで表示する | パネル画像は未移植でテキスト Embed で代替。当選者名は名前キャッシュが無いためメンションで代替 | 修正可能 |
-| general/market | パネルには matplotlib のチャート画像（market_chart.png）が付く | チャート画像は未移植で、パネルはテキスト表示のみ | 修正可能 |
-| general/meme | テキスト折り返しは _miq_wrap の行頭禁則・英単語優先で行う | 折り返しは文字単位の貪欲法のみで、行頭禁則・英単語優先は未再現（改行位置が変わる） | 修正可能 |
-| general/meme | ベース画像は PIL の convert("RGB") で RGB 化してから描く | 透過画像は RGBA のまま描くため、透過ベース画像の合成結果が原本と異なる | 修正可能 |
+| general/commentgacha | 抽選窓はピボットの直後50件（古い側から） | 解消済み（BQ: discord.py の after 意味論を実物確認し、単発取得＋ID昇順整列で同じ窓集合に） | 解消済み |
+| general/commentgacha | BOT fixer のコマンド制限（モード判定＋レート制限＋管理者バイパス）が効く | 解消済み（BQ: 共通 guard_message へ委譲） | 解消済み |
+| general/commentgacha | 再投稿時のアバターは投稿者の表示アバター（ギルドアバター優先） | 解消済み（BQ: ギルドメンバーの face() 優先） | 解消済み |
+| general/commentgacha | チャンネル指定は #名前 でも解決できる | 解消済み（BQ: キャッシュが無い場合は API でチャンネル表・スレッドを引く） | 解消済み |
+| general/exp | レベルアップ通知はレベルアップカード画像付き | 解消済み（BM でカード画像化）。ユーザー別テーマ（KV levelup_card_prefs）の取得配線が無く常時 default テーマなのは残差分 | 解消済み（残差分あり） |
+| general/exp | ステータス確認はステータスカード画像で表示する | 解消済み（BM でカード画像化） | 解消済み |
+| general/exp | EXP ランキングはランキングボード画像（白基調リーダーボード）で表示する | 解消済み（BM でボード画像化） | 解消済み |
+| general/exp | サーバー活動ボード（activity_board）が /general パネルから開ける | 解消済み（BQ: activity_board_embed を実装し dispatch 接続） | 解消済み |
+| general/fast_html | 結果 View は TTL 3600秒で自動無効化され、リンクが失効する | 解消済み（BQ: 発行時刻＋3600秒を保持し、操作時に期限切れを purge） | 解消済み |
+| general/garden | 庭は render_garden_png の画像で表示する | 解消済み（BM で PNG 化） | 解消済み |
+| general/gauge | ゲージ盤面は PNG 画像（render_gauge）で表示する | 解消済み（BQ: render_gauge を移植し全経路に添付） | 解消済み |
+| general/gauge | 勝者は party_ranking に記録される | 解消済み（BQ: 終了時に勝者全員を record_wins で記録） | 解消済み |
+| general/imakita | BOT fixer のコマンド制限（モード判定＋レート制限＋管理者バイパス）が効く | 解消済み（BQ: 共通 guard_message へ委譲） | 解消済み |
+| general/items | パネルは items_panel_png の画像付きで表示する | 解消済み（BQ: economy_image のパネル PNG 化） | 解消済み |
+| general/lottery | パネルは PNG 画像で表示し、前回結果の当選者はユーザー名テキストで表示する | 解消済み（BM で PNG 化、BQ で当選者名を表示名に） | 解消済み |
+| general/market | パネルには matplotlib のチャート画像（market_chart.png）が付く | 解消済み（BM でチャート画像化） | 解消済み |
+| general/meme | テキスト折り返しは _miq_wrap の行頭禁則・英単語優先で行う | 解消済み（BQ: _miq_wrap を移植） | 解消済み |
+| general/meme | ベース画像は PIL の convert("RGB") で RGB 化してから描く | 解消済み（BQ: 全ピクセルのアルファを 255 に落としてから描画） | 解消済み |
 | general/meme | フォントが見つからない場合は PIL の load_default フォールバックで生成を続ける | フォントが1つも見つからない場合は生成エラーになる | 要素材 |
 | general/miq | カラー絵文字は Noto Color Emoji のビットマップフォントで描画される | ab_glyph では描けないため、描けない単位は落とす（カラー絵文字が画像から消える） | 要素材 |
-| general/miq | 引用文中のロール/チャンネルメンションは実名に置換される（clean_content） | キャッシュで解決できない場合は `@deleted-role` / `#deleted-channel` に倒れる | 修正可能 |
+| general/miq | 引用文中のロール/チャンネルメンションは実名に置換される（clean_content） | 解消済み（BQ: ロール一覧・チャンネルを API でも引く） | 解消済み |
 | general/miq | レアリティ・配色・散布系（星空/ハート等）の抽選は Python random の列で決まる | 乱数列が Python と一致しない（重み・分布・範囲は同一、MD5 由来の決定的値は一致） | 方式限界 |
-| general/miq | note フォーマットの写真は expand 付きで傾けて配置される | 回転は imageproc で近似し、expand 分のキャンバス拡張を行わない | 修正可能 |
-| general/miq | 設定パネルは Components V2 で表示する | 通常の Embed＋コンポーネントで代替 | 方式限界 |
-| general/money_panel | ステータスはステータスカード画像（status_panel_png）付きで表示する | 画像は未移植で、テキスト Embed で代替 | 修正可能 |
-| general/money_panel | ロールショップ／プレイヤー状況／ギャンブル系（スロット・ダブルアップ・ブラックジャック・BJ対決・ダイス）のボタンが各機能を開く | これらのボタンは未配線で「この機能は現在利用できません。」を返す（ギャンブル系は /game ハブ側でのみ利用可能） | 修正可能 |
-| general/panel | /general パネルからギャンブル系アクションも起動できる | ギャンブル系は dispatch 据え置きで「この機能は現在利用できません。」を返す（/game で利用可能） | 修正可能 |
-| general/panel | パネルは Components V2 で表示する | Embed＋セレクト（ジャンル／アクション25件ページング）で代替 | 方式限界 |
-| general/omikuji | 結果は札画像（PNG、ゲーミングフォーマットはアニメーション GIF）で表示する | 結果画像（render.py）は未移植で、Embed テキストで代替 | 修正可能 |
-| general/omikuji | メッセージ発動は日本語設定（guild_locale = ja）のサーバーでのみ起こる | 言語設定ストア未配線のため locale を常に "ja" として扱い、日本語設定でないサーバーでも発動し得る | 修正可能 |
-| general/omikuji | BOT fixer のコマンド制限（command_control.guard_message）が効く | command_control の配線待ちで、制限中でも発動し得る | 修正可能 |
-| general/pay | 送金完了通知は coin_embed の画像付きで表示する | 完了通知の画像は未移植で、テキストで代替 | 修正可能 |
-| general/quick | 選んだアクションは root ごとの既存 dispatch へ委譲されてそのまま実行される | 実行委譲が未接続（スタブ）で、全アクションが「実行委譲は未接続です」と返す | 修正可能 |
-| general/quick | レジストリには general / vc / game / support / help の全 root のアクションが含まれ、候補に出る | レジストリは general / vc / help のみで、game / support は供給元未接続のため候補に出ない | 修正可能 |
-| general/role_shop | カタログは role_shop_panel_png の画像で表示する | カタログ画像は未移植で、テキスト Embed で代替 | 修正可能 |
-| general/role_shop | 10分ごとの定期スイープ（sweep_loop）で期限切れロールが自動で外れる | スイープのタスク登録が未配線で、期限処理は起動時・パネル表示時にしか走らない（期限切れロールが残り続ける） | 修正可能 |
-| general/seizon | ランキング盤面・時間帯分析グラフは PNG で表示する | PNG は未移植で、テキストで代替 | 修正可能 |
-| general/seizon | on_presence_update でオンライン状態の変化も活動として記録し、高度・分析に反映する | PRESENCE 検知はイベント接続が未接続で、記録されるのはメッセージと VC のみ | 修正可能 |
-| general/server_ranking | 盤面は PNG（board.py）で、サーバーアイコン付きで表示する | 盤面 PNG は未移植でテキスト Embed で代替し、サーバーアイコン取得も行わない | 修正可能 |
-| general/server_ranking | サーバー分析の収集（メッセージ/VC の記録）が常時走り、ランキングにデータが貯まる | 収集側が Rust 配線に未接続のため、server_analytics.json が無い環境ではランキングは空になる | 修正可能 |
+| general/miq | note フォーマットの写真は expand 付きで傾けて配置される | 解消済み（BQ: expand 拡張＋回転方向を PIL に一致）。補間が Bilinear で PIL の Bicubic とは厳密には一致しない | 解消済み（残差分あり） |
+| general/miq | 設定パネルは Components V2 で表示する | 解消済み（BO で miq 設定/拒否パネルを CV2 化。生成物ビューは原本自体が V1） | 解消済み |
+| general/money_panel | ステータスはステータスカード画像（status_panel_png）付きで表示する | 解消済み（BM でカード画像化） | 解消済み |
+| general/money_panel | ロールショップ／プレイヤー状況／ギャンブル系（スロット・ダブルアップ・ブラックジャック・BJ対決・ダイス）のボタンが各機能を開く | 解消済み（BQ: dispatch 委譲と gambling の open_from_panel を接続） | 解消済み |
+| general/panel | /general パネルからギャンブル系アクションも起動できる | 解消済み（BQ: dispatch にギャンブル分岐を追加） | 解消済み |
+| general/panel | パネルは Components V2 で表示する | 解消済み（BO で CV2 化） | 解消済み |
+| general/omikuji | 結果は札画像（PNG、ゲーミングフォーマットはアニメーション GIF）で表示する | 解消済み（BQ: render.py を移植、テーマ4種＋GIF） | 解消済み |
+| general/omikuji | メッセージ発動は日本語設定（guild_locale = ja）のサーバーでのみ起こる | 解消済み（BQ: guild_settings の localization を読んで判定） | 解消済み |
+| general/omikuji | BOT fixer のコマンド制限（command_control.guard_message）が効く | 解消済み（main.rs のメッセージフックで guard_message 経由。BQ で実物確認） | 解消済み |
+| general/pay | 送金完了通知は coin_embed の画像付きで表示する | 解消済み（BQ: coin_embed を実装）。Assets/COIN.png 素材がリポ未配置のため、素材がある環境でのみサムネイルが付く | 解消済み（一部要素材） |
+| general/quick | 選んだアクションは root ごとの既存 dispatch へ委譲されてそのまま実行される | 実行委譲は未接続のまま。各 dispatch が ComponentInteraction 前提のため、Python 版 ShortcutMessageInteraction 相当の抽象の新設が前提条件（BQ で切り分け済み） | 修正可能 |
+| general/quick | レジストリには general / vc / game / support / help の全 root のアクションが含まれ、候補に出る | 解消済み（BQ: game / support の供給元を接続） | 解消済み |
+| general/role_shop | カタログは role_shop_panel_png の画像で表示する | 解消済み（BM で PNG 化） | 解消済み |
+| general/role_shop | 10分ごとの定期スイープ（sweep_loop）で期限切れロールが自動で外れる | 解消済み（BQ: 起動時スイープ＋600秒間隔ループを登録） | 解消済み |
+| general/seizon | ランキング盤面・時間帯分析グラフは PNG で表示する | 解消済み（BQ: 高度ランキング盤面と時間帯グラフを PNG 化） | 解消済み |
+| general/seizon | on_presence_update でオンライン状態の変化も活動として記録し、高度・分析に反映する | 解消済み（BQ: PresenceUpdate フックから記録）。Discord 開発者ポータルで Presence Intent の有効化が必要 | 解消済み（要ポータル設定） |
+| general/server_ranking | 盤面は PNG（board.py）で、サーバーアイコン付きで表示する | 解消済み（盤面 PNG は実装済みだった。BQ で実物確認） | 解消済み |
+| general/server_ranking | サーバー分析の収集（メッセージ/VC の記録）が常時走り、ランキングにデータが貯まる | 解消済み（support runtime が同じ server_analytics.json へ記録。BQ で実物確認） | 解消済み |
 | general/shortcuts | 登録したトリガーメッセージを送るとショートカットが実行される | 実行委譲先（dispatch 群）が未接続のため、一致しても実行されず何も起きない | 修正可能 |
-| general/story54 | 54字ぴったりなら原稿用紙風 PNG を公開投稿する | PNG 描画は未移植で、縦書きのテキストグリッドで代替投稿する | 修正可能 |
-| general/translation | 再投稿時のアバターは display_avatar（ギルドアバター優先） | Message.member がアバターハッシュを持たないため author.face()（ユーザーアバター→既定）を使う | 修正可能 |
+| general/story54 | 54字ぴったりなら原稿用紙風 PNG を公開投稿する | 解消済み（BQ: 原稿用紙風 PNG を移植） | 解消済み |
+| general/translation | 再投稿時のアバターは display_avatar（ギルドアバター優先） | 解消済み（BQ: メンバー取得で face() を優先） | 解消済み |
 | general/translation | 設定パネルは /general 本体の V2 パネルで表示する | ephemeral の Embed＋セレクト/ボタンで代替 | 方式限界 |
-| general/weather | 予報はカード PNG 画像（render_forecast_png、定時投稿の全国天気は render_national_png）で出す | カード画像は未移植で、テキスト Embed で代替 | 修正可能 |
-| general/workshop | パネルは workshop_panel_png / craft_panel_png の画像付きで表示する | パネル画像は未移植で、テキスト Embed で代替 | 修正可能 |
-| general/workshop | 合成するとクランへ貢献ポイント（clan.award_points）が入る | クラン貢献は未配線で、合成してもクランポイントが入らない | 修正可能 |
+| general/weather | 予報はカード PNG 画像（render_forecast_png、定時投稿の全国天気は render_national_png）で出す | 解消済み（BM でカード画像化） | 解消済み |
+| general/workshop | パネルは workshop_panel_png / craft_panel_png の画像付きで表示する | 解消済み（BQ: 両パネルを PNG 化） | 解消済み |
+| general/workshop | 合成するとクランへ貢献ポイント（clan.award_points）が入る | 解消済み（BQ: 合成成功時に award_points を接続） | 解消済み |
 | general/judgement | 分類はローカルライブラリ Needle（重み needle3.cact をローカル実行）で行う | Needle を Rust から呼べないため、HTTP 経由の LLM 分類に置換済み（スキーマは原本どおりプロンプト化）。分類結果が原本と一致する保証はない | 方式限界 |
 | general/ai_ui | AI 既定モデル／思考強度のパネルは Components V2 で表示する | Embed＋セレクト/ボタンで代替 | 方式限界 |
 | general/optout | オプトアウト設定パネルは Components V2 で表示する | Embed＋ボタンで代替 | 方式限界 |
-| help | パネルは Components V2 で表示する | Embed＋ボタン/セレクトで代替 | 方式限界 |
-| help | View はタイムアウト（600秒）でメッセージが削除される | タイムアウト削除は無く、状態はメモリ上に残り続ける（古いパネルが操作可能なまま残る） | 修正可能 |
+| help | パネルは Components V2 で表示する | 解消済み（BO で CV2 化） | 解消済み |
+| help | View はタイムアウト（600秒）でメッセージが削除される | 解消済み（BQ: 600秒無操作でメッセージ削除＋状態破棄） | 解消済み |
 | help | プレフィックスコマンドの usage は signature から型情報付きで組み立てる | poise が signature を持たないため引数列から組み立て、オプションの型名は取得できず "string" 固定になる | 方式限界 |
 | shared/image | テキスト計測・描画位置は PIL（FreeType）の textbbox 基準 | ab_glyph の advance＋kerning で計測するためピクセル単位で一致せず、描画位置が最大で数ピクセルずれる（全画像系に影響） | 方式限界 |
 
@@ -146,35 +153,35 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 
 | 機能 | 原本の挙動 | Rust版の現状 | 分類 |
 |---|---|---|---|
-| support/automod | 投稿者のギルド権限で免除判定し、権限保持者は削除・タイムアウト対象にならない | メンバー情報から権限が引けない場合は免除しない側に倒れ、権限保持者でも違反処理され得る | 修正可能 |
-| support/autorole | 参加イベントでメンバー経由で常にロール表・Bot最上位ロールが引け、自動ロールを付与する | ギルドが serenity キャッシュに無い場合は何もせず、自動ロールが付かない | 修正可能 |
+| support/automod | 投稿者のギルド権限で免除判定し、権限保持者は削除・タイムアウト対象にならない | 解消済み（BQ: メンバー権限→API→ロール表合成の順で判定） | 解消済み |
+| support/autorole | 参加イベントでメンバー経由で常にロール表・Bot最上位ロールが引け、自動ロールを付与する | 解消済み（BQ: キャッシュが無い場合は API でロール表・Bot メンバーを引く） | 解消済み |
 | support/errorhandler | コマンド／Cog 個別のエラーハンドラーがあればそちらが優先される | poise に相当機構が無く未実装で、全コマンド共通処理の文面になる | 方式限界 |
 | support/errorhandler | 引数不足エラーでは不足した引数の名前を示す | poise のエラーが引数名を持たないため、コマンドの最初の必須引数名で代用し、複数引数では誤った名前が出ることがある | 方式限界 |
-| support/guard（command_control） | AGOコマンド制限（BOT fixer ①）は各ルートの dispatch 入口すべてで執行される | /support パネルの dispatch のみに組み込み済みで、general／game 等の他ルート入口では制限が執行されない | 修正可能 |
+| support/guard（command_control） | AGOコマンド制限（BOT fixer ①）は各ルートの dispatch 入口すべてで執行される | 解消済み（BQ: general / game（start_game）/ vc の各 dispatch 入口にも執行を拡大。あわせて利用履歴 action_usage の記録も全ルートで開始） | 解消済み |
 | support/luna_ai | 生成はストリーミング送信され、返信が逐次表示される | 非ストリーミングで、全文生成後にまとめて送信される | 修正可能 |
 | support/luna_ai | リンク本文は ai_context の抽出（タイトル・本文テキスト）で文脈に入る | 簡易実装（タイトル＋タグ除去）で抽出が粗く、返信内容が変わり得る | 修正可能 |
 | support/luna_ai | PDF／DOCX 添付はテキスト抽出できればその内容を文脈に使う（抽出失敗時のみ本文のみで続行） | PDF／DOCX 抽出が未移植で、読み取れる添付でも内容が常に無視され本文のみで続行する | 修正可能 |
 | support/luna_ai | 同梱アイコンアセットを Webhook アバターに使う | アイコンアセットが未配置で、カスタムアイコン URL が引けた場合だけアバターが付く | 要素材 |
 | support/luna_ai | RAG コーパスにはアクションレジストリ由来チャンクも含まれる | ゲームガイド＋コマンド体系の静的チャンクのみで、レジストリ由来の知識で答えられない | 修正可能 |
-| support/panel | 利用履歴（action_usage）があるとき「よく使う／最近」履歴セレクトが出る | action_usage が未配線のため、履歴があってもセレクトを出さない | 修正可能 |
+| support/panel | 利用履歴（action_usage）があるとき「よく使う／最近」履歴セレクトが出る | 解消済み（BQ: action_usage の記録・履歴セレクトを配線） | 解消済み |
 | support/panel | ジャンルワープとショートカット登録ボタンがパネルに出る | 他ルートパネル・general 側ショートカットの配線待ちでボタンを出さない | 修正可能 |
-| support/panel | 再起動後は panel_recovery がパネルを復旧し、元の所有者のまま操作できる | 復旧は未配線で、状態が無いメッセージは最初に操作した人を所有者として扱う | 修正可能 |
-| support/panel | パネルは Components V2（panel_v2 の見た目）で表示される | Components V2 ではなく Embed＋ボタン／セレクトで送られ、見た目が再現されない | 方式限界 |
+| support/panel | 再起動後は panel_recovery がパネルを復旧し、元の所有者のまま操作できる | 一部解消（BQ: help は押した本人へ新しいパネルを ephemeral で開き直す再表示を実装。support は状態再作成で操作継続可能だが所有者は最初の操作者になる。なお Python 版 panel_recovery の実挙動も「新しいパネルを開き直す」であり、元の所有者の復元は行わない） | 修正可能（一部解消） |
+| support/panel | パネルは Components V2（panel_v2 の見た目）で表示される | 解消済み（BO で CV2 化） | 解消済み |
 | support/ops（terminal） | 擬似ターミナルは PTY 接続で、対話プロンプトのエコー等 PTY 前提の表示が出る | パイプ接続で代替し、PTY 前提の表示は再現しない（逐次表示・スレッド内入力・cancel は同じ） | 修正可能 |
 | support/ops（all_stats） | !all_stats のシステム値は psutil で取得し、プロジェクト構成は .py ファイルで数える | /proc と std で集め（取れない項目は 0／不明）、プロジェクト構成は .rs ファイルで数えるため表示値が異なる | 修正可能 |
 | support/panels2（server_analytics／person_analysis） | 分析結果はヒートマップ・グラフ画像で表示される | 画像はテキスト表で代替される | 修正可能 |
 | support/panels2（earthquake） | 地震通知には地図画像が付く | 地図画像は付けず Embed のみ | 修正可能 |
 | support/panels2（quest／sns） | 通知メッセージは Components V2 で送られる | Embed＋リンクボタンで送られる | 方式限界 |
-| support/server_setup（welcome パネル） | 参加時パネルの game／music／help／money ボタンで該当パネルをその場で開く | パネルは開かず「パネルを再表示できませんでした。…コマンドを実行してください」の案内文を返す | 修正可能 |
-| support/panel_recovery | general／vc／help の常駐パネルも再起動後に復旧・再表示される | Rust 側に該当常駐パネルが無いものとして、常にフォールバック文を返す | 修正可能 |
-| support/starboard | 転載 Embed の著者アイコンは display_avatar（ギルドアバター優先） | メッセージ著者のアバター（ユーザーアバター）を使うため、ギルドアバター設定時にアイコンが異なる | 修正可能 |
-| support/starboard | 自分票の除外のためリアクションしたユーザーを全件列挙して数える | 列挙は1ページ100件・最大1000件までで、1000件超のリアクションでは数がずれて転載判定が変わり得る | 修正可能 |
-| support/stickyroles | 退出イベントで常にメンバーを受け取り、退出時のロールを保存して再参加時に復元する | 退出時にメンバー情報が引けない場合はロールが分からず保存しないため、その人は復元されない | 修正可能 |
-| support/tempvoice | 一時VCの作成処理はメンバーが引ける前提で進む | メンバーがキャッシュにも API にも無い場合は作成処理を行わない | 修正可能 |
-| support/welcome | ウェルカムカードには参加者のアバター実画像が合成される | アバターのダウンロードが未実装で、常にアバター無し時フォールバック（プレースホルダの円＋シルエット）で描かれる | 修正可能 |
+| support/server_setup（welcome パネル） | 参加時パネルの game／music／help／money ボタンで該当パネルをその場で開く | 一部解消（BQ: help は概要パネルを実際に開く。game／music／money は起動が poise コマンド文脈に結びつくため案内文のまま） | 修正可能（一部解消） |
+| support/panel_recovery | general／vc／help の常駐パネルも再起動後に復旧・再表示される | 一部解消（BQ: help は再表示フォールバックを実装。general／vc のパネルはコレクタ方式で panel: 始まりの custom_id 自体を出さないため、再起動後の旧パネルは応答しないまま） | 修正可能（一部解消） |
+| support/starboard | 転載 Embed の著者アイコンは display_avatar（ギルドアバター優先） | 解消済み（BQ: メンバーの face() を優先） | 解消済み |
+| support/starboard | 自分票の除外のためリアクションしたユーザーを全件列挙して数える | 解消済み（BQ: 100件ページを最後まで回す全件列挙に変更） | 解消済み |
+| support/stickyroles | 退出イベントで常にメンバーを受け取り、退出時のロールを保存して再参加時に復元する | 解消済み（BQ: キャッシュのメンバー表→API の順で引く） | 解消済み |
+| support/tempvoice | 一時VCの作成処理はメンバーが引ける前提で進む | 解消済み（既にイベントのメンバー→API の順で解決していた。BQ で実物確認） | 解消済み |
+| support/welcome | ウェルカムカードには参加者のアバター実画像が合成される | 解消済み（BQ: アバターを取得し円形マスクで合成） | 解消済み |
 | support/welcome | フォント素材が配置されていればウェルカムカード画像が添付される | フォント候補（assets/fonts 配下等）が見つからなければカードなしで Embed のみ送る | 要素材 |
-| support/daily_report | 日報 DM には items／workshop 由来の行も含まれる | collect_status が Data 全体を要求するため、ウォレット・市場分のみで items／workshop 由来の行は省略される | 修正可能 |
+| support/daily_report | 日報 DM には items／workshop 由来の行も含まれる | 解消済み（BQ: items / workshop を Arc 化し日報ドライバへ渡して行を追加） | 解消済み |
 | support/public_ranking | Web /ranking には bump／up／rta とサーバーボードの行も DB から出る | データ源がローカルの EXP／ウォレットのみで、bump／up／rta とサーバーボードは空で出る | 修正可能 |
-| support/quest | フィードが非JSON（RSS 2.0）の場合は RSS フォールバックで解釈して通知する | RSS フォールバックが未移植で、非JSON入力は QuestError になり通知されない | 修正可能 |
-| support/sns | 巡回送信が失敗した分は未読のまま残り、次回巡回で再送される | plan_poll が送信全成功前提で seen の最終形を返すため、送信失敗した新着も既読になり通知が失われる | 修正可能 |
-| support/mod（guild_settings） | 設定は自前API経由の guild_settings が正で、Web ダッシュボード等で保存した設定が Bot に効く | 遠隔バックエンドが shared KV の実装待ちで、現在はローカルファイル（bot_kv.json）のみが読み書き先になる | 修正可能 |
+| support/quest | フィードが非JSON（RSS 2.0）の場合は RSS フォールバックで解釈して通知する | 解消済み（BQ: sns の parse_rss_feed を共用） | 解消済み |
+| support/sns | 巡回送信が失敗した分は未読のまま残り、次回巡回で再送される | 解消済み（BQ: 送信成功分だけ seen へ追加し、失敗時はエラー文言を残して止める） | 解消済み |
+| support/mod（guild_settings） | 設定は自前API経由の guild_settings が正で、Web ダッシュボード等で保存した設定が Bot に効く | 解消済み（BK の shared KV 遠隔バックエンドで接続済み。env BOT_API_BASE_URL / BOT_API_KEY 設定時に対象になり、未設定時はローカル。実接続の疎通確認は未実施） | 解消済み（実接続は要実機） |

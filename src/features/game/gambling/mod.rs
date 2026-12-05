@@ -33,7 +33,7 @@
 
 pub mod panels;
 
-pub use panels::{bj_duel, blackjack, double_up, gamble_dice, slot};
+pub use panels::{bj_duel, blackjack, double_up, gamble_dice, open_from_panel, slot};
 
 use std::collections::HashMap;
 use std::path::PathBuf;

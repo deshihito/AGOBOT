@@ -13,10 +13,8 @@
 //! Python 版との差分:
 //! - serenity の ReactionAdd/Remove は raw ペイロードではなく
 //!   Reaction オブジェクトで届くが、必要な ID・絵文字は揃っている。
-//! - 転載 Embed の著者アイコンはメッセージ著者のアバター
-//!   （Python 版は display_avatar＝ギルドアバター優先）。
-//! - 自分票の除外のためのユーザー列挙は1ページ100件ずつ、
-//!   最大1000件まで（Python 版は全件列挙）。
+//! - 転載 Embed の著者アイコンは display_avatar（ギルドアバター
+//!   優先）で解決し、自分票の除外のためのユーザー列挙は全件行う。
 
 use poise::serenity_prelude as serenity;
 use serenity::{
@@ -77,11 +75,13 @@ pub fn board_action(count: i64, threshold: i64, has_entry: bool) -> BoardAction 
 }
 
 /// 転載 Embed（Python 版 build_board_embed）。表示データはロジック側。
+/// avatar_url は display_avatar（ギルドアバター優先）で解決したもの。
 pub fn board_create_embed(
     message: &Message,
     channel_name: &str,
     count: i64,
     emoji: &str,
+    avatar_url: Option<&str>,
 ) -> CreateEmbed {
     let attachments: Vec<(String, String)> = message
         .attachments
@@ -92,7 +92,7 @@ pub fn board_create_embed(
         &message.content,
         Some(message.author.display_name()),
         Some(&message.author.name),
-        message.author.avatar_url().as_deref(),
+        avatar_url,
         channel_name,
         Some(&message.link()),
         &attachments,
@@ -159,7 +159,7 @@ async fn reaction_count(
     if settings.allow_self {
         return starboard::reaction_count(Some(total), true, None, None);
     }
-    // 投稿者本人を除くためユーザーを列挙する（100件ずつ、最大1000件）。
+    // 投稿者本人を除くためユーザーを全件列挙する（100件ずつ）。
     let mut ids: Vec<Option<i64>> = Vec::new();
     let mut after: Option<serenity::UserId> = None;
     let enumerated = loop {
@@ -170,7 +170,7 @@ async fn reaction_count(
             Ok(users) => {
                 let last = users.last().map(|u| u.id);
                 ids.extend(users.iter().map(|u| Some(u.id.get() as i64)));
-                if users.len() < 100 || ids.len() >= 1000 {
+                if users.len() < 100 {
                     break true;
                 }
                 after = last;
@@ -284,7 +284,23 @@ async fn handle_locked(
         }
         BoardAction::Update | BoardAction::Post => {
             let channel_name = channel_display_name(http, reaction.channel_id).await;
-            let embed = board_create_embed(&message, &channel_name, count, &current.emoji);
+            // display_avatar 相当: ギルドアバター優先で解決する。
+            let avatar_url = match message.guild_id {
+                Some(guild_id) => guild_id
+                    .member(http, message.author.id)
+                    .await
+                    .map(|member| member.face())
+                    .ok()
+                    .or_else(|| message.author.avatar_url()),
+                None => message.author.avatar_url(),
+            };
+            let embed = board_create_embed(
+                &message,
+                &channel_name,
+                count,
+                &current.emoji,
+                avatar_url.as_deref(),
+            );
             if let Some(entry) = entry {
                 if let Some(board_id) = entry_board_id(&entry) {
                     match board_channel

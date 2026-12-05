@@ -11,10 +11,10 @@
 //!   へ持つ（Python 版は View オブジェクトに保持）。
 //!
 //! TODO / Python 版との差分:
-//! - 「よく使う／最近」履歴セレクトは利用履歴（action_usage）が
-//!   未配線のため出さない（Python 版も履歴が無いときは出さない）。
-//! - ジャンルワープ・ショートカット登録ボタンは他ルートパネルと
-//!   general 側ショートカットの配線待ちのため出さない。
+//! - 「よく使う／最近」履歴セレクトは action_usage 配線済みで、
+//!   履歴があるときだけ出す（Python 版どおり）。
+//! - ジャンルワープ・ショートカット登録ボタンは他ルートパネルを
+//!   開き直す抽象が無いため出さない。
 //! - Components V2 ではなく Embed＋セレクトで送る（AGOBOT 既定）。
 //! - 再起動後のパネル復旧（panel_recovery）は未配線。状態が無い
 //!   メッセージは、最初に操作した人を所有者として扱う。
@@ -38,6 +38,7 @@ use crate::logic::support::panel::{
 
 const COLOR: u32 = 0xFFFFFF;
 
+pub const HISTORY_CUSTOM_ID: &str = "panel:support:history";
 pub const GENRE_CUSTOM_ID: &str = "panel:support:genre";
 pub const ACTION_CUSTOM_ID: &str = "panel:support:action";
 pub const PREV_CUSTOM_ID: &str = "panel:support:action_prev";
@@ -59,6 +60,9 @@ pub struct PanelUiState {
     pub selected_id: Option<String>,
     /// shiritori_resident で選択中のチャンネル ID。
     pub selected_channel_id: Option<i64>,
+    /// 「よく使う／最近」履歴セレクトの選択肢（ラベル, 値）。
+    /// 履歴があるときだけ先頭行に出る（Python 版 SupportHistorySelect）。
+    pub history: Vec<(String, String)>,
 }
 
 /// パネル Embed（Python 版 SupportPanelView.embed）。
@@ -69,6 +73,17 @@ pub fn panel_embed() -> CreateEmbed {
 /// パネルのコンポーネント（ジャンルセレクト＋機能セレクト＋ページ送り）。
 pub fn panel_components(state: &PanelUiState) -> Vec<CreateActionRow> {
     let mut rows = Vec::new();
+    if !state.history.is_empty() {
+        let options: Vec<CreateSelectMenuOption> = state
+            .history
+            .iter()
+            .map(|(label, value)| CreateSelectMenuOption::new(format!("⭐ {label}"), value.clone()))
+            .collect();
+        rows.push(CreateActionRow::SelectMenu(
+            CreateSelectMenu::new(HISTORY_CUSTOM_ID, CreateSelectMenuKind::String { options })
+                .placeholder("よく使う／最近使った機能"),
+        ));
+    }
     let genre_options: Vec<CreateSelectMenuOption> = SUPPORT_GENRES
         .iter()
         .map(|(value, label, _description)| {
@@ -164,10 +179,15 @@ pub async fn support(ctx: Context<'_>) -> Result<(), Error> {
     ctx.data()
         .guild_settings
         .ensure_loaded(ctx.data().monotonic_now());
-    let state = PanelUiState {
+    let mut state = PanelUiState {
         owner_id: ctx.author().id.get(),
         ..Default::default()
     };
+    state.history = history_options(
+        ctx.data(),
+        ctx.guild_id().map(|g| g.get() as i64).unwrap_or(0),
+        ctx.author().id.get() as i64,
+    );
     let message = crate::features::panel_v2::send_panel_initial(
         ctx,
         panel_embed(),
@@ -183,6 +203,17 @@ pub async fn support(ctx: Context<'_>) -> Result<(), Error> {
         .unwrap()
         .insert(message_id, state);
     Ok(())
+}
+
+/// 「よく使う／最近」履歴の選択肢を現在の利用履歴から作る。
+fn history_options(data: &Data, guild_id: i64, user_id: i64) -> Vec<(String, String)> {
+    if guild_id == 0 {
+        return Vec::new();
+    }
+    crate::features::general::quick::history_specs_for(data, guild_id, user_id, "support", 10)
+        .into_iter()
+        .map(|spec| (spec.label, spec.value))
+        .collect()
 }
 
 /// パネル状態を取り出す（無ければ操作者を所有者として作る）。
@@ -244,6 +275,14 @@ async fn dispatch(
     {
         let mut usage = data.support_ops.usage.lock().unwrap();
         usage.record_action(&action_id, super::ops_state::now_unix());
+    }
+    if let Some(guild_id) = interaction.guild_id {
+        crate::features::general::quick::record_action_usage(
+            data,
+            guild_id.get() as i64,
+            interaction.user.id.get() as i64,
+            &action_id,
+        );
     }
 
     // バッチ BG の設定画面群（別メッセージの ephemeral で開く）。
@@ -369,7 +408,23 @@ pub async fn handle_component(
     if state.feature.is_some() {
         return Ok(());
     }
+    // 履歴セレクトは最新の利用履歴で組み直す。
+    state.history = history_options(
+        data,
+        interaction.guild_id.map(|g| g.get() as i64).unwrap_or(0),
+        interaction.user.id.get() as i64,
+    );
     let result = match interaction.data.custom_id.as_str() {
+        HISTORY_CUSTOM_ID => {
+            let values = select_values(interaction);
+            match values.first() {
+                Some(selected) => {
+                    let selected = selected.clone();
+                    dispatch(ctx, data, interaction, &mut state, &selected).await
+                }
+                None => Ok(()),
+            }
+        }
         GENRE_CUSTOM_ID => {
             let values = select_values(interaction);
             if let Some(genre) = values.first() {

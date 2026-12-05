@@ -157,6 +157,10 @@ async fn event_handler(
                 agobot::features::support::runtime::handle_message(ctx, data, new_message).await;
             }
         }
+        // 生存確認（fujo）のプレゼンス変化記録。
+        serenity::FullEvent::PresenceUpdate { new_data } => {
+            agobot::features::general::seizon::handle_presence_update(ctx, new_data, data).await;
+        }
         // EXP: VC 入退室で滞在 EXP を精算する（バッチ AU）。
         // 一時VCの作成・削除も同じイベントで処理する（バッチ BA）。
         serenity::FullEvent::VoiceStateUpdate { old, new } => {
@@ -439,6 +443,9 @@ async fn main() -> Result<(), Error> {
     let intents = serenity::GatewayIntents::non_privileged()
         | serenity::GatewayIntents::MESSAGE_CONTENT
         | serenity::GatewayIntents::GUILD_VOICE_STATES
+        // プレゼンス変化（生存確認の PRESENCE 検知）に必要。特権インテント
+        // のため Discord 開発者ポータル側で Presence Intent の有効化も必要。
+        | serenity::GatewayIntents::GUILD_PRESENCES
         // 参加/退出メッセージ（welcome）に必要。Discord 開発者ポータル側で
         // Server Members Intent の有効化も必要。
         | serenity::GatewayIntents::GUILD_MEMBERS;
@@ -505,6 +512,11 @@ async fn main() -> Result<(), Error> {
                 // 経済系の定期処理（バッチ AU）: 市場の価格 tick と
                 // EXP の VC tick（Python 版の tasks.loop 相当）。
                 agobot::features::general::market::spawn_tick(data.market.clone());
+                // ロールショップの期限切れ剥奪（起動時＋10分ごと）。
+                agobot::features::general::role_shop::spawn_sweep(
+                    ctx.clone(),
+                    data.role_shop.clone(),
+                );
                 agobot::features::general::exp::spawn_vc_tick(
                     ctx.clone(),
                     data.exp.clone(),

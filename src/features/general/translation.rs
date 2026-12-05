@@ -13,9 +13,8 @@
 //! - Webhook は原本同様チャンネルごとに名前で引く／無ければ作るが、
 //!   原本のインスタンス内キャッシュ（_translation_webhooks）は持たない
 //!   （毎回 webhooks() を引く。zeta.rs の get_or_create_webhook と同型）。
-//! - アバターは原本の display_avatar（ギルドアバター優先）に対し、
-//!   Rust 版は Message.member がアバターハッシュを持たないため
-//!   author.face()（ユーザーアバター→既定）を使う。
+//! - アバターは原本の display_avatar（ギルドアバター優先）相当に
+//!   メンバー経由で解決する。
 //! - パネルは /general 本体の V2 パネルではなく、ephemeral の
 //!   Embed + セレクト/ボタンで再描画する（panel.rs の既存パネルと同型）。
 
@@ -296,9 +295,19 @@ pub async fn handle_message(
         tracing::warn!("自動翻訳メッセージの削除または送信に失敗しました: {error}");
         return Ok(());
     }
+    // 原本の display_avatar 相当: ギルドアバター優先で解決する
+    // （メンバーを引けない場合はユーザーアバターへフォールバック）。
+    let avatar_url = match message.guild_id {
+        Some(guild_id) => guild_id
+            .member(ctx, message.author.id)
+            .await
+            .map(|member| member.face())
+            .unwrap_or_else(|_| message.author.face()),
+        None => message.author.face(),
+    };
     let mut builder = ExecuteWebhook::new()
         .username(logic::webhook_username(&display_name(message)))
-        .avatar_url(message.author.face())
+        .avatar_url(avatar_url)
         .allowed_mentions(CreateAllowedMentions::new());
     if !translated.is_empty() {
         builder = builder.content(translated);

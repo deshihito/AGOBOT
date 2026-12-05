@@ -14,8 +14,8 @@
 //! Python 版との差分:
 //! - パネルは Components V2 ではなく Embed＋ボタン/セレクト
 //!   （AGOBOT の既定方針）。
-//! - View のタイムアウト（600秒でメッセージ削除）は無い。状態は
-//!   メモリ上に残り続ける。
+//! - View のタイムアウト（600秒無操作でメッセージ削除）は
+//!   spawn_timeout_watch で再現している。
 //! - プレフィックスコマンドの usage は poise が signature を持たない
 //!   ため、引数列から `<必須>` / `[任意]` の形で組み立てる。
 //!   オプションの型名も取得できないため "string" 固定。
@@ -321,19 +321,53 @@ pub enum HelpScreen {
 pub struct HelpPanelState {
     pub owner_id: u64,
     pub screen: HelpScreen,
+    /// 最終操作時刻（Python 版 View の timeout=600 判定用）。
+    pub last_activity: std::time::Instant,
+    /// パネルのあるチャンネル（タイムアウト時のメッセージ削除用）。
+    pub channel_id: u64,
 }
 
 /// /help の実行時状態（カタログは Data.help_catalog 側）。
 pub struct HelpFeature {
-    pub panels: Mutex<HashMap<u64, HelpPanelState>>,
+    pub panels: std::sync::Arc<Mutex<HashMap<u64, HelpPanelState>>>,
 }
 
 impl HelpFeature {
     pub fn new() -> Self {
         HelpFeature {
-            panels: Mutex::new(HashMap::new()),
+            panels: std::sync::Arc::new(Mutex::new(HashMap::new())),
         }
     }
+}
+
+/// Python 版 HelpView の timeout=600 + delete_message_on_timeout 相当:
+/// 600 秒間操作が無ければパネルメッセージを削除して状態を破棄する。
+fn spawn_timeout_watch(ctx: &serenity::Context, data: &Data, channel_id: u64, message_id: u64) {
+    let http = ctx.http.clone();
+    let panels = data.help.panels.clone();
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(std::time::Duration::from_secs(30)).await;
+            let idle = {
+                let guard = panels.lock().unwrap();
+                guard
+                    .get(&message_id)
+                    .map(|state| state.last_activity.elapsed())
+            };
+            match idle {
+                None => break,
+                Some(elapsed) if elapsed >= std::time::Duration::from_secs(600) => {
+                    let channel = serenity::ChannelId::new(channel_id);
+                    let _ = channel
+                        .delete_message(&http, serenity::MessageId::new(message_id))
+                        .await;
+                    panels.lock().unwrap().remove(&message_id);
+                    break;
+                }
+                Some(_) => {}
+            }
+        }
+    });
 }
 
 impl Default for HelpFeature {
@@ -639,7 +673,15 @@ pub async fn help(
                     HelpPanelState {
                         owner_id: owner,
                         screen,
+                        last_activity: std::time::Instant::now(),
+                        channel_id: message.channel_id.get(),
                     },
+                );
+                spawn_timeout_watch(
+                    ctx.serenity_context(),
+                    data,
+                    message.channel_id.get(),
+                    message.id.get(),
                 );
             }
         }
@@ -654,7 +696,15 @@ pub async fn help(
         HelpPanelState {
             owner_id: owner,
             screen,
+            last_activity: std::time::Instant::now(),
+            channel_id: message.channel_id.get(),
         },
+    );
+    spawn_timeout_watch(
+        ctx.serenity_context(),
+        data,
+        message.channel_id.get(),
+        message.id.get(),
     );
     Ok(())
 }
@@ -700,6 +750,25 @@ pub fn commands() -> Vec<poise::Command<Data, Error>> {
 // コンポーネント処理（main.rs の InteractionCreate から）
 // ---------------------------------------------------------------------
 
+/// Embed パネルをインタラクション応答として出し、メッセージを返す。
+async fn respond_panel(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    embed: CreateEmbed,
+    components: Vec<CreateActionRow>,
+    ephemeral: bool,
+) -> Option<serenity::Message> {
+    crate::shared::cv2::respond_message(
+        &http.http,
+        interaction,
+        &crate::shared::cv2::panel_data(&embed, &components),
+        ephemeral,
+    )
+    .await
+    .ok()?;
+    interaction.get_response(http).await.ok()
+}
+
 fn select_value(interaction: &ComponentInteraction) -> Option<String> {
     match &interaction.data.kind {
         serenity::ComponentInteractionDataKind::StringSelect { values } => values.first().cloned(),
@@ -720,12 +789,31 @@ pub async fn handle_component(
         return true;
     };
     let message_id = interaction.message.id.get();
-    let mut state = {
+    let existing = {
         let panels = data.help.panels.lock().unwrap();
-        match panels.get(&message_id) {
-            Some(state) => state.clone(),
-            None => return true,
+        panels.get(&message_id).cloned()
+    };
+    let Some(mut state) = existing else {
+        // panel_recovery 相当: 再起動で状態が消えたパネルは、
+        // 押した本人へ新しい概要パネルを ephemeral で開き直す
+        // （Python 版 panel_recovery の再表示フォールバック）。
+        let screen = HelpScreen::Overview;
+        let (embed, rows) = render(&catalog, &screen);
+        if let Some(message) = respond_panel(ctx, interaction, embed, rows, true).await {
+            let new_id = message.id.get();
+            register_panel(
+                data,
+                new_id,
+                HelpPanelState {
+                    owner_id: interaction.user.id.get(),
+                    screen,
+                    last_activity: std::time::Instant::now(),
+                    channel_id: message.channel_id.get(),
+                },
+            );
+            spawn_timeout_watch(ctx, data, message.channel_id.get(), new_id);
         }
+        return true;
     };
     // 公開パネル化: 操作は開いた本人のみ（Python 版 interaction_check）。
     if interaction.user.id.get() != state.owner_id {
@@ -866,8 +954,41 @@ pub async fn handle_component(
         &crate::shared::cv2::panel_edit_data(&embed, &rows),
     )
     .await;
+    state.last_activity = std::time::Instant::now();
     register_panel(data, message_id, state);
     true
+}
+
+/// 他パネル（welcome パネル等）から /help の概要パネルを ephemeral で
+/// 開く（Python 版 server_setup の help ボタン相当）。
+pub async fn open_panel_ephemeral(
+    ctx: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+) -> bool {
+    let Some(catalog) = catalog_of(data) else {
+        return false;
+    };
+    let screen = HelpScreen::Overview;
+    let (embed, rows) = render(&catalog, &screen);
+    match respond_panel(ctx, interaction, embed, rows, true).await {
+        Some(message) => {
+            let new_id = message.id.get();
+            register_panel(
+                data,
+                new_id,
+                HelpPanelState {
+                    owner_id: interaction.user.id.get(),
+                    screen,
+                    last_activity: std::time::Instant::now(),
+                    channel_id: message.channel_id.get(),
+                },
+            );
+            spawn_timeout_watch(ctx, data, message.channel_id.get(), new_id);
+            true
+        }
+        None => false,
+    }
 }
 
 #[cfg(test)]

@@ -548,6 +548,26 @@ pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
                 .await;
             }
             "vc:action" => {
+                // BOT fixer のコマンド制限（Python 版 dispatch_voice_action の guard）。
+                let action_id = format!("vc:{value}");
+                if !crate::features::support::guard::guard_component(
+                    ctx.serenity_context(),
+                    ctx.data(),
+                    &interaction,
+                    &action_id,
+                )
+                .await
+                {
+                    continue;
+                }
+                if let Some(guild_id) = interaction.guild_id {
+                    crate::features::general::quick::record_action_usage(
+                        ctx.data(),
+                        guild_id.get() as i64,
+                        interaction.user.id.get() as i64,
+                        &action_id,
+                    );
+                }
                 let _ = interaction
                     .create_response(
                         ctx.serenity_context(),

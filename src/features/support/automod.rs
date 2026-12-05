@@ -6,9 +6,8 @@
 //! トラッカーを使い、ここでは削除・タイムアウト・ログ送信だけを行う。
 //!
 //! Python 版との差分:
-//! - 投稿者のギルド権限はメッセージに付いたメンバー情報の権限で判定
-//!   する（discord.py の guild_permissions 相当。引けない場合は
-//!   免除しない側に倒れる）。
+//! - 投稿者のギルド権限はメッセージ付帯→キャッシュ→API→ロール表
+//!   合成の順で判定する（discord.py の guild_permissions 相当）。
 //! - タイムアウト可否は Bot のメンバー権限（moderate_members）を
 //!   キャッシュから判定する。
 
@@ -103,6 +102,52 @@ fn bot_can_moderate(ctx: &serenity::Context, guild_id: serenity::GuildId) -> boo
         .unwrap_or(false)
 }
 
+/// 投稿者のギルド権限 (管理者, メッセージ管理) を引く。
+/// メッセージ付帯のメンバー情報→キャッシュ→API の順に解決し、
+/// 権限値が直接引けない場合はギルドのロール表から合成する
+/// （discord.py の guild_permissions 相当）。
+async fn author_permissions(ctx: &serenity::Context, msg: &Message) -> (bool, bool) {
+    if let Some(perms) = msg.member.as_ref().and_then(|member| member.permissions) {
+        return (perms.administrator(), perms.manage_messages());
+    }
+    let Some(guild_id) = msg.guild_id else {
+        return (false, false);
+    };
+    let Ok(member) = guild_id.member(ctx, msg.author.id).await else {
+        return (false, false);
+    };
+    if let Some(perms) = member.permissions {
+        return (perms.administrator(), perms.manage_messages());
+    }
+    // ロール表から合成する: @everyone + 所持ロールの和集合、
+    // ギルド所有者は全権限。
+    // キャッシュ参照（CacheRef は Send でない）を await の前に落とす。
+    let cached_guild = ctx
+        .cache
+        .guild(guild_id)
+        .map(|guild| (guild.owner_id, guild.roles.clone()));
+    let (owner_id, roles) = match cached_guild {
+        Some(pair) => pair,
+        None => match guild_id.to_partial_guild(&ctx.http).await {
+            Ok(guild) => (guild.owner_id, guild.roles),
+            Err(_) => return (false, false),
+        },
+    };
+    if owner_id == msg.author.id {
+        return (true, true);
+    }
+    let mut combined = roles
+        .get(&serenity::RoleId::new(guild_id.get()))
+        .map(|role| role.permissions)
+        .unwrap_or(serenity::Permissions::empty());
+    for role_id in &member.roles {
+        if let Some(role) = roles.get(role_id) {
+            combined |= role.permissions;
+        }
+    }
+    (combined.administrator(), combined.manage_messages())
+}
+
 /// メッセージ監視（Python 版 `on_message`）。
 pub async fn handle_message(ctx: &serenity::Context, data: &Data, msg: &Message) {
     let Some(guild_id) = msg.guild_id else {
@@ -117,12 +162,7 @@ pub async fn handle_message(ctx: &serenity::Context, data: &Data, msg: &Message)
     if !current.enabled {
         return;
     }
-    let (administrator, manage_messages) = msg
-        .member
-        .as_ref()
-        .and_then(|member| member.permissions)
-        .map(|perms| (perms.administrator(), perms.manage_messages()))
-        .unwrap_or((false, false));
+    let (administrator, manage_messages) = author_permissions(ctx, msg).await;
     if automod::is_exempt(true, msg.author.bot, administrator, manage_messages) {
         return;
     }

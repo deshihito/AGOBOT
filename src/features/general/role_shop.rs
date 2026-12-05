@@ -21,9 +21,8 @@
 //! カタログ画像（role_shop_panel_png）は render_panel_png で生成し、
 //! 商品があるときは Embed を画像参照のみにする（Python 版どおり）。
 //! 商品が無いとき・フォントが読めないときはテキスト Embed のみ。
-//! TODO: Python 版の10分ごとの定期スイープ（sweep_loop）はタスク登録が
-//! 親の統合側の責務のため未配線。ここでは sweep_expired 本体と
-//! 起動時・パネル表示時に呼べる形だけを用意する。
+//! 定期スイープ（10分ごと＋起動時）は spawn_sweep で張り、
+//! main.rs の setup から起動する。
 //!
 //! Python 版との差分:
 //! - 保存のフラッシュは DirtyFlush（20件/60秒）でなく変更のたびに行う。
@@ -631,11 +630,18 @@ pub async fn execute_buy(
 // ---------------------------------------------------------------------------
 
 /// 期限切れの付与を剥奪し、処理した件数を返す（Python 版 sweep_expired）。
-/// 定期実行（10分ごと）への組み込みは親の統合側で行う。
 pub async fn sweep_expired(http: &serenity::Context, data: &Data) -> usize {
+    sweep_expired_with(http, &data.role_shop).await
+}
+
+/// sweep_expired の本体（ストアを直接受ける形）。
+pub async fn sweep_expired_with(
+    http: &serenity::Context,
+    store: &std::sync::Mutex<RoleShopFeature>,
+) -> usize {
     let now = now_secs();
     let expired = {
-        let shop = data.role_shop.lock().unwrap();
+        let shop = store.lock().unwrap();
         shop.expired(now)
     };
     let mut processed = 0;
@@ -657,11 +663,29 @@ pub async fn sweep_expired(http: &serenity::Context, data: &Data) -> usize {
         if keep {
             continue;
         }
-        let mut shop = data.role_shop.lock().unwrap();
+        let mut shop = store.lock().unwrap();
         shop.remove(guild_id, user_id, role_id);
         processed += 1;
     }
     processed
+}
+
+/// 起動時スイープ＋10分ごとの定期スイープを張る
+/// （Python 版 cog_load の _startup_sweep と sweep_loop 相当）。
+/// main.rs の setup から呼ぶ。
+pub fn spawn_sweep(
+    ctx: serenity::Context,
+    store: std::sync::Arc<std::sync::Mutex<RoleShopFeature>>,
+) {
+    tokio::spawn(async move {
+        sweep_expired_with(&ctx, &store).await;
+        let mut timer = tokio::time::interval(Duration::from_secs(600));
+        timer.tick().await;
+        loop {
+            timer.tick().await;
+            sweep_expired_with(&ctx, &store).await;
+        }
+    });
 }
 
 /// 期限切れ一覧（チェック用。Python 版 RoleShopStore.expired の公開ラッパ）。

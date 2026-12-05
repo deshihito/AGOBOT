@@ -14,8 +14,9 @@
 //! - PDF / DOCX 添付のテキスト抽出は pdf-extract / zip+quick-xml で
 //!   実装した（抽出エンジンの差で改行位置等が pypdf / python-docx
 //!   と完全には一致しない）。
-//! - リンク本文の charset は UTF-8 前提で読む（Python 版は charset
-//!   推定を行う）。
+//! - リンク本文の charset は Python 版 `_decode` と同じ候補順
+//!   （ヘッダ→meta→utf-8→cp932→euc-jp）で推定する
+//!   （logic 層 `ai_context::decode_body`）。
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -490,7 +491,7 @@ async fn read_link(clients: &AiClients, url: &str) -> LinkOutcome {
         truncated: false,
     };
     match download_link(clients, url).await {
-        Ok((final_url, content_type, body, truncated)) => {
+        Ok((final_url, content_type, header_charset, body, truncated)) => {
             outcome.final_url = final_url;
             outcome.truncated = truncated;
             let is_pdf = content_type == "application/pdf"
@@ -519,7 +520,8 @@ async fn read_link(clients: &AiClients, url: &str) -> LinkOutcome {
                 || content_type == "application/xhtml+xml"
                 || content_type.is_empty()
             {
-                let (title, text) = web_search::extract_text(&String::from_utf8_lossy(&body));
+                let decoded = ai_context::decode_body(&body, header_charset.as_deref());
+                let (title, text) = web_search::extract_text(&decoded);
                 outcome.title = title;
                 outcome.text = text;
             } else if content_type.starts_with("text/")
@@ -533,7 +535,10 @@ async fn read_link(clients: &AiClients, url: &str) -> LinkOutcome {
                 ]
                 .contains(&content_type.as_str())
             {
-                outcome.text = ai_context::normalize_text(&String::from_utf8_lossy(&body));
+                outcome.text = ai_context::normalize_text(&ai_context::decode_body(
+                    &body,
+                    header_charset.as_deref(),
+                ));
             } else if content_type.starts_with("image/") {
                 outcome.error =
                     Some("画像リンクは読み込めません（画像は添付してください）。".to_string());
@@ -558,11 +563,11 @@ async fn read_link(clients: &AiClients, url: &str) -> LinkOutcome {
 }
 
 /// リダイレクト手動追従つきダウンロード（ai_context の _download）。
-/// 戻り値は (最終URL, Content-Type, 本文, 切り捨て有無)。
+/// 戻り値は (最終URL, Content-Type, ヘッダ charset, 本文, 切り捨て有無)。
 async fn download_link(
     clients: &AiClients,
     url: &str,
-) -> Result<(String, String, Vec<u8>, bool), String> {
+) -> Result<(String, String, Option<String>, Vec<u8>, bool), String> {
     let mut current = url.to_string();
     for _ in 0..=ai_context::MAX_REDIRECTS {
         ai_context::check_url(&current)?;
@@ -590,20 +595,34 @@ async fn download_link(
         if response.status >= 400 {
             return Err(format!("HTTP {} で取得できませんでした。", response.status));
         }
-        let content_type = response
-            .header("Content-Type")
-            .unwrap_or("")
+        let raw_content_type = response.header("Content-Type").unwrap_or("").to_string();
+        let content_type = raw_content_type
             .split(';')
             .next()
             .unwrap_or("")
             .trim()
             .to_lowercase();
+        // aiohttp の resp.charset 相当（Content-Type の charset パラメータ）。
+        let header_charset = raw_content_type.split(';').skip(1).find_map(|part| {
+            let (name, value) = part.trim().split_once('=')?;
+            if name.trim().eq_ignore_ascii_case("charset") {
+                Some(
+                    value
+                        .trim()
+                        .trim_matches('"')
+                        .trim_matches('\'')
+                        .to_string(),
+                )
+            } else {
+                None
+            }
+        });
         let mut body = response.body;
         let truncated = body.len() > ai_context::MAX_FETCH_BYTES;
         if truncated {
             body.truncate(ai_context::MAX_FETCH_BYTES);
         }
-        return Ok((current, content_type, body, truncated));
+        return Ok((current, content_type, header_charset, body, truncated));
     }
     Err("リダイレクトが多すぎます。".to_string())
 }

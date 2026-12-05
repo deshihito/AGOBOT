@@ -20,8 +20,8 @@
 //! - アバター/絵文字/添付/スタンプの取得は reqwest で CDN URL を直接
 //!   引く (discord.py の Asset.read / Attachment.read 相当)。
 //! - clean_content は自前近似: ユーザーメンションは表示名へ置換し、
-//!   ロール/チャンネル名はキャッシュで解決できない場合に
-//!   `@deleted-role` / `#deleted-channel` に倒す。
+//!   ロール/チャンネル名はキャッシュ→API の順で解決し、それでも
+//!   引けない場合だけ `@deleted-role` / `#deleted-channel` に倒す。
 //! - レンダリングの同時実行制限 (_levelup_sem) は設けていない。
 //! - guild の filesize_limit は serenity に無いため常に None 扱い
 //!   (Python でも discord.py の Guild には実質存在せず既定値になる)。
@@ -495,7 +495,10 @@ async fn fetch_avatar(
 /// discord.py の Message.clean_content の近似。
 /// メンションを表示名へ置換する (解決できないロール/チャンネルは
 /// `@deleted-role` / `#deleted-channel`)。
-fn clean_content(ctx: &serenity::Context, msg: &Message) -> String {
+/// ロールはキャッシュ→ギルドロール一覧 API、チャンネルは
+/// メッセージ内蔵のメンション情報→キャッシュ→チャンネル API の順で
+/// 解決し、キャッシュ未投入でも実名へ寄せる。
+async fn clean_content(ctx: &serenity::Context, msg: &Message) -> String {
     let mut raw = msg.content.clone();
     for user in &msg.mentions {
         let shown = user_display_name(user, None);
@@ -503,12 +506,25 @@ fn clean_content(ctx: &serenity::Context, msg: &Message) -> String {
             .replace(&format!("<@{}>", user.id.get()), &format!("@{shown}"))
             .replace(&format!("<@!{}>", user.id.get()), &format!("@{shown}"));
     }
+    // ロール名はキャッシュで引けない場合に API へフォールバックする。
+    let mut fetched_roles: Option<std::collections::HashMap<serenity::RoleId, serenity::Role>> =
+        None;
     for role_id in &msg.mention_roles {
-        let name = msg
+        let mut name = msg
             .guild_id
             .and_then(|gid| ctx.cache.guild(gid))
-            .and_then(|g| g.roles.get(role_id).map(|r| format!("@{}", r.name)))
-            .unwrap_or_else(|| "@deleted-role".to_string());
+            .and_then(|g| g.roles.get(role_id).map(|r| format!("@{}", r.name)));
+        if name.is_none() {
+            if fetched_roles.is_none() {
+                if let Some(gid) = msg.guild_id {
+                    fetched_roles = gid.roles(ctx).await.ok();
+                }
+            }
+            if let Some(roles) = &fetched_roles {
+                name = roles.get(role_id).map(|r| format!("@{}", r.name));
+            }
+        }
+        let name = name.unwrap_or_else(|| "@deleted-role".to_string());
         raw = raw.replace(&format!("<@&{}>", role_id.get()), &name);
     }
     // チャンネルメンション <#id>
@@ -524,19 +540,42 @@ fn clean_content(ctx: &serenity::Context, msg: &Message) -> String {
                 j += 1;
             }
             if j < chars.len() && chars[j] == '>' && !id_str.is_empty() {
-                let name = id_str
-                    .parse::<u64>()
-                    .ok()
-                    .and_then(|id| {
+                let parsed = id_str.parse::<u64>().ok();
+                // メッセージ内蔵のチャンネルメンション（名前つき）を最優先し、
+                // 次にキャッシュのチャンネル/スレッド、最後に API で引く。
+                let mut name = parsed.and_then(|id| {
+                    msg.mention_channels
+                        .iter()
+                        .find(|mention| mention.id.get() == id)
+                        .map(|mention| format!("#{}", mention.name))
+                });
+                if name.is_none() {
+                    name = parsed.and_then(|id| {
                         msg.guild_id
                             .and_then(|gid| ctx.cache.guild(gid))
                             .and_then(|g| {
                                 g.channels
                                     .get(&serenity::ChannelId::new(id))
                                     .map(|c| format!("#{}", c.name))
+                                    .or_else(|| {
+                                        g.threads
+                                            .iter()
+                                            .find(|t| t.id.get() == id)
+                                            .map(|t| format!("#{}", t.name))
+                                    })
                             })
-                    })
-                    .unwrap_or_else(|| "#deleted-channel".to_string());
+                    });
+                }
+                if name.is_none() {
+                    if let Some(id) = parsed {
+                        if let Ok(serenity::Channel::Guild(guild_channel)) =
+                            ctx.http.get_channel(serenity::ChannelId::new(id)).await
+                        {
+                            name = Some(format!("#{}", guild_channel.name));
+                        }
+                    }
+                }
+                let name = name.unwrap_or_else(|| "#deleted-channel".to_string());
                 out.push_str(&name);
                 i = j + 1;
                 continue;
@@ -1249,7 +1288,7 @@ pub async fn generate_for_target(
             chain_file_for(ctx, data, target, requester_id, prefs, route, bot_name).await
         }
         _ => {
-            let text = clean_text(Some(&clean_content(ctx, target)));
+            let text = clean_text(Some(&clean_content(ctx, target).await));
             let info = author_info(target);
             let mut eff = prefs.clone();
             eff.format = fmt.to_string();
@@ -1581,7 +1620,7 @@ pub async fn miq_context(ctx: Context<'_>, msg: Message) -> Result<(), Error> {
     }
     let prefs = prefs_of(data, requester_id);
     let fmt = resolve_format_str(Some(&prefs.format), &mut rand::thread_rng());
-    let text = clean_text(Some(&clean_content(http, &msg)));
+    let text = clean_text(Some(&clean_content(http, &msg).await));
     if fmt == "line" {
         if text.is_empty() && !message_has_media(&msg) {
             ctx.send(
@@ -1995,7 +2034,7 @@ async fn handle_message_inner(
     }
     let prefs = prefs_of(data, requester_id);
     let fmt = resolve_format_str(Some(&prefs.format), &mut rand::thread_rng());
-    let text = clean_text(Some(&clean_content(ctx, &target)));
+    let text = clean_text(Some(&clean_content(ctx, &target).await));
     if fmt == "line" {
         if text.is_empty() && !message_has_media(&target) {
             reply_temp(
@@ -2220,7 +2259,7 @@ async fn handle_output_component(
     }
     let prefs = prefs_of(data, requester_id);
     let fmt = resolve_format_str(Some(selected.as_str()), &mut rand::thread_rng());
-    let text = clean_text(Some(&clean_content(ctx, &target)));
+    let text = clean_text(Some(&clean_content(ctx, &target).await));
     if fmt == "line" {
         if text.is_empty() && !message_has_media(&target) {
             followup_ephemeral(

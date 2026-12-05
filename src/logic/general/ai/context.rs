@@ -418,6 +418,90 @@ pub fn clip(text: &str, limit: usize) -> String {
     clipped
 }
 
+/// 取得本文の charset 推定デコード（原本 `_decode`）。
+/// 候補は [ヘッダ charset, meta charset（先頭2048バイト）, utf-8, cp932,
+/// euc-jp] の順で、厳密にデコードできた最初のものを採用する。
+/// どれも失敗したら UTF-8 の lossy デコードに倒れる。
+/// encoding_rs のデコードは置換文字で誤魔化すため、置換が発生した候補は
+/// Python 版の UnicodeDecodeError 相当として失敗扱いにする。
+pub fn decode_body(body: &[u8], header_charset: Option<&str>) -> String {
+    let mut candidates: Vec<String> = Vec::new();
+    if let Some(cs) = header_charset {
+        if !cs.trim().is_empty() {
+            candidates.push(cs.trim().to_string());
+        }
+    }
+    if let Some(meta) = meta_charset(body) {
+        candidates.push(meta);
+    }
+    for fallback in ["utf-8", "cp932", "euc-jp"] {
+        candidates.push(fallback.to_string());
+    }
+    for enc in &candidates {
+        if let Some(text) = try_decode(body, enc) {
+            return text;
+        }
+    }
+    String::from_utf8_lossy(body).into_owned()
+}
+
+/// 先頭2048バイトから `charset=...` を拾う（原本の正規表現と同等）。
+fn meta_charset(body: &[u8]) -> Option<String> {
+    let head = &body[..body.len().min(2048)];
+    let lower: Vec<u8> = head.iter().map(|b| b.to_ascii_lowercase()).collect();
+    let needle = b"charset";
+    let mut i = 0;
+    while i + needle.len() <= lower.len() {
+        if &lower[i..i + needle.len()] == needle {
+            let mut j = i + needle.len();
+            while j < lower.len() && (lower[j] == b' ' || lower[j] == b'\t') {
+                j += 1;
+            }
+            if j < lower.len() && lower[j] == b'=' {
+                j += 1;
+                while j < lower.len() && (lower[j] == b' ' || lower[j] == b'\t') {
+                    j += 1;
+                }
+                if j < lower.len() && (lower[j] == b'"' || lower[j] == b'\'') {
+                    j += 1;
+                }
+                let start = j;
+                while j < lower.len()
+                    && (lower[j].is_ascii_alphanumeric() || lower[j] == b'-' || lower[j] == b'_')
+                {
+                    j += 1;
+                }
+                if j > start {
+                    return Some(String::from_utf8_lossy(&head[start..j]).into_owned());
+                }
+            }
+        }
+        i += 1;
+    }
+    None
+}
+
+/// 指定エンコーディングでの厳密デコード。失敗（置換発生・未知ラベル）は None。
+fn try_decode(body: &[u8], label: &str) -> Option<String> {
+    let normalized = label.trim().to_ascii_lowercase();
+    if normalized == "utf-8" || normalized == "utf8" {
+        return String::from_utf8(body.to_vec()).ok();
+    }
+    // Python の codec 名（cp932 等）は WHATWG ラベルに無いものがあるため
+    // 代表的なものは明示対応させる。
+    let encoding = match normalized.as_str() {
+        "cp932" | "ms932" | "windows-31j" => encoding_rs::SHIFT_JIS,
+        "euc-jp" => encoding_rs::EUC_JP,
+        _ => encoding_rs::Encoding::for_label(label.as_bytes())?,
+    };
+    let (text, _, had_errors) = encoding.decode(body);
+    if had_errors {
+        None
+    } else {
+        Some(text.into_owned())
+    }
+}
+
 /// 区切り記号を潰して、外部テキストが枠を偽装できないようにする。
 pub fn sanitize(text: &str) -> String {
     text.replace('【', "[").replace('】', "]")
@@ -471,6 +555,28 @@ mod tests {
             extract_urls("https://example.com/q?x=1。"),
             ["https://example.com/q?x=1"]
         );
+    }
+
+    #[test]
+    fn decode_body_charset_candidates() {
+        // Shift_JIS のバイト列は UTF-8 として不正なので cp932 候補で復号される。
+        let sjis = encoding_rs::SHIFT_JIS
+            .encode("こんにちは世界")
+            .0
+            .into_owned();
+        assert_eq!(decode_body(&sjis, None), "こんにちは世界");
+        // ヘッダ charset が最優先。
+        assert_eq!(decode_body(&sjis, Some("shift_jis")), "こんにちは世界");
+        // meta charset でも拾える。
+        let mut html = b"<meta charset=\"shift_jis\">".to_vec();
+        html.extend_from_slice(&sjis);
+        let decoded = decode_body(&html, None);
+        assert!(decoded.ends_with("こんにちは世界"), "{decoded}");
+        // UTF-8 はそのまま。
+        assert_eq!(decode_body("日本語".as_bytes(), None), "日本語");
+        // EUC-JP も候補で復号できる。
+        let euc = encoding_rs::EUC_JP.encode("日本語テスト").0.into_owned();
+        assert_eq!(decode_body(&euc, None), "日本語テスト");
     }
 
     #[test]

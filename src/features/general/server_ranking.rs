@@ -15,8 +15,9 @@
 //!
 //! Python 版との差分:
 //! - ハイライトは ui.py どおり自ギルドを highlight_guild_id に渡す。
-//! - サーバー分析の収集側（メッセージ/VC の記録）は Rust 配線に未接続
-//!   のため、server_analytics.json が無い環境ではランキングは空になる。
+//! - サーバー分析の収集側（メッセージ/VC の記録）は support runtime
+//!   側で同じ server_analytics.json へ記録しており、本ファイルは
+//!   その読み取り専用ビューとして接続済み。
 
 use std::collections::{BTreeMap, HashMap};
 use std::time::Duration;

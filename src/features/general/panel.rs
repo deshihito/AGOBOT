@@ -5,9 +5,9 @@
 //! dispatch は原本の分岐順に倣い、各機能の既存パネル/実行関数へ接続する。
 //! weather / garden / fujo_* / role_shop* / translation_settings /
 //! server_ranking / shortcut_manage / meme 系 / fast_html / bg_cutout は
-//! バッチ BF で接続済み。未配線の値は
-//! 「この機能は現在利用できません。」を返す。ギャンブル系も入口が
-//! poise Context 前提のパネルとは別形態のため据え置き（/game で利用可能）。
+//! バッチ BF で接続済み。ギャンブル系も gambling::open_from_panel
+//! 経由で接続済み。未配線の値は
+//! 「この機能は現在利用できません。」を返す。
 
 use std::time::Duration;
 
@@ -446,6 +446,27 @@ async fn send_sub_panel(
     .ok()
 }
 
+/// サブパネルを CV2＋ファイル付きで送る（パネル画像の同梱用）。
+async fn send_sub_panel_with_files(
+    http: &serenity::Context,
+    channel_id: serenity::ChannelId,
+    embed: &CreateEmbed,
+    components: &[CreateActionRow],
+    files: Vec<CreateAttachment>,
+) -> Option<Message> {
+    if files.is_empty() {
+        return send_sub_panel(http, channel_id, embed, components).await;
+    }
+    crate::shared::cv2::send_message_with_files(
+        &http.http,
+        channel_id,
+        &crate::shared::cv2::panel_data(embed, components),
+        files,
+    )
+    .await
+    .ok()
+}
+
 async fn dispatch(
     ctx: &Context<'_>,
     data: &Data,
@@ -457,6 +478,17 @@ async fn dispatch(
     let channel_id = interaction.channel_id;
     let guild_id = interaction.guild_id.map(|g| g.get()).unwrap_or(0);
 
+    // ---- BOT fixer のコマンド制限（Python 版 dispatch_general の guard） ----
+    let action_id = format!("general:{value}");
+    if !crate::features::support::guard::guard_component(http, data, interaction, &action_id).await
+    {
+        return Ok(());
+    }
+    // 利用履歴の記録（Python 版 _record_dispatch_history 相当）。
+    if interaction.guild_id.is_some() {
+        super::quick::record_action_usage(data, guild_id as i64, owner as i64, &action_id);
+    }
+
     // ---- ZetaModoki ----
     match value {
         "zetamodoki" => return zeta::open_start(ctx, data, interaction, owner).await,
@@ -467,22 +499,36 @@ async fn dispatch(
     }
     // ---- おみくじ ----
     if value == "omikuji" {
+        // Python 版 open_panel: クールダウン中は ephemeral で案内し、
+        // それ以外は結果画像を公開投稿する（言語設定は不問）。
+        if !omikuji::check_and_mark(data, guild_id, owner) {
+            respond_ephemeral(
+                http,
+                interaction,
+                "今日のおみくじは表示済みです（結果は一日同じです）。",
+            )
+            .await?;
+            return Ok(());
+        }
         let fortune = omikuji::draw_for(guild_id, owner, &omikuji::jst_today());
-        omikuji::check_and_mark(data, guild_id, owner);
         let name = interaction
             .member
             .as_ref()
             .and_then(|member| member.nick.clone())
             .unwrap_or_else(|| interaction.user.name.clone());
+        let mut response = CreateInteractionResponseMessage::new();
+        match omikuji::render_omikuji_image(&fortune) {
+            Some((bytes, filename)) => {
+                response = response
+                    .content(format!("{name} のおみくじ"))
+                    .add_file(CreateAttachment::bytes(bytes, filename));
+            }
+            None => {
+                response = response.embed(omikuji::fortune_embed(&fortune, &name));
+            }
+        }
         interaction
-            .create_response(
-                http,
-                CreateInteractionResponse::Message(
-                    CreateInteractionResponseMessage::new()
-                        .embed(omikuji::fortune_embed(&fortune, &name))
-                        .ephemeral(true),
-                ),
-            )
+            .create_response(http, CreateInteractionResponse::Message(response))
             .await?;
         return Ok(());
     }
@@ -532,16 +578,20 @@ async fn dispatch(
                     crate::features::game::party::respond_modal_ephemeral(http, &submit, &feedback)
                         .await;
             } else {
+                let mut response = CreateInteractionResponseMessage::new();
+                match super::story54::render_story54_png(&normalized) {
+                    Some(png) => {
+                        response = response.add_file(CreateAttachment::bytes(png, "story54.png"));
+                    }
+                    None => {
+                        response = response.content(format!(
+                            "```\n{}\n```",
+                            super::story54::render_grid(&normalized)
+                        ));
+                    }
+                }
                 let _ = submit
-                    .create_response(
-                        http,
-                        CreateInteractionResponse::Message(
-                            CreateInteractionResponseMessage::new().content(format!(
-                                "```\n{}\n```",
-                                super::story54::render_grid(&normalized)
-                            )),
-                        ),
-                    )
+                    .create_response(http, CreateInteractionResponse::Message(response))
                     .await;
             }
         }
@@ -644,6 +694,19 @@ async fn dispatch(
         drive_exp_ranking(ctx, data, message, Some(guild_id)).await?;
         return Ok(());
     }
+    if value == "activity_board" {
+        // サーバー活動ボード（Python 版 ActivityBoardView、公開表示）。
+        let embed = activity_board_embed(http, data, guild_id).await;
+        interaction
+            .create_response(
+                http,
+                CreateInteractionResponse::Message(
+                    CreateInteractionResponseMessage::new().embed(embed),
+                ),
+            )
+            .await?;
+        return Ok(());
+    }
     // ---- 日報トグルとランキング（バッチ BI、元: entry.py） ----
     if value == "daily_report" {
         let enabled = crate::features::support::runtime::toggle_daily_report(data, owner);
@@ -695,6 +758,14 @@ async fn dispatch(
     // ---- マネーパネル（カテゴリ指定） ----
     if let Some(category) = money_panel_category(value) {
         return money_panel::open_panel(ctx, data, interaction, category).await;
+    }
+    // ---- ギャンブル（Python 版 GamblingCog.show_* への委譲） ----
+    if matches!(value, "slot" | "double" | "blackjack" | "dice" | "bj_duel") {
+        defer(http, interaction).await?;
+        return crate::features::game::gambling::open_from_panel(
+            http, data, channel_id, owner, value,
+        )
+        .await;
     }
     // ---- 直接実行系 ----
     match value {
@@ -773,11 +844,15 @@ async fn dispatch(
         }
         "items" => {
             defer(http, interaction).await?;
-            if let Some(sub) = send_sub_panel(
+            let (embed, attachment) =
+                items::items_embed_with_image(&data.items, owner, now_secs());
+            let files: Vec<CreateAttachment> = attachment.into_iter().collect();
+            if let Some(sub) = send_sub_panel_with_files(
                 http,
                 channel_id,
-                &items::items_embed(&data.items, owner, now_secs()),
+                &embed,
                 &items::items_components(),
+                files,
             )
             .await
             {
@@ -795,11 +870,17 @@ async fn dispatch(
         }
         "workshop" => {
             defer(http, interaction).await?;
-            if let Some(sub) = send_sub_panel(
+            let (embed, png) = workshop::workshop_embed_with_image(data, owner, now_secs());
+            let files: Vec<CreateAttachment> = png
+                .map(|bytes| CreateAttachment::bytes(bytes, workshop::WORKSHOP_FILENAME))
+                .into_iter()
+                .collect();
+            if let Some(sub) = send_sub_panel_with_files(
                 http,
                 channel_id,
-                &workshop::workshop_embed(data, owner, now_secs()),
+                &embed,
                 &workshop::workshop_components(),
+                files,
             )
             .await
             {
@@ -814,11 +895,18 @@ async fn dispatch(
             defer(http, interaction).await?;
             let commission = value == "craft_commission";
             let owned = workshop::craftable_inventory(data, owner, now_secs());
-            if let Some(sub) = send_sub_panel(
+            let (embed, png) =
+                workshop::craft_embed_with_image(data, owner, now_secs(), commission);
+            let files: Vec<CreateAttachment> = png
+                .map(|bytes| CreateAttachment::bytes(bytes, workshop::CRAFT_FILENAME))
+                .into_iter()
+                .collect();
+            if let Some(sub) = send_sub_panel_with_files(
                 http,
                 channel_id,
-                &workshop::craft_embed(data, owner, now_secs(), commission),
+                &embed,
                 &workshop::craft_components(&owned),
+                files,
             )
             .await
             {
@@ -841,11 +929,14 @@ async fn dispatch(
         "lottery" => {
             super::lottery::settle_lottery(data);
             defer(http, interaction).await?;
-            if let Some(sub) = send_sub_panel(
+            let (embed, attachment) = super::lottery::lottery_message_parts(http, data, owner);
+            let files: Vec<CreateAttachment> = attachment.into_iter().collect();
+            if let Some(sub) = send_sub_panel_with_files(
                 http,
                 channel_id,
-                &super::lottery::lottery_embed(data, owner),
+                &embed,
                 &super::lottery::lottery_components(),
+                files,
             )
             .await
             {
@@ -1001,6 +1092,186 @@ async fn ranking_display_name(http: &serenity::Context, user_id: u64) -> String 
         return user.name;
     }
     crate::logic::general::user_names::fallback_name(&user_id.to_string())
+}
+
+/// 活動ボード用の表示名解決（Python 版 resolve_display_names）。
+/// ギルドメンバーの表示名→ユーザー名の順で引き、引けなければ空文字。
+async fn activity_display_name(http: &serenity::Context, guild_id: u64, user_id: u64) -> String {
+    let id = serenity::UserId::new(user_id);
+    if let Some(guild) = http.cache.guild(serenity::GuildId::new(guild_id)) {
+        if let Some(member) = guild.members.get(&id) {
+            return member.display_name().to_string();
+        }
+    }
+    if let Some(user) = http.cache.user(id) {
+        return user.name.clone();
+    }
+    if let Ok(user) = id.to_user(http).await {
+        return user.name;
+    }
+    String::new()
+}
+
+/// サーバー活動ボード（Python 版 exp_ui.ActivityBoardView）。
+/// 各軸の王者を「サーバー内の王者」「全体の王者」に並べる。
+/// 取れない軸は Python 版と同じく落とす。
+pub async fn activity_board_embed(
+    http: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+) -> CreateEmbed {
+    type Entry = (String, String, String);
+    let mut server: Vec<Entry> = Vec::new();
+    let mut global: Vec<Entry> = Vec::new();
+
+    // EXP総合（サーバー内／全体）。
+    let (server_rows, global_rows) = {
+        let store = data.exp.lock().unwrap();
+        (
+            exp::build_rows(&store, "general", Some(guild_id)),
+            exp::build_rows(&store, "general", None),
+        )
+    };
+    if let Some(top) = server_rows.first() {
+        let name = activity_display_name(http, guild_id, top.user_id).await;
+        server.push((
+            "EXP総合".to_string(),
+            name,
+            format!("general Lv.{}", top.general_level),
+        ));
+    }
+    if let Some(top) = global_rows.first() {
+        let name = activity_display_name(http, guild_id, top.user_id).await;
+        global.push((
+            "EXP総合".to_string(),
+            name,
+            format!("general Lv.{}", top.general_level),
+        ));
+    }
+
+    // 今月のゲーム王（サーバー内）。
+    {
+        let month = crate::features::game::current_month_key();
+        let top = {
+            let ranking = data.party_ranking.lock().unwrap();
+            ranking
+                .monthly_top_memory(guild_id as i64, &month, 1)
+                .first()
+                .copied()
+        };
+        if let Some((uid, wins)) = top {
+            let name = activity_display_name(http, guild_id, uid as u64).await;
+            server.push(("今月のゲーム王".to_string(), name, format!("{wins}勝")));
+        }
+    }
+
+    // fujo status・現在の高度（サーバー内）。
+    {
+        let member_ids: Option<std::collections::HashSet<u64>> = http
+            .cache
+            .guild(serenity::GuildId::new(guild_id))
+            .map(|guild| guild.members.keys().map(|id| id.get()).collect());
+        let top = {
+            let feature = data.seizon.lock().unwrap();
+            seizon::altitude_top(&feature, member_ids.as_ref(), now_secs() as f64)
+        };
+        if let Some((uid, altitude, band)) = top {
+            let name = activity_display_name(http, guild_id, uid).await;
+            server.push((
+                "fujo status・現在の高度".to_string(),
+                name,
+                format!("{} m（{}）", seizon::format_altitude(altitude), band),
+            ));
+        }
+    }
+
+    // コイン保有（全体）。
+    if let Some((uid, balance)) = data
+        .wallet
+        .all_balances()
+        .into_iter()
+        .max_by(|a, b| a.1.cmp(&b.1).then_with(|| b.0.cmp(&a.0)))
+    {
+        let name = activity_display_name(http, guild_id, uid).await;
+        global.push((
+            "コイン保有".to_string(),
+            name,
+            format!(
+                "{} AGO",
+                crate::logic::general::wallet::fmt_thousands(balance)
+            ),
+        ));
+    }
+
+    // 総合資産（全体）。
+    {
+        let balances: std::collections::BTreeMap<String, i64> = data
+            .wallet
+            .all_balances()
+            .into_iter()
+            .map(|(id, balance)| (id.to_string(), balance))
+            .collect();
+        let (tokens, rate) = {
+            let market = data.market.lock().unwrap();
+            (market.state.balances.clone(), market.rate())
+        };
+        let ranking =
+            crate::logic::general::wallet::compute_asset_ranking(&balances, &tokens, rate, 1);
+        if let Some(top) = ranking.first() {
+            let uid: u64 = top.user_id.parse().unwrap_or(0);
+            let name = activity_display_name(http, guild_id, uid).await;
+            global.push((
+                "総合資産".to_string(),
+                name,
+                format!(
+                    "{} AGO",
+                    crate::logic::general::wallet::fmt_thousands(top.total)
+                ),
+            ));
+        }
+    }
+
+    // トップクラン（全体）。
+    {
+        let feature = data.clan.lock().unwrap();
+        let clans = feature.state.list_clans();
+        if let Some(best) = clans.iter().max_by_key(|clan| clan.total_points) {
+            let detail = format!(
+                "Lv{}／{}人／累計貢献 {}",
+                crate::logic::game::clan::level_for(best.total_points),
+                best.members.len(),
+                crate::logic::general::wallet::fmt_thousands(best.total_points)
+            );
+            let name = if best.name.is_empty() {
+                "（無名）".to_string()
+            } else {
+                best.name.clone()
+            };
+            global.push(("トップクラン".to_string(), name, detail));
+        }
+    }
+
+    let section = |title: &str, entries: &[Entry]| -> String {
+        if entries.is_empty() {
+            return format!("**{title}**\nまだ記録がありません。");
+        }
+        let mut out = format!("**{title}**");
+        for (label, name, detail) in entries {
+            out.push_str(&format!("\n・{label}: **{name}**（{detail}）"));
+        }
+        out
+    };
+    CreateEmbed::new()
+        .title(format!(
+            "{} サーバー活動ボード",
+            crate::logic::support::emojis::AGOMUNI
+        ))
+        .description(format!(
+            "{}\n\n{}",
+            section("サーバー内の王者", &server),
+            section("全体の王者", &global)
+        ))
+        .color(0xF1C40F)
 }
 
 /// コイン盤面のアクセント色（Python 版 wallet/cog.py の COIN_ACCENT）。
