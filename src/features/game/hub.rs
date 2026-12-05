@@ -320,7 +320,7 @@ fn hub_components(genre: Option<&str>, page: usize) -> Vec<CreateActionRow> {
 
 /// 詳細画面のオプション保持（Python 版 GameDetailView の属性）。
 #[derive(Debug, Clone)]
-struct DetailOptions {
+pub struct DetailOptions {
     wordlist: String,
     ng_minutes: i64,
     ng_mode: String,
@@ -625,7 +625,10 @@ fn ranking_embed(data: &Data, guild_id: u64, game_id: &str) -> CreateEmbed {
 // ハブの進行
 // ---------------------------------------------------------------------------
 
-enum PanelState {
+/// ハブの表示状態。他パネルからの着地・復旧時に状態駆動で続行する
+/// ため Data 側にも保持できるよう公開する（バッチ BT）。
+#[derive(Clone)]
+pub enum PanelState {
     Hub {
         genre: Option<&'static str>,
         page: usize,
@@ -642,6 +645,116 @@ enum HubFlow {
     Started,
 }
 
+/// パネル状態の描画（着地・開き直し用）。
+fn render_state(data: &Data, state: &PanelState) -> (CreateEmbed, Vec<CreateActionRow>) {
+    match state {
+        PanelState::Hub { genre, page } => (hub_embed(*genre), hub_components(*genre, *page)),
+        PanelState::Detail { game_id, options } => {
+            let embed = guide(game_id)
+                .map(detail_embed)
+                .unwrap_or_else(|| hub_embed(None));
+            let components = {
+                let ranking = data.party_ranking.lock().unwrap();
+                detail_components(game_id, options, &ranking)
+            };
+            (embed, components)
+        }
+    }
+}
+
+/// 他パネル・復旧経路からゲームハブを ephemeral で開き直す
+/// （バッチ BT）。状態を台帳へ登録し、以降は状態駆動で受ける。
+pub async fn open_hub_ephemeral_state(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    _owner: u64,
+) -> bool {
+    let state = PanelState::Hub {
+        genre: None,
+        page: 0,
+    };
+    let (embed, rows) = render_state(data, &state);
+    let Some(message) =
+        crate::features::panel_v2::respond_game_panel_ephemeral(http, interaction, &embed, &rows)
+            .await
+    else {
+        return false;
+    };
+    data.game_panels
+        .lock()
+        .unwrap()
+        .insert(message.id.get(), state);
+    true
+}
+
+/// ジャンルワープの着地（現在のメッセージをゲームハブへ差し替え）。
+pub async fn land_hub_on_message(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    _owner: u64,
+) {
+    let state = PanelState::Hub {
+        genre: None,
+        page: 0,
+    };
+    let (embed, rows) = render_state(data, &state);
+    if crate::shared::cv2::respond_update(
+        &http.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&embed, &rows),
+    )
+    .await
+    .is_ok()
+    {
+        data.game_panels
+            .lock()
+            .unwrap()
+            .insert(interaction.message.id.get(), state);
+    }
+}
+
+/// 状態駆動のフォールバック処理（panel_recovery 経由、バッチ BT）。
+/// 航行は handle_hub_interaction を poise なしで再利用し、ゲーム
+/// 開始だけは /game 起点に限る（recruit 内で案内する）。
+pub async fn handle_component(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+) -> bool {
+    let message_id = interaction.message.id.get();
+    if data.live_panels.lock().unwrap().contains(&message_id) {
+        return true;
+    }
+    let state = data.game_panels.lock().unwrap().get(&message_id).cloned();
+    let Some(mut state) = state else {
+        return false;
+    };
+    let guild_id = interaction.guild_id.map(|g| g.get()).unwrap_or(0);
+    match handle_hub_interaction(
+        None,
+        http,
+        data,
+        guild_id,
+        &mut state,
+        &interaction.message,
+        interaction,
+    )
+    .await
+    {
+        Ok(HubFlow::Continue) => {
+            data.game_panels.lock().unwrap().insert(message_id, state);
+            true
+        }
+        Ok(HubFlow::Started) => {
+            data.game_panels.lock().unwrap().remove(&message_id);
+            true
+        }
+        Err(_) => true,
+    }
+}
+
 async fn run_hub(ctx: Context<'_>) -> Result<(), Error> {
     let owner_id = ctx.author().id;
     let shard = ctx.serenity_context().shard.clone();
@@ -649,6 +762,9 @@ async fn run_hub(ctx: Context<'_>) -> Result<(), Error> {
         genre: None,
         page: 0,
     };
+    let data = ctx.data();
+    let http = ctx.serenity_context();
+    let guild_id = ctx.guild_id().map(|g| g.get()).unwrap_or(0);
     let message = crate::features::panel_v2::send_panel_initial(
         ctx,
         hub_embed(None),
@@ -656,6 +772,11 @@ async fn run_hub(ctx: Context<'_>) -> Result<(), Error> {
         false,
     )
     .await?;
+    data.live_panels.lock().unwrap().insert(message.id.get());
+    data.game_panels
+        .lock()
+        .unwrap()
+        .insert(message.id.get(), state.clone());
     let mut stream = Box::pin(
         message
             .await_component_interactions(&shard)
@@ -665,14 +786,31 @@ async fn run_hub(ctx: Context<'_>) -> Result<(), Error> {
     );
     let mut timed_out = true;
     while let Some(interaction) = stream.next().await {
-        match handle_hub_interaction(ctx, &mut state, &message, &interaction).await? {
-            HubFlow::Continue => {}
+        match handle_hub_interaction(
+            Some(ctx),
+            http,
+            data,
+            guild_id,
+            &mut state,
+            &message,
+            &interaction,
+        )
+        .await?
+        {
+            HubFlow::Continue => {
+                data.game_panels
+                    .lock()
+                    .unwrap()
+                    .insert(message.id.get(), state.clone());
+            }
             HubFlow::Started => {
                 timed_out = false;
                 break;
             }
         }
     }
+    data.live_panels.lock().unwrap().remove(&message.id.get());
+    data.game_panels.lock().unwrap().remove(&message.id.get());
     if timed_out {
         // Python 版 delete_message_on_timeout 相当。
         let _ = message.delete(ctx.serenity_context()).await;
@@ -718,13 +856,14 @@ fn select_value(interaction: &ComponentInteraction) -> Option<String> {
 }
 
 async fn handle_hub_interaction(
-    ctx: Context<'_>,
+    poise: Option<Context<'_>>,
+    http: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
     state: &mut PanelState,
     hub_message: &Message,
     interaction: &ComponentInteraction,
 ) -> Result<HubFlow, Error> {
-    let http = ctx.serenity_context();
-    let guild_id = ctx.guild_id().map(|g| g.get()).unwrap_or(0);
     match interaction.data.custom_id.as_str() {
         "panel:game:genre" => {
             let Some(value) = select_value(interaction) else {
@@ -757,7 +896,7 @@ async fn handle_hub_interaction(
                 options: DetailOptions::default(),
             };
             let components = {
-                let ranking = ctx.data().party_ranking.lock().unwrap();
+                let ranking = data.party_ranking.lock().unwrap();
                 detail_components(&game_id, &DetailOptions::default(), &ranking)
             };
             update_panel(http, interaction, detail_embed(g), components).await?;
@@ -782,7 +921,7 @@ async fn handle_hub_interaction(
         }
         "panel:game:monthly" => {
             let embed = {
-                let ranking = ctx.data().party_ranking.lock().unwrap();
+                let ranking = data.party_ranking.lock().unwrap();
                 monthly_embed(&ranking, guild_id)
             };
             send_new_embed(http, interaction, embed).await?;
@@ -796,7 +935,7 @@ async fn handle_hub_interaction(
         }
         "panel:game:ranking" => {
             if let PanelState::Detail { game_id, .. } = state {
-                let embed = ranking_embed(ctx.data(), guild_id, game_id);
+                let embed = ranking_embed(data, guild_id, game_id);
                 send_new_embed(http, interaction, embed).await?;
             }
         }
@@ -824,8 +963,7 @@ async fn handle_hub_interaction(
                         .global_name
                         .clone()
                         .unwrap_or_else(|| interaction.user.name.clone());
-                    let embed =
-                        super::jinrou::rating_embed(ctx.data(), interaction.user.id.get(), &name);
+                    let embed = super::jinrou::rating_embed(data, interaction.user.id.get(), &name);
                     send_new_embed(http, interaction, embed).await?;
                 } else {
                     respond_ephemeral(
@@ -852,7 +990,7 @@ async fn handle_hub_interaction(
                             || p.contains(serenity::Permissions::MANAGE_GUILD)
                     });
                 match super::jinrou::force_end(
-                    ctx.data(),
+                    data,
                     interaction.channel_id.get(),
                     interaction.user.id.get(),
                     has_admin,
@@ -907,7 +1045,9 @@ async fn handle_hub_interaction(
         "panel:game:recruit" => {
             if let PanelState::Detail { game_id, options } = state {
                 return recruit(
-                    ctx,
+                    poise,
+                    http,
+                    data,
                     hub_message,
                     interaction,
                     game_id.clone(),
@@ -950,20 +1090,30 @@ async fn handle_hub_interaction(
 
 /// 「募集する」の処理（Python 版 start_game の配線分）。
 async fn recruit(
-    ctx: Context<'_>,
+    poise: Option<Context<'_>>,
+    http: &serenity::Context,
+    data: &Data,
     hub_message: &Message,
     interaction: &ComponentInteraction,
     game_id: String,
     options: DetailOptions,
 ) -> Result<HubFlow, Error> {
-    let http = ctx.serenity_context();
     // 数字当てはモーダルがボタンの応答になるため、ハブを閉じずに開く。
     if game_id == "guess" {
-        super::guess::start_from_hub(http, interaction, ctx.data()).await?;
+        super::guess::start_from_hub(http, interaction, data).await?;
         return Ok(HubFlow::Continue);
     }
     // 人狼は設定パネルがボタンの ephemeral 応答になるため、ハブを閉じずに開く。
     if game_id == "jinrou" {
+        let Some(ctx) = poise else {
+            respond_ephemeral(
+                http,
+                interaction,
+                "ゲームの開始は /game パネルから行ってください。",
+            )
+            .await?;
+            return Ok(HubFlow::Continue);
+        };
         return match super::jinrou::start_from_hub(
             ctx,
             hub_message,
@@ -978,18 +1128,17 @@ async fn recruit(
     }
     // BOT fixer のコマンド制限と利用履歴（Python 版 start_game の入口）。
     let action_id = format!("game:game:{game_id}");
-    if !crate::features::support::guard::guard_component(http, ctx.data(), interaction, &action_id)
-        .await
+    if !crate::features::support::guard::guard_component(http, data, interaction, &action_id).await
     {
         return Ok(HubFlow::Continue);
     }
     {
-        let mut usage = ctx.data().support_ops.usage.lock().unwrap();
+        let mut usage = data.support_ops.usage.lock().unwrap();
         usage.record_action(&action_id, crate::features::support::ops_state::now_unix());
     }
     if let Some(guild_id) = interaction.guild_id {
         crate::features::general::quick::record_action_usage(
-            ctx.data(),
+            data,
             guild_id.get() as i64,
             interaction.user.id.get() as i64,
             &action_id,
@@ -1001,13 +1150,27 @@ async fn recruit(
         return Ok(HubFlow::Continue);
     }
     if is_preview_game(&game_id) {
-        let _ = ctx
-            .send(
-                poise::CreateReply::default()
-                    .content(format!("⚠ **{PREVIEW_LABEL}**\n{PREVIEW_NOTICE}"))
-                    .ephemeral(true),
-            )
-            .await;
+        match poise {
+            Some(ctx) => {
+                let _ = ctx
+                    .send(
+                        poise::CreateReply::default()
+                            .content(format!("⚠ **{PREVIEW_LABEL}**\n{PREVIEW_NOTICE}"))
+                            .ephemeral(true),
+                    )
+                    .await;
+            }
+            None => {
+                let _ = hub_message
+                    .channel_id
+                    .send_message(
+                        http,
+                        serenity::CreateMessage::new()
+                            .content(format!("⚠ **{PREVIEW_LABEL}**\n{PREVIEW_NOTICE}")),
+                    )
+                    .await;
+            }
+        }
     }
     interaction
         .create_response(http, CreateInteractionResponse::Acknowledge)
@@ -1024,8 +1187,21 @@ async fn recruit(
         &crate::shared::cv2::panel_edit_data(&close_embed, &[]),
     )
     .await;
-    dispatch_start(ctx, &game_id, &options).await?;
-    Ok(HubFlow::Started)
+    match poise {
+        Some(ctx) => {
+            dispatch_start(ctx, &game_id, &options).await?;
+            Ok(HubFlow::Started)
+        }
+        None => {
+            respond_ephemeral(
+                http,
+                interaction,
+                "ゲームの開始は /game パネルから行ってください。",
+            )
+            .await?;
+            Ok(HubFlow::Continue)
+        }
+    }
 }
 
 /// ハブから開始できる（配線済みの）ゲームか。
@@ -1070,7 +1246,7 @@ fn is_wired(game_id: &str) -> bool {
 }
 
 /// ゲーム開始の振り分け（Python 版 start_game の引数渡し）。
-async fn dispatch_start(
+pub async fn dispatch_start(
     ctx: Context<'_>,
     game_id: &str,
     options: &DetailOptions,

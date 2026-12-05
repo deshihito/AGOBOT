@@ -25,8 +25,9 @@ use super::{
     money_panel, omikuji, optout, pay, role_shop, seizon, server_ranking, shortcuts, translation,
     weather, workshop,
 };
+use crate::features::action_source::ActionSource;
 use crate::features::game::lobby::respond_ephemeral;
-use crate::features::game::party::{modal_field, prompt_modal};
+use crate::features::game::party::modal_field;
 use crate::features::game::{clan, gacha, hub, prison_block, rta, zeta};
 use crate::features::{Context, Data, Error};
 use crate::logic::general::common::{genre_label, is_money_prison_blocked, money_panel_category};
@@ -52,7 +53,7 @@ fn rta_preset(value: &str) -> Option<(bool, rta::BoardScope)> {
     }
 }
 
-fn panel_embed(state: &GeneralPanelState) -> CreateEmbed {
+pub fn panel_embed(state: &GeneralPanelState) -> CreateEmbed {
     let description = match &state.genre {
         Some(genre) => {
             let (label, _) = genre_label(genre).unwrap_or(("", ""));
@@ -66,19 +67,61 @@ fn panel_embed(state: &GeneralPanelState) -> CreateEmbed {
         .color(0xFFFFFF)
 }
 
-fn panel_components(state: &GeneralPanelState) -> Vec<CreateActionRow> {
-    let genre_options: Vec<CreateSelectMenuOption> = general_panel_genres(false)
+/// ワープボタンのラベル（Python 版 panel_warps の対象ジャンル名解決）。
+pub fn warp_button_label(warp: &crate::logic::panel_warps::PanelWarp) -> String {
+    match warp.to_root {
+        "general" => match warp.to_genre {
+            Some(genre) => genre_label(genre).map(|(label, _)| label).unwrap_or(genre),
+            None => "一般機能",
+        }
+        .to_string(),
+        "support" => match warp.to_genre {
+            Some(genre) => crate::logic::support::common::SUPPORT_GENRES
+                .iter()
+                .find(|(id, _, _)| *id == genre)
+                .map(|(_, label, _)| *label)
+                .unwrap_or(genre),
+            None => "サポート",
+        }
+        .to_string(),
+        "game" => "ゲーム".to_string(),
+        "vc" => "VC".to_string(),
+        _ => warp.to_root.to_string(),
+    }
+}
+
+/// ジャンルワープのボタン行（Python 版 PanelLayoutView の
+/// genre スコープワープ。対象が無ければ None）。
+fn warp_row(state: &GeneralPanelState) -> Option<CreateActionRow> {
+    let warps =
+        crate::logic::panel_warps::warps_from_scope("general", state.genre.as_deref(), "genre");
+    if warps.is_empty() {
+        return None;
+    }
+    let buttons: Vec<CreateButton> = warps
+        .iter()
+        .map(|warp| {
+            CreateButton::new(crate::logic::panel_warps::warp_custom_id("general", warp))
+                .label(format!("↗ {}", warp_button_label(warp)))
+                .style(ButtonStyle::Secondary)
+        })
+        .collect();
+    Some(CreateActionRow::Buttons(buttons))
+}
+
+pub fn panel_components(state: &GeneralPanelState) -> Vec<CreateActionRow> {
+    let genre_options: Vec<CreateSelectMenuOption> = general_panel_genres(state.shortcut_mode)
         .iter()
         .map(|genre| {
             let (label, _) = genre_label(genre).unwrap_or(("", ""));
             CreateSelectMenuOption::new(label, *genre)
-                .description(genre_option_description(genre, false))
+                .description(genre_option_description(genre, state.shortcut_mode))
                 .default_selection(state.genre.as_deref() == Some(*genre))
         })
         .collect();
     let mut rows = vec![CreateActionRow::SelectMenu(
         CreateSelectMenu::new(
-            "general:genre",
+            "panel:general:genre",
             CreateSelectMenuKind::String {
                 options: genre_options,
             },
@@ -86,7 +129,7 @@ fn panel_components(state: &GeneralPanelState) -> Vec<CreateActionRow> {
         .placeholder("ジャンルを選択してください"),
     )];
     let pages = match &state.genre {
-        Some(genre) => general_action_pages(genre, false),
+        Some(genre) => general_action_pages(genre, state.shortcut_mode),
         None => vec![Vec::new()],
     };
     let page = state.clamped_page();
@@ -104,7 +147,7 @@ fn panel_components(state: &GeneralPanelState) -> Vec<CreateActionRow> {
     };
     rows.push(CreateActionRow::SelectMenu(
         CreateSelectMenu::new(
-            "general:action",
+            "panel:general:action",
             CreateSelectMenuKind::String {
                 options: action_options,
             },
@@ -112,16 +155,37 @@ fn panel_components(state: &GeneralPanelState) -> Vec<CreateActionRow> {
         .placeholder("機能を選択してください")
         .disabled(actions.is_empty()),
     ));
+    // ページ送り（Python 版は「◀ 前へ」「次へ ▶」）。
     rows.push(CreateActionRow::Buttons(vec![
-        CreateButton::new("general:prev")
-            .label("前へ")
+        CreateButton::new("panel:general:action_prev")
+            .label("◀ 前へ")
             .style(ButtonStyle::Secondary)
             .disabled(page == 0),
-        CreateButton::new("general:next")
-            .label("次へ")
+        CreateButton::new("panel:general:action_next")
+            .label("次へ ▶")
             .style(ButtonStyle::Secondary)
             .disabled(page + 1 >= pages.len()),
     ]));
+    if let Some(row) = warp_row(state) {
+        rows.push(row);
+    }
+    // ショートカット登録/決定（Python 版 PanelActionView の row=4）。
+    if state.shortcut_mode {
+        rows.push(CreateActionRow::Buttons(vec![
+            CreateButton::new("panel:general:register")
+                .label("⭐ ショートカットに登録")
+                .style(ButtonStyle::Secondary),
+            CreateButton::new("panel:general:commit")
+                .label("決定")
+                .style(ButtonStyle::Success),
+        ]));
+    } else {
+        rows.push(CreateActionRow::Buttons(vec![CreateButton::new(
+            "panel:general:register",
+        )
+        .label("⭐ ショートカットに登録")
+        .style(ButtonStyle::Secondary)]));
+    }
     rows
 }
 
@@ -133,9 +197,8 @@ pub async fn general(
 ) -> Result<(), Error> {
     let data = ctx.data();
     let http = ctx.serenity_context();
-    let shard = http.shard.clone();
     let owner = ctx.author().id.get();
-    let mut state = GeneralPanelState::new(genre.as_deref(), None, None, false);
+    let state = GeneralPanelState::new(genre.as_deref(), None, None, false);
     let message = crate::features::panel_v2::send_panel_initial(
         ctx,
         panel_embed(&state),
@@ -143,15 +206,43 @@ pub async fn general(
         true,
     )
     .await?;
+    drive_panel(http, data, message, owner, state).await
+}
+
+/// パネルの操作ループ。状態は Data の台帳と同期し、ワープで別パネルに
+/// 差し替わった場合は台帳側の状態に乗り換える（バッチ BT）。
+pub async fn drive_panel(
+    http: &serenity::Context,
+    data: &Data,
+    message: Message,
+    owner: u64,
+    initial: GeneralPanelState,
+) -> Result<(), Error> {
+    let shard = http.shard.clone();
+    let mut initial = initial;
+    initial.owner_id = owner;
+    save_panel_state(data, message.id.get(), initial);
+    data.live_panels.lock().unwrap().insert(message.id.get());
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
+            data.live_panels.lock().unwrap().remove(&message.id.get());
             disable_components(http, &message).await;
             return Ok(());
         };
-        match interaction.data.custom_id.as_str() {
-            "general:genre" => {
+        // 台帳の最新状態で処理する（ワープ着地で差し替わっている場合）。
+        let mut state = load_panel_state(data, message.id.get())
+            .unwrap_or_else(|| GeneralPanelState::new(None, None, None, false));
+        state.owner_id = owner;
+        let custom_id = interaction.data.custom_id.clone();
+        if custom_id.starts_with("panel:general:warp_") {
+            data.live_panels.lock().unwrap().remove(&message.id.get());
+            handle_warp(http, data, &interaction, &custom_id).await;
+            return Ok(());
+        }
+        match custom_id.as_str() {
+            "panel:general:genre" => {
                 if let serenity::ComponentInteractionDataKind::StringSelect { values } =
                     &interaction.data.kind
                 {
@@ -160,6 +251,7 @@ pub async fn general(
                         state.action_page = 0;
                     }
                 }
+                save_panel_state(data, message.id.get(), state.clone());
                 crate::shared::cv2::respond_update(
                     &http.http,
                     &interaction,
@@ -170,13 +262,14 @@ pub async fn general(
                 )
                 .await?;
             }
-            "general:prev" | "general:next" => {
-                if interaction.data.custom_id == "general:prev" {
+            "panel:general:action_prev" | "panel:general:action_next" => {
+                if custom_id == "panel:general:action_prev" {
                     state.action_page = state.action_page.saturating_sub(1);
                 } else {
                     state.action_page += 1;
                 }
                 state.action_page = state.clamped_page();
+                save_panel_state(data, message.id.get(), state.clone());
                 crate::shared::cv2::respond_update(
                     &http.http,
                     &interaction,
@@ -187,7 +280,7 @@ pub async fn general(
                 )
                 .await?;
             }
-            "general:action" => {
+            "panel:general:action" => {
                 let value = match &interaction.data.kind {
                     serenity::ComponentInteractionDataKind::StringSelect { values } => {
                         values.first().cloned()
@@ -196,58 +289,210 @@ pub async fn general(
                 };
                 if let Some(value) = value {
                     if value != "none" {
-                        dispatch(&ctx, data, &interaction, &value).await?;
+                        state.action = Some(value.clone());
+                        save_panel_state(data, message.id.get(), state.clone());
+                        let source =
+                            crate::features::action_source::ActionSource::Component(&interaction);
+                        dispatch(http, data, &source, &value).await?;
                     }
                 }
+            }
+            "panel:general:register" => {
+                shortcuts::begin_shortcut_registration(
+                    http,
+                    data,
+                    &interaction,
+                    "general",
+                    state.action.clone(),
+                    state.shortcut_mode,
+                )
+                .await;
+            }
+            "panel:general:commit"
+                if super::quick::handle_panel_commit(http, data, &interaction, &state).await =>
+            {
+                data.live_panels.lock().unwrap().remove(&message.id.get());
+                data.general_panels
+                    .lock()
+                    .unwrap()
+                    .remove(&message.id.get());
+                disable_components(http, &message).await;
+                return Ok(());
             }
             _ => {}
         }
     }
 }
 
-/// Embed パネルをインタラクション応答として出し、メッセージを返す。
-async fn respond_panel(
-    http: &serenity::Context,
-    interaction: &ComponentInteraction,
-    embed: CreateEmbed,
-    components: Vec<CreateActionRow>,
-    ephemeral: bool,
-) -> Option<Message> {
-    crate::shared::cv2::respond_message(
-        &http.http,
-        interaction,
-        &crate::shared::cv2::panel_data(&embed, &components),
-        ephemeral,
-    )
-    .await
-    .ok()?;
-    interaction.get_response(http).await.ok()
+/// パネル状態を台帳へ保存する。
+pub fn save_panel_state(data: &Data, message_id: u64, state: GeneralPanelState) {
+    data.general_panels
+        .lock()
+        .unwrap()
+        .insert(message_id, state);
 }
 
-/// パネル開設前の Defer（Python 版の ACK 先行に相当）。
-async fn defer(http: &serenity::Context, interaction: &ComponentInteraction) -> Result<(), Error> {
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
-        )
-        .await?;
-    Ok(())
+/// パネル状態を台帳から読む。
+pub fn load_panel_state(data: &Data, message_id: u64) -> Option<GeneralPanelState> {
+    data.general_panels
+        .lock()
+        .unwrap()
+        .get(&message_id)
+        .cloned()
+}
+
+/// ジャンルワープの着地（現在のメッセージを対象パネルへ差し替え、
+/// 対象側の状態を台帳へ登録する。Python 版 build_warp_panel 相当）。
+pub async fn handle_warp(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    custom_id: &str,
+) {
+    let Some((to_root, to_genre)) = crate::logic::panel_warps::parse_warp_target(custom_id) else {
+        return;
+    };
+    crate::features::panel_open::land_warp(http, data, interaction, to_root, to_genre).await;
+}
+
+/// 他パネル・復旧経路から /general パネルを ephemeral で開き直し、
+/// 状態駆動で操作を続けられるようにする（バッチ BT）。
+pub async fn open_panel_ephemeral_state(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    genre: Option<&str>,
+    owner: u64,
+) -> bool {
+    let mut state = GeneralPanelState::new(genre, None, None, false);
+    state.owner_id = owner;
+    let Some(message) = crate::features::panel_v2::respond_panel_ephemeral(
+        http,
+        interaction,
+        &panel_embed(&state),
+        &panel_components(&state),
+    )
+    .await
+    else {
+        return false;
+    };
+    save_panel_state(data, message.id.get(), state);
+    true
+}
+
+/// 状態駆動のフォールバック処理（panel_recovery 経由、バッチ BT）。
+/// 生存コレクタがある間はグローバル側では処理しない。
+pub async fn handle_component(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+) -> bool {
+    let message_id = interaction.message.id.get();
+    if data.live_panels.lock().unwrap().contains(&message_id) {
+        return true;
+    }
+    let Some(mut state) = load_panel_state(data, message_id) else {
+        return false;
+    };
+    if interaction.user.id.get() != state.owner_id {
+        let _ = respond_ephemeral(http, interaction, "これは他の人のパネルです。").await;
+        return true;
+    }
+    let custom_id = interaction.data.custom_id.clone();
+    if custom_id.starts_with("panel:general:warp_") {
+        handle_warp(http, data, interaction, &custom_id).await;
+        return true;
+    }
+    match custom_id.as_str() {
+        "panel:general:genre" => {
+            if let serenity::ComponentInteractionDataKind::StringSelect { values } =
+                &interaction.data.kind
+            {
+                if let Some(value) = values.first() {
+                    state.genre = Some(value.clone());
+                    state.action_page = 0;
+                }
+            }
+            save_panel_state(data, message_id, state.clone());
+            let _ = crate::shared::cv2::respond_update(
+                &http.http,
+                interaction,
+                &crate::shared::cv2::panel_edit_data(
+                    &panel_embed(&state),
+                    &panel_components(&state),
+                ),
+            )
+            .await;
+        }
+        "panel:general:action_prev" | "panel:general:action_next" => {
+            if custom_id == "panel:general:action_prev" {
+                state.action_page = state.action_page.saturating_sub(1);
+            } else {
+                state.action_page += 1;
+            }
+            state.action_page = state.clamped_page();
+            save_panel_state(data, message_id, state.clone());
+            let _ = crate::shared::cv2::respond_update(
+                &http.http,
+                interaction,
+                &crate::shared::cv2::panel_edit_data(
+                    &panel_embed(&state),
+                    &panel_components(&state),
+                ),
+            )
+            .await;
+        }
+        "panel:general:action" => {
+            let value = match &interaction.data.kind {
+                serenity::ComponentInteractionDataKind::StringSelect { values } => {
+                    values.first().cloned()
+                }
+                _ => None,
+            };
+            if let Some(value) = value {
+                if value != "none" {
+                    state.action = Some(value.clone());
+                    save_panel_state(data, message_id, state.clone());
+                    let source =
+                        crate::features::action_source::ActionSource::Component(interaction);
+                    let _ = dispatch(http, data, &source, &value).await;
+                }
+            }
+        }
+        "panel:general:register" => {
+            shortcuts::begin_shortcut_registration(
+                http,
+                data,
+                interaction,
+                "general",
+                state.action.clone(),
+                state.shortcut_mode,
+            )
+            .await;
+        }
+        "panel:general:commit" => {
+            if super::quick::handle_panel_commit(http, data, interaction, &state).await {
+                data.general_panels.lock().unwrap().remove(&message_id);
+                disable_components(http, &interaction.message).await;
+            }
+        }
+        _ => return false,
+    }
+    true
 }
 
 /// dispatch_general（Python 版 entry.py の分岐順）。
 /// EXP ステータスパネルの操作ループ（Python 版 ExpStatusView）。
 /// 「公開で出す」で同じ内容を公開メッセージとして出し直す。
 async fn drive_exp_status(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     guild_id: u64,
     owner: u64,
     author_name: String,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             super::econ::wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -263,7 +508,7 @@ async fn drive_exp_status(
             if let Some(png) = png {
                 public = public.add_file(CreateAttachment::bytes(png, exp::CARD_FILENAME));
             }
-            match ctx.channel_id().send_message(http, public).await {
+            match message.channel_id.send_message(http, public).await {
                 Ok(_) => {
                     super::econ::followup_text_ephemeral(
                         http,
@@ -288,13 +533,12 @@ async fn drive_exp_status(
 /// EXP ランキングパネルの操作ループ（Python 版 ExpRankingView）。
 /// 軸・範囲・ページ・自分の順位の操作を CV2 のまま受け付ける。
 async fn drive_exp_ranking(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     guild_id: Option<u64>,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let mut axis = "general".to_string();
     let mut scope_guild = true;
     let mut page = 0usize;
@@ -467,34 +711,32 @@ async fn send_sub_panel_with_files(
     .ok()
 }
 
-async fn dispatch(
-    ctx: &Context<'_>,
+pub async fn dispatch(
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &ActionSource<'_>,
     value: &str,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let owner = interaction.user.id.get();
-    let channel_id = interaction.channel_id;
-    let guild_id = interaction.guild_id.map(|g| g.get()).unwrap_or(0);
+    let owner = source.user_id();
+    let channel_id = source.channel_id();
+    let guild_id = source.guild_id().map(|g| g.get()).unwrap_or(0);
 
     // ---- BOT fixer のコマンド制限（Python 版 dispatch_general の guard） ----
     let action_id = format!("general:{value}");
-    if !crate::features::support::guard::guard_component(http, data, interaction, &action_id).await
-    {
+    if !crate::features::support::guard::guard_source(http, data, source, &action_id).await {
         return Ok(());
     }
     // 利用履歴の記録（Python 版 _record_dispatch_history 相当）。
-    if interaction.guild_id.is_some() {
+    if source.guild_id().is_some() {
         super::quick::record_action_usage(data, guild_id as i64, owner as i64, &action_id);
     }
 
     // ---- ZetaModoki ----
     match value {
-        "zetamodoki" => return zeta::open_start(ctx, data, interaction, owner).await,
-        "zeta_register" => return zeta::open_register(ctx, data, interaction, owner).await,
-        "zeta_manage" => return zeta::open_manage(ctx, data, interaction, owner).await,
-        "zeta_reset" => return zeta::do_reset(http, data, interaction).await,
+        "zetamodoki" => return zeta::open_start(http, data, source, owner).await,
+        "zeta_register" => return zeta::open_register(http, data, source, owner).await,
+        "zeta_manage" => return zeta::open_manage(http, data, source, owner).await,
+        "zeta_reset" => return zeta::do_reset(http, data, source).await,
         _ => {}
     }
     // ---- おみくじ ----
@@ -502,53 +744,53 @@ async fn dispatch(
         // Python 版 open_panel: クールダウン中は ephemeral で案内し、
         // それ以外は結果画像を公開投稿する（言語設定は不問）。
         if !omikuji::check_and_mark(data, guild_id, owner) {
-            respond_ephemeral(
-                http,
-                interaction,
-                "今日のおみくじは表示済みです（結果は一日同じです）。",
-            )
-            .await?;
+            source
+                .respond_ephemeral(http, "今日のおみくじは表示済みです（結果は一日同じです）。")
+                .await?;
             return Ok(());
         }
         let fortune = omikuji::draw_for(guild_id, owner, &omikuji::jst_today());
-        let name = interaction
-            .member
-            .as_ref()
-            .and_then(|member| member.nick.clone())
-            .unwrap_or_else(|| interaction.user.name.clone());
-        let mut response = CreateInteractionResponseMessage::new();
-        match omikuji::render_omikuji_image(&fortune) {
-            Some((bytes, filename)) => {
-                response = response
-                    .content(format!("{name} のおみくじ"))
-                    .add_file(CreateAttachment::bytes(bytes, filename));
-            }
-            None => {
-                response = response.embed(omikuji::fortune_embed(&fortune, &name));
-            }
-        }
-        interaction
-            .create_response(http, CreateInteractionResponse::Message(response))
-            .await?;
+        let name = source.display_name();
+        let (content, embed, files) = match omikuji::render_omikuji_image(&fortune) {
+            Some((bytes, filename)) => (
+                Some(format!("{name} のおみくじ")),
+                None,
+                vec![CreateAttachment::bytes(bytes, filename)],
+            ),
+            None => (
+                None,
+                Some(omikuji::fortune_embed(&fortune, &name)),
+                Vec::new(),
+            ),
+        };
+        source
+            .respond_with(http, content, embed, Vec::new(), files, false)
+            .await;
         return Ok(());
     }
     // ---- MIQ ----
     if value == "miq_settings" {
         let (embed, rows) = miq::settings_panel_for(data, owner);
-        if let Some(message) = respond_panel(http, interaction, embed, rows, true).await {
+        if let Some(message) = source
+            .respond_cv2(http, &crate::shared::cv2::panel_data(&embed, &rows), true)
+            .await
+        {
             miq::register_panel(data, message.id.get(), owner, miq::PanelKind::Settings);
         }
         return Ok(());
     }
     if value == "miq_refuse" {
         let (embed, rows) = miq::refuse_panel_for(data, owner);
-        if let Some(message) = respond_panel(http, interaction, embed, rows, false).await {
+        if let Some(message) = source
+            .respond_cv2(http, &crate::shared::cv2::panel_data(&embed, &rows), false)
+            .await
+        {
             miq::register_panel(data, message.id.get(), owner, miq::PanelKind::Refuse);
         }
         return Ok(());
     }
     if value == "miq_create" {
-        return miq::open_create_modal(http, data, interaction).await;
+        return miq::open_create_modal(http, data, source).await;
     }
     // ---- 54字の物語（モーダル） ----
     if value == "story54" {
@@ -559,17 +801,9 @@ async fn dispatch(
                     .required(true),
             ),
         ]);
-        let shard = http.shard.clone();
-        if let Some(submit) = prompt_modal(
-            http,
-            &shard,
-            interaction,
-            modal,
-            "general:story54",
-            owner,
-            300,
-        )
-        .await
+        if let Some(submit) = source
+            .prompt_modal(http, modal, "general:story54", 300)
+            .await
         {
             let text = modal_field(&submit, "text");
             let normalized = normalize_text(&text);
@@ -606,17 +840,9 @@ async fn dispatch(
                     .required(true),
             ),
         ]);
-        let shard = http.shard.clone();
-        if let Some(submit) = prompt_modal(
-            http,
-            &shard,
-            interaction,
-            modal,
-            "general:ai_chat",
-            owner,
-            300,
-        )
-        .await
+        if let Some(submit) = source
+            .prompt_modal(http, modal, "general:ai_chat", 300)
+            .await
         {
             let prompt = modal_field(&submit, "prompt");
             let _ = submit
@@ -652,95 +878,88 @@ async fn dispatch(
     // Python 版 entry.py どおり: 先に ACK し、カード/ボード画像つきの
     // パネルを Components V2 の followup で出す（公開メッセージ）。
     if value == "exp_status" {
-        defer(http, interaction).await?;
-        let author_name = interaction
-            .user
+        source.defer(http).await?;
+        let author_name = source
+            .user()
             .global_name
             .clone()
-            .unwrap_or_else(|| interaction.user.name.clone());
+            .unwrap_or_else(|| source.user().name.clone());
         let (embed, png) = exp::build_status_panel(http, data, guild_id, owner, &author_name).await;
         let files: Vec<CreateAttachment> = png
             .map(|bytes| CreateAttachment::bytes(bytes, exp::CARD_FILENAME))
             .into_iter()
             .collect();
-        let message = crate::shared::cv2::create_followup(
-            &http.http,
-            &interaction.token,
-            &crate::shared::cv2::panel_data(&embed, &exp::status_components()),
-            files,
-        )
-        .await?;
-        drive_exp_status(ctx, data, message, guild_id, owner, author_name).await?;
+        let Some(message) = source
+            .followup_cv2(
+                http,
+                &crate::shared::cv2::panel_data(&embed, &exp::status_components()),
+                files,
+            )
+            .await
+        else {
+            return Ok(());
+        };
+        drive_exp_status(http, data, message, guild_id, owner, author_name).await?;
         return Ok(());
     }
     if value == "exp_ranking" {
-        defer(http, interaction).await?;
+        source.defer(http).await?;
         let (embed, png, total_pages, page) =
             exp::ranking_panel(http, data, "general", true, Some(guild_id), 0, None, None).await;
         let files: Vec<CreateAttachment> = png
             .map(|bytes| CreateAttachment::bytes(bytes, exp::BOARD_FILENAME))
             .into_iter()
             .collect();
-        let message = crate::shared::cv2::create_followup(
-            &http.http,
-            &interaction.token,
-            &crate::shared::cv2::panel_data(
-                &embed,
-                &exp::ranking_components("general", true, page, total_pages),
-            ),
-            files,
-        )
-        .await?;
-        drive_exp_ranking(ctx, data, message, Some(guild_id)).await?;
+        let Some(message) = source
+            .followup_cv2(
+                http,
+                &crate::shared::cv2::panel_data(
+                    &embed,
+                    &exp::ranking_components("general", true, page, total_pages),
+                ),
+                files,
+            )
+            .await
+        else {
+            return Ok(());
+        };
+        drive_exp_ranking(http, data, message, Some(guild_id)).await?;
         return Ok(());
     }
     if value == "activity_board" {
         // サーバー活動ボード（Python 版 ActivityBoardView、公開表示）。
         let embed = activity_board_embed(http, data, guild_id).await;
-        interaction
-            .create_response(
-                http,
-                CreateInteractionResponse::Message(
-                    CreateInteractionResponseMessage::new().embed(embed),
-                ),
-            )
-            .await?;
+        source
+            .respond_with(http, None, Some(embed), Vec::new(), Vec::new(), false)
+            .await;
         return Ok(());
     }
     // ---- 日報トグルとランキング（バッチ BI、元: entry.py） ----
     if value == "daily_report" {
         let enabled = crate::features::support::runtime::toggle_daily_report(data, owner);
-        respond_ephemeral(http, interaction, daily_report_message(enabled)).await?;
+        source
+            .respond_ephemeral(http, daily_report_message(enabled))
+            .await?;
         return Ok(());
     }
     if value == "coin_leaderboard" {
         let (embed, file) = coin_leaderboard_panel(http, data, owner).await;
-        let mut message = CreateInteractionResponseMessage::new()
-            .embed(embed)
-            .ephemeral(true);
-        if let Some(file) = file {
-            message = message.add_file(file);
-        }
-        interaction
-            .create_response(http, CreateInteractionResponse::Message(message))
-            .await?;
+        let files: Vec<CreateAttachment> = file.into_iter().collect();
+        source
+            .respond_with(http, None, Some(embed), Vec::new(), files, true)
+            .await;
         return Ok(());
     }
     if value == "asset_leaderboard" {
         let (embed, file) = asset_leaderboard_panel(http, data, owner).await;
-        let mut message = CreateInteractionResponseMessage::new()
-            .embed(embed)
-            .ephemeral(true);
-        if let Some(file) = file {
-            message = message.add_file(file);
-        }
-        interaction
-            .create_response(http, CreateInteractionResponse::Message(message))
-            .await?;
+        let files: Vec<CreateAttachment> = file.into_iter().collect();
+        source
+            .respond_with(http, None, Some(embed), Vec::new(), files, true)
+            .await;
         return Ok(());
     }
     if value == "rankings" {
-        return open_rankings(ctx, data, interaction, owner).await;
+        return open_rankings(http, data, source, owner).await;
     }
     // ---- 逮捕中ブロック（マネー系実行アクション） ----
     if is_money_prison_blocked(value) {
@@ -750,18 +969,18 @@ async fn dispatch(
                 items_store.count(&owner.to_string(), PRISON_MINER_ITEM, now_secs()) > 0
             };
             if !mining_exception {
-                respond_ephemeral(http, interaction, &block).await?;
+                source.respond_ephemeral(http, &block).await?;
                 return Ok(());
             }
         }
     }
     // ---- マネーパネル（カテゴリ指定） ----
     if let Some(category) = money_panel_category(value) {
-        return money_panel::open_panel(ctx, data, interaction, category).await;
+        return money_panel::open_panel(http, data, source, category).await;
     }
     // ---- ギャンブル（Python 版 GamblingCog.show_* への委譲） ----
     if matches!(value, "slot" | "double" | "blackjack" | "dice" | "bj_duel") {
-        defer(http, interaction).await?;
+        source.defer(http).await?;
         return crate::features::game::gambling::open_from_panel(
             http, data, channel_id, owner, value,
         )
@@ -770,51 +989,56 @@ async fn dispatch(
     // ---- 直接実行系 ----
     match value {
         "starter_claim" => {
-            respond_ephemeral(http, interaction, &money_panel::claim_starter(data, owner)).await?;
+            source
+                .respond_ephemeral(http, &money_panel::claim_starter(data, owner))
+                .await?;
             return Ok(());
         }
         "daily_bonus_claim" => {
-            respond_ephemeral(
-                http,
-                interaction,
-                &money_panel::claim_daily_bonus(data, owner),
-            )
-            .await?;
+            source
+                .respond_ephemeral(http, &money_panel::claim_daily_bonus(data, owner))
+                .await?;
             return Ok(());
         }
         "jailbreak" => {
-            respond_ephemeral(http, interaction, &hub::jailbreak_message(data, owner)).await?;
+            source
+                .respond_ephemeral(http, &hub::jailbreak_message(data, owner))
+                .await?;
             return Ok(());
         }
         "box_open" => {
-            respond_ephemeral(http, interaction, &items::execute_open_boxes(data, owner)).await?;
+            source
+                .respond_ephemeral(http, &items::execute_open_boxes(data, owner))
+                .await?;
             return Ok(());
         }
         "workshop_claim" => {
-            respond_ephemeral(http, interaction, &workshop::execute_claim(data, owner)).await?;
+            source
+                .respond_ephemeral(http, &workshop::execute_claim(data, owner))
+                .await?;
             return Ok(());
         }
         "status" => {
             let status = money_panel::collect_status(data, owner);
-            interaction
-                .create_response(
+            source
+                .respond_with(
                     http,
-                    CreateInteractionResponse::Message(
-                        CreateInteractionResponseMessage::new()
-                            .embed(money_panel::status_embed(&status))
-                            .ephemeral(true),
-                    ),
+                    None,
+                    Some(money_panel::status_embed(&status)),
+                    Vec::new(),
+                    Vec::new(),
+                    true,
                 )
-                .await?;
+                .await;
             return Ok(());
         }
-        "pay" => return pay::open_pay_modal(ctx, data, interaction).await,
+        "pay" => return pay::open_pay_modal(http, data, source).await,
         _ => {}
     }
     // ---- パネルを開く系（Defer → チャンネルへ新規メッセージ） ----
     match value {
         "gacha" => {
-            defer(http, interaction).await?;
+            source.defer(http).await?;
             if let Some(sub) = send_sub_panel(
                 http,
                 channel_id,
@@ -823,14 +1047,14 @@ async fn dispatch(
             )
             .await
             {
-                gacha::drive_gacha_panel(ctx, data, sub, owner).await?;
+                gacha::drive_gacha_panel(http, data, sub, owner).await?;
             }
         }
         "gacha_party" => {
-            gacha::drive_party_panel(ctx, data, interaction, owner).await?;
+            gacha::drive_party_panel(http, data, source, owner).await?;
         }
         "clan" | "clan_manage" => {
-            defer(http, interaction).await?;
+            source.defer(http).await?;
             if let Some(sub) = send_sub_panel(
                 http,
                 channel_id,
@@ -839,11 +1063,11 @@ async fn dispatch(
             )
             .await
             {
-                clan::drive_clan_panel(ctx, data, sub, owner).await?;
+                clan::drive_clan_panel(http, data, sub, owner).await?;
             }
         }
         "items" => {
-            defer(http, interaction).await?;
+            source.defer(http).await?;
             let (embed, attachment) = items::items_embed_with_image(&data.items, owner, now_secs());
             let files: Vec<CreateAttachment> = attachment.into_iter().collect();
             if let Some(sub) = send_sub_panel_with_files(
@@ -855,20 +1079,20 @@ async fn dispatch(
             )
             .await
             {
-                items::drive_items_panel(ctx, data, sub, owner).await?;
+                items::drive_items_panel(http, data, sub, owner).await?;
             }
         }
         "item_buy" => {
-            items::run_pick_flow(ctx, data, interaction, "buy").await?;
+            items::run_pick_flow(http, data, source, "buy").await?;
         }
         "item_use" => {
-            items::run_pick_flow(ctx, data, interaction, "use").await?;
+            items::run_pick_flow(http, data, source, "use").await?;
         }
         "item_sell" => {
-            items::run_sell_modal(ctx, data, interaction).await?;
+            items::run_sell_modal(http, data, source).await?;
         }
         "workshop" => {
-            defer(http, interaction).await?;
+            source.defer(http).await?;
             let (embed, png) = workshop::workshop_embed_with_image(data, owner, now_secs());
             let files: Vec<CreateAttachment> = png
                 .map(|bytes| CreateAttachment::bytes(bytes, workshop::WORKSHOP_FILENAME))
@@ -883,15 +1107,15 @@ async fn dispatch(
             )
             .await
             {
-                workshop::drive_workshop_panel(ctx, data, sub, owner).await?;
+                workshop::drive_workshop_panel(http, data, sub, owner).await?;
             }
         }
         "machine_buy" => {
-            defer(http, interaction).await?;
-            workshop::drive_buy_machine(ctx, data, owner).await?;
+            source.defer(http).await?;
+            workshop::drive_buy_machine(http, data, source.channel_id(), owner).await?;
         }
         "craft" | "craft_commission" => {
-            defer(http, interaction).await?;
+            source.defer(http).await?;
             let commission = value == "craft_commission";
             let owned = workshop::craftable_inventory(data, owner, now_secs());
             let (embed, png) =
@@ -909,11 +1133,11 @@ async fn dispatch(
             )
             .await
             {
-                workshop::drive_craft_panel(ctx, data, sub, owner, commission).await?;
+                workshop::drive_craft_panel(http, data, sub, owner, commission).await?;
             }
         }
         "mining" => {
-            defer(http, interaction).await?;
+            source.defer(http).await?;
             if let Some(sub) = send_sub_panel(
                 http,
                 channel_id,
@@ -922,12 +1146,12 @@ async fn dispatch(
             )
             .await
             {
-                super::mining::drive_mining_panel(ctx, data, sub, owner).await?;
+                super::mining::drive_mining_panel(http, data, sub, owner).await?;
             }
         }
         "lottery" => {
             super::lottery::settle_lottery(data);
-            defer(http, interaction).await?;
+            source.defer(http).await?;
             let (embed, attachment) = super::lottery::lottery_message_parts(http, data, owner);
             let files: Vec<CreateAttachment> = attachment.into_iter().collect();
             if let Some(sub) = send_sub_panel_with_files(
@@ -939,14 +1163,14 @@ async fn dispatch(
             )
             .await
             {
-                super::lottery::drive_lottery_panel(ctx, data, sub, owner).await?;
+                super::lottery::drive_lottery_panel(http, data, sub, owner).await?;
             }
         }
         "lottery_buy" => {
-            super::lottery::open_buy_panel(ctx, data, interaction, owner).await?;
+            super::lottery::open_buy_panel(http, data, source, owner).await?;
         }
         "steal" => {
-            defer(http, interaction).await?;
+            source.defer(http).await?;
             if let Some(sub) = send_sub_panel(
                 http,
                 channel_id,
@@ -955,11 +1179,11 @@ async fn dispatch(
             )
             .await
             {
-                circulation::drive_steal_panel(ctx, data, sub, owner, ctx.guild_id()).await?;
+                circulation::drive_steal_panel(http, data, sub, owner, source.guild_id()).await?;
             }
         }
         "market" => {
-            defer(http, interaction).await?;
+            source.defer(http).await?;
             let embed = {
                 let mut market = data.market.lock().unwrap();
                 market::market_embed(&mut market, &data.wallet, owner)
@@ -967,20 +1191,20 @@ async fn dispatch(
             if let Some(sub) =
                 send_sub_panel(http, channel_id, &embed, &market::market_components()).await
             {
-                market::drive_market_panel(ctx, data, sub, owner).await?;
+                market::drive_market_panel(http, data, sub, owner).await?;
             }
         }
         "token_buy" => {
-            market::run_trade_modal(ctx, data, interaction, true).await?;
+            market::run_trade_modal(http, data, source, true).await?;
         }
         "token_sell" => {
-            market::run_trade_modal(ctx, data, interaction, false).await?;
+            market::run_trade_modal(http, data, source, false).await?;
         }
         "rta_board" => {
             rta::open_board(
                 http,
                 data,
-                interaction,
+                source,
                 rta::BoardKind::Rta,
                 false,
                 rta::BoardScope::Local,
@@ -991,7 +1215,7 @@ async fn dispatch(
             rta::open_board(
                 http,
                 data,
-                interaction,
+                source,
                 rta::BoardKind::Sokunuke,
                 false,
                 rta::BoardScope::Local,
@@ -1002,7 +1226,7 @@ async fn dispatch(
             rta::open_board(
                 http,
                 data,
-                interaction,
+                source,
                 rta::BoardKind::Nurupo,
                 false,
                 rta::BoardScope::Local,
@@ -1011,56 +1235,56 @@ async fn dispatch(
         }
         // ---- バッチ BF で接続した各機能（入口側で応答する） ----
         "weather" => {
-            weather::open_panel(ctx, data, interaction, owner).await?;
+            weather::open_panel(http, data, source, owner).await?;
         }
         "garden" => {
-            garden::open_panel(ctx, data, interaction, owner).await?;
+            garden::open_panel(http, data, source, owner).await?;
         }
         "role_shop" => {
-            role_shop::open_panel(ctx, data, interaction, owner).await?;
+            role_shop::open_panel(http, data, source, owner).await?;
         }
         "role_shop_manage" => {
-            role_shop::open_manage_panel(ctx, data, interaction, owner).await?;
+            role_shop::open_manage_panel(http, data, source, owner).await?;
         }
         "fast_html" => {
-            fast_html::open_panel(ctx, data, interaction, owner).await?;
+            fast_html::open_panel(http, data, source, owner).await?;
         }
         "bg_cutout" => {
-            bg_cutout::open_panel(ctx, data, interaction, owner).await?;
+            bg_cutout::open_panel(http, data, source, owner).await?;
         }
         "meme_create" => {
-            meme::open_panel(ctx, data, interaction, owner).await?;
+            meme::open_panel(http, data, source, owner).await?;
         }
         "meme_help" => {
-            meme::open_help_panel(ctx, data, interaction, owner).await?;
+            meme::open_help_panel(http, data, source, owner).await?;
         }
         "translation_settings" => {
-            translation::open_panel(ctx, data, interaction, owner).await?;
+            translation::open_panel(http, data, source, owner).await?;
         }
         // ---- バッチ BI で接続（AI 既定・思考強度・オプトアウト） ----
         "ai_default" => {
-            ai_ui::open_ai_default(ctx, data, interaction, owner).await?;
+            ai_ui::open_ai_default(http, data, source, owner).await?;
         }
         "reasoning_default" => {
-            ai_ui::open_reasoning(ctx, data, interaction, owner).await?;
+            ai_ui::open_reasoning(http, data, source, owner).await?;
         }
         "optout_settings" => {
-            optout::open_panel(ctx, data, interaction, owner).await?;
+            optout::open_panel(http, data, source, owner).await?;
         }
         "server_ranking" => {
-            server_ranking::open_panel(ctx, data, interaction, owner).await?;
+            server_ranking::open_panel(http, data, source, owner).await?;
         }
         "shortcut_manage" => {
-            shortcuts::open_panel(ctx, data, interaction, owner).await?;
+            shortcuts::open_panel(http, data, source, owner).await?;
         }
         v if v.starts_with("fujo_") => {
-            seizon::open_panel_for(ctx, data, interaction, owner, v).await?;
+            seizon::open_panel_for(http, data, source, owner, v).await?;
         }
         _ => {
             if let Some((slowest, scope)) = rta_preset(value) {
-                rta::open_board(http, data, interaction, rta::BoardKind::Rta, slowest, scope).await;
+                rta::open_board(http, data, source, rta::BoardKind::Rta, slowest, scope).await;
             } else {
-                respond_ephemeral(http, interaction, UNAVAILABLE).await?;
+                source.respond_ephemeral(http, UNAVAILABLE).await?;
             }
         }
     }
@@ -1492,12 +1716,11 @@ pub async fn asset_leaderboard_embed(http: &serenity::Context, data: &Data) -> C
 /// Python 版の生存確認ボタン値 "fujo_status_ranking" は fujo 側に無い
 /// アクション名だったため、実在する "fujo_ranking" を使う。
 async fn open_rankings(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let buttons: [(&str, &str, ButtonStyle); 8] = [
         (
             "コイン保有ランキング",
@@ -1547,17 +1770,13 @@ async fn open_rankings(
             )
         })
         .collect();
-    let Some(message) = respond_panel(
-        http,
-        interaction,
-        CreateEmbed::new()
-            .title("ランキング")
-            .description("見たいランキングを選んでください。")
-            .color(0xFFFFFF),
-        rows,
-        true,
-    )
-    .await
+    let embed = CreateEmbed::new()
+        .title("ランキング")
+        .description("見たいランキングを選んでください。")
+        .color(0xFFFFFF);
+    let Some(message) = source
+        .respond_cv2(http, &crate::shared::cv2::panel_data(&embed, &rows), true)
+        .await
     else {
         return Ok(());
     };
@@ -1572,7 +1791,13 @@ async fn open_rankings(
             continue;
         };
         let value = value.to_string();
-        Box::pin(dispatch(ctx, data, &action, &value)).await?;
+        Box::pin(dispatch(
+            http,
+            data,
+            &ActionSource::Component(&action),
+            &value,
+        ))
+        .await?;
     }
     Ok(())
 }

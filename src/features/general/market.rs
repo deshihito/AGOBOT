@@ -19,14 +19,13 @@ use poise::serenity_prelude as serenity;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateAttachment, CreateButton,
-    CreateEmbed, CreateInputText, CreateInteractionResponse, CreateInteractionResponseMessage,
-    CreateModal, InputTextStyle, Message,
+    ButtonStyle, CreateActionRow, CreateAttachment, CreateButton, CreateEmbed, CreateInputText,
+    CreateInteractionResponse, CreateInteractionResponseMessage, CreateModal, InputTextStyle,
+    Message,
 };
 
 use super::econ::{epoch_from_iso, iso_from_epoch, now_secs, wait_owner_action};
 use crate::features::game::board::load_board_font;
-use crate::features::game::lobby::prompt_modal;
 use crate::features::game::prison_block;
 use crate::features::game::wallet::LocalWallet;
 use crate::features::{Context, Data, Error};
@@ -567,29 +566,25 @@ fn trade_modal(buying: bool) -> CreateModal {
 
 /// 買う/売るモーダルを開いて取引する（パネルとマネーパネルの共通処理）。
 pub async fn run_trade_modal(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     buying: bool,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
-    let owner = interaction.user.id.get();
+    let owner = source.user_id();
     let custom_id = if buying {
         "market:buy_modal"
     } else {
         "market:sell_modal"
     };
-    let Some(submit) = prompt_modal(
-        http,
-        &shard,
-        interaction,
-        trade_modal(buying),
-        custom_id,
-        owner,
-        PANEL_TIMEOUT,
-    )
-    .await
+    let Some(submit) = source
+        .prompt_modal(
+            http,
+            trade_modal(buying),
+            custom_id,
+            PANEL_TIMEOUT.as_secs(),
+        )
+        .await
     else {
         return Ok(());
     };
@@ -622,13 +617,12 @@ pub async fn run_trade_modal(
 
 /// 市場パネルを進行する（Python 版 MarketView）。
 pub async fn drive_market_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -659,7 +653,13 @@ pub async fn drive_market_panel(
             }
             "market:buy" | "market:sell" => {
                 let buying = interaction.data.custom_id == "market:buy";
-                run_trade_modal(ctx, data, &interaction, buying).await?;
+                run_trade_modal(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                    buying,
+                )
+                .await?;
                 let (embed, attachment) = market_message_parts(data, owner);
                 let files: Vec<CreateAttachment> = attachment.into_iter().collect();
                 let _ = crate::shared::cv2::edit_message_with_files(
@@ -690,7 +690,7 @@ pub async fn market(ctx: Context<'_>) -> Result<(), Error> {
         files,
     )
     .await?;
-    drive_market_panel(&ctx, data, message, owner).await
+    drive_market_panel(ctx.serenity_context(), data, message, owner).await
 }
 
 #[cfg(test)]

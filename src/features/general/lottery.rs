@@ -29,9 +29,8 @@ use super::econ::{
     wait_owner_action,
 };
 use crate::features::game::board::load_board_font;
-use crate::features::game::lobby::respond_ephemeral;
 use crate::features::game::prison_block;
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::game::lottery::{
     LotteryResult, LotteryRound, LotteryState, LotteryWinner, MAX_TICKETS_PER_USER, TICKET_PRICE,
 };
@@ -648,13 +647,12 @@ async fn disable_buy_panel(http: &serenity::Context, message: &Message, allowanc
 }
 
 pub async fn drive_lottery_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let channel_id = message.channel_id;
     loop {
         let Some(interaction) =
@@ -713,7 +711,7 @@ pub async fn drive_lottery_panel(
                 else {
                     continue;
                 };
-                drive_buy_panel(ctx, data, buy_message, owner).await?;
+                drive_buy_panel(http, data, buy_message, owner).await?;
                 edit_lottery_panel(http, channel_id, message.id, data, owner, false).await;
             }
             _ => {}
@@ -723,13 +721,12 @@ pub async fn drive_lottery_panel(
 
 /// 購入パネル（枚数セレクト）を進行する。
 async fn drive_buy_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -786,12 +783,11 @@ async fn drive_buy_panel(
 
 /// /general・マネーパネルから宝くじ購入だけを直接開く入口。
 pub async fn open_buy_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     settle_lottery(data);
     let allowance = {
         let mut lottery = data.lottery.lock().unwrap();
@@ -800,30 +796,27 @@ pub async fn open_buy_panel(
             .remaining_allowance(&owner.to_string(), now_secs())
     };
     if allowance <= 0 {
-        respond_ephemeral(
-            http,
-            interaction,
-            &circulation_action_failed(&format!("チケットは1人{MAX_TICKETS_PER_USER}枚までです。")),
-        )
-        .await?;
+        source
+            .respond_ephemeral(
+                http,
+                &circulation_action_failed(&format!(
+                    "チケットは1人{MAX_TICKETS_PER_USER}枚までです。"
+                )),
+            )
+            .await?;
         return Ok(());
     }
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
-        )
-        .await?;
+    source.defer(http).await?;
     let buy_embed = CreateEmbed::new()
         .title("宝くじを買う")
         .colour(MINING_COLOR);
     let buy_message = crate::shared::cv2::send_message(
         &http.http,
-        ctx.channel_id(),
+        source.channel_id(),
         &crate::shared::cv2::panel_data(&buy_embed, &buy_components(allowance)),
     )
     .await?;
-    drive_buy_panel(ctx, data, buy_message, owner).await
+    drive_buy_panel(http, data, buy_message, owner).await
 }
 
 #[cfg(test)]

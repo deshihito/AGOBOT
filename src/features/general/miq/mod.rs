@@ -1808,10 +1808,10 @@ pub async fn miq_create(ctx: Context<'_>) -> Result<(), Error> {
 pub async fn open_create_modal(
     http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
 ) -> Result<(), Error> {
     let shard = http.shard.clone();
-    let author = interaction.user.id;
+    let author = source.user().id;
     let modal = CreateModal::new("miq:create", "MIQ（メッセージ画像化）").components(vec![
         CreateActionRow::InputText(
             CreateInputText::new(InputTextStyle::Paragraph, "画像化するテキスト", "text")
@@ -1819,9 +1819,33 @@ pub async fn open_create_modal(
                 .placeholder("例: その発言、画像に残しておきます"),
         ),
     ]);
-    interaction
-        .create_response(http, CreateInteractionResponse::Modal(modal))
-        .await?;
+    if source.is_message() {
+        // メッセージ起点ではモーダルを出せない（Python 版 send_modal の
+        // 案内文と同じ扱い）。
+        source
+            .respond_with(
+                http,
+                Some(crate::features::action_source::MODAL_REQUIRED_NOTICE.to_string()),
+                None,
+                Vec::new(),
+                Vec::new(),
+                false,
+            )
+            .await;
+        return Ok(());
+    }
+    let modal_response = match source {
+        crate::features::action_source::ActionSource::Component(i) => {
+            i.create_response(http, CreateInteractionResponse::Modal(modal))
+                .await
+        }
+        crate::features::action_source::ActionSource::Command(i) => {
+            i.create_response(http, CreateInteractionResponse::Modal(modal))
+                .await
+        }
+        _ => return Ok(()),
+    };
+    modal_response?;
     let submit = serenity::collector::ModalInteractionCollector::new(&shard)
         .author_id(author)
         .timeout(Duration::from_secs(300))

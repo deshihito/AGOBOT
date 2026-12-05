@@ -38,8 +38,7 @@ use serenity::{
 };
 
 use super::econ::{disable_components, now_epoch, wait_owner_action};
-use crate::features::game::lobby::respond_ephemeral;
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::general::bg_cutout::{
     bgcut_cooldown_notice, bgcut_public_url_with, bgcut_result_post_plan, bgcut_result_text,
     bgcut_signing_key, create_bgcut_token, BgcutResultMeta, BgcutResultRecord,
@@ -116,12 +115,11 @@ fn display_name(interaction: &ComponentInteraction) -> String {
 
 /// /general パネル dispatch 値 "bg_cutout" の入口。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let shard = http.shard.clone();
 
     // ガードを await の前に落とすため、先にクールダウンだけを判定する。
@@ -131,12 +129,12 @@ pub async fn open_panel(
         bgcut_cooldown_notice(last, data.monotonic_now())
     };
     if let Some(wait) = cooldown_wait {
-        respond_ephemeral(
-            http,
-            interaction,
-            &format!("リンク発行が続いています。あと{wait}秒待ってからお試しください。"),
-        )
-        .await?;
+        source
+            .respond_ephemeral(
+                http,
+                &format!("リンク発行が続いています。あと{wait}秒待ってからお試しください。"),
+            )
+            .await?;
         return Ok(());
     }
 
@@ -151,27 +149,30 @@ pub async fn open_panel(
             .label("キャンセル")
             .style(ButtonStyle::Secondary),
     ])];
-    interaction
-        .create_response(
+    let Some(message) = source
+        .respond_with(
             http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .content(
-                        "画像やGIFの背景を透過して、Discordの絵文字／スタンプとして使えるサイズに変換します。\n処理はあなたのブラウザの中で行われます。まず用途を選んでください。選ぶと、あなただけに見える処理ページへのリンク（60分有効）を表示します。",
-                    )
-                    .components(components),
+            Some(
+                "画像やGIFの背景を透過して、Discordの絵文字／スタンプとして使えるサイズに変換します。\n処理はあなたのブラウザの中で行われます。まず用途を選んでください。選ぶと、あなただけに見える処理ページへのリンク（60分有効）を表示します。"
+                    .to_string(),
             ),
+            None,
+            components,
+            Vec::new(),
+            false,
         )
-        .await?;
-    let message = interaction.get_response(http).await?;
+        .await
+    else {
+        return Ok(());
+    };
 
     let Some(action) = wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await else {
         disable_components(http, &message).await;
         return Ok(());
     };
     match action.data.custom_id.as_str() {
-        EMOJI_CUSTOM_ID => choose(ctx, data, &action, owner, "emoji").await,
-        STICKER_CUSTOM_ID => choose(ctx, data, &action, owner, "sticker").await,
+        EMOJI_CUSTOM_ID => choose(http, data, &action, owner, "emoji").await,
+        STICKER_CUSTOM_ID => choose(http, data, &action, owner, "sticker").await,
         CANCEL_CUSTOM_ID => {
             action
                 .create_response(
@@ -191,13 +192,12 @@ pub async fn open_panel(
 
 /// 用途が選ばれたら署名付きリンクを発行する（_bgcut_choose）。
 async fn choose(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     interaction: &ComponentInteraction,
     owner: u64,
     purpose: &str,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let purpose_label = BG_CUTOUT_PURPOSES
         .iter()
         .find(|(key, _)| *key == purpose)

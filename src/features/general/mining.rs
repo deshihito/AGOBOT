@@ -24,7 +24,7 @@ use super::econ::{epoch_from_iso, iso_from_epoch, now_epoch, now_secs, wait_owne
 use crate::features::game::clan;
 use crate::features::game::gacha;
 use crate::features::game::prison_block;
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::game::clan::POINTS_MINING;
 use crate::logic::game::gacha::PARTY_BONUS_RATE_PER_POINT;
 use crate::logic::game::hub::prison::format_remaining;
@@ -381,13 +381,12 @@ pub fn mining_components() -> Vec<CreateActionRow> {
 
 /// 採掘パネルを進行する（Python 版 MiningView）。
 pub async fn drive_mining_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await

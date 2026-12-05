@@ -41,7 +41,7 @@ use serenity::{
 
 use super::econ::now_epoch;
 use crate::features::game::lobby::respond_ephemeral;
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::general::attachment_wait::WaitOutcome;
 use crate::logic::general::bg_cutout::bgcut_signing_key;
 use crate::logic::general::fast_html::{
@@ -243,13 +243,12 @@ fn to_wait_outcome(wait: &PostWait) -> WaitOutcome {
 
 /// /general パネル dispatch 値 "fast_html" の入口。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let channel_id = interaction.channel_id;
+    let channel_id = source.channel_id();
     let key = (channel_id.get(), owner);
 
     // ガードを await の前に落とすため、先に拒否理由だけを決める。
@@ -264,46 +263,47 @@ pub async fn open_panel(
         }
     };
     if let Some(message) = blocked {
-        respond_ephemeral(http, interaction, &message).await?;
+        source.respond_ephemeral(http, &message).await?;
         return Ok(());
     }
 
     data.fast_html.lock().unwrap().waits.insert(key);
-    let result = start_and_wait(ctx, data, interaction, owner).await;
+    let result = start_and_wait(http, data, source, owner).await;
     data.fast_html.lock().unwrap().waits.remove(&key);
     result
 }
 
 async fn start_and_wait(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let shard = http.shard.clone();
-    let channel_id = interaction.channel_id;
+    let channel_id = source.channel_id();
 
     let prompt_text = format!(
         "このチャンネルに、公開したいHTMLファイル（.html / .htm、{}MBまで）を投稿してください（{}秒以内）。\n発行される一時URLは60分有効で、HTMLはあなたのブラウザで実行されます。",
         FAST_HTML_MAX_BYTES / (1024 * 1024),
         FAST_HTML_WAIT_TIMEOUT as i64,
     );
-    interaction
-        .create_response(
+    let Some(prompt) = source
+        .respond_with(
             http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .content(prompt_text)
-                    .components(vec![CreateActionRow::Buttons(vec![CreateButton::new(
-                        CANCEL_CUSTOM_ID,
-                    )
-                    .label("キャンセル")
-                    .style(ButtonStyle::Secondary)])]),
-            ),
+            Some(prompt_text),
+            None,
+            vec![CreateActionRow::Buttons(vec![CreateButton::new(
+                CANCEL_CUSTOM_ID,
+            )
+            .label("キャンセル")
+            .style(ButtonStyle::Secondary)])],
+            Vec::new(),
+            false,
         )
-        .await?;
-    let prompt = interaction.get_response(http).await?;
+        .await
+    else {
+        return Ok(());
+    };
 
     let wait = wait_for_post(
         http,

@@ -103,6 +103,35 @@ pub async fn guard_component(
     false
 }
 
+/// dispatch 入口用ガード（実行委譲の起点共通、バッチ BT）。
+/// Python 版 dispatch_general は ShortcutMessageInteraction でも
+/// 同じ guard を通すため、起点を問わずこの形で判定する。
+/// 制限中は起点へ ephemeral（メッセージ起点では公開送信）で通知する。
+pub async fn guard_source(
+    ctx: &serenity::Context,
+    data: &Data,
+    source: &crate::features::action_source::ActionSource<'_>,
+    action_id: &str,
+) -> bool {
+    let Some(guild_id) = source.guild_id() else {
+        return true;
+    };
+    if is_manager(source.member()) {
+        return true;
+    }
+    let Some(message) = verdict_message(
+        data,
+        guild_id.get() as i64,
+        source.user_id() as i64,
+        false,
+        action_id,
+    ) else {
+        return true;
+    };
+    let _ = source.respond_ephemeral(ctx, &message).await;
+    false
+}
+
 /// メッセージ発動機能用ガード。実行可なら true（制限中でも通知しない）。
 pub fn guard_message(
     data: &Data,

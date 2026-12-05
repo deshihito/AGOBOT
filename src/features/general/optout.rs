@@ -13,11 +13,11 @@ use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
-    CreateInteractionResponse, CreateInteractionResponseMessage,
+    ButtonStyle, CreateActionRow, CreateButton, CreateEmbed, CreateInteractionResponse,
+    CreateInteractionResponseMessage,
 };
 
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::general::optout::{
     self, plan_set_optout, RawFlag, SetPlan, FEATURES, OPTOUT_NAMESPACE,
 };
@@ -116,25 +116,25 @@ fn panel_components(state: &HashMap<String, bool>) -> Vec<CreateActionRow> {
 
 /// /general パネルからの入口（dispatch 値 "optout_settings"）。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let mut state = load_state(data, owner);
-    interaction
-        .create_response(
+    let Some(message) = source
+        .respond_with(
             http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .embed(panel_embed(&state))
-                    .components(panel_components(&state))
-                    .ephemeral(true),
-            ),
+            None,
+            Some(panel_embed(&state)),
+            panel_components(&state),
+            Vec::new(),
+            true,
         )
-        .await?;
-    let message = interaction.get_response(http).await?;
+        .await
+    else {
+        return Ok(());
+    };
     let shard = http.shard.clone();
     loop {
         let Some(action) = wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await

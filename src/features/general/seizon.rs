@@ -25,13 +25,11 @@ use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ChannelId, ComponentInteraction, CreateEmbed, CreateInteractionResponse,
-    CreateInteractionResponseMessage, CreateMessage, Message, UserId, VoiceState,
+    ChannelId, ComponentInteraction, CreateEmbed, CreateMessage, Message, UserId, VoiceState,
 };
 
 use super::econ::now_epoch;
 use crate::features::game::data_file;
-use crate::features::game::lobby::respond_ephemeral;
 use crate::features::{Context, Data, Error};
 use crate::logic::game::seizon::{
     average_hourly_profile, chart_layout, ActivityRecord, DetectedAt, HourlyProfile, COLOR_BAR,
@@ -528,49 +526,6 @@ CreateEmbed::new()
 // パネル入口（dispatch 値: fujo_*）
 // ---------------------------------------------------------------------------
 
-async fn respond_embed(
-    http: &serenity::Context,
-    interaction: &ComponentInteraction,
-    embed: CreateEmbed,
-) -> Result<(), Error> {
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .ephemeral(true),
-            ),
-        )
-        .await?;
-    Ok(())
-}
-
-/// Embed＋画像ファイルで応答する（盤面・グラフ用）。
-async fn respond_embed_with_file(
-    http: &serenity::Context,
-    interaction: &ComponentInteraction,
-    embed: CreateEmbed,
-    bytes: Vec<u8>,
-    filename: &str,
-) -> Result<(), Error> {
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .add_file(serenity::CreateAttachment::bytes(
-                        bytes,
-                        filename.to_string(),
-                    ))
-                    .ephemeral(true),
-            ),
-        )
-        .await?;
-    Ok(())
-}
-
 /// /general パネルからの入口。value は panel の dispatch 値そのまま
 /// （"fujo_register" 等）。entry.py は接頭辞を外して fujo(interaction,
 /// action, None, "active", None, None) へ渡す。
@@ -586,15 +541,50 @@ pub async fn open_panel(
     Ok(())
 }
 
+/// 実行委譲起点版の Embed 応答（バッチ BT）。
+async fn respond_embed_src(
+    http: &serenity::Context,
+    source: &crate::features::action_source::ActionSource<'_>,
+    embed: CreateEmbed,
+) -> Result<(), Error> {
+    source
+        .respond_with(http, None, Some(embed), Vec::new(), Vec::new(), true)
+        .await;
+    Ok(())
+}
+
+/// 実行委譲起点版の Embed＋ファイル応答（バッチ BT）。
+async fn respond_embed_with_file_src(
+    http: &serenity::Context,
+    source: &crate::features::action_source::ActionSource<'_>,
+    embed: CreateEmbed,
+    bytes: Vec<u8>,
+    filename: &str,
+) -> Result<(), Error> {
+    source
+        .respond_with(
+            http,
+            None,
+            Some(embed),
+            Vec::new(),
+            vec![serenity::CreateAttachment::bytes(
+                bytes,
+                filename.to_string(),
+            )],
+            true,
+        )
+        .await;
+    Ok(())
+}
+
 /// dispatch 値を受けて fujo アクションを実行する本体。
 pub async fn open_panel_for(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
     value: &str,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let action = value.strip_prefix("fujo_").unwrap_or(value);
     let now = now_epoch();
     match action {
@@ -628,7 +618,7 @@ true,
 )
                 }
             };
-            respond_embed(http, interaction, embed).await?;
+            respond_embed_src(http, source, embed).await?;
             if recorded {
                 let mut feature = data.seizon.lock().unwrap();
                 feature.record_activity(owner, "COMMAND", "online", now);
@@ -641,14 +631,14 @@ true,
                 status_embed(&feature, owner, now)
             };
             match embed {
-                Some(embed) => respond_embed(http, interaction, embed).await,
+                Some(embed) => respond_embed_src(http, source, embed).await,
                 None => {
-                    respond_ephemeral(
-                        http,
-                        interaction,
-                        "先に追跡登録をしてください（パネルの「追跡登録・解除」）。",
-                    )
-                    .await
+                    source
+                        .respond_ephemeral(
+                            http,
+                            "先に追跡登録をしてください（パネルの「追跡登録・解除」）。",
+                        )
+                        .await
                 }
             }
         }
@@ -658,14 +648,14 @@ true,
                 hindo_embed(&feature, owner, now)
             };
             match embed {
-                Some(embed) => respond_embed(http, interaction, embed).await,
+                Some(embed) => respond_embed_src(http, source, embed).await,
                 None => {
-                    respond_ephemeral(
-                        http,
-                        interaction,
-                        "先に追跡登録をしてください（パネルの「追跡登録・解除」）。",
-                    )
-                    .await
+                    source
+                        .respond_ephemeral(
+                            http,
+                            "先に追跡登録をしてください（パネルの「追跡登録・解除」）。",
+                        )
+                        .await
                 }
             }
         }
@@ -691,7 +681,7 @@ true,
                         "まだデータが少ないため、時間帯の傾向は出せません。検知が数日分たまると、どの時間帯によく検知されるかを1日平均で見られるようになります。",
                         0x95A5A6,
                     );
-                    respond_embed(http, interaction, embed).await
+                    respond_embed_src(http, source, embed).await
                 }
                 Some(profile) => {
                     let peak_avg = profile.averages[profile.peak_hour];
@@ -699,19 +689,15 @@ true,
                         "直近30日のうち検知のあった{}日分の、時間帯ごとの1日あたり平均検知回数です（今日の分は含みません）。\n最も活動的な時間帯は **{}時台**（1日平均 {peak_avg:.1} 回）です。",
                         profile.days, profile.peak_hour,
                     );
-                    let display_name = interaction
-                        .member
-                        .as_ref()
-                        .and_then(|member| member.nick.clone())
-                        .unwrap_or_else(|| interaction.user.name.clone());
+                    let display_name = source.display_name();
                     match render_hourly_chart_png(&profile, &format!("fujo分析 - {display_name}"))
                     {
                         Some(png) => {
                             let embed = simple_embed("fujo分析", &body, 0x2ECC71)
                                 .image("attachment://fujo_analysis.png");
-                            respond_embed_with_file(
+                            respond_embed_with_file_src(
                                 http,
-                                interaction,
+                                source,
                                 embed,
                                 png,
                                 "fujo_analysis.png",
@@ -728,7 +714,7 @@ true,
                                 &format!("{body}\n\n{}", bars.join("\n")),
                                 0x2ECC71,
                             );
-                            respond_embed(http, interaction, embed).await
+                            respond_embed_src(http, source, embed).await
                         }
                     }
                 }
@@ -736,14 +722,13 @@ true,
         }
         "ranking" => {
             let (embed, png) =
-                ranking_board_response(http, data, interaction.guild_id.map(|g| g.get()), now)
-                    .await;
+                ranking_board_response(http, data, source.guild_id().map(|g| g.get()), now).await;
             match png {
                 Some(bytes) => {
-                    respond_embed_with_file(http, interaction, embed, bytes, "fujo_leaderboard.png")
+                    respond_embed_with_file_src(http, source, embed, bytes, "fujo_leaderboard.png")
                         .await
                 }
-                None => respond_embed(http, interaction, embed).await,
+                None => respond_embed_src(http, source, embed).await,
             }
         }
         "freeze" => {
@@ -761,16 +746,16 @@ true,
                 }
             };
             if !registered {
-                return respond_ephemeral(
-                    http,
-                    interaction,
-                    "先に追跡登録をしてください（パネルの「追跡登録・解除」）。",
-                )
-                .await;
+                return source
+                    .respond_ephemeral(
+                        http,
+                        "先に追跡登録をしてください（パネルの「追跡登録・解除」）。",
+                    )
+                    .await;
             }
-            respond_embed(
+            respond_embed_src(
                 http,
-                interaction,
+                source,
                 simple_embed(
                     "ストリークフリーズ",
                     "1 日分の保護をかけました。1 日まるごと姿を見せなくても、連続生存日数は途切れません。\n次に検知されたときに保護は使い切りになります。",
@@ -796,23 +781,27 @@ true,
                 }
             };
             if !registered {
-                return respond_ephemeral(
-                    http,
-                    interaction,
-                    "先に追跡登録をしてください（パネルの「追跡登録・解除」）。",
-                )
-                .await;
+                return source
+                    .respond_ephemeral(
+                        http,
+                        "先に追跡登録をしてください（パネルの「追跡登録・解除」）。",
+                    )
+                    .await;
             }
-            respond_embed(
+            respond_embed_src(
                 http,
-                interaction,
+                source,
                 simple_embed("警報解除", "失踪警報の設定を解除しました。", 0x95A5A6),
             )
             .await
         }
         // "panic_set" は days / message の引数が必要で、パネル dispatch
         // （entry.py）からは渡らないため原本でも到達しない。
-        _ => respond_ephemeral(http, interaction, "指定された操作は利用できません。").await,
+        _ => {
+            source
+                .respond_ephemeral(http, "指定された操作は利用できません。")
+                .await
+        }
     }
 }
 

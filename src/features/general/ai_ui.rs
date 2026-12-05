@@ -17,7 +17,7 @@ use serenity::{
     CreateSelectMenuKind, CreateSelectMenuOption,
 };
 
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::general::ai::{self, deepai_code, omnirush, provider_router, Json};
 use crate::logic::general::ai_ui as logic;
 
@@ -166,28 +166,19 @@ fn default_components(models: &[Json], page: usize, current: &str) -> Vec<Create
 
 /// /general パネルからの入口（dispatch 値 "ai_default"）。
 pub async fn open_ai_default(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let _ = interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Defer(
-                CreateInteractionResponseMessage::new().ephemeral(true),
-            ),
-        )
-        .await;
+    let _ = source.defer_ephemeral(http).await;
     let models = fetch_models(data).await;
     if models.is_empty() {
-        let _ = interaction
-            .create_followup(
+        let _ = source
+            .followup_text(
                 http,
-                serenity::CreateInteractionResponseFollowup::new()
-                    .content("モデル一覧を取得できませんでした。時間をおいて再試行してください。")
-                    .ephemeral(true),
+                "モデル一覧を取得できませんでした。時間をおいて再試行してください。",
+                true,
             )
             .await;
         return Ok(());
@@ -202,15 +193,19 @@ pub async fn open_ai_default(
         .ai
         .saved_model(owner)
         .unwrap_or_else(|| deepai_code::default_prefixed_model(&real_env));
-    let message = interaction
-        .create_followup(
+    let Some(message) = source
+        .followup_with(
             http,
-            serenity::CreateInteractionResponseFollowup::new()
-                .embed(default_embed(data, &models, page, owner))
-                .components(default_components(&models, page, &current))
-                .ephemeral(true),
+            None,
+            Some(default_embed(data, &models, page, owner)),
+            default_components(&models, page, &current),
+            Vec::new(),
+            true,
         )
-        .await?;
+        .await
+    else {
+        return Ok(());
+    };
     let shard = http.shard.clone();
     loop {
         let Some(action) = wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -274,20 +269,12 @@ pub async fn open_ai_default(
 
 /// /general パネルからの入口（dispatch 値 "reasoning_default"）。
 pub async fn open_reasoning(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let _ = interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Defer(
-                CreateInteractionResponseMessage::new().ephemeral(true),
-            ),
-        )
-        .await;
+    let _ = source.defer_ephemeral(http).await;
     let model_id = data
         .ai
         .saved_model(owner)
@@ -295,14 +282,7 @@ pub async fn open_reasoning(
     let efforts = match logic::reasoning_decision(&model_id) {
         logic::ReasoningDecision::Show(efforts) => efforts,
         logic::ReasoningDecision::Unavailable(message) => {
-            let _ = interaction
-                .create_followup(
-                    http,
-                    serenity::CreateInteractionResponseFollowup::new()
-                        .content(message)
-                        .ephemeral(true),
-                )
-                .await;
+            let _ = source.followup_text(http, &message, true).await;
             return Ok(());
         }
     };
@@ -323,21 +303,25 @@ pub async fn open_reasoning(
             &efforts,
         ))
         .color(0xFFFFFF);
-    let message = interaction
-        .create_followup(
+    let Some(message) = source
+        .followup_with(
             http,
-            serenity::CreateInteractionResponseFollowup::new()
-                .embed(embed)
-                .components(vec![CreateActionRow::SelectMenu(
-                    CreateSelectMenu::new(
-                        REASONING_SELECT_ID,
-                        CreateSelectMenuKind::String { options },
-                    )
-                    .placeholder("思考強度を選択"),
-                )])
-                .ephemeral(true),
+            None,
+            Some(embed),
+            vec![CreateActionRow::SelectMenu(
+                CreateSelectMenu::new(
+                    REASONING_SELECT_ID,
+                    CreateSelectMenuKind::String { options },
+                )
+                .placeholder("思考強度を選択"),
+            )],
+            Vec::new(),
+            true,
         )
-        .await?;
+        .await
+    else {
+        return Ok(());
+    };
     let shard = http.shard.clone();
     loop {
         let Some(action) = wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await

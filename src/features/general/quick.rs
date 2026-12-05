@@ -6,19 +6,15 @@
 //! dispatch へ委譲する（general は GeneralCog.dispatch_general、
 //! すなわち /general パネルの dispatch と同じ値体系）。
 //!
-//! TODO（統合待ち）: panel.rs の `dispatch` は非公開関数のため、
-//! 現時点では実行委譲を `dispatch_delegated` のスタブに分離してある。
-//! 統合時に panel 側 dispatch を公開化（または共通化）し、
-//! `dispatch_delegated` の中身を差し替えること。vc / game / support
-//! root の dispatch 委譲先も同様に未接続。
+//! 実行委譲はバッチ BT で接続済み: 起点の抽象
+//! （features::action_source::ActionSource）越しに各 root の dispatch
+//! へ渡す。vc / game の開始系は poise の Context が必要なため
+//! スラッシュコマンド起点でのみ実行し、モーダル送信起点では
+//! general / support / help のみ実行する。
 //!
 //! Python 版との差分:
 //! - レジストリは general / vc / help / game / support の全 root を
 //!   供給する（game は GAME_GUIDES、support は SUPPORT_ACTIONS 系）。
-//! - 実行委譲だけが未接続: Python 版は Interaction をそのまま
-//!   dispatch_general 等へ渡すが、Rust 版の dispatch は
-//!   ComponentInteraction 前提で、スラッシュ/メッセージ経由の
-//!   実行には ShortcutMessageInteraction 相当の抽象が要る。
 //! - 補完ビューのボタンは custom_id ベース（Python 版は永続 View）。
 
 use std::time::Duration;
@@ -106,29 +102,244 @@ async fn autocomplete_action(
         .collect()
 }
 
-/// 実行委譲のスタブ（TODO: 統合時に panel dispatch 等へ差し替え）。
-///
-/// 原本 dispatch_action の委譲先:
-/// - root == "general": panel の dispatch（値 = spec.value）
-/// - root == "vc": VC dispatch（値 = spec.value、params は ParamSpec の
-///   キーに絞って渡す）
-/// - root == "game" / "support" / "help": 各ハブの dispatch
-#[allow(dead_code)]
-async fn dispatch_delegated(
+/// /quick 編集フローの保留中ターゲット（バッチ BT）。
+/// パネル側の「決定」（commit）で params と合わせて保存される。
+#[derive(Debug, Clone)]
+pub struct PendingQuickEdit {
+    /// 編集対象の既存ショートカット ID（新規ではなく編集時のみ）。
+    pub item_id: Option<String>,
+    /// 補完フローで確定した引数。
+    pub params: Vec<(String, ParamValue)>,
+}
+
+/// help ルートの案内文（Python 版 dispatch_action の help 分岐）。
+pub const HELP_GUIDE_MESSAGE: &str = "ヘルプは `/help` で確認できます。";
+
+/// 起点共通の実行委譲（Python 版 dispatch_action のうち、poise の
+/// Context を必要としない general / support / help 分岐、バッチ BT）。
+/// vc / game は開始系が poise コマンド本体のため
+/// [`execute_from_command`] 側で扱う。
+pub async fn dispatch_action(
     http: &serenity::Context,
-    interaction: &ComponentInteraction,
+    data: &Data,
+    source: &crate::features::action_source::ActionSource<'_>,
     spec: &ActionSpec,
     _params: &[(String, ParamValue)],
 ) {
-    let _ = respond_ephemeral(
+    match spec.root.as_str() {
+        "general" => {
+            let _ = super::panel::dispatch(http, data, source, &spec.value).await;
+        }
+        "support" => {
+            let mut state = crate::features::support::panel::PanelUiState {
+                owner_id: source.user_id(),
+                ..Default::default()
+            };
+            let _ = crate::features::support::panel::dispatch(
+                http,
+                data,
+                source,
+                &mut state,
+                &spec.value,
+            )
+            .await;
+        }
+        "help"
+            if crate::features::support::guard::guard_source(http, data, source, &spec.id)
+                .await =>
+        {
+            let _ = source.respond_text(http, HELP_GUIDE_MESSAGE, false).await;
+        }
+        _ => {}
+    }
+}
+
+/// /quick（スラッシュコマンド）からの実行。vc / game は poise の
+/// Context で開始系へ委譲し、それ以外は [`dispatch_action`] へ。
+pub async fn execute_from_command(
+    ctx: Context<'_>,
+    spec: &ActionSpec,
+    params: &[(String, ParamValue)],
+) -> Result<(), Error> {
+    let data = ctx.data();
+    let http = ctx.serenity_context();
+    match spec.root.as_str() {
+        "vc" => {
+            if let Some(guild_id) = ctx.guild_id() {
+                crate::features::vc::voice::dispatch_panel_action(ctx, guild_id, &spec.value).await;
+            }
+            Ok(())
+        }
+        "game" => {
+            let game_id = spec.value.strip_prefix("game:").unwrap_or(&spec.value);
+            let options = crate::features::game::hub::DetailOptions::default();
+            crate::features::game::hub::dispatch_start(ctx, game_id, &options).await
+        }
+        _ => {
+            let interaction = match ctx {
+                Context::Application(app) => app.interaction,
+                Context::Prefix(_) => return Ok(()),
+            };
+            let source = crate::features::action_source::ActionSource::Command(interaction);
+            dispatch_action(http, data, &source, spec, params).await;
+            Ok(())
+        }
+    }
+}
+
+/// ショートカット編集パネルを開く（Python 版 _open_quick_edit_panel、
+/// バッチ BT）。対象ルートのパネルを shortcut_mode で開き直し、
+/// 「決定」で保存できるようにする。general / support 以外は対象外。
+pub async fn open_edit_panel(
+    http: &serenity::Context,
+    data: &Data,
+    source: &crate::features::action_source::ActionSource<'_>,
+    spec: &ActionSpec,
+    item_id: Option<String>,
+    params: Vec<(String, ParamValue)>,
+) {
+    let guild_id = source.guild_id().map(|g| g.get()).unwrap_or(0);
+    let user_id = source.user_id();
+    data.pending_quick_edits
+        .lock()
+        .unwrap()
+        .insert((guild_id, user_id), PendingQuickEdit { item_id, params });
+    match spec.root.as_str() {
+        "general" => {
+            let mut state = crate::logic::general::panel::GeneralPanelState::new(
+                Some(&spec.genre),
+                None,
+                Some(&spec.value),
+                true,
+            );
+            state.owner_id = user_id;
+            let embed = super::panel::panel_embed(&state);
+            let rows = super::panel::panel_components(&state);
+            if let Some(message) = source
+                .respond_cv2(http, &crate::shared::cv2::panel_data(&embed, &rows), true)
+                .await
+            {
+                super::panel::save_panel_state(data, message.id.get(), state);
+            }
+        }
+        "support" => {
+            let mut state = crate::features::support::panel::PanelUiState {
+                owner_id: user_id,
+                ..Default::default()
+            };
+            state.genre = Some(spec.genre.clone());
+            state.action = Some(spec.value.clone());
+            state.shortcut_mode = true;
+            state.history = crate::features::support::panel::history_options(
+                data,
+                guild_id as i64,
+                user_id as i64,
+            );
+            let embed = crate::features::support::panel::panel_embed();
+            let rows = crate::features::support::panel::panel_components(&state);
+            if let Some(message) = source
+                .respond_cv2(http, &crate::shared::cv2::panel_data(&embed, &rows), false)
+                .await
+            {
+                crate::features::support::panel::save_state(data, message.id.get(), state);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// 編集パネルの「決定」共通部。保留中ターゲットを取り出し、
+/// パネルの現在選択でショートカットを更新する。処理したら true。
+async fn commit_pending(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    root: &str,
+    genre: Option<String>,
+    action_value: Option<String>,
+) -> bool {
+    let guild_id = interaction.guild_id.map(|g| g.get()).unwrap_or(0);
+    let user_id = interaction.user.id.get();
+    let pending = data
+        .pending_quick_edits
+        .lock()
+        .unwrap()
+        .remove(&(guild_id, user_id));
+    let Some(pending) = pending else {
+        return false;
+    };
+    let Some(item_id) = pending.item_id.clone() else {
+        return false;
+    };
+    let Some(value) = action_value else {
+        let _ = respond_ephemeral(http, interaction, "機能を選択してから押してください。").await;
+        // 保留は消費しない（選び直して再試行できるように戻す）。
+        data.pending_quick_edits
+            .lock()
+            .unwrap()
+            .insert((guild_id, user_id), pending);
+        return true;
+    };
+    let mut action = crate::logic::general::shortcut_settings::ShortcutAction::new(root, &value);
+    action.genre = genre;
+    let params = if pending.params.is_empty() {
+        None
+    } else {
+        Some(pending.params.clone())
+    };
+    match super::shortcuts::update_shortcut(
+        data,
+        guild_id as i64,
+        user_id as i64,
+        &item_id,
+        None,
+        Some(action),
+        params,
+    ) {
+        Ok(_) => {
+            let _ = respond_ephemeral(http, interaction, "ショートカットを更新しました。").await;
+        }
+        Err(message) => {
+            let _ = respond_ephemeral(http, interaction, &message).await;
+        }
+    }
+    true
+}
+
+/// /general 編集パネルの「決定」（panel.rs から呼ばれる、バッチ BT）。
+pub async fn handle_panel_commit(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    state: &crate::logic::general::panel::GeneralPanelState,
+) -> bool {
+    commit_pending(
         http,
+        data,
         interaction,
-        &format!(
-            "「{}」の実行委譲は未接続です（TODO: panel dispatch 統合待ち）。",
-            spec.label
-        ),
+        "general",
+        state.genre.clone(),
+        state.action.clone(),
     )
-    .await;
+    .await
+}
+
+/// /support 編集パネルの「決定」（support/panel.rs から呼ばれる）。
+pub async fn handle_panel_commit_support(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    state: &crate::features::support::panel::PanelUiState,
+) -> bool {
+    commit_pending(
+        http,
+        data,
+        interaction,
+        "support",
+        state.genre.clone(),
+        state.action.clone(),
+    )
+    .await
 }
 
 /// /quick: 全機能から検索して直接実行する（原本 QuickCog.quick）。
@@ -153,19 +364,8 @@ pub async fn quick(
             .await?;
         }
         QuickResolution::Ready(spec) => {
-            // TODO: dispatch 委譲（dispatch_delegated 参照）。スラッシュ
-            // コマンドの Interaction は ComponentInteraction ではないため、
-            // 統合時は委譲先のシグネチャに合わせてここを差し替える。
-            let _ = (data, http);
-            ctx.send(
-                CreateReply::default()
-                    .content(format!(
-                        "「{}」の実行委譲は未接続です（TODO: panel dispatch 統合待ち）。",
-                        spec.label
-                    ))
-                    .ephemeral(true),
-            )
-            .await?;
+            let spec = spec.clone();
+            execute_from_command(ctx, &spec, &[]).await?;
         }
         QuickResolution::NeedsParams(spec, missing) => {
             let missing: Vec<_> = missing.into_iter().cloned().collect();
@@ -260,17 +460,12 @@ pub async fn quick(
                     let _ = respond_modal_ephemeral(http, &submit, &message).await;
                     return Ok(());
                 }
-                // 検証済み。実行委譲は統合待ち（submit は ModalInteraction
-                // のため、委譲先が決まったらここで followup へ切り替える）。
-                let _ = respond_modal_ephemeral(
-                    http,
-                    &submit,
-                    &format!(
-                        "「{}」の引数を受け付けました。実行委譲は未接続です（TODO）。",
-                        spec.label
-                    ),
-                )
-                .await;
+                // 検証済み。モーダル送信を起点として実行する
+                // （Python 版 dispatch_action(interaction=submit) 相当）。
+                // vc / game は poise の Context が必要なため、この
+                // フローでは general / support / help のみ実行する。
+                let source = crate::features::action_source::ActionSource::Modal(&submit);
+                dispatch_action(http, data, &source, spec, &converted).await;
             }
         }
     }

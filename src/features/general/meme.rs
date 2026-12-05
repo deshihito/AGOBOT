@@ -39,7 +39,7 @@ use serenity::{
 };
 
 use crate::features::game::lobby::respond_ephemeral;
-use crate::features::game::party::{modal_field, prompt_modal, respond_modal_ephemeral};
+use crate::features::game::party::{modal_field, respond_modal_ephemeral};
 use crate::features::{Context, Data, Error};
 use crate::logic::general::attachment_wait::WaitOutcome;
 use crate::logic::general::meme::{
@@ -483,23 +483,15 @@ fn text_modal() -> CreateModal {
 
 /// /general パネル dispatch 値 "meme_create" の入口。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let shard = http.shard.clone();
-    let Some(submit) = prompt_modal(
-        http,
-        &shard,
-        interaction,
-        text_modal(),
-        MODAL_CUSTOM_ID,
-        owner,
-        300,
-    )
-    .await
+    let Some(submit) = source
+        .prompt_modal(http, text_modal(), MODAL_CUSTOM_ID, 300)
+        .await
     else {
         return Ok(());
     };
@@ -623,26 +615,20 @@ async fn wait_and_build(
 
 /// /general パネル dispatch 値 "meme_help" の入口（使い方 Embed）。
 pub async fn open_help_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     _data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     _owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let embed = CreateEmbed::new()
         .title("meme作成")
         .color(0xFFFFFF)
         .description(
             "**作り方**\n・`/general` → 画像作成 → **memeを作成**：上/下テキストを入力したあと、同じチャンネルにベースにしたい画像を投稿してください（120秒以内）。\n・画像のあるメッセージを右クリック(スマホは長押し) → アプリ → **meme画像にする**：その画像（無ければ投稿者のアバター）がベースになります。\n\n**仕様**\n・上テキスト/下テキストは各100文字まで。どちらか一方だけでも作れます。\n・GIFアニメは1フレーム目を使った静止画になります。出力は常にPNGです。\n・ベース画像は最大8MBまで。生成画像は最大1200x1200に収まります。\n・アバターをベースにする場合のみ、MIQの引用拒否設定が適用されます。",
         );
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new().embed(embed),
-            ),
-        )
-        .await?;
+    source
+        .respond_with(http, None, Some(embed), Vec::new(), Vec::new(), false)
+        .await;
     Ok(())
 }
 

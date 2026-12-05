@@ -35,14 +35,13 @@ use poise::CreateReply;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
-    CreateEmbedFooter, CreateInputText, CreateInteractionResponse,
-    CreateInteractionResponseMessage, CreateModal, CreateSelectMenu, CreateSelectMenuKind,
-    CreateSelectMenuOption, InputTextStyle, Message,
+    ButtonStyle, CreateActionRow, CreateButton, CreateEmbed, CreateEmbedFooter, CreateInputText,
+    CreateInteractionResponse, CreateInteractionResponseMessage, CreateModal, CreateSelectMenu,
+    CreateSelectMenuKind, CreateSelectMenuOption, InputTextStyle, Message,
 };
 
 use super::econ::{epoch_from_iso, followup_text, iso_from_epoch, now_secs, wait_owner_action};
-use crate::features::game::lobby::{prompt_modal, respond_ephemeral, start_ephemeral};
+use crate::features::game::lobby::prompt_modal;
 use crate::features::game::prison_block;
 use crate::features::{Context, Data, Error};
 use crate::logic::game::hub::prison::format_remaining;
@@ -884,28 +883,35 @@ fn parse_count(raw: &str) -> Option<i64> {
 
 /// 買う/売る/使うの候補セレクト→数量モーダルの流れ（Python 版 ItemPickView）。
 pub async fn run_pick_flow(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     action: &'static str,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let owner = interaction.user.id.get();
+    let owner = source.user_id();
     let options = pick_options(&data.items, owner, action, now_secs());
     if options.is_empty() {
-        respond_ephemeral(http, interaction, "対象のアイテムがありません。").await?;
+        source
+            .respond_ephemeral(http, "対象のアイテムがありません。")
+            .await?;
         return Ok(());
     }
     let select = CreateSelectMenu::new("items:pick", CreateSelectMenuKind::String { options })
         .placeholder("アイテムを選択してください");
-    let message = start_ephemeral(
-        http,
-        interaction,
-        pick_title(action),
-        vec![CreateActionRow::SelectMenu(select)],
-    )
-    .await?;
-    let shard = ctx.serenity_context().shard.clone();
+    let Some(message) = source
+        .respond_with(
+            http,
+            Some(pick_title(action).to_string()),
+            None,
+            vec![CreateActionRow::SelectMenu(select)],
+            Vec::new(),
+            true,
+        )
+        .await
+    else {
+        return Ok(());
+    };
+    let shard = http.shard.clone();
     let Some(picked) = wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await else {
         return Ok(());
     };
@@ -975,13 +981,12 @@ pub async fn run_pick_flow(
 /// アイテムパネルを進行する（Python 版 ItemsView）。
 /// 呼び出し側が送ったメッセージに対してボタン操作を受ける。
 pub async fn drive_items_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -996,9 +1001,33 @@ pub async fn drive_items_panel(
             return Ok(());
         };
         match interaction.data.custom_id.as_str() {
-            "items:buy" => run_pick_flow(ctx, data, &interaction, "buy").await?,
-            "items:sell" => run_pick_flow(ctx, data, &interaction, "sell").await?,
-            "items:use" => run_pick_flow(ctx, data, &interaction, "use").await?,
+            "items:buy" => {
+                run_pick_flow(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                    "buy",
+                )
+                .await?
+            }
+            "items:sell" => {
+                run_pick_flow(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                    "sell",
+                )
+                .await?
+            }
+            "items:use" => {
+                run_pick_flow(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                    "use",
+                )
+                .await?
+            }
             "items:open_box" => {
                 interaction
                     .create_response(
@@ -1017,12 +1046,11 @@ pub async fn drive_items_panel(
 /// アイテム名＋数量のモーダルで売却する（マネーパネルの「売る」用。
 /// Python 版 ItemAmountModal(action="sell")）。
 pub async fn run_sell_modal(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let owner = interaction.user.id.get();
+    let owner = source.user_id();
     let modal = CreateModal::new("items:amount_sell", "アイテムを売る").components(vec![
         CreateActionRow::InputText(
             CreateInputText::new(InputTextStyle::Short, "アイテム名", "item")
@@ -1036,17 +1064,9 @@ pub async fn run_sell_modal(
                 .required(false),
         ),
     ]);
-    let shard = ctx.serenity_context().shard.clone();
-    let Some(submit) = prompt_modal(
-        http,
-        &shard,
-        interaction,
-        modal,
-        "items:amount_sell",
-        owner,
-        PANEL_TIMEOUT,
-    )
-    .await
+    let Some(submit) = source
+        .prompt_modal(http, modal, "items:amount_sell", PANEL_TIMEOUT.as_secs())
+        .await
     else {
         return Ok(());
     };
@@ -1104,7 +1124,7 @@ pub async fn items(ctx: Context<'_>) -> Result<(), Error> {
     }
     let reply = ctx.send(reply_builder).await?;
     let message = reply.message().await?.into_owned();
-    drive_items_panel(&ctx, data, message, owner).await
+    drive_items_panel(ctx.serenity_context(), data, message, owner).await
 }
 
 #[cfg(test)]

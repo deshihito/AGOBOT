@@ -17,12 +17,12 @@ use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ChannelId, CreateActionRow, CreateButton, CreateEmbed, CreateInputText, CreateModal,
-    CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, GuildId, InputTextStyle,
-    ModalInteraction,
+    ChannelId, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateInputText,
+    CreateModal, CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, GuildId,
+    InputTextStyle, ModalInteraction,
 };
 
-use crate::features::{Context, Error};
+use crate::features::{Context, Data, Error};
 use crate::logic::vc::common::{actions_of_genre, format_elapsed, VOICE_GENRES};
 use crate::logic::vc::music::{format_search_duration, search_option_label};
 use crate::logic::vc::voice_session::{can_leave, feature_label, stop_hint, MemberRef};
@@ -286,7 +286,11 @@ pub async fn shutdown_guild_voice(
 
 /// 状態 Embed（元: hub.py の status_embed）。
 pub fn status_embed(ctx: Context<'_>, guild_id: GuildId) -> CreateEmbed {
-    let data = ctx.data();
+    status_embed_for(ctx.data(), guild_id)
+}
+
+/// status_embed の Data 直接版（パネル着地・開き直し用、バッチ BT）。
+pub fn status_embed_for(data: &Data, guild_id: GuildId) -> CreateEmbed {
     let sessions = data.vc.sessions.lock().unwrap();
     match sessions.get(&guild_id.get()) {
         Some(session) => {
@@ -460,7 +464,7 @@ pub async fn handle_voice_state_update(
 /// ジャンルセレクトの行（/vc パネル初期表示）。
 fn genre_row() -> CreateActionRow {
     let genre_menu = CreateSelectMenu::new(
-        "vc:genre",
+        "panel:vc:genre",
         CreateSelectMenuKind::String {
             options: VOICE_GENRES
                 .iter()
@@ -483,7 +487,7 @@ fn genre_row() -> CreateActionRow {
 fn action_row(genre: &str) -> Option<CreateActionRow> {
     let actions = actions_of_genre(genre)?;
     let action_menu = CreateSelectMenu::new(
-        "vc:action",
+        "panel:vc:action",
         CreateSelectMenuKind::String {
             options: actions
                 .iter()
@@ -518,6 +522,16 @@ pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
             .store(true, std::sync::atomic::Ordering::SeqCst);
     }
     let shard = ctx.serenity_context().shard.clone();
+    ctx.data()
+        .live_panels
+        .lock()
+        .unwrap()
+        .insert(message.id.get());
+    ctx.data()
+        .vc_panels
+        .lock()
+        .unwrap()
+        .insert(message.id.get(), (ctx.author().id.get(), None));
     let mut stream = Box::pin(
         message
             .await_component_interactions(&shard)
@@ -535,8 +549,12 @@ pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
             continue;
         };
         match interaction.data.custom_id.as_str() {
-            "vc:genre" => {
+            "panel:vc:genre" => {
                 current_genre = Some(value.clone());
+                ctx.data().vc_panels.lock().unwrap().insert(
+                    message.id.get(),
+                    (ctx.author().id.get(), current_genre.clone()),
+                );
                 let Some(row) = action_row(value) else {
                     continue;
                 };
@@ -547,7 +565,7 @@ pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
                 )
                 .await;
             }
-            "vc:action" => {
+            "panel:vc:action" => {
                 // BOT fixer のコマンド制限（Python 版 dispatch_voice_action の guard）。
                 let action_id = format!("vc:{value}");
                 if !crate::features::support::guard::guard_component(
@@ -576,11 +594,164 @@ pub async fn vc(ctx: Context<'_>) -> Result<(), Error> {
                     .await;
                 dispatch_panel_action(ctx, guild_id, value).await;
                 let _ = current_genre.take();
+                ctx.data()
+                    .vc_panels
+                    .lock()
+                    .unwrap()
+                    .insert(message.id.get(), (ctx.author().id.get(), None));
             }
             _ => {}
         }
     }
     Ok(())
+}
+
+/// ジャンルワープのボタン行（Python 版 panel_warps の genre
+/// スコープ。対象が無ければ None）。
+fn warp_row_for(genre: Option<&str>) -> Option<CreateActionRow> {
+    let warps = crate::logic::panel_warps::warps_from_scope("vc", genre, "genre");
+    if warps.is_empty() {
+        return None;
+    }
+    Some(CreateActionRow::Buttons(
+        warps
+            .iter()
+            .map(|warp| {
+                serenity::CreateButton::new(crate::logic::panel_warps::warp_custom_id("vc", warp))
+                    .label(format!(
+                        "↗ {}",
+                        crate::features::general::panel::warp_button_label(warp)
+                    ))
+                    .style(serenity::ButtonStyle::Secondary)
+            })
+            .collect(),
+    ))
+}
+
+/// ジャンル状態からパネルの行を組む（着地・開き直し用）。
+fn panel_rows_for(genre: Option<&str>) -> Vec<CreateActionRow> {
+    let mut rows = match genre {
+        Some(genre) => action_row(genre)
+            .map(|row| vec![row])
+            .unwrap_or_else(|| vec![genre_row()]),
+        None => vec![genre_row()],
+    };
+    if let Some(row) = warp_row_for(genre) {
+        rows.push(row);
+    }
+    rows
+}
+
+/// 他パネル・復旧経路から /vc パネルを ephemeral で開き直す
+/// （バッチ BT）。状態を台帳へ登録し、以降は状態駆動で受ける。
+pub async fn open_panel_ephemeral_state(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    genre: Option<&str>,
+    owner: u64,
+) -> bool {
+    let Some(guild_id) = interaction.guild_id else {
+        return false;
+    };
+    let embed = status_embed_for(data, guild_id);
+    let rows = panel_rows_for(genre);
+    let Some(message) =
+        crate::features::panel_v2::respond_panel_ephemeral(http, interaction, &embed, &rows).await
+    else {
+        return false;
+    };
+    data.vc_panels
+        .lock()
+        .unwrap()
+        .insert(message.id.get(), (owner, genre.map(str::to_string)));
+    true
+}
+
+/// ジャンルワープの着地（現在のメッセージを /vc パネルへ差し替え）。
+pub async fn land_panel_on_message(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    genre: Option<&str>,
+    owner: u64,
+) {
+    let Some(guild_id) = interaction.guild_id else {
+        return;
+    };
+    let embed = status_embed_for(data, guild_id);
+    let rows = panel_rows_for(genre);
+    if crate::shared::cv2::respond_update(
+        &http.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&embed, &rows),
+    )
+    .await
+    .is_ok()
+    {
+        data.vc_panels.lock().unwrap().insert(
+            interaction.message.id.get(),
+            (owner, genre.map(str::to_string)),
+        );
+    }
+}
+
+/// 状態駆動のフォールバック処理（panel_recovery 経由、バッチ BT）。
+/// ジャンル航行のみ受け、アクション実行は poise の Context が必要な
+/// ため /vc コマンド起点のコレクタに限る（台帳に理由を明記）。
+pub async fn handle_component(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+) -> bool {
+    let message_id = interaction.message.id.get();
+    if data.live_panels.lock().unwrap().contains(&message_id) {
+        return true;
+    }
+    let state = data.vc_panels.lock().unwrap().get(&message_id).cloned();
+    let Some((owner, _genre)) = state else {
+        return false;
+    };
+    if interaction.user.id.get() != owner {
+        return true;
+    }
+    let Some(guild_id) = interaction.guild_id else {
+        return true;
+    };
+    if interaction.data.custom_id == "panel:vc:genre" {
+        if let serenity::ComponentInteractionDataKind::StringSelect { values } =
+            &interaction.data.kind
+        {
+            if let Some(value) = values.first() {
+                data.vc_panels
+                    .lock()
+                    .unwrap()
+                    .insert(message_id, (owner, Some(value.clone())));
+                if let Some(row) = action_row(value) {
+                    let _ = crate::shared::cv2::respond_update(
+                        &http.http,
+                        interaction,
+                        &crate::shared::cv2::panel_edit_data(
+                            &status_embed_for(data, guild_id),
+                            &[row],
+                        ),
+                    )
+                    .await;
+                }
+            }
+        }
+        return true;
+    }
+    if interaction.data.custom_id.starts_with("panel:vc:warp_") {
+        if let Some((to_root, to_genre)) =
+            crate::logic::panel_warps::parse_warp_target(&interaction.data.custom_id)
+        {
+            crate::features::panel_open::land_warp(http, data, interaction, to_root, to_genre)
+                .await;
+        }
+        return true;
+    }
+    false
 }
 
 /// 楽曲検索のモーダル（元: hub.MusicSearchModal）。
@@ -876,7 +1047,7 @@ async fn music_search_panel_flow(ctx: Context<'_>, guild_id: GuildId) {
 }
 
 /// /vc パネルのアクション振り分け（元: hub.dispatch_voice_action）。
-async fn dispatch_panel_action(ctx: Context<'_>, guild_id: GuildId, value: &str) {
+pub async fn dispatch_panel_action(ctx: Context<'_>, guild_id: GuildId, value: &str) {
     let _ = guild_id;
     match value {
         "join" => {
@@ -1193,11 +1364,11 @@ mod tests {
         let row_json = serde_json::to_value(genre_row()).unwrap();
         let options = row_json["components"][0]["options"].as_array().unwrap();
         assert_eq!(options.len(), VOICE_GENRES.len());
-        assert_eq!(row_json["components"][0]["custom_id"], "vc:genre");
+        assert_eq!(row_json["components"][0]["custom_id"], "panel:vc:genre");
         for (genre, _, _) in VOICE_GENRES {
             let row = action_row(genre).expect("既知ジャンルの行");
             let row_json = serde_json::to_value(row).unwrap();
-            assert_eq!(row_json["components"][0]["custom_id"], "vc:action");
+            assert_eq!(row_json["components"][0]["custom_id"], "panel:vc:action");
             assert!(!row_json["components"][0]["options"]
                 .as_array()
                 .unwrap()
@@ -1216,7 +1387,7 @@ mod tests {
         let container = &data["components"][0];
         assert_eq!(container["type"], 17);
         let text = serde_json::to_string(container).unwrap();
-        assert!(text.contains("vc:genre"));
+        assert!(text.contains("panel:vc:genre"));
     }
 
     #[test]

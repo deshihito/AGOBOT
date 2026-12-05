@@ -15,13 +15,12 @@ use std::time::Duration;
 use poise::serenity_prelude as serenity;
 use poise::CreateReply;
 use serenity::{
-    ButtonStyle, ChannelId, ComponentInteraction, CreateActionRow, CreateButton, CreateInputText,
+    ButtonStyle, ChannelId, CreateActionRow, CreateButton, CreateInputText,
     CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage, CreateModal,
     InputTextStyle, Message, UserId,
 };
 
 use super::econ::{disable_components, wait_owner_action};
-use crate::features::game::lobby::prompt_modal;
 use crate::features::game::prison_block;
 use crate::features::{Context, Data, Error};
 use crate::logic::general::panel::{pay_confirm_text, pay_modal_precheck, pay_timeout_text};
@@ -165,7 +164,7 @@ fn confirm_components() -> Vec<CreateActionRow> {
 /// 確認メッセージ（ephemeral で投稿済み）を操作する。
 #[allow(clippy::too_many_arguments)]
 pub async fn drive_pay_confirm(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     mut message: Message,
     channel_id: ChannelId,
@@ -174,8 +173,7 @@ pub async fn drive_pay_confirm(
     receiver_is_bot: bool,
     amount: i64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let Some(interaction) =
         wait_owner_action(http, &shard, &message, sender_id, CONFIRM_TIMEOUT).await
     else {
@@ -267,24 +265,15 @@ fn pay_modal() -> CreateModal {
 
 /// 送金モーダルを開き、確認ビューまで進める（マネーパネル用）。
 pub async fn open_pay_modal(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
-    let sender_id = interaction.user.id.get();
-    let channel_id = interaction.channel_id;
-    let Some(submit) = prompt_modal(
-        http,
-        &shard,
-        interaction,
-        pay_modal(),
-        "pay:modal",
-        sender_id,
-        CONFIRM_TIMEOUT,
-    )
-    .await
+    let sender_id = source.user_id();
+    let channel_id = source.channel_id();
+    let Some(submit) = source
+        .prompt_modal(http, pay_modal(), "pay:modal", CONFIRM_TIMEOUT.as_secs())
+        .await
     else {
         return Ok(());
     };
@@ -342,7 +331,7 @@ pub async fn open_pay_modal(
         .await?;
     if let Ok(message) = submit.get_response(http).await {
         drive_pay_confirm(
-            ctx,
+            http,
             data,
             message,
             channel_id,
@@ -381,7 +370,7 @@ pub async fn pay(
         .await?;
     let message = reply.message().await?.into_owned();
     drive_pay_confirm(
-        &ctx,
+        ctx.serenity_context(),
         ctx.data(),
         message,
         ctx.channel_id(),

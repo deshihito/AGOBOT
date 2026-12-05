@@ -63,6 +63,10 @@ pub struct PanelUiState {
     /// 「よく使う／最近」履歴セレクトの選択肢（ラベル, 値）。
     /// 履歴があるときだけ先頭行に出る（Python 版 SupportHistorySelect）。
     pub history: Vec<(String, String)>,
+    /// 最後に選択したアクション（ショートカット登録の対象、バッチ BT）。
+    pub action: Option<String>,
+    /// /quick の編集フローから開かれたパネルか（決定ボタンの表示）。
+    pub shortcut_mode: bool,
 }
 
 /// パネル Embed（Python 版 SupportPanelView.embed）。
@@ -142,6 +146,69 @@ pub fn panel_components(state: &PanelUiState) -> Vec<CreateActionRow> {
             ]));
         }
     }
+    // ジャンルワープ（Python 版 panel_warps の genre スコープ）。
+    let genre_warps =
+        crate::logic::panel_warps::warps_from_scope("support", state.genre.as_deref(), "genre");
+    if !genre_warps.is_empty() {
+        rows.push(CreateActionRow::Buttons(
+            genre_warps
+                .iter()
+                .map(|warp| {
+                    CreateButton::new(crate::logic::panel_warps::warp_custom_id("support", warp))
+                        .label(format!(
+                            "↗ {}",
+                            crate::features::general::panel::warp_button_label(warp)
+                        ))
+                        .style(ButtonStyle::Secondary)
+                })
+                .collect(),
+        ));
+    }
+    // 選択中アクションへのワープ（action スコープ）。
+    if let Some(action) = state.action.as_deref() {
+        let action_warps: Vec<_> = crate::logic::panel_warps::warps_from_scope(
+            "support",
+            state.genre.as_deref(),
+            "action",
+        )
+        .into_iter()
+        .filter(|warp| warp.anchor == Some(action))
+        .collect();
+        if !action_warps.is_empty() {
+            rows.push(CreateActionRow::Buttons(
+                action_warps
+                    .iter()
+                    .map(|warp| {
+                        CreateButton::new(crate::logic::panel_warps::warp_custom_id(
+                            "support", warp,
+                        ))
+                        .label(format!(
+                            "↗ {}",
+                            crate::features::general::panel::warp_button_label(warp)
+                        ))
+                        .style(ButtonStyle::Secondary)
+                    })
+                    .collect(),
+            ));
+        }
+    }
+    // ショートカット登録/決定（Python 版 PanelActionView の row=4）。
+    if state.shortcut_mode {
+        rows.push(CreateActionRow::Buttons(vec![
+            CreateButton::new("panel:support:register")
+                .label("⭐ ショートカットに登録")
+                .style(ButtonStyle::Secondary),
+            CreateButton::new("panel:support:commit")
+                .label("決定")
+                .style(ButtonStyle::Success),
+        ]));
+    } else {
+        rows.push(CreateActionRow::Buttons(vec![CreateButton::new(
+            "panel:support:register",
+        )
+        .label("⭐ ショートカットに登録")
+        .style(ButtonStyle::Secondary)]));
+    }
     rows
 }
 
@@ -206,7 +273,7 @@ pub async fn support(ctx: Context<'_>) -> Result<(), Error> {
 }
 
 /// 「よく使う／最近」履歴の選択肢を現在の利用履歴から作る。
-fn history_options(data: &Data, guild_id: i64, user_id: i64) -> Vec<(String, String)> {
+pub fn history_options(data: &Data, guild_id: i64, user_id: i64) -> Vec<(String, String)> {
     if guild_id == 0 {
         return Vec::new();
     }
@@ -251,24 +318,41 @@ pub async fn edit_panel(
     Ok(())
 }
 
-/// 機能セレクトの dispatch（Python 版 SupportCog.dispatch のうち
-/// この配線で到達可能な分岐）。
-async fn dispatch(
+/// 設定画面の開き方（コンポーネント起点はパネル編集、それ以外は
+/// 新規メッセージ。バッチ BT）。
+async fn open_feature_dispatch(
     ctx: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
+    state: &mut PanelUiState,
+    key: &str,
+    notice: Option<String>,
+) -> Result<(), Error> {
+    match source {
+        crate::features::action_source::ActionSource::Component(interaction) => {
+            settings::open_feature(ctx, data, interaction, state, key, notice).await
+        }
+        _ => settings::open_feature_new(ctx, data, source, state, key, notice).await,
+    }
+}
+/// 機能セレクトの dispatch（Python 版 SupportCog.dispatch のうち
+/// この配線で到達可能な分岐）。
+pub async fn dispatch(
+    ctx: &serenity::Context,
+    data: &Data,
+    source: &crate::features::action_source::ActionSource<'_>,
     state: &mut PanelUiState,
     selected: &str,
 ) -> Result<(), Error> {
     // 権限チェック（assist_* はサーバーの管理、他は対応表どおり）。
-    let perms = super::support_permissions(interaction.member.as_ref());
+    let perms = super::support_permissions(source.member());
     if let Some(message) = permission_denied_message(selected, &perms) {
-        return super::respond_ephemeral(ctx, interaction, &message).await;
+        return source.respond_ephemeral(ctx, &message).await;
     }
 
     // command_control のガード（Python 版 dispatch の guard 呼び出し）。
     let action_id = format!("support:{selected}");
-    if !super::guard::guard_component(ctx, data, interaction, &action_id).await {
+    if !super::guard::guard_source(ctx, data, source, &action_id).await {
         return Ok(());
     }
     // 利用履歴の記録（Python 版 _record_dispatch_history 相当）。
@@ -276,17 +360,17 @@ async fn dispatch(
         let mut usage = data.support_ops.usage.lock().unwrap();
         usage.record_action(&action_id, super::ops_state::now_unix());
     }
-    if let Some(guild_id) = interaction.guild_id {
+    if let Some(guild_id) = source.guild_id() {
         crate::features::general::quick::record_action_usage(
             data,
             guild_id.get() as i64,
-            interaction.user.id.get() as i64,
+            source.user_id() as i64,
             &action_id,
         );
     }
 
     // バッチ BG の設定画面群（別メッセージの ephemeral で開く）。
-    if super::panels2::dispatch(ctx, data, interaction, selected).await? {
+    if super::panels2::dispatch(ctx, data, source, selected).await? {
         return Ok(());
     }
 
@@ -296,7 +380,7 @@ async fn dispatch(
             return super::logs::open_settings(
                 ctx,
                 data,
-                interaction,
+                source,
                 crate::logic::support::common::VC_LOG_SECTION,
             )
             .await;
@@ -305,7 +389,7 @@ async fn dispatch(
             return super::logs::open_settings(
                 ctx,
                 data,
-                interaction,
+                source,
                 crate::logic::support::common::MESSAGE_LOG_SECTION,
             )
             .await;
@@ -314,35 +398,30 @@ async fn dispatch(
             return super::logs::open_settings(
                 ctx,
                 data,
-                interaction,
+                source,
                 crate::logic::support::common::MODERATION_LOG_SECTION,
             )
             .await;
         }
         "commentgacha" => {
-            return super::commentgacha::open_settings(ctx, data, interaction).await;
+            return super::commentgacha::open_settings(ctx, data, source).await;
         }
         _ => {}
     }
 
     // preset 入口（汎用 assist_ 分岐より前に処理する）。
     if let Some((key, _preset, notice)) = assist_preset(selected) {
-        return settings::open_feature(
-            ctx,
-            data,
-            interaction,
-            state,
-            key,
-            Some(notice.to_string()),
-        )
-        .await;
+        return open_feature_dispatch(ctx, data, source, state, key, Some(notice.to_string()))
+            .await;
     }
 
     if let Some(key) = selected.strip_prefix("assist_") {
         if settings::is_feature(key) {
-            return settings::open_feature(ctx, data, interaction, state, key, None).await;
+            return open_feature_dispatch(ctx, data, source, state, key, None).await;
         }
-        return super::respond_ephemeral(ctx, interaction, "設定画面を開き直してください。").await;
+        return source
+            .respond_ephemeral(ctx, "設定画面を開き直してください。")
+            .await;
     }
 
     if selected == "tempvoice_panel" {
@@ -355,41 +434,41 @@ async fn dispatch(
                  一時VCの作成条件や送信先などの設定は、下のボタンから開けます。",
             )
             .color(COLOR);
-        crate::shared::cv2::respond_message(
-            &ctx.http,
-            interaction,
-            &crate::shared::cv2::panel_data(
-                &embed,
-                &[CreateActionRow::Buttons(vec![CreateButton::new(
-                    "support:tempvoice_panel:settings",
-                )
-                .label("一時VC設定を開く")
-                .style(ButtonStyle::Primary)])],
-            ),
-            true,
-        )
-        .await?;
+        source
+            .respond_cv2(
+                ctx,
+                &crate::shared::cv2::panel_data(
+                    &embed,
+                    &[CreateActionRow::Buttons(vec![CreateButton::new(
+                        "support:tempvoice_panel:settings",
+                    )
+                    .label("一時VC設定を開く")
+                    .style(ButtonStyle::Primary)])],
+                ),
+                true,
+            )
+            .await;
         return Ok(());
     }
 
     if selected == "server_assist" {
         // 旧ハブ値の互換分岐。
-        return super::respond_ephemeral(
-            ctx,
-            interaction,
-            "サーバーアシストは /support の各ジャンルに分かれました。\
+        return source
+            .respond_ephemeral(
+                ctx,
+                "サーバーアシストは /support の各ジャンルに分かれました。\
              使いたい機能は /support パネルのジャンルから選んでください。",
-        )
-        .await;
+            )
+            .await;
     }
 
     // それ以外の機能はこの配線では未読込（Python 版 _missing 相当）。
-    super::respond_ephemeral(
-        ctx,
-        interaction,
-        &format!("{}機能が読み込まれていません。", missing_name(selected)),
-    )
-    .await
+    source
+        .respond_ephemeral(
+            ctx,
+            &format!("{}機能が読み込まれていません。", missing_name(selected)),
+        )
+        .await
 }
 
 /// パネルのコンポーネント操作（custom_id は panel:support:* ）。
@@ -420,7 +499,15 @@ pub async fn handle_component(
             match values.first() {
                 Some(selected) => {
                     let selected = selected.clone();
-                    dispatch(ctx, data, interaction, &mut state, &selected).await
+                    state.action = Some(selected.clone());
+                    dispatch(
+                        ctx,
+                        data,
+                        &crate::features::action_source::ActionSource::Component(interaction),
+                        &mut state,
+                        &selected,
+                    )
+                    .await
                 }
                 None => Ok(()),
             }
@@ -438,7 +525,15 @@ pub async fn handle_component(
             match values.first() {
                 Some(selected) => {
                     let selected = selected.clone();
-                    dispatch(ctx, data, interaction, &mut state, &selected).await
+                    state.action = Some(selected.clone());
+                    dispatch(
+                        ctx,
+                        data,
+                        &crate::features::action_source::ActionSource::Component(interaction),
+                        &mut state,
+                        &selected,
+                    )
+                    .await
                 }
                 None => Ok(()),
             }
@@ -454,6 +549,37 @@ pub async fn handle_component(
                 state.action_page = moved_page(state.action_page as i64, delta, pages.len());
             }
             edit_panel(ctx, interaction, &state).await
+        }
+        "panel:support:register" => {
+            crate::features::general::shortcuts::begin_shortcut_registration(
+                ctx,
+                data,
+                interaction,
+                "support",
+                state.action.clone(),
+                state.shortcut_mode,
+            )
+            .await;
+            Ok(())
+        }
+        "panel:support:commit" => {
+            crate::features::general::quick::handle_panel_commit_support(
+                ctx,
+                data,
+                interaction,
+                &state,
+            )
+            .await;
+            Ok(())
+        }
+        custom_id if custom_id.starts_with("panel:support:warp_") => {
+            if let Some((to_root, to_genre)) =
+                crate::logic::panel_warps::parse_warp_target(custom_id)
+            {
+                crate::features::panel_open::land_warp(ctx, data, interaction, to_root, to_genre)
+                    .await;
+            }
+            Ok(())
         }
         _ => Ok(()),
     };

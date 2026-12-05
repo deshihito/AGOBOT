@@ -96,6 +96,8 @@ pub struct GeneralPanelState {
     pub action: Option<String>,
     pub action_page: usize,
     pub shortcut_mode: bool,
+    /// パネルの所有者（状態駆動ハンドラの本人確認用、バッチ BT）。
+    pub owner_id: u64,
 }
 
 impl GeneralPanelState {
@@ -134,6 +136,7 @@ impl GeneralPanelState {
             action: saved_action.map(|a| a.to_string()),
             action_page,
             shortcut_mode,
+            owner_id: 0,
         }
     }
 

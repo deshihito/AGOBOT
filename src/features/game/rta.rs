@@ -888,7 +888,7 @@ fn board_embed(
 pub async fn open_board(
     http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     kind: BoardKind,
     slowest: bool,
     scope: BoardScope,
@@ -898,28 +898,24 @@ pub async fn open_board(
         BoardKind::Nurupo => "nurupoboard",
         BoardKind::Sokunuke => "sokuboard",
     };
-    let guild_id = interaction.guild_id.map(|g| g.get()).unwrap_or(0);
-    let viewer = interaction.user.id.get();
+    let guild_id = source.guild_id().map(|g| g.get()).unwrap_or(0);
+    let viewer = source.user_id();
     let mut slowest = slowest;
     let mut scope = scope;
     let render = |data: &Data, slowest: bool, scope: BoardScope| {
         board_embed(data, kind, guild_id, viewer, slowest, scope)
     };
-    let responded = interaction
-        .create_response(
+    let Some(mut message) = source
+        .respond_with(
             http,
-            serenity::CreateInteractionResponse::Message(
-                serenity::CreateInteractionResponseMessage::new()
-                    .embed(render(data, slowest, scope))
-                    .components(board_buttons(prefix))
-                    .ephemeral(true),
-            ),
+            None,
+            Some(render(data, slowest, scope)),
+            board_buttons(prefix),
+            Vec::new(),
+            true,
         )
-        .await;
-    if responded.is_err() {
-        return;
-    }
-    let Ok(mut message) = interaction.get_response(http).await else {
+        .await
+    else {
         return;
     };
     let shard = http.shard.clone();

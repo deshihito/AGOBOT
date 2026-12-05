@@ -43,7 +43,7 @@ use serenity::{
 use super::econ::{disable_components, now_secs, wait_owner_action};
 use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::respond_ephemeral;
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::general::garden::{
     format_duration, new_plant, plant_status, settle_plant, Plant, Species, Stage,
     BONSAI_FORM_BANDS, BONSAI_TRAITS, POT_COUNT,
@@ -1079,13 +1079,12 @@ async fn refresh_panel(
 
 /// 庭パネルを進行する（Python 版 GardenView）。
 pub async fn drive_garden_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let mut selected: usize = 0;
     let mut armed_remove = false;
     loop {
@@ -1153,18 +1152,12 @@ pub async fn drive_garden_panel(
 
 /// /general パネル（dispatch 値 "garden"）から庭パネルを開く入口。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
-        )
-        .await?;
+    source.defer(http).await?;
     let now = now_secs();
     let user = {
         let mut garden = data.garden.lock().unwrap();
@@ -1178,8 +1171,8 @@ pub async fn open_panel(
     if let Some(bytes) = png {
         builder = builder.add_file(CreateAttachment::bytes(bytes, IMAGE_FILENAME.to_string()));
     }
-    let message = interaction.channel_id.send_message(http, builder).await?;
-    drive_garden_panel(ctx, data, message, owner).await
+    let message = source.channel_id().send_message(http, builder).await?;
+    drive_garden_panel(http, data, message, owner).await
 }
 
 /// DM 等で interaction が無い文脈向けの案内（panel 側の保険）。

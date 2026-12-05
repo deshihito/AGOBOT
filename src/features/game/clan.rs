@@ -27,7 +27,7 @@ use crate::features::game::party::{modal_field, prompt_modal, respond_modal_ephe
 use crate::features::general::econ::{
     disable_components, epoch_from_iso, followup_text, iso_from_epoch, now_secs, wait_owner_action,
 };
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::game::clan::{
     Clan, ClanMember, ClanState, Cooldown, CREATE_COST, MAX_NAME_LENGTH, RENAME_COST, STATS_LEVEL,
 };
@@ -695,13 +695,12 @@ fn text_modal(
 
 /// クランパネルを進行する（Python 版 ClanView）。
 pub async fn drive_clan_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await

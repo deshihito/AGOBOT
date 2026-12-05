@@ -23,7 +23,7 @@ use super::clan;
 use super::prison_block;
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::general::econ::{disable_components, followup_text, wait_owner_action};
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::game::clan::POINTS_GACHA_PER_PULL;
 use crate::logic::game::gacha::{
     character_by_id, character_line, roll_pulls, Character, GachaCollection, GachaUser, Rarity,
@@ -331,43 +331,45 @@ fn party_options(data: &Data, user_id: u64) -> Vec<CreateSelectMenuOption> {
 
 /// 編成パネル（ephemeral）を開いて進行する（Python 版 PartyView）。
 pub async fn drive_party_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let uid = owner.to_string();
     let owned_count = {
         let gacha = data.gacha.lock().unwrap();
         gacha.collection.owned(&uid).len()
     };
     if owned_count == 0 {
-        respond_ephemeral(
-            http,
-            interaction,
-            "所持キャラがいません。先にガチャを引いてください。",
-        )
-        .await?;
+        source
+            .respond_ephemeral(http, "所持キャラがいません。先にガチャを引いてください。")
+            .await?;
         return Ok(());
     }
     let options = party_options(data, owner);
-    let message = crate::features::game::lobby::start_ephemeral(
-        http,
-        interaction,
-        "編成するキャラを選んでください（最大3体）。",
-        vec![CreateActionRow::SelectMenu(
-            CreateSelectMenu::new(
-                "gacha:party_select",
-                CreateSelectMenuKind::String { options },
-            )
-            .placeholder("編成するキャラ（最大3体）")
-            .min_values(0)
-            .max_values(PARTY_MAX as u8),
-        )],
-    )
-    .await?;
-    let shard = ctx.serenity_context().shard.clone();
+    let Some(message) = source
+        .respond_with(
+            http,
+            Some("編成するキャラを選んでください（最大3体）。".to_string()),
+            None,
+            vec![CreateActionRow::SelectMenu(
+                CreateSelectMenu::new(
+                    "gacha:party_select",
+                    CreateSelectMenuKind::String { options },
+                )
+                .placeholder("編成するキャラ（最大3体）")
+                .min_values(0)
+                .max_values(PARTY_MAX as u8),
+            )],
+            Vec::new(),
+            true,
+        )
+        .await
+    else {
+        return Ok(());
+    };
+    let shard = http.shard.clone();
     let Some(select) = wait_owner_action(http, &shard, &message, owner, PARTY_TIMEOUT).await else {
         disable_components(http, &message).await;
         return Ok(());
@@ -395,13 +397,12 @@ pub async fn drive_party_panel(
 
 /// ガチャパネルを進行する（Python 版 GachaView）。
 pub async fn drive_gacha_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -453,7 +454,13 @@ pub async fn drive_gacha_panel(
                     .await?;
             }
             "gacha:party" => {
-                drive_party_panel(ctx, data, &interaction, owner).await?;
+                drive_party_panel(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                    owner,
+                )
+                .await?;
             }
             _ => {}
         }

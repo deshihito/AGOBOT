@@ -388,6 +388,38 @@ pub async fn open_feature(
     Ok(())
 }
 
+/// 設定画面を実行委譲起点で開く（バッチ BT）。パネルメッセージを
+/// 編集できない起点では、新しい ephemeral メッセージとして出し、
+/// 状態はそのメッセージ ID で登録する（Python 版 dispatch 経由の
+/// show_feature が新しい View を送るのと同じ結果）。
+pub async fn open_feature_new(
+    ctx: &serenity::Context,
+    data: &Data,
+    source: &crate::features::action_source::ActionSource<'_>,
+    state: &mut super::panel::PanelUiState,
+    key: &str,
+    notice: Option<String>,
+) -> Result<(), Error> {
+    state.feature = Some(key.to_string());
+    let Some(guild_id) = source.guild_id() else {
+        return source
+            .respond_ephemeral(ctx, "サーバー内で実行してください。")
+            .await;
+    };
+    let screen = render(ctx, data, guild_id, state, key, notice.as_deref()).await;
+    if let Some(message) = source
+        .respond_cv2(
+            ctx,
+            &crate::shared::cv2::panel_data(&screen.embed, &screen.components),
+            true,
+        )
+        .await
+    {
+        super::panel::save_state(data, message.id.get(), state.clone());
+    }
+    Ok(())
+}
+
 /// 現在開いている設定画面を再描画する（モーダル送信後など）。
 pub async fn refresh_screen(
     ctx: &serenity::Context,
