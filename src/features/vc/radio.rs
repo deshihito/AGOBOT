@@ -16,7 +16,9 @@ use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ChannelId, CreateActionRow, CreateButton, CreateEmbed, CreateSelectMenu, CreateSelectMenuKind,
+    ButtonStyle, ChannelId, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
+    CreateEmbedFooter, CreateInteractionResponse, CreateInteractionResponseFollowup,
+    CreateInteractionResponseMessage, CreateSelectMenu, CreateSelectMenuKind,
     CreateSelectMenuOption, GuildId,
 };
 use songbird::events::{Event, EventContext, EventHandler};
@@ -26,9 +28,10 @@ use songbird::tracks::TrackHandle;
 use crate::features::support::GuildSettingsStore;
 use crate::features::{Context, Data, Error};
 use crate::logic::support::common::Json as CommonJson;
+use crate::logic::support::emojis::{FAILED, SUCCESS};
 use crate::logic::vc::radio::{
     clean_radio_settings, station_by_id, supervise_action, Json as RadioJson, RadioSettings,
-    RadioState, SuperviseAction, FEATURE, SECTION, STATIONS,
+    RadioState, Station, SuperviseAction, FEATURE, SECTION, STATIONS,
 };
 use crate::logic::vc::voice_session::SessionState;
 
@@ -229,102 +232,74 @@ async fn play_stream(
     Ok(())
 }
 
-/// ラジオ開始（元: start_radio）。
-pub async fn start_impl(ctx: Context<'_>, station_id: Option<String>) -> Result<(), Error> {
-    let guild_id = ctx.guild_id().ok_or("サーバーの中で実行してください。")?;
-    let Some(user_channel) =
-        super::user_voice_channel(ctx.serenity_context(), guild_id, ctx.author().id)
-    else {
-        ctx.send(
-            poise::CreateReply::default()
-                .content("先にボイスチャンネルに参加してください。")
-                .ephemeral(true),
-        )
-        .await?;
-        return Ok(());
-    };
-    let mut settings = load_settings(&ctx.data().guild_settings, guild_id.get());
-    if let Some(station_id) = &station_id {
-        if station_by_id(station_id).is_none() {
-            ctx.send(
-                poise::CreateReply::default()
-                    .content("不明なラジオ局です。")
-                    .ephemeral(true),
-            )
-            .await?;
-            return Ok(());
-        }
-        settings.station = station_id.clone();
-    }
-    ctx.defer().await?;
-    if let Err(message) = super::acquire_connection(
-        ctx.serenity_context(),
-        ctx.data(),
-        guild_id.get(),
-        user_channel.get(),
-        FEATURE,
-        ctx.author().id.get(),
-        &ctx.author().name,
-        ctx.channel_id().get(),
-    )
-    .await
-    {
-        ctx.say(message).await?;
-        return Ok(());
-    }
-    settings.channel_id = Some(user_channel.get() as i64);
-    settings.playing = true;
-    save_settings(
-        &ctx.data().guild_settings,
-        guild_id.get(),
-        &settings,
-        ctx.data().monotonic_now(),
-    );
-    apply_idle_exempt(ctx.data(), guild_id.get(), settings.always_on);
-    {
-        let mut radios = ctx.data().vc.radio.lock().unwrap();
-        let entry = radios.entry(guild_id.get()).or_insert_with(RadioGuild::new);
-        entry.text_channel_id = ctx.channel_id().get();
-        entry.logic.channel_id = settings.channel_id;
-    }
-    ensure_supervisor(ctx);
-    match play_stream(
-        ctx.serenity_context(),
-        &ctx.data().vc,
-        guild_id.get(),
-        &settings.station,
-    )
-    .await
-    {
-        Ok(()) => {
-            let station = station_by_id(&settings.station);
-            ctx.say(format!(
-                "📻 **{}** を再生中です。",
-                station.map(|s| s.name).unwrap_or("ラジオ")
-            ))
-            .await?;
-        }
-        Err(message) => {
-            ctx.say(message).await?;
-        }
-    }
-    Ok(())
+/// ラジオ開始の失敗種別（元: start_radio が投げる VoiceBusy と
+/// それ以外の例外の区別）。
+enum StartError {
+    /// 他の機能が VC を使用中（元: VoiceBusy）。文面をそのまま返す。
+    Busy(String),
+    /// 接続などの失敗（元の汎用文面で返す）。
+    Failed,
 }
 
-/// ラジオ停止（元: stop_radio）。
-pub async fn stop_impl(ctx: Context<'_>) -> Result<(), Error> {
-    let guild_id = ctx.guild_id().ok_or("サーバーの中で実行してください。")?;
-    stop_radio(ctx.serenity_context(), ctx.data(), guild_id.get()).await;
-    let mut settings = load_settings(&ctx.data().guild_settings, guild_id.get());
-    settings.playing = false;
+/// acquire のエラー文が「使用中」文（VoiceBusy 相当）かどうか。
+fn is_busy_message(message: &str) -> bool {
+    message.contains("で使用中です")
+}
+
+/// ラジオ開始の本体（元: RadioCog.start_radio）。
+/// 接続確保→設定保存→再生までを行い、失敗は種別つきで返す。
+#[allow(clippy::too_many_arguments)]
+async fn start_radio_core(
+    http: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    user_id: u64,
+    user_name: &str,
+    channel_id: u64,
+    station_id: &str,
+    text_channel_id: u64,
+) -> Result<Station, StartError> {
+    let station = station_by_id(station_id).ok_or(StartError::Failed)?;
+    super::acquire_connection(
+        http,
+        data,
+        guild_id,
+        channel_id,
+        FEATURE,
+        user_id,
+        user_name,
+        text_channel_id,
+    )
+    .await
+    .map_err(|message| {
+        if is_busy_message(&message) {
+            StartError::Busy(message)
+        } else {
+            StartError::Failed
+        }
+    })?;
+    let mut settings = load_settings(&data.guild_settings, guild_id);
+    settings.station = station_id.to_string();
+    settings.channel_id = Some(channel_id as i64);
+    settings.playing = true;
     save_settings(
-        &ctx.data().guild_settings,
-        guild_id.get(),
+        &data.guild_settings,
+        guild_id,
         &settings,
-        ctx.data().monotonic_now(),
+        data.monotonic_now(),
     );
-    ctx.say("📻 ラジオを停止しました。").await?;
-    Ok(())
+    apply_idle_exempt(data, guild_id, settings.always_on);
+    {
+        let mut radios = data.vc.radio.lock().unwrap();
+        let entry = radios.entry(guild_id).or_insert_with(RadioGuild::new);
+        entry.text_channel_id = text_channel_id;
+        entry.logic.channel_id = settings.channel_id;
+    }
+    spawn_supervisor(http.clone(), data);
+    play_stream(http, &data.vc, guild_id, station_id)
+        .await
+        .map_err(|_| StartError::Failed)?;
+    Ok(*station)
 }
 
 /// トラックを止めてリースを手放す（スーパーバイザー・退出と共通）。
@@ -354,128 +329,418 @@ fn apply_idle_exempt(data: &Data, guild_id: u64, always_on: bool) {
     }
 }
 
-/// 24/7 の切替（元: パネルの 24/7 ボタン。管理権限が必要）。
-pub async fn toggle_always_on(ctx: Context<'_>) -> Result<(), Error> {
-    let guild_id = ctx.guild_id().ok_or("サーバーの中で実行してください。")?;
-    let member = ctx.author_member().await;
-    let can_manage = member
-        .as_ref()
-        .and_then(|m| m.permissions)
-        .map(|p| p.manage_guild() || p.administrator())
-        .unwrap_or(false);
-    if !can_manage {
-        ctx.send(
-            poise::CreateReply::default()
-                .content("24/7 モードの切替にはサーバー管理権限が必要です。")
-                .ephemeral(true),
-        )
-        .await?;
-        return Ok(());
-    }
-    let mut settings = load_settings(&ctx.data().guild_settings, guild_id.get());
-    settings.always_on = !settings.always_on;
-    save_settings(
-        &ctx.data().guild_settings,
-        guild_id.get(),
-        &settings,
-        ctx.data().monotonic_now(),
-    );
-    apply_idle_exempt(ctx.data(), guild_id.get(), settings.always_on);
-    if settings.always_on {
-        ensure_supervisor(ctx);
-    }
-    ctx.say(format!(
-        "📻 24/7 モードを **{}** にしました。",
-        if settings.always_on { "ON" } else { "OFF" }
-    ))
-    .await?;
-    Ok(())
+/// パネル Embed の「使い方」フィールド（元: build_panel_embed）。
+const PANEL_USAGE: &str = "1. ボイスチャンネルに入る\n\
+    2. 下のメニューで局を選ぶ（選ばなければ現在の局）\n\
+    3. 「再生開始」を押す\n\
+    24/7 の ON/OFF はサーバー管理権限がある人だけが切り替えられます。";
+
+/// パネル Embed のフッター（元: build_panel_embed）。
+const PANEL_FOOTER: &str =
+    "流れるのは各局が公式に公開しているストリームの再生だけです（再配信・録音はしません）。";
+
+/// 「状態」フィールドの値（元: build_panel_embed の状態フィールド）。
+fn panel_status_value(
+    playing: bool,
+    station: Option<&Station>,
+    channel_label: &str,
+    always_on: bool,
+) -> String {
+    let (name, desc) = station.map(|s| (s.name, s.desc)).unwrap_or(("", ""));
+    format!(
+        "再生中: **{}**\n局: **{name}**（{desc}）\nチャンネル: {channel_label}\n24/7: **{}**（ON の間は誰もいなくても退出せず、切れても自動で戻ります）",
+        if playing { "はい" } else { "いいえ" },
+        if always_on { "ON" } else { "OFF" },
+    )
 }
 
-/// 状態 Embed（元: パネルの表示）。
-pub fn status_embed(data: &Data, guild_id: u64) -> CreateEmbed {
+/// このギルドのセッションにラジオが乗っているか（元: session_has_radio）。
+fn session_has_radio(data: &Data, guild_id: u64) -> bool {
+    let sessions = data.vc.sessions.lock().unwrap();
+    match sessions.get(&guild_id) {
+        Some(session) => crate::logic::vc::radio::session_has_radio(
+            &session.feature,
+            &session
+                .shared_leases
+                .iter()
+                .map(|lease| lease.feature.as_str())
+                .collect::<Vec<_>>(),
+        ),
+        None => false,
+    }
+}
+
+/// チャンネルがギルド内に実在するか（キャッシュ参照）。
+fn channel_exists(http: &serenity::Context, guild_id: u64, channel_id: u64) -> bool {
+    http.cache
+        .guild(GuildId::new(guild_id))
+        .map(|guild| guild.channels.contains_key(&ChannelId::new(channel_id)))
+        .unwrap_or(false)
+}
+
+/// パネルの Embed（元: build_panel_embed）。
+pub fn panel_embed(http: &serenity::Context, data: &Data, guild_id: u64) -> CreateEmbed {
     let settings = load_settings(&data.guild_settings, guild_id);
     let station = station_by_id(&settings.station);
-    let playing = data
-        .vc
-        .radio
-        .lock()
-        .unwrap()
-        .get(&guild_id)
-        .map(|entry| entry.logic.desired && entry.alive.load(Ordering::SeqCst))
-        .unwrap_or(false);
+    let channel_label = settings
+        .channel_id
+        .filter(|id| channel_exists(http, guild_id, *id as u64))
+        .map(|id| format!("<#{id}>"))
+        .unwrap_or_else(|| "未設定".to_string());
     CreateEmbed::new()
         .title("📻 ラジオ")
-        .color(if playing { 0x2ECC71 } else { 0x95A5A6 })
+        .color(0x35B6F2)
         .field(
-            "局",
-            station
-                .map(|s| format!("{}（{}）", s.name, s.desc))
-                .unwrap_or_default(),
-            true,
+            "状態",
+            panel_status_value(
+                session_has_radio(data, guild_id),
+                station,
+                &channel_label,
+                settings.always_on,
+            ),
+            false,
         )
-        .field("状態", if playing { "再生中" } else { "停止中" }, true)
-        .field("24/7", if settings.always_on { "ON" } else { "OFF" }, true)
+        .field("使い方", PANEL_USAGE, false)
+        .footer(CreateEmbedFooter::new(PANEL_FOOTER))
 }
 
-/// ラジオパネル（元: RadioPanelView）。/vc パネルの radio_panel から開く。
-pub async fn open_panel(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
-    use poise::futures_util::StreamExt;
-    let station_menu = CreateSelectMenu::new(
+/// パネルの部品（元: RadioPanelView のセレクトとボタン3つ）。
+pub fn panel_components(current_station: &str) -> Vec<CreateActionRow> {
+    let select = CreateSelectMenu::new(
         "radio:station",
         CreateSelectMenuKind::String {
             options: STATIONS
                 .iter()
-                .map(|s| CreateSelectMenuOption::new(format!("{}（{}）", s.name, s.desc), s.id))
+                .map(|s| {
+                    CreateSelectMenuOption::new(format!("{} — {}", s.name, s.desc), s.id)
+                        .default_selection(s.id == current_station)
+                })
                 .collect(),
         },
     )
-    .placeholder("局を選ぶと再生を開始します");
+    .placeholder("流すラジオ局を選ぶ");
     let buttons = vec![
-        CreateButton::new("radio:stop").label("⏹ 停止"),
-        CreateButton::new("radio:always_on").label("24/7 切替"),
+        CreateButton::new("radio:start")
+            .label("▶ 再生開始")
+            .style(ButtonStyle::Success),
+        CreateButton::new("radio:stop")
+            .label("⏹ 停止")
+            .style(ButtonStyle::Danger),
+        CreateButton::new("radio:toggle247")
+            .label("🔁 24/7 切替")
+            .style(ButtonStyle::Primary),
     ];
+    vec![
+        CreateActionRow::SelectMenu(select),
+        CreateActionRow::Buttons(buttons),
+    ]
+}
+
+/// ボタン応答を ephemeral で遅延させる
+/// （元: interaction.response.defer(ephemeral=True)）。
+async fn defer_ephemeral(http: &serenity::Context, interaction: &ComponentInteraction) {
+    let _ = interaction
+        .create_response(
+            http,
+            CreateInteractionResponse::Defer(
+                CreateInteractionResponseMessage::new().ephemeral(true),
+            ),
+        )
+        .await;
+}
+
+/// ephemeral の即時応答を返す
+/// （元: interaction.response.send_message(..., ephemeral=True)）。
+async fn respond_ephemeral(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    content: &str,
+) {
+    let _ = interaction
+        .create_response(
+            http,
+            CreateInteractionResponse::Message(
+                CreateInteractionResponseMessage::new()
+                    .content(content)
+                    .ephemeral(true),
+            ),
+        )
+        .await;
+}
+
+/// ephemeral の followup を送る
+/// （元: interaction.followup.send(..., ephemeral=True)）。
+async fn followup_ephemeral(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    content: &str,
+) {
+    let _ = interaction
+        .create_followup(
+            http,
+            CreateInteractionResponseFollowup::new()
+                .content(content)
+                .ephemeral(true),
+        )
+        .await;
+}
+
+/// 「▶ 再生開始」ボタン（元: RadioPanelView.start_button）。
+async fn panel_start(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    guild_id: u64,
+    selected_station: &str,
+) {
+    let Some(channel_id) =
+        super::user_voice_channel(http, GuildId::new(guild_id), interaction.user.id)
+    else {
+        respond_ephemeral(
+            http,
+            interaction,
+            &format!("{FAILED} 先にボイスチャンネルへ入ってください。"),
+        )
+        .await;
+        return;
+    };
+    defer_ephemeral(http, interaction).await;
+    match start_radio_core(
+        http,
+        data,
+        guild_id,
+        interaction.user.id.get(),
+        &interaction.user.name,
+        channel_id.get(),
+        selected_station,
+        interaction.channel_id.get(),
+    )
+    .await
+    {
+        Ok(station) => {
+            followup_ephemeral(
+                http,
+                interaction,
+                &format!("{SUCCESS} 📻 **{}** を流し始めました。", station.name),
+            )
+            .await;
+        }
+        Err(StartError::Busy(message)) => {
+            followup_ephemeral(http, interaction, &message).await;
+        }
+        Err(StartError::Failed) => {
+            followup_ephemeral(
+                http,
+                interaction,
+                &format!("{FAILED} 接続に失敗しました。少し待ってからもう一度お試しください。"),
+            )
+            .await;
+        }
+    }
+}
+
+/// 「⏹ 停止」ボタン（元: RadioPanelView.stop_button）。
+/// Python 版 stop_radio は playing=False と always_on=False を保存する。
+async fn panel_stop(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    guild_id: u64,
+) {
+    defer_ephemeral(http, interaction).await;
+    stop_radio(http, data, guild_id).await;
+    let mut settings = load_settings(&data.guild_settings, guild_id);
+    settings.playing = false;
+    settings.always_on = false;
+    save_settings(
+        &data.guild_settings,
+        guild_id,
+        &settings,
+        data.monotonic_now(),
+    );
+    followup_ephemeral(
+        http,
+        interaction,
+        "📻 ラジオを止めました（24/7 も OFF になりました）。",
+    )
+    .await;
+}
+
+/// 「🔁 24/7 切替」ボタン（元: RadioPanelView.toggle_button）。
+async fn panel_toggle(
+    http: &serenity::Context,
+    data: &Data,
+    interaction: &ComponentInteraction,
+    guild_id: u64,
+    selected_station: &str,
+) {
+    let can_manage = interaction
+        .member
+        .as_ref()
+        .and_then(|member| member.permissions)
+        .map(|perms| perms.manage_guild() || perms.administrator())
+        .unwrap_or(false);
+    if !can_manage {
+        respond_ephemeral(
+            http,
+            interaction,
+            &format!("{FAILED} 24/7 の切替はサーバー管理権限がある人だけが行えます。"),
+        )
+        .await;
+        return;
+    }
+    defer_ephemeral(http, interaction).await;
+    let mut settings = load_settings(&data.guild_settings, guild_id);
+    if settings.always_on {
+        settings.always_on = false;
+        save_settings(
+            &data.guild_settings,
+            guild_id,
+            &settings,
+            data.monotonic_now(),
+        );
+        apply_idle_exempt(data, guild_id, false);
+        followup_ephemeral(
+            http,
+            interaction,
+            "🔁 24/7 を **OFF** にしました（再生はそのまま続けます）。",
+        )
+        .await;
+        return;
+    }
+    // ON にする: 流すチャンネルを決める（現在のセッション → 自分の VC → 保存済み）。
+    let session_channel = {
+        let sessions = data.vc.sessions.lock().unwrap();
+        sessions
+            .get(&guild_id)
+            .and_then(|session| session.channel_id)
+            .map(|id| id as u64)
+            .filter(|id| channel_exists(http, guild_id, *id))
+    };
+    let channel_id = session_channel
+        .or_else(|| {
+            super::user_voice_channel(http, GuildId::new(guild_id), interaction.user.id)
+                .map(|id| id.get())
+        })
+        .or_else(|| {
+            settings
+                .channel_id
+                .map(|id| id as u64)
+                .filter(|id| channel_exists(http, guild_id, *id))
+        });
+    let Some(channel_id) = channel_id else {
+        followup_ephemeral(
+            http,
+            interaction,
+            &format!(
+                "{FAILED} 流すボイスチャンネルが決まっていません。先に VC へ入ってから切り替えてください。"
+            ),
+        )
+        .await;
+        return;
+    };
+    settings.always_on = true;
+    settings.playing = true;
+    settings.channel_id = Some(channel_id as i64);
+    settings.station = selected_station.to_string();
+    save_settings(
+        &data.guild_settings,
+        guild_id,
+        &settings,
+        data.monotonic_now(),
+    );
+    if session_has_radio(data, guild_id) {
+        apply_idle_exempt(data, guild_id, true);
+        followup_ephemeral(
+            http,
+            interaction,
+            &format!("🔁 24/7 を **ON** にしました（<#{channel_id}> で流し続けます）。"),
+        )
+        .await;
+        return;
+    }
+    match start_radio_core(
+        http,
+        data,
+        guild_id,
+        interaction.user.id.get(),
+        &interaction.user.name,
+        channel_id,
+        selected_station,
+        interaction.channel_id.get(),
+    )
+    .await
+    {
+        Ok(station) => {
+            followup_ephemeral(
+                http,
+                interaction,
+                &format!(
+                    "🔁 24/7 を **ON** にしました。<#{channel_id}> で **{}** を流し続けます。",
+                    station.name
+                ),
+            )
+            .await;
+        }
+        Err(StartError::Busy(message)) => {
+            followup_ephemeral(http, interaction, &message).await;
+        }
+        Err(StartError::Failed) => {
+            followup_ephemeral(
+                http,
+                interaction,
+                &format!("{FAILED} 接続に失敗しました。少し待ってからもう一度お試しください。"),
+            )
+            .await;
+        }
+    }
+}
+
+/// ラジオパネル（元: RadioPanelView）。/vc パネルの radio_panel から開く。
+/// Python 版と同じく ephemeral で出し、View の選択状態（選んだ局）を
+/// 保持してボタン操作へ渡す。timeout は Python 版 View と同じ 300 秒。
+pub async fn open_panel(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
+    use poise::futures_util::StreamExt;
+    let http = ctx.serenity_context();
+    let data = ctx.data();
+    let mut selected_station = load_settings(&data.guild_settings, guild_id.get()).station;
     let message = crate::features::panel_v2::send_panel_initial(
         ctx,
-        status_embed(ctx.data(), guild_id.get()),
-        vec![
-            CreateActionRow::SelectMenu(station_menu),
-            CreateActionRow::Buttons(buttons),
-        ],
-        false,
+        panel_embed(http, data, guild_id.get()),
+        panel_components(&selected_station),
+        true,
     )
     .await?;
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let mut stream = Box::pin(
         message
             .await_component_interactions(&shard)
             .author_id(ctx.author().id)
-            .timeout(Duration::from_secs(900))
+            .timeout(Duration::from_secs(300))
             .stream(),
     );
     while let Some(interaction) = stream.next().await {
-        let _ = interaction
-            .create_response(
-                ctx.serenity_context(),
-                serenity::CreateInteractionResponse::Acknowledge,
-            )
-            .await;
         match interaction.data.custom_id.as_str() {
             "radio:station" => {
-                let serenity::ComponentInteractionDataKind::StringSelect { values } =
+                let _ = interaction
+                    .create_response(http, serenity::CreateInteractionResponse::Acknowledge)
+                    .await;
+                if let serenity::ComponentInteractionDataKind::StringSelect { values } =
                     &interaction.data.kind
-                else {
-                    continue;
-                };
-                if let Some(station_id) = values.first().cloned() {
-                    let _ = start_impl(ctx, Some(station_id)).await;
+                {
+                    if let Some(value) = values.first() {
+                        selected_station = value.clone();
+                    }
                 }
             }
-            "radio:stop" => {
-                let _ = stop_impl(ctx).await;
+            "radio:start" => {
+                panel_start(http, data, &interaction, guild_id.get(), &selected_station).await;
             }
-            "radio:always_on" => {
-                let _ = toggle_always_on(ctx).await;
+            "radio:stop" => {
+                panel_stop(http, data, &interaction, guild_id.get()).await;
+            }
+            "radio:toggle247" => {
+                panel_toggle(http, data, &interaction, guild_id.get(), &selected_station).await;
             }
             _ => {}
         }
@@ -484,11 +749,6 @@ pub async fn open_panel(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error
 }
 
 // ---------------------------------------------------------------- スーパーバイザー
-
-/// スーパーバイザーを起動する（初回だけ。元: RadioCog.cog_load）。
-pub fn ensure_supervisor(ctx: Context<'_>) {
-    spawn_supervisor(ctx.serenity_context().clone(), ctx.data());
-}
 
 /// スーパーバイザーを起動する（初回だけ）。起動フック用:
 /// main.rs の on_ready から呼ぶと、Bot 再起動直後から全ギルドの
@@ -660,6 +920,75 @@ mod tests {
             FFMPEG_RECONNECT_ARGS.join(" "),
             "-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5"
         );
+    }
+
+    #[test]
+    fn panel_components_match_python_view() {
+        // オラクル: radio.py の RadioPanelView（セレクト＋ボタン3つ）。
+        let rows = panel_components("lush");
+        let json = serde_json::to_value(&rows).unwrap();
+        let rows = json.as_array().unwrap();
+        assert_eq!(rows.len(), 2);
+        // 局セレクト: custom_id・placeholder・選択肢ラベル・既定選択。
+        let select = &rows[0]["components"][0];
+        assert_eq!(select["custom_id"], "radio:station");
+        assert_eq!(select["placeholder"], "流すラジオ局を選ぶ");
+        let options = select["options"].as_array().unwrap();
+        assert_eq!(options.len(), STATIONS.len());
+        for (option, station) in options.iter().zip(STATIONS.iter()) {
+            assert_eq!(
+                option["label"],
+                format!("{} — {}", station.name, station.desc)
+            );
+            assert_eq!(option["value"], station.id);
+            assert_eq!(
+                option["default"].as_bool().unwrap_or(false),
+                station.id == "lush"
+            );
+        }
+        // ボタン3つ: custom_id・ラベル・スタイル（primary=1, success=3, danger=4）。
+        let buttons = rows[1]["components"].as_array().unwrap();
+        assert_eq!(buttons.len(), 3);
+        assert_eq!(buttons[0]["custom_id"], "radio:start");
+        assert_eq!(buttons[0]["label"], "▶ 再生開始");
+        assert_eq!(buttons[0]["style"], 3);
+        assert_eq!(buttons[1]["custom_id"], "radio:stop");
+        assert_eq!(buttons[1]["label"], "⏹ 停止");
+        assert_eq!(buttons[1]["style"], 4);
+        assert_eq!(buttons[2]["custom_id"], "radio:toggle247");
+        assert_eq!(buttons[2]["label"], "🔁 24/7 切替");
+        assert_eq!(buttons[2]["style"], 1);
+    }
+
+    #[test]
+    fn panel_status_value_matches_python() {
+        // オラクル: radio.py の build_panel_embed の「状態」フィールド。
+        let station = station_by_id("groovesalad");
+        assert_eq!(
+            panel_status_value(true, station, "<#42>", false),
+            "再生中: **はい**\n\
+             局: **SomaFM Groove Salad**（アンビエント）\n\
+             チャンネル: <#42>\n\
+             24/7: **OFF**（ON の間は誰もいなくても退出せず、切れても自動で戻ります）"
+        );
+        assert_eq!(
+            panel_status_value(false, station, "未設定", true),
+            "再生中: **いいえ**\n\
+             局: **SomaFM Groove Salad**（アンビエント）\n\
+             チャンネル: 未設定\n\
+             24/7: **ON**（ON の間は誰もいなくても退出せず、切れても自動で戻ります）"
+        );
+    }
+
+    #[test]
+    fn busy_message_detection() {
+        assert!(is_busy_message(
+            "<:failed:1490986584676368535> いまこのサーバーのボイスチャンネルは **音楽再生**（太郎 さんが開始）で使用中です。"
+        ));
+        assert!(!is_busy_message(
+            "ボイスチャンネルへ接続できませんでした: test"
+        ));
+        assert!(!is_busy_message("音声基盤が初期化されていません。"));
     }
 
     #[test]
