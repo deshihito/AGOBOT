@@ -24,6 +24,8 @@ serde_json = { version = "1", features = ["preserve_order"] }
 [dependencies.web-sys]
 version = "0.3"
 features = [
+    "CanvasGradient",
+    "CanvasRenderingContext2d",
     "CssStyleDeclaration",
     "Document",
     "DomRect",
@@ -34,23 +36,29 @@ features = [
     "Headers",
     "HtmlAnchorElement",
     "HtmlButtonElement",
+    "HtmlCanvasElement",
     "HtmlElement",
     "HtmlFormElement",
+    "HtmlImageElement",
     "HtmlInputElement",
     "HtmlOptionElement",
     "HtmlOptionsCollection",
     "HtmlSelectElement",
     "HtmlTextAreaElement",
+    "KeyboardEvent",
     "Location",
     "MediaQueryList",
     "MouseEvent",
     "Node",
     "NodeList",
+    "Performance",
+    "PointerEvent",
     "RequestCache",
     "RequestInit",
     "Response",
     "Storage",
     "Text",
+    "TextMetrics",
     "Window",
 ]
 
