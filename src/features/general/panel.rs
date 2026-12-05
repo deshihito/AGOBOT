@@ -366,13 +366,13 @@ async fn dispatch(
                 )
                 .await;
             match ai::panel_chat(&data.ai, owner, &prompt).await {
-                Ok(embed) => {
-                    let _ = submit
-                        .create_followup(
-                            http,
-                            serenity::CreateInteractionResponseFollowup::new().embed(embed),
-                        )
-                        .await;
+                Ok((embed, attachment)) => {
+                    let mut followup =
+                        serenity::CreateInteractionResponseFollowup::new().embed(embed);
+                    if let Some(attachment) = attachment {
+                        followup = followup.add_file(attachment);
+                    }
+                    let _ = submit.create_followup(http, followup).await;
                 }
                 Err(message) => {
                     let _ = submit

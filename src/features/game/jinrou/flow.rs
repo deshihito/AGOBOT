@@ -36,7 +36,11 @@ use serenity::{
 use crate::features::{Context, Data, Error};
 use crate::logic::game::jinrou as logic;
 
-use super::{record_team_result, send_dm, JinrouSession, ReviewEntry, GAME_ID};
+use super::ai_fill;
+use super::autoplay;
+use super::{
+    record_team_result, record_team_result_ai, send_dm, JinrouSession, ReviewEntry, GAME_ID,
+};
 use crate::features::game::board;
 use crate::features::game::party;
 use crate::logic::game::jinrou::night as night_consts;
@@ -517,7 +521,8 @@ fn apply_setup(run: &Run<'_>, done: &SetupDone) {
 // 募集（元: views.py の RecruitView）
 // ---------------------------------------------------------------------------
 
-fn recruit_components() -> Vec<CreateActionRow> {
+fn recruit_components(session: &JinrouSession) -> Vec<CreateActionRow> {
+    let ai_enabled = session.ai.lock().unwrap().enabled;
     vec![
         CreateActionRow::Buttons(vec![
             CreateButton::new("jinrou:recruit:join")
@@ -535,6 +540,9 @@ fn recruit_components() -> Vec<CreateActionRow> {
                 .label("募集をやめる（主催者）")
                 .style(ButtonStyle::Danger),
         ]),
+        CreateActionRow::Buttons(vec![CreateButton::new("jinrou:recruit:ai")
+            .label(format!("AI補完: {}", if ai_enabled { "ON" } else { "OFF" }))
+            .style(ButtonStyle::Secondary)]),
     ]
 }
 
@@ -544,6 +552,7 @@ fn recruit_body(session: &JinrouSession, note: Option<&str>) -> String {
     if let Some(note) = note {
         lines.push(note.to_string());
     }
+    let ai_enabled = session.ai.lock().unwrap().enabled;
     session.with_game(|game| {
         let req = if game.required_roles.is_empty() {
             String::new()
@@ -551,12 +560,25 @@ fn recruit_body(session: &JinrouSession, note: Option<&str>) -> String {
             format!(" {}", game.required_roles.join("、"))
         };
         lines.push(format!("モード：{}{req}", game.game_mode));
-        lines.push(format!(
-            "参加者（{}人／{}〜{}人）:",
-            game.players.len(),
-            logic::MIN_PLAYERS,
-            logic::MAX_PLAYERS
-        ));
+        if ai_enabled {
+            lines.push(format!(
+                "AI補完: **ON**（{}人になるようAIが入ります。人間{}人から開始できます）",
+                ai_fill::TARGET_PLAYERS,
+                ai_fill::MIN_HUMANS
+            ));
+            lines.push(format!(
+                "参加者（{}人／{}人まで）:",
+                game.players.len(),
+                ai_fill::TARGET_PLAYERS
+            ));
+        } else {
+            lines.push(format!(
+                "参加者（{}人／{}〜{}人）:",
+                game.players.len(),
+                logic::MIN_PLAYERS,
+                logic::MAX_PLAYERS
+            ));
+        }
         for &p in &game.players {
             let mark = if game.host_id == Some(p) {
                 "（主催者）"
@@ -584,7 +606,7 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
             run.http,
             CreateMessage::new()
                 .embed(recruit_embed(&run.session, note))
-                .components(recruit_components()),
+                .components(recruit_components(&run.session)),
         )
         .await?;
     let host_id = run.session.with_game(|g| g.host_id).unwrap_or(0);
@@ -612,10 +634,16 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
                         Full,
                         Joined,
                     }
+                    let ai_enabled = run.session.ai.lock().unwrap().enabled;
+                    let limit = if ai_enabled {
+                        ai_fill::TARGET_PLAYERS
+                    } else {
+                        logic::MAX_PLAYERS
+                    };
                     let result = run.session.with_game(|game| {
                         if game.players.contains(&uid) {
                             Join::Already
-                        } else if game.players.len() >= logic::MAX_PLAYERS {
+                        } else if game.players.len() >= limit {
                             Join::Full
                         } else {
                             game.players.push(uid);
@@ -631,7 +659,7 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
                             ephemeral_text(
                                 run.http,
                                 &interaction,
-                                &format!("定員（{}人）に達しました。", logic::MAX_PLAYERS),
+                                &format!("定員（{}人）に達しました。", limit),
                             )
                             .await?;
                         }
@@ -641,7 +669,7 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
                                 run.http,
                                 &interaction,
                                 recruit_embed(&run.session, note),
-                                recruit_components(),
+                                recruit_components(&run.session),
                             )
                             .await?;
                         }
@@ -661,7 +689,7 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
                                 run.http,
                                 &interaction,
                                 recruit_embed(&run.session, note),
-                                recruit_components(),
+                                recruit_components(&run.session),
                             )
                             .await?;
                         } else {
@@ -675,17 +703,29 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
                             .await?;
                     } else {
                         let count = run.session.with_game(|g| g.players.len());
-                        if count < logic::MIN_PLAYERS {
+                        let ai_enabled = run.session.ai.lock().unwrap().enabled;
+                        let min_players = if ai_enabled {
+                            ai_fill::MIN_HUMANS
+                        } else {
+                            logic::MIN_PLAYERS
+                        };
+                        if count < min_players {
                             ephemeral_text(
                                 run.http,
                                 &interaction,
                                 &format!(
                                     "参加者が足りません（{}人以上必要です）。現在 {count}人です。",
-                                    logic::MIN_PLAYERS
+                                    min_players
                                 ),
                             )
                             .await?;
                         } else {
+                            if ai_enabled {
+                                // 不足分を AI 席で埋めてから開始する。
+                                run.with_rng(|rng| {
+                                    ai_fill::fill_seats(&run.session, rng);
+                                });
+                            }
                             update_panel(
                                 run.http,
                                 &interaction,
@@ -716,6 +756,28 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
                         )
                         .await?;
                         return Ok(None);
+                    }
+                }
+                "jinrou:recruit:ai" => {
+                    // AI 補完トグル（元: RecruitView._on_toggle_ai、主催者専用）。
+                    if uid != host_id {
+                        ephemeral_text(run.http, &interaction, "開始できるのは主催者だけです。")
+                            .await?;
+                    } else if run.session.with_game(|g| g.is_global) {
+                        ephemeral_text(run.http, &interaction, "AI補完はローカルの対局だけです。")
+                            .await?;
+                    } else {
+                        {
+                            let mut ai = run.session.ai.lock().unwrap();
+                            ai.enabled = !ai.enabled;
+                        }
+                        update_panel(
+                            run.http,
+                            &interaction,
+                            recruit_embed(&run.session, note),
+                            recruit_components(&run.session),
+                        )
+                        .await?;
                     }
                 }
                 _ => {}
@@ -764,8 +826,16 @@ async fn discussion(run: &Run<'_>, seconds: u64, title: &str) -> Result<(), Erro
     if baker_alive {
         run.send("パン屋がパンを焼きました").await?;
     }
+    // AI 補完戦: 議論の半分と 3/4 の時点で AI が1回ずつ発言する
+    // （元: gameloop.run_discussion の ai_round_at。生成は裏で並行）。
+    let has_ai = run.session.ai.lock().unwrap().has_seats();
+    let ai_round_at: HashMap<u64, u32> = if has_ai && seconds >= 60 {
+        HashMap::from([(seconds / 2, 1), ((seconds * 3) / 4, 2)])
+    } else {
+        HashMap::new()
+    };
     let mut interrupted = false;
-    for _ in 0..seconds {
+    for elapsed in 0..seconds {
         if run.session.chairman_skip.load(Ordering::SeqCst) {
             break;
         }
@@ -773,6 +843,15 @@ async fn discussion(run: &Run<'_>, seconds: u64, title: &str) -> Result<(), Erro
         if run.stop() {
             interrupted = true;
             break;
+        }
+        if ai_round_at.contains_key(&(elapsed + 1)) {
+            let session = run.session.clone();
+            let clients = run.data.ai.clients.clone();
+            let http = run.http.clone();
+            let channel_id = run.channel_id.get();
+            tokio::spawn(async move {
+                ai_fill::ai_discussion_round(session, clients, http, channel_id).await;
+            });
         }
     }
     run.session.with_game(|g| g.in_discussion = false);
@@ -823,6 +902,17 @@ async fn night_phase(run: &Run<'_>) -> Result<(), Error> {
             ])],
         )
         .await?;
+    // AI 補完戦: AI 席の夜行動は人間の入力待ちと並行して生成しておく
+    // （元: gameloop.run_night_phase の ai_night_task）。
+    let ai_night_task = if run.session.ai.lock().unwrap().has_seats() {
+        let session = run.session.clone();
+        let clients = run.data.ai.clients.clone();
+        Some(tokio::spawn(async move {
+            ai_fill::ai_night_actions(session, clients).await;
+        }))
+    } else {
+        None
+    };
     let mut elapsed = 0u64;
     while elapsed < night_consts::NIGHT_SECONDS {
         if run.stop() {
@@ -848,6 +938,29 @@ async fn night_phase(run: &Run<'_>) -> Result<(), Error> {
         elapsed += 2;
     }
     let _ = panel.delete(run.http).await;
+    if !run.stop() {
+        // 放置した人間の夜行動を代打ちし、AI の生成が残っていれば
+        // 最大20秒待ち、間に合わなければ定型処理で埋める（原本どおり）。
+        autoplay::autoplay_night(
+            run.http,
+            run.channel_id,
+            run.data,
+            &run.session,
+            run.guild_id,
+        )
+        .await;
+        if let Some(task) = ai_night_task {
+            let abort = task.abort_handle();
+            match tokio::time::timeout(Duration::from_secs(20), task).await {
+                Ok(Ok(())) => {}
+                Ok(Err(_)) => ai_fill::apply_night_fallbacks(&run.session),
+                Err(_) => {
+                    abort.abort();
+                    ai_fill::apply_night_fallbacks(&run.session);
+                }
+            }
+        }
+    }
     run.session.with_game(|game| {
         game.in_night_phase = false;
         game.silenced_players.clear();
@@ -1231,6 +1344,25 @@ async fn execute(run: &Run<'_>, target: u64) -> Result<bool, Error> {
     });
     for p in mediums {
         let role = run.session.with_game(|g| g.role_of(p));
+        // AI 席の霊媒結果は DM ではなく私的情報へ（元: results.py）。
+        let is_ai = run.session.ai.lock().unwrap().is_ai(p);
+        if is_ai {
+            let day = run.session.with_game(|g| g.day_count);
+            let mut ai = run.session.ai.lock().unwrap();
+            if let Some(private) = ai.private.get_mut(&p) {
+                private.reibai.push(ai_fill::ReibaiEntry {
+                    day,
+                    target: ex_name.clone(),
+                    result: out.reibai_color.to_string(),
+                    role: if role == Some(logic::GREAT_MEDIUM) {
+                        Some(out.executed_role.to_string())
+                    } else {
+                        None
+                    },
+                });
+            }
+            continue;
+        }
         let text = if role == Some(logic::GREAT_MEDIUM) {
             format!(
                 "大霊媒師の霊媒結果：**{ex_name}** は{}（役職：**{}**）でした。",
@@ -1273,7 +1405,11 @@ async fn execute(run: &Run<'_>, target: u64) -> Result<bool, Error> {
     run.send_panel("追放結果", &lines.join("\n"), vec![])
         .await?;
     if out.hage_win {
-        party::record_wins(run.data, run.guild_id, GAME_ID, &[out.actual_target]);
+        // AI 席は戦績に記録しない（元: results.py の _record_wins）。
+        let target_is_ai = run.session.ai.lock().unwrap().is_ai(out.actual_target);
+        if !target_is_ai {
+            party::record_wins(run.data, run.guild_id, GAME_ID, &[out.actual_target]);
+        }
     }
     Ok(out.hage_win)
 }
@@ -1312,6 +1448,17 @@ async fn voting_phase(run: &Run<'_>) -> Result<bool, Error> {
             ],
         )
         .await?;
+    // AI 補完戦: AI 席の投票は人間の投票待ちと並行して生成しておく
+    // （元: results.run_voting_phase の ai_vote_task）。
+    let ai_vote_task = if run.session.ai.lock().unwrap().has_seats() {
+        let session = run.session.clone();
+        let clients = run.data.ai.clients.clone();
+        Some(tokio::spawn(async move {
+            ai_fill::ai_votes(session, clients).await;
+        }))
+    } else {
+        None
+    };
     let mut elapsed = 0u64;
     while elapsed < night_consts::VOTE_SECONDS {
         if run.stop() {
@@ -1376,6 +1523,27 @@ async fn voting_phase(run: &Run<'_>) -> Result<bool, Error> {
     });
     if run.stop() {
         return Ok(false);
+    }
+    // 放置した人間の投票を代打ちし、AI の生成が残っていれば最大15秒
+    // 待ち、間に合わなければ定型処理で埋める（原本どおり）。
+    autoplay::autoplay_votes(
+        run.http,
+        run.channel_id,
+        run.data,
+        &run.session,
+        run.guild_id,
+    )
+    .await;
+    if let Some(task) = ai_vote_task {
+        let abort = task.abort_handle();
+        match tokio::time::timeout(Duration::from_secs(15), task).await {
+            Ok(Ok(())) => {}
+            Ok(Err(_)) => ai_fill::apply_vote_fallbacks(&run.session),
+            Err(_) => {
+                abort.abort();
+                ai_fill::apply_vote_fallbacks(&run.session);
+            }
+        }
     }
     match run.session.with_game(|g| logic::tally_votes(g)) {
         logic::VoteOutcome::NoVotes => {
@@ -1561,8 +1729,17 @@ async fn check_victory(run: &Run<'_>, recorded: &mut bool) -> Result<bool, Error
                 ))
                 .await?;
             }
-            run.session
-                .with_game(|g| record_team_result(run.data, run.guild_id, g, winner_is_wolf));
+            // AI 補完戦は勝利記録から AI 席を除き、レート対象外にする。
+            let ai_enabled = run.session.ai.lock().unwrap().enabled;
+            if ai_enabled {
+                let ai = run.session.ai.lock().unwrap().clone();
+                run.session.with_game(|g| {
+                    record_team_result_ai(run.data, run.guild_id, g, winner_is_wolf, &ai)
+                });
+            } else {
+                run.session
+                    .with_game(|g| record_team_result(run.data, run.guild_id, g, winner_is_wolf));
+            }
             run.session.with_game(|g| g.is_running = false);
             *recorded = true;
             Ok(true)
@@ -1885,12 +2062,28 @@ async fn game_loop(run: &Run<'_>) -> Result<Option<Message>, Error> {
         game.alive_players = game.players.clone();
         game.started = true;
     });
-    run.with_rng(|rng| run.session.with_game(|g| logic::assign_roles(g, rng)));
+    // AI 補完戦は固定プリセットで配る（元: lifecycle.assign_roles）。
+    let ai_enabled = run.session.ai.lock().unwrap().enabled;
+    if ai_enabled {
+        run.with_rng(|rng| {
+            run.session
+                .with_game(|g| ai_fill::assign_preset_roles(g, rng))
+        });
+    } else {
+        run.with_rng(|rng| run.session.with_game(|g| logic::assign_roles(g, rng)));
+    }
+    let ai_state = run.session.ai.lock().unwrap().clone();
     let (roles_list, mentions) = run.session.with_game(|game| {
         let mentions = game
             .players
             .iter()
-            .map(|p| format!("<@{p}>"))
+            .map(|&p| {
+                if ai_state.is_ai(p) {
+                    format!("🤖{}", run.name(p))
+                } else {
+                    format!("<@{p}>")
+                }
+            })
             .collect::<Vec<_>>()
             .join(" ");
         let list = if logic::mokumoku_active(
@@ -1994,8 +2187,17 @@ async fn game_loop(run: &Run<'_>) -> Result<Option<Message>, Error> {
                 .session
                 .with_game(|g| logic::surrender_winner_is_wolf(g, user));
             if let Some(winner_is_wolf) = winner {
-                run.session
-                    .with_game(|g| record_team_result(run.data, run.guild_id, g, winner_is_wolf));
+                let ai_enabled = run.session.ai.lock().unwrap().enabled;
+                if ai_enabled {
+                    let ai = run.session.ai.lock().unwrap().clone();
+                    run.session.with_game(|g| {
+                        record_team_result_ai(run.data, run.guild_id, g, winner_is_wolf, &ai)
+                    });
+                } else {
+                    run.session.with_game(|g| {
+                        record_team_result(run.data, run.guild_id, g, winner_is_wolf)
+                    });
+                }
             }
         }
     }
@@ -2102,6 +2304,8 @@ async fn run_all(run: &Run<'_>, first_note: Option<String>) -> Result<(), Error>
             review.entries.clear();
             review.divines.clear();
         }
+        // AI 補完の状態も作り直す（Python 版は新しい game になる）。
+        run.session.ai.lock().unwrap().reset();
         note = Some(replay_note(run));
     }
 }

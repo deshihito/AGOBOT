@@ -8,11 +8,12 @@
 //! やり取り（添付DL・履歴収集・typing・Embed 送信）だけを担う。
 //!
 //! 既知の差分:
-//! - 数式画像（matplotlib の PNG）は Rust 版に無いため、Python 版で
-//!   matplotlib が無い場合のフォールバック（文中数式は Unicode 変換、
-//!   独立数式は latex コードブロック）で表示する。画像添付は行わない。
-//! - PDF / DOCX 添付のテキスト抽出（pypdf / python-docx）は未移植で、
-//!   原本の「読み取れませんでした」エラー文言を返す。
+//! - 数式画像は ai_math の自前レンダラで PNG 化して添付する
+//!   （matplotlib とピクセル単位では一致しない。描画できない数式は
+//!   Python 版のフォールバック表示になる）。
+//! - PDF / DOCX 添付のテキスト抽出は pdf-extract / zip+quick-xml で
+//!   実装した（抽出エンジンの差で改行位置等が pypdf / python-docx
+//!   と完全には一致しない）。
 //! - リンク本文の charset は UTF-8 前提で読む（Python 版は charset
 //!   推定を行う）。
 
@@ -501,11 +502,19 @@ async fn read_link(clients: &AiClients, url: &str) -> LinkOutcome {
                     .unwrap_or("")
                     .ends_with(".pdf");
             if is_pdf {
-                outcome.error = Some(if truncated {
-                    "PDFが大きすぎます（2MBまで）。".to_string()
+                if truncated {
+                    outcome.error = Some("PDFが大きすぎます（2MBまで）。".to_string());
                 } else {
-                    "PDFからテキストを読み取れませんでした。".to_string()
-                });
+                    match extract_pdf(&body) {
+                        Ok(text) => {
+                            outcome.text = ai_context::normalize_text(&text);
+                        }
+                        Err(_) => {
+                            outcome.error =
+                                Some("PDFからテキストを読み取れませんでした。".to_string());
+                        }
+                    }
+                }
             } else if content_type.starts_with("text/html")
                 || content_type == "application/xhtml+xml"
                 || content_type.is_empty()
@@ -805,31 +814,110 @@ async fn download_attachments(clients: &AiClients, message: &Message) -> Vec<ai_
     attachments
 }
 
-/// PDF 抽出は未移植（原本の失敗文言へ倒れる）。
-fn extract_pdf_unsupported(_data: &[u8]) -> Result<String, String> {
-    Err("未対応".to_string())
+/// PDF のテキスト抽出（元: ai_input.py / ai_context.py の pypdf 経路。
+/// Rust では pdf-extract クレートで全ページ抽出して連結する）。
+fn extract_pdf(data: &[u8]) -> Result<String, String> {
+    pdf_extract::extract_text_from_mem(data).map_err(|error| error.to_string())
 }
 
-/// DOCX 抽出は未移植（原本の失敗文言へ倒れる）。
-fn extract_docx_unsupported(_data: &[u8]) -> Result<String, String> {
-    Err("未対応".to_string())
+/// DOCX のテキスト抽出（元: ai_input.py の python-docx 相当処理。
+/// zip 内の word/document.xml を読み、w:p 段落ごとに内部テキストを
+/// 連結して改行でつなぐ。document.xml が大きすぎる場合は失敗にする
+/// （Python 版ではその例外も外側で捕捉され汎用の失敗文言になる）。
+fn extract_docx(data: &[u8]) -> Result<String, String> {
+    use std::io::Read as _;
+    let mut archive =
+        zip::ZipArchive::new(std::io::Cursor::new(data)).map_err(|error| error.to_string())?;
+    let mut xml = Vec::new();
+    {
+        let mut file = archive
+            .by_name("word/document.xml")
+            .map_err(|error| error.to_string())?;
+        if file.size() > (ai_input::MAX_TEXT_CHARS * 4) as u64 {
+            return Err("DOCX本文のサイズが大きすぎます。".to_string());
+        }
+        file.read_to_end(&mut xml)
+            .map_err(|error| error.to_string())?;
+    }
+    docx_paragraph_text(&xml).ok_or_else(|| "DOCXのXMLを解釈できませんでした。".to_string())
 }
 
-/// 回答 Embed の構築（cog.py の Embed 組み立て）。
+/// word/document.xml から段落テキストを取り出す（ElementTree の
+/// w:p ごとの itertext 相当）。XML として読めなければ None。
+fn docx_paragraph_text(xml: &[u8]) -> Option<String> {
+    use quick_xml::events::Event;
+    let mut reader = quick_xml::Reader::from_reader(std::io::Cursor::new(xml));
+    let mut paragraphs: Vec<String> = Vec::new();
+    let mut current: Option<String> = None;
+    let mut buffer = Vec::new();
+    loop {
+        match reader.read_event_into(&mut buffer) {
+            Ok(Event::Start(event)) => {
+                if is_word_paragraph(event.name().as_ref()) {
+                    current = Some(String::new());
+                }
+            }
+            Ok(Event::End(event)) => {
+                if is_word_paragraph(event.name().as_ref()) {
+                    if let Some(text) = current.take() {
+                        paragraphs.push(text);
+                    }
+                }
+            }
+            Ok(Event::Text(event)) => {
+                if let Some(text) = &mut current {
+                    if let Ok(decoded) = quick_xml::escape::unescape(&event.into_inner()) {
+                        text.push_str(&decoded);
+                    }
+                }
+            }
+            Ok(Event::CData(event)) => {
+                if let Some(text) = &mut current {
+                    text.push_str(&event.into_inner());
+                }
+            }
+            Ok(Event::Eof) => break,
+            Err(_) => return None,
+            _ => {}
+        }
+        buffer.clear();
+    }
+    Some(paragraphs.join("\n"))
+}
+
+/// タグ名が Word の段落（w:p）かどうか。前置辞は通常 w だが固定しない。
+fn is_word_paragraph(tag: &str) -> bool {
+    tag.rsplit(':').next().unwrap_or(tag) == "p"
+}
+
+/// 回答 Embed の構築（cog.py の Embed 組み立て）。数式は
+/// ai_latex.process で画像化し、説明文にマーカーが残っている分を
+/// 1枚に結合して embed の画像として返す。
 fn answer_embed(
     answer: &str,
     footer: &str,
     context: &BuiltContext,
     history_auto: bool,
     sources: &[Json],
-) -> CreateEmbed {
-    let processed = process_latex(answer);
-    let description = ai::trunc_chars(&processed, 4096);
+) -> (CreateEmbed, Option<serenity::all::CreateAttachment>) {
+    let outcome = crate::features::general::ai_math::process_latex(answer);
+    let description = ai::trunc_chars(&outcome.text, 4096);
     let mut embed = CreateEmbed::new()
         .title("AI回答")
-        .description(description)
+        .description(description.clone())
         .color(0x5865F2)
         .footer(serenity::CreateEmbedFooter::new(footer));
+    let included: Vec<_> = outcome
+        .images
+        .iter()
+        .filter(|image| description.contains(&image.marker))
+        .cloned()
+        .collect();
+    let mut attachment = None;
+    if let Some((data, _alt)) = crate::features::general::ai_math::compose(&included) {
+        embed = embed.image("attachment://math.png");
+        attachment = Some(serenity::all::CreateAttachment::bytes(data, "math.png"));
+    }
     let mut context_lines = context.summary_lines();
     if history_auto {
         context_lines.push("AI判断で直近の会話履歴を読み込みました".to_string());
@@ -867,7 +955,7 @@ fn answer_embed(
             false,
         );
     }
-    embed
+    (embed, attachment)
 }
 
 /// AIに質問します（!ai）
@@ -1004,8 +1092,8 @@ pub async fn ai_command(ctx: Context<'_>, #[rest] prompt: Option<String>) -> Res
         &full_prompt,
         &logic_attachments,
         images_supported,
-        &extract_pdf_unsupported,
-        &extract_docx_unsupported,
+        &extract_pdf,
+        &extract_docx,
     ) {
         Ok(content) => content,
         Err(message) => return reply_text(ctx, &message).await,
@@ -1127,9 +1215,12 @@ pub async fn ai_command(ctx: Context<'_>, #[rest] prompt: Option<String>) -> Res
     if answer.is_empty() {
         return reply_text(ctx, "AIから空の回答が返りました。").await;
     }
-    let embed = answer_embed(&answer, &footer, &context, history_auto, &sources);
-    ctx.send(poise::CreateReply::default().embed(embed).reply(true))
-        .await?;
+    let (embed, attachment) = answer_embed(&answer, &footer, &context, history_auto, &sources);
+    let mut reply = poise::CreateReply::default().embed(embed).reply(true);
+    if let Some(attachment) = attachment {
+        reply = reply.attachment(attachment);
+    }
+    ctx.send(reply).await?;
     Ok(())
 }
 
@@ -1139,7 +1230,7 @@ pub async fn panel_chat(
     feature: &AiFeature,
     user_id: u64,
     prompt: &str,
-) -> Result<CreateEmbed, String> {
+) -> Result<(CreateEmbed, Option<serenity::all::CreateAttachment>), String> {
     let clients = feature.clients.clone();
     let preferred = ai_cog::resolve_preferred(
         feature.saved_model(user_id).as_deref(),
@@ -1310,6 +1401,69 @@ panel_failure_reply(&AiFailure::Omni(OmniFailure::LoginRequired(
         // 独立数式はコードブロック
         let processed = process_latex("次式:\n$$\\frac{1}{2}$$\n終わり");
         assert!(processed.contains("```latex"), "{processed}");
+    }
+
+    #[test]
+    fn docx_extraction_reads_paragraphs() {
+        use std::io::Write as _;
+        let xml = concat!(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>",
+            "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">",
+            "<w:body>",
+            "<w:p><w:r><w:t>Hello</w:t></w:r><w:r><w:t> World</w:t></w:r></w:p>",
+            "<w:p><w:r><w:t>Second &amp; line</w:t></w:r></w:p>",
+            "</w:body></w:document>"
+        );
+        let mut data = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(std::io::Cursor::new(&mut data));
+            let options = zip::write::SimpleFileOptions::default();
+            writer.start_file("word/document.xml", options).unwrap();
+            writer.write_all(xml.as_bytes()).unwrap();
+            writer.finish().unwrap();
+        }
+        let text = extract_docx(&data).expect("docx should extract");
+        assert_eq!(text, "Hello World\nSecond & line");
+        // zip でないデータは失敗する（呼び出し側で原本の失敗文言になる）。
+        assert!(extract_docx(b"not a zip").is_err());
+    }
+
+    #[test]
+    fn pdf_extraction_reads_text() {
+        // 最小の PDF（Helvetica で "Hello" を描く）を組み立てて抽出する。
+        let content = "BT /F1 24 Tf 100 700 Td (Hello) Tj ET";
+        let objects: Vec<String> = vec![
+            "<< /Type /Catalog /Pages 2 0 R >>".to_string(),
+            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>".to_string(),
+            format!(
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] \
+                 /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>"
+            ),
+            format!(
+                "<< /Length {} >>\nstream\n{content}\nendstream",
+                content.len()
+            ),
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>".to_string(),
+        ];
+        let mut pdf = String::from("%PDF-1.4\n");
+        let mut offsets = Vec::new();
+        for (index, object) in objects.iter().enumerate() {
+            offsets.push(pdf.len());
+            pdf.push_str(&format!("{} 0 obj\n{object}\nendobj\n", index + 1));
+        }
+        let xref_start = pdf.len();
+        pdf.push_str(&format!("xref\n0 {}\n", objects.len() + 1));
+        pdf.push_str("0000000000 65535 f \n");
+        for offset in &offsets {
+            pdf.push_str(&format!("{offset:010} 00000 n \n"));
+        }
+        pdf.push_str(&format!(
+            "trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref_start}\n%%EOF",
+            objects.len() + 1
+        ));
+        let text = extract_pdf(pdf.as_bytes()).expect("pdf should extract");
+        assert!(text.contains("Hello"), "{text}");
+        assert!(extract_pdf(b"not a pdf").is_err());
     }
 
     #[test]

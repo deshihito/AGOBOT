@@ -642,6 +642,12 @@ async fn dispatch_panel_action(ctx: Context<'_>, guild_id: GuildId, value: &str)
         "music_autoplay" => {
             let _ = super::music::autoplay_impl(ctx, guild_id).await;
         }
+        "music_spatial" => {
+            let _ = super::music::open_spatial_panel(ctx, guild_id).await;
+        }
+        "music_files" => {
+            let _ = super::music::open_files(ctx, guild_id).await;
+        }
         "global_start" => {
             let _ = super::globalvc::global_impl(ctx, "join").await;
         }
@@ -660,9 +666,14 @@ async fn dispatch_panel_action(ctx: Context<'_>, guild_id: GuildId, value: &str)
         | "gvc_auto_connect" => {
             let _ = super::globalvc::global_rooms_impl(ctx, value).await;
         }
+        "tts_say" => {
+            let _ = super::tts::say_panel_flow(ctx).await;
+        }
+        "tts_config" => {
+            let _ = super::tts::settings_panel_flow(ctx).await;
+        }
         _ => {
-            // music_spatial / music_search / music_files / tts_config /
-            // tts_say は未配線。
+            // music_search は未配線。
             let _ = ctx
                 .send(
                     poise::CreateReply::default()
@@ -781,37 +792,18 @@ pub async fn community(
     }
 }
 
-/// 読み上げ（元: hub.voice_tts）
-#[allow(clippy::too_many_arguments)]
+/// 読み上げ（元: hub.voice_tts）。say / settings は Python 版どおり
+/// モーダルを開く（TTSSayModal / TTSSettingsModal）。
 #[poise::command(slash_command, rename = "tts")]
 pub async fn tts(
     ctx: Context<'_>,
     #[description = "操作"] operation: TtsOperation,
-    #[description = "読み上げる文章（1回だけ読み上げ用）"] text: Option<String>,
-    #[description = "話者ID（設定用）"] speaker: Option<i64>,
-    #[description = "ピッチ -12〜12（設定用）"] pitch: Option<f64>,
-    #[description = "話速 0.5〜2.0（設定用）"] speed: Option<f64>,
-    #[description = "エンジン voicevox/sarashina（設定用）"] engine: Option<String>,
-    #[description = "Sarashina の声の名前（設定用）"] voice: Option<String>,
 ) -> Result<(), Error> {
     match operation {
         TtsOperation::Start => super::tts::start_impl(ctx).await,
         TtsOperation::Stop => super::tts::stop_impl(ctx).await,
-        TtsOperation::Say => {
-            let Some(text) = text else {
-                ctx.send(
-                    poise::CreateReply::default()
-                        .content("読み上げる文章を入力してください。")
-                        .ephemeral(true),
-                )
-                .await?;
-                return Ok(());
-            };
-            super::tts::say_impl(ctx, text).await
-        }
-        TtsOperation::Settings => {
-            super::tts::settings_impl(ctx, speaker, pitch, speed, engine, voice).await
-        }
+        TtsOperation::Say => super::tts::say_impl(ctx).await,
+        TtsOperation::Settings => super::tts::settings_impl(ctx).await,
     }
 }
 
