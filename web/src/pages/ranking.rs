@@ -467,11 +467,17 @@ fn format_uptime(started_at: Option<&str>, now_ms: i64) -> String {
     }
 }
 
-/// 系列グラフの静的 SVG（原本 InteractiveSeriesChart のサーバー描画代替）。
+/// JSON を script タグへ埋める（`</script>` の混入だけを避ける）。
+fn json_for_script(value: &serde_json::Value) -> String {
+    value.to_string().replace("</", "<\\/")
+}
+
+/// 系列グラフの静的 SVG（原本 InteractiveSeriesChart のサーバー描画）。
 fn series_svg(points: &[(String, i64)], color: &str, label: &str) -> String {
-    // 原本 StatusCharts.tsx の InteractiveSeriesChart の静的描画版:
+    // 原本 StatusCharts.tsx の InteractiveSeriesChart:
     // 560x140・pad 8・min-max 正規化・面ポリゴン（opacity 0.14）・最終点の丸・
-    // chart-wrap + status-chart clickable。クリック選択はクライアント処理の担当。
+    // chart-wrap + status-chart clickable。クリック選択は WASM が担い、
+    // 点データは JSON で渡す。
     let width = 560.0f64;
     let height = 140.0f64;
     let pad = 8.0f64;
@@ -507,11 +513,17 @@ fn series_svg(points: &[(String, i64)], color: &str, label: &str) -> String {
         fmt_svg_num(pad + points.len().saturating_sub(1) as f64 * step_x),
         fmt_svg_num(height - pad)
     );
+    let points_json = serde_json::json!(points
+        .iter()
+        .map(|(label, value)| serde_json::json!({"label": label, "value": value}))
+        .collect::<Vec<_>>());
     format!(
-        "<div class=\"chart-wrap\"><svg viewBox=\"0 0 560 140\" class=\"status-chart clickable\" role=\"img\" aria-label=\"{}\">\
+        "<div class=\"chart-wrap\" data-chart=\"series\" data-color=\"{}\"><svg viewBox=\"0 0 560 140\" class=\"status-chart clickable\" role=\"img\" aria-label=\"{}\">\
 <polygon points=\"{}\" fill=\"{}\" opacity=\"0.14\" />\
 <polyline points=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"2\" />\
-<circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3.5\" fill=\"{}\" /></svg></div>",
+<circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3.5\" fill=\"{}\" /></svg>\
+<script type=\"application/json\" class=\"chart-points\">{}</script></div>",
+        esc(color),
         esc(label),
         area,
         color,
@@ -519,7 +531,8 @@ fn series_svg(points: &[(String, i64)], color: &str, label: &str) -> String {
         color,
         last_x,
         last_y,
-        color
+        color,
+        json_for_script(&points_json)
     )
 }
 
@@ -607,41 +620,59 @@ pub async fn status_page(State(state): State<Arc<AppState>>, headers: HeaderMap)
                     let today = dates.last().cloned().unwrap_or_default();
                     let by_date: BTreeMap<&str, &crate::weblib::site::BotStatusDay> =
                         history.days.iter().map(|d| (d.date.as_str(), d)).collect();
-                    let mut ratios: Vec<Option<f64>> = Vec::new();
+                    // 原本 InteractiveUptime の構造: chart-wrap > uptime-bars
+                    // （ボタン列・高さは CSS 固定）+ uptime-caption。選択と
+                    // ポップアップは WASM が担い、データは JSON で渡す。
                     let mut bars = String::new();
+                    let mut items_json: Vec<serde_json::Value> = Vec::new();
+                    let mut recorded: Vec<f64> = Vec::new();
                     for date in &dates {
                         let expected = expected_samples(date, &today, now_ms);
-                        let ratio = by_date
-                            .get(date.as_str())
-                            .map(|day| (day.samples as f64 / expected as f64).min(1.0));
-                        ratios.push(ratio);
-                        let (class, pct) = match ratio {
-                            Some(r) if r >= 0.999 => ("uptime-bar", r),
-                            Some(r) => ("uptime-bar partial", r),
-                            None => ("uptime-bar none", 0.05),
+                        let day = by_date.get(date.as_str());
+                        let ratio = day.map(|day| (day.samples as f64 / expected as f64).min(1.0));
+                        if let Some(r) = ratio {
+                            recorded.push(r);
+                        }
+                        let class = match ratio {
+                            None => "uptime-bar none",
+                            Some(r) if r >= 0.99 => "uptime-bar",
+                            Some(r) if r >= 0.5 => "uptime-bar warn",
+                            Some(_) => "uptime-bar low",
+                        };
+                        let title = match ratio {
+                            Some(r) => format!("{date}: 稼働率 {:.1}%", r * 100.0),
+                            None => format!("{date}: 記録なし"),
                         };
                         bars.push_str(&format!(
-                            "<div class=\"{}\" style=\"height:{}%\" title=\"{}: {}\"></div>",
-                            class,
-                            (pct * 100.0).max(4.0),
-                            date,
-                            match ratio {
-                                Some(r) => format!("{:.1}%", r * 100.0),
-                                None => "記録なし".to_string(),
-                            }
+                            "<button type=\"button\" class=\"{class}\" title=\"{}\"></button>",
+                            esc(&title)
                         ));
+                        items_json.push(serde_json::json!({
+                            "date": date,
+                            "ratio": ratio,
+                            "samples": day.map(|day| day.samples),
+                            "expected": expected,
+                        }));
                     }
-                    let recorded: Vec<f64> = ratios.iter().flatten().copied().collect();
                     let uptime_pct = if recorded.is_empty() {
                         None
                     } else {
                         Some(recorded.iter().sum::<f64>() / recorded.len() as f64 * 100.0)
                     };
+                    let uptime_data = serde_json::json!({
+                        "items": items_json,
+                        "pct": uptime_pct,
+                        "recordedDays": recorded.len(),
+                    });
                     body.push_str(&format!(
                         "<section class=\"status-section\" aria-label=\"稼働率\">\
 <div class=\"uptime-head\"><h2>AGOBOT</h2><span class=\"{}\">{}</span></div>\
+<div class=\"chart-wrap\" data-chart=\"uptime\">\
 <div class=\"uptime-bars\">{bars}</div>\
-<p class=\"muted\">過去30日の稼働率{}（記録のある {} 日）</p></section>",
+<div class=\"uptime-caption\"><span>30日前</span>\
+<button type=\"button\" class=\"uptime-pct\">{}</button><span>今日</span></div>\
+<script type=\"application/json\" class=\"uptime-data\">{}</script>\
+</div></section>",
                         if fresh {
                             "uptime-state"
                         } else {
@@ -652,8 +683,10 @@ pub async fn status_page(State(state): State<Arc<AppState>>, headers: HeaderMap)
                         } else {
                             "情報が古い"
                         },
-                        uptime_pct.map(|p| format!("：{p:.2}%")).unwrap_or_default(),
-                        recorded.len()
+                        uptime_pct
+                            .map(|p| format!("{p:.1} % uptime"))
+                            .unwrap_or_else(|| "—".to_string()),
+                        json_for_script(&uptime_data)
                     ));
 
                     // 推移グラフ（ユーザー数・サーバー数）。
@@ -727,23 +760,34 @@ pub async fn status_page(State(state): State<Arc<AppState>>, headers: HeaderMap)
                     let bar_width = (560.0 - gap * points.len().saturating_sub(1) as f64)
                         / points.len().max(1) as f64;
                     let mut hour_rects = String::new();
-                    for (index, (_, value)) in points.iter().enumerate() {
+                    for (index, (label, value)) in points.iter().enumerate() {
                         let bar_height = (*value as f64 / max as f64 * 124.0).max(1.0);
                         hour_rects.push_str(&format!(
-                            "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" rx=\"2\" fill=\"#2f9e44\" />",
+                            "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" rx=\"2\" fill=\"#2f9e44\">\
+<title>{}: {}回</title></rect>",
                             fmt_svg_num(index as f64 * (bar_width + gap)),
                             fmt_svg_num(140.0 - bar_height),
                             fmt_svg_num(bar_width),
-                            fmt_svg_num(bar_height)
+                            fmt_svg_num(bar_height),
+                            esc(label),
+                            value
                         ));
                     }
+                    let points_json = serde_json::json!(points
+                        .iter()
+                        .map(|(label, value)| {
+                            serde_json::json!({"label": label, "value": value})
+                        })
+                        .collect::<Vec<_>>());
                     body.push_str(&format!(
                         "<section class=\"status-section\" aria-label=\"1時間ごとの実行数\">\
 <div class=\"uptime-head\"><h2>1時間ごとの実行数（直近24時間）</h2>\
 <span class=\"muted\">合計 {} 回</span></div>\
-<div class=\"chart-wrap\"><svg viewBox=\"0 0 560 140\" class=\"status-chart clickable\" role=\"img\" aria-label=\"直近24時間の1時間ごとの実行数\">{hour_rects}</svg></div>\
+<div class=\"chart-wrap\" data-chart=\"hours\"><svg viewBox=\"0 0 560 140\" class=\"status-chart clickable\" role=\"img\" aria-label=\"直近24時間の1時間ごとの実行数\">{hour_rects}</svg>\
+<script type=\"application/json\" class=\"chart-points\">{}</script></div>\
 <div class=\"chart-range\"><span>{}</span><span>コマンドとアクションの合計</span><span>{}</span></div></section>",
                         fmt_num(total),
+                        json_for_script(&points_json),
                         esc(&points.first().map(|(l, _)| l.clone()).unwrap_or_default()),
                         esc(&points.last().map(|(l, _)| l.clone()).unwrap_or_default())
                     ));

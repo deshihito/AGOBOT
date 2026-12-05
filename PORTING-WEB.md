@@ -61,6 +61,15 @@
 
 各ゲームの Client / Scene3D が大半。three.js 依存の Scene3D は wasm-bindgen で three.js を呼ぶ形にし、ゲームロジックは lib の Rust 移植と共有する。最大物: games/worldbox（WorldBoxClient 420KB級ファイルを含む）、games/balku、games/lll、games/dreaming。
 
+### WASM 基盤（バッチCA・2026-12-05）
+
+- 独立クレート `web/client/`（agobot-web-client、wasm-bindgen =0.2.100 固定）。方式はプログレッシブ・エンハンスメント: サーバー描画済み DOM に WASM が振る舞いだけを足し、対象要素が無いページでは no-op。
+- ビルド: `web/build-client.sh`（wasm32 ターゲット＋ wasm-bindgen CLI を web/tools/ へ取得）→ 成果物 `web/public/assets/client/`（.gitignore 対象、ServeDir で配信）。全ページ末尾で `/assets/client-loader.js`（手書き・コミット対象）を読み込む。
+- 実装済みモジュール（原本 'use client' と 1:1）: banner（BuildStatusBanner: 15秒ポーリング＋poll-guard）、home_intro（HomeIntro: 段階遷移・既見スキップ）、games_grid（GamesGrid: 絞り込み・検索・ランダム・ワードル連勝バッジ・/.proxy 接頭辞）、status_charts（StatusCharts: 系列/時間帯/稼働率のクリック選択とポップアップ）、settings_form（SettingsForm: 初期値変換・payload 構築・PUT 保存）。純粋ロジックはホストで単体テスト（18件）。
+- サーバー側の追随: ビルド帯は原本どおりクライアント専用化（サーバー描画を撤去）、ホームに HomeIntro 初期描画、games 一覧にツールバー＋カード data-* 属性、status チャートを原本構造化（uptime はボタン列＋caption、データは JSON で受け渡し）、dashboard セクションページは原本 SettingsForm と同じ構造の本フォーム描画（生 spec JSON のアクセサ `section_spec_json` を追加）。
+- lll.css / dreaming.css: 原本ファイルをそのまま `web/src/pages/` に取り込み、`/assets/lll.css`・`/assets/dreaming.css` で配信。lll/dreaming 詳細ページへ link を先行配線済み（ゲーム本体は未移植）。
+- 未移植: 各ゲーム本体（worldbox/balku/online/lll/dreaming 等の Client / Scene3D）、残り13ページ側の対話処理。
+
 ## 着手順（Webトラック）
 1. Axum サーバー土台（静的配信＋ヘルスチェック）で Next を置き換える器を作る
 2. lib の純粋ロジックを共有クレートへ（ゲームロジック→ worldbox → online → lll の順）
@@ -73,4 +82,5 @@
 - dashboard API 5本・auth 5本・build-status: ✅
 - worldbox API 41本: ✅ ルート実装済み（lib/worldbox のサーバー側ロジックも移植）。ゲーム進行・精算・roles/vitals/mobs/war/party も実装済み。残差分はダンジョン/洞窟の雑魚モブ配置（g2 lib が mobs を公開していないため）のみ
 - API 91ルート: ✅ 全ルート実装完了（lll 10本・Google OAuth・games-auth・coder/run・one-prompter・viewslopper まで）。残りはページ本体とクライアント WASM 化
-- ページ: 33件中20件をサーバー描画で実装済み（トップ/games/dashboard/ranking/status/about/faq/features/commands/login/jinrou roles/credits/terms/privacy/intents 等）。残り13件（admin系・coder・folio・one-prompter・viewslopper・bgcut等）とクライアント WASM 化（dashboard編集フォーム・worldbox描画・対話チャート等）が残作業
+- ページ: 33件中20件をサーバー描画で実装済み（トップ/games/dashboard/ranking/status/about/faq/features/commands/login/jinrou roles/credits/terms/privacy/intents 等）。残り13件（admin系・coder・folio・one-prompter・viewslopper・bgcut等）が残作業
+- クライアント WASM 化（バッチCA）: ✅ 基盤＋主要画面（dashboard編集フォーム・ビルド帯・GamesGrid・status対話チャート・HomeIntro）を実装。残りはゲーム本体（worldbox/balku/online/lll/dreaming 等）

@@ -1,7 +1,7 @@
 //! トップページ。
 //!
-//! 原本: deshihito/BOT web/app/page.tsx（HomeIntro の導入演出はクライアント
-//! 専用部品のためサーバー描画では出さない）。
+//! 原本: deshihito/BOT web/app/page.tsx。HomeIntro の導入演出は初期描画
+//! （brand 段階）をサーバーで出し、段階遷移は WASM クライアントが担う。
 
 use std::sync::Arc;
 
@@ -62,8 +62,14 @@ pub async fn home_page(State(state): State<Arc<AppState>>, headers: HeaderMap) -
     );
 
     let invite = invite_button("primary-link invite-hero");
+    // 原本 HomeIntro の初期描画（brand 段階）。遷移は WASM が担う。
+    let intro = "<div class=\"home-intro\" aria-hidden=\"true\">\
+<noscript><style>.home-intro{display:none}</style></noscript>\
+<div class=\"home-intro-brand home-intro-show\">\
+<img src=\"/img/nomal.png\" alt=\"\" /><span>AGOBOT</span></div>\
+<p class=\"home-intro-tagline\">使いたいこと、全部このボットでいい。</p></div>";
     let body = format!(
-        "<script type=\"application/ld+json\">{json_ld}</script>\
+        "{intro}<script type=\"application/ld+json\">{json_ld}</script>\
 <section class=\"home-video\"><h2>紹介動画</h2>\
 <video autoplay muted loop playsinline controls preload=\"metadata\" poster=\"/video/intro-poster.jpg\" src=\"/video/intro.mp4\"></video></section>\
 <section class=\"home-hero\"><div class=\"home-brand\">\
