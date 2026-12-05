@@ -1634,3 +1634,19 @@ mod tests {
         assert!(!is_unlimited_user(12345));
     }
 }
+
+impl CpythonRandom {
+    /// CPython `random.Random.random()`（[0.0, 1.0) の53bit精度）。
+    /// a = next_u32() >> 5、b = next_u32() >> 6 とし、
+    /// (a * 67108864.0 + b) / 2^53 を返す（CPython の実装そのまま）。
+    pub fn random_f64(&mut self) -> f64 {
+        let a = self.next_u32() >> 5;
+        let b = self.next_u32() >> 6;
+        (a as f64 * 67108864.0 + b as f64) / 9007199254740992.0
+    }
+
+    /// CPython `random.Random.uniform(a, b)` = a + (b - a) * random()。
+    pub fn uniform(&mut self, a: f64, b: f64) -> f64 {
+        a + (b - a) * self.random_f64()
+    }
+}

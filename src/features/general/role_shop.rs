@@ -18,7 +18,9 @@
 //! - 入口は /general の general:role_shop（dispatch 値 "role_shop"、購入）と
 //!   general:role_shop_manage（dispatch 値 "role_shop_manage"、商品管理）。
 //!
-//! TODO: カタログ画像（role_shop_panel_png）はテキスト Embed で代替する。
+//! カタログ画像（role_shop_panel_png）は render_panel_png で生成し、
+//! 商品があるときは Embed を画像参照のみにする（Python 版どおり）。
+//! 商品が無いとき・フォントが読めないときはテキスト Embed のみ。
 //! TODO: Python 版の10分ごとの定期スイープ（sweep_loop）はタスク登録が
 //! 親の統合側の責務のため未配線。ここでは sweep_expired 本体と
 //! 起動時・パネル表示時に呼べる形だけを用意する。
@@ -35,7 +37,7 @@ use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ButtonStyle, CreateActionRow, CreateButton, CreateEmbed, CreateInputText,
+    ButtonStyle, CreateActionRow, CreateAttachment, CreateButton, CreateEmbed, CreateInputText,
     CreateInteractionResponse, CreateInteractionResponseMessage, CreateModal, CreateSelectMenu,
     CreateSelectMenuKind, CreateSelectMenuOption, GuildId, InputTextStyle, Message, Permissions,
     RoleId, UserId,
@@ -45,6 +47,7 @@ use super::econ::{
     civil_from_days, disable_components, epoch_from_iso, followup_text, iso_from_epoch,
     jst_day_number, now_secs, wait_owner_action,
 };
+use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::{prompt_modal, respond_ephemeral, start_ephemeral};
 use crate::features::game::prison_block;
 use crate::features::{Context, Data, Error};
@@ -55,6 +58,8 @@ use crate::logic::general::role_shop::{
 use crate::logic::general::wallet::{fmt_thousands, ChangeOutcome};
 use crate::logic::support::common::Json;
 use crate::logic::support::messages::circulation_action_failed;
+use crate::shared::economy_image::{render_panel_png, PanelRow, PanelSection};
+use crate::shared::image::fmt_int;
 use crate::shared::json_store::{DirtyFlush, JsonStore};
 
 /// パネルの色（Python 版 SHOP_COLOR）。
@@ -400,14 +405,63 @@ pub async fn build_snapshot(
     }
 }
 
-/// ロールショップの Embed（Python 版 shop_embed のテキスト版）。
-pub fn shop_embed(snapshot: &ShopSnapshot) -> CreateEmbed {
+/// ショップ画像のファイル名（cog.py SHOP_FILENAME）。
+pub const SHOP_FILENAME: &str = "role_shop.png";
+/// ショップ画像のアクセント（cog.py SHOP_ACCENT）。
+pub const SHOP_ACCENT: (u8, u8, u8) = (155, 89, 182);
+
+/// カタログ画像の行（Python 版 role_shop_rows）。
+pub fn shop_rows(snapshot: &ShopSnapshot) -> Vec<PanelRow> {
+    snapshot
+        .products
+        .iter()
+        .map(|(product, name)| {
+            let mut row = PanelRow::new(
+                name.clone(),
+                format!("{} AGO／{}日", fmt_int(product.price), product.days),
+            );
+            if let Some(until) = snapshot.grants.get(&product.role_id) {
+                row = row.with_sub(format!("所持中（{} まで）", format_until_jst(*until)));
+            }
+            row
+        })
+        .collect()
+}
+
+/// ロールショップの商品カタログ画像（Python 版 role_shop_panel_png）。
+/// 商品が無いとき・フォントが読めないときは None。
+pub fn shop_png(snapshot: &ShopSnapshot) -> Option<Vec<u8>> {
+    if snapshot.products.is_empty() {
+        return None;
+    }
+    let font = load_board_font()?;
+    let sections = vec![PanelSection::new(None, shop_rows(snapshot))];
+    Some(render_panel_png(
+        &font,
+        "ロールショップ",
+        &sections,
+        SHOP_ACCENT,
+        "",
+        "",
+        None,
+        &std::collections::HashMap::new(),
+        "データがありません。",
+        "role-shop",
+    ))
+}
+
+/// ロールショップの Embed（Python 版 shop_embed）。
+/// `with_image` のときは画像参照のみ（本文の二重表示を避ける）。
+pub fn shop_embed(snapshot: &ShopSnapshot, with_image: bool) -> CreateEmbed {
     let mut embed = CreateEmbed::new()
         .title("ロールショップ")
         .colour(SHOP_COLOR);
     if snapshot.products.is_empty() {
         embed = embed.description("まだ商品が登録されていません。");
         return embed;
+    }
+    if with_image {
+        return embed.image(format!("attachment://{SHOP_FILENAME}"));
     }
     for (product, name) in &snapshot.products {
         let mut value = format!("{} AGO／{}日", fmt_thousands(product.price), product.days);
@@ -631,15 +685,17 @@ async fn refresh_shop_panel(
 ) {
     let snapshot = build_snapshot(http, data, guild_id, owner, can_manage).await;
     let _ = ctx;
+    let png = shop_png(&snapshot);
+    let mut edit = serenity::EditMessage::new()
+        .embed(shop_embed(&snapshot, png.is_some()))
+        .components(shop_components(&snapshot))
+        .remove_all_attachments();
+    if let Some(bytes) = png {
+        edit = edit.new_attachment(CreateAttachment::bytes(bytes, SHOP_FILENAME.to_string()));
+    }
     let _ = message
         .channel_id
-        .edit_message(
-            http,
-            message.id,
-            serenity::EditMessage::new()
-                .embed(shop_embed(&snapshot))
-                .components(shop_components(&snapshot)),
-        )
+        .edit_message(http, message.id, edit)
         .await;
 }
 
@@ -710,15 +766,14 @@ pub async fn open_panel(
             CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
         )
         .await?;
-    let message = interaction
-        .channel_id
-        .send_message(
-            http,
-            serenity::CreateMessage::new()
-                .embed(shop_embed(&snapshot))
-                .components(shop_components(&snapshot)),
-        )
-        .await?;
+    let png = shop_png(&snapshot);
+    let mut builder = serenity::CreateMessage::new()
+        .embed(shop_embed(&snapshot, png.is_some()))
+        .components(shop_components(&snapshot));
+    if let Some(bytes) = png {
+        builder = builder.add_file(CreateAttachment::bytes(bytes, SHOP_FILENAME.to_string()));
+    }
+    let message = interaction.channel_id.send_message(http, builder).await?;
     drive_shop_panel(ctx, data, message, owner, guild_id, can_manage).await
 }
 
@@ -1047,6 +1102,43 @@ mod tests {
             Some(&(now + 7 * 86_400))
         );
         let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn shop_png_renders_when_products_exist() {
+        let mut grants = BTreeMap::new();
+        grants.insert(100u64, 1_800_000_000i64);
+        let snapshot = ShopSnapshot {
+            products: vec![(
+                Product {
+                    role_id: 100,
+                    price: 3000,
+                    days: 30,
+                },
+                "VIP".to_string(),
+            )],
+            grants,
+            can_manage: false,
+        };
+        // 行の組み立てはフォント無しでも検証できる。
+        let rows = shop_rows(&snapshot);
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].label, "VIP");
+        assert_eq!(rows[0].value, "3,000 AGO／30日");
+        assert_eq!(rows[0].sub, "所持中（01/15 17:00 まで）");
+        if load_board_font().is_some() {
+            let png = shop_png(&snapshot).expect("商品があるので PNG が出る");
+            assert_eq!(&png[..8], b"\x89PNG\r\n\x1a\n");
+            let img = image::load_from_memory(&png).unwrap();
+            assert_eq!(img.width(), 1000);
+        }
+        // 商品が無ければ PNG なし（Python 版どおり）。
+        let empty = ShopSnapshot {
+            products: Vec::new(),
+            grants: BTreeMap::new(),
+            can_manage: false,
+        };
+        assert!(shop_png(&empty).is_none());
     }
 
     #[test]

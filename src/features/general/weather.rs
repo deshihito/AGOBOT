@@ -10,9 +10,10 @@
 //! 定時投稿は spawn_tasks の毎分ループで、設定したサーバーへ主要12地点の
 //! 「全国の天気」を毎日1回投稿する（既定 OFF）。
 //!
-//! 既知の差分 / TODO:
-//! - Python 版は予報カードを PNG 画像（render.py）で出すが、Rust 版は
-//!   テキスト Embed で代替する（TODO: shared/image 基盤でのカード描画）。
+//! 既知の差分:
+//! - 予報カードは render.py 相当の PNG（白基調）を添付し、Embed は
+//!   画像参照のみにする。フォントが読めない環境ではテキスト Embed
+//!   （フィールド形式）にフォールバックする。
 //! - 予報の10分キャッシュはプロセス内メモリのみ（Python 版と同じ）。
 //! - 発表時刻・取得時刻は Embed フッターに必ず明記し、取得失敗時は
 //!   古い予報を最新と偽らない（Python 版と同じ方針）。
@@ -24,14 +25,15 @@ use std::time::{Duration, Instant};
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ButtonStyle, ChannelId, CreateActionRow, CreateButton, CreateEmbed, CreateInteractionResponse,
-    CreateInteractionResponseMessage, CreateMessage, CreateSelectMenu, CreateSelectMenuKind,
-    CreateSelectMenuOption, EditMessage, Message,
+    ButtonStyle, ChannelId, CreateActionRow, CreateAttachment, CreateButton, CreateEmbed,
+    CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage, CreateSelectMenu,
+    CreateSelectMenuKind, CreateSelectMenuOption, EditMessage, Message,
 };
 
 use super::econ::{
     disable_components, iso_from_epoch, jst_date_string, now_epoch, wait_owner_action,
 };
+use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::support::GuildSettingsStore;
 use crate::features::{Context, Data, Error};
@@ -41,7 +43,13 @@ use crate::logic::general::weather::{
 use crate::logic::support::common::Json;
 use crate::logic::support::guild_settings::{weather_post_due, weather_settings, WEATHER_SECTION};
 use crate::shared::http::{HttpRequest, HttpTransport, ReqwestTransport};
+use crate::shared::image::{
+    board_white, draw_filled_ellipse_box, draw_filled_rect_box, draw_line, draw_rounded_rect,
+    draw_text, draw_text_right, new_canvas, rgba, to_png_bytes, TextFont,
+};
 use crate::shared::json_store::{DirtyFlush, JsonStore};
+use crate::shared::leaderboard::card_rect;
+use image::RgbaImage;
 
 const PANEL_TIMEOUT: Duration = Duration::from_secs(600);
 const CACHE_TTL_SECONDS: u64 = 600; // Python 版 CACHE_TTL_SECONDS
@@ -176,6 +184,562 @@ pub async fn get_national(feature: &Mutex<WeatherFeature>) -> Vec<(String, AreaF
 }
 
 // ---------------------------------------------------------------------
+// 画像描画（render.py の render_forecast_png / render_national_png）
+// ---------------------------------------------------------------------
+
+/// 予報カードのファイル名（cog.py CARD_FILENAME）。
+pub const CARD_FILENAME: &str = "weather.png";
+/// 全国カードのファイル名（cog.py NATIONAL_FILENAME）。
+pub const NATIONAL_FILENAME: &str = "weather_national.png";
+
+const ACCENT: (u8, u8, u8) = (88, 101, 242);
+const TEMP_MAX: (u8, u8, u8) = (211, 47, 47);
+const TEMP_MIN: (u8, u8, u8) = (41, 101, 185);
+const SUN: (u8, u8, u8) = (245, 166, 35);
+const CLOUD: (u8, u8, u8) = (144, 158, 178);
+const RAIN: (u8, u8, u8) = (41, 128, 225);
+const SNOW: (u8, u8, u8) = (110, 175, 225);
+const CARD_W: i32 = 1000;
+const HEADER_H: i32 = 128;
+
+/// 中央寄せでテキストを描く（y は上端）。
+fn draw_centered(
+    img: &mut RgbaImage,
+    cx: i32,
+    y: i32,
+    text: &str,
+    font: &TextFont,
+    size: f32,
+    color: (u8, u8, u8),
+) {
+    let width = font.text_width(text, size);
+    draw_text(
+        img,
+        (cx as f32 - width / 2.0).round() as i32,
+        y,
+        text,
+        font,
+        size,
+        rgba(color),
+    );
+}
+
+/// render.py の _wrap: 幅に合わせて折り返す（空白位置を優先し、
+/// 収まらない分は末尾を … にする）。
+fn wrap_weather_text(
+    font: &TextFont,
+    text: &str,
+    size: f32,
+    max_w: f32,
+    max_lines: usize,
+) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    let mut rest: Vec<char> = text.chars().collect();
+    while !rest.is_empty() && lines.len() < max_lines {
+        let rest_text: String = rest.iter().collect();
+        if font.text_width(&rest_text, size) <= max_w {
+            lines.push(rest_text);
+            rest.clear();
+            break;
+        }
+        let mut cut = rest.len();
+        while cut > 1 {
+            let candidate: String = rest[..cut].iter().collect();
+            if font.text_width(&candidate, size) <= max_w {
+                break;
+            }
+            cut -= 1;
+        }
+        // 空白位置で優先的に切る（rest[..=cut] の範囲で最後の空白）。
+        let space = rest[..=(cut.min(rest.len() - 1))]
+            .iter()
+            .rposition(|&c| c == ' ');
+        if let Some(space) = space.filter(|&s| s >= cut / 2) {
+            lines.push(rest[..space].iter().collect());
+            rest = rest[space + 1..].to_vec();
+        } else {
+            lines.push(rest[..cut].iter().collect());
+            rest = rest[cut..].to_vec();
+        }
+    }
+    if !rest.is_empty() {
+        if let Some(last) = lines.last_mut() {
+            let trimmed = last.trim_end().to_string();
+            *last = format!("{trimmed}…");
+        } else {
+            lines.push("…".to_string());
+        }
+    }
+    lines
+}
+
+/// 太陽（render.py の _draw_sun）。
+fn draw_sun(img: &mut RgbaImage, cx: i32, cy: i32, r: i32) {
+    for angle in (0..360).step_by(45) {
+        let rad = (angle as f64).to_radians();
+        let x1 = cx + ((r + 4) as f64 * rad.cos()) as i32;
+        let y1 = cy + ((r + 4) as f64 * rad.sin()) as i32;
+        let x2 = cx + ((r + 13) as f64 * rad.cos()) as i32;
+        let y2 = cy + ((r + 13) as f64 * rad.sin()) as i32;
+        draw_line(img, x1, y1, x2, y2, rgba(SUN), (r / 5).max(3) as u32);
+    }
+    draw_filled_ellipse_box(img, cx - r, cy - r, cx + r, cy + r, rgba(SUN));
+}
+
+/// 雲（render.py の _draw_cloud）。
+fn draw_cloud(img: &mut RgbaImage, cx: i32, cy: i32, half_w: i32, half_h: i32) {
+    let top = cy - (half_h as f64 * 0.4) as i32;
+    draw_rounded_rect(
+        img,
+        cx - half_w,
+        top,
+        (2 * half_w + 1).max(0) as u32,
+        (cy + half_h - top + 1).max(0) as u32,
+        half_h.max(0) as u32,
+        Some(rgba(CLOUD)),
+        None,
+    );
+    draw_filled_ellipse_box(
+        img,
+        cx - (half_w as f64 * 0.62) as i32,
+        cy - half_h,
+        cx + (half_w as f64 * 0.1) as i32,
+        cy + (half_h as f64 * 0.45) as i32,
+        rgba(CLOUD),
+    );
+    draw_filled_ellipse_box(
+        img,
+        cx - (half_w as f64 * 0.12) as i32,
+        cy - (half_h as f64 * 0.78) as i32,
+        cx + (half_w as f64 * 0.62) as i32,
+        cy + (half_h as f64 * 0.45) as i32,
+        rgba(CLOUD),
+    );
+}
+
+/// 天気アイコン（render.py の draw_weather_icon）。
+pub fn draw_weather_icon(
+    img: &mut RgbaImage,
+    font: &TextFont,
+    kind: &str,
+    cx: i32,
+    cy: i32,
+    size: i32,
+) {
+    let r = size / 2;
+    match kind {
+        "sunny" => draw_sun(img, cx, cy, (r as f64 * 0.52) as i32),
+        "cloudy" => draw_cloud(
+            img,
+            cx,
+            cy + (r as f64 * 0.08) as i32,
+            (r as f64 * 0.95) as i32,
+            (r as f64 * 0.52) as i32,
+        ),
+        "rain" => {
+            draw_cloud(
+                img,
+                cx,
+                cy - (r as f64 * 0.28) as i32,
+                (r as f64 * 0.9) as i32,
+                (r as f64 * 0.46) as i32,
+            );
+            let drop = (size / 16).max(3);
+            for dx in [-0.42f64, 0.0, 0.42] {
+                let x = cx + (r as f64 * dx) as i32;
+                for dy in [0.28f64, 0.62] {
+                    let y = cy + (r as f64 * dy) as i32;
+                    draw_line(
+                        img,
+                        x - drop,
+                        y + drop,
+                        x + drop,
+                        y - drop,
+                        rgba(RAIN),
+                        (size / 18).max(2) as u32,
+                    );
+                }
+            }
+        }
+        "snow" => {
+            draw_cloud(
+                img,
+                cx,
+                cy - (r as f64 * 0.28) as i32,
+                (r as f64 * 0.9) as i32,
+                (r as f64 * 0.46) as i32,
+            );
+            let flake = (size / 15).max(3);
+            for dx in [-0.42f64, 0.0, 0.42] {
+                let x = cx + (r as f64 * dx) as i32;
+                let y = cy + (r as f64 * 0.48) as i32;
+                let width = (size / 20).max(2) as u32;
+                draw_line(img, x - flake, y, x + flake, y, rgba(SNOW), width);
+                draw_line(img, x, y - flake, x, y + flake, rgba(SNOW), width);
+            }
+        }
+        _ => {
+            let size_f = (size / 2).max(16) as f32;
+            draw_centered(img, cx, cy - size / 4, "?", font, size_f, board_white::MUTE);
+        }
+    }
+}
+
+/// カードのヘッダー（render.py の _header）。戻り値は本文の開始 y。
+fn draw_header(img: &mut RgbaImage, font: &TextFont, title: &str, subtitle: &str) -> i32 {
+    draw_filled_rect_box(img, 0, 0, CARD_W - 1, 5, rgba(ACCENT));
+    draw_text(img, 28, 26, title, font, 44.0, rgba(board_white::INK));
+    draw_text(img, 30, 84, subtitle, font, 22.0, rgba(board_white::MUTE));
+    HEADER_H
+}
+
+/// 気温の表示部品（最高→区切り→最低。render.py の _temp_text 相当で、
+/// 区切り文字列は呼び出し側が選ぶ）。
+fn temp_parts(
+    temp_max: Option<i64>,
+    temp_min: Option<i64>,
+    sep: &str,
+) -> Vec<(String, (u8, u8, u8))> {
+    let mut parts = Vec::new();
+    if let Some(max) = temp_max {
+        parts.push((format!("{max}°"), TEMP_MAX));
+    }
+    if temp_max.is_some() && temp_min.is_some() {
+        parts.push((sep.to_string(), board_white::MUTE));
+    }
+    if let Some(min) = temp_min {
+        parts.push((format!("{min}°"), TEMP_MIN));
+    }
+    parts
+}
+
+/// 気温部品列を (x, y) から描き、終端カーソルを返す。
+fn draw_temp_parts(
+    img: &mut RgbaImage,
+    font: &TextFont,
+    x: f32,
+    y: i32,
+    parts: &[(String, (u8, u8, u8))],
+    size: f32,
+) -> f32 {
+    let mut cursor = x;
+    for (text, color) in parts {
+        draw_text(
+            img,
+            cursor.round() as i32,
+            y,
+            text,
+            font,
+            size,
+            rgba(*color),
+        );
+        cursor += font.text_width(text, size);
+    }
+    cursor
+}
+
+/// 地域予報カード（render.py の _draw_forecast）。
+pub fn render_forecast_png(font: &TextFont, forecast: &AreaForecast) -> Vec<u8> {
+    let days: Vec<&DayForecast> = forecast.days.iter().take(3).collect();
+    let weekly: Vec<&weather::WeeklyDay> = forecast.weekly.iter().take(7).collect();
+    let height = HEADER_H + 330 + if weekly.is_empty() { 0 } else { 238 } + 52;
+    let mut img = new_canvas(CARD_W as u32, height as u32, board_white::BG);
+
+    let office_label = weather::office_name(Some(&forecast.office_code)).unwrap_or("");
+    let mut subtitle_parts: Vec<String> = Vec::new();
+    if !office_label.is_empty() {
+        subtitle_parts.push(office_label.to_string());
+    }
+    if !forecast.publishing_office.is_empty() {
+        subtitle_parts.push(forecast.publishing_office.clone());
+    }
+    if let Some(report) = &forecast.report_datetime {
+        subtitle_parts.push(format!("{}発表", short_stamp(report)));
+    }
+    subtitle_parts.push(format!("取得 {}", short_stamp(&forecast.fetched_at)));
+    let mut y = draw_header(
+        &mut img,
+        font,
+        &format!("{}の天気", forecast.area_name),
+        &subtitle_parts.join("・"),
+    );
+
+    let day_labels = ["今日", "明日", "明後日"];
+    let (card_w, gap, x0) = (304i32, 16i32, 24i32);
+    for (index, day) in days.iter().enumerate() {
+        let x = x0 + index as i32 * (card_w + gap);
+        card_rect(
+            &mut img,
+            x,
+            y,
+            x + card_w,
+            y + 314,
+            board_white::CARD,
+            14,
+            Some(board_white::CARD_BORDER),
+        );
+        let label = day_labels.get(index).copied().unwrap_or("");
+        draw_text(
+            &mut img,
+            x + 20,
+            y + 14,
+            &format!(
+                "{} {}（{}）",
+                label,
+                weather::md(&day.date),
+                weather::weekday(&day.date)
+            ),
+            font,
+            26.0,
+            rgba(board_white::INK),
+        );
+        draw_weather_icon(
+            &mut img,
+            font,
+            weather::weather_kind(Some(&day.weather_code)),
+            x + card_w / 2,
+            y + 118,
+            104,
+        );
+        let lines = wrap_weather_text(
+            font,
+            &weather::clean_weather_text(Some(&day.weather_text)),
+            25.0,
+            (card_w - 32) as f32,
+            2,
+        );
+        for (line_index, line) in lines.iter().enumerate() {
+            draw_centered(
+                &mut img,
+                x + card_w / 2,
+                y + 178 + line_index as i32 * 32,
+                line,
+                font,
+                25.0,
+                board_white::INK,
+            );
+        }
+        draw_temp_parts(
+            &mut img,
+            font,
+            (x + 20) as f32,
+            y + 248,
+            &temp_parts(day.temp_max, day.temp_min, " / "),
+            34.0,
+        );
+        let pop_text = match day.pop {
+            Some(pop) => format!("降水 {pop}%"),
+            None => "降水 —".to_string(),
+        };
+        draw_text_right(
+            &mut img,
+            x + card_w - 20,
+            y + 256,
+            &pop_text,
+            font,
+            23.0,
+            rgba(board_white::MUTE),
+        );
+    }
+    y += 330;
+
+    if !weekly.is_empty() {
+        draw_text(
+            &mut img,
+            28,
+            y + 4,
+            "週間予報",
+            font,
+            26.0,
+            rgba(board_white::INK),
+        );
+        y += 44;
+        let col_w = (CARD_W - 48) / 7;
+        for (index, day) in weekly.iter().enumerate() {
+            let x = 24 + index as i32 * col_w;
+            card_rect(
+                &mut img,
+                x + 3,
+                y,
+                x + col_w - 3,
+                y + 178,
+                board_white::CARD,
+                14,
+                Some(board_white::CARD_BORDER),
+            );
+            let cx = x + col_w / 2;
+            draw_centered(
+                &mut img,
+                cx,
+                y + 10,
+                &format!(
+                    "{}（{}）",
+                    weather::md(&day.date),
+                    weather::weekday(&day.date)
+                ),
+                font,
+                22.0,
+                board_white::INK,
+            );
+            draw_weather_icon(
+                &mut img,
+                font,
+                weather::weather_kind(Some(&day.weather_code)),
+                cx,
+                y + 66,
+                52,
+            );
+            let parts = temp_parts(day.temp_max, day.temp_min, "/");
+            let total: f32 = parts
+                .iter()
+                .map(|(text, _)| font.text_width(text, 21.0))
+                .sum();
+            draw_temp_parts(
+                &mut img,
+                font,
+                cx as f32 - total / 2.0,
+                y + 102,
+                &parts,
+                21.0,
+            );
+            let pop_text = match day.pop {
+                Some(pop) => format!("{pop}%"),
+                None => "—".to_string(),
+            };
+            draw_centered(
+                &mut img,
+                cx,
+                y + 134,
+                &pop_text,
+                font,
+                21.0,
+                board_white::MUTE,
+            );
+        }
+        y += 194;
+    }
+    let _ = y;
+
+    draw_text(
+        &mut img,
+        28,
+        height - 38,
+        "出典: 気象庁（日本国内の予報です）",
+        font,
+        19.0,
+        rgba(board_white::MUTE),
+    );
+    to_png_bytes(&img)
+}
+
+/// 全国概況カード（render.py の _draw_national）。
+pub fn render_national_png(
+    font: &TextFont,
+    entries: &[(String, AreaForecast)],
+    fetched_at: &str,
+) -> Vec<u8> {
+    let rows = entries.len().max(1) as i32;
+    let height = HEADER_H + rows * 58 + 52;
+    let mut img = new_canvas(CARD_W as u32, height as u32, board_white::BG);
+    let subtitle = format!("主要地点の今日・明日 / 取得 {}", short_stamp(fetched_at));
+    let y = draw_header(&mut img, font, "全国の天気", &subtitle);
+    let col_w = CARD_W - 48;
+    for (index, (label, forecast)) in entries.iter().enumerate() {
+        let x = 24;
+        let cy = y + index as i32 * 58;
+        card_rect(
+            &mut img,
+            x + 3,
+            cy,
+            x + col_w - 3,
+            cy + 50,
+            board_white::CARD,
+            14,
+            Some(board_white::CARD_BORDER),
+        );
+        draw_text(
+            &mut img,
+            x + 16,
+            cy + 12,
+            label,
+            font,
+            25.0,
+            rgba(board_white::INK),
+        );
+        for (day_index, day) in forecast.days.iter().take(2).enumerate() {
+            let mut cursor = (x + 130 + day_index as i32 * 400) as f32;
+            let tag = if day_index == 0 { "今日" } else { "明日" };
+            draw_text(
+                &mut img,
+                cursor.round() as i32,
+                cy + 15,
+                tag,
+                font,
+                20.0,
+                rgba(board_white::MUTE),
+            );
+            cursor += font.text_width(tag, 20.0) + 4.0;
+            draw_weather_icon(
+                &mut img,
+                font,
+                weather::weather_kind(Some(&day.weather_code)),
+                cursor.round() as i32 + 17,
+                cy + 25,
+                34,
+            );
+            cursor += 42.0;
+            cursor = draw_temp_parts(
+                &mut img,
+                font,
+                cursor,
+                cy + 13,
+                &temp_parts(day.temp_max, day.temp_min, "/"),
+                23.0,
+            );
+            cursor += 6.0;
+            if let Some(pop) = day.pop {
+                let pop_text = format!("{pop}%");
+                draw_text(
+                    &mut img,
+                    cursor.round() as i32,
+                    cy + 15,
+                    &pop_text,
+                    font,
+                    20.0,
+                    rgba(board_white::MUTE),
+                );
+                cursor += font.text_width(&pop_text, 20.0);
+            }
+            cursor += 18.0;
+            let _ = cursor;
+        }
+    }
+    draw_text(
+        &mut img,
+        28,
+        height - 38,
+        "出典: 気象庁（日本国内の予報です）",
+        font,
+        19.0,
+        rgba(board_white::MUTE),
+    );
+    to_png_bytes(&img)
+}
+
+/// フォントを読み、地域予報カードを描く。フォントが無ければ None
+/// （呼び出し側はテキスト Embed にフォールバックする）。
+pub fn forecast_png(forecast: &AreaForecast) -> Option<Vec<u8>> {
+    let font = load_board_font()?;
+    Some(render_forecast_png(&font, forecast))
+}
+
+/// フォントを読み、全国概況カードを描く。フォントが無ければ None。
+pub fn national_png(entries: &[(String, AreaForecast)], fetched_at: &str) -> Option<Vec<u8>> {
+    let font = load_board_font()?;
+    Some(render_national_png(&font, entries, fetched_at))
+}
+
+// ---------------------------------------------------------------------
 // 表示整形（render.py のテキスト代替）
 // ---------------------------------------------------------------------
 
@@ -267,8 +831,22 @@ pub fn panel_description(notice: Option<&str>, error: Option<&str>, has_forecast
     lines.join("\n")
 }
 
-/// 予報パネルの Embed（PNG カードのテキスト代替）。
-pub fn forecast_embed(state: &WeatherPanelState) -> CreateEmbed {
+/// 予報パネルの Embed。`with_image` のときは Python 版どおり本文を
+/// 簡素化し、画像参照だけを持たせる（詳細は添付 PNG 内）。
+/// そうでないときはテキスト代替（フィールド形式）。
+pub fn forecast_embed(state: &WeatherPanelState, with_image: bool) -> CreateEmbed {
+    if with_image && state.forecast.is_some() {
+        let mut lines: Vec<String> = Vec::new();
+        if let Some(notice) = &state.notice {
+            lines.push(notice.clone());
+        }
+        lines.push("出典: 気象庁 / 取得時刻はカード内に表示しています。".to_string());
+        return CreateEmbed::new()
+            .title("天気")
+            .description(lines.join("\n"))
+            .color(CARD_COLOR)
+            .image(format!("attachment://{CARD_FILENAME}"));
+    }
     let mut embed = CreateEmbed::new()
         .title("天気")
         .description(panel_description(
@@ -315,8 +893,19 @@ pub fn forecast_embed(state: &WeatherPanelState) -> CreateEmbed {
     embed
 }
 
-/// 全国の天気の Embed（render_national_png のテキスト代替）。
-pub fn national_embed(entries: &[(String, AreaForecast)], fetched_at: &str) -> CreateEmbed {
+/// 全国の天気の Embed。`with_image` のときは画像参照のみ、
+/// そうでないときはテキスト代替（フィールド形式）。
+pub fn national_embed(
+    entries: &[(String, AreaForecast)],
+    fetched_at: &str,
+    with_image: bool,
+) -> CreateEmbed {
+    if with_image {
+        return CreateEmbed::new()
+            .title("全国の天気")
+            .color(CARD_COLOR)
+            .image(format!("attachment://{NATIONAL_FILENAME}"));
+    }
     let mut embed = CreateEmbed::new().title("全国の天気").color(CARD_COLOR);
     for (label, forecast) in entries {
         let value = match forecast.days.first() {
@@ -453,20 +1042,42 @@ fn string_value(interaction: &serenity::ComponentInteraction) -> Option<String> 
     }
 }
 
+/// パネル表示用の (Embed, 添付 PNG) を組み立てる。PNG が描ければ
+/// Embed は画像参照版になる。
+fn panel_embed_and_file(state: &WeatherPanelState) -> (CreateEmbed, Option<CreateAttachment>) {
+    let png = state.forecast.as_ref().and_then(forecast_png);
+    let embed = forecast_embed(state, png.is_some());
+    let file = png.map(|bytes| CreateAttachment::bytes(bytes, CARD_FILENAME.to_string()));
+    (embed, file)
+}
+
+/// EditMessage に Embed・コンポーネント・添付 PNG を載せる。
+fn panel_edit(state: &WeatherPanelState) -> EditMessage {
+    let (embed, file) = panel_embed_and_file(state);
+    let edit = EditMessage::new()
+        .embed(embed)
+        .components(weather_components(state))
+        .remove_all_attachments();
+    match file {
+        Some(file) => edit.new_attachment(file),
+        None => edit,
+    }
+}
+
 async fn update_panel(
     http: &serenity::Context,
     interaction: &serenity::ComponentInteraction,
     state: &WeatherPanelState,
 ) -> Result<(), Error> {
+    let (embed, file) = panel_embed_and_file(state);
+    let mut message = CreateInteractionResponseMessage::new()
+        .embed(embed)
+        .components(weather_components(state));
+    if let Some(file) = file {
+        message = message.add_file(file);
+    }
     interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(forecast_embed(state))
-                    .components(weather_components(state)),
-            ),
-        )
+        .create_response(http, CreateInteractionResponse::UpdateMessage(message))
         .await?;
     Ok(())
 }
@@ -507,15 +1118,14 @@ pub async fn open_panel(
         crate::features::support::support_permissions(interaction.member.as_ref()).manage_guild;
     let mut state = WeatherPanelState::new(guild_id as i64, is_admin, area_code);
     prepare(data, &mut state).await;
-    let message = interaction
-        .channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(forecast_embed(&state))
-                .components(weather_components(&state)),
-        )
-        .await?;
+    let (embed, file) = panel_embed_and_file(&state);
+    let mut builder = CreateMessage::new()
+        .embed(embed)
+        .components(weather_components(&state));
+    if let Some(file) = file {
+        builder = builder.add_file(file);
+    }
+    let message = interaction.channel_id.send_message(http, builder).await?;
     drive_weather_panel(ctx, data, message, owner, state).await
 }
 
@@ -573,13 +1183,7 @@ pub async fn drive_weather_panel(
                 prepare(data, &mut state).await;
                 let _ = message
                     .channel_id
-                    .edit_message(
-                        http,
-                        message.id,
-                        EditMessage::new()
-                            .embed(forecast_embed(&state))
-                            .components(weather_components(&state)),
-                    )
+                    .edit_message(http, message.id, panel_edit(&state))
                     .await;
             }
             "weather:set_default" => {
@@ -630,28 +1234,22 @@ pub async fn drive_weather_panel(
                         prepare(data, &mut state).await;
                         let _ = message
                             .channel_id
-                            .edit_message(
-                                http,
-                                message.id,
-                                EditMessage::new()
-                                    .embed(forecast_embed(&state))
-                                    .components(weather_components(&state)),
-                            )
+                            .edit_message(http, message.id, panel_edit(&state))
                             .await;
                     }
                     ScheduleOutcome::Timeout => return Ok(()),
                 }
             }
             "weather:close" => {
+                let (embed, file) = panel_embed_and_file(&state);
+                let mut message = CreateInteractionResponseMessage::new()
+                    .embed(embed)
+                    .components(Vec::new());
+                if let Some(file) = file {
+                    message = message.add_file(file);
+                }
                 interaction
-                    .create_response(
-                        http,
-                        CreateInteractionResponse::UpdateMessage(
-                            CreateInteractionResponseMessage::new()
-                                .embed(forecast_embed(&state))
-                                .components(Vec::new()),
-                        ),
-                    )
+                    .create_response(http, CreateInteractionResponse::UpdateMessage(message))
                     .await?;
                 return Ok(());
             }
@@ -934,17 +1532,23 @@ pub async fn post_due_national(
     let fetched_at = entries[0].1.fetched_at.clone();
     let month_day = weather::md(&today);
     let mut posted = 0usize;
+    let national_png_bytes = national_png(&entries, &fetched_at);
     for (guild_id, channel_id) in &due {
         let channel = ChannelId::new(*channel_id as u64);
-        match channel
-            .send_message(
-                ctx,
-                CreateMessage::new()
-                    .content(format!("🌤 全国の天気（{month_day}）"))
-                    .embed(national_embed(&entries, &fetched_at)),
-            )
-            .await
-        {
+        let mut builder = CreateMessage::new()
+            .content(format!("🌤 全国の天気（{month_day}）"))
+            .embed(national_embed(
+                &entries,
+                &fetched_at,
+                national_png_bytes.is_some(),
+            ));
+        if let Some(bytes) = &national_png_bytes {
+            builder = builder.add_file(CreateAttachment::bytes(
+                bytes.clone(),
+                NATIONAL_FILENAME.to_string(),
+            ));
+        }
+        match channel.send_message(ctx, builder).await {
             Ok(_) => posted += 1,
             Err(error) => {
                 tracing::error!(
@@ -1066,6 +1670,51 @@ mod tests {
         let reloaded = WeatherFeature::load_from(path.clone(), transport);
         assert_eq!(reloaded.last_area(42).as_deref(), Some("130000"));
         let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn forecast_and_national_png_render() {
+        let Some(font) = crate::features::game::board::load_board_font() else {
+            return; // フォント無し環境では skip
+        };
+        let forecast = AreaForecast {
+            office_code: "130000".to_string(),
+            area_name: "東京地方".to_string(),
+            point_name: "東京".to_string(),
+            publishing_office: "気象庁".to_string(),
+            report_datetime: Some("2026-11-10T11:00:00+09:00".to_string()),
+            fetched_at: "2026-11-10T12:00:00+09:00".to_string(),
+            days: vec![sample_day()],
+            weekly: vec![WeeklyDay {
+                date: "2026-11-13".to_string(),
+                weather_code: "300".to_string(),
+                pop: Some(40),
+                temp_min: Some(7),
+                temp_max: Some(14),
+                reliability: "A".to_string(),
+            }],
+        };
+        let png = render_forecast_png(&font, &forecast);
+        assert_eq!(&png[..8], b"\x89PNG\r\n\x1a\n");
+        let img = image::load_from_memory(&png).unwrap();
+        // 128 + 330 + 238（週間あり） + 52。
+        assert_eq!((img.width(), img.height()), (1000, 748));
+
+        let entries = vec![("東京".to_string(), forecast)];
+        let png = render_national_png(&font, &entries, "2026-11-10T12:00:00+09:00");
+        let img = image::load_from_memory(&png).unwrap();
+        // 128 + 1行*58 + 52。
+        assert_eq!((img.width(), img.height()), (1000, 238));
+    }
+
+    #[test]
+    fn wrap_weather_text_prefers_spaces() {
+        let Some(font) = crate::features::game::board::load_board_font() else {
+            return;
+        };
+        let lines = wrap_weather_text(&font, "晴れ 時々 くもり 所により 雨", 25.0, 120.0, 2);
+        assert!(!lines.is_empty() && lines.len() <= 2);
+        assert!(lines.iter().all(|line| !line.starts_with(' ')));
     }
 
     #[test]

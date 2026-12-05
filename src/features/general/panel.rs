@@ -14,9 +14,10 @@ use std::time::Duration;
 use poise::serenity_prelude as serenity;
 use poise::CreateReply;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateInputText,
-    CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage, CreateModal,
-    CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, InputTextStyle, Message,
+    ButtonStyle, ComponentInteraction, CreateActionRow, CreateAttachment, CreateButton,
+    CreateEmbed, CreateInputText, CreateInteractionResponse, CreateInteractionResponseMessage,
+    CreateMessage, CreateModal, CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption,
+    InputTextStyle, Message,
 };
 
 use super::econ::{disable_components, now_secs, wait_owner_action};
@@ -455,30 +456,28 @@ async fn dispatch(
         return Ok(());
     }
     if value == "coin_leaderboard" {
-        let embed = coin_leaderboard_embed(http, data).await;
+        let (embed, file) = coin_leaderboard_panel(http, data, owner).await;
+        let mut message = CreateInteractionResponseMessage::new()
+            .embed(embed)
+            .ephemeral(true);
+        if let Some(file) = file {
+            message = message.add_file(file);
+        }
         interaction
-            .create_response(
-                http,
-                CreateInteractionResponse::Message(
-                    CreateInteractionResponseMessage::new()
-                        .embed(embed)
-                        .ephemeral(true),
-                ),
-            )
+            .create_response(http, CreateInteractionResponse::Message(message))
             .await?;
         return Ok(());
     }
     if value == "asset_leaderboard" {
-        let embed = asset_leaderboard_embed(http, data).await;
+        let (embed, file) = asset_leaderboard_panel(http, data, owner).await;
+        let mut message = CreateInteractionResponseMessage::new()
+            .embed(embed)
+            .ephemeral(true);
+        if let Some(file) = file {
+            message = message.add_file(file);
+        }
         interaction
-            .create_response(
-                http,
-                CreateInteractionResponse::Message(
-                    CreateInteractionResponseMessage::new()
-                        .embed(embed)
-                        .ephemeral(true),
-                ),
-            )
+            .create_response(http, CreateInteractionResponse::Message(message))
             .await?;
         return Ok(());
     }
@@ -823,9 +822,158 @@ async fn ranking_display_name(http: &serenity::Context, user_id: u64) -> String 
     crate::logic::general::user_names::fallback_name(&user_id.to_string())
 }
 
-/// コイン保有ランキング（元: _coin_leaderboard）。
-/// Python 版は PNG 画像を返すが、Rust 版はテキスト Embed で代替する
-/// （他ランキングと同じ扱い）。
+/// コイン盤面のアクセント色（Python 版 wallet/cog.py の COIN_ACCENT）。
+pub const COIN_ACCENT: (u8, u8, u8) = (217, 164, 32);
+/// 資産盤面のアクセント色（Python 版 wallet/cog.py の ASSET_ACCENT）。
+pub const ASSET_ACCENT: (u8, u8, u8) = (13, 148, 136);
+
+/// コイン盤面のファイル名（Python 版 wallet/cog.py の COIN_BOARD_FILENAME）。
+pub const COIN_BOARD_FILENAME: &str = "coin_leaderboard.png";
+/// 資産盤面のファイル名（Python 版 wallet/cog.py の ASSET_BOARD_FILENAME）。
+pub const ASSET_BOARD_FILENAME: &str = "asset_leaderboard.png";
+
+/// 盤面1行を作る（名前は board_safe_name で整形し、fallback は
+/// user_names.fallback_name の統一表記）。
+fn leaderboard_board_row(
+    font: &crate::shared::image::TextFont,
+    user_id: u64,
+    raw_name: &str,
+    value: String,
+) -> crate::shared::leaderboard::BoardRow {
+    let fallback = crate::logic::general::user_names::fallback_name(&user_id.to_string());
+    let name = crate::shared::leaderboard::board_safe_name(font, raw_name, &fallback);
+    crate::shared::leaderboard::BoardRow::new(name, value).with_user(user_id)
+}
+
+/// コイン保有ランキング（元: wallet/cog.py の leaderboard / coin 分岐）。
+/// 盤面フォントが読めれば PNG 盤面（添付＋画像参照 Embed）を返し、
+/// 読めなければテキスト Embed（添付なし）にフォールバックする。
+pub async fn coin_leaderboard_panel(
+    http: &serenity::Context,
+    data: &Data,
+    _viewer_id: u64,
+) -> (CreateEmbed, Option<CreateAttachment>) {
+    let Some(font) = crate::features::game::board::load_board_font() else {
+        return (coin_leaderboard_embed(http, data).await, None);
+    };
+    let mut entries = data.wallet.all_balances();
+    entries.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    entries.truncate(10);
+    let mut rows = Vec::new();
+    for (user_id, balance) in &entries {
+        let raw_name = ranking_display_name(http, *user_id).await;
+        rows.push(leaderboard_board_row(
+            &font,
+            *user_id,
+            &raw_name,
+            format!(
+                "{} AGO",
+                crate::logic::general::wallet::fmt_thousands(*balance)
+            ),
+        ));
+    }
+    let user_ids: Vec<u64> = entries.iter().map(|(user_id, _)| *user_id).collect();
+    let avatars = crate::shared::leaderboard::fetch_avatar_bytes(http, &user_ids).await;
+    let png = crate::shared::leaderboard::render_leaderboard_png(
+        &font,
+        "コイン保有ランキング",
+        &[(None, rows)],
+        COIN_ACCENT,
+        "",
+        true,
+        None,
+        &avatars,
+        "まだ記録がありません。",
+        "coin-leaderboard",
+    );
+    let embed = CreateEmbed::new()
+        .title("コイン保有ランキング（TOP 10）")
+        .color(0xf1c40f)
+        .image(format!("attachment://{COIN_BOARD_FILENAME}"));
+    (
+        embed,
+        Some(CreateAttachment::bytes(
+            png,
+            COIN_BOARD_FILENAME.to_string(),
+        )),
+    )
+}
+
+/// 総合資産ランキング（元: wallet/cog.py の _asset_leaderboard）。
+/// 盤面フォントが読めなければテキスト Embed にフォールバックする。
+pub async fn asset_leaderboard_panel(
+    http: &serenity::Context,
+    data: &Data,
+    _viewer_id: u64,
+) -> (CreateEmbed, Option<CreateAttachment>) {
+    let Some(font) = crate::features::game::board::load_board_font() else {
+        return (asset_leaderboard_embed(http, data).await, None);
+    };
+    let balances: std::collections::BTreeMap<String, i64> = data
+        .wallet
+        .all_balances()
+        .into_iter()
+        .map(|(id, balance)| (id.to_string(), balance))
+        .collect();
+    let (tokens, rate) = {
+        let market = data.market.lock().unwrap();
+        (market.state.balances.clone(), market.rate())
+    };
+    let ranking =
+        crate::logic::general::wallet::compute_asset_ranking(&balances, &tokens, rate, 10);
+    let mut rows = Vec::new();
+    for row in &ranking {
+        let user_id: u64 = row.user_id.parse().unwrap_or(0);
+        let raw_name = ranking_display_name(http, user_id).await;
+        rows.push(
+            leaderboard_board_row(
+                &font,
+                user_id,
+                &raw_name,
+                format!(
+                    "{} AGO",
+                    crate::logic::general::wallet::fmt_thousands(row.total)
+                ),
+            )
+            .with_sub(format!(
+                "コイン {}＋トークン {}",
+                crate::logic::general::wallet::fmt_thousands(row.balance),
+                crate::logic::general::wallet::fmt_thousands(row.token_value)
+            )),
+        );
+    }
+    let user_ids: Vec<u64> = ranking
+        .iter()
+        .map(|row| row.user_id.parse().unwrap_or(0))
+        .collect();
+    let avatars = crate::shared::leaderboard::fetch_avatar_bytes(http, &user_ids).await;
+    let png = crate::shared::leaderboard::render_leaderboard_png(
+        &font,
+        "総合資産ランキング",
+        &[(None, rows)],
+        ASSET_ACCENT,
+        "",
+        true,
+        None,
+        &avatars,
+        "まだ記録がありません。",
+        "asset-leaderboard",
+    );
+    let embed = CreateEmbed::new()
+        .title("総合資産ランキング（TOP 10）")
+        .color(0xf1c40f)
+        .image(format!("attachment://{ASSET_BOARD_FILENAME}"));
+    (
+        embed,
+        Some(CreateAttachment::bytes(
+            png,
+            ASSET_BOARD_FILENAME.to_string(),
+        )),
+    )
+}
+
+/// コイン保有ランキングのテキスト版（盤面フォントが無い環境向けの
+/// フォールバック。元: _coin_leaderboard の本文相当）。
 pub async fn coin_leaderboard_embed(http: &serenity::Context, data: &Data) -> CreateEmbed {
     let mut entries = data.wallet.all_balances();
     entries.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
@@ -851,7 +999,8 @@ pub async fn coin_leaderboard_embed(http: &serenity::Context, data: &Data) -> Cr
         .color(0xf1c40f)
 }
 
-/// 総合資産ランキング（元: _asset_leaderboard、テキスト版で代替）。
+/// 総合資産ランキングのテキスト版（盤面フォントが無い環境向けの
+/// フォールバック。元: _asset_leaderboard の本文相当）。
 pub async fn asset_leaderboard_embed(http: &serenity::Context, data: &Data) -> CreateEmbed {
     let balances: std::collections::BTreeMap<String, i64> = data
         .wallet
@@ -975,4 +1124,57 @@ async fn open_rankings(
         Box::pin(dispatch(ctx, data, &action, &value)).await?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashMap;
+    use std::path::Path;
+
+    /// shared/leaderboard.rs の tests と同じフォント解決（無ければ skip）。
+    fn test_font() -> Option<crate::shared::image::TextFont> {
+        if let Ok(path) = std::env::var("AGOBOT_TEST_FONT") {
+            if let Some(font) = crate::shared::image::TextFont::load(Path::new(&path)) {
+                return Some(font);
+            }
+        }
+        crate::shared::image::TextFont::load_first(&[
+            Path::new("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+            Path::new("font.ttf"),
+        ])
+    }
+
+    #[test]
+    fn coin_board_rows_render_png() {
+        let Some(font) = test_font() else { return };
+        let rows = vec![
+            leaderboard_board_row(&font, 111, "alice", "12,345 AGO".to_string()),
+            leaderboard_board_row(&font, 222, "  ", "6,000 AGO".to_string()),
+        ];
+        // 名前が描けない場合は fallback 表記へ倒れる。
+        assert!(rows[1].name.starts_with("ユーザー(…"));
+        assert_eq!(rows[0].user_id, Some(111));
+        let png = crate::shared::leaderboard::render_leaderboard_png(
+            &font,
+            "コイン保有ランキング",
+            &[(None, rows)],
+            crate::shared::image::board_white::DEFAULT_ACCENT,
+            "",
+            true,
+            Some(111),
+            &HashMap::new(),
+            "まだ記録がありません。",
+            "coin-leaderboard-test",
+        );
+        let img = image::load_from_memory(&png).unwrap();
+        assert_eq!(img.width(), 1000);
+        assert!(img.height() > 0);
+    }
+
+    #[test]
+    fn board_filenames_match_python() {
+        assert_eq!(COIN_BOARD_FILENAME, "coin_leaderboard.png");
+        assert_eq!(ASSET_BOARD_FILENAME, "asset_leaderboard.png");
+    }
 }

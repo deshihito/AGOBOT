@@ -346,6 +346,194 @@ impl<K: Eq, V: Clone> Default for RenderCache<K, V> {
 /// 合わせる）。
 pub type BoardCache = RenderCache<String, Vec<u8>>;
 
+// ============================================================
+// 追加プリミティブ（leaderboard_image / economy_image / 各 render.py
+// の移植用。座標は PIL の [x0, y0, x1, y1]（両端含む）を基本とする）
+// ============================================================
+
+/// 色を ratio 倍に暗くする（leaderboard_image._darken）。
+pub fn darken(color: (u8, u8, u8), ratio: f32) -> (u8, u8, u8) {
+    let f = |c: u8| -> u8 { ((c as f32 * ratio) as i32).clamp(0, 255) as u8 };
+    (f(color.0), f(color.1), f(color.2))
+}
+
+/// 白にアクセントを ratio だけ混ぜた淡色（leaderboard_image._tint）。
+pub fn tint(color: (u8, u8, u8), ratio: f32) -> (u8, u8, u8) {
+    let f = |c: u8| -> u8 { (c as f32 * ratio + 255.0 * (1.0 - ratio)) as u8 };
+    (f(color.0), f(color.1), f(color.2))
+}
+
+/// 矩形を塗る（PIL の rectangle 相当。[x0, x1] × [y0, y1] の両端含む）。
+pub fn draw_filled_rect_box(
+    img: &mut RgbaImage,
+    x0: i32,
+    y0: i32,
+    x1: i32,
+    y1: i32,
+    color: Rgba<u8>,
+) {
+    let (img_w, img_h) = (img.width() as i32, img.height() as i32);
+    for py in y0.max(0)..=(y1.min(img_h - 1)) {
+        for px in x0.max(0)..=(x1.min(img_w - 1)) {
+            img.put_pixel(px as u32, py as u32, color);
+        }
+    }
+}
+
+/// 直線を引く（PIL の line 相当。width は線の太さで、水平/垂直では
+/// 垂直方向へ、斜線では y 方向へずらして重ねる近似）。
+pub fn draw_line(
+    img: &mut RgbaImage,
+    x0: i32,
+    y0: i32,
+    x1: i32,
+    y1: i32,
+    color: Rgba<u8>,
+    width: u32,
+) {
+    let width = width.max(1) as i32;
+    let start = -(width / 2);
+    for offset in start..(start + width) {
+        let (oy, ox) = if (x1 - x0).abs() >= (y1 - y0).abs() {
+            (offset, 0)
+        } else {
+            (0, offset)
+        };
+        imageproc::drawing::draw_line_segment_mut(
+            img,
+            ((x0 + ox) as f32, (y0 + oy) as f32),
+            ((x1 + ox) as f32, (y1 + oy) as f32),
+            color,
+        );
+    }
+}
+
+/// 楕円を塗る（PIL の ellipse 相当。[x0, y0, x1, y1] の箱に内接）。
+pub fn draw_filled_ellipse_box(
+    img: &mut RgbaImage,
+    x0: i32,
+    y0: i32,
+    x1: i32,
+    y1: i32,
+    color: Rgba<u8>,
+) {
+    let cx = (x0 + x1) as f64 / 2.0;
+    let cy = (y0 + y1) as f64 / 2.0;
+    let rx = ((x1 - x0) as f64 / 2.0).max(0.5);
+    let ry = ((y1 - y0) as f64 / 2.0).max(0.5);
+    let (img_w, img_h) = (img.width() as i32, img.height() as i32);
+    for py in y0.max(0)..=(y1.min(img_h - 1)) {
+        for px in x0.max(0)..=(x1.min(img_w - 1)) {
+            let dx = (px as f64 - cx) / rx;
+            let dy = (py as f64 - cy) / ry;
+            if dx * dx + dy * dy <= 1.0 {
+                img.put_pixel(px as u32, py as u32, color);
+            }
+        }
+    }
+}
+
+/// 楕円の輪郭を描く（PIL の ellipse outline + width 相当）。
+pub fn draw_ellipse_outline_box(
+    img: &mut RgbaImage,
+    x0: i32,
+    y0: i32,
+    x1: i32,
+    y1: i32,
+    color: Rgba<u8>,
+    width: u32,
+) {
+    let cx = (x0 + x1) as f64 / 2.0;
+    let cy = (y0 + y1) as f64 / 2.0;
+    let rx = ((x1 - x0) as f64 / 2.0).max(0.5);
+    let ry = ((y1 - y0) as f64 / 2.0).max(0.5);
+    let w = width.max(1) as f64;
+    let (img_w, img_h) = (img.width() as i32, img.height() as i32);
+    for py in y0.max(0)..=(y1.min(img_h - 1)) {
+        for px in x0.max(0)..=(x1.min(img_w - 1)) {
+            let dx = (px as f64 - cx) / rx;
+            let dy = (py as f64 - cy) / ry;
+            let outer = dx * dx + dy * dy <= 1.0;
+            let irx = (rx - w).max(0.1);
+            let iry = (ry - w).max(0.1);
+            let idx = (px as f64 - cx) / irx;
+            let idy = (py as f64 - cy) / iry;
+            let inner = idx * idx + idy * idy <= 1.0;
+            if outer && !inner {
+                img.put_pixel(px as u32, py as u32, color);
+            }
+        }
+    }
+}
+
+/// 多角形を塗る（PIL の polygon 相当）。
+pub fn draw_filled_polygon(img: &mut RgbaImage, points: &[(i32, i32)], color: Rgba<u8>) {
+    if points.len() < 3 {
+        return;
+    }
+    let polygon: Vec<imageproc::point::Point<i32>> = points
+        .iter()
+        .map(|&(x, y)| imageproc::point::Point::new(x, y))
+        .collect();
+    imageproc::drawing::draw_polygon_mut(img, &polygon, color);
+}
+
+/// バイト列（PNG/JPEG 等）を RGBA 画像として読む（PIL の Image.open 相当）。
+pub fn decode_image(bytes: &[u8]) -> Option<RgbaImage> {
+    image::load_from_memory(bytes)
+        .ok()
+        .map(|img| img.to_rgba8())
+}
+
+/// 幅×高さにぴったりリサイズする（PIL の resize 相当、LANCZOS）。
+pub fn resize_exact(img: &RgbaImage, width: u32, height: u32) -> RgbaImage {
+    image::imageops::resize(img, width, height, image::imageops::FilterType::Lanczos3)
+}
+
+/// (width, height) の箱を覆うよう拡大縮小し、中央で切り抜く
+/// （leaderboard_image.circle_avatar の cover 合成相当）。
+pub fn resize_cover(img: &RgbaImage, width: u32, height: u32) -> RgbaImage {
+    let scale = (width as f32 / img.width() as f32).max(height as f32 / img.height() as f32);
+    let new_w = ((img.width() as f32 * scale).round() as u32)
+        .max(width)
+        .max(1);
+    let new_h = ((img.height() as f32 * scale).round() as u32)
+        .max(height)
+        .max(1);
+    let resized = image::imageops::resize(img, new_w, new_h, image::imageops::FilterType::Lanczos3);
+    let x = (new_w - width) / 2;
+    let y = (new_h - height) / 2;
+    image::imageops::crop_imm(&resized, x, y, width, height).to_image()
+}
+
+/// src を (x, y) へアルファ合成で貼る（PIL の paste（マスク付き）相当）。
+pub fn paste(img: &mut RgbaImage, src: &RgbaImage, x: i32, y: i32) {
+    image::imageops::overlay(img, src, x as i64, y as i64);
+}
+
+/// 右端が right_x になるようテキストを描く（右寄せ）。
+#[allow(clippy::too_many_arguments)]
+pub fn draw_text_right(
+    img: &mut RgbaImage,
+    right_x: i32,
+    y: i32,
+    text: &str,
+    font: &TextFont,
+    size: f32,
+    color: Rgba<u8>,
+) {
+    let width = font.text_width(text, size);
+    draw_text(
+        img,
+        right_x - width.round() as i32,
+        y,
+        text,
+        font,
+        size,
+        color,
+    );
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

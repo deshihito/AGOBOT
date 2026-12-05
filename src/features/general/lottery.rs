@@ -4,9 +4,11 @@
 //!
 //! 状態は lottery.json に Python 版と同形式で保存する
 //! （closes_at / drawn_at は ISO 8601 文字列、内部では i64 epoch）。
-//! Python 版のパネル画像（PNG）はテキスト Embed で代替する。
+//! パネルは Python 版と同じく白基調のパネル PNG（lottery_panel_png）を
+//! 添付し、フォントが無い環境ではテキスト Embed へフォールバックする。
 //! 前回結果の当選者名は Python 版がユーザー名テキストだが、AGOBOT には
-//! 名前キャッシュが無いためメンションで代替する。
+//! 名前キャッシュが無いためメンションで代替する（PNG 内にもメンション
+//! 文字列がそのまま描かれる点が Python 版との差分）。
 //!
 //! TODO: 取引履歴（lottery_prize / lottery_buy）は DB 依存のため未記録。
 
@@ -17,15 +19,16 @@ use poise::serenity_prelude as serenity;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 use serenity::{
-    ButtonStyle, CreateActionRow, CreateButton, CreateEmbed, CreateInteractionResponse,
-    CreateInteractionResponseMessage, CreateSelectMenu, CreateSelectMenuKind,
-    CreateSelectMenuOption, Message,
+    ButtonStyle, CreateActionRow, CreateAttachment, CreateButton, CreateEmbed,
+    CreateInteractionResponse, CreateInteractionResponseMessage, CreateSelectMenu,
+    CreateSelectMenuKind, CreateSelectMenuOption, Message,
 };
 
 use super::econ::{
     civil_from_days, disable_components, epoch_from_iso, followup_text, iso_from_epoch,
     jst_day_number, now_secs, wait_owner_action,
 };
+use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::game::prison_block;
 use crate::features::{Context, Data, Error};
@@ -35,12 +38,18 @@ use crate::logic::game::lottery::{
 use crate::logic::general::wallet::{fmt_thousands, ChangeOutcome, NEW_USER_BALANCE};
 use crate::logic::support::common::Json;
 use crate::logic::support::messages::circulation_action_failed;
+use crate::shared::economy_image::{render_panel_png, PanelHero, PanelRow, PanelSection};
+use crate::shared::image::TextFont;
 use crate::shared::json_store::{DirtyFlush, JsonStore};
 
 use super::mining::MINING_COLOR;
 
 const PANEL_TIMEOUT: Duration = Duration::from_secs(180);
 const LOTTERY_FOOTER: &str = "チケットは1枚 100 AGO、1人10枚まで。抽選は毎日21:00 です。";
+/// パネル PNG のファイル名（Python 版 LOTTERY_FILENAME）。
+pub const LOTTERY_FILENAME: &str = "lottery_panel.png";
+/// パネル PNG のアクセント色（Python 版 LOTTERY_ACCENT）。
+const LOTTERY_ACCENT: (u8, u8, u8) = (230, 126, 34);
 
 /// 宝くじの状態ストア。
 pub struct LotteryFeature {
@@ -348,24 +357,133 @@ fn buy_components(allowance: i64) -> Vec<CreateActionRow> {
     )]
 }
 
-/// 宝くじパネルの Embed（Python 版 _lottery_embed のテキスト版）。
-pub fn lottery_embed(data: &Data, user_id: u64) -> CreateEmbed {
+/// パネル表示用のスナップショット（現行ラウンド・自分の枚数・前回結果）。
+fn lottery_snapshot(data: &Data, user_id: u64) -> (LotteryRound, i64, Option<LotteryResult>) {
     let uid = user_id.to_string();
     let now = now_secs();
-    let (round, tickets, last) = {
-        let mut lottery = data.lottery.lock().unwrap();
-        let round = lottery.state.current_round(now);
-        let tickets = lottery.state.tickets_of(&uid, now);
-        let last = lottery.state.last_result().cloned();
-        (round, tickets, last)
-    };
+    let mut lottery = data.lottery.lock().unwrap();
+    let round = lottery.state.current_round(now);
+    let tickets = lottery.state.tickets_of(&uid, now);
+    let last = lottery.state.last_result().cloned();
+    (round, tickets, last)
+}
+
+/// 締切の表示文字列（JST の %m/%d %H:%M、Python 版 strftime と同じ）。
+fn closes_text(round: &LotteryRound) -> String {
     let (_, month, day) = civil_from_days(jst_day_number(round.closes_at as f64));
     let jst_secs = (round.closes_at + 9 * 3600).rem_euclid(86_400);
-    let closes = format!(
+    format!(
         "{month:02}/{day:02} {:02}:{:02}",
         jst_secs / 3600,
         (jst_secs % 3600) / 60
-    );
+    )
+}
+
+/// パネル PNG の (hero, sections) を組み立てる
+/// （Python 版 lottery_panel_content 相当）。
+pub fn lottery_panel_content(
+    round: &LotteryRound,
+    tickets: i64,
+    last: Option<&LotteryResult>,
+) -> (PanelHero, Vec<PanelSection>) {
+    let hero = PanelHero::new(
+        format!("第{}回 賞金プール", round.id),
+        format!("{} AGO", fmt_thousands(round.pool)),
+    )
+    .with_sub(format!("締切 {}", closes_text(round)));
+    let mut sections = vec![PanelSection::new(
+        None,
+        vec![PanelRow::new(
+            "あなたのチケット",
+            format!("{tickets} / {MAX_TICKETS_PER_USER} 枚"),
+        )],
+    )];
+    if let Some(last) = last {
+        let mut rows: Vec<PanelRow> = Vec::new();
+        if last.winners.is_empty() {
+            rows.push(PanelRow::new(
+                "購入がなかったため、プールは次回へ繰り越しました",
+                "",
+            ));
+        } else {
+            for winner in &last.winners {
+                rows.push(
+                    PanelRow::new(
+                        format!("<@{}>", winner.user_id),
+                        format!("{} AGO", fmt_thousands(winner.prize)),
+                    )
+                    .with_sub(format!("{} 枚", winner.tickets)),
+                );
+            }
+        }
+        if last.boost > 0 {
+            rows.push(
+                PanelRow::new("ブースト", format!("+{} AGO", fmt_thousands(last.boost)))
+                    .with_sub(format!("プール {} AGO", fmt_thousands(last.pool))),
+            );
+        }
+        sections.push(PanelSection::new(
+            Some(format!("前回（第{}回）の結果", last.round_id)),
+            rows,
+        ));
+    }
+    (hero, sections)
+}
+
+/// スナップショットからパネル PNG を描く（Python 版 lottery_panel_png）。
+pub fn render_lottery_panel(
+    font: &TextFont,
+    round: &LotteryRound,
+    tickets: i64,
+    last: Option<&LotteryResult>,
+) -> Vec<u8> {
+    let (hero, sections) = lottery_panel_content(round, tickets, last);
+    render_panel_png(
+        font,
+        "宝くじ",
+        &sections,
+        LOTTERY_ACCENT,
+        "",
+        "",
+        Some(&hero),
+        &std::collections::HashMap::new(),
+        "",
+        "lottery-panel",
+    )
+}
+
+/// Data からパネル PNG を生成する。フォントが無ければ None。
+pub fn lottery_panel_png(data: &Data, user_id: u64) -> Option<Vec<u8>> {
+    let font = load_board_font()?;
+    let (round, tickets, last) = lottery_snapshot(data, user_id);
+    Some(render_lottery_panel(&font, &round, tickets, last.as_ref()))
+}
+
+/// 画像参照だけを持つ Embed（Python 版 _lottery_embed(image=True)）。
+pub fn lottery_embed_image() -> CreateEmbed {
+    CreateEmbed::new()
+        .title("宝くじ")
+        .colour(MINING_COLOR)
+        .image(format!("attachment://{LOTTERY_FILENAME}"))
+        .footer(serenity::CreateEmbedFooter::new(LOTTERY_FOOTER))
+}
+
+/// パネルの (Embed, 添付) を返す。PNG が生成できれば画像版、
+/// できなければ従来のテキスト Embed（添付なし）。
+pub fn lottery_message_parts(data: &Data, user_id: u64) -> (CreateEmbed, Option<CreateAttachment>) {
+    match lottery_panel_png(data, user_id) {
+        Some(png) => (
+            lottery_embed_image(),
+            Some(CreateAttachment::bytes(png, LOTTERY_FILENAME.to_string())),
+        ),
+        None => (lottery_embed(data, user_id), None),
+    }
+}
+
+/// 宝くじパネルの Embed（Python 版 _lottery_embed のテキスト版）。
+pub fn lottery_embed(data: &Data, user_id: u64) -> CreateEmbed {
+    let (round, tickets, last) = lottery_snapshot(data, user_id);
+    let closes = closes_text(&round);
     let mut embed = CreateEmbed::new()
         .title("宝くじ")
         .colour(MINING_COLOR)
@@ -444,15 +562,15 @@ pub async fn drive_lottery_panel(
                     )
                     .await?;
                 settle_lottery(data);
-                let _ = channel_id
-                    .edit_message(
-                        http,
-                        message.id,
-                        serenity::EditMessage::new()
-                            .embed(lottery_embed(data, owner))
-                            .components(lottery_components()),
-                    )
-                    .await;
+                let (embed, attachment) = lottery_message_parts(data, owner);
+                let mut edit = serenity::EditMessage::new()
+                    .embed(embed)
+                    .components(lottery_components())
+                    .remove_all_attachments();
+                if let Some(attachment) = attachment {
+                    edit = edit.new_attachment(attachment);
+                }
+                let _ = channel_id.edit_message(http, message.id, edit).await;
             }
             "lottery:buy" => {
                 interaction
@@ -497,15 +615,15 @@ pub async fn drive_lottery_panel(
                     continue;
                 };
                 drive_buy_panel(ctx, data, buy_message, owner).await?;
-                let _ = channel_id
-                    .edit_message(
-                        http,
-                        message.id,
-                        serenity::EditMessage::new()
-                            .embed(lottery_embed(data, owner))
-                            .components(lottery_components()),
-                    )
-                    .await;
+                let (embed, attachment) = lottery_message_parts(data, owner);
+                let mut edit = serenity::EditMessage::new()
+                    .embed(embed)
+                    .components(lottery_components())
+                    .remove_all_attachments();
+                if let Some(attachment) = attachment {
+                    edit = edit.new_attachment(attachment);
+                }
+                let _ = channel_id.edit_message(http, message.id, edit).await;
             }
             _ => {}
         }
@@ -624,6 +742,41 @@ mod tests {
         assert_eq!(buy_counts(4), vec![1, 2, 3, 4]);
         assert_eq!(buy_counts(7), vec![1, 2, 3, 5, 7]);
         assert_eq!(buy_counts(10), vec![1, 2, 3, 5, 10]);
+    }
+
+    #[test]
+    fn lottery_panel_png_smoke() {
+        let Some(font) = load_board_font() else {
+            return;
+        };
+        let round = LotteryRound {
+            id: 3,
+            pool: 12_300,
+            tickets: std::collections::HashMap::new(),
+            closes_at: 1_700_000_000,
+            boost: 0,
+        };
+        let last = LotteryResult {
+            round_id: 2,
+            drawn_at: 1_699_900_000,
+            pool: 8_000,
+            payout: 7_200,
+            burned: 800,
+            carryover: 0,
+            boost: 500,
+            winners: vec![LotteryWinner {
+                user_id: "42".to_string(),
+                tickets: 3,
+                prize: 7_200,
+            }],
+        };
+        let (hero, sections) = lottery_panel_content(&round, 2, Some(&last));
+        assert_eq!(hero.label, "第3回 賞金プール");
+        assert_eq!(hero.value, "12,300 AGO");
+        assert_eq!(sections.len(), 2);
+        let png = render_lottery_panel(&font, &round, 2, Some(&last));
+        let img = image::load_from_memory(&png).unwrap();
+        assert_eq!(img.width(), 1000);
     }
 
     #[test]

@@ -9,23 +9,27 @@
 //! ランキング参加状態（オプトアウト）は guild_settings の
 //! "server_analytics" セクションの ranking_optout（明示 True のみ除外）。
 //!
-//! Python 版との差分 / TODO:
-//! - 盤面 PNG（board.py）は未移植のため、テキスト Embed で代替する。
-//!   サーバーアイコン取得も行わない（名前は Guild 取得で解決する）。
+//! 盤面は board.py 相当の PNG（共通レンダラ shared::leaderboard）で出し、
+//! サーバーアイコンをアバター欄に描く。盤面フォントが読めない環境では
+//! テキスト Embed にフォールバックする。
+//!
+//! Python 版との差分:
+//! - ハイライトは ui.py どおり自ギルドを highlight_guild_id に渡す。
 //! - サーバー分析の収集側（メッセージ/VC の記録）は Rust 配線に未接続
 //!   のため、server_analytics.json が無い環境ではランキングは空になる。
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::time::Duration;
 
 use poise::futures_util::StreamExt;
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
-    CreateInteractionResponse, CreateInteractionResponseMessage, GuildId,
+    ButtonStyle, ComponentInteraction, CreateActionRow, CreateAttachment, CreateButton,
+    CreateEmbed, CreateInteractionResponse, CreateInteractionResponseMessage, GuildId,
 };
 
 use super::econ::{disable_components, now_epoch};
+use crate::features::game::board::load_board_font;
 use crate::features::game::data_file;
 use crate::features::{Context, Data, Error};
 use crate::logic::general::server_ranking::{
@@ -33,11 +37,18 @@ use crate::logic::general::server_ranking::{
     DayActivity, GuildSnapshot, RankingRow, PAGE_SIZE,
 };
 use crate::logic::support::common::Json;
+use crate::shared::http::{HttpRequest, HttpTransport, ReqwestTransport};
+use crate::shared::image::TextFont;
 use crate::shared::json_store::{DirtyFlush, JsonStore};
+use crate::shared::leaderboard::{board_safe_name, render_leaderboard_png, BoardRow};
 
 const PANEL_TIMEOUT: Duration = Duration::from_secs(300);
 const ANALYTICS_SECTION: &str = "server_analytics";
 const ANALYTICS_FILE: &str = "server_analytics.json";
+/// 盤面ファイル名（Python 版 ui.py の BOARD_FILENAME）。
+pub const BOARD_FILENAME: &str = "server_ranking_board.png";
+/// 盤面アクセント（Python 版 board.py の ACCENT）。
+pub const ACCENT: (u8, u8, u8) = (32, 145, 178);
 
 fn json_i64(value: Option<&Json>) -> i64 {
     match value {
@@ -216,6 +227,95 @@ async fn ranking_embed(
         .color(0x2091B2)
 }
 
+/// 盤面1行を作る（board.py の BoardRow 組み立て相当）。
+/// user_id 欄にはギルドIDを入れ、アバター欄にサーバーアイコンを描く。
+fn server_board_row(
+    font: &TextFont,
+    row: &RankingRow,
+    raw_name: &str,
+    top_points: i64,
+) -> BoardRow {
+    let (value, sub, bar) = board_row_text(row, top_points);
+    let name = board_safe_name(font, raw_name, "サーバー");
+    let mut board_row = BoardRow::new(name, value)
+        .with_user(row.guild_id as u64)
+        .with_sub(sub);
+    if let Some(bar) = bar {
+        board_row = board_row.with_bar(bar);
+    }
+    board_row
+}
+
+/// サーバーアイコンの画像 bytes を取得する（board.py の _fetch_icon 相当。
+/// 取れない場合は None = 頭文字プレースホルダ表示）。
+async fn fetch_guild_icon(url: &str) -> Option<Vec<u8>> {
+    let transport = ReqwestTransport;
+    let request = HttpRequest::get(url.to_string()).timeout(Duration::from_secs(10));
+    match transport.request(request).await {
+        Ok(response) if response.status == 200 && !response.body.is_empty() => Some(response.body),
+        _ => None,
+    }
+}
+
+/// 盤面パネル（Embed＋任意の PNG 添付）を返す。盤面フォントが読めれば
+/// board.py 相当の PNG 盤面、読めなければテキスト Embed（添付なし）。
+async fn ranking_panel(
+    http: &serenity::Context,
+    rows: &[RankingRow],
+    period: &str,
+    page: usize,
+    own: &str,
+    highlight_guild_id: Option<u64>,
+) -> (CreateEmbed, Option<CreateAttachment>) {
+    let Some(font) = load_board_font() else {
+        return (ranking_embed(http, rows, period, page, 0, own).await, None);
+    };
+    let (page_rows, total_pages, fixed_page) = paginate(rows, page as i64, PAGE_SIZE);
+    let top_points = rows.first().map(|row| row.points).unwrap_or(0);
+    let mut board_rows = Vec::new();
+    let mut icons: HashMap<u64, Option<Vec<u8>>> = HashMap::new();
+    for row in page_rows {
+        let guild_id = row.guild_id as u64;
+        let (raw_name, icon_url) = match GuildId::new(guild_id).to_partial_guild(http).await {
+            Ok(guild) => (guild.name.clone(), guild.icon_url()),
+            Err(_) => ("サーバー".to_string(), None),
+        };
+        let icon = match &icon_url {
+            Some(url) => fetch_guild_icon(url).await,
+            None => None,
+        };
+        icons.insert(guild_id, icon);
+        board_rows.push(server_board_row(&font, row, &raw_name, top_points));
+    }
+    let png = render_leaderboard_png(
+        &font,
+        &board_title(period),
+        &[(None, board_rows)],
+        ACCENT,
+        &format!("{}/{} ページ", fixed_page + 1, total_pages),
+        fixed_page == 0,
+        highlight_guild_id,
+        &icons,
+        "まだランキングに載っているサーバーがありません。",
+        "server-ranking-board",
+    );
+    let description = format!(
+        "{}の活動量で競うサーバー同士のランキング（全{}サーバー）\n{}",
+        period_label(period),
+        rows.len(),
+        own
+    );
+    let embed = CreateEmbed::new()
+        .title("サーバー対抗ランキング")
+        .description(description)
+        .color(0x2091B2)
+        .image(format!("attachment://{BOARD_FILENAME}"));
+    (
+        embed,
+        Some(CreateAttachment::bytes(png, BOARD_FILENAME.to_string())),
+    )
+}
+
 /// /general パネルからの入口（dispatch 値: "server_ranking"）。
 /// 公開表示・誰でも操作可（Python 版 ServerRankingView と同じ）。
 pub async fn open_panel(
@@ -241,15 +341,22 @@ pub async fn open_panel(
     let own = own_text(&rows, guild_id, &period, opted_out);
     let (_, total_pages, fixed) = paginate(&rows, page, PAGE_SIZE);
     page = fixed as i64;
-    let embed = ranking_embed(http, &rows, &period, page as usize, guild_id, &own).await;
-    let message = interaction
-        .create_followup(
-            http,
-            serenity::CreateInteractionResponseFollowup::new()
-                .embed(embed)
-                .components(ranking_components(&period, page as usize, total_pages)),
-        )
-        .await?;
+    let (embed, file) = ranking_panel(
+        http,
+        &rows,
+        &period,
+        page as usize,
+        &own,
+        Some(guild_id as u64),
+    )
+    .await;
+    let mut followup = serenity::CreateInteractionResponseFollowup::new()
+        .embed(embed)
+        .components(ranking_components(&period, page as usize, total_pages));
+    if let Some(file) = file {
+        followup = followup.add_file(file);
+    }
+    let message = interaction.create_followup(http, followup).await?;
     let shard = http.shard.clone();
     let mut stream = message
         .await_component_interactions(&shard)
@@ -277,16 +384,23 @@ pub async fn open_panel(
         let own = own_text(&rows, guild_id, &period, opted_out);
         let (_, total_pages, fixed) = paginate(&rows, page, PAGE_SIZE);
         page = fixed as i64;
-        let embed = ranking_embed(http, &rows, &period, page as usize, guild_id, &own).await;
+        let (embed, file) = ranking_panel(
+            http,
+            &rows,
+            &period,
+            page as usize,
+            &own,
+            Some(guild_id as u64),
+        )
+        .await;
+        let mut update = CreateInteractionResponseMessage::new()
+            .embed(embed)
+            .components(ranking_components(&period, page as usize, total_pages));
+        if let Some(file) = file {
+            update = update.add_file(file);
+        }
         action
-            .create_response(
-                http,
-                CreateInteractionResponse::UpdateMessage(
-                    CreateInteractionResponseMessage::new()
-                        .embed(embed)
-                        .components(ranking_components(&period, page as usize, total_pages)),
-                ),
-            )
+            .create_response(http, CreateInteractionResponse::UpdateMessage(update))
             .await?;
     }
     disable_components(http, &message).await;
@@ -325,5 +439,50 @@ mod tests {
     fn snapshots_default_empty_without_file() {
         // テスト環境に server_analytics.json が無くても panic しない。
         let _ = load_snapshots();
+    }
+
+    /// shared/leaderboard.rs の tests と同じフォント解決（無ければ skip）。
+    fn test_font() -> Option<TextFont> {
+        use std::path::Path;
+        if let Ok(path) = std::env::var("AGOBOT_TEST_FONT") {
+            if let Some(font) = TextFont::load(Path::new(&path)) {
+                return Some(font);
+            }
+        }
+        TextFont::load_first(&[
+            Path::new("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+            Path::new("font.ttf"),
+        ])
+    }
+
+    #[test]
+    fn server_board_rows_render_png() {
+        let Some(font) = test_font() else { return };
+        let rows = vec![row(100, 500, 1), row(200, 300, 2)];
+        let top_points = rows.first().map(|row| row.points).unwrap_or(0);
+        let board_rows: Vec<BoardRow> = rows
+            .iter()
+            .map(|row| server_board_row(&font, row, "テストサーバー", top_points))
+            .collect();
+        assert_eq!(board_rows[0].user_id, Some(100));
+        assert_eq!(board_rows[0].value, "500 pt");
+        assert_eq!(board_rows[0].bar, Some(1.0));
+        assert_eq!(board_rows[1].bar, Some(0.6));
+        let png = render_leaderboard_png(
+            &font,
+            &board_title("today"),
+            &[(None, board_rows)],
+            ACCENT,
+            "1/1 ページ",
+            true,
+            None,
+            &HashMap::new(),
+            "まだランキングに載っているサーバーがありません。",
+            "server-ranking-board-test",
+        );
+        let img = image::load_from_memory(&png).unwrap();
+        assert_eq!(img.width(), 1000);
+        assert!(img.height() > 0);
+        assert_eq!(BOARD_FILENAME, "server_ranking_board.png");
     }
 }
