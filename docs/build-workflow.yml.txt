@@ -1,4 +1,6 @@
 name: build
+env:
+  CMAKE_POLICY_VERSION_MINIMUM: "3.5"
 on: [push, pull_request]
 jobs:
   test:
