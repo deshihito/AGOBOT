@@ -457,6 +457,10 @@ async fn main() -> Result<(), Error> {
         use tracing_subscriber::layer::SubscriberExt;
         use tracing_subscriber::util::SubscriberInitExt;
         let _ = tracing_subscriber::registry()
+            .with(
+                tracing_subscriber::EnvFilter::try_from_default_env()
+                    .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info")),
+            )
             .with(tracing_subscriber::fmt::layer())
             .with(agobot::features::support::ops::LogLayer::new(
                 agobot::features::support::ops_state::shared_log_buffer(),
@@ -500,7 +504,15 @@ async fn main() -> Result<(), Error> {
         .setup(|ctx, ready, framework| {
             Box::pin(async move {
                 tracing::info!("logged in as {}", ready.user.name);
-                poise::builtins::register_globally(ctx, &framework.options().commands).await?;
+                if let Err(e) =
+                    poise::builtins::register_globally(ctx, &framework.options().commands).await
+                {
+                    // Discord が返す検証エラーの詳細（対象フィールドのパスを含む）を
+                    // ログに残してから伝播させる（2026-12-06 の本番切り替えで
+                    // 詳細不明のまま setup が失敗したため）。
+                    tracing::error!("グローバルコマンド登録に失敗: {e:?}");
+                    return Err(e.into());
+                }
                 let data = Data::new();
                 // /help のカタログを登録コマンドから組み立てる（バッチ BI）。
                 agobot::features::help::install_catalog(&data, &framework.options().commands);

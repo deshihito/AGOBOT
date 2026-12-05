@@ -223,6 +223,12 @@ pub async fn on_error(error: FrameworkError<'_>) {
             // 応答期限切れ相当。何も返さず警告だけ残す（Python 版どおり）。
             tracing::warn!("スラッシュコマンドは応答期限切れでした（Unknown interaction）");
         }
+        FrameworkError::Setup { error, .. } => {
+            // セットアップ失敗は内側のエラー（Discord の検証エラー等）を
+            // Debug で残す。FrameworkError 自体は Data が Debug でないため
+            // 丸ごと {:?} にできない。
+            tracing::error!("セットアップエラー: {error:?}");
+        }
         other => {
             tracing::error!("フレームワークエラー: {other}");
         }
