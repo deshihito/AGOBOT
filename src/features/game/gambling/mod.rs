@@ -22,11 +22,10 @@
 //! - 残高は features::game::wallet::LocalWallet（実 DB は TODO、
 //!   wallet.rs のヘッダ参照）。
 //!
+//! アイテム効果（お祓い棒の 6 重み抑制・没収ガード・悪魔的な報酬）は
+//! items ストアへ配線済みで、Python 版どおり発動する。
+//!
 //! TODO(未配線への依存):
-//! - アイテム効果（お祓い棒の 6 重み抑制・没収ガード・悪魔的な報酬）は
-//!   items ストアの配線待ち。Python 版でも ItemsCog が無いと例外で
-//!   効果なしに倒れるため、ここでも効果なし（six_suppressed=false、
-//!   ガードなし、悪魔的な報酬なし）で進行する。
 //! - 取引履歴（transaction_history）への記録は DB 配線時に追加する。
 //! - ブラックジャックの盤面画像（blackjack_image.py）は未配線のため
 //!   テキスト表示で代替する（`blackjack_final` は画像化の土台として
@@ -714,28 +713,82 @@ impl GamblingFeature {
         )
     }
 
+    /// 悪魔的な報酬（S6-4）の判定と支払い（Python 版 _try_devil_reward）。
+    /// 全額没収が発生したときに限る。戻り値は戻ってきた額。
+    /// 支払いは全額バンクロール原資で、配当台帳には入れない。
+    fn try_devil_reward(
+        &mut self,
+        wallet: &LocalWallet,
+        items: &mut crate::features::general::items::ItemsFeature,
+        user_id: u64,
+        taken: i64,
+    ) -> i64 {
+        use rand::Rng;
+        let uid = user_id.to_string();
+        let now = crate::features::general::econ::now_secs();
+        if items.count(&uid, crate::logic::general::items::DEVIL_REWARD_ITEM, now) <= 0 {
+            return 0;
+        }
+        if self.rng.gen::<f64>() >= crate::logic::general::items::DEVIL_REWARD_RATE {
+            return 0;
+        }
+        if items
+            .remove(
+                &uid,
+                crate::logic::general::items::DEVIL_REWARD_ITEM,
+                1,
+                now,
+            )
+            .is_err()
+        {
+            return 0;
+        }
+        let amount = taken * crate::logic::general::items::DEVIL_REWARD_MULTIPLIER;
+        if amount <= 0 {
+            return 0;
+        }
+        let breakdown = self.fund_profit(amount);
+        let paid = breakdown.paid;
+        if paid <= 0 {
+            return 0;
+        }
+        match Self::credit_create(wallet, user_id, paid) {
+            Some(_) => paid,
+            None => {
+                self.refund_profit(breakdown);
+                tracing::error!(
+                    "gambling: 悪魔的な報酬の支払いに失敗しました。手動で払ってください: user={uid} amount={paid}"
+                );
+                0
+            }
+        }
+    }
+
     /// 1スピン実行し、表示文と収支情報を返す（_spin_slot_once）。
     /// 失敗（セッションなし等）では info は None。
     pub fn spin_slot_once(
         &mut self,
         wallet: &LocalWallet,
+        items: &mut crate::features::general::items::ItemsFeature,
         user_id: u64,
     ) -> (String, Option<SpinInfo>) {
         let uid = user_id.to_string();
-        // お祓い棒（S6-4）: items ストア未配線のため効果なしで回す
-        // （Python 版でも ItemsCog が無いと例外で false に倒れる）。
+        let now = crate::features::general::econ::now_secs();
+        // お祓い棒（S6-4）: 発動中は「6」の重みを下げて回す（Python 版どおり）。
+        let six_suppressed =
+            items.has_effect(&uid, crate::logic::general::items::SIX_SUPPRESS_EFFECT, now);
         let result = match self.store.spin_slot(
             &mut self.rng,
             &uid,
-            false,
+            six_suppressed,
             crate::logic::general::items::SIX_SUPPRESS_MULTIPLIER,
         ) {
             Ok(result) => result,
             Err(error) => return (gambling_action_failed(&error), None),
         };
         let mut delta: i64 = 0;
-        // 悪魔的な報酬は items 未配線のため常に 0（配当台帳にも入れない）。
-        let devil_amount: i64 = 0;
+        // 悪魔的な報酬は配当台帳（slot_rewards）に入れない（Python 版どおり）。
+        let mut devil_amount: i64 = 0;
         let reels_text: String = result.reels.iter().map(i64::to_string).collect();
         let mut lines = vec![format!("🎰 {reels_text}")];
         for event in &result.events {
@@ -744,12 +797,63 @@ impl GamblingFeature {
             }
         }
         if result.confiscate {
-            // 没収ガード（アイテム効果）も items 未配線のため発動しない。
-            let taken = self.confiscate_all(wallet, user_id);
-            delta = -taken;
-            if taken > 0 {
-                self.recycle(taken);
-                // 悪魔的な報酬（S6-4）は items 未配線のため不発。
+            // 没収ガード（アイテム効果）が発動中なら、1回だけ全額没収を
+            // ペナルティ額へ変換してガードを消費する（Python 版どおり）。
+            let guarded = items.has_effect(
+                &uid,
+                crate::logic::general::items::CONFISCATION_GUARD_EFFECT,
+                now,
+            ) && items.consume_effect(
+                &uid,
+                crate::logic::general::items::CONFISCATION_GUARD_EFFECT,
+                now,
+            );
+            if guarded {
+                let penalty = core::SLOT_BET * core::SLOT_SIX_PENALTY_MULTIPLIER;
+                let balance = Self::balance(wallet, user_id);
+                let mut take = balance.min(penalty);
+                if take > 0 {
+                    match wallet.change_balance(user_id, -take, true) {
+                        ChangeOutcome::Updated(_) => {
+                            self.recycle(take);
+                        }
+                        _ => {
+                            tracing::error!(
+                                "gambling: 没収ガードのペナルティ引き落としに失敗しました user={uid} take={take}"
+                            );
+                            take = 0;
+                        }
+                    }
+                }
+                delta = -take;
+                if let Some(confiscate_line) = slot_event_line("six_confiscate") {
+                    for line in lines.iter_mut() {
+                        if line == confiscate_line {
+                            *line = "🛡️ 没収ガード発動！ 66666の全額没収を防ぎました".to_string();
+                        }
+                    }
+                }
+                lines.push(format!(
+                    "ペナルティとして **{} AGO** を支払いました。",
+                    fmt_thousands(take)
+                ));
+            } else {
+                let taken = self.confiscate_all(wallet, user_id);
+                delta = -taken;
+                if taken > 0 {
+                    self.recycle(taken);
+                    // 悪魔的な報酬（S6-4）: 没収が発生したときに限り、
+                    // 所持していれば確率で見返りがある（1回で消滅）。
+                    let devil = self.try_devil_reward(wallet, items, user_id, taken);
+                    if devil > 0 {
+                        devil_amount = devil;
+                        delta += devil;
+                        lines.push(format!(
+                            "😈 **悪魔的な報酬！** {} AGO が戻ってきた…",
+                            fmt_thousands(devil)
+                        ));
+                    }
+                }
             }
         } else if result.reward > 0 {
             // 配当の利益分はバンクロールから賄う（A案）。実 credit 額は
@@ -844,6 +948,7 @@ impl GamblingFeature {
     pub fn execute_slot_spin_bulk(
         &mut self,
         wallet: &LocalWallet,
+        items: &mut crate::features::general::items::ItemsFeature,
         user_id: u64,
         count: usize,
     ) -> (String, Option<SpinInfo>) {
@@ -854,7 +959,7 @@ impl GamblingFeature {
         let mut event_counts: Vec<(String, usize)> = Vec::new();
         let mut finished = false;
         for _ in 0..count.max(1) {
-            let (message, info) = self.spin_slot_once(wallet, user_id);
+            let (message, info) = self.spin_slot_once(wallet, items, user_id);
             let Some(info) = info else {
                 if spun == 0 {
                     return (message, None);
@@ -1971,7 +2076,9 @@ mod tests {
         let message = feature.execute_slot_start(&wallet, 42, 10);
         assert!(message.contains("進行中のゲームがあります"));
         // まとめて回して終了まで進める。
-        let (message, info) = feature.execute_slot_spin_bulk(&wallet, 42, SLOT_BULK_SPINS);
+        let mut items = crate::features::general::items::ItemsFeature::load_default();
+        let (message, info) =
+            feature.execute_slot_spin_bulk(&wallet, &mut items, 42, SLOT_BULK_SPINS);
         let info = info.expect("spin info");
         assert!(info.finished);
         assert!(message.contains("セッション終了。おつかれさまでした。"));
@@ -1981,6 +2088,46 @@ mod tests {
         let balance = wallet.balance(42).unwrap();
         assert!((0..=100_000).contains(&balance));
         assert!(balance >= 90_000 - 9_000 * 10 || balance >= 0);
+    }
+
+    #[test]
+    fn devil_reward_requires_item_and_pays_double_from_pool() {
+        let (gambling_path, pool_path, wallet_path) = temp_paths();
+        let wallet = funded_wallet(wallet_path, &[(42, 10_000)]);
+        let mut items = crate::features::general::items::ItemsFeature::load_default();
+        let now = crate::features::general::econ::now_secs();
+        // アイテムが無いと不発で、残高も変わらない。
+        let mut first = feature(gambling_path.clone(), pool_path.clone(), 7);
+        assert_eq!(first.try_devil_reward(&wallet, &mut items, 42, 5_000), 0);
+        assert_eq!(wallet.balance(42), Some(10_000));
+        // アイテムを持ちプールに原資があれば、25% 判定を通った回に
+        // 1個消費して没収額の2倍が戻る（シードを変えて必ず1回は通る）。
+        items
+            .add(
+                "42",
+                crate::logic::general::items::DEVIL_REWARD_ITEM,
+                50,
+                None,
+                now,
+            )
+            .unwrap();
+        let mut fired = false;
+        for seed in 0..40u64 {
+            let mut f = feature(gambling_path.clone(), pool_path.clone(), seed);
+            f.recycle_external_loss(1_000_000);
+            let before = items.count("42", crate::logic::general::items::DEVIL_REWARD_ITEM, now);
+            let paid = f.try_devil_reward(&wallet, &mut items, 42, 5_000);
+            if paid > 0 {
+                assert_eq!(paid, 10_000);
+                assert_eq!(
+                    items.count("42", crate::logic::general::items::DEVIL_REWARD_ITEM, now),
+                    before - 1
+                );
+                fired = true;
+                break;
+            }
+        }
+        assert!(fired, "40シード中1回は発動するはず");
     }
 
     #[test]

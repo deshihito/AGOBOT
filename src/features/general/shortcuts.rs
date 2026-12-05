@@ -17,11 +17,10 @@ use std::time::Duration;
 use poise::serenity_prelude as serenity;
 use serenity::{
     ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
-    CreateInteractionResponse, CreateInteractionResponseMessage, CreateSelectMenu,
-    CreateSelectMenuKind, CreateSelectMenuOption, Message,
+    CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, Message,
 };
 
-use super::econ::{disable_components, now_epoch, wait_owner_action};
+use super::econ::{now_epoch, wait_owner_action};
 use super::quick::default_registry_specs;
 use crate::features::{Context, Data, Error};
 use crate::logic::general::miq::is_miq_trigger;
@@ -241,17 +240,14 @@ pub async fn open_panel(
         initial_components.extend(delete_components(&mine));
     }
     let mut notice: Option<String> = None;
-    let message = match interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .embed(manager_embed(&mine, None))
-                    .components(initial_components)
-                    .ephemeral(true),
-            ),
-        )
-        .await
+    // Python 版 ShortcutManagerView は as_panel_v2 経由（Components V2）。
+    let message = match crate::shared::cv2::respond_message(
+        &http.http,
+        interaction,
+        &crate::shared::cv2::panel_data(&manager_embed(&mine, None), &initial_components),
+        true,
+    )
+    .await
     {
         Ok(()) => interaction.get_response(http).await?,
         Err(error) => return Err(Box::new(error)),
@@ -260,7 +256,16 @@ pub async fn open_panel(
     loop {
         let Some(action) = wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            let rows = crate::logic::general::shortcut_settings::for_user(
+                &load_rows(data, guild_id),
+                owner as i64,
+            );
+            let mut components = manager_components();
+            if !rows.is_empty() {
+                components.extend(delete_components(&rows));
+            }
+            super::econ::disable_panel_v2(http, &message, &manager_embed(&rows, None), &components)
+                .await;
             return Ok(());
         };
         let mut rows_now = crate::logic::general::shortcut_settings::for_user(
@@ -269,7 +274,17 @@ pub async fn open_panel(
         );
         match action.data.custom_id.as_str() {
             "shortcut:close" => {
-                disable_components(http, &message).await;
+                let mut components = manager_components();
+                if !rows_now.is_empty() {
+                    components.extend(delete_components(&rows_now));
+                }
+                super::econ::disable_panel_v2(
+                    http,
+                    &message,
+                    &manager_embed(&rows_now, None),
+                    &components,
+                )
+                .await;
                 return Ok(());
             }
             "shortcut:refresh" => {
@@ -304,16 +319,15 @@ pub async fn open_panel(
         if !rows_now.is_empty() {
             components.extend(delete_components(&rows_now));
         }
-        action
-            .create_response(
-                http,
-                CreateInteractionResponse::UpdateMessage(
-                    CreateInteractionResponseMessage::new()
-                        .embed(manager_embed(&rows_now, notice.as_deref()))
-                        .components(components),
-                ),
-            )
-            .await?;
+        crate::shared::cv2::respond_update(
+            &http.http,
+            &action,
+            &crate::shared::cv2::panel_edit_data(
+                &manager_embed(&rows_now, notice.as_deref()),
+                &components,
+            ),
+        )
+        .await?;
         notice = None;
     }
 }

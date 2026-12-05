@@ -236,6 +236,216 @@ async fn defer(http: &serenity::Context, interaction: &ComponentInteraction) -> 
 }
 
 /// dispatch_general（Python 版 entry.py の分岐順）。
+/// EXP ステータスパネルの操作ループ（Python 版 ExpStatusView）。
+/// 「公開で出す」で同じ内容を公開メッセージとして出し直す。
+async fn drive_exp_status(
+    ctx: &Context<'_>,
+    data: &Data,
+    message: Message,
+    guild_id: u64,
+    owner: u64,
+    author_name: String,
+) -> Result<(), Error> {
+    let http = ctx.serenity_context();
+    let shard = ctx.serenity_context().shard.clone();
+    loop {
+        let Some(interaction) =
+            super::econ::wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
+        else {
+            let embed = exp::status_embed(&data.exp.lock().unwrap().get(guild_id, owner));
+            super::econ::disable_panel_v2(http, &message, &embed, &exp::status_components()).await;
+            return Ok(());
+        };
+        if interaction.data.custom_id == "exp:share" {
+            let (embed, png) =
+                exp::build_status_panel(http, data, guild_id, owner, &author_name).await;
+            let mut public = CreateMessage::new().embed(embed);
+            if let Some(png) = png {
+                public = public.add_file(CreateAttachment::bytes(png, exp::CARD_FILENAME));
+            }
+            match ctx.channel_id().send_message(http, public).await {
+                Ok(_) => {
+                    super::econ::followup_text_ephemeral(
+                        http,
+                        &interaction,
+                        "EXP状況をチャンネルに公開しました。",
+                    )
+                    .await?;
+                }
+                Err(_) => {
+                    super::econ::followup_text_ephemeral(
+                        http,
+                        &interaction,
+                        "公開できるチャンネルがありません。",
+                    )
+                    .await?;
+                }
+            }
+        }
+    }
+}
+
+/// EXP ランキングパネルの操作ループ（Python 版 ExpRankingView）。
+/// 軸・範囲・ページ・自分の順位の操作を CV2 のまま受け付ける。
+async fn drive_exp_ranking(
+    ctx: &Context<'_>,
+    data: &Data,
+    message: Message,
+    guild_id: Option<u64>,
+) -> Result<(), Error> {
+    let http = ctx.serenity_context();
+    let shard = ctx.serenity_context().shard.clone();
+    let mut axis = "general".to_string();
+    let mut scope_guild = true;
+    let mut page = 0usize;
+    let mut rival_text: Option<String> = None;
+    let mut highlight: Option<u64> = None;
+    let mut stream = Box::pin(
+        message
+            .await_component_interactions(&shard)
+            .timeout(PANEL_TIMEOUT)
+            .stream(),
+    );
+    use poise::futures_util::StreamExt;
+    while let Some(interaction) = stream.next().await {
+        let custom_id = interaction.data.custom_id.as_str();
+        match custom_id {
+            "exp_rank:axis_general" | "exp_rank:axis_chat" | "exp_rank:axis_vc" => {
+                axis = custom_id.trim_start_matches("exp_rank:axis_").to_string();
+                rival_text = None;
+                highlight = None;
+                page = 0;
+            }
+            "exp_rank:scope_guild" => {
+                scope_guild = true;
+                rival_text = None;
+                highlight = None;
+                page = 0;
+            }
+            "exp_rank:scope_all" => {
+                scope_guild = false;
+                rival_text = None;
+                highlight = None;
+                page = 0;
+            }
+            "exp_rank:prev" => {
+                page = page.saturating_sub(1);
+            }
+            "exp_rank:next" => {
+                page += 1;
+            }
+            "exp_rank:my_rank" => {
+                let uid = interaction.user.id.get();
+                highlight = Some(uid);
+                let rows = {
+                    let store = data.exp.lock().unwrap();
+                    exp::build_rows(&store, &axis, if scope_guild { guild_id } else { None })
+                };
+                match rows.iter().find(|row| row.user_id == uid) {
+                    None => {
+                        rival_text = Some(
+                            "あなたはまだこのランキングにデータがありません。チャットやVCで活動するとEXPが貯まります。"
+                                .to_string(),
+                        );
+                    }
+                    Some(me) => {
+                        if me.rank == 1 {
+                            rival_text = Some(format!("あなたは {} 位で首位です。", me.rank));
+                        } else {
+                            let above = rows[me.rank - 2];
+                            let name =
+                                match serenity::UserId::new(above.user_id).to_user(http).await {
+                                    Ok(user) => user.global_name.clone().unwrap_or(user.name),
+                                    Err(_) => "ライバル".to_string(),
+                                };
+                            rival_text = Some(format!(
+                                "あなたは {} 位。真上の {} まであと {} EXP です。",
+                                me.rank,
+                                name,
+                                crate::logic::general::wallet::fmt_thousands(
+                                    above.value - me.value
+                                )
+                            ));
+                            page = (me.rank - 1) / exp::PAGE_SIZE;
+                        }
+                    }
+                }
+            }
+            _ => continue,
+        }
+        let (embed, png, total_pages, fixed_page) = exp::ranking_panel(
+            http,
+            data,
+            &axis,
+            scope_guild,
+            guild_id,
+            page,
+            rival_text.as_deref(),
+            highlight,
+        )
+        .await;
+        page = fixed_page;
+        let files: Vec<CreateAttachment> = png
+            .map(|bytes| CreateAttachment::bytes(bytes, exp::BOARD_FILENAME))
+            .into_iter()
+            .collect();
+        crate::shared::cv2::respond_update_with_files(
+            &http.http,
+            &interaction,
+            &crate::shared::cv2::panel_edit_data(
+                &embed,
+                &exp::ranking_components(&axis, scope_guild, page, total_pages),
+            ),
+            files,
+        )
+        .await?;
+    }
+    let (embed, png, total_pages, page) = exp::ranking_panel(
+        http,
+        data,
+        &axis,
+        scope_guild,
+        guild_id,
+        page,
+        rival_text.as_deref(),
+        highlight,
+    )
+    .await;
+    let files: Vec<CreateAttachment> = png
+        .map(|bytes| CreateAttachment::bytes(bytes, exp::BOARD_FILENAME))
+        .into_iter()
+        .collect();
+    let _ = crate::shared::cv2::edit_message_with_files(
+        &http.http,
+        message.channel_id,
+        message.id,
+        &crate::shared::cv2::panel_edit_data_disabled_buttons(
+            &embed,
+            &exp::ranking_components(&axis, scope_guild, page, total_pages),
+        ),
+        files,
+    )
+    .await;
+    Ok(())
+}
+
+/// サブパネルを Components V2 でチャンネルへ新規送信する
+/// （Python 版の各 View が as_panel_v2 経由で送られるのと同じ形）。
+async fn send_sub_panel(
+    http: &serenity::Context,
+    channel_id: serenity::ChannelId,
+    embed: &CreateEmbed,
+    components: &[CreateActionRow],
+) -> Option<Message> {
+    crate::shared::cv2::send_message(
+        &http.http,
+        channel_id,
+        &crate::shared::cv2::panel_data(embed, components),
+    )
+    .await
+    .ok()
+}
+
 async fn dispatch(
     ctx: &Context<'_>,
     data: &Data,
@@ -389,54 +599,49 @@ async fn dispatch(
         return Ok(());
     }
     // ---- EXP ----
+    // Python 版 entry.py どおり: 先に ACK し、カード/ボード画像つきの
+    // パネルを Components V2 の followup で出す（公開メッセージ）。
     if value == "exp_status" {
-        let user_exp = data.exp.lock().unwrap().get(guild_id, owner);
-        interaction
-            .create_response(
-                http,
-                CreateInteractionResponse::Message(
-                    CreateInteractionResponseMessage::new()
-                        .embed(exp::status_embed(&user_exp))
-                        .ephemeral(true),
-                ),
-            )
-            .await?;
+        defer(http, interaction).await?;
+        let author_name = interaction
+            .user
+            .global_name
+            .clone()
+            .unwrap_or_else(|| interaction.user.name.clone());
+        let (embed, png) = exp::build_status_panel(http, data, guild_id, owner, &author_name).await;
+        let files: Vec<CreateAttachment> = png
+            .map(|bytes| CreateAttachment::bytes(bytes, exp::CARD_FILENAME))
+            .into_iter()
+            .collect();
+        let message = crate::shared::cv2::create_followup(
+            &http.http,
+            &interaction.token,
+            &crate::shared::cv2::panel_data(&embed, &exp::status_components()),
+            files,
+        )
+        .await?;
+        drive_exp_status(ctx, data, message, guild_id, owner, author_name).await?;
         return Ok(());
     }
     if value == "exp_ranking" {
-        let rows = {
-            let store = data.exp.lock().unwrap();
-            exp::build_rows(&store, "general", Some(guild_id))
-        };
-        let body = if rows.is_empty() {
-            "まだ記録がありません。".to_string()
-        } else {
-            rows.iter()
-                .take(15)
-                .map(|row| {
-                    format!(
-                        "{}. <@{}> — Lv{}（{} EXP）",
-                        row.rank, row.user_id, row.level, row.value
-                    )
-                })
-                .collect::<Vec<_>>()
-                .join("\n")
-        };
-        interaction
-            .create_response(
-                http,
-                CreateInteractionResponse::Message(
-                    CreateInteractionResponseMessage::new()
-                        .embed(
-                            CreateEmbed::new()
-                                .title("EXPランキング")
-                                .description(body)
-                                .color(0xFFFFFF),
-                        )
-                        .ephemeral(true),
-                ),
-            )
-            .await?;
+        defer(http, interaction).await?;
+        let (embed, png, total_pages, page) =
+            exp::ranking_panel(http, data, "general", true, Some(guild_id), 0, None, None).await;
+        let files: Vec<CreateAttachment> = png
+            .map(|bytes| CreateAttachment::bytes(bytes, exp::BOARD_FILENAME))
+            .into_iter()
+            .collect();
+        let message = crate::shared::cv2::create_followup(
+            &http.http,
+            &interaction.token,
+            &crate::shared::cv2::panel_data(
+                &embed,
+                &exp::ranking_components("general", true, page, total_pages),
+            ),
+            files,
+        )
+        .await?;
+        drive_exp_ranking(ctx, data, message, Some(guild_id)).await?;
         return Ok(());
     }
     // ---- 日報トグルとランキング（バッチ BI、元: entry.py） ----
@@ -539,14 +744,13 @@ async fn dispatch(
     match value {
         "gacha" => {
             defer(http, interaction).await?;
-            if let Ok(sub) = channel_id
-                .send_message(
-                    http,
-                    CreateMessage::new()
-                        .embed(gacha::summary_embed(data, owner))
-                        .components(gacha::gacha_components()),
-                )
-                .await
+            if let Some(sub) = send_sub_panel(
+                http,
+                channel_id,
+                &gacha::summary_embed(data, owner),
+                &gacha::gacha_components(),
+            )
+            .await
             {
                 gacha::drive_gacha_panel(ctx, data, sub, owner).await?;
             }
@@ -556,28 +760,26 @@ async fn dispatch(
         }
         "clan" | "clan_manage" => {
             defer(http, interaction).await?;
-            if let Ok(sub) = channel_id
-                .send_message(
-                    http,
-                    CreateMessage::new()
-                        .embed(clan::clan_embed(data, owner))
-                        .components(clan::clan_components(data, owner)),
-                )
-                .await
+            if let Some(sub) = send_sub_panel(
+                http,
+                channel_id,
+                &clan::clan_embed(data, owner),
+                &clan::clan_components(data, owner),
+            )
+            .await
             {
                 clan::drive_clan_panel(ctx, data, sub, owner).await?;
             }
         }
         "items" => {
             defer(http, interaction).await?;
-            if let Ok(sub) = channel_id
-                .send_message(
-                    http,
-                    CreateMessage::new()
-                        .embed(items::items_embed(&data.items, owner, now_secs()))
-                        .components(items::items_components()),
-                )
-                .await
+            if let Some(sub) = send_sub_panel(
+                http,
+                channel_id,
+                &items::items_embed(&data.items, owner, now_secs()),
+                &items::items_components(),
+            )
+            .await
             {
                 items::drive_items_panel(ctx, data, sub, owner).await?;
             }
@@ -593,14 +795,13 @@ async fn dispatch(
         }
         "workshop" => {
             defer(http, interaction).await?;
-            if let Ok(sub) = channel_id
-                .send_message(
-                    http,
-                    CreateMessage::new()
-                        .embed(workshop::workshop_embed(data, owner, now_secs()))
-                        .components(workshop::workshop_components()),
-                )
-                .await
+            if let Some(sub) = send_sub_panel(
+                http,
+                channel_id,
+                &workshop::workshop_embed(data, owner, now_secs()),
+                &workshop::workshop_components(),
+            )
+            .await
             {
                 workshop::drive_workshop_panel(ctx, data, sub, owner).await?;
             }
@@ -613,28 +814,26 @@ async fn dispatch(
             defer(http, interaction).await?;
             let commission = value == "craft_commission";
             let owned = workshop::craftable_inventory(data, owner, now_secs());
-            if let Ok(sub) = channel_id
-                .send_message(
-                    http,
-                    CreateMessage::new()
-                        .embed(workshop::craft_embed(data, owner, now_secs(), commission))
-                        .components(workshop::craft_components(&owned)),
-                )
-                .await
+            if let Some(sub) = send_sub_panel(
+                http,
+                channel_id,
+                &workshop::craft_embed(data, owner, now_secs(), commission),
+                &workshop::craft_components(&owned),
+            )
+            .await
             {
                 workshop::drive_craft_panel(ctx, data, sub, owner, commission).await?;
             }
         }
         "mining" => {
             defer(http, interaction).await?;
-            if let Ok(sub) = channel_id
-                .send_message(
-                    http,
-                    CreateMessage::new()
-                        .embed(super::mining::mining_embed(data, owner, None))
-                        .components(super::mining::mining_components()),
-                )
-                .await
+            if let Some(sub) = send_sub_panel(
+                http,
+                channel_id,
+                &super::mining::mining_embed(data, owner, None),
+                &super::mining::mining_components(),
+            )
+            .await
             {
                 super::mining::drive_mining_panel(ctx, data, sub, owner).await?;
             }
@@ -642,14 +841,13 @@ async fn dispatch(
         "lottery" => {
             super::lottery::settle_lottery(data);
             defer(http, interaction).await?;
-            if let Ok(sub) = channel_id
-                .send_message(
-                    http,
-                    CreateMessage::new()
-                        .embed(super::lottery::lottery_embed(data, owner))
-                        .components(super::lottery::lottery_components()),
-                )
-                .await
+            if let Some(sub) = send_sub_panel(
+                http,
+                channel_id,
+                &super::lottery::lottery_embed(data, owner),
+                &super::lottery::lottery_components(),
+            )
+            .await
             {
                 super::lottery::drive_lottery_panel(ctx, data, sub, owner).await?;
             }
@@ -659,14 +857,13 @@ async fn dispatch(
         }
         "steal" => {
             defer(http, interaction).await?;
-            if let Ok(sub) = channel_id
-                .send_message(
-                    http,
-                    CreateMessage::new()
-                        .embed(circulation::steal_embed(data, owner))
-                        .components(circulation::steal_components()),
-                )
-                .await
+            if let Some(sub) = send_sub_panel(
+                http,
+                channel_id,
+                &circulation::steal_embed(data, owner),
+                &circulation::steal_components(),
+            )
+            .await
             {
                 circulation::drive_steal_panel(ctx, data, sub, owner, ctx.guild_id()).await?;
             }
@@ -677,14 +874,8 @@ async fn dispatch(
                 let mut market = data.market.lock().unwrap();
                 market::market_embed(&mut market, &data.wallet, owner)
             };
-            if let Ok(sub) = channel_id
-                .send_message(
-                    http,
-                    CreateMessage::new()
-                        .embed(embed)
-                        .components(market::market_components()),
-                )
-                .await
+            if let Some(sub) =
+                send_sub_panel(http, channel_id, &embed, &market::market_components()).await
             {
                 market::drive_market_panel(ctx, data, sub, owner).await?;
             }

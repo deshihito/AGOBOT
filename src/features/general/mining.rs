@@ -20,9 +20,7 @@ use serenity::{
     CreateInteractionResponseMessage, Message,
 };
 
-use super::econ::{
-    disable_components, epoch_from_iso, iso_from_epoch, now_epoch, now_secs, wait_owner_action,
-};
+use super::econ::{epoch_from_iso, iso_from_epoch, now_epoch, now_secs, wait_owner_action};
 use crate::features::game::clan;
 use crate::features::game::gacha;
 use crate::features::game::prison_block;
@@ -394,7 +392,17 @@ pub async fn drive_mining_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            // タイムアウト時は CV2 のままボタンを無効化する。
+            let _ = crate::shared::cv2::edit_message(
+                &http.http,
+                message.channel_id,
+                message.id,
+                &crate::shared::cv2::panel_edit_data_disabled_buttons(
+                    &mining_embed(data, owner, None),
+                    &mining_components(),
+                ),
+            )
+            .await;
             return Ok(());
         };
         if interaction.data.custom_id != "mining:dig" {
@@ -407,16 +415,16 @@ pub async fn drive_mining_panel(
             )
             .await?;
         let result = execute_mining(data, owner);
-        let _ = message
-            .channel_id
-            .edit_message(
-                http,
-                message.id,
-                serenity::EditMessage::new()
-                    .embed(mining_embed(data, owner, Some(&result)))
-                    .components(mining_components()),
-            )
-            .await;
+        let _ = crate::shared::cv2::edit_message(
+            &http.http,
+            message.channel_id,
+            message.id,
+            &crate::shared::cv2::panel_edit_data(
+                &mining_embed(data, owner, Some(&result)),
+                &mining_components(),
+            ),
+        )
+        .await;
     }
 }
 

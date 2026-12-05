@@ -47,7 +47,9 @@ pub struct JinrouGame {
     /// グローバル対戦の発言間隔制限用 {player_id: 最終発言時刻}。
     pub last_speak_time: HashMap<PlayerId, f64>,
     /// その夜のアクション {実行者: 対象}。対象なしは NO_TARGET(0)。
-    pub night_actions: HashMap<PlayerId, PlayerId>,
+    /// Python 版の dict と同じく挿入順（=クリック順）を保つ IndexMap。
+    /// 夜の実況ログはこの順で出すため、順序が仕様の一部。
+    pub night_actions: indexmap::IndexMap<PlayerId, PlayerId>,
     /// 投票 {投票者: 対象IDの文字列 または "skip"}（Python 版の表現そのまま）。
     pub voted_count: HashMap<PlayerId, String>,
     pub last_executed: Option<PlayerId>,

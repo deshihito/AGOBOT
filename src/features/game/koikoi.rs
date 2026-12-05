@@ -142,11 +142,14 @@ fn panel_components(game: &KoikoiMatch) -> Vec<CreateActionRow> {
 /// こいこいの募集と対戦を進行します（元: Koikoi.start_recruit）
 #[poise::command(slash_command, rename = "koikoi")]
 pub async fn koikoi(ctx: Context<'_>) -> Result<(), Error> {
-    start_from_hub(ctx).await
+    start_from_hub(ctx, false, 5).await
 }
 
-/// ハブからの開始（スラッシュコマンドと同じ進行）。
-pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
+/// ハブからの開始。対戦モード（CPU対戦か）と難易度はハブの詳細画面で
+/// 選んだ値が反映される（Python 版 start_game の引数渡しどおり）。
+/// 難易度は Python 版でも start_recruit が受け取るだけで対局には
+/// 使われないため、ここでも受け取るだけにする。
+pub async fn start_from_hub(ctx: Context<'_>, cpu: bool, _difficulty: i64) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().koikoi_active_channels.lock().unwrap();
@@ -161,13 +164,32 @@ pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
         .await?;
         return Ok(());
     }
-    let result = run_recruit(ctx).await;
+    let result = if cpu {
+        run_cpu_start(ctx).await
+    } else {
+        run_recruit(ctx).await
+    };
     ctx.data()
         .koikoi_active_channels
         .lock()
         .unwrap()
         .remove(&channel_id);
     result
+}
+
+/// CPU 対戦モードの即時開始（Python 版 start_recruit の mode="cpu" 分岐）。
+/// 募集は行わず、開始者と CPU だけですぐに対局を始める。
+async fn run_cpu_start(ctx: Context<'_>) -> Result<(), Error> {
+    let http = ctx.serenity_context();
+    let channel_id = ctx.channel_id();
+    let host_id = ctx.author().id.get();
+    channel_id
+        .send_message(
+            http,
+            CreateMessage::new().content("こいこいCPU対戦を開始します。"),
+        )
+        .await?;
+    run_game(ctx, vec![host_id, CPU_ID], true, None).await
 }
 
 async fn run_recruit(ctx: Context<'_>) -> Result<(), Error> {
@@ -201,21 +223,23 @@ async fn run_recruit(ctx: Context<'_>) -> Result<(), Error> {
     if cpu_match {
         players.push(CPU_ID);
     }
-    run_game(ctx, players, cpu_match, lobby_msg).await
+    run_game(ctx, players, cpu_match, Some(lobby_msg)).await
 }
 
 async fn run_game(
     ctx: Context<'_>,
     players: Vec<u64>,
     cpu_match: bool,
-    lobby_msg: Message,
+    lobby_msg: Option<Message>,
 ) -> Result<(), Error> {
     let http = ctx.serenity_context();
     let shard = ctx.serenity_context().shard.clone();
     let channel_id = ctx.channel_id();
     let mut rng = rand::rngs::StdRng::from_entropy();
     let mut game = KoikoiMatch::new([players[0], players[1]], &mut rng);
-    let _ = lobby_msg.delete(http).await;
+    if let Some(lobby_msg) = lobby_msg {
+        let _ = lobby_msg.delete(http).await;
+    }
     let start_note = if cpu_match {
         "参加者が1人だったため、CPU対戦を開始します。"
     } else {
@@ -231,7 +255,13 @@ async fn run_game(
         .await?;
     let mut stream = Box::pin(panel.await_component_interactions(&shard).stream());
     let mut note = String::new();
+    // 時間切れ通知（Python 版 session["last_notice"]）。次の手番パネルを
+    // 出すタイミングで片付けるため、最新1通だけ保持する。
+    let mut timeout_notice: Option<Message> = None;
     while game.phase != Phase::MatchEnd {
+        if let Some(old) = timeout_notice.take() {
+            let _ = old.delete(http).await;
+        }
         panel
             .edit(
                 http,
@@ -263,11 +293,21 @@ async fn run_game(
                 match turn {
                     Ok(text) => note = text,
                     Err(_) => {
-                        note = format!(
-                            "時間切れのため、{} さんの手を CPU が代行しました。\n{}",
-                            name_of(game.current),
-                            cpu_turn(&mut game)
-                        );
+                        // Python 版どおり、通知は別メッセージで出し、
+                        // 代行結果はパネル側に残す。
+                        let current_name = name_of(game.current);
+                        note = cpu_turn(&mut game);
+                        if let Ok(sent) = channel_id
+                            .send_message(
+                                http,
+                                CreateMessage::new().content(format!(
+                                    "{current_name} さんは時間切れのため、自動でプレイしました。"
+                                )),
+                            )
+                            .await
+                        {
+                            timeout_notice = Some(sent);
+                        }
                     }
                 }
             }

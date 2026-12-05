@@ -667,16 +667,16 @@ async fn refresh_panel(http: &serenity::Context, data: &Data, message: &Message,
             clan.sync();
         }
     }
-    let _ = message
-        .channel_id
-        .edit_message(
-            http,
-            message.id,
-            serenity::EditMessage::new()
-                .embed(clan_embed(data, owner))
-                .components(clan_components(data, owner)),
-        )
-        .await;
+    let _ = crate::shared::cv2::edit_message(
+        &http.http,
+        message.channel_id,
+        message.id,
+        &crate::shared::cv2::panel_edit_data(
+            &clan_embed(data, owner),
+            &clan_components(data, owner),
+        ),
+    )
+    .await;
 }
 
 fn text_modal(
@@ -706,7 +706,13 @@ pub async fn drive_clan_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            crate::features::general::econ::disable_panel_v2(
+                http,
+                &message,
+                &clan_embed(data, owner),
+                &clan_components(data, owner),
+            )
+            .await;
             return Ok(());
         };
         match interaction.data.custom_id.as_str() {

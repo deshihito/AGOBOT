@@ -41,8 +41,8 @@ use serenity::{
 };
 
 use super::econ::{
-    date_string_from_day, day_from_date_string, disable_components, epoch_from_iso, followup_text,
-    iso_from_epoch, jst_day_number, now_secs, wait_owner_action,
+    date_string_from_day, day_from_date_string, epoch_from_iso, followup_text, iso_from_epoch,
+    jst_day_number, now_secs, wait_owner_action,
 };
 use super::items::{item_name, ItemsFeature};
 use crate::features::game::lobby::respond_ephemeral;
@@ -892,24 +892,22 @@ fn buy_machine_components() -> Vec<CreateActionRow> {
 pub async fn drive_buy_machine(ctx: &Context<'_>, data: &Data, owner: u64) -> Result<(), Error> {
     let http = ctx.serenity_context();
     let channel_id = ctx.channel_id();
-    let message = channel_id
-        .send_message(
-            http,
-            serenity::CreateMessage::new()
-                .embed(
-                    CreateEmbed::new()
-                        .title("加工機を買う")
-                        .color(WORKSHOP_COLOR),
-                )
-                .components(buy_machine_components()),
-        )
-        .await?;
+    let buy_embed = CreateEmbed::new()
+        .title("加工機を買う")
+        .color(WORKSHOP_COLOR);
+    let message = crate::shared::cv2::send_message(
+        &http.http,
+        channel_id,
+        &crate::shared::cv2::panel_data(&buy_embed, &buy_machine_components()),
+    )
+    .await?;
     let shard = ctx.serenity_context().shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            super::econ::disable_panel_v2(http, &message, &buy_embed, &buy_machine_components())
+                .await;
             return Ok(());
         };
         let Some(tier_id) = interaction.data.custom_id.strip_prefix("workshop:buy:") else {
@@ -940,7 +938,13 @@ pub async fn drive_workshop_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            super::econ::disable_panel_v2(
+                http,
+                &message,
+                &workshop_embed(data, owner, now_secs()),
+                &workshop_components(),
+            )
+            .await;
             return Ok(());
         };
         match interaction.data.custom_id.as_str() {
@@ -1066,7 +1070,14 @@ pub async fn drive_craft_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            let owned = craftable_inventory(data, owner, now_secs());
+            super::econ::disable_panel_v2(
+                http,
+                &message,
+                &craft_embed(data, owner, now_secs(), commission),
+                &craft_components(&owned),
+            )
+            .await;
             return Ok(());
         };
         match interaction.data.custom_id.as_str() {

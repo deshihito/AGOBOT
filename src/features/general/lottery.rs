@@ -25,8 +25,8 @@ use serenity::{
 };
 
 use super::econ::{
-    civil_from_days, disable_components, epoch_from_iso, followup_text, iso_from_epoch,
-    jst_day_number, now_secs, wait_owner_action,
+    civil_from_days, epoch_from_iso, followup_text, iso_from_epoch, jst_day_number, now_secs,
+    wait_owner_action,
 };
 use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::respond_ephemeral;
@@ -537,6 +537,43 @@ pub fn lottery_components() -> Vec<CreateActionRow> {
 }
 
 /// 宝くじパネルを進行する（Python 版 LotteryView + BuyLotteryView）。
+/// 宝くじパネルを Components V2 で編集する（パネル画像つき）。
+/// disabled=true でタイムアウト時と同じくボタンを無効化する。
+async fn edit_lottery_panel(
+    http: &serenity::Context,
+    channel_id: serenity::ChannelId,
+    message_id: serenity::MessageId,
+    data: &Data,
+    owner: u64,
+    disabled: bool,
+) {
+    let (embed, attachment) = lottery_message_parts(data, owner);
+    let files: Vec<CreateAttachment> = attachment.into_iter().collect();
+    let payload = if disabled {
+        crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &lottery_components())
+    } else {
+        crate::shared::cv2::panel_edit_data(&embed, &lottery_components())
+    };
+    let _ = crate::shared::cv2::edit_message_with_files(
+        &http.http, channel_id, message_id, &payload, files,
+    )
+    .await;
+}
+
+/// 購入パネル（枚数セレクト）を CV2 のまま無効化する。
+async fn disable_buy_panel(http: &serenity::Context, message: &Message, allowance: i64) {
+    let embed = CreateEmbed::new()
+        .title("宝くじを買う")
+        .colour(MINING_COLOR);
+    let _ = crate::shared::cv2::edit_message(
+        &http.http,
+        message.channel_id,
+        message.id,
+        &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &buy_components(allowance)),
+    )
+    .await;
+}
+
 pub async fn drive_lottery_panel(
     ctx: &Context<'_>,
     data: &Data,
@@ -550,7 +587,7 @@ pub async fn drive_lottery_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            edit_lottery_panel(http, channel_id, message.id, data, owner, true).await;
             return Ok(());
         };
         match interaction.data.custom_id.as_str() {
@@ -562,15 +599,7 @@ pub async fn drive_lottery_panel(
                     )
                     .await?;
                 settle_lottery(data);
-                let (embed, attachment) = lottery_message_parts(data, owner);
-                let mut edit = serenity::EditMessage::new()
-                    .embed(embed)
-                    .components(lottery_components())
-                    .remove_all_attachments();
-                if let Some(attachment) = attachment {
-                    edit = edit.new_attachment(attachment);
-                }
-                let _ = channel_id.edit_message(http, message.id, edit).await;
+                edit_lottery_panel(http, channel_id, message.id, data, owner, false).await;
             }
             "lottery:buy" => {
                 interaction
@@ -599,31 +628,20 @@ pub async fn drive_lottery_panel(
                         .await;
                     continue;
                 }
-                let Ok(buy_message) = channel_id
-                    .send_message(
-                        http,
-                        serenity::CreateMessage::new()
-                            .embed(
-                                CreateEmbed::new()
-                                    .title("宝くじを買う")
-                                    .colour(MINING_COLOR),
-                            )
-                            .components(buy_components(allowance)),
-                    )
-                    .await
+                let buy_embed = CreateEmbed::new()
+                    .title("宝くじを買う")
+                    .colour(MINING_COLOR);
+                let Ok(buy_message) = crate::shared::cv2::send_message(
+                    &http.http,
+                    channel_id,
+                    &crate::shared::cv2::panel_data(&buy_embed, &buy_components(allowance)),
+                )
+                .await
                 else {
                     continue;
                 };
                 drive_buy_panel(ctx, data, buy_message, owner).await?;
-                let (embed, attachment) = lottery_message_parts(data, owner);
-                let mut edit = serenity::EditMessage::new()
-                    .embed(embed)
-                    .components(lottery_components())
-                    .remove_all_attachments();
-                if let Some(attachment) = attachment {
-                    edit = edit.new_attachment(attachment);
-                }
-                let _ = channel_id.edit_message(http, message.id, edit).await;
+                edit_lottery_panel(http, channel_id, message.id, data, owner, false).await;
             }
             _ => {}
         }
@@ -643,7 +661,13 @@ async fn drive_buy_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            let allowance = {
+                let mut lottery = data.lottery.lock().unwrap();
+                lottery
+                    .state
+                    .remaining_allowance(&owner.to_string(), now_secs())
+            };
+            disable_buy_panel(http, &message, allowance).await;
             return Ok(());
         };
         if interaction.data.custom_id != "lottery:count" {
@@ -671,17 +695,19 @@ async fn drive_buy_panel(
                 .remaining_allowance(&owner.to_string(), now_secs())
         };
         if allowance <= 0 {
-            disable_components(http, &message).await;
+            disable_buy_panel(http, &message, allowance).await;
             return Ok(());
         }
-        let _ = message
-            .channel_id
-            .edit_message(
-                http,
-                message.id,
-                serenity::EditMessage::new().components(buy_components(allowance)),
-            )
-            .await;
+        let buy_embed = CreateEmbed::new()
+            .title("宝くじを買う")
+            .colour(MINING_COLOR);
+        let _ = crate::shared::cv2::edit_message(
+            &http.http,
+            message.channel_id,
+            message.id,
+            &crate::shared::cv2::panel_edit_data(&buy_embed, &buy_components(allowance)),
+        )
+        .await;
     }
 }
 
@@ -715,19 +741,15 @@ pub async fn open_buy_panel(
             CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
         )
         .await?;
-    let buy_message = ctx
-        .channel_id()
-        .send_message(
-            http,
-            serenity::CreateMessage::new()
-                .embed(
-                    CreateEmbed::new()
-                        .title("宝くじを買う")
-                        .colour(MINING_COLOR),
-                )
-                .components(buy_components(allowance)),
-        )
-        .await?;
+    let buy_embed = CreateEmbed::new()
+        .title("宝くじを買う")
+        .colour(MINING_COLOR);
+    let buy_message = crate::shared::cv2::send_message(
+        &http.http,
+        ctx.channel_id(),
+        &crate::shared::cv2::panel_data(&buy_embed, &buy_components(allowance)),
+    )
+    .await?;
     drive_buy_panel(ctx, data, buy_message, owner).await
 }
 

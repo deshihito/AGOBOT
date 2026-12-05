@@ -434,7 +434,7 @@ async fn setup_phase(
         let mut stream = Box::pin(
             serenity::ComponentInteractionCollector::new(&run.shard)
                 .filter(move |i| i.message.id == message_id && i.user.id.get() == host_id)
-                .timeout(Duration::from_secs(10))
+                .timeout(Duration::from_secs(2))
                 .stream(),
         );
         let mut advance = false;
@@ -502,7 +502,7 @@ async fn setup_phase(
         if advance {
             elapsed = 0;
         } else {
-            elapsed += 10;
+            elapsed += 2;
         }
     }
     None
@@ -618,10 +618,11 @@ async fn recruit_phase(run: &Run<'_>, note: Option<&str>) -> Result<Option<Vec<u
                 .await;
             return Ok(None);
         }
+        // 2秒スライスで回し、強制終了（end_request）への反応を速くする。
         let mut stream = Box::pin(
             panel
                 .await_component_interactions(&run.shard)
-                .timeout(Duration::from_secs(30))
+                .timeout(Duration::from_secs(2))
                 .stream(),
         );
         let mut started = false;
@@ -1207,12 +1208,8 @@ async fn process_night_results(run: &Run<'_>) -> Result<(), Error> {
             .await?;
         }
     }
-    // 陽キャ
-    let players_order = run.session.with_game(|g| g.players.clone());
-    for &actor in &players_order {
-        let Some(&target) = snapshot.get(&actor) else {
-            continue;
-        };
+    // 陽キャ（Python 版どおり night_actions の挿入順＝クリック順に実況する）
+    for (&actor, &target) in snapshot.iter() {
         if run.session.with_game(|g| g.role_of(actor)) != Some(logic::PARTY_PERSON) {
             continue;
         }
@@ -1242,8 +1239,8 @@ async fn process_night_results(run: &Run<'_>) -> Result<(), Error> {
         )
         .await?;
     }
-    // 襲撃の内訳（罠・回避だけ実況する）
-    for &wolf in &players_order {
+    // 襲撃の内訳（罠・回避だけ実況する。順序は night_actions の挿入順）
+    for &wolf in snapshot.keys() {
         if let Some((_, outcome)) = res.attack_results.get(&wolf) {
             match outcome {
                 night_consts::AttackOutcome::Trapped => {
@@ -1778,7 +1775,7 @@ fn attack_text(outcome: night_consts::AttackOutcome) -> &'static str {
 
 fn record_night_review(
     run: &Run<'_>,
-    actions: &HashMap<u64, u64>,
+    actions: &indexmap::IndexMap<u64, u64>,
     res: &logic::NightResolution,
     alive_before: &[u64],
 ) {

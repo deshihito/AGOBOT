@@ -308,10 +308,16 @@ pub async fn slot(ctx: Context<'_>) -> Result<(), Error> {
                 let bulk = interaction.data.custom_id == "gambling:slot:bulk";
                 let (message_text, finished) = {
                     let mut feature = data.gambling.lock().unwrap();
+                    let mut items = data.items.lock().unwrap();
                     let (text, info) = if bulk {
-                        feature.execute_slot_spin_bulk(&data.wallet, owner, SLOT_BULK_SPINS)
+                        feature.execute_slot_spin_bulk(
+                            &data.wallet,
+                            &mut items,
+                            owner,
+                            SLOT_BULK_SPINS,
+                        )
                     } else {
-                        let (text, info) = feature.spin_slot_once(&data.wallet, owner);
+                        let (text, info) = feature.spin_slot_once(&data.wallet, &mut items, owner);
                         (text, info)
                     };
                     let finished = info.as_ref().map(|info| info.finished).unwrap_or(false);

@@ -11,6 +11,7 @@ use rand::rngs::StdRng;
 use rand::seq::SliceRandom;
 use rand::{Rng, SeedableRng};
 use std::collections::HashMap;
+use unicode_normalization::UnicodeNormalization;
 
 pub const QUESTIONS: &[(&str, &str)] = &[
     ("日本で一番高い山は富士山ですが、二番目に高い山は？", "北岳"),
@@ -83,95 +84,17 @@ pub const ROUNDS_DEFAULT: usize = 5;
 pub const POINTS_TRUTH: i64 = 2;
 pub const POINTS_FOOL: i64 = 1;
 
-/// ヒント・回答の同一判定用正規化（Python版 `normalize` の移植）。
+/// 嘘と本物の一致判定用正規化（Python版 `normalize` の移植）。
 ///
-/// Python版は unicodedata の NFKC。本実装は NFKC のうち実用上効く範囲
-/// （全角英数→半角、半角カナ→全角カナ、濁点・半濁点の合成）を再現し、
-/// 空白（半角・全角）除去＋前後 trim＋小文字化まで Python 版と同じ順序で行う。
-/// ㌀等の互換文字や一部の分解は未対応（既知の差分）。
+/// Python版と同一に unicodedata の NFKC（unicode-normalization クレートで
+/// 本物の互換分解＋合成を行う）→空白（半角・全角）除去＋前後 trim＋小文字化。
 pub fn normalize(text: &str) -> String {
-    let transformed = nfkc_approx(text);
+    let transformed: String = text.chars().nfkc().collect();
     let no_spaces: String = transformed
         .chars()
         .filter(|&c| c != ' ' && c != '\u{3000}')
         .collect();
     no_spaces.trim().to_lowercase()
-}
-
-/// NFKC の近似変換（全角英数・半角カナまわり）。
-fn nfkc_approx(text: &str) -> String {
-    const HALFWIDTH_KANA: &str = "ヲァィゥェォャュョッーアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン";
-    let kana: Vec<char> = HALFWIDTH_KANA.chars().collect();
-    let mut out: Vec<char> = Vec::new();
-    for c in text.chars() {
-        match c {
-            // 全角英数記号 → 半角
-            '\u{FF01}'..='\u{FF5E}' => out.push(char::from_u32(c as u32 - 0xFEE0).unwrap()),
-            // 半角カナ句読点
-            '\u{FF61}' => out.push('。'),
-            '\u{FF62}' => out.push('「'),
-            '\u{FF63}' => out.push('」'),
-            '\u{FF64}' => out.push('、'),
-            '\u{FF65}' => out.push('・'),
-            // 半角カナ → 全角カナ
-            '\u{FF66}'..='\u{FF9D}' => out.push(kana[(c as u32 - 0xFF66) as usize]),
-            // 濁点・半濁点は直前のカナと合成
-            '\u{FF9E}' | '\u{FF9F}' => {
-                let voiced = out.last().and_then(|&prev| voiced_kana(prev, c));
-                match voiced {
-                    Some(v) => {
-                        let last = out.len() - 1;
-                        out[last] = v;
-                    }
-                    None => out.push(if c == '\u{FF9E}' {
-                        '\u{309B}'
-                    } else {
-                        '\u{309C}'
-                    }),
-                }
-            }
-            _ => out.push(c),
-        }
-    }
-    out.into_iter().collect()
-}
-
-fn voiced_kana(base: char, mark: char) -> Option<char> {
-    if mark == '\u{FF9E}' {
-        Some(match base {
-            'ウ' => 'ヴ',
-            'カ' => 'ガ',
-            'キ' => 'ギ',
-            'ク' => 'グ',
-            'ケ' => 'ゲ',
-            'コ' => 'ゴ',
-            'サ' => 'ザ',
-            'シ' => 'ジ',
-            'ス' => 'ズ',
-            'セ' => 'ゼ',
-            'ソ' => 'ゾ',
-            'タ' => 'ダ',
-            'チ' => 'ヂ',
-            'ツ' => 'ヅ',
-            'テ' => 'デ',
-            'ト' => 'ド',
-            'ハ' => 'バ',
-            'ヒ' => 'ビ',
-            'フ' => 'ブ',
-            'ヘ' => 'ベ',
-            'ホ' => 'ボ',
-            _ => return None,
-        })
-    } else {
-        Some(match base {
-            'ハ' => 'パ',
-            'ヒ' => 'ピ',
-            'フ' => 'プ',
-            'ヘ' => 'ペ',
-            'ホ' => 'ポ',
-            _ => return None,
-        })
-    }
 }
 
 /// 提示される選択肢。本物は author が None。
@@ -398,6 +321,10 @@ mod tests {
         assert_eq!(normalize("ｶﾞ"), "ガ");
         assert_eq!(normalize("北 岳"), "北岳");
         assert_eq!(normalize(""), "");
+        // 互換文字（NFKC の互換分解）も Python 版どおり変換される。
+        // ㈱(U+3231) は "(株)"、㍿(U+337F) は "株式会社"（Python 実測）。
+        assert_eq!(normalize("㈱"), "(株)");
+        assert_eq!(normalize("㍿"), "株式会社");
     }
 
     #[test]

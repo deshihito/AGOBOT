@@ -12,6 +12,7 @@ reqwest = { version = "0.12", default-features = false, features = ["json", "rus
 songbird = { version = "0.4", features = ["serenity", "builtin-queue", "receive"] }
 # songbird の入力（YoutubeDl / HttpRequest）が要求する reqwest 0.11。本体の 0.12 と併存させる。
 reqwest011 = { package = "reqwest", version = "0.11", default-features = false, features = ["rustls-tls"] }
+indexmap = "2"
 serde_json = "1"
 async-trait = "0.1"
 # songbird の File 入力が使う symphonia の対応形式を有効化する（機能統合で songbird 側にも効く）。

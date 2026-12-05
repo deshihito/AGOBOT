@@ -41,10 +41,12 @@ const TURN_SECONDS: u64 = 30;
 /// Bot の思考時間（Python 版 BOT_SECONDS）。
 const BOT_SECONDS: u64 = 1;
 
-pub fn lobby_note(host_id: u64, members: &[LobbyMember]) -> String {
+pub fn lobby_note(host_id: u64, members: &[LobbyMember], eight_cut: bool, spade3: bool) -> String {
     let ids: Vec<u64> = members.iter().map(|m| m.user_id).collect();
     format!(
-        "<@{host_id}> さんが募集中です。\n{RECRUIT_SECONDS}秒で自動開始します（1人から開始でき、{MIN_PLAYERS}人未満のときは Bot が入ります）。\n参加者（{}名）: {}",
+        "<@{host_id}> さんが募集中です。\n{RECRUIT_SECONDS}秒で自動開始します（1人から開始でき、{MIN_PLAYERS}人未満のときは Bot が入ります）。\nルール: 8切り {} / スペ3返し {}\n参加者（{}名）: {}",
+        if eight_cut { "ON" } else { "OFF" },
+        if spade3 { "ON" } else { "OFF" },
         members.len(),
         mentions(&ids)
     )
@@ -133,11 +135,14 @@ fn panel_components(game: &DaifugoGame) -> Vec<CreateActionRow> {
 /// 大富豪の募集と対戦を進行します（元: Daifugo.start_recruit）
 #[poise::command(slash_command, rename = "daifugo")]
 pub async fn daifugo(ctx: Context<'_>) -> Result<(), Error> {
-    start_from_hub(ctx).await
+    // スラッシュコマンドは Python 版 start_recruit の既定ルールで始める。
+    start_from_hub(ctx, true, false).await
 }
 
-/// ハブからの開始（スラッシュコマンドと同じ進行）。
-pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
+/// ハブからの開始。ルール選択（8切り／スペ3返し）はハブの詳細画面で
+/// 選んだ値がそのまま募集・対局へ反映される（Python 版 start_game の
+/// 引数渡しどおり）。
+pub async fn start_from_hub(ctx: Context<'_>, eight_cut: bool, spade3: bool) -> Result<(), Error> {
     let channel_id = ctx.channel_id().get();
     let already_active = {
         let mut active = ctx.data().daifugo_active_channels.lock().unwrap();
@@ -152,7 +157,7 @@ pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
         .await?;
         return Ok(());
     }
-    let result = run_recruit(ctx).await;
+    let result = run_recruit(ctx, eight_cut, spade3).await;
     ctx.data()
         .daifugo_active_channels
         .lock()
@@ -161,7 +166,7 @@ pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     result
 }
 
-async fn run_recruit(ctx: Context<'_>) -> Result<(), Error> {
+async fn run_recruit(ctx: Context<'_>, eight_cut: bool, spade3: bool) -> Result<(), Error> {
     let http = ctx.serenity_context();
     let shard = ctx.serenity_context().shard.clone();
     let channel_id = ctx.channel_id();
@@ -171,7 +176,7 @@ async fn run_recruit(ctx: Context<'_>) -> Result<(), Error> {
         name: ctx.author().name.clone(),
     };
     let host_id = host.user_id;
-    let note = move |members: &[LobbyMember]| lobby_note(host_id, members);
+    let note = move |members: &[LobbyMember]| lobby_note(host_id, members, eight_cut, spade3);
     let no_hook = |_: u64| None;
     let (outcome, lobby_msg) = run_lobby(
         http,
@@ -189,6 +194,9 @@ async fn run_recruit(ctx: Context<'_>) -> Result<(), Error> {
         return Ok(());
     }
     let mut game = DaifugoGame::new(channel_id.get() as i64, guild_id, host_id as i64);
+    // ハブで選んだルールを対局へ反映する（Python 版 start_recruit の代入どおり）。
+    game.rule_eight_cut = eight_cut;
+    game.rule_spade3 = spade3;
     for m in &outcome.members {
         game.players.push(m.user_id as i64);
     }
@@ -514,9 +522,12 @@ mod tests {
             user_id: 1,
             name: "host".into(),
         }];
-        let note = lobby_note(1, &members);
+        let note = lobby_note(1, &members, true, false);
         assert!(note.contains("Bot が入ります"));
+        assert!(note.contains("ルール: 8切り ON / スペ3返し OFF"));
         assert!(note.contains("参加者（1名）: <@1>"));
+        let note = lobby_note(1, &members, false, true);
+        assert!(note.contains("ルール: 8切り OFF / スペ3返し ON"));
     }
 
     #[test]

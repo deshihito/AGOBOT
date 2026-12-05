@@ -876,23 +876,22 @@ async fn handle_hub_interaction(
                     super::jinrou::ForceEnd::Accepted {
                         surrender_winner_is_wolf,
                     } => {
-                        let (surrender, wolf_wins) = match surrender_winner_is_wolf {
-                            Some(wolf) => (true, wolf),
-                            None => (false, false),
-                        };
-                        let name = interaction
-                            .user
-                            .global_name
-                            .clone()
-                            .unwrap_or_else(|| interaction.user.name.clone());
-                        let text = if surrender {
-                            if wolf_wins {
-                                format!("🏳️ {name} が投了しました。人狼チームの勝利です！")
-                            } else {
-                                format!("🏳️ {name} が投了しました。村人チームの勝利です！")
+                        // 文面は Python 版 force_end どおり（メンション形式）。
+                        let user_id = interaction.user.id.get();
+                        let text = match surrender_winner_is_wolf {
+                            Some(wolf_wins) => {
+                                let winner_label = if wolf_wins {
+                                    "人狼陣営"
+                                } else {
+                                    "村人陣営"
+                                };
+                                format!(
+                                    "<@{user_id}> さんが投了しました。投了した方の陣営の敗北として記録し、{winner_label}の勝利とします。"
+                                )
                             }
-                        } else {
-                            "🛑 ゲームが強制終了されました".to_string()
+                            None => {
+                                format!("<@{user_id}> さんがゲームを強制終了しました。")
+                            }
                         };
                         let _ = interaction.channel_id.say(http, text).await;
                         interaction
@@ -1064,7 +1063,10 @@ async fn dispatch_start(
         "bingo" => super::bingo::start_from_hub(ctx).await,
         "codenames" => super::codenames::start_from_hub(ctx).await,
         "connect4" => super::connect4::start_from_hub(ctx, cpu, difficulty).await,
-        "daifugo" => super::daifugo::start_from_hub(ctx).await,
+        "daifugo" => {
+            super::daifugo::start_from_hub(ctx, options.daifugo_eight_cut, options.daifugo_spade3)
+                .await
+        }
         "doubt" => super::doubt::start_from_hub(ctx).await,
         "game2048" => super::game2048::start_from_hub(ctx).await,
         "gauge" => crate::features::general::gauge::start_from_hub(ctx).await,
@@ -1075,7 +1077,7 @@ async fn dispatch_start(
         "ito" => super::ito::start_from_hub(ctx).await,
         "janken" => super::janken::start_from_hub(ctx, options.wager).await,
         "justone" => super::justone::start_from_hub(ctx).await,
-        "koikoi" => super::koikoi::start_from_hub(ctx).await,
+        "koikoi" => super::koikoi::start_from_hub(ctx, cpu, difficulty).await,
         "liardice" => super::liardice::start_from_hub(ctx).await,
         "liequiz" => super::liequiz::start_from_hub(ctx).await,
         "loveletter" => super::loveletter::start_from_hub(ctx).await,
@@ -1092,7 +1094,7 @@ async fn dispatch_start(
         "trpg" => super::trpg::start_from_hub(ctx).await,
         "twochoice" => super::twochoice::start_from_hub(ctx).await,
         "uno" => super::uno::start_from_hub(ctx).await,
-        "wordwolf" => super::wordwolf::start_from_hub(ctx).await,
+        "wordwolf" => super::wordwolf::start_from_hub(ctx, &options.wordlist).await,
         _ => Ok(()),
     }
 }
