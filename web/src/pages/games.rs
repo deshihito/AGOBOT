@@ -382,37 +382,48 @@ pub async fn game_detail_page(
 
     // 独立シェル組（worldbox / lll / dreaming）はヘッダーも出さない（原本どおり）。
     if meta.chromeless {
-        // 原本はクライアント本体のみを返す（見出し等の前置きなし）。画面本体は
-        // 未移植のため、ここでは案内だけを素の section で出す。lll / dreaming は
-        // 原本クライアントが個別 CSS を import するため、その配信リンクを先行配線する。
+        // 原本はクライアント本体のみを返す（見出し等の前置きなし）。
+        // lll / dreaming は WASM クライアントのマウント要素を出す
+        // （原本クライアントが個別 CSS を import するため、その配信リンクも出す）。
+        // worldbox のクライアントは別バッチ担当のため案内のまま。
         let css_link = match game.slug {
             "lll" => "<link rel=\"stylesheet\" href=\"/assets/lll.css\" />",
             "dreaming" => "<link rel=\"stylesheet\" href=\"/assets/dreaming.css\" />",
             _ => "",
         };
-        let body = format!(
-            "{css_link}<section aria-label=\"{}\"><p>このゲーム画面はクライアント（WASM）化バッチで実装されます。</p>\
+        let body = if matches!(game.slug, "lll" | "dreaming") {
+            format!("{css_link}<div data-game-client=\"{}\"></div>", game.slug)
+        } else {
+            format!(
+                "{css_link}<section aria-label=\"{}\"><p>このゲーム画面はクライアント（WASM）化バッチで実装されます。</p>\
 <p><a href=\"/games\">ゲーム一覧へ戻る</a></p></section>",
-            esc(game.title)
-        );
+                esc(game.title)
+            )
+        };
         return render_page(&state, &path, &meta, user.as_ref(), &body);
     }
 
-    let stage_note = if game.slug == "balku" {
-        "BALKU のルーム作成・参加は /api/balku/rooms 系 API で提供されています。対戦画面はクライアント（WASM）化バッチで実装されます。"
-    } else if crate::weblib::online::get_online_game(game.slug).is_some() {
-        "オンライン対戦のルーム作成・参加は /api/online 系 API で提供されています。対戦画面はクライアント（WASM）化バッチで実装されます。"
-    } else {
-        "このゲームの画面はクライアント（WASM）化バッチで実装されます。"
-    };
     // 原本 [id]/page.tsx: 詳細ヘッダーの直後にクライアント本体が続く
-    // （タイトル・説明の繰り返しはない）。本体は WASM 化バッチの担当。
-    let body = format!(
-        "{}<section aria-label=\"{}\"><p>{}</p></section>",
-        detail_header(game),
-        esc(game.title),
-        stage_note
-    );
+    // （タイトル・説明の繰り返しはない）。balku とオンライン対戦は
+    // WASM クライアントのマウント要素を出す。
+    let body = if game.slug == "balku" {
+        format!(
+            "{}<div data-game-client=\"balku\"></div>",
+            detail_header(game)
+        )
+    } else if crate::weblib::online::get_online_game(game.slug).is_some() {
+        format!(
+            "{}<div data-online-game=\"{}\"></div>",
+            detail_header(game),
+            game.slug
+        )
+    } else {
+        format!(
+            "{}<section aria-label=\"{}\"><p>このゲームの画面はクライアント（WASM）化バッチで実装されます。</p></section>",
+            detail_header(game),
+            esc(game.title)
+        )
+    };
     render_page(&state, &path, &meta, user.as_ref(), &body)
 }
 

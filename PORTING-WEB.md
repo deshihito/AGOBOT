@@ -70,6 +70,13 @@
 - lll.css / dreaming.css: 原本ファイルをそのまま `web/src/pages/` に取り込み、`/assets/lll.css`・`/assets/dreaming.css` で配信。lll/dreaming 詳細ページへ link を先行配線済み（ゲーム本体は未移植）。
 - 未移植: 各ゲーム本体（worldbox/balku/online/lll/dreaming 等の Client / Scene3D）、残り13ページ側の対話処理。
 
+### ゲームクライアント WASM 化（バッチCE・2026-12-05）
+
+- balku: ✅ BalkuClient を WASM 実装（`web/client/src/balku.rs`＋素材/企画アート `balku_art.rs`、SE/BGM は `sound.rs`）。ルーム作成/参加・公開ルーム・SSE＋1秒ポーリング・チャット・全アクション（提出/購入/売却/入札/BALKU/強制BALKU/手番終了）・終局精算まで原本どおり。操作はタップ経路を正とする（原本にも存在）。残件: ドラッグ＆ドロップ自体とフライ/パーティクル/シェイク等の移動演出（タップ代替操作を実装済み: 売却はポケットタップで売却モード→手札タップ、強制BALKU はチップタップで武装→相手の束タップ、添付素材の取り外しはタップ）。
+- online: ✅ OnlineShell＋useOnlineRoom を WASM 実装（`online_shell.rs` / `online_room.rs`）。REST 作成/参加、SSE 主経路＋失敗時1秒ポーリング、sessionStorage 復元、公開ルーム4秒ポーリング、招待リンク参加、チャット、CPU 追加、409 時 notice＋再取得、pagehide leave まで原本どおり。全26ゲームの盤面（`online_games/`）をプレイ可能に実装（daifugo / werewolf / wordwolf は作成オプション付き）。残件: 各ゲームの Scene3D（three.js）— 原本も WebGL 失敗時は 2D へ倒れる構造で、本移植は 2D 盤面を正とする（liarsdice は原本に 2D フォールバックが無いため DOM 表現で代替）。useRoomJuice（ヒットストップ等の演出フック）は未移植。
+- lll: ✅ LLL クライアントを WASM 実装（`lll.rs`＋SE/BGM `lll_sound.rs`）。セッション/ログインボーナス、ハブ、出撃（ラダー/深淵/PvP・デッキ選択・カスタムデッキ編集）、バトル主ループ（通常/技/バースト/防御/戦術カード/AUTO）、編成・遺物工房、スカウト（画像鑑定の特徴量算出 processImage 含む）、図鑑・ミッション・実績まで原本どおり。残件: 3D 表示（BattleScene3D / Card3DViewer。トグル UI は残置し常時 2D）、バトル逐次再生（playback・カットイン・VFX・浮動数字・ランジ/シェイク。最終状態を即時表示）、ドラッグ操作とダメージ予測・属性反応プレビュー（タップ選択が正）、編成ドラッグ＆ドロップ（タップ割当が正）、初回ガイド戦の推奨ハイライト、一部アイコンの文字・記号代替。
+- dreaming: ✅ DreamingClient を WASM 実装（`dreaming.rs`＋状態機械/生成モデル `dreaming_model.rs`、dreaming.ts / dreaming-model.ts を忠実移植し JS 32bit 演算は wrapping で再現）。全面キャンバス2D描画、キーボード/ジョイスティック移動、残響の影と視線光錐、アンカー定着、パルス、drift、温度連動、心音・環境音 SFX、localStorage レコード保存まで実装。残件: 高度な視覚効果（頂点ワープ場・流体リボン・液状クロスモーフ・残像フィードバック・モチーフ線画の一部簡略化）。
+
 ## 着手順（Webトラック）
 1. Axum サーバー土台（静的配信＋ヘルスチェック）で Next を置き換える器を作る
 2. lib の純粋ロジックを共有クレートへ（ゲームロジック→ worldbox → online → lll の順）
@@ -86,4 +93,4 @@
   - commands の生成データ: 原本リポの生成物 web/data/action-guides.json の実物をそのまま同梱（web/src/pages/action-guides.json、total=256 / game_count=48）。サイト側の補完・上書き表（GENRE_DESCRIPTIONS 29件 / FUNCTION_OVERRIDES 175件）は原本 lib/command-guides.ts から機械変換して web/src/pages/guides_overrides.rs に生成。合成規則（ジャンル説明の補完、game ルートのタイトル接頭辞除去、上書き優先）も原本 buildCommandGuides どおり
   - folio の CSS・背景 SVG・画像 data URI は原本 page.tsx の定数を機械抽出して実物転記（web/src/pages/folio/ 配下）。tadanoen の泡42個は原本の決定的生成式を Rust で再現
 - クライアント WASM 化（バッチCA）: ✅ 基盤（web/client/ 独立クレート、プログレッシブ・エンハンスメント方式、build-client.sh）＋主要画面を実装：dashboard編集フォーム（原本 SettingsForm どおり、PUT 保存まで）、ビルド帯ポーリング、GamesGrid の検索/絞り込み、status 対話チャート、HomeIntro。lll.css / dreaming.css も配信開始
-  - 残りのクライアント部品（初期描画はサーバー描画で再現済み、対話部分が未移植）: BgCutClient（画像/GIF の背景透過・圧縮と Discord 投稿）、CoderClient（送信・回答表示）、AdsClient（対象サーバー取得・申請送信・取消）、AdminAdsClient（申請一覧取得・承認/却下/停止）、OpMenu（開閉・アカウント表示・自前 API キー管理）、OnePrompterClient（質問フロー全体）、ViewslopperClient（診断実行・結果表示）、viewslopper/history（localStorage 履歴）、ゲーム本体（worldbox/balku/online/lll/dreaming 等の Client/Scene3D）
+  - 残りのクライアント部品（初期描画はサーバー描画で再現済み、対話部分が未移植）: BgCutClient（画像/GIF の背景透過・圧縮と Discord 投稿）、CoderClient（送信・回答表示）、AdsClient（対象サーバー取得・申請送信・取消）、AdminAdsClient（申請一覧取得・承認/却下/停止）、OpMenu（開閉・アカウント表示・自前 API キー管理）、OnePrompterClient（質問フロー全体）、ViewslopperClient（診断実行・結果表示）、viewslopper/history（localStorage 履歴）、ゲーム本体（worldbox の Client/Scene3D。balku/online/lll/dreaming はバッチCEで実装済み・上記参照）
