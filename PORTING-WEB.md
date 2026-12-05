@@ -68,7 +68,13 @@
 - 実装済みモジュール（原本 'use client' と 1:1）: banner（BuildStatusBanner: 15秒ポーリング＋poll-guard）、home_intro（HomeIntro: 段階遷移・既見スキップ）、games_grid（GamesGrid: 絞り込み・検索・ランダム・ワードル連勝バッジ・/.proxy 接頭辞）、status_charts（StatusCharts: 系列/時間帯/稼働率のクリック選択とポップアップ）、settings_form（SettingsForm: 初期値変換・payload 構築・PUT 保存）。純粋ロジックはホストで単体テスト（18件）。
 - サーバー側の追随: ビルド帯は原本どおりクライアント専用化（サーバー描画を撤去）、ホームに HomeIntro 初期描画、games 一覧にツールバー＋カード data-* 属性、status チャートを原本構造化（uptime はボタン列＋caption、データは JSON で受け渡し）、dashboard セクションページは原本 SettingsForm と同じ構造の本フォーム描画（生 spec JSON のアクセサ `section_spec_json` を追加）。
 - lll.css / dreaming.css: 原本ファイルをそのまま `web/src/pages/` に取り込み、`/assets/lll.css`・`/assets/dreaming.css` で配信。lll/dreaming 詳細ページへ link を先行配線済み（ゲーム本体は未移植）。
-- 未移植: 各ゲーム本体（worldbox/balku/online/lll/dreaming 等の Client / Scene3D）、残り13ページ側の対話処理。
+- 未移植: 各ゲーム本体（worldbox/balku/online/lll/dreaming 等の Client / Scene3D）。
+
+### ページ固有クライアント（バッチCC・2026-12-05）
+
+- 実装済みモジュール（原本 'use client' と 1:1、純粋ロジックはホストで単体テスト・クライアント計43件）: ads（AdsClient: 対象サーバー取得・申請 POST・審査中の PATCH 編集。検証は ads_core＝原本 ads-core.ts の validateAdText/normalizeInviteUrl と同一規則）、admin_ads（AdminAdsClient: 一覧取得・承認/却下/即時停止、スクリーニングバッジ表示）、coder（CoderClient: 送信・401 で /login・回答/エラー表示）、bgcut（BgCutClient: 後述）、op_menu（OpMenu: 開閉・アカウント表示・自前 API キー登録/削除。ユーザー情報はサーバーが #op-config の JSON アイランドで受け渡し）、one_prompter（OnePrompterClient: 質問フロー全体・深掘り・合成・AIで直す・コピー/保存。ルールベースは prompter_core＝原本 one-prompter.ts のカテゴリ判定・質問表・ANTI_SLOP_RULES・buildPrompt を全量転記）、viewslopper（ViewslopperClient: 診断実行・ResultView 表示・履歴保存）、vs_history（viewslopper/history: localStorage 一覧・展開・削除・全消し）、vs_result（ResultView と 16:9 カード描画＝原本 viewslopper-card.ts の drawScoreCard を Canvas へ移植）。
+- BgCutClient のブラウザ内処理: 純粋ロジック（bgcut_core: 寸法・上限・α後処理・単色背景検出・間引き計画・エンコードラダー・formatBytes）は原本 bgcut-core.ts と同一規則で全量移植。GIF 読み書きと PNG 書き出しは gif/png クレート＋メディアンカット量子化（gifenc/UPNG と同じ方式の再現。パレットの中身は実装依存）。静止画デコードは createImageBitmap＋Canvas。
+  - 差分（方式限界）: 背景除去の推論は ONNX Runtime Web を使うが、原本が npm バンドルで内包していた ort 本体とモデル（/ort/ort.web.min.mjs、/models/silueta.onnx・u2netp.onnx）は原本リポでも配備時にリポ外から置かれる実行時資産のため、移植版は同じパスから動的 import＋fetch で読み込む。資産が無い環境では原本と同じくモデル読み込みエラーで停止する（処理手順・文言は同一）。
 
 ## 着手順（Webトラック）
 1. Axum サーバー土台（静的配信＋ヘルスチェック）で Next を置き換える器を作る
@@ -86,4 +92,5 @@
   - commands の生成データ: 原本リポの生成物 web/data/action-guides.json の実物をそのまま同梱（web/src/pages/action-guides.json、total=256 / game_count=48）。サイト側の補完・上書き表（GENRE_DESCRIPTIONS 29件 / FUNCTION_OVERRIDES 175件）は原本 lib/command-guides.ts から機械変換して web/src/pages/guides_overrides.rs に生成。合成規則（ジャンル説明の補完、game ルートのタイトル接頭辞除去、上書き優先）も原本 buildCommandGuides どおり
   - folio の CSS・背景 SVG・画像 data URI は原本 page.tsx の定数を機械抽出して実物転記（web/src/pages/folio/ 配下）。tadanoen の泡42個は原本の決定的生成式を Rust で再現
 - クライアント WASM 化（バッチCA）: ✅ 基盤（web/client/ 独立クレート、プログレッシブ・エンハンスメント方式、build-client.sh）＋主要画面を実装：dashboard編集フォーム（原本 SettingsForm どおり、PUT 保存まで）、ビルド帯ポーリング、GamesGrid の検索/絞り込み、status 対話チャート、HomeIntro。lll.css / dreaming.css も配信開始
-  - 残りのクライアント部品（初期描画はサーバー描画で再現済み、対話部分が未移植）: BgCutClient（画像/GIF の背景透過・圧縮と Discord 投稿）、CoderClient（送信・回答表示）、AdsClient（対象サーバー取得・申請送信・取消）、AdminAdsClient（申請一覧取得・承認/却下/停止）、OpMenu（開閉・アカウント表示・自前 API キー管理）、OnePrompterClient（質問フロー全体）、ViewslopperClient（診断実行・結果表示）、viewslopper/history（localStorage 履歴）、ゲーム本体（worldbox/balku/online/lll/dreaming 等の Client/Scene3D）
+  - 残りのクライアント部品: ゲーム本体（worldbox/balku/online/lll/dreaming 等の Client/Scene3D）のみ（ページ固有クライアントはバッチCCで全件実装済み）
+- クライアント WASM 化（バッチCC）: ✅ ページ固有クライアント全件を実装：AdsClient、AdminAdsClient、CoderClient、BgCutClient、OpMenu、OnePrompterClient、ViewslopperClient、viewslopper/history（詳細は「ページ固有クライアント（バッチCC）」節）。サーバー側の追随は one-prompter への #op-config（OpMenu 用データ）と bgcut への #bgcut-config（トークン・用途・期限）の JSON アイランド追加、ads 審査/申請ページへの受け皿 id 付与のみ。残るはゲーム本体の WASM 化のみ

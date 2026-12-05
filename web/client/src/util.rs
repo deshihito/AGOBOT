@@ -106,6 +106,63 @@ pub fn script_json(el: &Element) -> Option<serde_json::Value> {
     serde_json::from_str(&text).ok()
 }
 
+/// fetch の共通手順（原本の各クライアントの fetch 呼び出し相当）。
+/// GET は `cache: "no-store"`、JSON ボディは文字列化して送る。
+/// 戻り値は (ok, status, json)。JSON として読めなければ Null を返す。
+pub async fn fetch_json(
+    method: &str,
+    url: &str,
+    body: Option<&serde_json::Value>,
+) -> Result<(bool, u16, serde_json::Value), ()> {
+    use wasm_bindgen::JsValue;
+    use wasm_bindgen_futures::JsFuture;
+    use web_sys::{Headers, RequestCache, RequestInit, Response};
+
+    let init = RequestInit::new();
+    init.set_method(method);
+    if method == "GET" {
+        init.set_cache(RequestCache::NoStore);
+    }
+    if let Some(body) = body {
+        let headers = Headers::new().map_err(|_| ())?;
+        headers
+            .set("Content-Type", "application/json")
+            .map_err(|_| ())?;
+        init.set_headers(&headers);
+        init.set_body(&JsValue::from_str(&body.to_string()));
+    }
+    let promise = window().fetch_with_str_and_init(url, &init);
+    let resp: Response = JsFuture::from(promise)
+        .await
+        .map_err(|_| ())?
+        .dyn_into()
+        .map_err(|_| ())?;
+    let ok = resp.ok();
+    let status = resp.status();
+    let text = match resp.text() {
+        Ok(p) => JsFuture::from(p)
+            .await
+            .ok()
+            .and_then(|v| v.as_string())
+            .unwrap_or_default(),
+        Err(_) => String::new(),
+    };
+    let json = serde_json::from_str(&text).unwrap_or(serde_json::Value::Null);
+    Ok((ok, status, json))
+}
+
+/// `data-act` が一致する祖先要素を探す（動的描画のイベント委譲用）。
+pub fn closest_act(target: &Element, act: &str) -> Option<Element> {
+    let mut cur: Option<Element> = Some(target.clone());
+    while let Some(el) = cur {
+        if el.get_attribute("data-act").as_deref() == Some(act) {
+            return Some(el);
+        }
+        cur = el.parent_element();
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

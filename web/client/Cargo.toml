@@ -20,37 +20,60 @@ wasm-bindgen = "=0.2.100"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
 serde_json = { version = "1", features = ["preserve_order"] }
+gif = "0.13"
+png = "0.17"
 
 [dependencies.web-sys]
 version = "0.3"
 features = [
+    "Blob",
+    "BlobPropertyBag",
+    "CanvasRenderingContext2d",
+    "Clipboard",
     "CssStyleDeclaration",
+    "DataTransfer",
     "Document",
     "DomRect",
     "DomTokenList",
+    "DragEvent",
     "Element",
     "Event",
     "EventTarget",
+    "File",
+    "FileList",
+    "FormData",
     "Headers",
     "HtmlAnchorElement",
     "HtmlButtonElement",
+    "HtmlCanvasElement",
     "HtmlElement",
     "HtmlFormElement",
+    "HtmlImageElement",
     "HtmlInputElement",
     "HtmlOptionElement",
     "HtmlOptionsCollection",
+    "HtmlProgressElement",
     "HtmlSelectElement",
     "HtmlTextAreaElement",
+    "ImageBitmap",
+    "ImageData",
+    "KeyboardEvent",
     "Location",
     "MediaQueryList",
     "MouseEvent",
+    "Navigator",
     "Node",
     "NodeList",
+    "Performance",
+    "ReadableStream",
+    "ReadableStreamDefaultReader",
     "RequestCache",
     "RequestInit",
     "Response",
     "Storage",
     "Text",
+    "TextMetrics",
+    "Url",
     "Window",
 ]
 

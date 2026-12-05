@@ -142,7 +142,7 @@ fn admin_ads_response(
     // AdminAdsClient の初期描画（データ取得前）。
     let body = format!(
         "<section class=\"dashboard-page\">{}\
-<p class=\"muted\">読み込み中…</p></section>",
+<p class=\"muted\" id=\"admin-ads-root\">読み込み中…</p></section>",
         header_with_user("広告申請の審査", &session.username)
     );
     render_page(
@@ -223,7 +223,7 @@ pub async fn dashboard_ads_page(
 <div class=\"page-heading compact-heading\"><h2>連携広告枠への掲載申請</h2>\
 <p class=\"muted\">あなたが管理していてAGOBOTが導入されているサーバーは、boardNotify RTAの記録表示に出る連携広告枠へ掲載を申請できます。 \
 審査を通ると、他のサーバーの記録表示に順番で表示されます。掲載期限はないため、停止されるかAGOBOTがサーバーから退出するまで表示され続けます。</p></div>\
-<p class=\"muted\">読み込み中…</p></section>",
+<p class=\"muted\" id=\"ads-root\">読み込み中…</p></section>",
         header_with_user("サーバー広告の申請", &context.user.username)
     );
     render_page(

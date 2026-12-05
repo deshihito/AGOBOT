@@ -16,6 +16,9 @@ use super::{
     breadcrumbs_labels, current_user, esc, header_user, redirect_to, render_page, PageMeta,
     SITE_TITLE,
 };
+use crate::auth::session::{
+    read_cookie, read_session_info, AuthProvider, SessionInfo, SESSION_COOKIE,
+};
 use crate::db::bot_api::unix_ms_now;
 use crate::weblib::bgcut::get_bgcut_session;
 use crate::weblib::bgcut_core::BgCutPurpose;
@@ -57,9 +60,40 @@ const OP_LOGO_MARK: &str = "<svg width=\"28\" height=\"28\" viewBox=\"0 0 64 64\
 <path d=\"M21 23 L31 32 L21 41\" stroke=\"#ffffff\" stroke-width=\"5.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\
 <rect x=\"35\" y=\"38.5\" width=\"11\" height=\"5\" rx=\"2.5\" fill=\"#ffffff\" /></svg>";
 
+fn op_page_session(state: &AppState, headers: &HeaderMap) -> Option<SessionInfo> {
+    let cookie_header = headers.get("cookie").and_then(|v| v.to_str().ok());
+    read_session_info(
+        read_cookie(cookie_header, SESSION_COOKIE).as_deref(),
+        state.config.session_secret(),
+        unix_ms_now(),
+    )
+}
+
+/// OpMenu が必要とするデータ（原本 layout.tsx がセッションから作る）。
+/// クライアント（WASM）へ JSON アイランドで渡す。
+fn op_menu_config(state: &AppState, headers: &HeaderMap) -> String {
+    let user = op_page_session(state, headers).map(|session| {
+        let avatar_url = match session.provider {
+            AuthProvider::Google => session.avatar.clone(),
+            AuthProvider::Discord => Some(crate::weblib::dashboard_core::user_avatar_url(
+                &session.id,
+                session.avatar.as_deref(),
+            )),
+        };
+        serde_json::json!({ "name": session.username, "avatarUrl": avatar_url })
+    });
+    serde_json::json!({
+        "user": user,
+        "googleEnabled": state.config.is_google_configured(),
+        "userKeyEnabled": crate::weblib::one_prompter::is_user_key_enabled(&state.config),
+    })
+    .to_string()
+    .replace('<', "\\u003c")
+}
+
 /// GET /one-prompter （原本: app/one-prompter/layout.tsx + page.tsx +
 /// OnePrompterClient の入力フェーズ初期描画、OpMenu は閉状態）
-pub async fn one_prompter_page(State(state): State<Arc<AppState>>) -> Response {
+pub async fn one_prompter_page(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Response {
     let client = "<div class=\"op-panel\">\
 <label class=\"op-label\" for=\"op-input\">やりたいこと</label>\
 <p class=\"op-count\">漠然としていて大丈夫です。思いついたままの言葉で書いてください。あとは二択の質問で細かく詰めていきます。</p>\
@@ -84,9 +118,11 @@ pub async fn one_prompter_page(State(state): State<Arc<AppState>>) -> Response {
 <header class=\"op-header\"><p class=\"op-brand\">{OP_LOGO_MARK}One Prompter</p>\
 <div class=\"op-header-right\"><div class=\"op-menu\">\
 <button type=\"button\" class=\"op-menu-button\" aria-label=\"メニュー\" aria-haspopup=\"true\" aria-expanded=\"false\">☰</button>\
+<script type=\"application/json\" id=\"op-config\">{}</script>\
 </div></div></header>\
 <div class=\"op-page\"><div class=\"page-heading\"><h1 class=\"op-lead\">雑な意見を、神プロンプトに。</h1></div>{client}</div>\
-<footer class=\"op-footer\" aria-hidden=\"true\"></footer></div>"
+<footer class=\"op-footer\" aria-hidden=\"true\"></footer></div>",
+        op_menu_config(&state, &headers)
     );
     let meta = PageMeta {
         title: Some("One Prompter".to_string()),
@@ -246,8 +282,16 @@ pub async fn bgcut_page(
 <div class=\"bgcut-drop\" role=\"button\" tabindex=\"0\">\
 <p>タップして画像／GIFを選ぶ（ドラッグ＆ドロップも可）</p>\
 <p class=\"muted\">上限 25MB / 6000万画素 ・ アニメ GIF 対応</p></div>\
-<input type=\"file\" accept=\"image/*\" hidden /></div>",
-                jst_hh_mm(payload.expires_at)
+<input type=\"file\" accept=\"image/*\" hidden />\
+<script type=\"application/json\" id=\"bgcut-config\">{}</script></div>",
+                jst_hh_mm(payload.expires_at),
+                serde_json::json!({
+                    "token": token,
+                    "purpose": payload.purpose.as_str(),
+                    "expiresAt": payload.expires_at,
+                })
+                .to_string()
+                .replace('<', "\\u003c")
             );
             let body = format!(
                 "<div>{}\
