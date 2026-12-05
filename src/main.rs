@@ -331,6 +331,10 @@ async fn event_handler(
                     } else if component.data.custom_id.starts_with("panel:help:") {
                         // /help パネルのボタン/セレクト（バッチ BI）。
                         agobot::features::help::handle_component(ctx, data, component).await;
+                    } else if component.data.custom_id.starts_with("saito:") {
+                        // ランダム通話の参加メンバー表示ボタン（バッチ BV）。
+                        let _ = agobot::features::vc::saito::handle_component(ctx, data, component)
+                            .await;
                     } else {
                         support::handle_component(ctx, data, component).await;
                     }

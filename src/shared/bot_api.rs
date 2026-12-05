@@ -260,6 +260,29 @@ impl BotApiFilter {
     }
 }
 
+/// 並び替え1件（Python 版 _Query.order / payload の "order" 要素）。
+#[derive(Debug, Clone, PartialEq)]
+pub struct BotApiOrder {
+    pub column: String,
+    pub desc: bool,
+}
+
+impl BotApiOrder {
+    pub fn new(column: &str, desc: bool) -> Self {
+        BotApiOrder {
+            column: column.to_string(),
+            desc,
+        }
+    }
+
+    fn to_json(&self) -> Json {
+        Json::Obj(vec![
+            ("column".to_string(), Json::Str(self.column.clone())),
+            ("desc".to_string(), Json::Bool(self.desc)),
+        ])
+    }
+}
+
 /// /v1/query のリクエストボディ。None の項目はキー自体を出さない
 /// （Web クレートの QueryBody と同形式）。
 #[derive(Debug, Clone, PartialEq)]
@@ -268,6 +291,7 @@ pub struct QueryBody {
     pub action: QueryAction,
     pub columns: Option<String>,
     pub filters: Vec<BotApiFilter>,
+    pub order: Vec<BotApiOrder>,
     pub values: Option<Json>,
     pub on_conflict: Option<String>,
     pub limit: Option<u64>,
@@ -281,6 +305,7 @@ impl QueryBody {
             action,
             columns: None,
             filters: Vec::new(),
+            order: Vec::new(),
             values: None,
             on_conflict: None,
             limit: None,
@@ -303,6 +328,12 @@ impl QueryBody {
             pairs.push((
                 "filters".to_string(),
                 Json::Arr(self.filters.iter().map(|f| f.to_json()).collect()),
+            ));
+        }
+        if !self.order.is_empty() {
+            pairs.push((
+                "order".to_string(),
+                Json::Arr(self.order.iter().map(|o| o.to_json()).collect()),
             ));
         }
         if let Some(values) = &self.values {

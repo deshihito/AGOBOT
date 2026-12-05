@@ -16,10 +16,8 @@
 //!   を serenity レベルで直接実行し、成否は原本どおり開始後に検証する。
 //!   まとめ通知は原本の形式（成功行「自動開始: …」／失敗行
 //!   「開始できませんでした: …（理由）」）で1件に中継する。
-//! - ミュージックパネル本体の投稿は music 側に serenity レベルの
-//!   公開関数が無い（open_panel は poise Context 必須で、そのコレクタが
-//!   ボタンを駆動する）ため自動開始では出せない。案内メッセージを出し、
-//!   まとめ通知では失敗として理由を明示する。
+//! - ミュージックパネルは music 側の serenity レベルの投稿関数
+//!   （post_panel_serenity、駆動ループ付き）で本体をそのまま出す。
 
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
@@ -224,7 +222,7 @@ async fn on_fresh_session_inner(
                     )
                     .await
                 }
-                "music_panel" => start_music_panel(ctx, text_channel_id).await,
+                "music_panel" => start_music_panel(ctx, data, guild_id, text_channel_id).await,
                 "global" => {
                     let Some(room) = &settings.global_room else {
                         continue;
@@ -304,23 +302,34 @@ async fn on_fresh_session_inner(
 
 /// ミュージックパネルの自動開始（元: _start_music_panel）。
 ///
-/// 本来は music のパネル本体をそのまま投稿するが、Rust 版 music の
-/// パネル投稿は poise Context 前提の open_panel / panel_impl のみで、
-/// serenity レベルで呼べる公開関数が無い（パネルのボタンもその
-/// コレクタが駆動するため、見た目だけ複製しても操作できない）。
-/// そのため案内メッセージを出し、結果は失敗として理由を返す。
-async fn start_music_panel(ctx: &serenity::Context, text_channel_id: u64) -> StartOutcome {
-    if text_channel_id != 0 {
-        let _ = ChannelId::new(text_channel_id)
-            .send_message(
-                ctx,
-                serenity::CreateMessage::new().content(
-                    "🎵 ミュージックパネルは `/music` の「操作パネル」か `/vc` パネルから開いてください。",
-                ),
-            )
-            .await;
+/// music のパネル本体を serenity レベルで投稿し（駆動ループ付き）、
+/// 原本どおり「パネル参照（panel_message）が立ったか」で成否を検証する。
+async fn start_music_panel(
+    ctx: &serenity::Context,
+    data: &Data,
+    guild_id: u64,
+    text_channel_id: u64,
+) -> StartOutcome {
+    if text_channel_id == 0 {
+        return StartOutcome::failed("開始できませんでした");
     }
-    StartOutcome::failed("パネル本体の自動投稿は未対応")
+    match super::music::post_panel_serenity(ctx, data, guild_id, text_channel_id).await {
+        Ok(_) => {
+            let posted = data
+                .vc
+                .music_guild(guild_id)
+                .lock()
+                .unwrap()
+                .panel_ref
+                .is_some();
+            if posted {
+                StartOutcome::ok()
+            } else {
+                StartOutcome::failed("開始できませんでした")
+            }
+        }
+        Err(error) => StartOutcome::failed(format!("{error}")),
+    }
 }
 
 /// 読み上げの自動開始（元: _start_tts）。
