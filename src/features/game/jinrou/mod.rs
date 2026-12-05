@@ -80,6 +80,8 @@ pub struct JinrouSession {
     pub chairman_skip: AtomicBool,
     /// ハブの「ゲームを終了」からの終了要求（要求したユーザー ID）。
     /// 実際の終了処理（投了の記録・最終開示）は対局ループ側が行う。
+    /// force_end は Python 版どおり is_running も即座に倒すため、
+    /// 各フェーズの stop() 判定で速やかに気付く。
     pub end_request: Mutex<Option<u64>>,
     /// 振り返り表の記録。
     pub review: Mutex<ReviewLog>,
@@ -393,6 +395,17 @@ pub fn force_end(data: &Data, channel_id: u64, user_id: u64, has_admin_perms: bo
         None => ForceEnd::NotRunning,
         Some(result @ ForceEnd::Accepted { .. }) => {
             *session.end_request.lock().unwrap() = Some(user_id);
+            // Python 版 force_end どおり、その場で終了状態にして各フェーズの
+            // 待ちを起こす（投了の記録・最終開示は対局ループ側が行う）。
+            session.with_game(|game| {
+                game.is_running = false;
+                game.in_night_phase = false;
+                game.in_discussion = false;
+                game.silenced_players.clear();
+            });
+            session
+                .chairman_skip
+                .store(true, std::sync::atomic::Ordering::SeqCst);
             result
         }
         Some(result) => result,

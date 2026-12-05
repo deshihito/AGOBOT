@@ -142,6 +142,10 @@ pub struct Data {
     pub giveaway: Arc<Mutex<crate::features::game::giveaway::GiveawayFeature>>,
     /// ビンゴ進行中セッション（チャンネル単位、バッチ BE）。
     pub bingo_sessions: Mutex<HashMap<u64, Arc<Mutex<crate::logic::game::bingo::BingoSession>>>>,
+    /// ワードウルフ進行中セッション（チャンネル単位、元: CustomWordWolf.sessions）。
+    /// 経過報告タイマーと共有するため Arc。
+    pub wordwolf_sessions:
+        Arc<Mutex<HashMap<u64, Arc<Mutex<crate::features::game::wordwolf::WordWolfRuntime>>>>>,
     /// NG ワード進行中セッション（チャンネル単位、バッチ BE）。
     pub ngword_games: Mutex<HashMap<u64, Arc<Mutex<crate::features::game::ngword::NgSession>>>>,
     /// ZetaModoki の状態（元: ZetaModoki Cog、バッチ BE）。
@@ -179,6 +183,7 @@ pub struct Data {
 /// 共有状態の束。タイマータスクが所有できるよう Arc クローンで構成する。
 #[derive(Clone)]
 pub struct RestoreCtx {
+    pub guild_settings: Arc<support::GuildSettingsStore>,
     pub game_restore: Arc<Mutex<JsonStore>>,
     pub party_ranking: Arc<Mutex<PartyRanking>>,
     pub elo: Arc<Mutex<EloStore>>,
@@ -295,6 +300,7 @@ impl Data {
                 crate::features::game::giveaway::GiveawayFeature::load_default(),
             )),
             bingo_sessions: Mutex::new(HashMap::new()),
+            wordwolf_sessions: Arc::new(Mutex::new(HashMap::new())),
             ngword_games: Mutex::new(HashMap::new()),
             zeta: Mutex::new(crate::features::game::zeta::ZetaFeature::load_default()),
             trpg: Mutex::new(crate::features::game::trpg::TrpgFeature::load_default()),
@@ -330,6 +336,7 @@ impl Data {
     /// 復旧セッション用の共有状態の束を取り出す。
     pub fn restore_ctx(&self) -> RestoreCtx {
         RestoreCtx {
+            guild_settings: self.guild_settings.clone(),
             game_restore: self.game_restore.clone(),
             party_ranking: self.party_ranking.clone(),
             elo: self.elo.clone(),

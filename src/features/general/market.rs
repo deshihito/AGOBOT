@@ -16,7 +16,6 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
-use poise::CreateReply;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 use serenity::{
@@ -25,9 +24,7 @@ use serenity::{
     CreateModal, InputTextStyle, Message,
 };
 
-use super::econ::{
-    disable_components, epoch_from_iso, iso_from_epoch, now_secs, wait_owner_action,
-};
+use super::econ::{epoch_from_iso, iso_from_epoch, now_secs, wait_owner_action};
 use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::prompt_modal;
 use crate::features::game::prison_block;
@@ -627,7 +624,7 @@ pub async fn run_trade_modal(
 pub async fn drive_market_panel(
     ctx: &Context<'_>,
     data: &Data,
-    mut message: Message,
+    message: Message,
     owner: u64,
 ) -> Result<(), Error> {
     let http = ctx.serenity_context();
@@ -636,33 +633,43 @@ pub async fn drive_market_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            let (embed, attachment) = market_message_parts(data, owner);
+            let files: Vec<CreateAttachment> = attachment.into_iter().collect();
+            let _ = crate::shared::cv2::edit_message_with_files(
+                &http.http,
+                message.channel_id,
+                message.id,
+                &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &market_components()),
+                files,
+            )
+            .await;
             return Ok(());
         };
         match interaction.data.custom_id.as_str() {
             "market:refresh" => {
                 let (embed, attachment) = market_message_parts(data, owner);
-                let mut response = CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(market_components());
-                if let Some(attachment) = attachment {
-                    response = response.add_file(attachment);
-                }
-                interaction
-                    .create_response(http, CreateInteractionResponse::UpdateMessage(response))
-                    .await?;
+                let files: Vec<CreateAttachment> = attachment.into_iter().collect();
+                crate::shared::cv2::respond_update_with_files(
+                    &http.http,
+                    &interaction,
+                    &crate::shared::cv2::panel_edit_data(&embed, &market_components()),
+                    files,
+                )
+                .await?;
             }
             "market:buy" | "market:sell" => {
                 let buying = interaction.data.custom_id == "market:buy";
                 run_trade_modal(ctx, data, &interaction, buying).await?;
                 let (embed, attachment) = market_message_parts(data, owner);
-                let mut edit = serenity::EditMessage::new()
-                    .embed(embed)
-                    .remove_all_attachments();
-                if let Some(attachment) = attachment {
-                    edit = edit.new_attachment(attachment);
-                }
-                let _ = message.edit(http, edit).await;
+                let files: Vec<CreateAttachment> = attachment.into_iter().collect();
+                let _ = crate::shared::cv2::edit_message_with_files(
+                    &http.http,
+                    message.channel_id,
+                    message.id,
+                    &crate::shared::cv2::panel_edit_data(&embed, &market_components()),
+                    files,
+                )
+                .await;
             }
             _ => {}
         }
@@ -675,14 +682,14 @@ pub async fn market(ctx: Context<'_>) -> Result<(), Error> {
     let owner = ctx.author().id.get();
     let data = ctx.data();
     let (embed, attachment) = market_message_parts(data, owner);
-    let mut reply = CreateReply::default()
-        .embed(embed)
-        .components(market_components());
-    if let Some(attachment) = attachment {
-        reply = reply.attachment(attachment);
-    }
-    let reply = ctx.send(reply).await?;
-    let message = reply.message().await?.into_owned();
+    let files: Vec<CreateAttachment> = attachment.into_iter().collect();
+    let message = crate::shared::cv2::send_message_with_files(
+        &ctx.serenity_context().http,
+        ctx.channel_id(),
+        &crate::shared::cv2::panel_data(&embed, &market_components()),
+        files,
+    )
+    .await?;
     drive_market_panel(&ctx, data, message, owner).await
 }
 

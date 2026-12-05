@@ -183,6 +183,24 @@ pub async fn wait_owner_action(
     None
 }
 
+/// Components V2 パネルのタイムアウト時にボタンを無効化する
+/// （Python 版 LayoutView の timeout 時無効化に相当）。CV2 メッセージは
+/// V1 編集で剥がせないため、同じ体裁のまま無効化して送り直す。
+pub async fn disable_panel_v2(
+    http: &serenity::Context,
+    message: &Message,
+    embed: &serenity::CreateEmbed,
+    components: &[serenity::CreateActionRow],
+) {
+    let _ = crate::shared::cv2::edit_message(
+        &http.http,
+        message.channel_id,
+        message.id,
+        &crate::shared::cv2::panel_edit_data_disabled_buttons(embed, components),
+    )
+    .await;
+}
+
 /// パネルのタイムアウト時にコンポーネントを外す（Python 版 View の
 /// timeout 時の無効化に相当）。失敗しても無視する。
 /// Message::edit は &mut を要求するため、チャンネル経由の編集で代用する。

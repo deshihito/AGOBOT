@@ -44,9 +44,16 @@ fn question_type() -> String {
 
 /// このサーバーで代打ちが有効か（元: guild_settings.autoplay_enabled）。
 pub fn autoplay_enabled_for(data: &Data, guild_id: u64) -> bool {
-    let raw = data
-        .guild_settings
-        .get_raw_section(guild_id as i64, guild_settings::AUTOPLAY_SECTION);
+    autoplay_enabled_in(&data.guild_settings, guild_id)
+}
+
+/// 設定ストアから直接判定する版（復旧セッションなど Data を持たない
+/// 呼び出し側用）。
+pub fn autoplay_enabled_in(
+    store: &crate::features::support::GuildSettingsStore,
+    guild_id: u64,
+) -> bool {
+    let raw = store.get_raw_section(guild_id as i64, guild_settings::AUTOPLAY_SECTION);
     guild_settings::autoplay_enabled(&raw)
 }
 
@@ -234,7 +241,30 @@ pub async fn take_idle_turn(
     describe: &(dyn Fn(&str) -> String + Sync),
     fallback: Option<&str>,
 ) -> Option<(String, String)> {
-    if !autoplay_enabled_for(data, guild_id) {
+    take_idle_turn_enabled(
+        autoplay_enabled_for(data, guild_id),
+        player_name,
+        state,
+        legal_actions,
+        instructions,
+        describe,
+        fallback,
+    )
+    .await
+}
+
+/// 有効判定を呼び出し側で済ませた版（Data を持たない復旧セッション用）。
+#[allow(clippy::too_many_arguments)]
+pub async fn take_idle_turn_enabled(
+    enabled: bool,
+    player_name: &str,
+    state: &serde_json::Value,
+    legal_actions: &[String],
+    instructions: &str,
+    describe: &(dyn Fn(&str) -> String + Sync),
+    fallback: Option<&str>,
+) -> Option<(String, String)> {
+    if !enabled {
         return None;
     }
     let action = choose_action(state, legal_actions, instructions, fallback).await?;
@@ -443,9 +473,7 @@ pub async fn autoplay_night(
             PickOutcome::Disabled => return,
             PickOutcome::Chosen(target) => {
                 let applied = session.with_game(|game| {
-                    if let std::collections::hash_map::Entry::Vacant(entry) =
-                        game.night_actions.entry(pid)
-                    {
+                    if let indexmap::map::Entry::Vacant(entry) = game.night_actions.entry(pid) {
                         entry.insert(target);
                         true
                     } else {

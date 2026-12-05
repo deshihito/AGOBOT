@@ -8,10 +8,10 @@
 //! 時間切れが続くと終了する。勝利数は party_ranking へ記録する
 //! （2 人以上の勝負のときだけ）。
 //!
+//! 手番の時間切れは Python 版どおり代打ち（core/autoplay.take_idle_turn）
+//! に委ね、オフ・不発のときは「手番を飛ばす」扱いにする（同じ通知文）。
+//!
 //! TODO(未移植への依存):
-//! - 手番の時間切れでの代打ち（core/autoplay.take_idle_turn）は未配線の
-//!   ため、時間切れは「手番を飛ばす」扱いにする（Python 版で autoplay が
-//!   結果を返さなかったときと同じ扱い・同じ通知文）。
 //! - 再起動復旧（restore_after_restart）は未配線。ただしチェックポイント
 //!   の保存（_save_snapshot）と終了時の掃除は Python 版と同じ形式
 //!   （data/game_restore.json の "shinkei" セクション）で行うため、
@@ -467,13 +467,10 @@ async fn play_loop(
             }
             Ok(TurnEnd::Done) => break,
             Err(_) => {
-                // 時間切れ（代打ちは未配線のため手番を飛ばす）。
-                notice(
-                    ctx,
-                    last_notice,
-                    &format!("<@{uid}> さんは時間切れのため、手番を飛ばします。"),
-                )
-                .await?;
+                // 時間切れは代打ち（Python 版 idle_turn）。代打ちが
+                // オフ・不発なら手番を飛ばす。結果はどちらも "timeout"
+                // として連続時間切れに数える（Python 版 _play_loop どおり）。
+                idle_turn(ctx, game, guild_id, uid, names, board, last_notice).await?;
                 idle_streak += 1;
                 if idle_streak >= 2 * game.players.len().max(1) {
                     notice(
@@ -484,12 +481,105 @@ async fn play_loop(
                     .await?;
                     break;
                 }
-                game.next_turn();
-                refresh(http, board, game, "").await?;
             }
         }
     }
     Ok(())
+}
+
+/// 時間切れの代打ち（Python 版 idle_turn）。代打ちが有効なら
+/// めくるカードを選ばせて通知文とともにめくり、そろえば同じ手番で
+/// 続けてめくる。オフ・不発なら手番を飛ばして通知する。
+#[allow(clippy::too_many_arguments)]
+async fn idle_turn(
+    ctx: Context<'_>,
+    game: &mut ShinkeiGame,
+    guild_id: u64,
+    uid: u64,
+    names: &HashMap<u64, String>,
+    board: &mut Message,
+    last_notice: &mut Option<Message>,
+) -> Result<(), Error> {
+    let http = ctx.serenity_context();
+    let display = names.get(&uid).cloned().unwrap_or_else(|| uid.to_string());
+    loop {
+        if game.finished() || game.current() != Some(uid) {
+            return Ok(());
+        }
+        let legal: Vec<String> = game.hidden().iter().map(|i| (i + 1).to_string()).collect();
+        if legal.is_empty() {
+            game.next_turn();
+            refresh(http, board, game, "").await?;
+            return Ok(());
+        }
+        let mut face_up = serde_json::Map::new();
+        for i in &game.face_up {
+            face_up.insert(
+                (i + 1).to_string(),
+                serde_json::Value::String(game.cards[*i].to_string()),
+            );
+        }
+        let mut matched: Vec<usize> = game.matched.keys().map(|i| i + 1).collect();
+        matched.sort_unstable();
+        let state = serde_json::json!({
+            "game": "神経衰弱",
+            "cards": game.cards.len(),
+            "face_up": face_up,
+            "matched": matched,
+        });
+        let describe = |a: &str| format!("{a}番のカードをめく");
+        let picked = crate::features::game::jinrou::autoplay::take_idle_turn(
+            ctx.data(),
+            guild_id,
+            &display,
+            &state,
+            &legal,
+            "神経衰弱で、めくるカードの番号を 1 つ選んでください",
+            &describe,
+            None,
+        )
+        .await;
+        let Some((action, notice_text)) = picked else {
+            // 代打ちオフ・不発: 手番を飛ばす（Python 版どおり）。
+            notice(
+                ctx,
+                last_notice,
+                &format!("<@{uid}> さんは時間切れのため、手番を飛ばします。"),
+            )
+            .await?;
+            game.next_turn();
+            refresh(http, board, game, "").await?;
+            return Ok(());
+        };
+        let index = match action.parse::<usize>() {
+            Ok(n) if n >= 1 => n - 1,
+            _ => {
+                game.next_turn();
+                refresh(http, board, game, "").await?;
+                return Ok(());
+            }
+        };
+        notice(ctx, last_notice, &notice_text).await?;
+        match game.flip(uid, index) {
+            FlipResult::Miss => {
+                // 外れた 2 枚を少し見せてから裏に戻して次の人へ。
+                refresh(http, board, game, "").await?;
+                tokio::time::sleep(Duration::from_secs(REVEAL_SECONDS)).await;
+                game.next_turn();
+                refresh(http, board, game, "").await?;
+                return Ok(());
+            }
+            FlipResult::Invalid => {
+                game.next_turn();
+                refresh(http, board, game, "").await?;
+                return Ok(());
+            }
+            FlipResult::First | FlipResult::Match => {
+                refresh(http, board, game, "").await?;
+                // 1枚目・そろった場合は同じ手番で続けてめくる。
+            }
+        }
+    }
 }
 
 /// 1 人の手番（元: Shinkei.play_turn の対話側＋ on_flip）。
@@ -960,8 +1050,130 @@ pub async fn restored_miss_refresh(
     refresh(http, &mut session.panel, &session.game, "").await
 }
 
+/// 復旧セッションでの代打ち結果。
+enum RestoreIdle {
+    /// 代打ちオフ・不発（呼び出し側が手番を飛ばす）。
+    Skipped,
+    /// 代打ちで手を進めた（そろった・無効手で手番交代・終了）。
+    Played,
+    /// 代打ちで外した（2枚を見せたまま MissPending として返す）。
+    MissPending,
+}
+
+/// 復旧セッションの代打ち（Python 版 idle_turn のステップ版）。
+/// 通常対局の idle_turn と同じ作法で、d1 にめくるカードを選ばせる。
+async fn restore_idle_turn(
+    http: &serenity::Context,
+    data: &RestoreCtx,
+    session: &mut RestoredShinkei,
+    uid: u64,
+) -> Result<RestoreIdle, Error> {
+    let channel_id = session.panel.channel_id;
+    let display = session
+        .names
+        .get(&uid)
+        .cloned()
+        .unwrap_or_else(|| uid.to_string());
+    let enabled = crate::features::game::jinrou::autoplay::autoplay_enabled_in(
+        &data.guild_settings,
+        session.guild_id,
+    );
+    if !enabled {
+        return Ok(RestoreIdle::Skipped);
+    }
+    loop {
+        if session.game.finished() || session.game.current() != Some(uid) {
+            return Ok(RestoreIdle::Played);
+        }
+        let legal: Vec<String> = session
+            .game
+            .hidden()
+            .iter()
+            .map(|i| (i + 1).to_string())
+            .collect();
+        if legal.is_empty() {
+            session.game.next_turn();
+            return Ok(RestoreIdle::Played);
+        }
+        let mut face_up = serde_json::Map::new();
+        for i in &session.game.face_up {
+            face_up.insert(
+                (i + 1).to_string(),
+                serde_json::Value::String(session.game.cards[*i].to_string()),
+            );
+        }
+        let mut matched: Vec<usize> = session.game.matched.keys().map(|i| i + 1).collect();
+        matched.sort_unstable();
+        let state = serde_json::json!({
+            "game": "神経衰弱",
+            "cards": session.game.cards.len(),
+            "face_up": face_up,
+            "matched": matched,
+        });
+        let describe = |a: &str| format!("{a}番のカードをめく");
+        let picked = crate::features::game::jinrou::autoplay::take_idle_turn_enabled(
+            true,
+            &display,
+            &state,
+            &legal,
+            "神経衰弱で、めくるカードの番号を 1 つ選んでください",
+            &describe,
+            None,
+        )
+        .await;
+        let Some((action, notice_text)) = picked else {
+            return Ok(RestoreIdle::Skipped);
+        };
+        let index = match action.parse::<usize>() {
+            Ok(n) if n >= 1 => n - 1,
+            _ => {
+                session.game.next_turn();
+                return Ok(RestoreIdle::Played);
+            }
+        };
+        channel_id
+            .send_message(http, CreateMessage::new().content(&notice_text))
+            .await?;
+        match session.game.flip(uid, index) {
+            FlipResult::Miss => {
+                session.game.turn_done = true;
+                save_snapshot(
+                    data,
+                    &session.game,
+                    session.guild_id,
+                    channel_id.get(),
+                    session.host_id,
+                    &session.names,
+                    Some(session.panel.id.get()),
+                );
+                session.miss_pending = true;
+                refresh(http, &mut session.panel, &session.game, "").await?;
+                return Ok(RestoreIdle::MissPending);
+            }
+            FlipResult::Invalid => {
+                session.game.next_turn();
+                return Ok(RestoreIdle::Played);
+            }
+            FlipResult::First | FlipResult::Match => {
+                save_snapshot(
+                    data,
+                    &session.game,
+                    session.guild_id,
+                    channel_id.get(),
+                    session.host_id,
+                    &session.names,
+                    Some(session.panel.id.get()),
+                );
+                refresh(http, &mut session.panel, &session.game, "").await?;
+                // 1枚目・そろった場合は同じ手番で続けてめくる。
+            }
+        }
+    }
+}
+
 /// 復旧セッションの手番時間切れ（run_game の時間切れ処理のステップ版）。
-/// 手番を飛ばし、連続時間切れが全員の2周分に達したら終了する。
+/// 代打ちが有効なら d1 にめくらせ、オフ・不発なら手番を飛ばす。
+/// 連続時間切れが全員の2周分に達したら終了する。
 pub async fn restore_timeout_step(
     http: &serenity::Context,
     data: &RestoreCtx,
@@ -976,6 +1188,41 @@ pub async fn restore_timeout_step(
     }
     let channel_id = session.panel.channel_id;
     let uid = session.game.current().unwrap_or(0);
+    match restore_idle_turn(http, data, session, uid).await? {
+        RestoreIdle::MissPending => return Ok(RestoredStep::MissPending),
+        RestoreIdle::Played => {
+            // 代打ちで進めた場合も時間切れ1回として数える
+            // （Python 版 _play_loop の "timeout" 集計どおり）。
+            session.idle_streak += 1;
+            if session.game.finished() {
+                finish_restored(http, data, session).await?;
+                return Ok(RestoredStep::Finished);
+            }
+            if session.idle_streak >= 2 * session.game.players.len().max(1) {
+                channel_id
+                    .send_message(
+                        http,
+                        CreateMessage::new()
+                            .content("だれもめくらない状態が続いたので終了します。"),
+                    )
+                    .await?;
+                finish_restored(http, data, session).await?;
+                return Ok(RestoredStep::Finished);
+            }
+            save_snapshot(
+                data,
+                &session.game,
+                session.guild_id,
+                channel_id.get(),
+                session.host_id,
+                &session.names,
+                Some(session.panel.id.get()),
+            );
+            refresh(http, &mut session.panel, &session.game, "").await?;
+            return Ok(RestoredStep::Active);
+        }
+        RestoreIdle::Skipped => {}
+    }
     channel_id
         .send_message(
             http,

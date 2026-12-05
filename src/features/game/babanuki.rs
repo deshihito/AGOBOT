@@ -10,9 +10,10 @@
 //! - パネルは Components V2 の代替として Embed＋セレクトで送る。
 //! - 手札・背向きカードの画像（hand_file / backs_file）は未配線で、
 //!   手札は本人の ephemeral テキスト、位置はセレクトで代替する。
-//! - 時間切れの代打ちは Python 版が d1（autoplay）に委ねるが、
-//!   Rust 版はフォールバック相当のランダム引きで代替する。
+//! - 時間切れの代打ちは Python 版どおり d1（autoplay）に委ね、
+//!   オフ・不発のときはランダム引きに倒れる。
 
+use std::collections::HashMap;
 use std::time::Duration;
 
 use poise::futures_util::{Stream, StreamExt};
@@ -196,17 +197,25 @@ async fn run_recruit(ctx: Context<'_>) -> Result<(), Error> {
         return Ok(());
     }
     let mut players: Vec<u64> = outcome.members.iter().map(|m| m.user_id).collect();
+    // 代打ちの通知は表示名で出すため、参加者の表示名を控える。
+    let mut names: HashMap<u64, String> = outcome
+        .members
+        .iter()
+        .map(|m| (m.user_id, m.name.clone()))
+        .collect();
     if players.len() < MIN_PLAYERS {
         // Python 版どおり、1人なら Bot が入る。
         players.push(BOT_ID);
+        names.insert(BOT_ID, "Bot".to_string());
     }
-    run_game(ctx, guild_id, players, lobby_msg).await
+    run_game(ctx, guild_id, players, names, lobby_msg).await
 }
 
 async fn run_game(
     ctx: Context<'_>,
     guild_id: u64,
     players: Vec<u64>,
+    names: HashMap<u64, String>,
     lobby_msg: Message,
 ) -> Result<(), Error> {
     let http = ctx.serenity_context();
@@ -246,9 +255,9 @@ async fn run_game(
             match turn {
                 Ok(text) => note = text,
                 Err(_) => {
-                    // 時間切れは代打ち（Python 版は autoplay、失敗時は
-                    // ランダム）。Rust 版はランダムな位置を引く。
-                    note = timeout_draw(&mut game, &mut rng, current);
+                    // 時間切れは代打ち（Python 版 idle_turn: autoplay に
+                    // 委ね、オフ・不発ならランダムな位置を引く）。
+                    note = idle_turn(ctx, &mut game, &mut rng, current, &names).await;
                 }
             }
         }
@@ -270,8 +279,16 @@ fn bot_draw(game: &mut BabanukiGame, rng: &mut StdRng) -> String {
     random_draw(game, rng, current, "")
 }
 
-/// 時間切れの代打ち（Python 版 idle_turn のフォールバック文面）。
-fn timeout_draw(game: &mut BabanukiGame, rng: &mut StdRng, uid: u64) -> String {
+/// 時間切れの代打ち（Python 版 idle_turn）。d1（autoplay）が有効なら
+/// 引く位置を選ばせ、その通知文で引く。オフ・不発・不正な手なら
+/// ランダムな位置を引く（Python 版のフォールバック文面どおり）。
+async fn idle_turn(
+    ctx: Context<'_>,
+    game: &mut BabanukiGame,
+    rng: &mut StdRng,
+    uid: u64,
+    names: &HashMap<u64, String>,
+) -> String {
     let Some(target) = game.target_of(uid) else {
         return String::new();
     };
@@ -279,23 +296,51 @@ fn timeout_draw(game: &mut BabanukiGame, rng: &mut StdRng, uid: u64) -> String {
     if count == 0 {
         return String::new();
     }
-    let pos = rng.gen_range(0..count);
-    let (_card, pairs) = game.draw(uid, pos, rng);
-    let mut text = format!(
-        "{} さんは時間切れのため、ランダムに{}番目のカードを引きました。",
-        name_of(uid),
-        pos + 1
-    );
-    if !pairs.is_empty() {
-        text += &format!(" ペアがそろって{}組捨てました。", pairs.len());
+    let display = names.get(&uid).cloned().unwrap_or_else(|| name_of(uid));
+    let mut chosen: Option<usize> = None;
+    let mut prefix = String::new();
+    {
+        let hand: Vec<String> = game.hands.get(&uid).cloned().unwrap_or_default();
+        let state = serde_json::json!({
+            "game": "ババ抜き",
+            "my_hand": hand,
+            "target_cards": count,
+        });
+        let legal: Vec<String> = (1..=count).map(|i| i.to_string()).collect();
+        let describe = |a: &str| format!("{a}番目のカードを引きま");
+        if let Some((action, notice)) = crate::features::game::jinrou::autoplay::take_idle_turn(
+            ctx.data(),
+            game.guild_id,
+            &display,
+            &state,
+            &legal,
+            "ババ抜きで、相手の手札から引く位置の番号を 1 つ選んでください",
+            &describe,
+            None,
+        )
+        .await
+        {
+            if let Ok(pos) = action.parse::<usize>() {
+                if (1..=count).contains(&pos) {
+                    chosen = Some(pos - 1);
+                    prefix = format!("{notice}\n");
+                }
+            }
+        }
     }
-    if game.finished.contains(&uid) {
-        text += " 上がりです！";
-    }
-    if game.finished.contains(&target) {
-        text += &format!(" {} さんは上がりです！", name_of(target));
-    }
-    text
+    let pos = match chosen {
+        Some(pos) => pos,
+        None => {
+            let pos = rng.gen_range(0..count);
+            prefix = format!(
+                "{display}さんが時間切れのため、ランダムに{}番目のカードを引きました\n",
+                pos + 1
+            );
+            pos
+        }
+    };
+    let (card, pairs) = game.draw(uid, pos, rng);
+    draw_note(game, uid, target, &card, &pairs, &prefix, uid == BOT_ID)
 }
 
 /// ランダムな位置を引いて結果文を返す。

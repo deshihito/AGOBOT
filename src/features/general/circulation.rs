@@ -21,8 +21,7 @@ use serenity::{
 };
 
 use super::econ::{
-    circ_from_support, disable_components, followup_text_ephemeral, iso_from_epoch, now_secs,
-    wait_owner_action,
+    circ_from_support, followup_text_ephemeral, iso_from_epoch, now_secs, wait_owner_action,
 };
 use crate::features::game::prison_block;
 use crate::features::game::wallet::LocalWallet;
@@ -460,7 +459,7 @@ pub fn steal_components() -> Vec<CreateActionRow> {
 pub async fn drive_steal_panel(
     ctx: &Context<'_>,
     data: &Data,
-    mut message: Message,
+    message: Message,
     owner: u64,
     guild_id: Option<GuildId>,
 ) -> Result<(), Error> {
@@ -470,7 +469,16 @@ pub async fn drive_steal_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            let _ = crate::shared::cv2::edit_message(
+                &http.http,
+                message.channel_id,
+                message.id,
+                &crate::shared::cv2::panel_edit_data_disabled_buttons(
+                    &steal_embed(data, owner),
+                    &steal_components(),
+                ),
+            )
+            .await;
             return Ok(());
         };
         match interaction.data.custom_id.as_str() {
@@ -492,16 +500,15 @@ pub async fn drive_steal_panel(
                     .await?;
             }
             "steal:refresh" => {
-                interaction
-                    .create_response(
-                        http,
-                        CreateInteractionResponse::UpdateMessage(
-                            CreateInteractionResponseMessage::new()
-                                .embed(steal_embed(data, owner))
-                                .components(steal_components()),
-                        ),
-                    )
-                    .await?;
+                crate::shared::cv2::respond_update(
+                    &http.http,
+                    &interaction,
+                    &crate::shared::cv2::panel_edit_data(
+                        &steal_embed(data, owner),
+                        &steal_components(),
+                    ),
+                )
+                .await?;
             }
             "steal:target" => {
                 let target_id = match &interaction.data.kind {
@@ -522,12 +529,16 @@ pub async fn drive_steal_panel(
                 let (target_is_bot, in_guild) = resolve_target(http, guild_id, target_id).await;
                 let text = execute_steal(data, owner, target_id.get(), target_is_bot, in_guild);
                 followup_text_ephemeral(http, &interaction, &text).await?;
-                let _ = message
-                    .edit(
-                        http,
-                        serenity::EditMessage::new().embed(steal_embed(data, owner)),
-                    )
-                    .await;
+                let _ = crate::shared::cv2::edit_message(
+                    &http.http,
+                    message.channel_id,
+                    message.id,
+                    &crate::shared::cv2::panel_edit_data(
+                        &steal_embed(data, owner),
+                        &steal_components(),
+                    ),
+                )
+                .await;
             }
             _ => {}
         }

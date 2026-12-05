@@ -143,17 +143,14 @@ pub async fn open_screen(
     let mut state = ScreenState::new(interaction.user.id.get(), guild_id, kind);
     configure(&mut state);
     let (embed, components) = render(ctx, data, &state);
-    interaction
-        .create_response(
-            ctx,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(components)
-                    .ephemeral(true),
-            ),
-        )
-        .await?;
+    // 設定画面は Python 版どおり Components V2（panel_v2）で出す。
+    crate::shared::cv2::respond_message(
+        &ctx.http,
+        interaction,
+        &crate::shared::cv2::panel_data(&embed, &components),
+        true,
+    )
+    .await?;
     if let Ok(message) = interaction.get_response(ctx).await {
         data.support_ops
             .ui
@@ -172,16 +169,12 @@ pub async fn rerender(
     state: &ScreenState,
 ) -> Result<(), Error> {
     let (embed, components) = render(ctx, data, state);
-    interaction
-        .create_response(
-            ctx,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(components),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update(
+        &ctx.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&embed, &components),
+    )
+    .await?;
     Ok(())
 }
 
@@ -194,15 +187,13 @@ pub async fn rerender_after_modal(
     state: ScreenState,
 ) -> Result<(), Error> {
     let (embed, components) = render(ctx, data, &state);
-    let message = interaction
-        .create_followup(
-            ctx,
-            serenity::CreateInteractionResponseFollowup::new()
-                .embed(embed)
-                .components(components)
-                .ephemeral(true),
-        )
-        .await?;
+    let message = crate::shared::cv2::create_followup(
+        &ctx.http,
+        &interaction.token,
+        &crate::shared::cv2::panel_data(&embed, &components),
+        Vec::new(),
+    )
+    .await?;
     data.support_ops
         .ui
         .lock()

@@ -40,9 +40,7 @@ use serenity::{
     CreateSelectMenuOption, InputTextStyle, Message,
 };
 
-use super::econ::{
-    disable_components, epoch_from_iso, followup_text, iso_from_epoch, now_secs, wait_owner_action,
-};
+use super::econ::{epoch_from_iso, followup_text, iso_from_epoch, now_secs, wait_owner_action};
 use crate::features::game::lobby::{prompt_modal, respond_ephemeral, start_ephemeral};
 use crate::features::game::prison_block;
 use crate::features::{Context, Data, Error};
@@ -871,7 +869,13 @@ pub async fn drive_items_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            super::econ::disable_panel_v2(
+                http,
+                &message,
+                &items_embed(&data.items, owner, now_secs()),
+                &items_components(),
+            )
+            .await;
             return Ok(());
         };
         match interaction.data.custom_id.as_str() {

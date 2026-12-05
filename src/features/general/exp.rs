@@ -58,13 +58,13 @@ use crate::shared::leaderboard::{
 };
 
 const PANEL_TIMEOUT: Duration = Duration::from_secs(300);
-const PAGE_SIZE: usize = 10;
+pub const PAGE_SIZE: usize = 10;
 const LEVELUP_SECTION: &str = "levelup_notify";
 
 /// 添付ファイル名（Python 版 exp_ui.BOARD_FILENAME / CARD_FILENAME、
 /// levelup.py の "levelup.png"）。
-const BOARD_FILENAME: &str = "exp_board.png";
-const CARD_FILENAME: &str = "exp_card.png";
+pub const BOARD_FILENAME: &str = "exp_board.png";
+pub const CARD_FILENAME: &str = "exp_card.png";
 const LEVELUP_FILENAME: &str = "levelup.png";
 
 /// 軸別アクセント（Python 版 exp_board.AXIS_ACCENTS）。
@@ -1044,7 +1044,7 @@ pub fn status_embed(user: &UserExp) -> CreateEmbed {
         .colour(0x3498DB)
 }
 
-fn status_components() -> Vec<CreateActionRow> {
+pub fn status_components() -> Vec<CreateActionRow> {
     vec![CreateActionRow::Buttons(vec![CreateButton::new(
         "exp:share",
     )
@@ -1055,7 +1055,7 @@ fn status_components() -> Vec<CreateActionRow> {
 /// ステータスカードの Embed と PNG を作る（Python 版 ExpStatusView の
 /// embed + card_file）。フォントが読めない場合は PNG なしで、Embed は
 /// 従来のテキスト版のまま返す。
-async fn build_status_panel(
+pub async fn build_status_panel(
     http: &serenity::Context,
     data: &Data,
     guild_id: u64,
@@ -1285,7 +1285,7 @@ fn axis_label(axis: &str) -> &'static str {
     }
 }
 
-fn ranking_components(
+pub fn ranking_components(
     axis: &str,
     scope_guild: bool,
     page: usize,
@@ -1342,7 +1342,7 @@ fn ranking_components(
 /// 画像参照のみにする。フォントが無い場合は従来のテキスト行に倒れる。
 /// 戻り値は (Embed, PNG, 総ページ数, 補正後ページ)。
 #[allow(clippy::too_many_arguments)]
-async fn ranking_panel(
+pub async fn ranking_panel(
     http: &serenity::Context,
     data: &Data,
     axis: &str,

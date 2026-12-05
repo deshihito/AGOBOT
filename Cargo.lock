@@ -76,6 +76,7 @@ dependencies = [
  "async-trait",
  "image",
  "imageproc",
+ "indexmap",
  "pdf-extract",
  "poise",
  "quick-xml",

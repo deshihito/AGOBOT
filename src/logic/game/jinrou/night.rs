@@ -182,19 +182,14 @@ pub struct NightResolution {
 /// 飼い主決定・パーティ開催済み・破道砲使用済み・生存者リスト・
 /// もくもくターン数を更新する。ログ送信はしない。
 ///
-/// Python 版は dict の挿入順に処理するが、各役職の処理は互いに独立で
-/// （単独役職は最大1人、襲撃は狼ごとに独立）、結果は順序に依存しない。
-/// ここでは参加順に処理して決定的にしている。
+/// Python 版どおり dict の挿入順（=クリック順）に処理する。各役職の
+/// 処理は互いに独立で（単独役職は最大1人、襲撃は狼ごとに独立）、
+/// 結果自体は順序に依存しないが、処理順は原本に合わせる。
 pub fn resolve_night<R: Rng>(game: &mut JinrouGame, rng: &mut R) -> NightResolution {
     let mut out = NightResolution::default();
-    let actions_snapshot: HashMap<PlayerId, PlayerId> = game.night_actions.clone();
-    // 参加順に処理する。
-    let ordered_actors: Vec<PlayerId> = game
-        .players
-        .iter()
-        .copied()
-        .filter(|p| actions_snapshot.contains_key(p))
-        .collect();
+    let actions_snapshot: indexmap::IndexMap<PlayerId, PlayerId> = game.night_actions.clone();
+    // Python 版どおり dict の挿入順（=クリック順）に処理する。
+    let ordered_actors: Vec<PlayerId> = actions_snapshot.keys().copied().collect();
 
     let mut dead_ids: HashSet<PlayerId> = HashSet::new();
     let mut wolf_attacks: HashMap<PlayerId, PlayerId> = HashMap::new();

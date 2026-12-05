@@ -27,12 +27,10 @@ use poise::serenity_prelude as serenity;
 use serenity::{
     ButtonStyle, ChannelId, CreateActionRow, CreateAttachment, CreateButton, CreateEmbed,
     CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage, CreateSelectMenu,
-    CreateSelectMenuKind, CreateSelectMenuOption, EditMessage, Message,
+    CreateSelectMenuKind, CreateSelectMenuOption, Message,
 };
 
-use super::econ::{
-    disable_components, iso_from_epoch, jst_date_string, now_epoch, wait_owner_action,
-};
+use super::econ::{iso_from_epoch, jst_date_string, now_epoch, wait_owner_action};
 use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::support::GuildSettingsStore;
@@ -1051,35 +1049,41 @@ fn panel_embed_and_file(state: &WeatherPanelState) -> (CreateEmbed, Option<Creat
     (embed, file)
 }
 
-/// EditMessage に Embed・コンポーネント・添付 PNG を載せる。
-fn panel_edit(state: &WeatherPanelState) -> EditMessage {
-    let (embed, file) = panel_embed_and_file(state);
-    let edit = EditMessage::new()
-        .embed(embed)
-        .components(weather_components(state))
-        .remove_all_attachments();
-    match file {
-        Some(file) => edit.new_attachment(file),
-        None => edit,
-    }
-}
-
 async fn update_panel(
     http: &serenity::Context,
     interaction: &serenity::ComponentInteraction,
     state: &WeatherPanelState,
 ) -> Result<(), Error> {
     let (embed, file) = panel_embed_and_file(state);
-    let mut message = CreateInteractionResponseMessage::new()
-        .embed(embed)
-        .components(weather_components(state));
-    if let Some(file) = file {
-        message = message.add_file(file);
-    }
-    interaction
-        .create_response(http, CreateInteractionResponse::UpdateMessage(message))
-        .await?;
+    let files: Vec<CreateAttachment> = file.into_iter().collect();
+    crate::shared::cv2::respond_update_with_files(
+        &http.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&embed, &weather_components(state)),
+        files,
+    )
+    .await?;
     Ok(())
+}
+
+/// パネルメッセージを CV2 で編集する（天気カード PNG つき）。
+/// panel_edit（V1 EditMessage）の置き換え。
+async fn edit_panel_cv2(
+    http: &serenity::Context,
+    channel_id: serenity::ChannelId,
+    message_id: serenity::MessageId,
+    state: &WeatherPanelState,
+) {
+    let (embed, file) = panel_embed_and_file(state);
+    let files: Vec<CreateAttachment> = file.into_iter().collect();
+    let _ = crate::shared::cv2::edit_message_with_files(
+        &http.http,
+        channel_id,
+        message_id,
+        &crate::shared::cv2::panel_edit_data(&embed, &weather_components(state)),
+        files,
+    )
+    .await;
 }
 
 /// /general パネルからの入口（dispatch 値 "weather"）。
@@ -1119,13 +1123,14 @@ pub async fn open_panel(
     let mut state = WeatherPanelState::new(guild_id as i64, is_admin, area_code);
     prepare(data, &mut state).await;
     let (embed, file) = panel_embed_and_file(&state);
-    let mut builder = CreateMessage::new()
-        .embed(embed)
-        .components(weather_components(&state));
-    if let Some(file) = file {
-        builder = builder.add_file(file);
-    }
-    let message = interaction.channel_id.send_message(http, builder).await?;
+    let files: Vec<CreateAttachment> = file.into_iter().collect();
+    let message = crate::shared::cv2::send_message_with_files(
+        &http.http,
+        interaction.channel_id,
+        &crate::shared::cv2::panel_data(&embed, &weather_components(&state)),
+        files,
+    )
+    .await?;
     drive_weather_panel(ctx, data, message, owner, state).await
 }
 
@@ -1143,7 +1148,13 @@ pub async fn drive_weather_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, &message).await;
+            super::econ::disable_panel_v2(
+                http,
+                &message,
+                &panel_embed_and_file(&state).0,
+                &weather_components(&state),
+            )
+            .await;
             return Ok(());
         };
         match interaction.data.custom_id.as_str() {
@@ -1181,10 +1192,7 @@ pub async fn drive_weather_panel(
                 state.notice = None;
                 data.weather.lock().unwrap().remember(owner, &value);
                 prepare(data, &mut state).await;
-                let _ = message
-                    .channel_id
-                    .edit_message(http, message.id, panel_edit(&state))
-                    .await;
+                edit_panel_cv2(http, message.channel_id, message.id, &state).await;
             }
             "weather:set_default" => {
                 if let Some(area_code) = state.area_code.clone() {
@@ -1210,16 +1218,15 @@ pub async fn drive_weather_panel(
                     .guild_settings
                     .get_raw_section(state.guild_id, WEATHER_SECTION);
                 let mut schedule = ScheduleState::new(weather_settings(&raw));
-                interaction
-                    .create_response(
-                        http,
-                        CreateInteractionResponse::UpdateMessage(
-                            CreateInteractionResponseMessage::new()
-                                .embed(schedule_embed(&schedule))
-                                .components(schedule_components(&schedule)),
-                        ),
-                    )
-                    .await?;
+                crate::shared::cv2::respond_update(
+                    &http.http,
+                    &interaction,
+                    &crate::shared::cv2::panel_edit_data(
+                        &schedule_embed(&schedule),
+                        &schedule_components(&schedule),
+                    ),
+                )
+                .await?;
                 match drive_schedule_panel(
                     ctx,
                     data,
@@ -1232,25 +1239,21 @@ pub async fn drive_weather_panel(
                 {
                     ScheduleOutcome::Back => {
                         prepare(data, &mut state).await;
-                        let _ = message
-                            .channel_id
-                            .edit_message(http, message.id, panel_edit(&state))
-                            .await;
+                        edit_panel_cv2(http, message.channel_id, message.id, &state).await;
                     }
                     ScheduleOutcome::Timeout => return Ok(()),
                 }
             }
             "weather:close" => {
                 let (embed, file) = panel_embed_and_file(&state);
-                let mut message = CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(Vec::new());
-                if let Some(file) = file {
-                    message = message.add_file(file);
-                }
-                interaction
-                    .create_response(http, CreateInteractionResponse::UpdateMessage(message))
-                    .await?;
+                let files: Vec<CreateAttachment> = file.into_iter().collect();
+                crate::shared::cv2::respond_update_with_files(
+                    &http.http,
+                    &interaction,
+                    &crate::shared::cv2::panel_edit_data(&embed, &[]),
+                    files,
+                )
+                .await?;
                 return Ok(());
             }
             _ => {}
@@ -1387,16 +1390,12 @@ async fn update_schedule(
     interaction: &serenity::ComponentInteraction,
     state: &ScheduleState,
 ) -> Result<(), Error> {
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(schedule_embed(state))
-                    .components(schedule_components(state)),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update(
+        &http.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&schedule_embed(state), &schedule_components(state)),
+    )
+    .await?;
     Ok(())
 }
 
@@ -1415,7 +1414,13 @@ async fn drive_schedule_panel(
         let Some(interaction) =
             wait_owner_action(http, &shard, message, owner, PANEL_TIMEOUT).await
         else {
-            disable_components(http, message).await;
+            super::econ::disable_panel_v2(
+                http,
+                message,
+                &schedule_embed(state),
+                &schedule_components(state),
+            )
+            .await;
             return Ok(ScheduleOutcome::Timeout);
         };
         match interaction.data.custom_id.as_str() {
