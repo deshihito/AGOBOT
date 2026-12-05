@@ -1918,15 +1918,7 @@ pub async fn miq_settings(ctx: Context<'_>) -> Result<(), Error> {
     let prefs = prefs_of(data, user_id);
     let fonts = data.miq.lock().unwrap().font_options();
     let (embed, rows) = settings_panel(&prefs, &fonts);
-    let handle = ctx
-        .send(
-            poise::CreateReply::default()
-                .embed(embed)
-                .components(rows)
-                .ephemeral(true),
-        )
-        .await?;
-    let sent = handle.into_message().await?;
+    let sent = crate::features::panel_v2::send_panel_initial(ctx, embed, rows, true).await?;
     register_panel(data, sent.id.get(), user_id, PanelKind::Settings);
     Ok(())
 }
@@ -1938,10 +1930,7 @@ pub async fn miq_refuse(ctx: Context<'_>) -> Result<(), Error> {
     let user_id = ctx.author().id.get();
     let prefs = prefs_of(data, user_id);
     let (embed, rows) = refuse_panel(&prefs);
-    let handle = ctx
-        .send(poise::CreateReply::default().embed(embed).components(rows))
-        .await?;
-    let sent = handle.into_message().await?;
+    let sent = crate::features::panel_v2::send_panel_initial(ctx, embed, rows, false).await?;
     register_panel(data, sent.id.get(), user_id, PanelKind::Refuse);
     Ok(())
 }
@@ -2363,16 +2352,12 @@ async fn handle_settings_component(
     let ok = data.miq.lock().unwrap().store.save_prefs(user_id, &prefs);
     let fonts = data.miq.lock().unwrap().font_options();
     let (embed, rows) = settings_panel(&prefs, &fonts);
-    interaction
-        .create_response(
-            ctx,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(rows),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update(
+        &ctx.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&embed, &rows),
+    )
+    .await?;
     if !ok {
         followup_ephemeral(
             ctx,
@@ -2542,16 +2527,12 @@ async fn handle_refuse_component(
     prefs.refuse = !prefs.refuse;
     let ok = data.miq.lock().unwrap().store.save_prefs(user_id, &prefs);
     let (embed, rows) = refuse_panel(&prefs);
-    interaction
-        .create_response(
-            ctx,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(rows),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update(
+        &ctx.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&embed, &rows),
+    )
+    .await?;
     if !ok {
         followup_ephemeral(
             ctx,

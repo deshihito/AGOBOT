@@ -22,8 +22,7 @@
 use poise::serenity_prelude as serenity;
 use serenity::{
     ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
-    CreateInteractionResponse, CreateInteractionResponseMessage, CreateSelectMenu,
-    CreateSelectMenuKind, CreateSelectMenuOption,
+    CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption,
 };
 
 use super::settings;
@@ -169,11 +168,14 @@ pub async fn support(ctx: Context<'_>) -> Result<(), Error> {
         owner_id: ctx.author().id.get(),
         ..Default::default()
     };
-    let reply = poise::CreateReply::default()
-        .embed(panel_embed())
-        .components(panel_components(&state));
-    let handle = ctx.send(reply).await?;
-    let message_id = handle.message().await?.id.get();
+    let message = crate::features::panel_v2::send_panel_initial(
+        ctx,
+        panel_embed(),
+        panel_components(&state),
+        false,
+    )
+    .await?;
+    let message_id = message.id.get();
     ctx.data()
         .assist
         .ui_states
@@ -209,16 +211,12 @@ pub async fn edit_panel(
     interaction: &ComponentInteraction,
     state: &PanelUiState,
 ) -> Result<(), Error> {
-    interaction
-        .create_response(
-            ctx,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(panel_embed())
-                    .components(panel_components(state)),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update(
+        &ctx.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&panel_embed(), &panel_components(state)),
+    )
+    .await?;
     Ok(())
 }
 
@@ -318,21 +316,20 @@ async fn dispatch(
                  一時VCの作成条件や送信先などの設定は、下のボタンから開けます。",
             )
             .color(COLOR);
-        interaction
-            .create_response(
-                ctx,
-                CreateInteractionResponse::Message(
-                    CreateInteractionResponseMessage::new()
-                        .embed(embed)
-                        .components(vec![CreateActionRow::Buttons(vec![CreateButton::new(
-                            "support:tempvoice_panel:settings",
-                        )
-                        .label("一時VC設定を開く")
-                        .style(ButtonStyle::Primary)])])
-                        .ephemeral(true),
-                ),
-            )
-            .await?;
+        crate::shared::cv2::respond_message(
+            &ctx.http,
+            interaction,
+            &crate::shared::cv2::panel_data(
+                &embed,
+                &[CreateActionRow::Buttons(vec![CreateButton::new(
+                    "support:tempvoice_panel:settings",
+                )
+                .label("一時VC設定を開く")
+                .style(ButtonStyle::Primary)])],
+            ),
+            true,
+        )
+        .await?;
         return Ok(());
     }
 

@@ -389,14 +389,15 @@ async fn run_game(
         .map(|u| names.get(u).cloned().unwrap_or_default())
         .collect::<Vec<_>>()
         .join(" → ");
-    let mut board = channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(board_embed(&game, &format!("順番: {order}")))
-                .components(board_components(&game, channel_id.get())),
-        )
-        .await?;
+    let mut board = crate::shared::cv2::send_message(
+        &http.http,
+        channel_id,
+        &crate::shared::cv2::game_data(
+            &board_embed(&game, &format!("順番: {order}")),
+            &board_components(&game, channel_id.get()),
+        ),
+    )
+    .await?;
     let mut last_notice: Option<Message> = None;
     play_loop(
         ctx,

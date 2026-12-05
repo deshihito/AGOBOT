@@ -21,7 +21,7 @@ use poise::serenity_prelude as serenity;
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateMessage,
+    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
     CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, Message,
 };
 
@@ -518,14 +518,12 @@ pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
     let channel_id = ctx.channel_id();
     let owner = ctx.author().id.get();
     let font = load_board_font();
-    let mut message = channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(difficulty_embed())
-                .components(difficulty_components()),
-        )
-        .await?;
+    let mut message = crate::shared::cv2::send_message(
+        &http.http,
+        channel_id,
+        &crate::shared::cv2::game_data(&difficulty_embed(), &difficulty_components()),
+    )
+    .await?;
     let mut stream = Box::pin(message.await_component_interactions(&shard).stream());
 
     // 難易度選択（120秒、本人だけ）。

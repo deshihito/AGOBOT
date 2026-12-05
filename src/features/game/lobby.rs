@@ -14,8 +14,8 @@ use poise::futures_util::StreamExt;
 use poise::serenity_prelude as serenity;
 use serenity::{
     ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
-    CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage, CreateModal,
-    Message, ModalInteraction,
+    CreateInteractionResponse, CreateInteractionResponseMessage, CreateModal, Message,
+    ModalInteraction,
 };
 
 use crate::features::Error;
@@ -151,14 +151,14 @@ pub async fn run_lobby(
 ) -> Result<(LobbyOutcome, serenity::Message), Error> {
     let host_id = host.user_id;
     let mut members: Vec<LobbyMember> = vec![host];
-    let message = channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(lobby_embed(title, &note(&members)))
-                .components(lobby_components()),
-        )
-        .await?;
+    // 募集パネルは Python 版 LobbyView（GamePanelView）と同じ
+    // Components V2 で送る。
+    let message = crate::shared::cv2::send_message(
+        &http.http,
+        channel_id,
+        &crate::shared::cv2::game_data(&lobby_embed(title, &note(&members)), &lobby_components()),
+    )
+    .await?;
 
     let mut cancelled = false;
     {
@@ -183,16 +183,15 @@ pub async fn run_lobby(
                             user_id: uid,
                             name: display_name(&interaction),
                         });
-                        interaction
-                            .create_response(
-                                http,
-                                CreateInteractionResponse::UpdateMessage(
-                                    CreateInteractionResponseMessage::new()
-                                        .embed(lobby_embed(title, &note(&members)))
-                                        .components(lobby_components()),
-                                ),
-                            )
-                            .await?;
+                        crate::shared::cv2::respond_update(
+                            &http.http,
+                            &interaction,
+                            &crate::shared::cv2::game_edit_data(
+                                &lobby_embed(title, &note(&members)),
+                                &lobby_components(),
+                            ),
+                        )
+                        .await?;
                     }
                 }
                 "lobby:leave" => {
@@ -200,16 +199,15 @@ pub async fn run_lobby(
                         respond_ephemeral(http, &interaction, "ホストは抜けられません。").await?;
                     } else if let Some(pos) = members.iter().position(|m| m.user_id == uid) {
                         members.remove(pos);
-                        interaction
-                            .create_response(
-                                http,
-                                CreateInteractionResponse::UpdateMessage(
-                                    CreateInteractionResponseMessage::new()
-                                        .embed(lobby_embed(title, &note(&members)))
-                                        .components(lobby_components()),
-                                ),
-                            )
-                            .await?;
+                        crate::shared::cv2::respond_update(
+                            &http.http,
+                            &interaction,
+                            &crate::shared::cv2::game_edit_data(
+                                &lobby_embed(title, &note(&members)),
+                                &lobby_components(),
+                            ),
+                        )
+                        .await?;
                     } else {
                         respond_ephemeral(http, &interaction, "参加していません。").await?;
                     }
@@ -229,16 +227,15 @@ pub async fn run_lobby(
                             .await?;
                     } else {
                         cancelled = true;
-                        interaction
-                            .create_response(
-                                http,
-                                CreateInteractionResponse::UpdateMessage(
-                                    CreateInteractionResponseMessage::new()
-                                        .embed(lobby_embed(title, "募集は中止されました。"))
-                                        .components(vec![]),
-                                ),
-                            )
-                            .await?;
+                        crate::shared::cv2::respond_update(
+                            &http.http,
+                            &interaction,
+                            &crate::shared::cv2::game_edit_data(
+                                &lobby_embed(title, "募集は中止されました。"),
+                                &[],
+                            ),
+                        )
+                        .await?;
                         break;
                     }
                 }

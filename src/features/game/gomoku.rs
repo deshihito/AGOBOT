@@ -41,7 +41,7 @@ use crate::shared::image::{draw_text_centered, rgba, to_png_bytes, TextFont};
 
 use super::board::{
     board_attachment, clear_session, defer_update, edit_board_panel, load_board_font,
-    member_ref_json, save_session, select_value,
+    member_ref_json, save_session, select_value, send_board_panel,
 };
 use super::current_month_key;
 use super::lobby::{respond_ephemeral, run_lobby, LobbyMember};
@@ -492,20 +492,20 @@ async fn run_game(ctx: Context<'_>, guild_id: u64, mut session: Session) -> Resu
     let shard = ctx.serenity_context().shard.clone();
     let channel_id = ctx.channel_id();
     let font = load_board_font();
-    let mut panel = channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(panel_embed(
-                    "五目並べを開始します。黒（●）が先手です。先に5つ並べた方が勝ちです。",
-                    None,
-                ))
-                .add_file(board_attachment(
-                    render_board(&session.board, None, font.as_ref()),
-                    BOARD_FILE,
-                )),
-        )
-        .await?;
+    let mut panel = send_board_panel(
+        http,
+        channel_id,
+        panel_embed(
+            "五目並べを開始します。黒（●）が先手です。先に5つ並べた方が勝ちです。",
+            None,
+        ),
+        Vec::new(),
+        board_attachment(
+            render_board(&session.board, None, font.as_ref()),
+            BOARD_FILE,
+        ),
+    )
+    .await?;
     let mut stream = Box::pin(panel.await_component_interactions(&shard).stream());
     play_loop(ctx, guild_id, &mut session, &mut panel, &mut stream, &font).await?;
     // 終了表示（盤面つき）。
@@ -767,18 +767,17 @@ pub async fn restore_start(
         return Ok(None);
     };
     let font = load_board_font();
-    let panel = serenity::ChannelId::new(channel_id)
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(panel_embed(&turn_body(&session), None))
-                .components(move_components())
-                .add_file(board_attachment(
-                    render_board(&session.board, session.last_move, font.as_ref()),
-                    BOARD_FILE,
-                )),
-        )
-        .await?;
+    let panel = send_board_panel(
+        http,
+        serenity::ChannelId::new(channel_id),
+        panel_embed(&turn_body(&session), None),
+        move_components(),
+        board_attachment(
+            render_board(&session.board, session.last_move, font.as_ref()),
+            BOARD_FILE,
+        ),
+    )
+    .await?;
     let mut restored = RestoredGomoku {
         session,
         guild_id,

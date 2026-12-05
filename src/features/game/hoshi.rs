@@ -33,7 +33,7 @@ use crate::features::{Context, Error};
 use crate::logic::game::hoshi::{HoshiGame, Phase, BOMB, FLOWER};
 use crate::shared::image::{draw_text, draw_text_centered, rgba, to_png_bytes, TextFont};
 
-use super::board::{board_attachment, defer_update, load_board_font};
+use super::board::{board_attachment, defer_update, load_board_font, send_board_panel};
 use super::lobby::{respond_ephemeral, start_ephemeral};
 use super::party::{record_wins, recruit, run_guarded};
 
@@ -266,18 +266,14 @@ async fn run_session(ctx: Context<'_>) -> Result<(), Error> {
     };
     let font = load_board_font();
     let mut rng = rand::rngs::StdRng::from_entropy();
-    let mut panel = channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(panel_embed(&game))
-                .components(phase_components(&game))
-                .add_file(board_attachment(
-                    render_board(&game, font.as_ref()),
-                    BOARD_FILE,
-                )),
-        )
-        .await?;
+    let mut panel = send_board_panel(
+        http,
+        channel_id,
+        panel_embed(&game),
+        phase_components(&game),
+        board_attachment(render_board(&game, font.as_ref()), BOARD_FILE),
+    )
+    .await?;
     let mut stream = Box::pin(panel.await_component_interactions(&shard).stream());
     while game.phase != Phase::Done {
         let next = tokio::time::timeout(Duration::from_secs(PHASE_SECONDS), stream.next()).await;

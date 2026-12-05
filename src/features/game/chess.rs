@@ -39,7 +39,7 @@ use crate::shared::image::{draw_text_centered, rgba, to_png_bytes, TextFont};
 
 use super::board::{
     board_attachment, clear_session, defer_update, edit_board_panel, load_board_font,
-    member_ref_json, save_session, select_value,
+    member_ref_json, save_session, select_value, send_board_panel,
 };
 use super::current_month_key;
 use super::lobby::{respond_ephemeral, run_lobby, LobbyMember};
@@ -457,17 +457,17 @@ async fn run_game(ctx: Context<'_>, guild_id: u64, mut session: Session) -> Resu
     let channel_id = ctx.channel_id();
     let font = load_board_font();
     let mut rng = rand::rngs::StdRng::from_entropy();
-    let mut panel = channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(panel_embed("チェスを開始します。白が先手です。", true))
-                .add_file(board_attachment(
-                    render_board(&session.game, &[], None, font.as_ref()),
-                    BOARD_FILE,
-                )),
-        )
-        .await?;
+    let mut panel = send_board_panel(
+        http,
+        channel_id,
+        panel_embed("チェスを開始します。白が先手です。", true),
+        Vec::new(),
+        board_attachment(
+            render_board(&session.game, &[], None, font.as_ref()),
+            BOARD_FILE,
+        ),
+    )
+    .await?;
     let mut stream = Box::pin(panel.await_component_interactions(&shard).stream());
     let mut result_text: Option<String> = None;
     loop {

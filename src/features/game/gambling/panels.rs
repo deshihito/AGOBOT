@@ -15,7 +15,6 @@ use std::time::Duration;
 
 use poise::futures_util::StreamExt;
 use poise::serenity_prelude as serenity;
-use poise::CreateReply;
 use serenity::{
     ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateInputText,
     CreateInteractionResponse, CreateInteractionResponseMessage, CreateModal, InputTextStyle,
@@ -63,16 +62,13 @@ async fn show_rules(
         "bj_duel" => "ブラックジャック対決",
         _ => return Ok(()),
     };
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .embed(rules_embed(game, title))
-                    .ephemeral(true),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_message(
+        http,
+        interaction,
+        &crate::shared::cv2::display_data(&rules_embed(game, title)),
+        true,
+    )
+    .await?;
     Ok(())
 }
 
@@ -83,16 +79,12 @@ async fn update_panel(
     embed: CreateEmbed,
     components: Vec<CreateActionRow>,
 ) -> Result<(), Error> {
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(components),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update(
+        http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&embed, &components),
+    )
+    .await?;
     Ok(())
 }
 
@@ -199,19 +191,31 @@ pub async fn slot(ctx: Context<'_>) -> Result<(), Error> {
             slot_components(&feature, owner),
         )
     };
-    let reply = ctx
-        .send(CreateReply::default().embed(embed).components(components))
-        .await?;
-    let mut message = reply.message().await?.into_owned();
+    let mut message =
+        crate::features::panel_v2::send_panel_initial(ctx, embed, components, false).await?;
     loop {
         let Some(interaction) = wait_action(&ctx, &message, owner).await else {
-            // タイムアウト: パネルを無効化する。
-            let _ = message
-                .edit(
-                    &ctx.serenity_context().http,
-                    serenity::EditMessage::new().components(vec![]),
+            // タイムアウト: 現在の表示のままボタンだけ無効化する
+            // （Python 版 _disable_on_timeout 相当）。
+            let (embed, components) = {
+                let mut feature = data.gambling.lock().unwrap();
+                (
+                    feature.slot_embed(
+                        owner,
+                        last_result.as_deref(),
+                        Some(display_balance(data, owner)),
+                        session_pnl,
+                    ),
+                    slot_components(&feature, owner),
                 )
-                .await;
+            };
+            let _ = crate::shared::cv2::edit_message(
+                &ctx.serenity_context().http,
+                message.channel_id,
+                message.id,
+                &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &components),
+            )
+            .await;
             return Ok(());
         };
         let http = ctx.serenity_context().http.clone();
@@ -382,18 +386,30 @@ pub async fn double_up(ctx: Context<'_>) -> Result<(), Error> {
             double_components(&feature, owner),
         )
     };
-    let reply = ctx
-        .send(CreateReply::default().embed(embed).components(components))
-        .await?;
-    let mut message = reply.message().await?.into_owned();
+    let mut message =
+        crate::features::panel_v2::send_panel_initial(ctx, embed, components, false).await?;
     loop {
         let Some(interaction) = wait_action(&ctx, &message, owner).await else {
-            let _ = message
-                .edit(
-                    &ctx.serenity_context().http,
-                    serenity::EditMessage::new().components(vec![]),
+            // タイムアウト: 現在の表示のままボタンだけ無効化する
+            // （Python 版 _disable_on_timeout 相当）。
+            let (embed, components) = {
+                let mut feature = data.gambling.lock().unwrap();
+                (
+                    feature.double_embed(
+                        owner,
+                        last_result.as_deref(),
+                        Some(display_balance(data, owner)),
+                    ),
+                    double_components(&feature, owner),
                 )
-                .await;
+            };
+            let _ = crate::shared::cv2::edit_message(
+                &ctx.serenity_context().http,
+                message.channel_id,
+                message.id,
+                &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &components),
+            )
+            .await;
             return Ok(());
         };
         let http = ctx.serenity_context().http.clone();
@@ -538,18 +554,30 @@ pub async fn blackjack(ctx: Context<'_>) -> Result<(), Error> {
             blackjack_components(&feature, owner),
         )
     };
-    let reply = ctx
-        .send(CreateReply::default().embed(embed).components(components))
-        .await?;
-    let mut message = reply.message().await?.into_owned();
+    let mut message =
+        crate::features::panel_v2::send_panel_initial(ctx, embed, components, false).await?;
     loop {
         let Some(interaction) = wait_action(&ctx, &message, owner).await else {
-            let _ = message
-                .edit(
-                    &ctx.serenity_context().http,
-                    serenity::EditMessage::new().components(vec![]),
+            // タイムアウト: 現在の表示のままボタンだけ無効化する
+            // （Python 版 _disable_on_timeout 相当）。
+            let (embed, components) = {
+                let mut feature = data.gambling.lock().unwrap();
+                (
+                    feature.blackjack_embed(
+                        owner,
+                        last_result.as_deref(),
+                        Some(display_balance(data, owner)),
+                    ),
+                    blackjack_components(&feature, owner),
                 )
-                .await;
+            };
+            let _ = crate::shared::cv2::edit_message(
+                &ctx.serenity_context().http,
+                message.channel_id,
+                message.id,
+                &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &components),
+            )
+            .await;
             return Ok(());
         };
         let http = ctx.serenity_context().http.clone();
@@ -676,22 +704,26 @@ pub async fn gamble_dice(ctx: Context<'_>) -> Result<(), Error> {
         let feature = data.gambling.lock().unwrap();
         feature.dice_embed(last_result.as_deref(), Some(display_balance(data, owner)))
     };
-    let reply = ctx
-        .send(
-            CreateReply::default()
-                .embed(embed)
-                .components(dice_components()),
-        )
-        .await?;
-    let mut message = reply.message().await?.into_owned();
+    let mut message =
+        crate::features::panel_v2::send_panel_initial(ctx, embed, dice_components(), false).await?;
     loop {
         let Some(interaction) = wait_action(&ctx, &message, owner).await else {
-            let _ = message
-                .edit(
-                    &ctx.serenity_context().http,
-                    serenity::EditMessage::new().components(vec![]),
+            // タイムアウト: 現在の表示のままボタンだけ無効化する
+            // （Python 版 _disable_on_timeout 相当）。
+            let (embed, components) = {
+                let feature = data.gambling.lock().unwrap();
+                (
+                    feature.dice_embed(last_result.as_deref(), Some(display_balance(data, owner))),
+                    dice_components(),
                 )
-                .await;
+            };
+            let _ = crate::shared::cv2::edit_message(
+                &ctx.serenity_context().http,
+                message.channel_id,
+                message.id,
+                &crate::shared::cv2::panel_edit_data_disabled_buttons(&embed, &components),
+            )
+            .await;
             return Ok(());
         };
         let http = ctx.serenity_context().http.clone();
@@ -861,10 +893,8 @@ pub async fn bj_duel(ctx: Context<'_>) -> Result<(), Error> {
             duel_components(&feature, owner),
         )
     };
-    let reply = ctx
-        .send(CreateReply::default().embed(embed).components(components))
-        .await?;
-    let mut message = reply.message().await?.into_owned();
+    let mut message =
+        crate::features::panel_v2::send_panel_initial(ctx, embed, components, false).await?;
     loop {
         let Some(interaction) = wait_action(&ctx, &message, owner).await else {
             // タイムアウト: 対決があれば中断する（Python 版
@@ -881,12 +911,13 @@ pub async fn bj_duel(ctx: Context<'_>) -> Result<(), Error> {
                     Some(display_balance(data, owner)),
                 )
             };
-            let _ = message
-                .edit(
-                    &ctx.serenity_context().http,
-                    serenity::EditMessage::new().embed(embed).components(vec![]),
-                )
-                .await;
+            let _ = crate::shared::cv2::edit_message(
+                &ctx.serenity_context().http,
+                message.channel_id,
+                message.id,
+                &crate::shared::cv2::panel_edit_data(&embed, &[]),
+            )
+            .await;
             return Ok(());
         };
         let http = ctx.serenity_context().http.clone();
