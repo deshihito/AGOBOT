@@ -451,6 +451,32 @@ async fn event_handler(
     Ok(())
 }
 
+/// グローバルコマンドの一括登録。Discord の Entry Point コマンド
+/// （アクティビティ起動用、type=4）を持つアプリでは、一括更新にその
+/// コマンドを含めないと Discord が 50240 で更新全体を拒否する
+/// （Python 版 discord.py は sync 時に既存の Entry Point を保持して
+/// いた）。既存コマンドを取得し、Entry Point があれば同内容で含める。
+async fn register_global_commands(
+    ctx: &serenity::Context,
+    commands: &[poise::Command<Data, Error>],
+) -> Result<(), serenity::Error> {
+    let mut builders = poise::builtins::create_application_commands(commands);
+    if let Ok(existing) = serenity::model::application::Command::get_global_commands(ctx).await {
+        for cmd in &existing {
+            if cmd.kind == serenity::model::application::CommandType::PrimaryEntryPoint {
+                let mut builder =
+                    serenity::builder::CreateCommand::new(cmd.name.clone()).kind(cmd.kind);
+                if let Some(handler) = cmd.handler {
+                    builder = builder.handler(handler);
+                }
+                builders.push(builder);
+            }
+        }
+    }
+    serenity::model::application::Command::set_global_commands(ctx, builders).await?;
+    Ok(())
+}
+
 #[tokio::main]
 async fn main() -> Result<(), Error> {
     {
@@ -504,14 +530,10 @@ async fn main() -> Result<(), Error> {
         .setup(|ctx, ready, framework| {
             Box::pin(async move {
                 tracing::info!("logged in as {}", ready.user.name);
-                if let Err(e) =
-                    poise::builtins::register_globally(ctx, &framework.options().commands).await
-                {
-                    // Discord が返す検証エラーの詳細（対象フィールドのパスを含む）を
-                    // ログに残してから伝播させる（2026-12-06 の本番切り替えで
-                    // 詳細不明のまま setup が失敗したため）。
-                    tracing::error!("グローバルコマンド登録に失敗: {e:?}");
-                    return Err(e.into());
+                // グローバル登録。失敗しても Bot は止めない（Python 版も
+                // sync 失敗時はログだけで稼働継続していた）。
+                if let Err(e) = register_global_commands(ctx, &framework.options().commands).await {
+                    tracing::error!("グローバルコマンド登録に失敗（稼働は継続）: {e:?}");
                 }
                 let data = Data::new();
                 // /help のカタログを登録コマンドから組み立てる（バッチ BI）。
