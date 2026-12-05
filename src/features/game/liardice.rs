@@ -8,8 +8,6 @@
 //!
 //! TODO(未移植への依存):
 //! - パネルは Components V2 の代替として Embed＋ボタンで送る。
-//! - 手番の制限時間は Python 版に無いため、180秒で自動チャレンジ
-//!   （宣言が無い場合は終了）とする配線側の差分がある。
 
 use std::time::Duration;
 
@@ -31,8 +29,8 @@ use crate::logic::support::messages::recruit_join_prompt;
 use super::lobby::{prompt_modal, respond_ephemeral, run_lobby, LobbyMember};
 use super::{current_month_key, mentions};
 
-/// 手番の制限時間（配線側の差分。Python 版には無い）。
-const TURN_SECONDS: u64 = 180;
+/// 宣言モーダルの待ち時間（Python 版 BidView の timeout=60 秒）。
+const BID_MODAL_SECONDS: u64 = 60;
 
 pub fn lobby_note(host_id: u64, members: &[LobbyMember]) -> String {
     let ids: Vec<u64> = members.iter().map(|m| m.user_id).collect();
@@ -180,26 +178,14 @@ async fn run_game(
     let mut stream = Box::pin(panel.await_component_interactions(&shard).stream());
     let mut note = String::new();
     while !game.finished() {
-        let turn = tokio::time::timeout(
-            Duration::from_secs(TURN_SECONDS),
-            take_turn(ctx, &mut game, &mut stream),
-        )
-        .await;
-        match turn {
-            Ok(TurnNote(text)) => note = text,
-            Err(_) => {
-                // 時間切れ: 宣言があれば自動でチャレンジ、無ければ終了。
-                if game.bid.is_some() {
-                    let current = game.current();
-                    if let Some(result) = game.challenge(current) {
-                        note = challenge_note(&result);
-                    }
-                } else {
-                    note = "時間切れのため終了します。".to_string();
-                    break;
-                }
-            }
+        // Python 版に手番の制限時間は無いため、本人が操作するまで待つ。
+        // パネルの操作受付が終わった（空の手番が返った）場合は進行不能
+        // として打ち切る。
+        let TurnNote(text) = take_turn(ctx, &mut game, &mut stream).await;
+        if text.is_empty() && !game.finished() {
+            break;
         }
+        note = text;
         panel
             .edit(
                 http,
@@ -272,7 +258,7 @@ async fn take_turn(
                     modal,
                     "liardice:bid_modal",
                     uid,
-                    Duration::from_secs(120),
+                    Duration::from_secs(BID_MODAL_SECONDS),
                 )
                 .await
                 else {

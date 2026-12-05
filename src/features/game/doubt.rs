@@ -8,8 +8,7 @@
 //!
 //! TODO(未移植への依存):
 //! - パネルは Components V2 の代替として Embed＋ボタンで送る。
-//! - 参加上限は Python 版 99 人だが、配布と表示の都合で10人に絞る。
-//! - 手番の制限時間は配線側で120秒とし、過ぎたら自動でパスする。
+//! - 場の山の画像（doubt_field.png）は未配線で、場の枚数はテキスト表示。
 
 use std::time::Duration;
 
@@ -28,17 +27,25 @@ use crate::logic::support::messages::recruit_join_prompt;
 
 use super::lobby::{respond_ephemeral, run_lobby, start_ephemeral, LobbyMember};
 use super::mentions;
+use super::party::record_wins;
+
+/// party_ranking のゲーム ID（Python 版 party_ranking.register("doubt")）。
+pub const GAME_ID: &str = "doubt";
 
 /// 募集時間（Python 版の募集ポーリング 60 秒）。
 const RECRUIT_SECONDS: u64 = 60;
 /// 最少人数（Python 版 min_players=3）。
 const MIN_PLAYERS: usize = 3;
-/// 参加上限（配線側で絞る。Python 版は99）。
-const MAX_PLAYERS: usize = 10;
+/// 参加上限（Python 版 max_players=99）。
+const MAX_PLAYERS: usize = 99;
 /// ダウト受付時間（Python 版 5 秒）。
 const DOUBT_WINDOW_SECONDS: u64 = 5;
-/// 手番の制限時間（配線側）。
-const TURN_SECONDS: u64 = 120;
+/// 手札セレクト1行あたりの件数（Python 版 SELECT_LIMIT=25）。
+const SELECT_LIMIT: usize = 25;
+/// 手札セレクトの行数上限（Python 版は最大5行=125枚まで）。
+const SELECT_ROWS: usize = 5;
+/// 手札セレクトの表示期限（Python 版 CardSelectView の timeout=180 秒）。
+const CARD_SELECT_SECONDS: u64 = 180;
 
 pub fn lobby_note(host_id: u64, members: &[LobbyMember]) -> String {
     let ids: Vec<u64> = members.iter().map(|m| m.user_id).collect();
@@ -231,25 +238,9 @@ async fn run_game(ctx: Context<'_>, players: Vec<u64>, lobby_msg: Message) -> Re
             }
             continue;
         }
-        // 通常の手番（出す or パス）。
-        let turn = tokio::time::timeout(
-            Duration::from_secs(TURN_SECONDS),
-            take_turn(ctx, &mut engine, &mut stream),
-        )
-        .await;
-        match turn {
-            Ok(text) => note = text,
-            Err(_) => {
-                let current = engine.current_player_id();
-                if let Some(reset) = engine.apply_pass(current) {
-                    note = if reset {
-                        format!("<@{current}> さんは時間切れでパス。全員パスしたので数字は1に戻ります。")
-                    } else {
-                        format!("<@{current}> さんは時間切れでパスしました。")
-                    };
-                }
-            }
-        }
+        // 通常の手番（出す or パス）。Python 版に手番の制限時間は無く、
+        // 本人が操作するまで待つ。
+        note = take_turn(ctx, &mut engine, &mut stream).await;
     }
     finish(ctx, &engine, winner.unwrap_or(0), &mut panel).await
 }
@@ -350,10 +341,21 @@ async fn play_flow(
         let _ = respond_ephemeral(http, interaction, "手札がありません。").await;
         return None;
     }
-    let options: Vec<CreateSelectMenuOption> = hand
-        .iter()
-        .take(25)
-        .map(|c| CreateSelectMenuOption::new(c.clone(), c.clone()))
+    // Python 版 CardSelectView と同じく、手札を25枚ずつのセレクトに
+    // 分けて最大5行（125枚）まで全てのカードを選べるようにする。
+    let rows: Vec<CreateActionRow> = hand
+        .chunks(SELECT_LIMIT)
+        .take(SELECT_ROWS)
+        .map(|chunk| {
+            let options: Vec<CreateSelectMenuOption> = chunk
+                .iter()
+                .map(|c| CreateSelectMenuOption::new(c.clone(), c.clone()))
+                .collect();
+            CreateActionRow::SelectMenu(CreateSelectMenu::new(
+                "doubt:card",
+                CreateSelectMenuKind::String { options },
+            ))
+        })
         .collect();
     let message = start_ephemeral(
         http,
@@ -362,17 +364,14 @@ async fn play_flow(
             "「{}」として出すカードを選んでください（中身は宣言と違っても構いません）。",
             engine.next_required_num
         ),
-        vec![CreateActionRow::SelectMenu(CreateSelectMenu::new(
-            "doubt:card",
-            CreateSelectMenuKind::String { options },
-        ))],
+        rows,
     )
     .await
     .ok()?;
     let mut stream = Box::pin(
         message
             .await_component_interactions(shard)
-            .timeout(Duration::from_secs(60))
+            .timeout(Duration::from_secs(CARD_SELECT_SECONDS))
             .stream(),
     );
     while let Some(select) = stream.next().await {
@@ -432,6 +431,9 @@ async fn finish(
             ),
         )
         .await?;
+    // Python 版 declare_winner と同じく勝者を party_ranking へ記録する。
+    let guild_id = ctx.guild_id().map(|g| g.get()).unwrap_or(0);
+    record_wins(ctx.data(), guild_id, GAME_ID, &[winner]);
     Ok(())
 }
 

@@ -37,7 +37,7 @@ pub struct Data {
     pub game_records: Mutex<GameRecordsStore>,
     /// パーティーランキングの集計（元: core/game/hub/party_ranking.py）。
     /// リモート未接続（メモリ集計のみ）で動かす。
-    pub party_ranking: Mutex<PartyRanking>,
+    pub party_ranking: Arc<Mutex<PartyRanking>>,
     /// 牢獄ストア（元: core/game/hub/prison.py）。逮捕の発生源は別機能側。
     pub prison: Mutex<PrisonStore>,
     /// じゃんけんの賭け金預かり台帳（元: EscrowLedger）。
@@ -45,11 +45,11 @@ pub struct Data {
     /// じゃんけんの起動時返金を済ませたか（元: Janken._refunded）。
     pub janken_refunded: AtomicBool,
     /// 対局復旧スナップショットの保存先（元: core/game/hub/game_restore.py）。
-    pub game_restore: Mutex<JsonStore>,
+    pub game_restore: Arc<Mutex<JsonStore>>,
     /// じゃんけんを開催中のチャンネル ID（元: Janken.games のキー）。
     pub janken_active_channels: Mutex<HashSet<u64>>,
     /// 神経衰弱を開催中のチャンネル ID（元: Shinkei.games のキー）。
-    pub shinkei_active_channels: Mutex<HashSet<u64>>,
+    pub shinkei_active_channels: Arc<Mutex<HashSet<u64>>>,
     /// 究極の二択を開催中のチャンネル ID（元: TwoChoice.active）。
     pub twochoice_active_channels: Mutex<HashSet<u64>>,
     /// サーバーアシストの設定ストア（guild_settings を shared KV で保持）。
@@ -62,13 +62,13 @@ pub struct Data {
     /// ギャンブル配線（slot/double/blackjack/bj_duel/dice、バッチ AL）。
     pub gambling: Mutex<crate::features::game::gambling::GamblingFeature>,
     /// 対戦ゲームの Elo レート（元: core/game/hub/elo.py）。リモート未接続。
-    pub elo: Mutex<EloStore>,
+    pub elo: Arc<Mutex<EloStore>>,
     /// 五目並べを開催中のチャンネル ID（元: Gomoku.games のキー）。
-    pub gomoku_active_channels: Mutex<HashSet<u64>>,
+    pub gomoku_active_channels: Arc<Mutex<HashSet<u64>>>,
     /// 四目並べを開催中のチャンネル ID（元: Connect4.games のキー）。
-    pub connect4_active_channels: Mutex<HashSet<u64>>,
+    pub connect4_active_channels: Arc<Mutex<HashSet<u64>>>,
     /// オセロを開催中のチャンネル ID（元: Othello.games のキー）。
-    pub othello_active_channels: Mutex<HashSet<u64>>,
+    pub othello_active_channels: Arc<Mutex<HashSet<u64>>>,
     /// 花火大会を開催中のチャンネル ID（元: Hanabi.games のキー）。
     pub hanabi_active_channels: Mutex<HashSet<u64>>,
     /// こいこいを開催中のチャンネル ID（元: Koikoi.games のキー）。
@@ -92,7 +92,7 @@ pub struct Data {
     pub party_active_channels: Mutex<HashSet<(u64, &'static str)>>,
     /// 再起動復旧したセッション（バッチ AR）。キーはチャンネル ID。
     /// 対話は hub のステップ駆動で受ける。
-    pub restored_games: Mutex<HashMap<u64, crate::features::game::hub::RestoredSlot>>,
+    pub restored_games: Arc<Mutex<HashMap<u64, crate::features::game::hub::RestoredSlot>>>,
     /// フラッシュ暗算の回答待ち（元: Flash Cog の保留状態。バッチ AQ）。
     pub flash_pending: crate::features::game::flash::FlashPending,
     /// しりとりの開催中ゲーム（元: Shiritori Cog のチャンネル別ゲーム）。
@@ -174,6 +174,20 @@ pub struct Data {
     pub help_catalog: std::sync::OnceLock<crate::logic::help::help::Catalog>,
 }
 
+/// 復旧セッション（hub のステップ駆動と手番タイマー）が Data から必要とする
+/// 共有状態の束。タイマータスクが所有できるよう Arc クローンで構成する。
+#[derive(Clone)]
+pub struct RestoreCtx {
+    pub game_restore: Arc<Mutex<JsonStore>>,
+    pub party_ranking: Arc<Mutex<PartyRanking>>,
+    pub elo: Arc<Mutex<EloStore>>,
+    pub restored_games: Arc<Mutex<HashMap<u64, crate::features::game::hub::RestoredSlot>>>,
+    pub shinkei_active_channels: Arc<Mutex<HashSet<u64>>>,
+    pub gomoku_active_channels: Arc<Mutex<HashSet<u64>>>,
+    pub connect4_active_channels: Arc<Mutex<HashSet<u64>>>,
+    pub othello_active_channels: Arc<Mutex<HashSet<u64>>>,
+}
+
 impl Default for Data {
     fn default() -> Self {
         Self::new()
@@ -188,7 +202,7 @@ impl Data {
             gauge_active_channels: Mutex::new(HashSet::new()),
             wallet: Arc::new(crate::features::game::wallet::Wallet::load_default()),
             game_records: Mutex::new(GameRecordsStore::new()),
-            party_ranking: Mutex::new({
+            party_ranking: Arc::new(Mutex::new({
                 // Python 版は各 Cog の import 時に register される。
                 let mut ranking = PartyRanking::new(false);
                 ranking.register(crate::features::game::janken::GAME_ID);
@@ -215,26 +229,29 @@ impl Data {
                 ranking.register(crate::features::game::jinrou::GAME_ID);
                 ranking.register(crate::features::game::bingo::GAME_ID);
                 ranking.register(crate::features::game::ngword::GAME_ID);
+                ranking.register(crate::features::game::doubt::GAME_ID);
+                ranking.register(crate::features::game::babanuki::GAME_ID);
+                ranking.register(crate::features::game::daifugo::GAME_ID);
                 ranking
-            }),
+            })),
             prison: Mutex::new(load_prison_store()),
             janken_escrow: Mutex::new(crate::features::game::janken::EscrowLedger::load()),
             janken_refunded: AtomicBool::new(false),
-            game_restore: Mutex::new(JsonStore::load_with(
+            game_restore: Arc::new(Mutex::new(JsonStore::load_with(
                 crate::features::game::data_file("game_restore.json"),
                 // game_restore のフラッシュ設定（5件 / 10秒）。
                 DirtyFlush::new(5, std::time::Duration::from_secs(10)),
-            )),
+            ))),
             janken_active_channels: Mutex::new(HashSet::new()),
-            shinkei_active_channels: Mutex::new(HashSet::new()),
+            shinkei_active_channels: Arc::new(Mutex::new(HashSet::new())),
             twochoice_active_channels: Mutex::new(HashSet::new()),
             guild_settings: Arc::new(support::GuildSettingsStore::new()),
             assist: support::AssistState::new(),
             gambling: Mutex::new(crate::features::game::gambling::GamblingFeature::load_default()),
-            elo: Mutex::new(EloStore::new()),
-            gomoku_active_channels: Mutex::new(HashSet::new()),
-            connect4_active_channels: Mutex::new(HashSet::new()),
-            othello_active_channels: Mutex::new(HashSet::new()),
+            elo: Arc::new(Mutex::new(EloStore::new())),
+            gomoku_active_channels: Arc::new(Mutex::new(HashSet::new())),
+            connect4_active_channels: Arc::new(Mutex::new(HashSet::new())),
+            othello_active_channels: Arc::new(Mutex::new(HashSet::new())),
             hanabi_active_channels: Mutex::new(HashSet::new()),
             koikoi_active_channels: Mutex::new(HashSet::new()),
             babanuki_active_channels: Mutex::new(HashSet::new()),
@@ -245,7 +262,7 @@ impl Data {
             uno_active_channels: Mutex::new(HashSet::new()),
             daifugo_active_channels: Mutex::new(HashSet::new()),
             party_active_channels: Mutex::new(HashSet::new()),
-            restored_games: Mutex::new(HashMap::new()),
+            restored_games: Arc::new(Mutex::new(HashMap::new())),
             flash_pending: Mutex::new(HashMap::new()),
             shiritori_games: Mutex::new(HashMap::new()),
             nyokki_matches: Mutex::new(HashMap::new()),
@@ -307,6 +324,20 @@ impl Data {
     /// 起動からの経過秒（Python 版 `time.monotonic()` と同じ単調時計の役割）。
     pub fn monotonic_now(&self) -> f64 {
         self.started_at.elapsed().as_secs_f64()
+    }
+
+    /// 復旧セッション用の共有状態の束を取り出す。
+    pub fn restore_ctx(&self) -> RestoreCtx {
+        RestoreCtx {
+            game_restore: self.game_restore.clone(),
+            party_ranking: self.party_ranking.clone(),
+            elo: self.elo.clone(),
+            restored_games: self.restored_games.clone(),
+            shinkei_active_channels: self.shinkei_active_channels.clone(),
+            gomoku_active_channels: self.gomoku_active_channels.clone(),
+            connect4_active_channels: self.connect4_active_channels.clone(),
+            othello_active_channels: self.othello_active_channels.clone(),
+        }
     }
 }
 

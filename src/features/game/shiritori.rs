@@ -115,7 +115,7 @@ pub async fn shiritori(ctx: Context<'_>) -> Result<(), Error> {
         .lock()
         .unwrap()
         .remove(&channel_id);
-    clear_session(ctx.data(), GAME_ID, channel_id);
+    clear_session(&ctx.data().restore_ctx(), GAME_ID, channel_id);
     result
 }
 
@@ -187,7 +187,7 @@ async fn run_session(ctx: Context<'_>) -> Result<(), Error> {
         let (uid, last_word) = {
             let mut g = game.lock().unwrap();
             save_session(
-                ctx.data(),
+                &ctx.data().restore_ctx(),
                 GAME_ID,
                 channel_id.get(),
                 guild_id,

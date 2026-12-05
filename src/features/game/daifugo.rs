@@ -11,7 +11,6 @@
 //! TODO(未移植への依存):
 //! - 場の画像（table_image）は未配線で、場札はテキスト表示。
 //! - パネルは Components V2 の代替として Embed＋ボタンで送る。
-//! - 勝敗の party_ranking 記録は未配線（Python 版は勝者を記録する）。
 //! - 再起動復旧（スナップショット）は未配線。
 
 use std::time::Duration;
@@ -31,6 +30,9 @@ use crate::features::{Context, Error};
 use crate::logic::game::daifugo::{
     card_label, play_label, DaifugoGame, Phase, BOT_IDS, MAX_PLAYERS, MIN_PLAYERS,
 };
+
+/// party_ranking のゲーム ID（Python 版 GAME_ID）。
+pub const GAME_ID: &str = "daifugo";
 
 /// 募集時間（Python 版 RECRUIT_SECONDS）。
 const RECRUIT_SECONDS: u64 = 30;
@@ -439,9 +441,6 @@ async fn play_flow(
             let pos = game.finished.iter().position(|u| *u == uid).unwrap_or(0) + 1;
             text += &format!(" {} さんが上がりました（{pos}番目）。", name_of(uid));
         }
-        if game.auto_ended {
-            text += " Bot を除く全員が2回連続でパスしたため、対局を自動終了します。";
-        }
         return Some(text);
     }
     None
@@ -458,19 +457,39 @@ async fn finish(ctx: Context<'_>, game: &DaifugoGame, panel: &mut Message) -> Re
                 .components(vec![]),
         )
         .await?;
-    let results: Vec<String> = game
-        .results()
+    let results = game.results();
+    let lines: Vec<String> = results
         .iter()
         .map(|(uid, title)| format!("{title}: {}", name_of(*uid)))
         .collect();
+    let mut text = if lines.is_empty() {
+        "（なし）".to_string()
+    } else {
+        lines.join("\n")
+    };
+    if game.auto_ended {
+        text = format!(
+            "Bot を除く全員が2回連続でパスしたため、対局を自動終了しました。残り手札の少ない順に順位を付けています。\n{text}"
+        );
+    }
+    // Python 版 finish と同じく、人間2人以上のときだけ大富豪を記録する。
+    let humans = game
+        .players
+        .iter()
+        .filter(|p| !DaifugoGame::is_bot(**p))
+        .count();
+    if humans < 2 {
+        text += "\n（人間が2人以上いないゲームはランキングに数えません）";
+    } else if let Some((top, _)) = results.first() {
+        if !DaifugoGame::is_bot(*top) && *top > 0 {
+            let guild_id = ctx.guild_id().map(|g| g.get()).unwrap_or(0);
+            super::party::record_wins(ctx.data(), guild_id, GAME_ID, &[*top as u64]);
+        }
+    }
     channel_id
         .send_message(
             http,
-            CreateMessage::new().embed(
-                CreateEmbed::new()
-                    .title("大富豪 終了")
-                    .description(format!("結果:\n{}", results.join("\n"))),
-            ),
+            CreateMessage::new().embed(CreateEmbed::new().title("大富豪 終了").description(text)),
         )
         .await?;
     Ok(())

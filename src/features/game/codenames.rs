@@ -37,9 +37,6 @@ pub const GAME_ID: &str = "codenames";
 
 use super::lobby::{prompt_modal, respond_ephemeral};
 
-/// 全体の無操作タイムアウト（配線側の目安）。
-const IDLE_SECONDS: u64 = 900;
-
 /// セッション状態（チーム分けとリーダー）。
 struct Session {
     red: Vec<u64>,
@@ -391,20 +388,9 @@ async fn run_game(ctx: Context<'_>, session: Session, mut panel: Message) -> Res
             )
             .await?;
         note = String::new();
-        let next = tokio::time::timeout(Duration::from_secs(IDLE_SECONDS), stream.next()).await;
-        let Ok(Some(interaction)) = next else {
-            panel
-                .edit(
-                    http,
-                    EditMessage::new()
-                        .embed(
-                            CreateEmbed::new()
-                                .title("コードネーム")
-                                .description("長時間操作がなかったため終了しました。"),
-                        )
-                        .components(vec![]),
-                )
-                .await?;
+        // Python 版の盤面パネルは timeout=None で、無操作での終了は無い。
+        // 操作受付が終わった場合だけ打ち切る。
+        let Some(interaction) = stream.next().await else {
             return Ok(());
         };
         let uid = interaction.user.id.get();

@@ -31,7 +31,7 @@ use serenity::{
     CreateSelectMenuKind, CreateSelectMenuOption, Message,
 };
 
-use crate::features::{Context, Data, Error};
+use crate::features::{Context, Error, RestoreCtx};
 use crate::logic::game::hub::elo::{format_draw_line, format_match_line};
 use crate::logic::game::othello::{
     choose_ai_move, labelled_moves, legal_moves, new_board, play_move, score, Board, Cell, SIZE,
@@ -215,7 +215,7 @@ pub fn state_json(session: &Session) -> Json {
 }
 
 /// 対人戦の結果記録（元: record_result）。付け加えるレート行を返す。
-fn record_result(data: &Data, guild_id: u64, session: &Session) -> String {
+fn record_result(data: &RestoreCtx, guild_id: u64, session: &Session) -> String {
     let Some(white) = session.white else {
         return String::new();
     };
@@ -250,7 +250,7 @@ fn record_result(data: &Data, guild_id: u64, session: &Session) -> String {
 }
 
 /// 終了本文（Python 版 _play_loop の outcome＋スコア行）。
-pub fn outcome_text(data: &Data, guild_id: u64, session: &Session) -> String {
+pub fn outcome_text(data: &RestoreCtx, guild_id: u64, session: &Session) -> String {
     let (black_score, white_score) = score(&session.board);
     let mut outcome = if black_score == white_score {
         "引き分け".to_string()
@@ -451,7 +451,7 @@ async fn run_game(ctx: Context<'_>, guild_id: u64, mut session: Session) -> Resu
         .await?;
     let mut stream = Box::pin(panel.await_component_interactions(&shard).stream());
     play_loop(ctx, guild_id, &mut session, &mut panel, &mut stream, &font).await?;
-    let outcome = outcome_text(ctx.data(), guild_id, &session);
+    let outcome = outcome_text(&ctx.data().restore_ctx(), guild_id, &session);
     edit_board_panel(
         http,
         &mut panel,
@@ -463,7 +463,7 @@ async fn run_game(ctx: Context<'_>, guild_id: u64, mut session: Session) -> Resu
         )),
     )
     .await?;
-    clear_session(ctx.data(), GAME_ID, channel_id.get());
+    clear_session(&ctx.data().restore_ctx(), GAME_ID, channel_id.get());
     Ok(())
 }
 
@@ -482,7 +482,7 @@ async fn play_loop(
     let mut idle = 0usize;
     loop {
         save_session(
-            ctx.data(),
+            &ctx.data().restore_ctx(),
             GAME_ID,
             channel_id.get(),
             guild_id,
@@ -713,7 +713,7 @@ pub struct RestoredOthello {
 /// 復旧開始: 盤面パネルを出し直して手番を進める。
 pub async fn restore_start(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     guild_id: u64,
     channel_id: u64,
     state: &Json,
@@ -751,7 +751,7 @@ pub async fn restore_start(
 /// 終了表示にしてスナップショットを消す（run_game の後段）。
 async fn restore_finish(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     restored: &mut RestoredOthello,
 ) -> Result<(), Error> {
     let outcome = outcome_text(data, restored.guild_id, &restored.session);
@@ -774,7 +774,7 @@ async fn restore_finish(
 /// true = 人間の手番待ちで継続、false = 終了した。
 async fn restore_advance(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     restored: &mut RestoredOthello,
 ) -> Result<bool, Error> {
     let channel_id = restored.panel.channel_id.get();
@@ -851,7 +851,7 @@ async fn restore_advance(
 /// true = 継続、false = 終了した。
 pub async fn restore_step(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     restored: &mut RestoredOthello,
     interaction: &ComponentInteraction,
 ) -> Result<bool, Error> {
@@ -884,6 +884,40 @@ pub async fn restore_step(
         mv.1,
     );
     restored.session.pass_count = 0;
+    restored.session.turn = restored.session.turn.opponent();
+    restore_advance(http, data, restored).await
+}
+
+/// 復旧セッションの手番時間切れ（run_game の時間切れ処理のステップ版）。
+/// パス扱いにし、両者連続のパス（pass_count 2）で終了する。
+/// true = 継続、false = 終了した。
+pub async fn restore_timeout_step(
+    http: &serenity::Context,
+    data: &RestoreCtx,
+    restored: &mut RestoredOthello,
+) -> Result<bool, Error> {
+    let label = if restored.session.turn == Cell::Black {
+        player_label(Some(restored.session.black))
+    } else {
+        player_label(restored.session.white)
+    };
+    edit_board_panel(
+        http,
+        &mut restored.panel,
+        panel_embed(
+            &format!("{label} さんは時間切れのためパスしました。"),
+            None,
+            false,
+        ),
+        vec![],
+        None,
+    )
+    .await?;
+    restored.session.pass_count += 1;
+    if restored.session.pass_count >= 2 {
+        restore_finish(http, data, restored).await?;
+        return Ok(false);
+    }
     restored.session.turn = restored.session.turn.opponent();
     restore_advance(http, data, restored).await
 }

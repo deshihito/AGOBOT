@@ -25,8 +25,6 @@
 //!   ハブとゲームが並行して残る）。
 //! - ランキング表示は PNG ではなくテキスト Embed で、表示名は
 //!   メンション（Python 版は PNG＋ユーザー名）。
-//! - 復旧セッションには手番タイマーが無い（Python 版は復旧後も
-//!   ループで時間切れ処理をする）。
 //! - パネルワープ（core/panel_warps）は未配線のため、ハブに
 //!   ワープボタンを出さない。
 //! - 大富豪のルール選択・花札の対戦モード選択・ワードウルフの
@@ -34,8 +32,8 @@
 //!   引数を取らないため開始には反映されない（人狼のレーティング
 //!   画面と UNO の強制終了も同様に未配線で、押すと案内を返す）。
 
-use std::sync::Arc;
-use std::time::Duration;
+use std::sync::{Arc, Mutex as StdMutex};
+use std::time::{Duration, Instant};
 
 use poise::futures_util::StreamExt;
 use poise::serenity_prelude as serenity;
@@ -46,7 +44,7 @@ use serenity::{
 };
 use tokio::sync::Mutex as AsyncMutex;
 
-use crate::features::{Context, Data, Error};
+use crate::features::{Context, Data, Error, RestoreCtx};
 use crate::logic::game::hub::elo;
 use crate::logic::game::hub::party_ranking::{self, PartyRanking};
 use crate::logic::game::hub::prison::{self, JailbreakOutcome, PrisonStore};
@@ -1105,6 +1103,8 @@ async fn dispatch_start(
 pub struct RestoredSlot {
     pub game_id: &'static str,
     pub session: Arc<AsyncMutex<RestoredGame>>,
+    /// 最後に操作があった時刻（手番タイマーの起点）。
+    pub last_activity: Arc<StdMutex<Instant>>,
 }
 
 /// 復旧したセッション本体。
@@ -1141,21 +1141,22 @@ fn json_i64(v: Option<&Json>) -> Option<i64> {
 
 /// 起動時の復旧（main の setup から呼ぶ）。
 pub async fn restore_on_startup(http: &serenity::Context, data: &Data) {
-    let snapshot = data.game_restore.lock().unwrap().state().clone();
+    let ctx = data.restore_ctx();
+    let snapshot = ctx.game_restore.lock().unwrap().state().clone();
     for game_id in RESTORE_GAME_IDS {
         let Some(Json::Obj(section)) = snapshot.get(game_id) else {
             continue;
         };
         let entries: Vec<(String, Json)> = section.clone();
         for (key, entry) in entries {
-            restore_entry(http, data, game_id, &key, &entry).await;
+            restore_entry(http, &ctx, game_id, &key, &entry).await;
         }
     }
 }
 
 async fn restore_entry(
     http: &serenity::Context,
-    data: &Data,
+    ctx: &RestoreCtx,
     game_id: &str,
     key: &str,
     entry: &Json,
@@ -1164,13 +1165,13 @@ async fn restore_entry(
         .map(|v| v as u64)
         .or_else(|| key.parse::<u64>().ok());
     let Some(channel_id) = channel_id else {
-        clear_restore_entry(data, game_id, key);
+        clear_restore_entry(ctx, game_id, key);
         return;
     };
     // チャンネルが消えていれば掃除する（Python 版 reconcile）。
     let channel = serenity::ChannelId::new(channel_id).to_channel(http).await;
     let Ok(channel) = channel else {
-        clear_restore_entry(data, game_id, key);
+        clear_restore_entry(ctx, game_id, key);
         return;
     };
     let guild_id = json_i64(entry.get("guild_id"))
@@ -1178,61 +1179,80 @@ async fn restore_entry(
         .or_else(|| channel.guild().map(|g| g.id.get()))
         .unwrap_or(0);
     let Some(state) = entry.get("state").filter(|s| matches!(s, Json::Obj(_))) else {
-        clear_restore_entry(data, game_id, key);
+        clear_restore_entry(ctx, game_id, key);
         return;
     };
     match game_id {
         "shinkei" => {
-            match super::shinkei::restore_start(http, data, guild_id, channel_id, state).await {
+            match super::shinkei::restore_start(http, ctx, guild_id, channel_id, state).await {
                 Ok(Some(restored)) => {
-                    data.shinkei_active_channels
-                        .lock()
-                        .unwrap()
-                        .insert(channel_id);
-                    register_restored(data, channel_id, "shinkei", RestoredGame::Shinkei(restored));
-                }
-                _ => clear_restore_entry(data, game_id, key),
-            }
-        }
-        "gomoku" => {
-            match super::gomoku::restore_start(http, data, guild_id, channel_id, state).await {
-                Ok(Some(restored)) => {
-                    data.gomoku_active_channels
-                        .lock()
-                        .unwrap()
-                        .insert(channel_id);
-                    register_restored(data, channel_id, "gomoku", RestoredGame::Gomoku(restored));
-                }
-                _ => clear_restore_entry(data, game_id, key),
-            }
-        }
-        "connect4" => {
-            match super::connect4::restore_start(http, data, guild_id, channel_id, state).await {
-                Ok(Some(restored)) => {
-                    data.connect4_active_channels
+                    ctx.shinkei_active_channels
                         .lock()
                         .unwrap()
                         .insert(channel_id);
                     register_restored(
-                        data,
+                        http,
+                        ctx,
+                        channel_id,
+                        "shinkei",
+                        RestoredGame::Shinkei(restored),
+                    );
+                }
+                _ => clear_restore_entry(ctx, game_id, key),
+            }
+        }
+        "gomoku" => {
+            match super::gomoku::restore_start(http, ctx, guild_id, channel_id, state).await {
+                Ok(Some(restored)) => {
+                    ctx.gomoku_active_channels
+                        .lock()
+                        .unwrap()
+                        .insert(channel_id);
+                    register_restored(
+                        http,
+                        ctx,
+                        channel_id,
+                        "gomoku",
+                        RestoredGame::Gomoku(restored),
+                    );
+                }
+                _ => clear_restore_entry(ctx, game_id, key),
+            }
+        }
+        "connect4" => {
+            match super::connect4::restore_start(http, ctx, guild_id, channel_id, state).await {
+                Ok(Some(restored)) => {
+                    ctx.connect4_active_channels
+                        .lock()
+                        .unwrap()
+                        .insert(channel_id);
+                    register_restored(
+                        http,
+                        ctx,
                         channel_id,
                         "connect4",
                         RestoredGame::Connect4(restored),
                     );
                 }
-                _ => clear_restore_entry(data, game_id, key),
+                _ => clear_restore_entry(ctx, game_id, key),
             }
         }
         "othello" => {
-            match super::othello::restore_start(http, data, guild_id, channel_id, state).await {
+            match super::othello::restore_start(http, ctx, guild_id, channel_id, state).await {
                 Ok(Some(restored)) => {
-                    data.othello_active_channels
+                    ctx.othello_active_channels
                         .lock()
                         .unwrap()
                         .insert(channel_id);
-                    register_restored(data, channel_id, "othello", RestoredGame::Othello(restored));
+                    register_restored(
+                        http,
+                        ctx,
+                        channel_id,
+                        "othello",
+                        RestoredGame::Othello(restored),
+                    );
                 }
-                _ => clear_restore_entry(data, game_id, key),
+                _ => clear_restore_entry(ctx, game_id, key),
             }
         }
         // 復旧ドライバの無いゲームは、有効なエントリを残す。
@@ -1240,18 +1260,27 @@ async fn restore_entry(
     }
 }
 
-fn register_restored(data: &Data, channel_id: u64, game_id: &'static str, game: RestoredGame) {
-    data.restored_games.lock().unwrap().insert(
-        channel_id,
-        RestoredSlot {
-            game_id,
-            session: Arc::new(AsyncMutex::new(game)),
-        },
-    );
+fn register_restored(
+    http: &serenity::Context,
+    ctx: &RestoreCtx,
+    channel_id: u64,
+    game_id: &'static str,
+    game: RestoredGame,
+) {
+    let slot = RestoredSlot {
+        game_id,
+        session: Arc::new(AsyncMutex::new(game)),
+        last_activity: Arc::new(StdMutex::new(Instant::now())),
+    };
+    ctx.restored_games
+        .lock()
+        .unwrap()
+        .insert(channel_id, slot.clone());
+    spawn_turn_timer(http.clone(), ctx.clone(), channel_id, slot);
 }
 
-fn clear_restore_entry(data: &Data, game_id: &str, key: &str) {
-    let mut store = data.game_restore.lock().unwrap();
+fn clear_restore_entry(ctx: &RestoreCtx, game_id: &str, key: &str) {
+    let mut store = ctx.game_restore.lock().unwrap();
     store.update(|root| {
         if let Json::Obj(sections) = root {
             if let Some((_, Json::Obj(entries))) = sections.iter_mut().find(|(k, _)| k == game_id) {
@@ -1261,34 +1290,103 @@ fn clear_restore_entry(data: &Data, game_id: &str, key: &str) {
     });
 }
 
-fn unregister_restored(data: &Data, channel_id: u64, game_id: &str) {
-    data.restored_games.lock().unwrap().remove(&channel_id);
+fn unregister_restored(ctx: &RestoreCtx, channel_id: u64, game_id: &str) {
+    ctx.restored_games.lock().unwrap().remove(&channel_id);
     match game_id {
         "shinkei" => {
-            data.shinkei_active_channels
+            ctx.shinkei_active_channels
                 .lock()
                 .unwrap()
                 .remove(&channel_id);
         }
         "gomoku" => {
-            data.gomoku_active_channels
+            ctx.gomoku_active_channels
                 .lock()
                 .unwrap()
                 .remove(&channel_id);
         }
         "connect4" => {
-            data.connect4_active_channels
+            ctx.connect4_active_channels
                 .lock()
                 .unwrap()
                 .remove(&channel_id);
         }
         "othello" => {
-            data.othello_active_channels
+            ctx.othello_active_channels
                 .lock()
                 .unwrap()
                 .remove(&channel_id);
         }
         _ => {}
+    }
+}
+
+/// 復旧セッションの手番時間（各ゲームの TURN_SECONDS と同じ）。
+fn turn_seconds(game_id: &str) -> u64 {
+    match game_id {
+        "shinkei" => 30,
+        _ => 60,
+    }
+}
+
+/// 復旧セッションの手番タイマー（Python 版は復旧後もループで時間切れ
+/// 処理をする）。手番時間が過ぎたまま操作が無ければ、各ゲームの
+/// 時間切れステップを1手番分だけ進める。
+fn spawn_turn_timer(http: serenity::Context, ctx: RestoreCtx, channel_id: u64, slot: RestoredSlot) {
+    let secs = turn_seconds(slot.game_id);
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(Duration::from_secs(secs)).await;
+            // 登録が外れている（終了・差し替え）なら止める。
+            {
+                let map = ctx.restored_games.lock().unwrap();
+                match map.get(&channel_id) {
+                    Some(current) if Arc::ptr_eq(&current.session, &slot.session) => {}
+                    _ => break,
+                }
+            }
+            // 直近の操作から手番時間が経っていなければ待つ。
+            if slot.last_activity.lock().unwrap().elapsed() < Duration::from_secs(secs) {
+                continue;
+            }
+            let active = {
+                let mut guard = slot.session.lock().await;
+                restore_timeout_step(&http, &ctx, &mut guard).await
+            };
+            if !active {
+                unregister_restored(&ctx, channel_id, slot.game_id);
+                break;
+            }
+            *slot.last_activity.lock().unwrap() = Instant::now();
+        }
+    });
+}
+
+/// 復旧セッションの時間切れを1手番分進める。true = 継続。
+async fn restore_timeout_step(
+    http: &serenity::Context,
+    ctx: &RestoreCtx,
+    game: &mut RestoredGame,
+) -> bool {
+    match game {
+        RestoredGame::Shinkei(session) => {
+            match super::shinkei::restore_timeout_step(http, ctx, session).await {
+                Ok(super::shinkei::RestoredStep::Finished) => false,
+                Ok(_) => true,
+                Err(_) => true,
+            }
+        }
+        RestoredGame::Gomoku(session) => super::gomoku::restore_timeout_step(http, ctx, session)
+            .await
+            .unwrap_or(true),
+        RestoredGame::Connect4(session) => {
+            super::connect4::restore_timeout_step(http, ctx, session)
+                .await
+                .unwrap_or(true)
+        }
+        RestoredGame::Othello(session) => super::othello::restore_timeout_step(http, ctx, session)
+            .await
+            .unwrap_or(true),
     }
 }
 
@@ -1308,10 +1406,12 @@ pub async fn handle_restored_component(
     let Some(slot) = slot else {
         return;
     };
+    *slot.last_activity.lock().unwrap() = Instant::now();
+    let ctx = data.restore_ctx();
     let mut guard = slot.session.lock().await;
     let active = match &mut *guard {
         RestoredGame::Shinkei(session) => {
-            match super::shinkei::restore_step(http, data, session, interaction).await {
+            match super::shinkei::restore_step(http, &ctx, session, interaction).await {
                 Ok(super::shinkei::RestoredStep::Active) => true,
                 Ok(super::shinkei::RestoredStep::MissPending) => {
                     // 外した 2 枚は少し見せてから裏返す（遅延タスク）。
@@ -1331,24 +1431,24 @@ pub async fn handle_restored_component(
             }
         }
         RestoredGame::Gomoku(session) => {
-            super::gomoku::restore_step(http, data, session, interaction)
+            super::gomoku::restore_step(http, &ctx, session, interaction)
                 .await
                 .unwrap_or(true)
         }
         RestoredGame::Connect4(session) => {
-            super::connect4::restore_step(http, data, session, interaction)
+            super::connect4::restore_step(http, &ctx, session, interaction)
                 .await
                 .unwrap_or(true)
         }
         RestoredGame::Othello(session) => {
-            super::othello::restore_step(http, data, session, interaction)
+            super::othello::restore_step(http, &ctx, session, interaction)
                 .await
                 .unwrap_or(true)
         }
     };
     drop(guard);
     if !active {
-        unregister_restored(data, channel_id, slot.game_id);
+        unregister_restored(&ctx, channel_id, slot.game_id);
     }
 }
 

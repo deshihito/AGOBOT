@@ -8,9 +8,10 @@
 //!
 //! TODO(未移植への依存):
 //! - パネルは Components V2 の代替として Embed＋セレクトで送る。
-//! - 引く位置のセレクトは25件まで（手札が26枚以上ある手番では
-//!   26枚目以降を選べない。配布直後のペア捨てで通常は収まる）。
-//! - 勝敗の party_ranking 記録は未配線（Python 版は勝者を記録する）。
+//! - 手札・背向きカードの画像（hand_file / backs_file）は未配線で、
+//!   手札は本人の ephemeral テキスト、位置はセレクトで代替する。
+//! - 時間切れの代打ちは Python 版が d1（autoplay）に委ねるが、
+//!   Rust 版はフォールバック相当のランダム引きで代替する。
 
 use std::time::Duration;
 
@@ -32,8 +33,13 @@ use super::mentions;
 
 /// 募集時間（Python 版 RECRUIT_SECONDS）。
 const RECRUIT_SECONDS: u64 = 30;
-/// 人の手番の制限時間（配線側の目安。過ぎたらランダムに引く）。
-const TURN_SECONDS: u64 = 120;
+/// 人の手番の制限時間（Python 版 TURN_SECONDS。過ぎたら代打ち）。
+const TURN_SECONDS: u64 = 30;
+/// 引く位置セレクトの1ページ件数（Discord のセレクト上限）。
+const DRAW_PAGE: usize = 25;
+
+/// party_ranking のゲーム ID（Python 版 GAME_ID）。
+pub const GAME_ID: &str = "babanuki";
 
 pub fn lobby_note(host_id: u64, members: &[LobbyMember]) -> String {
     let ids: Vec<u64> = members.iter().map(|m| m.user_id).collect();
@@ -86,7 +92,13 @@ fn panel_embed(game: &BabanukiGame, note: &str) -> CreateEmbed {
 }
 
 /// 引く位置のセレクト（相手の手札は裏向きなので位置だけを示す）。
+/// 手札が25枚を超える場合はページ送りボタンで全位置を選べるようにする
+/// （Python 版は位置ごとのボタンで全位置を出す）。
 fn draw_components(game: &BabanukiGame) -> Vec<CreateActionRow> {
+    draw_components_page(game, 0)
+}
+
+fn draw_components_page(game: &BabanukiGame, page: usize) -> Vec<CreateActionRow> {
     if game.phase != Phase::Playing {
         return vec![];
     }
@@ -97,16 +109,32 @@ fn draw_components(game: &BabanukiGame) -> Vec<CreateActionRow> {
         return vec![];
     };
     let count = game.hands.get(&target).map(|h| h.len()).unwrap_or(0);
-    let options: Vec<CreateSelectMenuOption> = (0..count.min(25))
+    let pages = count.div_ceil(DRAW_PAGE).max(1);
+    let page = page.min(pages - 1);
+    let start = page * DRAW_PAGE;
+    let options: Vec<CreateSelectMenuOption> = (start..count.min(start + DRAW_PAGE))
         .map(|i| CreateSelectMenuOption::new(format!("{}枚目", i + 1), i.to_string()))
         .collect();
     if options.is_empty() {
         return vec![];
     }
-    vec![CreateActionRow::SelectMenu(
+    let mut rows = vec![CreateActionRow::SelectMenu(
         CreateSelectMenu::new("babanuki:draw", CreateSelectMenuKind::String { options })
             .placeholder(format!("{} の手札から引く位置を選ぶ", name_of(target))),
-    )]
+    )];
+    if pages > 1 {
+        rows.push(CreateActionRow::Buttons(vec![
+            serenity::CreateButton::new("babanuki:draw_prev")
+                .label("◀ 前の25枚")
+                .style(serenity::ButtonStyle::Secondary)
+                .disabled(page == 0),
+            serenity::CreateButton::new("babanuki:draw_next")
+                .label("次の25枚 ▶")
+                .style(serenity::ButtonStyle::Secondary)
+                .disabled(page + 1 >= pages),
+        ]));
+    }
+    rows
 }
 
 /// ババ抜きの募集と対戦を進行します（元: Babanuki.start_recruit）
@@ -218,13 +246,9 @@ async fn run_game(
             match turn {
                 Ok(text) => note = text,
                 Err(_) => {
-                    // 時間切れはランダムな位置を引く。
-                    note = random_draw(
-                        &mut game,
-                        &mut rng,
-                        current,
-                        "時間切れのため自動で引きました。",
-                    );
+                    // 時間切れは代打ち（Python 版は autoplay、失敗時は
+                    // ランダム）。Rust 版はランダムな位置を引く。
+                    note = timeout_draw(&mut game, &mut rng, current);
                 }
             }
         }
@@ -244,6 +268,34 @@ async fn run_game(
 fn bot_draw(game: &mut BabanukiGame, rng: &mut StdRng) -> String {
     let current = game.current().unwrap_or(BOT_ID);
     random_draw(game, rng, current, "")
+}
+
+/// 時間切れの代打ち（Python 版 idle_turn のフォールバック文面）。
+fn timeout_draw(game: &mut BabanukiGame, rng: &mut StdRng, uid: u64) -> String {
+    let Some(target) = game.target_of(uid) else {
+        return String::new();
+    };
+    let count = game.hands.get(&target).map(|h| h.len()).unwrap_or(0);
+    if count == 0 {
+        return String::new();
+    }
+    let pos = rng.gen_range(0..count);
+    let (_card, pairs) = game.draw(uid, pos, rng);
+    let mut text = format!(
+        "{} さんは時間切れのため、ランダムに{}番目のカードを引きました。",
+        name_of(uid),
+        pos + 1
+    );
+    if !pairs.is_empty() {
+        text += &format!(" ペアがそろって{}組捨てました。", pairs.len());
+    }
+    if game.finished.contains(&uid) {
+        text += " 上がりです！";
+    }
+    if game.finished.contains(&target) {
+        text += &format!(" {} さんは上がりです！", name_of(target));
+    }
+    text
 }
 
 /// ランダムな位置を引いて結果文を返す。
@@ -296,14 +348,39 @@ async fn take_turn(
     rng: &mut StdRng,
 ) -> String {
     let http = ctx.serenity_context();
+    let mut page = 0usize;
     loop {
         let Some(interaction) = stream.next().await else {
             return String::new();
         };
+        let uid = interaction.user.id.get();
+        if interaction.data.custom_id == "babanuki:draw_prev"
+            || interaction.data.custom_id == "babanuki:draw_next"
+        {
+            if Some(uid) != game.current() {
+                let _ = respond_ephemeral(http, &interaction, "あなたの番ではありません。").await;
+                continue;
+            }
+            if interaction.data.custom_id == "babanuki:draw_prev" {
+                page = page.saturating_sub(1);
+            } else {
+                page += 1;
+            }
+            let _ = interaction
+                .create_response(
+                    http,
+                    serenity::CreateInteractionResponse::UpdateMessage(
+                        serenity::CreateInteractionResponseMessage::new()
+                            .embed(panel_embed(game, ""))
+                            .components(draw_components_page(game, page)),
+                    ),
+                )
+                .await;
+            continue;
+        }
         if interaction.data.custom_id != "babanuki:draw" {
             continue;
         }
-        let uid = interaction.user.id.get();
         if Some(uid) != game.current() {
             let _ = respond_ephemeral(http, &interaction, "あなたの番ではありません。").await;
             continue;
@@ -351,26 +428,48 @@ async fn finish(ctx: Context<'_>, game: &BabanukiGame, panel: &mut Message) -> R
                 .components(vec![]),
         )
         .await?;
+    // Python 版 finish の文面: 勝者行＋ジョーカー行＋Bot 注記＋上がった順。
+    let winner = game.finished.first().copied();
+    let mut text = match winner {
+        Some(w) => format!("勝者: {}", name_of(w)),
+        None => "勝者なし".to_string(),
+    };
+    if let Some(loser) = game.loser {
+        text += &format!(
+            "\n最後にジョーカーを持っていたのは {} さんでした。",
+            name_of(loser)
+        );
+    }
+    if game.players.contains(&BOT_ID) {
+        text += "\n（Bot戦はランキングに数えません）";
+    }
     let order: Vec<String> = game
         .finished
         .iter()
         .enumerate()
         .map(|(i, uid)| format!("{}. {}", i + 1, name_of(*uid)))
         .collect();
-    let loser = game
-        .loser
-        .map(|u| format!("\nババ（ジョーカー）を引いたのは {} さんです。", name_of(u)))
-        .unwrap_or_default();
+    let order_text = if order.is_empty() {
+        "（なし）".to_string()
+    } else {
+        order.join("\n")
+    };
+    text += &format!("\n\n## 上がった順\n{order_text}");
     channel_id
         .send_message(
             http,
-            CreateMessage::new().embed(
-                CreateEmbed::new()
-                    .title("ババ抜き 終了")
-                    .description(format!("上がり順:\n{}{}", order.join("\n"), loser)),
-            ),
+            CreateMessage::new().embed(CreateEmbed::new().title("ババ抜き 終了").description(text)),
         )
         .await?;
+    // Python 版 finish と同じく、人間2人以上のときだけ勝者を記録する。
+    let humans = game.players.iter().filter(|p| **p != BOT_ID).count();
+    if humans >= 2 {
+        if let Some(w) = winner {
+            if w != BOT_ID {
+                super::party::record_wins(ctx.data(), game.guild_id, GAME_ID, &[w]);
+            }
+        }
+    }
     Ok(())
 }
 
