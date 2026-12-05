@@ -30,7 +30,7 @@ use serenity::{
     Message,
 };
 
-use crate::features::{Context, Data, Error};
+use crate::features::{Context, Error, RestoreCtx};
 use crate::logic::game::shinkei::{
     FlipResult, Phase, ShinkeiGame, BACK, MAX_PLAYERS, PAIRS, RECRUIT_SECONDS, REVEAL_SECONDS,
     ROW_SIZES, TURN_SECONDS,
@@ -178,7 +178,7 @@ fn parse_card_index(custom_id: &str, channel_id: u64) -> Option<usize> {
 /// 手番開始時点とめくった結果をチェックポイントとして保存する。
 /// TODO: 復旧（restore_after_restart）自体は未配線。
 fn save_snapshot(
-    data: &Data,
+    data: &RestoreCtx,
     game: &ShinkeiGame,
     guild_id: u64,
     channel_id: u64,
@@ -284,7 +284,7 @@ fn save_snapshot(
 }
 
 /// 終了時のスナップショット掃除（元: _clear_snapshot）。
-fn clear_snapshot(data: &Data, channel_id: u64) {
+fn clear_snapshot(data: &RestoreCtx, channel_id: u64) {
     let mut store = data.game_restore.lock().unwrap();
     store.update(|root| {
         if let Json::Obj(sections) = root {
@@ -431,7 +431,7 @@ async fn play_loop(
     let mut stream = Box::pin(board.await_component_interactions(&shard).stream());
     while !game.finished() {
         save_snapshot(
-            data,
+            &data.restore_ctx(),
             game,
             guild_id,
             channel_id.get(),
@@ -443,7 +443,7 @@ async fn play_loop(
         let uid = game.current().unwrap_or(0);
         let save = |g: &ShinkeiGame| {
             save_snapshot(
-                data,
+                &data.restore_ctx(),
                 g,
                 guild_id,
                 channel_id.get(),
@@ -701,7 +701,7 @@ async fn finish(
             )),
         )
         .await?;
-    clear_snapshot(ctx.data(), channel_id.get());
+    clear_snapshot(&ctx.data().restore_ctx(), channel_id.get());
     Ok(())
 }
 
@@ -719,6 +719,8 @@ pub struct RestoredShinkei {
     pub panel: Message,
     /// 外した 2 枚を見せている最中（裏返し待ち）。
     pub miss_pending: bool,
+    /// 連続時間切れ回数（run_game の idle_streak 相当）。
+    pub idle_streak: usize,
 }
 
 /// 復旧ステップの結果。
@@ -815,7 +817,7 @@ fn j_arr(v: Option<&Json>) -> Option<&Vec<Json>> {
 /// 復旧開始: 盤面パネルを出し直す（元: restore_session の shinkei 分）。
 pub async fn restore_start(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     guild_id: u64,
     channel_id: u64,
     state: &Json,
@@ -848,13 +850,14 @@ pub async fn restore_start(
         names,
         panel,
         miss_pending: false,
+        idle_streak: 0,
     }))
 }
 
 /// 復旧セッションへの1インタラクション（元: play_turn の対話側）。
 pub async fn restore_step(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     session: &mut RestoredShinkei,
     interaction: &ComponentInteraction,
 ) -> Result<RestoredStep, Error> {
@@ -888,6 +891,7 @@ pub async fn restore_step(
         }
         FlipResult::First => {
             update_board(interaction, http, game, channel_id, "").await?;
+            session.idle_streak = 0;
             Ok(RestoredStep::Active)
         }
         FlipResult::Match => {
@@ -913,6 +917,7 @@ pub async fn restore_step(
                 finish_restored(http, data, session).await?;
                 return Ok(RestoredStep::Finished);
             }
+            session.idle_streak = 0;
             Ok(RestoredStep::Active)
         }
         FlipResult::Miss => {
@@ -949,15 +954,64 @@ pub async fn restored_miss_refresh(
         return Ok(());
     }
     session.miss_pending = false;
+    session.idle_streak = 0;
     session.game.next_turn();
     session.game.turn_done = false;
     refresh(http, &mut session.panel, &session.game, "").await
 }
 
+/// 復旧セッションの手番時間切れ（run_game の時間切れ処理のステップ版）。
+/// 手番を飛ばし、連続時間切れが全員の2周分に達したら終了する。
+pub async fn restore_timeout_step(
+    http: &serenity::Context,
+    data: &RestoreCtx,
+    session: &mut RestoredShinkei,
+) -> Result<RestoredStep, Error> {
+    if session.miss_pending
+        || session.game.turn_done
+        || session.game.face_up.len() >= 2
+        || session.game.phase != Phase::Playing
+    {
+        return Ok(RestoredStep::Active);
+    }
+    let channel_id = session.panel.channel_id;
+    let uid = session.game.current().unwrap_or(0);
+    channel_id
+        .send_message(
+            http,
+            CreateMessage::new()
+                .content(format!("<@{uid}> さんは時間切れのため、手番を飛ばします。")),
+        )
+        .await?;
+    session.idle_streak += 1;
+    if session.idle_streak >= 2 * session.game.players.len().max(1) {
+        channel_id
+            .send_message(
+                http,
+                CreateMessage::new().content("だれもめくらない状態が続いたので終了します。"),
+            )
+            .await?;
+        finish_restored(http, data, session).await?;
+        return Ok(RestoredStep::Finished);
+    }
+    session.game.next_turn();
+    save_snapshot(
+        data,
+        &session.game,
+        session.guild_id,
+        channel_id.get(),
+        session.host_id,
+        &session.names,
+        Some(session.panel.id.get()),
+    );
+    refresh(http, &mut session.panel, &session.game, "").await?;
+    Ok(RestoredStep::Active)
+}
+
 /// 復旧セッションの終了処理（[`finish`] の Data 駆動版）。
 async fn finish_restored(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     session: &mut RestoredShinkei,
 ) -> Result<(), Error> {
     let channel_id = session.panel.channel_id;

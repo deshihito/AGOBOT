@@ -229,7 +229,7 @@ fn session_key(session: &TrpgSession) -> u64 {
 
 fn save_session(data: &Data, session: &TrpgSession, guild_id: u64) {
     board::save_session(
-        data,
+        &data.restore_ctx(),
         GAME_ID,
         session_key(session),
         guild_id,
@@ -238,7 +238,7 @@ fn save_session(data: &Data, session: &TrpgSession, guild_id: u64) {
 }
 
 fn clear_session(data: &Data, session: &TrpgSession) {
-    board::clear_session(data, GAME_ID, session_key(session));
+    board::clear_session(&data.restore_ctx(), GAME_ID, session_key(session));
 }
 
 fn gm_components() -> Vec<CreateActionRow> {
@@ -1324,7 +1324,7 @@ pub async fn restore_sessions(http: &serenity::Context, data: &Data) {
                 send_gm_panel(http, &snapshot_session).await;
             }
             None => {
-                board::clear_session(data, GAME_ID, key.parse().unwrap_or(0));
+                board::clear_session(&data.restore_ctx(), GAME_ID, key.parse().unwrap_or(0));
             }
         }
     }

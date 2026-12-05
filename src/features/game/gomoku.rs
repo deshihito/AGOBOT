@@ -31,7 +31,7 @@ use serenity::{
     CreateSelectMenuKind, CreateSelectMenuOption, Message,
 };
 
-use crate::features::{Context, Data, Error};
+use crate::features::{Context, Error, RestoreCtx};
 use crate::logic::game::gomoku::{
     candidates, choose_ai_move, is_full, legal_moves, new_board, winner, Board, Stone, SIZE,
 };
@@ -259,7 +259,7 @@ pub fn state_json(session: &Session) -> Json {
 }
 
 /// 対人戦の結果記録（元: record_result）。付け加えるレート行を返す。
-fn record_result(data: &Data, guild_id: u64, session: &Session) -> String {
+fn record_result(data: &RestoreCtx, guild_id: u64, session: &Session) -> String {
     let Some(white) = session.white else {
         return String::new();
     };
@@ -297,7 +297,7 @@ fn record_result(data: &Data, guild_id: u64, session: &Session) -> String {
 }
 
 /// 終了本文（Python 版 _play_loop の outcome）。
-pub fn outcome_text(data: &Data, guild_id: u64, session: &Session) -> String {
+pub fn outcome_text(data: &RestoreCtx, guild_id: u64, session: &Session) -> String {
     let mut outcome = match winner(&session.board) {
         None => "引き分けです。".to_string(),
         Some(stone) => {
@@ -509,7 +509,7 @@ async fn run_game(ctx: Context<'_>, guild_id: u64, mut session: Session) -> Resu
     let mut stream = Box::pin(panel.await_component_interactions(&shard).stream());
     play_loop(ctx, guild_id, &mut session, &mut panel, &mut stream, &font).await?;
     // 終了表示（盤面つき）。
-    let outcome = outcome_text(ctx.data(), guild_id, &session);
+    let outcome = outcome_text(&ctx.data().restore_ctx(), guild_id, &session);
     edit_board_panel(
         http,
         &mut panel,
@@ -521,7 +521,7 @@ async fn run_game(ctx: Context<'_>, guild_id: u64, mut session: Session) -> Resu
         )),
     )
     .await?;
-    clear_session(ctx.data(), GAME_ID, channel_id.get());
+    clear_session(&ctx.data().restore_ctx(), GAME_ID, channel_id.get());
     Ok(())
 }
 
@@ -546,7 +546,7 @@ async fn play_loop(
             break;
         }
         save_session(
-            ctx.data(),
+            &ctx.data().restore_ctx(),
             GAME_ID,
             channel_id.get(),
             guild_id,
@@ -758,7 +758,7 @@ impl RestoredGomoku {
 /// 復旧開始: 盤面パネルを出し直して手番を進める。
 pub async fn restore_start(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     guild_id: u64,
     channel_id: u64,
     state: &Json,
@@ -793,7 +793,7 @@ pub async fn restore_start(
 /// 終了表示にしてスナップショットを消す（run_game の後段）。
 async fn restore_finish(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     restored: &mut RestoredGomoku,
 ) -> Result<(), Error> {
     let outcome = outcome_text(data, restored.guild_id, &restored.session);
@@ -814,7 +814,7 @@ async fn restore_finish(
 /// true = 人間の手番待ちで継続、false = 終了した。
 async fn restore_advance(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     restored: &mut RestoredGomoku,
 ) -> Result<bool, Error> {
     let channel_id = restored.panel.channel_id.get();
@@ -857,7 +857,7 @@ async fn restore_advance(
 /// true = 継続、false = 終了した。
 pub async fn restore_step(
     http: &serenity::Context,
-    data: &Data,
+    data: &RestoreCtx,
     restored: &mut RestoredGomoku,
     interaction: &ComponentInteraction,
 ) -> Result<bool, Error> {
@@ -899,6 +899,38 @@ pub async fn restore_step(
     restored.session.board[y][x] = restored.session.turn;
     restored.session.last_move = Some((y, x));
     restored.session.turn = restored.session.turn.opponent();
+    restore_advance(http, data, restored).await
+}
+
+/// 復旧セッションの手番時間切れ（run_game の時間切れ処理のステップ版）。
+/// ランダムなマスに置いて手番を進める。true = 継続、false = 終了した。
+pub async fn restore_timeout_step(
+    http: &serenity::Context,
+    data: &RestoreCtx,
+    restored: &mut RestoredGomoku,
+) -> Result<bool, Error> {
+    let uid = restored.session.current_user().unwrap_or(0);
+    let moves = legal_moves(&restored.session.board);
+    let Some(&mv) = moves.choose(&mut rand::thread_rng()) else {
+        return restore_advance(http, data, restored).await;
+    };
+    restored.session.board[mv.0][mv.1] = restored.session.turn;
+    restored.session.last_move = Some(mv);
+    restored.session.turn = restored.session.turn.opponent();
+    restored.sel_x = None;
+    restored.sel_y = None;
+    restored
+        .panel
+        .channel_id
+        .send_message(
+            http,
+            CreateMessage::new().content(format!(
+                "<@{uid}> さんは時間切れのため、ランダムなマス（X={}, Y={}）に置きました。",
+                mv.1 + 1,
+                mv.0 + 1
+            )),
+        )
+        .await?;
     restore_advance(http, data, restored).await
 }
 

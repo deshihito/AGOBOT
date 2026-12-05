@@ -11,7 +11,8 @@
 //! TODO(未移植への依存):
 //! - 札の画像描画は未配線で、札はテキストラベル表示。
 //! - パネルは Components V2 の代替として Embed＋ボタンで送る。
-//! - 手番が180秒止まったら CPU が代行する（配線側の差分）。
+//! - 手番の制限時間と時間切れ時の CPU 代行は Python 版どおり
+//!   （TURN_SECONDS=120 秒、_auto_action 相当）。
 
 use std::time::Duration;
 
@@ -38,10 +39,11 @@ use super::mentions;
 const RECRUIT_SECONDS: u64 = 30;
 /// CPU のユーザー ID（Python 版 CPU_ID）。
 const CPU_ID: u64 = 0;
-/// 手番の制限時間（配線側。過ぎたら CPU が代行）。
-const TURN_SECONDS: u64 = 180;
-/// ephemeral 操作の制限時間。
-const EPHEMERAL_SECONDS: u64 = 120;
+/// 手番の制限時間（Python 版 TURN_SECONDS。過ぎたら CPU が代行）。
+const TURN_SECONDS: u64 = 120;
+/// ephemeral 操作の制限時間（Python 版 HandView / CaptureSelectView の
+/// timeout=55 秒）。
+const EPHEMERAL_SECONDS: u64 = 55;
 
 pub fn lobby_note(host_id: u64, members: &[LobbyMember]) -> String {
     let ids: Vec<u64> = members.iter().map(|m| m.user_id).collect();
@@ -280,7 +282,8 @@ async fn wait_next_round(
     stream: &mut (impl Stream<Item = ComponentInteraction> + Unpin),
 ) -> bool {
     let http = ctx.serenity_context();
-    let wait = tokio::time::timeout(Duration::from_secs(300), async {
+    // Python 版 KoikoiPanel の timeout（TURN_SECONDS + 30 = 150 秒）。
+    let wait = tokio::time::timeout(Duration::from_secs(TURN_SECONDS + 30), async {
         while let Some(interaction) = stream.next().await {
             if interaction.data.custom_id == "koikoi:next" {
                 let _ = respond_ephemeral(http, &interaction, "次の局を開始します。").await;

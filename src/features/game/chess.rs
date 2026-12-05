@@ -360,7 +360,7 @@ pub async fn chess(
     let difficulty = difficulty.unwrap_or(5).clamp(1, 10);
     let result = run_recruit(ctx, cpu.unwrap_or(false), difficulty).await;
     super::party::finish(ctx.data(), channel_id, GAME_ID);
-    clear_session(ctx.data(), GAME_ID, channel_id);
+    clear_session(&ctx.data().restore_ctx(), GAME_ID, channel_id);
     result
 }
 
@@ -472,7 +472,7 @@ async fn run_game(ctx: Context<'_>, guild_id: u64, mut session: Session) -> Resu
     let mut result_text: Option<String> = None;
     loop {
         save_session(
-            ctx.data(),
+            &ctx.data().restore_ctx(),
             GAME_ID,
             channel_id.get(),
             guild_id,

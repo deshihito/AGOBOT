@@ -9,7 +9,7 @@
 //!
 //! TODO(未移植への依存):
 //! - パネルは Components V2 の代替として Embed＋ボタンで送る。
-//! - 操作が300秒止まったら対局を終了する（配線側の差分）。
+//! - 手札・場の画像（fronts_png / hand_png）は未配線で、テキスト表示。
 
 use std::collections::HashMap;
 use std::time::Duration;
@@ -31,10 +31,8 @@ use crate::logic::support::messages::recruit_join_prompt;
 use super::lobby::{respond_ephemeral, run_lobby, start_ephemeral, LobbyMember};
 use super::mentions;
 
-/// 操作全体の制限時間（配線側。過ぎたら終了）。
-const ACTION_SECONDS: u64 = 300;
-/// ephemeral 操作の制限時間。
-const EPHEMERAL_SECONDS: u64 = 120;
+/// ephemeral 操作の制限時間（Python 版 PassView の timeout=60 秒）。
+const EPHEMERAL_SECONDS: u64 = 60;
 
 pub fn lobby_note(host_id: u64, members: &[LobbyMember]) -> String {
     let ids: Vec<u64> = members.iter().map(|m| m.user_id).collect();
@@ -191,18 +189,15 @@ async fn run_game(ctx: Context<'_>, players: Vec<i64>, lobby_msg: Message) -> Re
                     .components(panel_components(&game)),
             )
             .await?;
-        let action = tokio::time::timeout(
-            Duration::from_secs(ACTION_SECONDS),
-            take_action(ctx, &mut game, &mut stream),
-        )
-        .await;
-        match action {
-            Ok(text) => note = text,
-            Err(_) => {
-                aborted = true;
-                break;
-            }
+        // Python 版に無操作での終了は無いため、本人が操作するまで待つ。
+        // パネルの操作受付が終わった（空のアクションが返った）場合は
+        // 進行不能として打ち切る。
+        let text = take_action(ctx, &mut game, &mut stream).await;
+        if text.is_empty() && !game.finished() {
+            aborted = true;
+            break;
         }
+        note = text;
     }
     finish(ctx, &game, &mut panel, aborted).await
 }

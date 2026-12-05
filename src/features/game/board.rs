@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use poise::serenity_prelude as serenity;
 use serenity::{ComponentInteraction, CreateAttachment, CreateEmbed, Message};
 
-use crate::features::{Data, Error};
+use crate::features::{Error, RestoreCtx};
 use crate::logic::support::common::Json;
 use crate::shared::image::TextFont;
 
@@ -127,7 +127,7 @@ pub fn select_value(interaction: &ComponentInteraction) -> Option<String> {
 
 /// 対局スナップショットを保存する（元: game_restore.save_session）。
 /// 神経衰弱の配線と同じエントリ形式で、ゲーム別セクションへ書く。
-pub fn save_session(data: &Data, game_id: &str, channel_id: u64, guild_id: u64, state: Json) {
+pub fn save_session(data: &RestoreCtx, game_id: &str, channel_id: u64, guild_id: u64, state: Json) {
     let entry = Json::Obj(vec![
         ("game".to_string(), Json::Str(game_id.to_string())),
         ("channel_id".to_string(), Json::Int(channel_id as i64)),
@@ -160,7 +160,7 @@ pub fn save_session(data: &Data, game_id: &str, channel_id: u64, guild_id: u64, 
 }
 
 /// 対局スナップショットを消す（元: game_restore.clear_session）。
-pub fn clear_session(data: &Data, game_id: &str, channel_id: u64) {
+pub fn clear_session(data: &RestoreCtx, game_id: &str, channel_id: u64) {
     let mut store = data.game_restore.lock().unwrap();
     store.update(|root| {
         if let Json::Obj(sections) = root {

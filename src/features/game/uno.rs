@@ -13,7 +13,6 @@
 //! - 盤面画像（board.py の描画）は未配線で、場札はテキスト表示。
 //! - UNO 宣言（残り1枚の宣言とペナルティ）はロジック移植の範囲外
 //!   だったため未配線。
-//! - 参加上限は Python 版 99 人だが、配線側で10人に絞る。
 
 use std::time::Duration;
 
@@ -39,8 +38,8 @@ use super::mentions;
 const RECRUIT_SECONDS: u64 = 60;
 /// 最少人数（Python 版 min_players=2）。
 const MIN_PLAYERS: usize = 2;
-/// 参加上限（配線側で絞る。Python 版は99）。
-const MAX_PLAYERS: usize = 10;
+/// 参加上限（Python 版 max_players=99）。
+const MAX_PLAYERS: usize = 99;
 /// 手番の制限時間（Python 版 TURN_TIMEOUT）。
 const TURN_SECONDS: u64 = 180;
 /// ワイルドの色選びの制限時間（Python 版 COLOR_TIMEOUT）。
