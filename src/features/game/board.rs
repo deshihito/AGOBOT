@@ -14,7 +14,7 @@
 use std::path::{Path, PathBuf};
 
 use poise::serenity_prelude as serenity;
-use serenity::{ComponentInteraction, CreateAttachment, CreateEmbed, EditMessage, Message};
+use serenity::{ComponentInteraction, CreateAttachment, CreateEmbed, Message};
 
 use crate::features::{Data, Error};
 use crate::logic::support::common::Json;
@@ -56,8 +56,26 @@ pub async fn defer_update(
     Ok(())
 }
 
+/// 盤面パネルの初期送信（GamePanelView + board_image_panel 形の
+/// Components V2。盤面画像は MediaGallery が attachment:// で参照し、
+/// 実ファイルは添付として一緒に送る）。
+pub async fn send_board_panel(
+    http: &serenity::Context,
+    channel_id: serenity::ChannelId,
+    embed: CreateEmbed,
+    components: Vec<serenity::CreateActionRow>,
+    png: CreateAttachment,
+) -> Result<Message, Error> {
+    let data = crate::shared::cv2::game_data(&embed, &components);
+    let message =
+        crate::shared::cv2::send_message_with_files(&http.http, channel_id, &data, vec![png])
+            .await?;
+    Ok(message)
+}
+
 /// 盤面パネルを編集する（本文・コンポーネント・盤面画像の差し替え）。
-/// `png` が None のときは添付を全て外す（テキストだけのパネル）。
+/// Components V2（GamePanelView 形）で送り直す。`png` が None の
+/// ときは添付を全て外す（テキストだけのパネル）。
 pub async fn edit_board_panel(
     http: &serenity::Context,
     message: &mut Message,
@@ -65,14 +83,24 @@ pub async fn edit_board_panel(
     components: Vec<serenity::CreateActionRow>,
     png: Option<CreateAttachment>,
 ) -> Result<(), Error> {
-    let mut edit = EditMessage::new()
-        .embed(embed)
-        .components(components)
-        .remove_all_attachments();
-    if let Some(attachment) = png {
-        edit = edit.new_attachment(attachment);
-    }
-    message.edit(http, edit).await?;
+    let data = crate::shared::cv2::game_edit_data(&embed, &components);
+    let edited = match png {
+        Some(attachment) => {
+            crate::shared::cv2::edit_message_with_files(
+                &http.http,
+                message.channel_id,
+                message.id,
+                &data,
+                vec![attachment],
+            )
+            .await?
+        }
+        None => {
+            crate::shared::cv2::edit_message(&http.http, message.channel_id, message.id, &data)
+                .await?
+        }
+    };
+    *message = edited;
     Ok(())
 }
 

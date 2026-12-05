@@ -631,10 +631,8 @@ pub async fn help(
                 let key = command_key(&entry.kind, &entry.name);
                 let screen = HelpScreen::Command { key };
                 let (embed, rows) = render(&catalog, &screen);
-                let handle = ctx
-                    .send(CreateReply::default().embed(embed).components(rows))
-                    .await?;
-                let message = handle.into_message().await?;
+                let message =
+                    crate::features::panel_v2::send_panel_initial(ctx, embed, rows, false).await?;
                 register_panel(
                     data,
                     message.id.get(),
@@ -649,10 +647,7 @@ pub async fn help(
     }
     let screen = HelpScreen::Overview;
     let (embed, rows) = render(&catalog, &screen);
-    let handle = ctx
-        .send(CreateReply::default().embed(embed).components(rows))
-        .await?;
-    let message = handle.into_message().await?;
+    let message = crate::features::panel_v2::send_panel_initial(ctx, embed, rows, false).await?;
     register_panel(
         data,
         message.id.get(),
@@ -865,16 +860,12 @@ pub async fn handle_component(
         _ => return true,
     }
     let (embed, rows) = render(&catalog, &state.screen);
-    let _ = interaction
-        .create_response(
-            ctx,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(rows),
-            ),
-        )
-        .await;
+    let _ = crate::shared::cv2::respond_update(
+        &ctx.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&embed, &rows),
+    )
+    .await;
     register_panel(data, message_id, state);
     true
 }

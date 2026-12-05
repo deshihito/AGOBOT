@@ -2,6 +2,7 @@
 //! 配置は src/logic と同じカテゴリ分け。ロジックは呼ばずに持たない。
 pub mod game;
 pub mod general;
+pub mod panel_v2;
 // poise の prefix 引数パーサ生成コードが unreachable_code を出すため許可
 #[allow(unreachable_code)]
 pub mod help;

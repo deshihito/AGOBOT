@@ -379,16 +379,12 @@ pub async fn open_feature(
         return super::respond_ephemeral(ctx, interaction, "サーバー内で実行してください。").await;
     };
     let screen = render(ctx, data, guild_id, state, key, notice.as_deref()).await;
-    interaction
-        .create_response(
-            ctx,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(screen.embed)
-                    .components(screen.components),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update(
+        &ctx.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&screen.embed, &screen.components),
+    )
+    .await?;
     Ok(())
 }
 
@@ -407,16 +403,12 @@ pub async fn refresh_screen(
         return Ok(());
     };
     let screen = render(ctx, data, guild_id, state, &key, notice.as_deref()).await;
-    interaction
-        .create_response(
-            ctx,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(screen.embed)
-                    .components(screen.components),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update(
+        &ctx.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&screen.embed, &screen.components),
+    )
+    .await?;
     Ok(())
 }
 
@@ -4066,16 +4058,12 @@ async fn modal_refresh(
         return Ok(());
     };
     let screen = render(ctx, data, guild_id, state, &key, notice.as_deref()).await;
-    interaction
-        .create_response(
-            ctx,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(screen.embed)
-                    .components(screen.components),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update_modal(
+        &ctx.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&screen.embed, &screen.components),
+    )
+    .await?;
     Ok(())
 }
 

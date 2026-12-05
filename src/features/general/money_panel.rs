@@ -622,16 +622,16 @@ async fn refresh_panel(
     category: &str,
 ) {
     let status = collect_status(data, owner);
-    let _ = message
-        .channel_id
-        .edit_message(
-            http,
-            message.id,
-            serenity::EditMessage::new()
-                .embed(status_embed(&status))
-                .components(panel_components(category, &status)),
-        )
-        .await;
+    let _ = crate::shared::cv2::edit_message(
+        &http.http,
+        message.channel_id,
+        message.id,
+        &crate::shared::cv2::panel_edit_data(
+            &status_embed(&status),
+            &panel_components(category, &status),
+        ),
+    )
+    .await;
 }
 
 /// マネーパネルを進行する（Python 版 MoneyPanelView）。
@@ -664,16 +664,15 @@ pub async fn drive_panel(
                 }
             }
             let status = collect_status(data, owner);
-            interaction
-                .create_response(
-                    http,
-                    CreateInteractionResponse::UpdateMessage(
-                        CreateInteractionResponseMessage::new()
-                            .embed(status_embed(&status))
-                            .components(panel_components(&category, &status)),
-                    ),
-                )
-                .await?;
+            crate::shared::cv2::respond_update(
+                &http.http,
+                &interaction,
+                &crate::shared::cv2::panel_edit_data(
+                    &status_embed(&status),
+                    &panel_components(&category, &status),
+                ),
+            )
+            .await?;
             continue;
         }
         let Some(action) = custom_id.strip_prefix("money:") else {
@@ -930,15 +929,15 @@ pub async fn open_panel(
         )
         .await?;
     let status = collect_status(data, owner);
-    let sub = interaction
-        .channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(status_embed(&status))
-                .components(panel_components(category, &status)),
-        )
-        .await?;
+    let sub = crate::shared::cv2::send_message(
+        &http.http,
+        interaction.channel_id,
+        &crate::shared::cv2::panel_data(
+            &status_embed(&status),
+            &panel_components(category, &status),
+        ),
+    )
+    .await?;
     drive_panel(ctx, data, sub, owner, category.to_string()).await
 }
 
@@ -954,14 +953,13 @@ pub async fn money(ctx: Context<'_>) -> Result<(), Error> {
             format_remaining(remaining)
         )
     });
-    let reply = ctx
-        .send(
-            CreateReply::default()
-                .embed(status_embed(&status))
-                .components(panel_components("home", &status)),
-        )
-        .await?;
-    let message = reply.message().await?.into_owned();
+    let message = crate::features::panel_v2::send_panel_initial(
+        ctx,
+        status_embed(&status),
+        panel_components("home", &status),
+        false,
+    )
+    .await?;
     if let Some(note) = prison_note {
         let _ = ctx
             .send(CreateReply::default().content(note).ephemeral(true))

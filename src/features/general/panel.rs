@@ -12,7 +12,6 @@
 use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
-use poise::CreateReply;
 use serenity::{
     ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateInputText,
     CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage, CreateModal,
@@ -136,16 +135,13 @@ pub async fn general(
     let shard = http.shard.clone();
     let owner = ctx.author().id.get();
     let mut state = GeneralPanelState::new(genre.as_deref(), None, None, false);
-    let message = ctx
-        .send(
-            CreateReply::default()
-                .embed(panel_embed(&state))
-                .components(panel_components(&state))
-                .ephemeral(true),
-        )
-        .await?
-        .into_message()
-        .await?;
+    let message = crate::features::panel_v2::send_panel_initial(
+        ctx,
+        panel_embed(&state),
+        panel_components(&state),
+        true,
+    )
+    .await?;
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -163,16 +159,15 @@ pub async fn general(
                         state.action_page = 0;
                     }
                 }
-                interaction
-                    .create_response(
-                        http,
-                        CreateInteractionResponse::UpdateMessage(
-                            CreateInteractionResponseMessage::new()
-                                .embed(panel_embed(&state))
-                                .components(panel_components(&state)),
-                        ),
-                    )
-                    .await?;
+                crate::shared::cv2::respond_update(
+                    &http.http,
+                    &interaction,
+                    &crate::shared::cv2::panel_edit_data(
+                        &panel_embed(&state),
+                        &panel_components(&state),
+                    ),
+                )
+                .await?;
             }
             "general:prev" | "general:next" => {
                 if interaction.data.custom_id == "general:prev" {
@@ -181,16 +176,15 @@ pub async fn general(
                     state.action_page += 1;
                 }
                 state.action_page = state.clamped_page();
-                interaction
-                    .create_response(
-                        http,
-                        CreateInteractionResponse::UpdateMessage(
-                            CreateInteractionResponseMessage::new()
-                                .embed(panel_embed(&state))
-                                .components(panel_components(&state)),
-                        ),
-                    )
-                    .await?;
+                crate::shared::cv2::respond_update(
+                    &http.http,
+                    &interaction,
+                    &crate::shared::cv2::panel_edit_data(
+                        &panel_embed(&state),
+                        &panel_components(&state),
+                    ),
+                )
+                .await?;
             }
             "general:action" => {
                 let value = match &interaction.data.kind {
@@ -218,18 +212,14 @@ async fn respond_panel(
     components: Vec<CreateActionRow>,
     ephemeral: bool,
 ) -> Option<Message> {
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(components)
-                    .ephemeral(ephemeral),
-            ),
-        )
-        .await
-        .ok()?;
+    crate::shared::cv2::respond_message(
+        &http.http,
+        interaction,
+        &crate::shared::cv2::panel_data(&embed, &components),
+        ephemeral,
+    )
+    .await
+    .ok()?;
     interaction.get_response(http).await.ok()
 }
 

@@ -3,6 +3,8 @@
 //!
 //! /game スラッシュコマンドでゲーム一覧パネルを出し、ジャンル絞り込み→
 //! ゲーム詳細→「募集する」で各ゲームの start_from_hub を呼ぶ。
+//! パネルの送信/更新は Python 版どおり Components V2
+//! （PanelLayoutView 形、shared::cv2 経由）。
 //! ランキング（サーバーランキング・今月のゲーム王）は party_ranking /
 //! elo のメモリ集計をテキスト Embed で出す。
 //!
@@ -41,8 +43,8 @@ use poise::futures_util::StreamExt;
 use poise::serenity_prelude as serenity;
 use serenity::{
     ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
-    CreateEmbedFooter, CreateInteractionResponse, CreateInteractionResponseMessage,
-    CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, EditMessage, Message,
+    CreateEmbedFooter, CreateInteractionResponse, CreateSelectMenu, CreateSelectMenuKind,
+    CreateSelectMenuOption, Message,
 };
 use tokio::sync::Mutex as AsyncMutex;
 
@@ -649,14 +651,13 @@ async fn run_hub(ctx: Context<'_>) -> Result<(), Error> {
         genre: None,
         page: 0,
     };
-    let reply = ctx
-        .send(
-            poise::CreateReply::default()
-                .embed(hub_embed(None))
-                .components(hub_components(None, 0)),
-        )
-        .await?;
-    let message = reply.message().await?.into_owned();
+    let message = crate::features::panel_v2::send_panel_initial(
+        ctx,
+        hub_embed(None),
+        hub_components(None, 0),
+        false,
+    )
+    .await?;
     let mut stream = Box::pin(
         message
             .await_component_interactions(&shard)
@@ -687,16 +688,12 @@ async fn update_panel(
     embed: CreateEmbed,
     components: Vec<CreateActionRow>,
 ) -> Result<(), Error> {
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::UpdateMessage(
-                CreateInteractionResponseMessage::new()
-                    .embed(embed)
-                    .components(components),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_update(
+        &http.http,
+        interaction,
+        &crate::shared::cv2::panel_edit_data(&embed, &components),
+    )
+    .await?;
     Ok(())
 }
 
@@ -705,14 +702,13 @@ async fn send_new_embed(
     interaction: &ComponentInteraction,
     embed: CreateEmbed,
 ) -> Result<(), Error> {
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new().embed(embed),
-            ),
-        )
-        .await?;
+    crate::shared::cv2::respond_message(
+        &http.http,
+        interaction,
+        &crate::shared::cv2::display_data(&embed),
+        false,
+    )
+    .await?;
     Ok(())
 }
 
@@ -1001,10 +997,17 @@ async fn recruit(
         .create_response(http, CreateInteractionResponse::Acknowledge)
         .await?;
     // ハブはここで閉じる（ボタン類を外す）。
-    let mut hub_message = hub_message.clone();
-    let _ = hub_message
-        .edit(http, EditMessage::new().components(vec![]))
-        .await;
+    let hub_message = hub_message.clone();
+    let close_embed = guide(&game_id)
+        .map(detail_embed)
+        .unwrap_or_else(|| hub_embed(None));
+    let _ = crate::shared::cv2::edit_message(
+        &http.http,
+        hub_message.channel_id,
+        hub_message.id,
+        &crate::shared::cv2::panel_edit_data(&close_embed, &[]),
+    )
+    .await;
     dispatch_start(ctx, &game_id, &options).await?;
     Ok(HubFlow::Started)
 }

@@ -22,7 +22,7 @@ use poise::futures_util::{Stream, StreamExt};
 use poise::serenity_prelude as serenity;
 use rand::SeedableRng;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateMessage,
+    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed,
     CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, Message,
 };
 
@@ -258,18 +258,17 @@ pub async fn nonogram(ctx: Context<'_>) -> Result<(), Error> {
                 .style(ButtonStyle::Primary)
         })
         .collect();
-    let mut size_msg = channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(
-                    CreateEmbed::new()
-                        .title("🧩 ノノグラム")
-                        .description("サイズを選んでください。お題の絵はランダムです。"),
-                )
-                .components(vec![CreateActionRow::Buttons(size_buttons)]),
-        )
-        .await?;
+    let mut size_msg = crate::shared::cv2::send_message(
+        &http.http,
+        channel_id,
+        &crate::shared::cv2::game_data(
+            &CreateEmbed::new()
+                .title("🧩 ノノグラム")
+                .description("サイズを選んでください。お題の絵はランダムです。"),
+            &[CreateActionRow::Buttons(size_buttons)],
+        ),
+    )
+    .await?;
     let size_key = {
         let mut stream = Box::pin(
             size_msg

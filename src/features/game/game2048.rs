@@ -18,8 +18,7 @@ use poise::serenity_prelude as serenity;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateMessage,
-    Message,
+    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, Message,
 };
 
 use crate::features::{Context, Error};
@@ -27,7 +26,9 @@ use crate::logic::game::game2048::{Direction, Game2048};
 use crate::logic::game::hub::records::format_2048_line;
 use crate::shared::image::{draw_text_centered, rgba, to_png_bytes, TextFont};
 
-use super::board::{board_attachment, defer_update, edit_board_panel, load_board_font};
+use super::board::{
+    board_attachment, defer_update, edit_board_panel, load_board_font, send_board_panel,
+};
 use super::lobby::respond_ephemeral;
 
 pub const GAME_ID: &str = "game2048";
@@ -200,18 +201,14 @@ pub async fn start_from_hub(ctx: Context<'_>) -> Result<(), Error> {
         finished: false,
         status: String::new(),
     };
-    let mut message = channel_id
-        .send_message(
-            http,
-            CreateMessage::new()
-                .embed(panel_embed(owner, &panel))
-                .components(panel_components(&panel))
-                .add_file(board_attachment(
-                    render_board(&panel.game.board, font.as_ref()),
-                    BOARD_FILE,
-                )),
-        )
-        .await?;
+    let mut message = send_board_panel(
+        http,
+        channel_id,
+        panel_embed(owner, &panel),
+        panel_components(&panel),
+        board_attachment(render_board(&panel.game.board, font.as_ref()), BOARD_FILE),
+    )
+    .await?;
     let mut stream = Box::pin(message.await_component_interactions(&shard).stream());
     run_panel(ctx, &mut message, &mut stream, &mut panel, &font).await
 }
