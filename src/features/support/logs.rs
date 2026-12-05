@@ -20,10 +20,9 @@ use std::time::Duration;
 use poise::futures_util::StreamExt;
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ButtonStyle, ChannelId, ChannelType, ComponentInteraction, CreateActionRow, CreateButton,
-    CreateEmbed, CreateEmbedAuthor, CreateInteractionResponse, CreateInteractionResponseMessage,
-    CreateMessage, CreateSelectMenu, CreateSelectMenuKind, GuildId, Member, Message, User,
-    VoiceState,
+    ButtonStyle, ChannelId, ChannelType, CreateActionRow, CreateButton, CreateEmbed,
+    CreateEmbedAuthor, CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage,
+    CreateSelectMenu, CreateSelectMenuKind, GuildId, Member, Message, User, VoiceState,
 };
 
 use crate::features::{Data, Error};
@@ -156,28 +155,30 @@ fn settings_components(section: &str, settings: &ActivityLogSettings) -> Vec<Cre
 pub async fn open_settings(
     ctx: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     section: &str,
 ) -> Result<(), Error> {
-    let Some(guild_id) = interaction.guild_id else {
-        return super::respond_ephemeral(ctx, interaction, "この設定はサーバー内で利用できます。")
+    let Some(guild_id) = source.guild_id() else {
+        return source
+            .respond_ephemeral(ctx, "この設定はサーバー内で利用できます。")
             .await;
     };
     let guild_key = guild_id.get() as i64;
-    let owner = interaction.user.id;
+    let owner = source.user().id;
     let mut settings = load_settings(data, guild_key, section);
-    interaction
-        .create_response(
+    let Some(message) = source
+        .respond_with(
             ctx,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .embed(settings_embed(section, &settings, None))
-                    .components(settings_components(section, &settings))
-                    .ephemeral(true),
-            ),
+            None,
+            Some(settings_embed(section, &settings, None)),
+            settings_components(section, &settings),
+            Vec::new(),
+            true,
         )
-        .await?;
-    let message = interaction.get_response(ctx).await?;
+        .await
+    else {
+        return Ok(());
+    };
     let mut stream = message
         .await_component_interactions(&ctx.shard)
         .timeout(PANEL_TIMEOUT)

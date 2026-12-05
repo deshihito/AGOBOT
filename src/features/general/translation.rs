@@ -22,14 +22,14 @@ use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ButtonStyle, ChannelId, ChannelType, ComponentInteraction, CreateActionRow,
-    CreateAllowedMentions, CreateAttachment, CreateButton, CreateEmbed, CreateInteractionResponse,
-    CreateInteractionResponseMessage, CreateSelectMenu, CreateSelectMenuKind,
-    CreateSelectMenuOption, CreateWebhook, ExecuteWebhook, Message, ReactionType,
+    ButtonStyle, ChannelId, ChannelType, CreateActionRow, CreateAllowedMentions, CreateAttachment,
+    CreateButton, CreateEmbed, CreateInteractionResponse, CreateInteractionResponseMessage,
+    CreateSelectMenu, CreateSelectMenuKind, CreateSelectMenuOption, CreateWebhook, ExecuteWebhook,
+    Message, ReactionType,
 };
 
 use super::econ::{disable_components, wait_owner_action};
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::general::libretranslate::{
     interpret_response, resolve_config, translate_payload, translate_url, TranslateOutcome,
 };
@@ -391,26 +391,26 @@ fn panel_components(settings: &TranslationSettings) -> Vec<CreateActionRow> {
 
 /// /general パネルからの入口（dispatch 値 "translation_settings"）。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let guild_id = interaction.guild_id.map(|g| g.get() as i64);
+    let guild_id = source.guild_id().map(|g| g.get() as i64);
     let mut settings = load_settings(data, owner, guild_id);
-    interaction
-        .create_response(
+    let Some(message) = source
+        .respond_with(
             http,
-            CreateInteractionResponse::Message(
-                CreateInteractionResponseMessage::new()
-                    .embed(panel_embed(&settings))
-                    .components(panel_components(&settings))
-                    .ephemeral(true),
-            ),
+            None,
+            Some(panel_embed(&settings)),
+            panel_components(&settings),
+            Vec::new(),
+            true,
         )
-        .await?;
-    let message = interaction.get_response(http).await?;
+        .await
+    else {
+        return Ok(());
+    };
     let shard = http.shard.clone();
     loop {
         let Some(action) = wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await

@@ -1,7 +1,9 @@
 //! Discord 配線層（コマンド / View / イベント）。
 //! 配置は src/logic と同じカテゴリ分け。ロジックは呼ばずに持たない。
+pub mod action_source;
 pub mod game;
 pub mod general;
+pub mod panel_open;
 pub mod panel_v2;
 // poise の prefix 引数パーサ生成コードが unreachable_code を出すため許可
 #[allow(unreachable_code)]
@@ -179,6 +181,24 @@ pub struct Data {
     pub help: crate::features::help::HelpFeature,
     /// /help のカタログ（起動時に setup で1回だけ入れる、バッチ BI）。
     pub help_catalog: std::sync::OnceLock<crate::logic::help::help::Catalog>,
+    /// コレクタで駆動中のルートパネルのメッセージ ID（バッチ BT）。
+    /// panel_recovery が「生存中のパネル」を判定するために使う
+    /// （Python 版 panel_recovery の ViewStore 確認相当）。
+    pub live_panels: Mutex<HashSet<u64>>,
+    /// 状態駆動で続行する /general パネルの状態（メッセージ ID 単位、
+    /// バッチ BT）。コレクタ終了後・他パネルからの着地・復旧時に、
+    /// グローバルハンドラがこの状態で操作を受け付ける。
+    pub general_panels: Mutex<HashMap<u64, crate::logic::general::panel::GeneralPanelState>>,
+    /// 状態駆動で続行する /vc パネルの状態（メッセージ ID 単位、
+    /// バッチ BT）。(所有者, 選択中ジャンル)。
+    pub vc_panels: Mutex<HashMap<u64, (u64, Option<String>)>>,
+    /// 状態駆動で続行するゲームハブの状態（メッセージ ID 単位、
+    /// バッチ BT）。
+    pub game_panels: Mutex<HashMap<u64, crate::features::game::hub::PanelState>>,
+    /// /quick 編集フローの保留中ターゲット（(ギルド, ユーザー) 単位、
+    /// バッチ BT）。パネルの「決定」で確定する。
+    pub pending_quick_edits:
+        Mutex<HashMap<(u64, u64), crate::features::general::quick::PendingQuickEdit>>,
 }
 
 /// 復旧セッション（hub のステップ駆動と手番タイマー）が Data から必要とする
@@ -260,6 +280,11 @@ impl Data {
             gomoku_active_channels: Arc::new(Mutex::new(HashSet::new())),
             connect4_active_channels: Arc::new(Mutex::new(HashSet::new())),
             othello_active_channels: Arc::new(Mutex::new(HashSet::new())),
+            live_panels: Mutex::new(HashSet::new()),
+            general_panels: Mutex::new(HashMap::new()),
+            vc_panels: Mutex::new(HashMap::new()),
+            game_panels: Mutex::new(HashMap::new()),
+            pending_quick_edits: Mutex::new(HashMap::new()),
             hanabi_active_channels: Mutex::new(HashSet::new()),
             koikoi_active_channels: Mutex::new(HashSet::new()),
             babanuki_active_channels: Mutex::new(HashSet::new()),

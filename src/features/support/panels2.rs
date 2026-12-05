@@ -161,6 +161,36 @@ pub async fn open_screen(
     Ok(())
 }
 
+/// 画面を開く（実行委譲起点版、バッチ BT）。応答は起点へ委ね、
+/// 状態は新しいメッセージ ID で登録する。
+pub async fn open_screen_source(
+    ctx: &serenity::Context,
+    data: &Data,
+    source: &crate::features::action_source::ActionSource<'_>,
+    kind: ScreenKind,
+    configure: impl FnOnce(&mut ScreenState),
+) -> Result<(), Error> {
+    let guild_id = source.guild_id().map(|g| g.get()).unwrap_or(0);
+    let mut state = ScreenState::new(source.user_id(), guild_id, kind);
+    configure(&mut state);
+    let (embed, components) = render(ctx, data, &state);
+    if let Some(message) = source
+        .respond_cv2(
+            ctx,
+            &crate::shared::cv2::panel_data(&embed, &components),
+            true,
+        )
+        .await
+    {
+        data.support_ops
+            .ui
+            .lock()
+            .unwrap()
+            .insert(message.id.get(), state);
+    }
+    Ok(())
+}
+
 /// 画面の再描画（メッセージ編集）。
 pub async fn rerender(
     ctx: &serenity::Context,
@@ -3968,57 +3998,7 @@ async fn globalchat_action(
             rerender(ctx, data, interaction, state).await
         }
         "moderation" => {
-            let settings = globalchat_settings(data, state.guild_id as i64);
-            let modal = CreateModal::new(
-                "support2m:globalchat:moderation",
-                "グローバルチャットの荒らし対策",
-            )
-            .components(vec![
-                CreateActionRow::InputText(
-                    CreateInputText::new(
-                        InputTextStyle::Paragraph,
-                        "NG ワード（改行かカンマ区切り。既定の一覧に追加）",
-                        "ng_words",
-                    )
-                    .required(false)
-                    .max_length(2000)
-                    .value(settings.ng_words.join("\n")),
-                ),
-                CreateActionRow::InputText(
-                    CreateInputText::new(
-                        InputTextStyle::Paragraph,
-                        "ブロックするユーザー ID",
-                        "blocked_users",
-                    )
-                    .required(false)
-                    .max_length(2000)
-                    .value(
-                        settings
-                            .blocked_users
-                            .iter()
-                            .map(|id| id.to_string())
-                            .collect::<Vec<_>>()
-                            .join("\n"),
-                    ),
-                ),
-                CreateActionRow::InputText(
-                    CreateInputText::new(
-                        InputTextStyle::Paragraph,
-                        "ブロックするサーバー ID",
-                        "blocked_guilds",
-                    )
-                    .required(false)
-                    .max_length(2000)
-                    .value(
-                        settings
-                            .blocked_guilds
-                            .iter()
-                            .map(|id| id.to_string())
-                            .collect::<Vec<_>>()
-                            .join("\n"),
-                    ),
-                ),
-            ]);
+            let modal = globalchat_moderation_modal(data, state.guild_id as i64);
             interaction
                 .create_response(ctx, CreateInteractionResponse::Modal(modal))
                 .await?;
@@ -4026,6 +4006,62 @@ async fn globalchat_action(
         }
         _ => Ok(()),
     }
+}
+
+/// グローバルチャット荒らし対策モーダル（globalchat_action の
+/// moderation 分岐と dispatch 経由で共用）。
+pub fn globalchat_moderation_modal(data: &Data, guild_id: i64) -> CreateModal {
+    let settings = globalchat_settings(data, guild_id);
+    CreateModal::new(
+        "support2m:globalchat:moderation",
+        "グローバルチャットの荒らし対策",
+    )
+    .components(vec![
+        CreateActionRow::InputText(
+            CreateInputText::new(
+                InputTextStyle::Paragraph,
+                "NG ワード（改行かカンマ区切り。既定の一覧に追加）",
+                "ng_words",
+            )
+            .required(false)
+            .max_length(2000)
+            .value(settings.ng_words.join("\n")),
+        ),
+        CreateActionRow::InputText(
+            CreateInputText::new(
+                InputTextStyle::Paragraph,
+                "ブロックするユーザー ID",
+                "blocked_users",
+            )
+            .required(false)
+            .max_length(2000)
+            .value(
+                settings
+                    .blocked_users
+                    .iter()
+                    .map(|id| id.to_string())
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+            ),
+        ),
+        CreateActionRow::InputText(
+            CreateInputText::new(
+                InputTextStyle::Paragraph,
+                "ブロックするサーバー ID",
+                "blocked_guilds",
+            )
+            .required(false)
+            .max_length(2000)
+            .value(
+                settings
+                    .blocked_guilds
+                    .iter()
+                    .map(|id| id.to_string())
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+            ),
+        ),
+    ])
 }
 
 /// /support の「globalchat_mod」入口: 設定画面ではなくモーダルを直接開く
@@ -4965,25 +5001,7 @@ async fn quest_action(
             rerender(ctx, data, interaction, state).await
         }
         "manual" => {
-            let modal =
-                CreateModal::new("support2m:quest:manual", "Questを手動で通知").components(vec![
-                    CreateActionRow::InputText(
-                        CreateInputText::new(InputTextStyle::Short, "Quest名", "title")
-                            .required(true)
-                            .max_length(100),
-                    ),
-                    CreateActionRow::InputText(
-                        CreateInputText::new(InputTextStyle::Short, "報酬（任意）", "reward")
-                            .required(false)
-                            .max_length(100)
-                            .placeholder("例: 700 Orbs"),
-                    ),
-                    CreateActionRow::InputText(
-                        CreateInputText::new(InputTextStyle::Short, "URL（任意）", "url")
-                            .required(false)
-                            .max_length(300),
-                    ),
-                ]);
+            let modal = quest_manual_modal();
             interaction
                 .create_response(ctx, CreateInteractionResponse::Modal(modal))
                 .await?;
@@ -4991,6 +5009,29 @@ async fn quest_action(
         }
         _ => Ok(()),
     }
+}
+
+/// Quest 手動通知モーダル（quest_action の manual 分岐と dispatch
+/// 経由で共用）。
+pub fn quest_manual_modal() -> CreateModal {
+    CreateModal::new("support2m:quest:manual", "Questを手動で通知").components(vec![
+        CreateActionRow::InputText(
+            CreateInputText::new(InputTextStyle::Short, "Quest名", "title")
+                .required(true)
+                .max_length(100),
+        ),
+        CreateActionRow::InputText(
+            CreateInputText::new(InputTextStyle::Short, "報酬（任意）", "reward")
+                .required(false)
+                .max_length(100)
+                .placeholder("例: 700 Orbs"),
+        ),
+        CreateActionRow::InputText(
+            CreateInputText::new(InputTextStyle::Short, "URL（任意）", "url")
+                .required(false)
+                .max_length(300),
+        ),
+    ])
 }
 
 /// quest_manual 入口: 手入力モーダルを直接開く（元: show_quest_manual）。
@@ -6443,14 +6484,19 @@ pub async fn handle_welcome_component(
             .await
         }
         "game" | "music" | "money" => {
-            // Python 版は該当パネルをその場で開く。Rust 側は各パネルの
-            // 起動が poise コマンド文脈に結びついているため、Python 版で
-            // パネルを再表示できない場合の文面で案内する（既知の差分）。
-            let command = match action {
-                "game" => "/game",
-                "music" => "/vc",
-                _ => "/general",
+            // 該当ルートのパネルを ephemeral で開き直す（バッチ BT で
+            // panel_open の共通入口へ接続）。開けない場合のみ Python
+            // 版のフォールバック文で案内する。
+            let (root, genre, command) = match action {
+                "game" => ("game", None, "/game"),
+                "music" => ("vc", None, "/vc"),
+                _ => ("general", Some("money"), "/general"),
             };
+            if crate::features::panel_open::open_root_panel(ctx, data, interaction, root, genre)
+                .await?
+            {
+                return Ok(());
+            }
             super::respond_ephemeral(
                 ctx,
                 interaction,
@@ -6820,18 +6866,23 @@ pub async fn handle_component(
         return Ok(true);
     }
     if custom_id.starts_with("panel:") {
-        // panel_recovery: Rust 側に `panel:` 始まりの常駐パネルが無い
-        // ルート（general / vc / help）は、生存 View が無いものとして
-        // フォールバック文を返す。support は panel 側で復旧済み、
-        // game はコレクタ方式のため対象外（Python 版との差分）。
+        // panel_recovery（バッチ BT）: 状態駆動ハンドラが処理しな
+        // かった panel: 操作は、生存 View が無いものとして押した
+        // 本人へ対象ルートのパネルを開き直す（Python 版
+        // PanelRecoveryCog と同じ）。開けない場合のみフォール
+        // バック文を返す。support は panel 側の状態で処理される。
         let root = custom_id.split(':').nth(1).unwrap_or("");
-        if matches!(root, "general" | "vc" | "help") {
-            super::respond_ephemeral(
-                ctx,
-                interaction,
-                crate::logic::support::panel_recovery::FALLBACK_MESSAGE,
-            )
-            .await?;
+        if matches!(root, "general" | "vc" | "game" | "help") {
+            if !crate::features::panel_open::open_root_panel(ctx, data, interaction, root, None)
+                .await?
+            {
+                super::respond_ephemeral(
+                    ctx,
+                    interaction,
+                    crate::logic::support::panel_recovery::FALLBACK_MESSAGE,
+                )
+                .await?;
+            }
             return Ok(true);
         }
     }
@@ -6857,7 +6908,7 @@ fn modal_state(data: &Data, interaction: &ModalInteraction, kind: ScreenKind) ->
 /// （元: panel.py の SupportClearModal）。
 pub async fn open_clear_modal(
     ctx: &serenity::Context,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
 ) -> Result<(), Error> {
     let modal = CreateModal::new("support2m:clear", "メッセージを一括削除").components(vec![
         CreateActionRow::InputText(
@@ -6866,9 +6917,7 @@ pub async fn open_clear_modal(
                 .max_length(3),
         ),
     ]);
-    interaction
-        .create_response(ctx, CreateInteractionResponse::Modal(modal))
-        .await?;
+    source.open_modal(ctx, modal).await;
     Ok(())
 }
 
@@ -7651,10 +7700,10 @@ pub async fn sns_poll_items(
 pub async fn dispatch(
     ctx: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     selected: &str,
 ) -> Result<bool, Error> {
-    let open = |kind: ScreenKind| open_screen(ctx, data, interaction, kind, |_| {});
+    let open = |kind: ScreenKind| open_screen_source(ctx, data, source, kind, |_| {});
     match selected {
         "sticky" => open(ScreenKind::Sticky).await?,
         "honeypot" => open(ScreenKind::Honeypot).await?,
@@ -7668,39 +7717,47 @@ pub async fn dispatch(
         "ticket_types" | "ticket_transcript" => open(ScreenKind::TicketAdvanced).await?,
         "ticket_assign" => open(ScreenKind::TicketAssignGuide).await?,
         "muted" | "muted_settings" => {
-            let guild_id = interaction.guild_id.unwrap_or(serenity::GuildId::new(0));
-            if !muted_allowed(ctx, data, guild_id, interaction.user.id)
-                && !member_has_manage_roles(ctx, guild_id, interaction.user.id)
+            let guild_id = source.guild_id().unwrap_or(serenity::GuildId::new(0));
+            if !muted_allowed(ctx, data, guild_id, source.user().id)
+                && !member_has_manage_roles(ctx, guild_id, source.user().id)
             {
-                super::respond_ephemeral(
-                    ctx,
-                    interaction,
-                    "管理ロールが設定されていないか、権限がありません。管理者による `/support` のパネルから「Muted」 の設定が必要です。",
-                )
-                .await?;
+                source
+                    .respond_ephemeral(
+                        ctx,
+                        "管理ロールが設定されていないか、権限がありません。管理者による `/support` のパネルから「Muted」 の設定が必要です。",
+                    )
+                    .await?;
                 return Ok(true);
             }
             open(ScreenKind::Muted).await?;
         }
         "globalchat" => {
-            let channel_id = interaction.channel_id.get().to_string();
-            open_screen(ctx, data, interaction, ScreenKind::GlobalChat, |state| {
+            let channel_id = source.channel_id().get().to_string();
+            open_screen_source(ctx, data, source, ScreenKind::GlobalChat, |state| {
                 state.fields.insert("channel_id".to_string(), channel_id);
             })
             .await?;
         }
-        "globalchat_mod" => {
-            open_globalchat_moderation(ctx, data, interaction).await?;
-        }
+        "globalchat_mod" => match source {
+            crate::features::action_source::ActionSource::Component(interaction) => {
+                open_globalchat_moderation(ctx, data, interaction).await?;
+            }
+            _ => {
+                let guild_id = source.guild_id().map(|g| g.get()).unwrap_or(0);
+                source
+                    .open_modal(ctx, globalchat_moderation_modal(data, guild_id as i64))
+                    .await;
+            }
+        },
         "bot_fixer" => open(ScreenKind::BotFixer).await?,
         "bot_fixer_bots" => {
-            open_screen(ctx, data, interaction, ScreenKind::BotFixer, |state| {
+            open_screen_source(ctx, data, source, ScreenKind::BotFixer, |state| {
                 state.fields.insert("area".to_string(), "bot".to_string());
             })
             .await?;
         }
         "bot_fixer_rates" => {
-            open_screen(ctx, data, interaction, ScreenKind::BotFixer, |state| {
+            open_screen_source(ctx, data, source, ScreenKind::BotFixer, |state| {
                 state
                     .fields
                     .insert("purpose".to_string(), "rate".to_string());
@@ -7708,9 +7765,14 @@ pub async fn dispatch(
             .await?;
         }
         "quest_notify" => open(ScreenKind::Quest).await?,
-        "quest_manual" => {
-            open_quest_manual(ctx, data, interaction).await?;
-        }
+        "quest_manual" => match source {
+            crate::features::action_source::ActionSource::Component(interaction) => {
+                open_quest_manual(ctx, data, interaction).await?;
+            }
+            _ => {
+                source.open_modal(ctx, quest_manual_modal()).await;
+            }
+        },
         "sns_notify" => open(ScreenKind::Sns).await?,
         "sns_youtube" | "sns_x" | "sns_github" | "sns_rss" | "sns_youtube_live" => {
             let (platform, live) = match selected {
@@ -7720,7 +7782,7 @@ pub async fn dispatch(
                 "sns_rss" => ("rss", false),
                 _ => ("youtube", true),
             };
-            open_screen(ctx, data, interaction, ScreenKind::Sns, |state| {
+            open_screen_source(ctx, data, source, ScreenKind::Sns, |state| {
                 state
                     .fields
                     .insert("platform".to_string(), platform.to_string());
@@ -7735,7 +7797,7 @@ pub async fn dispatch(
         "earthquake" => open(ScreenKind::Earthquake).await?,
         "worldbox_link" => open(ScreenKind::WorldboxLink).await?,
         "clear" => {
-            open_clear_modal(ctx, interaction).await?;
+            open_clear_modal(ctx, source).await?;
         }
         _ => return Ok(false),
     }

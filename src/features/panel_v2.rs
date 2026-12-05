@@ -8,7 +8,7 @@
 //! （Python 版のパネルは全てインタラクション起点のため対象外）。
 
 use poise::serenity_prelude as serenity;
-use serenity::{CreateActionRow, CreateAttachment, CreateEmbed, Message};
+use serenity::{ComponentInteraction, CreateActionRow, CreateAttachment, CreateEmbed, Message};
 
 use crate::shared::cv2;
 
@@ -79,6 +79,35 @@ pub async fn send_panel_initial_with_files(
             Ok(handle.message().await?.into_owned())
         }
     }
+}
+
+/// コンポーネント操作への応答としてパネルを ephemeral で出し、
+/// そのメッセージを返す（PanelLayoutView 形）。他パネルからの
+/// 着地・復旧・welcome の共通入口（バッチ BT）。
+pub async fn respond_panel_ephemeral(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    embed: &CreateEmbed,
+    rows: &[CreateActionRow],
+) -> Option<Message> {
+    cv2::respond_message(&http.http, interaction, &cv2::panel_data(embed, rows), true)
+        .await
+        .ok()?;
+    interaction.get_response(http).await.ok()
+}
+
+/// コンポーネント操作への応答としてゲームパネルを ephemeral で出し、
+/// そのメッセージを返す（GamePanelView 形、バッチ BT）。
+pub async fn respond_game_panel_ephemeral(
+    http: &serenity::Context,
+    interaction: &ComponentInteraction,
+    embed: &CreateEmbed,
+    rows: &[CreateActionRow],
+) -> Option<Message> {
+    cv2::respond_message(&http.http, interaction, &cv2::game_data(embed, rows), true)
+        .await
+        .ok()?;
+    interaction.get_response(http).await.ok()
 }
 
 /// スラッシュコマンドの初期応答としてゲームパネルを出す

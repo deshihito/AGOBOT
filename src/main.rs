@@ -308,6 +308,26 @@ async fn event_handler(
                             ctx, data, component,
                         )
                         .await;
+                    } else if component.data.custom_id.starts_with("panel:general:") {
+                        // /general パネルの状態駆動フォールバック
+                        // （生存コレクタがある間はそちらが処理する）。
+                        if !agobot::features::general::panel::handle_component(ctx, data, component)
+                            .await
+                        {
+                            support::handle_component(ctx, data, component).await;
+                        }
+                    } else if component.data.custom_id.starts_with("panel:vc:") {
+                        if !agobot::features::vc::voice::handle_component(ctx, data, component)
+                            .await
+                        {
+                            support::handle_component(ctx, data, component).await;
+                        }
+                    } else if component.data.custom_id.starts_with("panel:game:") {
+                        if !agobot::features::game::hub::handle_component(ctx, data, component)
+                            .await
+                        {
+                            support::handle_component(ctx, data, component).await;
+                        }
                     } else if component.data.custom_id.starts_with("panel:help:") {
                         // /help パネルのボタン/セレクト（バッチ BI）。
                         agobot::features::help::handle_component(ctx, data, component).await;

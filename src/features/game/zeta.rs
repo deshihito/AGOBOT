@@ -22,11 +22,11 @@ use serenity::{
     CreateThread, CreateWebhook, ExecuteWebhook, InputTextStyle, Message, UserId,
 };
 
-use crate::features::game::lobby::{respond_ephemeral, start_ephemeral};
+use crate::features::game::lobby::respond_ephemeral;
 use crate::features::game::party::{modal_field, prompt_modal, respond_modal_ephemeral};
 use crate::features::general::ai_client::AiFailure;
 use crate::features::general::econ::{disable_components, wait_owner_action};
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::game::zeta::{
     clip, preset, validate_custom_fields, BotPersona, CustomEntry, CustomStore, PRESET_KEYS,
 };
@@ -642,34 +642,16 @@ fn character_components(data: &Data, owner: u64) -> Vec<CreateActionRow> {
     ]
 }
 
-/// 起点インタラクションの応答メッセージ（ephemeral パネル）を編集する。
-async fn edit_origin(
-    http: &serenity::Context,
-    origin: &serenity::ComponentInteraction,
-    embed: CreateEmbed,
-    components: Vec<CreateActionRow>,
-) {
-    let _ = origin
-        .edit_response(
-            http,
-            serenity::EditInteractionResponse::new()
-                .embed(embed)
-                .components(components),
-        )
-        .await;
-}
-
 /// 会話開始フロー（Python 版 ZetaModoki.start + CharacterSelectView）。
 /// /general の dispatch から、起点のインタラクションを受けて開く。
 pub async fn open_start(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
-    let origin_channel = interaction.channel_id;
+    let shard = http.shard.clone();
+    let origin_channel = source.channel_id();
     let private_ok = match origin_channel.to_channel(http).await {
         Ok(channel) => channel
             .guild()
@@ -677,15 +659,19 @@ pub async fn open_start(
             .unwrap_or(false),
         Err(_) => false,
     };
-    let message = start_ephemeral(http, interaction, "", mode_components(private_ok)).await?;
-    // start_ephemeral は本文のみのため、Embed を後付けする。
-    edit_origin(
-        http,
-        interaction,
-        mode_select_embed(private_ok),
-        mode_components(private_ok),
-    )
-    .await;
+    let Some(message) = source
+        .respond_with(
+            http,
+            None,
+            Some(mode_select_embed(private_ok)),
+            mode_components(private_ok),
+            Vec::new(),
+            true,
+        )
+        .await
+    else {
+        return Ok(());
+    };
     let mut mode: Option<String> = None;
     loop {
         let Some(action) = wait_owner_action(http, &shard, &message, owner, START_TIMEOUT).await
@@ -760,7 +746,7 @@ http,
                     }
                 };
                 start_conversation(
-                    ctx,
+                    http,
                     data,
                     &action,
                     &message,
@@ -780,7 +766,7 @@ http,
 /// キャラクター決定後の開始処理（CharacterSelect.callback の後半）。
 #[allow(clippy::too_many_arguments)]
 async fn start_conversation(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     action: &serenity::ComponentInteraction,
     panel_message: &Message,
@@ -789,7 +775,6 @@ async fn start_conversation(
     mode: &str,
     origin_channel: ChannelId,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
     let mut target = origin_channel;
     let mut is_private_thread = false;
     if mode == "private" {
@@ -972,40 +957,31 @@ fn modal_fields(
 
 /// 新規登録フォームを開く（Python 版 ZetaModoki.register）。
 pub async fn open_register(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
     let over_limit = {
         let zeta = data.zeta.lock().unwrap();
         zeta.custom.list(owner).len() >= crate::logic::game::zeta::MAX_CUSTOM_PER_USER
     };
     if over_limit {
-        respond_ephemeral(
-            http,
-            interaction,
-            &format!(
+        source
+            .respond_ephemeral(
+                http,
+                &format!(
                 "登録できるのは1人{}個までです。「登録を管理」から不要な登録を削除してください。",
                 crate::logic::game::zeta::MAX_CUSTOM_PER_USER
             ),
-        )
-        .await?;
+            )
+            .await?;
         return Ok(());
     }
     let modal = custom_modal("zeta:register_modal", "シチュエーションを登録", None);
-    let Some(submit) = prompt_modal(
-        http,
-        &shard,
-        interaction,
-        modal,
-        "zeta:register_modal",
-        owner,
-        300,
-    )
-    .await
+    let Some(submit) = source
+        .prompt_modal(http, modal, "zeta:register_modal", 300)
+        .await
     else {
         return Ok(());
     };
@@ -1129,13 +1105,12 @@ fn manage_components(data: &Data, owner: u64, selected_id: Option<&str>) -> Vec<
 
 /// 登録管理画面（Python 版 ZetaModoki.manage + CustomManageView）。
 pub async fn open_manage(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let mut selected_id: Option<String> = data
         .zeta
         .lock()
@@ -1145,20 +1120,24 @@ pub async fn open_manage(
         .first()
         .map(|entry| entry.id.clone());
     let mut notice: Option<String> = None;
-    let message = start_ephemeral(
-        http,
-        interaction,
-        "",
-        manage_components(data, owner, selected_id.as_deref()),
-    )
-    .await?;
-    edit_origin(
-        http,
-        interaction,
-        manage_embed(data, owner, selected_id.as_deref(), notice.as_deref()),
-        manage_components(data, owner, selected_id.as_deref()),
-    )
-    .await;
+    let Some(mut message) = source
+        .respond_with(
+            http,
+            None,
+            Some(manage_embed(
+                data,
+                owner,
+                selected_id.as_deref(),
+                notice.as_deref(),
+            )),
+            manage_components(data, owner, selected_id.as_deref()),
+            Vec::new(),
+            true,
+        )
+        .await
+    else {
+        return Ok(());
+    };
     loop {
         let Some(action) = wait_owner_action(http, &shard, &message, owner, MANAGE_TIMEOUT).await
         else {
@@ -1273,13 +1252,19 @@ pub async fn open_manage(
                         continue;
                     }
                 }
-                edit_origin(
-                    http,
-                    interaction,
-                    manage_embed(data, owner, selected_id.as_deref(), notice.as_deref()),
-                    manage_components(data, owner, selected_id.as_deref()),
-                )
-                .await;
+                let _ = message
+                    .edit(
+                        http,
+                        serenity::EditMessage::new()
+                            .embed(manage_embed(
+                                data,
+                                owner,
+                                selected_id.as_deref(),
+                                notice.as_deref(),
+                            ))
+                            .components(manage_components(data, owner, selected_id.as_deref())),
+                    )
+                    .await;
             }
             "zeta:manage:delete" => {
                 let entry = {
@@ -1368,9 +1353,9 @@ pub async fn open_manage(
 pub async fn do_reset(
     http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
 ) -> Result<(), Error> {
-    let channel_id = interaction.channel_id.get();
+    let channel_id = source.channel_id().get();
     let had = {
         let mut zeta = data.zeta.lock().unwrap();
         match zeta.histories.entry(channel_id) {
@@ -1382,16 +1367,16 @@ pub async fn do_reset(
             std::collections::hash_map::Entry::Vacant(_) => false,
         }
     };
-    respond_ephemeral(
-        http,
-        interaction,
-        if had {
-            "このチャンネルの会話履歴をリセットしました。"
-        } else {
-            "リセットする会話履歴がありません。"
-        },
-    )
-    .await?;
+    source
+        .respond_ephemeral(
+            http,
+            if had {
+                "このチャンネルの会話履歴をリセットしました。"
+            } else {
+                "リセットする会話履歴がありません。"
+            },
+        )
+        .await?;
     Ok(())
 }
 

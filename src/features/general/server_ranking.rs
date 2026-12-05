@@ -25,14 +25,14 @@ use std::time::Duration;
 use poise::futures_util::StreamExt;
 use poise::serenity_prelude as serenity;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateAttachment, CreateButton,
-    CreateEmbed, CreateInteractionResponse, CreateInteractionResponseMessage, GuildId,
+    ButtonStyle, CreateActionRow, CreateAttachment, CreateButton, CreateEmbed,
+    CreateInteractionResponse, CreateInteractionResponseMessage, GuildId,
 };
 
 use super::econ::{disable_components, now_epoch};
 use crate::features::game::board::load_board_font;
 use crate::features::game::data_file;
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::general::server_ranking::{
     board_row_text, board_title, build_rows, paginate, period_label, rival_info, thousands, Date,
     DayActivity, GuildSnapshot, RankingRow, PAGE_SIZE,
@@ -320,19 +320,13 @@ async fn ranking_panel(
 /// /general パネルからの入口（dispatch 値: "server_ranking"）。
 /// 公開表示・誰でも操作可（Python 版 ServerRankingView と同じ）。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     _owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let guild_id = interaction.guild_id.map(|g| g.get()).unwrap_or(0) as i64;
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
-        )
-        .await?;
+    let guild_id = source.guild_id().map(|g| g.get()).unwrap_or(0) as i64;
+    source.defer(http).await?;
     let mut period = "today".to_string();
     let mut page: i64 = 0;
     let rows = collect_rows(data, &period);
@@ -351,13 +345,20 @@ pub async fn open_panel(
         Some(guild_id as u64),
     )
     .await;
-    let mut followup = serenity::CreateInteractionResponseFollowup::new()
-        .embed(embed)
-        .components(ranking_components(&period, page as usize, total_pages));
-    if let Some(file) = file {
-        followup = followup.add_file(file);
-    }
-    let message = interaction.create_followup(http, followup).await?;
+    let files: Vec<serenity::CreateAttachment> = file.into_iter().collect();
+    let Some(message) = source
+        .followup_with(
+            http,
+            None,
+            Some(embed),
+            ranking_components(&period, page as usize, total_pages),
+            files,
+            false,
+        )
+        .await
+    else {
+        return Ok(());
+    };
     let shard = http.shard.clone();
     let mut stream = message
         .await_component_interactions(&shard)

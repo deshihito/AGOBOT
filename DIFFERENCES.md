@@ -27,6 +27,13 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
   実行委譲（ShortcutMessageInteraction 相当の抽象待ち）、luna_ai の
   ストリーミング等、ops の PTY・all_stats、panels2 の分析画像・地震地図、
   server_setup のパネルボタン、public_ranking の DB 由来行。
+- 2026-12-05 のバッチ BT（port/compat-delegation）で実行委譲の抽象
+  （ActionSource: Component / Command / Modal / Message の4起点）と
+  パネル再表示の共通入口（panel_open）を新設し、quick / shortcuts の
+  実行委譲、support パネルのジャンルワープとショートカット登録、
+  server_setup の welcome ボタン、panel_recovery の残りを解消した。
+  残るのは shortcuts の vc / game メッセージ実行のみ（開始系が
+  poise Context 本体のため、メッセージ起点では案内文を送る）。
 
 ## ゲーム系
 
@@ -126,7 +133,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | general/omikuji | メッセージ発動は日本語設定（guild_locale = ja）のサーバーでのみ起こる | 解消済み（BQ: guild_settings の localization を読んで判定） | 解消済み |
 | general/omikuji | BOT fixer のコマンド制限（command_control.guard_message）が効く | 解消済み（main.rs のメッセージフックで guard_message 経由。BQ で実物確認） | 解消済み |
 | general/pay | 送金完了通知は coin_embed の画像付きで表示する | 解消済み（BQ: coin_embed を実装）。Assets/COIN.png 素材がリポ未配置のため、素材がある環境でのみサムネイルが付く | 解消済み（一部要素材） |
-| general/quick | 選んだアクションは root ごとの既存 dispatch へ委譲されてそのまま実行される | 実行委譲は未接続のまま。各 dispatch が ComponentInteraction 前提のため、Python 版 ShortcutMessageInteraction 相当の抽象の新設が前提条件（BQ で切り分け済み） | 修正可能 |
+| general/quick | 選んだアクションは root ごとの既存 dispatch へ委譲されてそのまま実行される | 解消済み（BT: ActionSource 抽象を新設し全 root を実行委譲。general / support / help は ActionSource 経由、vc は dispatch_panel_action、game は hub::dispatch_start へ poise Context で委譲） | 解消済み |
 | general/quick | レジストリには general / vc / game / support / help の全 root のアクションが含まれ、候補に出る | 解消済み（BQ: game / support の供給元を接続） | 解消済み |
 | general/role_shop | カタログは role_shop_panel_png の画像で表示する | 解消済み（BM で PNG 化） | 解消済み |
 | general/role_shop | 10分ごとの定期スイープ（sweep_loop）で期限切れロールが自動で外れる | 解消済み（BQ: 起動時スイープ＋600秒間隔ループを登録） | 解消済み |
@@ -134,7 +141,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | general/seizon | on_presence_update でオンライン状態の変化も活動として記録し、高度・分析に反映する | 解消済み（BQ: PresenceUpdate フックから記録）。Discord 開発者ポータルで Presence Intent の有効化が必要 | 解消済み（要ポータル設定） |
 | general/server_ranking | 盤面は PNG（board.py）で、サーバーアイコン付きで表示する | 解消済み（盤面 PNG は実装済みだった。BQ で実物確認） | 解消済み |
 | general/server_ranking | サーバー分析の収集（メッセージ/VC の記録）が常時走り、ランキングにデータが貯まる | 解消済み（support runtime が同じ server_analytics.json へ記録。BQ で実物確認） | 解消済み |
-| general/shortcuts | 登録したトリガーメッセージを送るとショートカットが実行される | 実行委譲先（dispatch 群）が未接続のため、一致しても実行されず何も起きない | 修正可能 |
+| general/shortcuts | 登録したトリガーメッセージを送るとショートカットが実行される | 一部解消（BT: general / support / help は ActionSource::Message で Python 版 ShortcutMessageInteraction 相当に実行。vc / game は開始系が poise Context 本体のためメッセージ起点では実行できず、案内文「このショートカットはメッセージからは実行できません。/quick かパネルから実行してください。」を送る） | 修正可能（一部解消） |
 | general/story54 | 54字ぴったりなら原稿用紙風 PNG を公開投稿する | 解消済み（BQ: 原稿用紙風 PNG を移植） | 解消済み |
 | general/translation | 再投稿時のアバターは display_avatar（ギルドアバター優先） | 解消済み（BQ: メンバー取得で face() を優先） | 解消済み |
 | general/translation | 設定パネルは /general 本体の V2 パネルで表示する | ephemeral の Embed＋セレクト/ボタンで代替 | 方式限界 |
@@ -164,16 +171,16 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 | support/luna_ai | 同梱アイコンアセットを Webhook アバターに使う | アイコンアセットが未配置で、カスタムアイコン URL が引けた場合だけアバターが付く | 要素材 |
 | support/luna_ai | RAG コーパスにはアクションレジストリ由来チャンクも含まれる | ゲームガイド＋コマンド体系の静的チャンクのみで、レジストリ由来の知識で答えられない | 修正可能 |
 | support/panel | 利用履歴（action_usage）があるとき「よく使う／最近」履歴セレクトが出る | 解消済み（BQ: action_usage の記録・履歴セレクトを配線） | 解消済み |
-| support/panel | ジャンルワープとショートカット登録ボタンがパネルに出る | 他ルートパネル・general 側ショートカットの配線待ちでボタンを出さない | 修正可能 |
-| support/panel | 再起動後は panel_recovery がパネルを復旧し、元の所有者のまま操作できる | 一部解消（BQ: help は押した本人へ新しいパネルを ephemeral で開き直す再表示を実装。support は状態再作成で操作継続可能だが所有者は最初の操作者になる。なお Python 版 panel_recovery の実挙動も「新しいパネルを開き直す」であり、元の所有者の復元は行わない） | 修正可能（一部解消） |
+| support/panel | ジャンルワープとショートカット登録ボタンがパネルに出る | 解消済み（BT: panel_warps 対応表を移植し、genre / action スコープのワープ行と「⭐ ショートカットに登録」「決定」ボタンを general / support 両パネルへ追加。着地は対象パネルへの差し替え、登録フローはパラメータ設定→名前モーダルまで実装） | 解消済み |
+| support/panel | 再起動後は panel_recovery がパネルを復旧し、元の所有者のまま操作できる | 解消済み（BT: general / vc / game も状態台帳＋状態駆動ハンドラで操作を継続でき、状態が無ければ押した本人へ対象ルートのパネルを開き直す。Python 版 panel_recovery の実挙動も「新しいパネルを開き直す」であり、元の所有者の復元は行わない） | 解消済み |
 | support/panel | パネルは Components V2（panel_v2 の見た目）で表示される | 解消済み（BO で CV2 化） | 解消済み |
 | support/ops（terminal） | 擬似ターミナルは PTY 接続で、対話プロンプトのエコー等 PTY 前提の表示が出る | パイプ接続で代替し、PTY 前提の表示は再現しない（逐次表示・スレッド内入力・cancel は同じ） | 修正可能 |
 | support/ops（all_stats） | !all_stats のシステム値は psutil で取得し、プロジェクト構成は .py ファイルで数える | /proc と std で集め（取れない項目は 0／不明）、プロジェクト構成は .rs ファイルで数えるため表示値が異なる | 修正可能 |
 | support/panels2（server_analytics／person_analysis） | 分析結果はヒートマップ・グラフ画像で表示される | 画像はテキスト表で代替される | 修正可能 |
 | support/panels2（earthquake） | 地震通知には地図画像が付く | 地図画像は付けず Embed のみ | 修正可能 |
 | support/panels2（quest／sns） | 通知メッセージは Components V2 で送られる | Embed＋リンクボタンで送られる | 方式限界 |
-| support/server_setup（welcome パネル） | 参加時パネルの game／music／help／money ボタンで該当パネルをその場で開く | 一部解消（BQ: help は概要パネルを実際に開く。game／music／money は起動が poise コマンド文脈に結びつくため案内文のまま） | 修正可能（一部解消） |
-| support/panel_recovery | general／vc／help の常駐パネルも再起動後に復旧・再表示される | 一部解消（BQ: help は再表示フォールバックを実装。general／vc のパネルはコレクタ方式で panel: 始まりの custom_id 自体を出さないため、再起動後の旧パネルは応答しないまま） | 修正可能（一部解消） |
+| support/server_setup（welcome パネル） | 参加時パネルの game／music／help／money ボタンで該当パネルをその場で開く | 解消済み（BT: game／music／money も panel_open 共通入口で該当パネルを ephemeral で実際に開く。money は general の money ジャンル。開けない場合のみ従来の案内文） | 解消済み |
+| support/panel_recovery | general／vc／help の常駐パネルも再起動後に復旧・再表示される | 解消済み（BT: general／vc の custom_id を Python 版どおり panel: 形式へ統一し、生存コレクタの有無を台帳で判定。状態がある再表示パネルは状態駆動で操作継続、状態が無ければ押した本人へ開き直す。game ハブも同じ仕組みで復旧する） | 解消済み |
 | support/starboard | 転載 Embed の著者アイコンは display_avatar（ギルドアバター優先） | 解消済み（BQ: メンバーの face() を優先） | 解消済み |
 | support/starboard | 自分票の除外のためリアクションしたユーザーを全件列挙して数える | 解消済み（BQ: 100件ページを最後まで回す全件列挙に変更） | 解消済み |
 | support/stickyroles | 退出イベントで常にメンバーを受け取り、退出時のロールを保存して再参加時に復元する | 解消済み（BQ: キャッシュのメンバー表→API の順で引く） | 解消済み |

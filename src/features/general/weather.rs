@@ -32,9 +32,8 @@ use serenity::{
 
 use super::econ::{iso_from_epoch, jst_date_string, now_epoch, wait_owner_action};
 use crate::features::game::board::load_board_font;
-use crate::features::game::lobby::respond_ephemeral;
 use crate::features::support::GuildSettingsStore;
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::general::weather::{
     self, AreaForecast, DayForecast, BLOCKS, FORECAST_URL, MAJOR_CITIES, USER_AGENT,
 };
@@ -1088,23 +1087,19 @@ async fn edit_panel_cv2(
 
 /// /general パネルからの入口（dispatch 値 "weather"）。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let Some(guild_id) = interaction.guild_id.map(|g| g.get()) else {
-        respond_ephemeral(http, interaction, "サーバー内でのみ使えます。").await?;
+    let Some(guild_id) = source.guild_id().map(|g| g.get()) else {
+        source
+            .respond_ephemeral(http, "サーバー内でのみ使えます。")
+            .await?;
         return Ok(());
     };
     // 取得を伴うため先にACKする（Python 版 open_panel と同じ作法）。
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
-        )
-        .await?;
+    source.defer(http).await?;
     data.guild_settings.ensure_loaded(now_epoch());
     let raw = data
         .guild_settings
@@ -1118,32 +1113,30 @@ pub async fn open_panel(
             }
         }
     }
-    let is_admin =
-        crate::features::support::support_permissions(interaction.member.as_ref()).manage_guild;
+    let is_admin = crate::features::support::support_permissions(source.member()).manage_guild;
     let mut state = WeatherPanelState::new(guild_id as i64, is_admin, area_code);
     prepare(data, &mut state).await;
     let (embed, file) = panel_embed_and_file(&state);
     let files: Vec<CreateAttachment> = file.into_iter().collect();
     let message = crate::shared::cv2::send_message_with_files(
         &http.http,
-        interaction.channel_id,
+        source.channel_id(),
         &crate::shared::cv2::panel_data(&embed, &weather_components(&state)),
         files,
     )
     .await?;
-    drive_weather_panel(ctx, data, message, owner, state).await
+    drive_weather_panel(http, data, message, owner, state).await
 }
 
 /// 天気パネルの操作ループ。
 pub async fn drive_weather_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
     mut state: WeatherPanelState,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -1228,7 +1221,7 @@ pub async fn drive_weather_panel(
                 )
                 .await?;
                 match drive_schedule_panel(
-                    ctx,
+                    http,
                     data,
                     &message,
                     owner,
@@ -1401,15 +1394,14 @@ async fn update_schedule(
 
 /// 定時投稿設定ビューの操作ループ。
 async fn drive_schedule_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: &Message,
     owner: u64,
     guild_id: i64,
     state: &mut ScheduleState,
 ) -> Result<ScheduleOutcome, Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, message, owner, PANEL_TIMEOUT).await

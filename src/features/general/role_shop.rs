@@ -49,7 +49,7 @@ use super::econ::{
 use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::{prompt_modal, respond_ephemeral, start_ephemeral};
 use crate::features::game::prison_block;
-use crate::features::{Context, Data, Error};
+use crate::features::{Data, Error};
 use crate::logic::general::role_shop::{
     extended_grant_until, find_product, grant_expired, products, with_product, without_product,
     Product, ProductEntry, SectionItems, HISTORY_REASON, SECTION,
@@ -505,10 +505,8 @@ pub fn shop_components(snapshot: &ShopSnapshot) -> Vec<CreateActionRow> {
 
 /// 操作者（interaction の member）がロール管理権限を持つか
 /// （Python 版 member.guild_permissions.manage_roles）。
-pub fn member_can_manage(interaction: &serenity::ComponentInteraction) -> bool {
-    interaction
-        .member
-        .as_ref()
+pub fn member_can_manage(member: Option<&serenity::Member>) -> bool {
+    member
         .and_then(|member| member.permissions)
         .map(|perms| perms.contains(Permissions::MANAGE_ROLES))
         .unwrap_or(false)
@@ -700,7 +698,6 @@ pub fn expired_grants(data: &Data, now: i64) -> Vec<(u64, u64, u64)> {
 
 async fn refresh_shop_panel(
     http: &serenity::Context,
-    ctx: &Context<'_>,
     data: &Data,
     message: &Message,
     owner: u64,
@@ -708,7 +705,6 @@ async fn refresh_shop_panel(
     can_manage: bool,
 ) {
     let snapshot = build_snapshot(http, data, guild_id, owner, can_manage).await;
-    let _ = ctx;
     let png = shop_png(&snapshot);
     let mut edit = serenity::EditMessage::new()
         .embed(shop_embed(&snapshot, png.is_some()))
@@ -725,16 +721,15 @@ async fn refresh_shop_panel(
 
 /// 購入パネルを進行する（Python 版 RoleShopView）。
 pub async fn drive_shop_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
     guild_id: u64,
     can_manage: bool,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
-    let bot_id = ctx.framework().bot_id;
+    let shard = http.shard.clone();
+    let bot_id = http.cache.current_user().id;
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -755,41 +750,38 @@ pub async fn drive_shop_panel(
                 .await?;
             let text = execute_buy(http, bot_id, data, guild_id, owner, role_id).await;
             followup_text(http, &interaction, &text).await?;
-            refresh_shop_panel(http, ctx, data, &message, owner, guild_id, can_manage).await;
+            refresh_shop_panel(http, data, &message, owner, guild_id, can_manage).await;
         } else if custom_id == "role_shop:manage" {
-            open_manage_panel(ctx, data, &interaction, owner).await?;
-            refresh_shop_panel(http, ctx, data, &message, owner, guild_id, can_manage).await;
+            open_manage_panel(
+                http,
+                data,
+                &crate::features::action_source::ActionSource::Component(&interaction),
+                owner,
+            )
+            .await?;
+            refresh_shop_panel(http, data, &message, owner, guild_id, can_manage).await;
         }
     }
 }
 
 /// /general パネル（dispatch 値 "role_shop"）から購入パネルを開く入口。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let Some(guild_id) = interaction.guild_id.map(|g| g.get()) else {
-        respond_ephemeral(
-            http,
-            interaction,
-            "ロールショップはサーバー内でのみ使えます。",
-        )
-        .await?;
+    let Some(guild_id) = source.guild_id().map(|g| g.get()) else {
+        source
+            .respond_ephemeral(http, "ロールショップはサーバー内でのみ使えます。")
+            .await?;
         return Ok(());
     };
     // 起動時スイープ相当: 開くたびに期限切れを lazy に剥奪する。
     let _ = sweep_expired(http, data).await;
-    let can_manage = member_can_manage(interaction);
+    let can_manage = member_can_manage(source.member());
     let snapshot = build_snapshot(http, data, guild_id, owner, can_manage).await;
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
-        )
-        .await?;
+    source.defer(http).await?;
     let png = shop_png(&snapshot);
     let mut builder = serenity::CreateMessage::new()
         .embed(shop_embed(&snapshot, png.is_some()))
@@ -797,8 +789,8 @@ pub async fn open_panel(
     if let Some(bytes) = png {
         builder = builder.add_file(CreateAttachment::bytes(bytes, SHOP_FILENAME.to_string()));
     }
-    let message = interaction.channel_id.send_message(http, builder).await?;
-    drive_shop_panel(ctx, data, message, owner, guild_id, can_manage).await
+    let message = source.channel_id().send_message(http, builder).await?;
+    drive_shop_panel(http, data, message, owner, guild_id, can_manage).await
 }
 
 // ---------------------------------------------------------------------------
@@ -830,14 +822,13 @@ pub fn manage_components() -> Vec<CreateActionRow> {
 
 /// 登録フロー: ロールセレクト（ephemeral）→ 価格・期間モーダル → 登録。
 async fn run_register_flow(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     interaction: &serenity::ComponentInteraction,
     owner: u64,
     guild_id: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let select = CreateSelectMenu::new(
         "role_shop_manage:role_select",
         CreateSelectMenuKind::Role {
@@ -868,7 +859,8 @@ async fn run_register_flow(
         respond_ephemeral(http, &picked, "ロールを取得できませんでした。").await?;
         return Ok(());
     };
-    if let Some(problem) = bot_problem(http, ctx.framework().bot_id, guild_id, role_id).await {
+    let bot_id = http.cache.current_user().id;
+    if let Some(problem) = bot_problem(http, bot_id, guild_id, role_id).await {
         respond_ephemeral(http, &picked, &problem).await?;
         return Ok(());
     }
@@ -934,14 +926,13 @@ async fn run_register_flow(
 
 /// 削除フロー: 商品セレクト（ephemeral）→ 登録削除。
 async fn run_delete_flow(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     interaction: &serenity::ComponentInteraction,
     owner: u64,
     guild_id: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let snapshot = build_snapshot(http, data, guild_id, owner, true).await;
     if snapshot.products.is_empty() {
         respond_ephemeral(http, interaction, "登録されている商品がありません。").await?;
@@ -988,14 +979,13 @@ async fn run_delete_flow(
 
 /// 管理パネルを進行する（Python 版 RoleShopManageView）。
 pub async fn drive_manage_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
     guild_id: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, MANAGE_TIMEOUT).await
@@ -1005,10 +995,10 @@ pub async fn drive_manage_panel(
         };
         match interaction.data.custom_id.as_str() {
             "role_shop_manage:register" => {
-                run_register_flow(ctx, data, &interaction, owner, guild_id).await?;
+                run_register_flow(http, data, &interaction, owner, guild_id).await?;
             }
             "role_shop_manage:delete" => {
-                run_delete_flow(ctx, data, &interaction, owner, guild_id).await?;
+                run_delete_flow(http, data, &interaction, owner, guild_id).await?;
             }
             _ => {}
         }
@@ -1030,51 +1020,41 @@ pub async fn drive_manage_panel(
 /// /general パネル（dispatch 値 "role_shop_manage"）から商品管理を開く入口。
 /// 管理権限がある人だけに ephemeral で開く（Python 版 open_manage）。
 pub async fn open_manage_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let Some(guild_id) = interaction.guild_id.map(|g| g.get()) else {
-        respond_ephemeral(
-            http,
-            interaction,
-            "ロールショップはサーバー内でのみ使えます。",
-        )
-        .await?;
+    let Some(guild_id) = source.guild_id().map(|g| g.get()) else {
+        source
+            .respond_ephemeral(http, "ロールショップはサーバー内でのみ使えます。")
+            .await?;
         return Ok(());
     };
-    if !member_can_manage(interaction) {
-        respond_ephemeral(
-            http,
-            interaction,
-            "商品を管理するにはロール管理（Manage Roles）権限が必要です。",
-        )
-        .await?;
+    if !member_can_manage(source.member()) {
+        source
+            .respond_ephemeral(
+                http,
+                "商品を管理するにはロール管理（Manage Roles）権限が必要です。",
+            )
+            .await?;
         return Ok(());
     }
     let snapshot = build_snapshot(http, data, guild_id, owner, true).await;
-    let message = start_ephemeral(
-        http,
-        interaction,
-        "ロールショップ商品管理",
-        manage_components(),
-    )
-    .await?;
-    // start_ephemeral は content 前提のため、Embed へ差し替える。
-    let _ = message
-        .channel_id
-        .edit_message(
+    let Some(message) = source
+        .respond_with(
             http,
-            message.id,
-            serenity::EditMessage::new()
-                .content("")
-                .embed(manage_embed(&snapshot))
-                .components(manage_components()),
+            None,
+            Some(manage_embed(&snapshot)),
+            manage_components(),
+            Vec::new(),
+            true,
         )
-        .await;
-    drive_manage_panel(ctx, data, message, owner, guild_id).await
+        .await
+    else {
+        return Ok(());
+    };
+    drive_manage_panel(http, data, message, owner, guild_id).await
 }
 
 #[cfg(test)]

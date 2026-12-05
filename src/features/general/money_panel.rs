@@ -935,14 +935,13 @@ async fn refresh_panel(
 
 /// マネーパネルを進行する（Python 版 MoneyPanelView）。
 pub async fn drive_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
     mut category: String,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let channel_id = message.channel_id;
     loop {
         let Some(interaction) =
@@ -1041,25 +1040,47 @@ pub async fn drive_panel(
             }
             // ---- モーダル／セレクト系の dispatch ----
             "item_sell" => {
-                items::run_sell_modal(ctx, data, &interaction).await?;
+                items::run_sell_modal(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                )
+                .await?;
             }
             "pay" => {
-                pay::open_pay_modal(ctx, data, &interaction).await?;
+                pay::open_pay_modal(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                )
+                .await?;
             }
             "token_buy" | "token_sell" => {
-                market::run_trade_modal(ctx, data, &interaction, action == "token_buy").await?;
+                market::run_trade_modal(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                    action == "token_buy",
+                )
+                .await?;
             }
             "item_buy" | "item_use" => {
                 items::run_pick_flow(
-                    ctx,
+                    http,
                     data,
-                    &interaction,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
                     if action == "item_buy" { "buy" } else { "use" },
                 )
                 .await?;
             }
             "lottery_buy" => {
-                lottery::open_buy_panel(ctx, data, &interaction, owner).await?;
+                lottery::open_buy_panel(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                    owner,
+                )
+                .await?;
             }
             "machine_buy" => {
                 interaction
@@ -1068,7 +1089,7 @@ pub async fn drive_panel(
                         CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
                     )
                     .await?;
-                workshop::drive_buy_machine(ctx, data, owner).await?;
+                workshop::drive_buy_machine(http, data, channel_id, owner).await?;
             }
             "craft" => {
                 interaction
@@ -1089,7 +1110,7 @@ pub async fn drive_panel(
                     ));
                 }
                 if let Ok(sub) = channel_id.send_message(http, message).await {
-                    workshop::drive_craft_panel(ctx, data, sub, owner, false).await?;
+                    workshop::drive_craft_panel(http, data, sub, owner, false).await?;
                 }
             }
             // ---- 別パネルを開く dispatch ----
@@ -1110,7 +1131,7 @@ pub async fn drive_panel(
                             message = message.add_file(attachment);
                         }
                         if let Ok(sub) = channel_id.send_message(http, message).await {
-                            market::drive_market_panel(ctx, data, sub, owner).await?;
+                            market::drive_market_panel(http, data, sub, owner).await?;
                         }
                     }
                     "items" => {
@@ -1123,7 +1144,7 @@ pub async fn drive_panel(
                             message = message.add_file(file);
                         }
                         if let Ok(sub) = channel_id.send_message(http, message).await {
-                            items::drive_items_panel(ctx, data, sub, owner).await?;
+                            items::drive_items_panel(http, data, sub, owner).await?;
                         }
                     }
                     "workshop" => {
@@ -1139,7 +1160,7 @@ pub async fn drive_panel(
                             ));
                         }
                         if let Ok(sub) = channel_id.send_message(http, message).await {
-                            workshop::drive_workshop_panel(ctx, data, sub, owner).await?;
+                            workshop::drive_workshop_panel(http, data, sub, owner).await?;
                         }
                     }
                     "dig" => {
@@ -1152,7 +1173,7 @@ pub async fn drive_panel(
                             )
                             .await
                         {
-                            mining::drive_mining_panel(ctx, data, sub, owner).await?;
+                            mining::drive_mining_panel(http, data, sub, owner).await?;
                         }
                     }
                     "lottery" => {
@@ -1165,7 +1186,7 @@ pub async fn drive_panel(
                             message = message.add_file(attachment);
                         }
                         if let Ok(sub) = channel_id.send_message(http, message).await {
-                            lottery::drive_lottery_panel(ctx, data, sub, owner).await?;
+                            lottery::drive_lottery_panel(http, data, sub, owner).await?;
                         }
                     }
                     "gacha" => {
@@ -1178,7 +1199,7 @@ pub async fn drive_panel(
                             )
                             .await
                         {
-                            gacha::drive_gacha_panel(ctx, data, sub, owner).await?;
+                            gacha::drive_gacha_panel(http, data, sub, owner).await?;
                         }
                     }
                     "clan" => {
@@ -1191,7 +1212,7 @@ pub async fn drive_panel(
                             )
                             .await
                         {
-                            clan::drive_clan_panel(ctx, data, sub, owner).await?;
+                            clan::drive_clan_panel(http, data, sub, owner).await?;
                         }
                     }
                     _ => {
@@ -1204,15 +1225,27 @@ pub async fn drive_panel(
                             )
                             .await
                         {
-                            circulation::drive_steal_panel(ctx, data, sub, owner, ctx.guild_id())
-                                .await?;
+                            circulation::drive_steal_panel(
+                                http,
+                                data,
+                                sub,
+                                owner,
+                                message.guild_id,
+                            )
+                            .await?;
                         }
                     }
                 }
             }
             // ---- 他機能への dispatch（Python 版 _dispatch 委譲） ----
             "role_shop" => {
-                role_shop::open_panel(ctx, data, &interaction, owner).await?;
+                role_shop::open_panel(
+                    http,
+                    data,
+                    &crate::features::action_source::ActionSource::Component(&interaction),
+                    owner,
+                )
+                .await?;
             }
             "status" => {
                 let status = collect_status(data, owner);
@@ -1249,36 +1282,28 @@ pub async fn drive_panel(
 
 /// /general dispatch からカテゴリ指定でマネーパネルを開く入口。
 pub async fn open_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
-    interaction: &serenity::ComponentInteraction,
+    source: &crate::features::action_source::ActionSource<'_>,
     category: &str,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let owner = interaction.user.id.get();
-    interaction
-        .create_response(
-            http,
-            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
-        )
-        .await?;
+    let owner = source.user_id();
+    source.defer(http).await?;
     let (embed, attachment, status) = status_message_parts(http, data, owner).await;
     let payload = crate::shared::cv2::panel_data(&embed, &panel_components(category, &status));
     let sub = match attachment {
         Some(file) => {
             crate::shared::cv2::send_message_with_files(
                 &http.http,
-                interaction.channel_id,
+                source.channel_id(),
                 &payload,
                 vec![file],
             )
             .await?
         }
-        None => {
-            crate::shared::cv2::send_message(&http.http, interaction.channel_id, &payload).await?
-        }
+        None => crate::shared::cv2::send_message(&http.http, source.channel_id(), &payload).await?,
     };
-    drive_panel(ctx, data, sub, owner, category.to_string()).await
+    drive_panel(http, data, sub, owner, category.to_string()).await
 }
 
 /// /money: マネーパネルを開く（Python 版では /general のマネージャンルから開く）。
@@ -1308,7 +1333,7 @@ pub async fn money(ctx: Context<'_>) -> Result<(), Error> {
             .send(CreateReply::default().content(note).ephemeral(true))
             .await;
     }
-    drive_panel(&ctx, data, message, owner, "home".to_string()).await
+    drive_panel(http, data, message, owner, "home".to_string()).await
 }
 
 #[cfg(test)]

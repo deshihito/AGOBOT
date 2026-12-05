@@ -457,14 +457,13 @@ pub fn steal_components() -> Vec<CreateActionRow> {
 
 /// 盗みパネルを進行する（Python 版 StealView）。
 pub async fn drive_steal_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
     guild_id: Option<GuildId>,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -575,7 +574,7 @@ pub async fn steal(ctx: Context<'_>) -> Result<(), Error> {
         )
         .await?;
     let message = reply.message().await?.into_owned();
-    drive_steal_panel(&ctx, data, message, owner, ctx.guild_id()).await
+    drive_steal_panel(ctx.serenity_context(), data, message, owner, ctx.guild_id()).await
 }
 
 #[cfg(test)]

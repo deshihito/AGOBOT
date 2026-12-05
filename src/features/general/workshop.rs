@@ -1019,9 +1019,12 @@ fn buy_machine_components() -> Vec<CreateActionRow> {
 
 /// 加工機購入ビューを新しいメッセージで開いて進行する
 /// （Python 版 BuyMachineView）。
-pub async fn drive_buy_machine(ctx: &Context<'_>, data: &Data, owner: u64) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let channel_id = ctx.channel_id();
+pub async fn drive_buy_machine(
+    http: &serenity::Context,
+    data: &Data,
+    channel_id: serenity::ChannelId,
+    owner: u64,
+) -> Result<(), Error> {
     let buy_embed = CreateEmbed::new()
         .title("加工機を買う")
         .color(WORKSHOP_COLOR);
@@ -1031,7 +1034,7 @@ pub async fn drive_buy_machine(ctx: &Context<'_>, data: &Data, owner: u64) -> Re
         &crate::shared::cv2::panel_data(&buy_embed, &buy_machine_components()),
     )
     .await?;
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -1057,13 +1060,12 @@ pub async fn drive_buy_machine(ctx: &Context<'_>, data: &Data, owner: u64) -> Re
 
 /// 工房パネルを進行する（Python 版 WorkshopView）。
 pub async fn drive_workshop_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
 ) -> Result<(), Error> {
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     loop {
         let Some(interaction) =
             wait_owner_action(http, &shard, &message, owner, PANEL_TIMEOUT).await
@@ -1085,7 +1087,7 @@ pub async fn drive_workshop_panel(
                         CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
                     )
                     .await?;
-                drive_buy_machine(ctx, data, owner).await?;
+                drive_buy_machine(http, data, message.channel_id, owner).await?;
             }
             "workshop:claim" | "workshop:claim_commission" => {
                 let is_claim = interaction.data.custom_id == "workshop:claim";
@@ -1240,15 +1242,14 @@ pub fn craft_components(owned: &[(String, i64)]) -> Vec<CreateActionRow> {
 
 /// 合成パネルを進行する（Python 版 CraftView）。
 pub async fn drive_craft_panel(
-    ctx: &Context<'_>,
+    http: &serenity::Context,
     data: &Data,
     message: Message,
     owner: u64,
     commission: bool,
 ) -> Result<(), Error> {
     let _ = commission;
-    let http = ctx.serenity_context();
-    let shard = ctx.serenity_context().shard.clone();
+    let shard = http.shard.clone();
     let mut first: Option<String> = None;
     let mut second: Option<String> = None;
     loop {
@@ -1329,7 +1330,7 @@ pub async fn workshop(ctx: Context<'_>) -> Result<(), Error> {
     }
     let reply = ctx.send(reply_builder).await?;
     let message = reply.message().await?.into_owned();
-    drive_workshop_panel(&ctx, data, message, owner).await
+    drive_workshop_panel(ctx.serenity_context(), data, message, owner).await
 }
 
 /// /craft: 合成パネルを開く（Python 版 general:craft の代替入口）。
@@ -1348,7 +1349,7 @@ pub async fn craft(ctx: Context<'_>) -> Result<(), Error> {
     }
     let reply = ctx.send(reply_builder).await?;
     let message = reply.message().await?.into_owned();
-    drive_craft_panel(&ctx, data, message, owner, false).await
+    drive_craft_panel(ctx.serenity_context(), data, message, owner, false).await
 }
 
 #[cfg(test)]
