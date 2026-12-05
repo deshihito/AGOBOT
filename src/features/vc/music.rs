@@ -12,10 +12,12 @@
 //! 既知の差分:
 //! - speed / eq / files は実装済み（speed・eq は ffmpeg フィルタ経路＝
 //!   RawAdapter への PCM 供給、files はチャンネル内添付の ID 一覧）。
-//!   立体音響（spatial）の DSP 本体（spatial.py の
-//!   PythonSpatialAudioSource）は未移植で、状態・パネル・引数検証と
-//!   eq='spatial' の保持のみ実装し、再生音声への立体音響処理は
-//!   かからない。spatial 選択時の速度変更は atempo のみ適用される。
+//! - 立体音響（spatial）の DSP 本体は logic::vc::spatial に移植済みで、
+//!   eq='spatial' の曲は ffmpeg の s16le 出力を SpatialPipeSource で
+//!   フレーム変換してから流す（元: spatial.py の
+//!   PythonSpatialAudioSource が FFmpegPCMAudio を包む形と同等）。
+//!   速度は従来どおり ffmpeg の atempo、音量はアダプタ側で毎フレーム
+//!   適用する（Python 版が state を毎回読むのと同じ）。
 //! - Spotify プレイリストは認証不要の埋め込みページ（open.spotify.com
 //!   の embed）から曲目を取り、YouTube 検索キューへ変換して展開する
 //!   （原本は spotify_scraper 経由）。YouTube / SoundCloud の
@@ -719,7 +721,8 @@ async fn restore_guild_music(
 }
 
 /// 再生時の ffmpeg フィルタ列（元: playback.check_queue の audio_filters）。
-/// 立体音響（spatial）のときは速度フィルタのみ（DSP 本体は未移植）。
+/// 立体音響（spatial）のときは速度フィルタのみで、音量と立体音響処理は
+/// SpatialPipeSource 側が担う（Python 版も音量はソース側で適用する）。
 fn build_filter_chain(guild: &MusicGuild) -> Vec<String> {
     let speed = guild.speed_or_default().clamp(0.5, 64.0);
     let mut filters = crate::logic::vc::music::build_atempo_filters(speed);
@@ -1353,6 +1356,177 @@ impl Drop for FfmpegPipeSource {
     }
 }
 
+/// 立体音響の実測 HRTF テーブル（プロセス全体で1回だけ読む。
+/// 元: hrtf.py のモジュールキャッシュ。読めなければ簡易モデル）。
+fn spatial_hrtf_tables() -> Arc<crate::logic::vc::spatial::HrtfTables> {
+    static TABLES: std::sync::OnceLock<Arc<crate::logic::vc::spatial::HrtfTables>> =
+        std::sync::OnceLock::new();
+    TABLES
+        .get_or_init(|| {
+            let loaded = std::fs::read("assets/hrtf/kemar_hrir_48k.npz")
+                .ok()
+                .and_then(|bytes| crate::logic::vc::spatial::HrtfTables::from_kemar_npz(&bytes));
+            Arc::new(loaded.unwrap_or_else(crate::logic::vc::spatial::HrtfTables::synthetic))
+        })
+        .clone()
+}
+
+/// 実測スピーカー特性（プロセス全体で1回だけ読む。元: measured.py の
+/// モジュールキャッシュ。読めなければ None＝簡易プリセット）。
+fn spatial_speaker_set() -> Option<Arc<crate::logic::vc::spatial::SpeakerSet>> {
+    static SPEAKERS: std::sync::OnceLock<Option<Arc<crate::logic::vc::spatial::SpeakerSet>>> =
+        std::sync::OnceLock::new();
+    SPEAKERS
+        .get_or_init(|| {
+            std::fs::read("assets/spatial/speakers.npz")
+                .ok()
+                .and_then(|bytes| crate::logic::vc::spatial::SpeakerSet::from_npz(&bytes))
+                .map(Arc::new)
+        })
+        .clone()
+}
+
+/// s16 サンプル列へ音量だけを適用する（元: spatial.py のフォールバック
+/// 経路。int16 域で clip して切り捨てる）。
+fn gain_ints(ints: &[i16], volume: f64) -> Vec<i16> {
+    let volume = volume.clamp(0.0, 2.0) as f32;
+    ints.iter()
+        .map(|&s| (f32::from(s) * volume).clamp(-32768.0, 32767.0) as i16)
+        .collect()
+}
+
+/// 立体音響（spatial）の PCM 変換アダプタ（元: spatial.py の
+/// PythonSpatialAudioSource）。ffmpeg の s16le 出力を 20ms フレーム
+/// ごとに logic::vc::spatial のエンジンへ通し、s16 量子化した結果を
+/// f32le で RawAdapter へ渡す。パラメータは Python 版が state を
+/// read() のたびに読むのと同じく、フレームごとにギルド状態から
+/// 取り直すため、パネルでの変更は再生中の曲にもそのまま効く。
+struct SpatialPipeSource {
+    inner: FfmpegPipeSource,
+    engine: crate::logic::vc::spatial::SpatialEngine,
+    guild: Arc<std::sync::Mutex<MusicGuild>>,
+    /// 未処理の生バイト（1フレーム未満＋端数）。
+    raw: Vec<u8>,
+    /// 処理済み f32le バイトの未送信分。
+    out: Vec<u8>,
+    out_pos: usize,
+    inner_eof: bool,
+    /// 処理でパニックしたら以降は音量だけの素通しにする
+    /// （元: _spatial_failed）。
+    failed: bool,
+}
+
+/// 1フレーム = 960 サンプル × 2ch × s16（20ms）。
+const SPATIAL_FRAME_BYTES: usize = 960 * 2 * 2;
+
+impl SpatialPipeSource {
+    /// 現在のギルド状態から（spatial 有効か, パラメータ, 音量）を取る。
+    fn current_state(&self) -> (bool, crate::logic::vc::spatial::SpatialParams, f64) {
+        let guild = self.guild.lock().unwrap();
+        let volume = f64::from(guild.volume_or_default());
+        let params = crate::logic::vc::spatial::SpatialParams {
+            distance: guild.spatial_distance_or_default(),
+            room_size: guild.spatial_room_size_or_default(),
+            room_m: guild.spatial_room_m_or_default(),
+            speaker: guild.spatial_speaker_or_default().to_string(),
+            rot_mode: crate::logic::vc::spatial::RotMode::parse(
+                guild.spatial_rot_mode_or_default(),
+            ),
+            fdn_wet: guild.fdn_wet,
+            volume,
+        };
+        (guild.eq_mode() == "spatial", params, volume)
+    }
+
+    /// 生フレーム（s16le、4バイトの倍数）を処理して out へ積む。
+    fn process_raw_frame(&mut self, raw: &[u8]) {
+        let count = raw.len() / 2;
+        if count == 0 {
+            return;
+        }
+        let mut ints = vec![0i16; count];
+        for (i, slot) in ints.iter_mut().enumerate() {
+            *slot = i16::from_le_bytes([raw[2 * i], raw[2 * i + 1]]);
+        }
+        let (active, params, volume) = self.current_state();
+        let out_ints: Vec<i16> = if active && !self.failed {
+            let samples: Vec<f32> = ints.iter().map(|&s| f32::from(s) / 32768.0).collect();
+            let engine = &mut self.engine;
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                engine.process_frame(&params, &samples)
+            }));
+            match result {
+                Ok(out) => out.iter().map(|&v| (v * 32767.0) as i16).collect(),
+                Err(_) => {
+                    self.failed = true;
+                    gain_ints(&ints, volume)
+                }
+            }
+        } else {
+            gain_ints(&ints, volume)
+        };
+        // Python 版の出力は s16 のサンプル列そのもの。その値を f32
+        // スケールへ戻して RawAdapter（f32 PCM）へ渡す。
+        self.out = Vec::with_capacity(out_ints.len() * 4);
+        for q in out_ints {
+            self.out
+                .extend_from_slice(&(f32::from(q) / 32768.0).to_le_bytes());
+        }
+        self.out_pos = 0;
+    }
+}
+
+impl std::io::Read for SpatialPipeSource {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        loop {
+            if self.out_pos < self.out.len() {
+                let n = (self.out.len() - self.out_pos).min(buf.len());
+                buf[..n].copy_from_slice(&self.out[self.out_pos..self.out_pos + n]);
+                self.out_pos += n;
+                return Ok(n);
+            }
+            if self.raw.len() >= SPATIAL_FRAME_BYTES {
+                let frame: Vec<u8> = self.raw.drain(..SPATIAL_FRAME_BYTES).collect();
+                self.process_raw_frame(&frame);
+                continue;
+            }
+            if self.inner_eof {
+                if self.raw.len() >= 4 {
+                    let take = self.raw.len() / 4 * 4;
+                    let frame: Vec<u8> = self.raw.drain(..take).collect();
+                    self.process_raw_frame(&frame);
+                    continue;
+                }
+                self.raw.clear();
+                return Ok(0);
+            }
+            let mut chunk = [0u8; 8192];
+            let read = self.inner.read(&mut chunk)?;
+            if read == 0 {
+                self.inner_eof = true;
+            } else {
+                self.raw.extend_from_slice(&chunk[..read]);
+            }
+        }
+    }
+}
+
+impl std::io::Seek for SpatialPipeSource {
+    fn seek(&mut self, _pos: std::io::SeekFrom) -> std::io::Result<u64> {
+        Err(std::io::Error::from(std::io::ErrorKind::Unsupported))
+    }
+}
+
+impl symphonia::core::io::MediaSource for SpatialPipeSource {
+    fn is_seekable(&self) -> bool {
+        false
+    }
+
+    fn byte_len(&self) -> Option<u64> {
+        None
+    }
+}
+
 /// 通常経路の再生入力（直接メディアは HTTP、それ以外は YoutubeDl）。
 fn fallback_input(state: &Arc<super::VcState>, track: &MusicTrack) -> Input {
     if is_direct_media_url(&track.input) {
@@ -1363,9 +1537,13 @@ fn fallback_input(state: &Arc<super::VcState>, track: &MusicTrack) -> Input {
 }
 
 /// ffmpeg 経路が要るか（速度・EQ フィルタ・位置引き継ぎのいずれか）。
-/// 音量だけの違いは通常経路の set_volume で賄う。
+/// 音量だけの違いは通常経路の set_volume で賄う。立体音響は PCM 変換
+/// アダプタを挟むため常に ffmpeg 経路になる。
 fn needs_ffmpeg(guild: &MusicGuild, offset: f64) -> bool {
     if offset > 0.5 || guild.speed_or_default() != 1.0 {
+        return true;
+    }
+    if guild.eq_mode() == "spatial" {
         return true;
     }
     let eq = guild.eq_mode();
@@ -1406,7 +1584,15 @@ async fn yt_stream_url(page_url: &str) -> Option<String> {
 }
 
 /// ffmpeg フィルタ経路の入力を作る（失敗したら None＝通常経路へ）。
-async fn ffmpeg_input(track: &MusicTrack, filters: &[String], offset: f64) -> Option<Input> {
+/// `spatial_guild` が Some のときは立体音響用に s16le で受けて
+/// SpatialPipeSource を挟む（元: FFmpegPCMAudio を
+/// PythonSpatialAudioSource が包む形）。
+async fn ffmpeg_input(
+    track: &MusicTrack,
+    filters: &[String],
+    offset: f64,
+    spatial_guild: Option<Arc<std::sync::Mutex<MusicGuild>>>,
+) -> Option<Input> {
     let url = if is_direct_media_url(&track.input) {
         track.input.clone()
     } else {
@@ -1428,14 +1614,36 @@ async fn ffmpeg_input(track: &MusicTrack, filters: &[String], offset: f64) -> Op
     if !filters.is_empty() {
         cmd.args(["-af", &filters.join(",")]);
     }
-    cmd.args(["-f", "f32le", "pipe:1"]);
+    if spatial_guild.is_some() {
+        cmd.args(["-f", "s16le", "pipe:1"]);
+    } else {
+        cmd.args(["-f", "f32le", "pipe:1"]);
+    }
     cmd.stdout(std::process::Stdio::piped());
     cmd.stderr(std::process::Stdio::null());
     cmd.stdin(std::process::Stdio::null());
     let mut child = cmd.spawn().ok()?;
     let stdout = child.stdout.take()?;
     let source = FfmpegPipeSource { child, stdout };
-    let input: Input = songbird::input::RawAdapter::new(source, 48_000, 2).into();
+    let input: Input = if let Some(guild) = spatial_guild {
+        let engine = crate::logic::vc::spatial::SpatialEngine::new(
+            spatial_hrtf_tables(),
+            spatial_speaker_set(),
+        );
+        let source = SpatialPipeSource {
+            inner: source,
+            engine,
+            guild,
+            raw: Vec::new(),
+            out: Vec::new(),
+            out_pos: 0,
+            inner_eof: false,
+            failed: false,
+        };
+        songbird::input::RawAdapter::new(source, 48_000, 2).into()
+    } else {
+        songbird::input::RawAdapter::new(source, 48_000, 2).into()
+    };
     Some(input)
 }
 
@@ -1484,9 +1692,19 @@ async fn start_track_with(
     let Some(call) = manager.get(GuildId::new(guild_id)) else {
         return;
     };
+    // 立体音響の曲はアダプタへギルド状態を渡す（フレームごとに最新値を
+    // 読むため）。eq が spatial でない曲では None（通常の PCM 経路）。
+    let spatial_guild = {
+        let guild = guild_state.lock().unwrap();
+        if guild.eq_mode() == "spatial" {
+            Some(guild_state.clone())
+        } else {
+            None
+        }
+    };
     let mut via_ffmpeg = false;
     let input: Input = if use_ffmpeg {
-        match ffmpeg_input(&track, &filters, offset).await {
+        match ffmpeg_input(&track, &filters, offset, spatial_guild).await {
             Some(input) => {
                 via_ffmpeg = true;
                 input
@@ -2315,8 +2533,19 @@ async fn eq_impl(ctx: Context<'_>, guild_id: GuildId, mode: Option<String>) -> R
 }
 
 /// 立体音響パネルの Embed（元: spatial.spatial_panel_embed）。
-/// エンジン行は HRTF / スピーカー実測データが未移植のため「簡易」。
+/// エンジン行は実測テーブルの読み込み状態で出し分ける（Python 版は
+/// load_hrtf_tables / load_speakers の成否で表示する）。
 fn spatial_embed(guild: &MusicGuild) -> CreateEmbed {
+    let hrtf_label = if spatial_hrtf_tables().is_real {
+        "実測 (KEMAR)"
+    } else {
+        "簡易"
+    };
+    let speaker_label = if spatial_speaker_set().is_some() {
+        "実測"
+    } else {
+        "簡易"
+    };
     let room_m = guild.spatial_room_m_or_default();
     let room_label = match room_m {
         3.0 => "小部屋",
@@ -2343,13 +2572,15 @@ fn spatial_embed(guild: &MusicGuild) -> CreateEmbed {
     CreateEmbed::new()
         .title("🎧 立体音響の設定")
         .description(format!(
-            "現在のモード: **{}**\n音像の距離: **{}x**\n部屋のリバーブ: **{}**\n部屋の広さ: **{}**\nスピーカー特性: **{}**\n5帯域立体回転: **{}**\nエンジン: HRTF: **簡易** / リバーブ: **FDN** / スピーカー: **簡易**",
+            "現在のモード: **{}**\n音像の距離: **{}x**\n部屋のリバーブ: **{}**\n部屋の広さ: **{}**\nスピーカー特性: **{}**\n5帯域立体回転: **{}**\nエンジン: HRTF: **{}** / リバーブ: **FDN** / スピーカー: **{}**",
             guild.eq_mode(),
             py_float(guild.spatial_distance_or_default()),
             py_float(guild.spatial_room_size_or_default()),
             room_text,
             speaker_name,
             if guild.is_rotating() { "ON" } else { "OFF" },
+            hrtf_label,
+            speaker_label,
         ))
         .color(0x3498DB)
 }
@@ -3457,6 +3688,150 @@ mod tests {
             ..Default::default()
         };
         assert!(!needs_ffmpeg(&guild, 0.0));
+    }
+
+    #[test]
+    fn spatial_requires_ffmpeg_path() {
+        // 立体音響は速度・オフセットが既定でも PCM アダプタ経路になる。
+        let guild = MusicGuild {
+            eq: "spatial".to_string(),
+            ..Default::default()
+        };
+        assert!(needs_ffmpeg(&guild, 0.0));
+    }
+
+    /// テスト用の子プロセス（cat でファイル内容を stdout へ流す）。
+    /// 戻り値のパスは読み終わった後に呼び出し側で消すこと（spawn 直後に
+    /// 消すと cat の open と競合する）。
+    fn cat_source(bytes: &[u8], tag: &str) -> (FfmpegPipeSource, std::path::PathBuf) {
+        let path = std::env::temp_dir().join(format!(
+            "agobot-spatial-test-{}-{tag}.raw",
+            std::process::id()
+        ));
+        std::fs::write(&path, bytes).unwrap();
+        let mut child = std::process::Command::new("/bin/cat")
+            .arg(&path)
+            .stdout(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        let stdout = child.stdout.take().unwrap();
+        (FfmpegPipeSource { child, stdout }, path)
+    }
+
+    fn read_all(source: &mut SpatialPipeSource) -> Vec<f32> {
+        use std::io::Read as _;
+        let mut bytes = Vec::new();
+        let mut buf = [0u8; 4096];
+        loop {
+            let n = source.read(&mut buf).unwrap();
+            if n == 0 {
+                break;
+            }
+            bytes.extend_from_slice(&buf[..n]);
+        }
+        bytes
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|c| f32::from_le_bytes(*c))
+            .collect()
+    }
+
+    #[test]
+    fn spatial_pipe_matches_engine_direct() {
+        // アダプタ（フレーム切り・量子化・パラメータ受け渡し）を通した
+        // 出力が、エンジンを直接駆動した結果と一致すること。
+        let n_frames = 3;
+        let total = n_frames * 960;
+        let mut raw = Vec::new();
+        let mut interleaved = vec![0.0f32; total * 2];
+        for n in 0..total {
+            let t = n as f64;
+            let left = 0.45 * (2.0 * std::f64::consts::PI * 440.0 * t / 48000.0).sin()
+                + 0.20 * (2.0 * std::f64::consts::PI * 997.0 * t / 48000.0 + 0.7).sin();
+            let right = 0.38 * (2.0 * std::f64::consts::PI * 330.0 * t / 48000.0 + 0.3).sin()
+                + 0.18 * (2.0 * std::f64::consts::PI * 1500.0 * t / 48000.0).sin();
+            for (i, v) in [left, right].iter().enumerate() {
+                let q = (v * 32767.0).round() as i16;
+                raw.extend_from_slice(&q.to_le_bytes());
+                interleaved[2 * n + i] = f32::from(q) / 32768.0;
+            }
+        }
+        let guild = Arc::new(std::sync::Mutex::new(MusicGuild {
+            eq: "spatial".to_string(),
+            ..Default::default()
+        }));
+        let (inner, tmp_path) = cat_source(&raw, "engine");
+        let mut source = SpatialPipeSource {
+            inner,
+            engine: crate::logic::vc::spatial::SpatialEngine::new(
+                Arc::new(crate::logic::vc::spatial::HrtfTables::synthetic()),
+                None,
+            ),
+            guild: guild.clone(),
+            raw: Vec::new(),
+            out: Vec::new(),
+            out_pos: 0,
+            inner_eof: false,
+            failed: false,
+        };
+        let got = read_all(&mut source);
+        drop(source);
+        let _ = std::fs::remove_file(&tmp_path);
+        let mut engine = crate::logic::vc::spatial::SpatialEngine::new(
+            Arc::new(crate::logic::vc::spatial::HrtfTables::synthetic()),
+            None,
+        );
+        let params = crate::logic::vc::spatial::SpatialParams::default();
+        let mut want = Vec::new();
+        for f in 0..n_frames {
+            let frame = &interleaved[f * 1920..(f + 1) * 1920];
+            for v in engine.process_frame(&params, frame) {
+                want.push(f32::from((v * 32767.0) as i16) / 32768.0);
+            }
+        }
+        assert_eq!(got.len(), want.len());
+        for (i, (g, w)) in got.iter().zip(want.iter()).enumerate() {
+            assert!((g - w).abs() < 1e-7, "sample {i}: {g} vs {w}");
+        }
+    }
+
+    #[test]
+    fn spatial_pipe_passthrough_when_eq_left_spatial() {
+        // 再生中に eq が spatial から外れたら音量だけの素通しになる
+        // （Python 版フォールバック相当）。
+        let mut raw = Vec::new();
+        for i in 0..1920i32 {
+            raw.extend_from_slice(&((i % 2000 - 1000) as i16).to_le_bytes());
+        }
+        let guild = Arc::new(std::sync::Mutex::new(MusicGuild {
+            eq: "flat".to_string(),
+            volume: 0.5,
+            ..Default::default()
+        }));
+        let (inner, tmp_path) = cat_source(&raw, "passthrough");
+        let mut source = SpatialPipeSource {
+            inner,
+            engine: crate::logic::vc::spatial::SpatialEngine::new(
+                Arc::new(crate::logic::vc::spatial::HrtfTables::synthetic()),
+                None,
+            ),
+            guild,
+            raw: Vec::new(),
+            out: Vec::new(),
+            out_pos: 0,
+            inner_eof: false,
+            failed: false,
+        };
+        let got = read_all(&mut source);
+        drop(source);
+        let _ = std::fs::remove_file(&tmp_path);
+        assert_eq!(got.len(), 1920);
+        for (i, g) in got.iter().enumerate() {
+            let src = (i as i32 % 2000 - 1000) as f32;
+            let want = ((src * 0.5).clamp(-32768.0, 32767.0) as i16) as f32 / 32768.0;
+            assert!((g - want).abs() < 1e-7, "sample {i}: {g} vs {want}");
+        }
     }
 
     #[test]

@@ -8,6 +8,7 @@ pub mod music;
 pub mod radio;
 pub mod rec;
 pub mod saito;
+pub mod spatial;
 pub mod transcription;
 pub mod trigger;
 pub mod tts;

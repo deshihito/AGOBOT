@@ -29,6 +29,9 @@ pdf-extract = "0.12.1"
 # all_stats の statvfs / uname と terminal の PTY（openpty）に使う。
 libc = "0.2"
 zip = { version = "2", default-features = false, features = ["deflate"] }
+# 立体音響 DSP（HRTF 畳み込み・スピーカー FIR）の FFT。symphonia 経由で
+# 既に依存ツリーにあるものを直接使う。
+rustfft = "6"
 quick-xml = "0.42.0"
 
 [profile.release]
