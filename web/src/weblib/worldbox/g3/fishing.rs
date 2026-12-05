@@ -1,7 +1,9 @@
 //! 原本 lib/worldbox/fishing.ts と、その土台（mapgen.ts の fbm /
 //! maplogic.ts の biomeAt・chunkHash / objects.ts の配置・ルート /
 //! weather.ts）の、釣りに必要な範囲の移植。
-//! JS の数値演算（|0 / Math.imul）を i32 ラップ演算で再現する。
+//! ハッシュ系は JS の f64 演算＋ToInt32 意味論まで再現する（積が 2^53 を
+//! 超える箇所では i64/i32 の厳密な積と下位ビットがずれるため）。
+//! Math.imul ベースのもの（mulberry32 / weather）は i32 ラップで一致する。
 
 use std::collections::HashMap;
 
@@ -33,13 +35,32 @@ impl Mulberry32 {
 }
 
 // ---------------------------------------------------------------- mapgen.ts
+/// JS の `| 0`（ToInt32）: 切り捨てて 2^32 で剰余を取り、符号付きへ寄せる。
+fn js_to_int32(v: f64) -> i32 {
+    if !v.is_finite() {
+        return 0;
+    }
+    let m = v.trunc().rem_euclid(4_294_967_296.0);
+    let m = if m >= 2_147_483_648.0 {
+        m - 4_294_967_296.0
+    } else {
+        m
+    };
+    m as i32
+}
+
+/// JS の i32 XOR（`seed ^ 0x9e3779b9` 等は符号付き 32bit で計算される）。
+fn js_seed_xor(seed: i64, k: u32) -> i64 {
+    (seed as i32 ^ k as i32) as i64
+}
+
+/// 整数格子点の決定的ハッシュ → [0, 1)。JS の f64 演算 + `| 0` /
+/// Math.imul 意味論をそのまま再現する。
 fn lattice_hash(ix: i64, iy: i64, seed: i64) -> f64 {
-    let mut h = (ix as i32)
-        .wrapping_mul(374761393)
-        .wrapping_add((iy as i32).wrapping_mul(668265263))
-        .wrapping_add((seed as i32).wrapping_mul(974634211));
-    h = (h ^ ((h as u32 >> 13) as i32)).wrapping_mul(1274126177);
-    ((h ^ ((h as u32 >> 16) as i32)) as u32) as f64 / 4294967296.0
+    let sum = ix as f64 * 374_761_393.0 + iy as f64 * 668_265_263.0 + seed as f64 * 974_634_211.0;
+    let mut h = js_to_int32(sum);
+    h = (h ^ (((h as u32) >> 13) as i32)).wrapping_mul(1_274_126_177);
+    ((h ^ (((h as u32) >> 16) as i32)) as u32) as f64 / 4_294_967_296.0
 }
 
 fn smooth(t: f64) -> f64 {
@@ -79,7 +100,8 @@ const SNOW_EDGE_AMP: f64 = 26.0;
 
 /// mapgen.ts の snowBoundaryAt。
 pub fn snow_boundary_at(seed: i64, x: i64) -> f64 {
-    SNOW_BASE_Y + (fbm(x as f64 * 0.006, 13.7, seed ^ 0x53c1, 2) - 0.5) * 2.0 * SNOW_EDGE_AMP
+    SNOW_BASE_Y
+        + (fbm(x as f64 * 0.006, 13.7, js_seed_xor(seed, 0x53c1), 2) - 0.5) * 2.0 * SNOW_EDGE_AMP
 }
 
 // ---------------------------------------------------------------- maplogic.ts
@@ -103,7 +125,7 @@ fn moisture_at(seed: i64, x: i64, y: i64) -> f64 {
     fbm(
         (x as f64 * 9.5) / 1024.0 + 37.5,
         (y as f64 * 9.5) / 1024.0 + 91.25,
-        seed ^ 0x9e3779b9u32 as i32 as i64,
+        js_seed_xor(seed, 0x9e3779b9),
         3,
     )
 }
@@ -166,15 +188,15 @@ pub fn biome_at(seed: i64, x: i64, y: i64) -> &'static str {
     classify_biome(e, m, snow, t)
 }
 
-/// maplogic.ts の chunkHash。
+/// maplogic.ts の chunkHash。lattice_hash と同じく f64 経由で JS と揃える。
 pub fn chunk_hash(seed: i64, cx: i64, cy: i64, salt: i64) -> f64 {
-    let mut h = (cx as i32)
-        .wrapping_mul(374761393)
-        .wrapping_add((cy as i32).wrapping_mul(668265263))
-        .wrapping_add((seed as i32).wrapping_mul(974634211))
-        .wrapping_add((salt as i32).wrapping_mul(2246822519u32 as i32));
-    h = (h ^ ((h as u32 >> 13) as i32)).wrapping_mul(1274126177);
-    ((h ^ ((h as u32 >> 16) as i32)) as u32) as f64 / 4294967296.0
+    let sum = cx as f64 * 374_761_393.0
+        + cy as f64 * 668_265_263.0
+        + seed as f64 * 974_634_211.0
+        + salt as f64 * 2_246_822_519.0;
+    let mut h = js_to_int32(sum);
+    h = (h ^ (((h as u32) >> 13) as i32)).wrapping_mul(1_274_126_177);
+    ((h ^ (((h as u32) >> 16) as i32)) as u32) as f64 / 4_294_967_296.0
 }
 
 // ---------------------------------------------------------------- objects.ts
@@ -551,4 +573,107 @@ pub fn roll_rain_fishing_bonus(weather: &str) -> HashMap<String, i64> {
         out.insert("raw_fish".to_string(), 1);
     }
     out
+}
+
+#[cfg(test)]
+mod oracle_tests {
+    use super::*;
+
+    const SEED: i64 = 20251115;
+
+    /// 原本 TS（mapgen.ts / maplogic.ts / objects.ts）を Node で実行した
+    /// オラクル値。サーバー側の他の複製（g1/g2 mapgen）と同一の値。
+    #[test]
+    fn fbm_and_snow_boundary_match_oracle() {
+        let fb: &[(f64, f64, i64, u32, f64)] = &[
+            (1.5, 2.5, SEED, 4, 0.2901697305807223),
+            (100.25, -50.75, SEED, 3, 0.4152281832839435),
+            (0.1, 0.2, -1627228078, 3, 0.6970757634259227),
+            (-777.75, 333.25, SEED, 2, 0.47766968866517345),
+        ];
+        for &(x, y, s, o, want) in fb {
+            let got = fbm(x, y, s, o);
+            assert!(
+                (got - want).abs() < 1e-12,
+                "fbm({x},{y},{s},{o}) = {got}, want {want}"
+            );
+        }
+        let snow: &[(i64, f64)] = &[
+            (0, 223.97598898714782),
+            (100, 223.89206167801666),
+            (256, 237.7523193598717),
+            (512, 212.85543995710884),
+            (768, 241.56669335455365),
+            (1023, 225.74975765344607),
+            (-500, 228.56397797104964),
+            (3000, 219.36577166427668),
+        ];
+        for &(x, want) in snow {
+            let got = snow_boundary_at(SEED, x);
+            assert!(
+                (got - want).abs() < 1e-9,
+                "snowBoundaryAt({x}) = {got}, want {want}"
+            );
+        }
+    }
+
+    #[test]
+    fn chunk_hash_and_biome_match_oracle() {
+        let ch: &[(i64, i64, i64, f64)] = &[
+            (0, 0, 11, 0.3089338813442737),
+            (0, 0, 37, 0.6009425872471184),
+            (1, -1, 23, 0.18133846926502883),
+            (-3, 5, 41, 0.6168922102078795),
+            (11, -16, 53, 0.008310543140396476),
+            (100, 200, 7, 0.29364331625401974),
+            (-1000, 999, 977, 0.12188978702761233),
+        ];
+        for &(cx, cy, salt, want) in ch {
+            let got = chunk_hash(SEED, cx, cy, salt);
+            assert!(
+                (got - want).abs() < 1e-12,
+                "chunkHash({cx},{cy},{salt}) = {got}, want {want}"
+            );
+        }
+        let biomes: &[((i64, i64), &str)] = &[
+            ((0, 0), "beach"),
+            ((100, 100), "snowfield"),
+            ((512, 480), "beach"),
+            ((-300, 700), "dryland"),
+            ((5000, -5000), "snowfield"),
+            ((361, -508), "snowfield"),
+            ((44, -459), "beach"),
+            ((282, -207), "beach"),
+        ];
+        for &((x, y), want) in biomes {
+            assert_eq!(biome_at(SEED, x, y), want, "biomeAt({x},{y})");
+        }
+    }
+
+    #[test]
+    #[allow(clippy::type_complexity)]
+    fn objects_for_chunk_matches_oracle() {
+        let cases: &[((i64, i64), &[(&str, i64, i64)])] = &[
+            ((0, 0), &[("fishing_spot", 12, 3), ("driftwood", 14, 24)]),
+            ((1, 0), &[("fishing_spot", 45, 12), ("driftwood", 52, 10)]),
+            ((-1, 2), &[("fishing_spot", -30, 78)]),
+            ((4, -3), &[]),
+            (
+                (10, 10),
+                &[
+                    ("berry_bush", 335, 341),
+                    ("flower_meadow", 329, 334),
+                    ("beehive", 323, 345),
+                    ("ancient_pillar", 350, 336),
+                ],
+            ),
+        ];
+        for &((cx, cy), want) in cases {
+            let got: Vec<(&str, i64, i64)> = objects_for_chunk(SEED, cx, cy)
+                .iter()
+                .map(|o| (o.object_id, o.x, o.y))
+                .collect();
+            assert_eq!(got, want, "objectsForChunk({cx},{cy})");
+        }
+    }
 }

@@ -138,6 +138,45 @@ mod tests {
         assert!(total > 0);
     }
 
+    /// 原本 TS（maplogic.ts）を Node で実行したオラクル値。
+    /// クライアント側 web/client/src/wb_mapgen.rs のオラクルと同一。
+    #[test]
+    #[allow(clippy::type_complexity)]
+    fn structures_match_oracle() {
+        let cases: &[((i64, i64), Option<(&str, i64, i64, &str)>)] = &[
+            ((0, 0), None),
+            ((5, 5), None),
+            ((-1, -1), None),
+            ((32, 0), None),
+            (
+                (11, -16),
+                Some(("dungeon_entrance", 361, -508, "snowfield")),
+            ),
+            ((1, -15), Some(("abandoned_camp", 44, -459, "beach"))),
+            (
+                (-10, -14),
+                Some(("dungeon_entrance", -294, -443, "snowfield")),
+            ),
+            ((0, -13), Some(("dungeon_entrance", 13, -411, "snowfield"))),
+            ((8, -7), Some(("sunken_ruins", 282, -207, "beach"))),
+            ((3, 3), None),
+            ((-7, 2), None),
+            ((20, -20), None),
+        ];
+        for &((cx, cy), want) in cases {
+            let got = structures_for_chunk(MAP_SEED as i64, cx, cy);
+            match want {
+                None => assert!(got.is_empty(), "chunk ({cx},{cy}) should be empty: {got:?}"),
+                Some((id, x, y, biome)) => {
+                    assert_eq!(got.len(), 1, "chunk ({cx},{cy})");
+                    assert_eq!(got[0].structure_id, id);
+                    assert_eq!((got[0].x, got[0].y), (x, y));
+                    assert_eq!(got[0].biome, biome);
+                }
+            }
+        }
+    }
+
     #[test]
     fn dungeon_entrance_found_near_itself() {
         // どこかにダンジョン入口があることと、その中心では検出できること

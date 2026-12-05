@@ -498,4 +498,32 @@ mod tests {
             assert!(found.is_some());
         }
     }
+
+    /// 原本 TS（objects.ts）を Node で実行したオラクル値（id, x, y の列）。
+    #[test]
+    #[allow(clippy::type_complexity)]
+    fn objects_for_chunk_matches_oracle() {
+        let cases: &[((i64, i64), &[(&str, i64, i64)])] = &[
+            ((0, 0), &[("fishing_spot", 12, 3), ("driftwood", 14, 24)]),
+            ((1, 0), &[("fishing_spot", 45, 12), ("driftwood", 52, 10)]),
+            ((-1, 2), &[("fishing_spot", -30, 78)]),
+            ((4, -3), &[]),
+            (
+                (10, 10),
+                &[
+                    ("berry_bush", 335, 341),
+                    ("flower_meadow", 329, 334),
+                    ("beehive", 323, 345),
+                    ("ancient_pillar", 350, 336),
+                ],
+            ),
+        ];
+        for &((cx, cy), want) in cases {
+            let got: Vec<(&str, i64, i64)> = objects_for_chunk(MAP_SEED as i64, cx, cy)
+                .iter()
+                .map(|o| (o.object_id, o.x, o.y))
+                .collect();
+            assert_eq!(got, want, "objectsForChunk({cx},{cy})");
+        }
+    }
 }
