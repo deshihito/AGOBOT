@@ -16,9 +16,12 @@
 //! - 入口は /general の general:garden（dispatch 値 "garden"）。
 //!   パネル内は鉢セレクト（ボタン）＋選択中鉢への操作ボタンで完結する。
 //!
-//! TODO: render.py の庭画像（PIL 描画）は shared/image に相当機能が
-//! 無いため未移植。Embed のテキスト行（Python 版 _pot_line と同内容）で
-//! 代替する。画像化する場合は render_garden_png 相当を別途用意すること。
+//! 庭画像は render.py 相当の PNG（1080×470）を添付し、Embed は
+//! テキスト行（Python 版 _pot_line と同内容）＋画像参照にする。
+//! フォントが読めない環境では画像なしのテキスト Embed に
+//! フォールバックする。個体ごとの見た目のばらつきは Python 版と
+//! 同じ決定的乱数（CpythonRandom、seed = planted_at*31 + pot_index、
+//! uniform の消費順序も原本どおり）で出す。
 //!
 //! Python 版との差分:
 //! - 保存のフラッシュは DirtyFlush（20件/60秒）でなく変更のたびに行う
@@ -33,19 +36,26 @@ use poise::serenity_prelude as serenity;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 use serenity::{
-    ButtonStyle, CreateActionRow, CreateButton, CreateEmbed, CreateInteractionResponse,
-    CreateInteractionResponseMessage, Message,
+    ButtonStyle, CreateActionRow, CreateAttachment, CreateButton, CreateEmbed,
+    CreateInteractionResponse, CreateInteractionResponseMessage, Message,
 };
 
 use super::econ::{disable_components, now_secs, wait_owner_action};
+use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::{Context, Data, Error};
 use crate::logic::general::garden::{
-    format_duration, new_plant, plant_status, settle_plant, Plant, Species, Stage, BONSAI_TRAITS,
-    POT_COUNT,
+    format_duration, new_plant, plant_status, settle_plant, Plant, Species, Stage,
+    BONSAI_FORM_BANDS, BONSAI_TRAITS, POT_COUNT,
 };
+use crate::logic::general::omikuji::CpythonRandom;
 use crate::logic::support::common::Json;
+use crate::shared::image::{
+    draw_filled_ellipse_box, draw_filled_polygon, draw_filled_rect_box, draw_line, draw_text,
+    new_canvas, rgba, to_png_bytes, TextFont,
+};
 use crate::shared::json_store::{DirtyFlush, JsonStore};
+use image::RgbaImage;
 
 /// パネルの色（Python 版 GARDEN_COLOR）。
 pub const GARDEN_COLOR: u32 = 0x2E9E5B;
@@ -375,6 +385,509 @@ impl GardenFeature {
 }
 
 // ---------------------------------------------------------------------------
+// 庭画像（render.py の render_garden_png）
+// ---------------------------------------------------------------------------
+
+/// 庭画像のファイル名（cog.py IMAGE_FILENAME）。
+pub const IMAGE_FILENAME: &str = "garden.png";
+
+const WIDTH: i32 = 1080;
+const HEIGHT: i32 = 470;
+const CELL: i32 = WIDTH / POT_COUNT as i32;
+const GROUND_Y: i32 = 412;
+const SOIL_Y: i32 = 330;
+
+const BG: (u8, u8, u8) = (247, 243, 232);
+const GROUND: (u8, u8, u8) = (222, 210, 182);
+const POT_BODY: (u8, u8, u8) = (198, 106, 66);
+const POT_RIM: (u8, u8, u8) = (168, 82, 47);
+const POT_DARK: (u8, u8, u8) = (146, 68, 38);
+const SOIL: (u8, u8, u8) = (96, 66, 44);
+const TRUNK: (u8, u8, u8) = (110, 76, 48);
+const LEAF: (u8, u8, u8) = (84, 166, 84);
+const LEAF_DARK: (u8, u8, u8) = (58, 138, 66);
+const LEAF_LIGHT: (u8, u8, u8) = (122, 190, 110);
+const GRASS: (u8, u8, u8) = (74, 160, 80);
+const FRUIT: (u8, u8, u8) = (226, 72, 61);
+const FLOWER: (u8, u8, u8) = (245, 197, 66);
+const TEXT: (u8, u8, u8) = (62, 54, 44);
+const TEXT_SUB: (u8, u8, u8) = (122, 110, 94);
+
+/// 中央寄せでテキストを描く（y は上端。render.py の _centered）。
+fn draw_centered(
+    img: &mut RgbaImage,
+    cx: i32,
+    y: i32,
+    text: &str,
+    font: &TextFont,
+    size: f32,
+    color: (u8, u8, u8),
+) {
+    let width = font.text_width(text, size);
+    draw_text(
+        img,
+        (cx as f32 - width / 2.0).round() as i32,
+        y,
+        text,
+        font,
+        size,
+        rgba(color),
+    );
+}
+
+fn ellipse(img: &mut RgbaImage, x0: f64, y0: f64, x1: f64, y1: f64, color: (u8, u8, u8)) {
+    draw_filled_ellipse_box(img, x0 as i32, y0 as i32, x1 as i32, y1 as i32, rgba(color));
+}
+
+fn line(img: &mut RgbaImage, x0: f64, y0: f64, x1: f64, y1: f64, color: (u8, u8, u8), width: u32) {
+    draw_line(
+        img,
+        x0 as i32,
+        y0 as i32,
+        x1 as i32,
+        y1 as i32,
+        rgba(color),
+        width,
+    );
+}
+
+/// 鉢と土（render.py の _draw_pot。盆栽は浅く広い鉢）。
+fn draw_pot(img: &mut RgbaImage, cx: i32, bonsai: bool) {
+    let cx = cx as f64;
+    ellipse(
+        img,
+        cx - 88.0,
+        (GROUND_Y - 8) as f64,
+        cx + 88.0,
+        (GROUND_Y + 10) as f64,
+        (232, 222, 198),
+    );
+    if bonsai {
+        draw_filled_rect_box(
+            img,
+            (cx - 92.0) as i32,
+            SOIL_Y + 6,
+            (cx + 92.0) as i32,
+            SOIL_Y + 16,
+            rgba(POT_RIM),
+        );
+        draw_filled_polygon(
+            img,
+            &[
+                ((cx - 88.0) as i32, SOIL_Y + 16),
+                ((cx + 88.0) as i32, SOIL_Y + 16),
+                ((cx + 74.0) as i32, SOIL_Y + 52),
+                ((cx - 74.0) as i32, SOIL_Y + 52),
+            ],
+            rgba(POT_BODY),
+        );
+        ellipse(
+            img,
+            cx - 88.0,
+            (SOIL_Y - 4) as f64,
+            cx + 88.0,
+            (SOIL_Y + 12) as f64,
+            SOIL,
+        );
+    } else {
+        draw_filled_rect_box(
+            img,
+            (cx - 78.0) as i32,
+            SOIL_Y - 2,
+            (cx + 78.0) as i32,
+            SOIL_Y + 12,
+            rgba(POT_RIM),
+        );
+        draw_filled_polygon(
+            img,
+            &[
+                ((cx - 72.0) as i32, SOIL_Y + 12),
+                ((cx + 72.0) as i32, SOIL_Y + 12),
+                ((cx + 54.0) as i32, GROUND_Y - 2),
+                ((cx - 54.0) as i32, GROUND_Y - 2),
+            ],
+            rgba(POT_BODY),
+        );
+        line(
+            img,
+            cx - 66.0,
+            (SOIL_Y + 34) as f64,
+            cx + 66.0,
+            (SOIL_Y + 34) as f64,
+            POT_DARK,
+            3,
+        );
+        ellipse(
+            img,
+            cx - 76.0,
+            (SOIL_Y - 10) as f64,
+            cx + 76.0,
+            (SOIL_Y + 6) as f64,
+            SOIL,
+        );
+    }
+}
+
+fn draw_seed(img: &mut RgbaImage, cx: i32) {
+    let cx = cx as f64;
+    ellipse(
+        img,
+        cx - 26.0,
+        (SOIL_Y - 6) as f64,
+        cx + 26.0,
+        (SOIL_Y + 4) as f64,
+        (110, 84, 56),
+    );
+    ellipse(
+        img,
+        cx - 7.0,
+        (SOIL_Y - 12) as f64,
+        cx + 7.0,
+        (SOIL_Y - 2) as f64,
+        (150, 108, 62),
+    );
+    ellipse(
+        img,
+        cx - 2.0,
+        (SOIL_Y - 16) as f64,
+        cx + 3.0,
+        (SOIL_Y - 8) as f64,
+        LEAF,
+    );
+}
+
+fn draw_sprout(img: &mut RgbaImage, cx: i32) {
+    // 原本 _draw_sprout は rng を受け取るが消費しない。
+    let cx = cx as f64;
+    line(
+        img,
+        cx,
+        (SOIL_Y - 4) as f64,
+        cx,
+        (SOIL_Y - 30) as f64,
+        LEAF_DARK,
+        4,
+    );
+    for side in [-1.0f64, 1.0] {
+        let tip_x = cx + side * 16.0;
+        ellipse(
+            img,
+            tip_x - 10.0,
+            (SOIL_Y - 44) as f64,
+            tip_x + 10.0,
+            (SOIL_Y - 28) as f64,
+            LEAF,
+        );
+    }
+    ellipse(
+        img,
+        cx - 4.0,
+        (SOIL_Y - 48) as f64,
+        cx + 4.0,
+        (SOIL_Y - 38) as f64,
+        LEAF_LIGHT,
+    );
+}
+
+fn draw_grass(img: &mut RgbaImage, cx: i32, rng: &mut CpythonRandom, mature: bool) {
+    let cx = cx as f64;
+    let blades = if mature { 11 } else { 7 };
+    for _ in 0..blades {
+        let bx = cx + rng.uniform(-46.0, 46.0);
+        let height = if mature {
+            rng.uniform(64.0, 108.0)
+        } else {
+            rng.uniform(34.0, 62.0)
+        };
+        let lean = rng.uniform(-16.0, 16.0);
+        let (mid_x, mid_y) = (bx + lean * 0.4, SOIL_Y as f64 - height * 0.55);
+        let (tip_x, tip_y) = (bx + lean, SOIL_Y as f64 - height);
+        line(img, bx, (SOIL_Y - 2) as f64, mid_x, mid_y, GRASS, 5);
+        line(img, mid_x, mid_y, tip_x, tip_y, GRASS, 4);
+    }
+    if mature {
+        for _ in 0..3 {
+            let fx = cx + rng.uniform(-40.0, 40.0);
+            let fy = SOIL_Y as f64 - rng.uniform(74.0, 104.0);
+            line(img, fx, (SOIL_Y - 2) as f64, fx, fy, LEAF_DARK, 2);
+            ellipse(img, fx - 5.0, fy - 5.0, fx + 5.0, fy + 5.0, FLOWER);
+        }
+    }
+}
+
+fn draw_tree(img: &mut RgbaImage, cx: i32, rng: &mut CpythonRandom, mature: bool, fruit: bool) {
+    let cx = cx as f64;
+    let trunk_h = if mature { 96 } else { 62 };
+    let top_y = SOIL_Y - trunk_h;
+    let half = if mature { 11 } else { 7 };
+    draw_filled_polygon(
+        img,
+        &[
+            ((cx - half as f64) as i32, SOIL_Y),
+            ((cx + half as f64) as i32, SOIL_Y),
+            ((cx + (half / 2) as f64) as i32, top_y),
+            ((cx - (half / 2) as f64) as i32, top_y),
+        ],
+        rgba(TRUNK),
+    );
+    let r = if mature { 52.0f64 } else { 34.0 };
+    let cy = top_y as f64 - r + 14.0;
+    let offsets = [
+        (-r * 0.7, 6.0),
+        (r * 0.7, 6.0),
+        (0.0, -r * 0.55),
+        (-r * 0.35, -r * 0.2),
+        (r * 0.35, -r * 0.2),
+    ];
+    for (i, (ox, oy)) in offsets.iter().enumerate() {
+        let color = if i % 2 == 0 { LEAF } else { LEAF_DARK };
+        ellipse(
+            img,
+            cx + ox - r * 0.62,
+            cy + oy - r * 0.62,
+            cx + ox + r * 0.62,
+            cy + oy + r * 0.62,
+            color,
+        );
+    }
+    ellipse(
+        img,
+        cx - r * 0.3,
+        cy - r * 0.75,
+        cx + r * 0.3,
+        cy - r * 0.15,
+        LEAF_LIGHT,
+    );
+    if fruit {
+        for _ in 0..6 {
+            let ang = rng.uniform(0.0, std::f64::consts::TAU);
+            let rad = rng.uniform(6.0, r * 0.8);
+            let (fx, fy) = (cx + ang.cos() * rad, cy + ang.sin() * rad * 0.8);
+            ellipse(img, fx - 6.0, fy - 6.0, fx + 6.0, fy + 6.0, FRUIT);
+            ellipse(img, fx - 2.0, fy - 3.0, fx + 1.0, fy, (255, 170, 150));
+        }
+    }
+}
+
+/// 樹形ごとの幹の中心線（render.py の _bonsai_trunk_points）。
+fn bonsai_trunk_points(trait_: &str, cx: f64, base_y: f64, height: f64) -> Vec<(f64, f64)> {
+    let steps = 24;
+    let mut points = Vec::new();
+    for i in 0..=steps {
+        let t = i as f64 / steps as f64;
+        let (x, y) = match trait_ {
+            "斜幹" => (cx + 34.0 * t, base_y - height * t),
+            "曲幹" => (
+                cx + 26.0 * (t * std::f64::consts::PI * 1.6).sin(),
+                base_y - height * t,
+            ),
+            "懸崖" => {
+                if t < 0.3 {
+                    let s = t / 0.3;
+                    (cx + 20.0 * s, base_y - height * 0.34 * s)
+                } else {
+                    let s = (t - 0.3) / 0.7;
+                    (
+                        cx + 20.0 + 44.0 * s,
+                        base_y - height * 0.34 + (height * 0.95) * s * s,
+                    )
+                }
+            }
+            _ => (cx + 3.0 * (t * 5.0).sin(), base_y - height * t),
+        };
+        points.push((x, y));
+    }
+    points
+}
+
+fn draw_bonsai(img: &mut RgbaImage, cx: i32, plant: &Plant, now: i64) {
+    // 原本 _draw_bonsai は rng を受け取るが消費しない。
+    let cx = cx as f64;
+    let status = plant_status(plant, now);
+    if status.stage != Stage::Mature {
+        // 成木までは若木として小さく描く。
+        let height = if status.stage == Stage::Sprout {
+            30
+        } else {
+            52
+        };
+        draw_filled_polygon(
+            img,
+            &[
+                ((cx - 5.0) as i32, SOIL_Y),
+                ((cx + 5.0) as i32, SOIL_Y),
+                ((cx + 2.0) as i32, SOIL_Y - height),
+                ((cx - 2.0) as i32, SOIL_Y - height),
+            ],
+            rgba(TRUNK),
+        );
+        let pads = if status.stage == Stage::Sprout { 1 } else { 2 };
+        for i in 0..pads {
+            let ox = (i as f64 - (pads - 1) as f64 / 2.0) * 30.0;
+            ellipse(
+                img,
+                cx + ox - 24.0,
+                (SOIL_Y - height - 20) as f64,
+                cx + ox + 24.0,
+                (SOIL_Y - height + 2) as f64,
+                if i % 2 == 0 { LEAF } else { LEAF_DARK },
+            );
+        }
+        return;
+    }
+    let band_index = BONSAI_FORM_BANDS
+        .iter()
+        .position(|(_, label)| Some(*label) == status.form_band)
+        .unwrap_or(BONSAI_FORM_BANDS.len() - 1) as i32;
+    // 帯が上がるほど幹は太く、葉（棚）は増えて大きくなる。
+    let width = 13 - band_index;
+    let height = 92.0f64;
+    let points = bonsai_trunk_points(
+        status.trait_.unwrap_or("直幹"),
+        cx,
+        (SOIL_Y - 2) as f64,
+        height,
+    );
+    for i in 0..points.len() - 1 {
+        let w = (width as f64 * (1.0 - i as f64 / points.len() as f64) + 3.0) as i32;
+        line(
+            img,
+            points[i].0,
+            points[i].1,
+            points[i + 1].0,
+            points[i + 1].1,
+            TRUNK,
+            w.max(3) as u32,
+        );
+    }
+    let pads = 2 + (4 - band_index);
+    let pad_r = (20 + (4 - band_index) * 3) as f64;
+    let mut anchors: Vec<(f64, f64)> = [0.45f64, 0.65, 0.82, 0.93, 1.0]
+        .iter()
+        .map(|f| points[((points.len() as f64 * f) as usize).min(points.len() - 1)])
+        .take(pads as usize)
+        .collect();
+    anchors.push(points[points.len() - 1]);
+    let mut seen: Vec<(f64, f64)> = Vec::new();
+    for (ax, ay) in anchors {
+        if seen
+            .iter()
+            .any(|(sx, sy)| (ax - sx).abs() < 12.0 && (ay - sy).abs() < 8.0)
+        {
+            continue;
+        }
+        seen.push((ax, ay));
+        ellipse(
+            img,
+            ax - pad_r,
+            ay - pad_r * 0.45,
+            ax + pad_r,
+            ay + pad_r * 0.45,
+            LEAF_DARK,
+        );
+        ellipse(
+            img,
+            ax - pad_r * 0.7,
+            ay - pad_r * 0.55,
+            ax + pad_r * 0.7,
+            ay + pad_r * 0.2,
+            LEAF,
+        );
+    }
+}
+
+/// 鉢ラベル（render.py の _pot_label）。
+fn pot_label(plant: Option<&Plant>, now: i64) -> String {
+    let Some(plant) = plant else {
+        return "空き".to_string();
+    };
+    let status = plant_status(plant, now);
+    if plant.species == Species::Bonsai && status.stage == Stage::Mature {
+        return format!(
+            "盆栽（{}）・{}",
+            status.trait_.unwrap_or(""),
+            status.form_band.unwrap_or("")
+        );
+    }
+    let mut label = format!("{}・{}", status.species_name, status.stage_label);
+    if status.fruit_ready {
+        label += "・実がなっている";
+    }
+    label
+}
+
+/// 庭画像（render.py の render_garden_png）。
+pub fn render_garden_png(font: &TextFont, user: &GardenUser, now: i64) -> Vec<u8> {
+    let mut img = new_canvas(WIDTH as u32, HEIGHT as u32, BG);
+    draw_filled_rect_box(
+        &mut img,
+        0,
+        GROUND_Y + 8,
+        WIDTH - 1,
+        HEIGHT - 1,
+        rgba(GROUND),
+    );
+    for index in 0..POT_COUNT {
+        let cx = CELL * index as i32 + CELL / 2;
+        let plant = user.pots.get(index).and_then(|p| p.as_ref());
+        draw_centered(
+            &mut img,
+            cx,
+            18,
+            &format!("鉢{}", index + 1),
+            font,
+            24.0,
+            TEXT_SUB,
+        );
+        draw_pot(
+            &mut img,
+            cx,
+            plant.map(|p| p.species == Species::Bonsai).unwrap_or(false),
+        );
+        if let Some(plant) = plant {
+            // 原本: random.Random(int(planted_at) * 31 + index)。
+            let seed = (plant.planted_at * 31 + index as i64).unsigned_abs();
+            let mut rng = CpythonRandom::from_int_seed(seed);
+            let status = plant_status(plant, now);
+            match status.stage {
+                Stage::Seed => draw_seed(&mut img, cx),
+                Stage::Sprout => draw_sprout(&mut img, cx),
+                _ => match plant.species {
+                    Species::Grass => {
+                        draw_grass(&mut img, cx, &mut rng, status.stage == Stage::Mature)
+                    }
+                    Species::Tree => draw_tree(
+                        &mut img,
+                        cx,
+                        &mut rng,
+                        status.stage == Stage::Mature,
+                        status.fruit_ready,
+                    ),
+                    Species::Bonsai => draw_bonsai(&mut img, cx, plant, now),
+                },
+            }
+        }
+        draw_centered(
+            &mut img,
+            cx,
+            HEIGHT - 42,
+            &pot_label(plant, now),
+            font,
+            25.0,
+            TEXT,
+        );
+    }
+    to_png_bytes(&img)
+}
+
+/// フォントを読み、庭画像を描く。フォントが無ければ None
+/// （呼び出し側は画像なし Embed にフォールバックする）。
+pub fn garden_png(user: &GardenUser, now: i64) -> Option<Vec<u8>> {
+    let font = load_board_font()?;
+    Some(render_garden_png(&font, user, now))
+}
+
+// ---------------------------------------------------------------------------
 // パネル（Python 版 GardenView）
 // ---------------------------------------------------------------------------
 
@@ -418,9 +931,9 @@ pub fn pot_line(index: usize, plant: Option<&Plant>, now: i64) -> String {
     parts.join(" — ")
 }
 
-/// 庭パネルの Embed（Python 版 GardenView.embed のテキスト版。
-/// 画像は render.py 未移植のため付けない: TODO 参照）。
-pub fn garden_embed(user: &GardenUser, now: i64) -> CreateEmbed {
+/// 庭パネルの Embed（Python 版 GardenView.embed）。
+/// `with_image` のとき添付 PNG への画像参照を持たせる。
+pub fn garden_embed(user: &GardenUser, now: i64, with_image: bool) -> CreateEmbed {
     let mut lines: Vec<String> = (0..POT_COUNT)
         .map(|index| pot_line(index, user.pots.get(index).and_then(|p| p.as_ref()), now))
         .collect();
@@ -432,10 +945,15 @@ pub fn garden_embed(user: &GardenUser, now: i64) -> CreateEmbed {
         record("waterings"),
         record("prunings"),
     ));
-    CreateEmbed::new()
+    let embed = CreateEmbed::new()
         .title("🌱 grass simulator")
         .description(lines.join("\n"))
-        .color(GARDEN_COLOR)
+        .color(GARDEN_COLOR);
+    if with_image {
+        embed.image(format!("attachment://{IMAGE_FILENAME}"))
+    } else {
+        embed
+    }
 }
 
 /// パネルのコンポーネント（Python 版 GardenView.refresh）。
@@ -545,15 +1063,17 @@ async fn refresh_panel(
         garden.settle_user(&owner.to_string(), now);
         garden.snapshot(&owner.to_string())
     };
+    let png = garden_png(&user, now);
+    let mut edit = serenity::EditMessage::new()
+        .embed(garden_embed(&user, now, png.is_some()))
+        .components(garden_components(&user, selected, armed_remove, now))
+        .remove_all_attachments();
+    if let Some(bytes) = png {
+        edit = edit.new_attachment(CreateAttachment::bytes(bytes, IMAGE_FILENAME.to_string()));
+    }
     let _ = message
         .channel_id
-        .edit_message(
-            http,
-            message.id,
-            serenity::EditMessage::new()
-                .embed(garden_embed(&user, now))
-                .components(garden_components(&user, selected, armed_remove, now)),
-        )
+        .edit_message(http, message.id, edit)
         .await;
 }
 
@@ -651,15 +1171,14 @@ pub async fn open_panel(
         garden.settle_user(&owner.to_string(), now);
         garden.snapshot(&owner.to_string())
     };
-    let message = interaction
-        .channel_id
-        .send_message(
-            http,
-            serenity::CreateMessage::new()
-                .embed(garden_embed(&user, now))
-                .components(garden_components(&user, 0, false, now)),
-        )
-        .await?;
+    let png = garden_png(&user, now);
+    let mut builder = serenity::CreateMessage::new()
+        .embed(garden_embed(&user, now, png.is_some()))
+        .components(garden_components(&user, 0, false, now));
+    if let Some(bytes) = png {
+        builder = builder.add_file(CreateAttachment::bytes(bytes, IMAGE_FILENAME.to_string()));
+    }
+    let message = interaction.channel_id.send_message(http, builder).await?;
     drive_garden_panel(ctx, data, message, owner).await
 }
 
@@ -749,6 +1268,27 @@ mod tests {
         let plant = reopened.snapshot("42").pots[1].clone().unwrap();
         assert_eq!(plant.species, Species::Bonsai);
         assert!(plant.trait_.is_some());
+        let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn garden_png_renders_1080x470() {
+        let Some(font) = load_board_font() else {
+            return; // フォント無し環境では skip
+        };
+        let (mut feature, path) = temp_feature();
+        let now = 1_800_000_000;
+        // 成熟した草・実のなった木・空き鉢で全分岐を踏む。
+        assert!(feature.plant("42", 0, Species::Grass, now - 12 * 3600));
+        assert!(feature.plant("42", 1, Species::Tree, now - 200 * 3600));
+        let user = feature.snapshot("42");
+        let png = render_garden_png(&font, &user, now);
+        assert_eq!(&png[..8], b"\x89PNG\r\n\x1a\n");
+        let img = image::load_from_memory(&png).unwrap();
+        assert_eq!((img.width(), img.height()), (1080, 470));
+        // 同じ状態からは決定的に同じ PNG になる（乱数の消費順序が固定）。
+        let png2 = render_garden_png(&font, &user, now);
+        assert_eq!(png, png2);
         let _ = std::fs::remove_file(path);
     }
 

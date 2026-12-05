@@ -6,7 +6,9 @@
 //! 還流する（Python 版の共有 economy_store と等価）。
 //! パネルは /general の general:market の代替として /market で開く。
 //!
-//! TODO: チャート画像（matplotlib）は未移植のためパネルはテキスト表示のみ。
+//! チャートは Python 版と同じく過去5時間の OHLC＋20期間移動平均を
+//! 白基調 PNG（render_market_chart_png）で添付する。フォントが無い
+//! 環境とバケットが空の場合はテキスト表示へフォールバックする。
 //! TODO: WorldBox 橋渡し（buy_structured 等）と取引履歴の記録は DB 依存のため未配線。
 
 use std::path::PathBuf;
@@ -18,14 +20,15 @@ use poise::CreateReply;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 use serenity::{
-    ButtonStyle, ComponentInteraction, CreateActionRow, CreateButton, CreateEmbed, CreateInputText,
-    CreateInteractionResponse, CreateInteractionResponseMessage, CreateModal, InputTextStyle,
-    Message,
+    ButtonStyle, ComponentInteraction, CreateActionRow, CreateAttachment, CreateButton,
+    CreateEmbed, CreateInputText, CreateInteractionResponse, CreateInteractionResponseMessage,
+    CreateModal, InputTextStyle, Message,
 };
 
 use super::econ::{
     disable_components, epoch_from_iso, iso_from_epoch, now_secs, wait_owner_action,
 };
+use crate::features::game::board::load_board_font;
 use crate::features::game::lobby::prompt_modal;
 use crate::features::game::prison_block;
 use crate::features::game::wallet::LocalWallet;
@@ -36,8 +39,8 @@ use crate::logic::general::items::{
     FEE_DISCOUNT_EFFECT, FEE_DISCOUNT_MULTIPLIER, TRADE_VIP_CAP_RATIO, TRADE_VIP_EFFECT,
 };
 use crate::logic::general::market::{
-    HistoryEntry, MarketState, FEE_RATE, HISTORY_KEEP, RATE_MAX, RATE_MIN, TICK_SECONDS,
-    TOKEN_NAME, TOTAL_TOKEN_SUPPLY,
+    moving_average, ohlc_buckets, HistoryEntry, MarketState, FEE_RATE, HISTORY_KEEP, RATE_MAX,
+    RATE_MIN, TICK_SECONDS, TOKEN_NAME, TOTAL_TOKEN_SUPPLY,
 };
 use crate::logic::general::wallet::{fmt_thousands, ChangeOutcome};
 use crate::logic::support::common::Json;
@@ -45,9 +48,13 @@ use crate::logic::support::emojis::SUCCESS;
 use crate::logic::support::messages::{
     market_trade_failed, COIN_UPDATE_FAILED_RETRY, MARKET_INVALID_AMOUNT,
 };
+use crate::shared::economy_image::{render_market_chart_png, ChartBucket, ChartStats};
+use crate::shared::image::TextFont;
 use crate::shared::json_store::{DirtyFlush, JsonStore};
 
 const PANEL_TIMEOUT: Duration = Duration::from_secs(300);
+/// チャート PNG のファイル名（Python 版 CHART_FILENAME）。
+pub const CHART_FILENAME: &str = "market_chart.png";
 
 /// マーケット機能の状態。
 pub struct MarketFeature {
@@ -372,9 +379,106 @@ fn percent(change: f64) -> String {
     format!("{:+.2}%", change * 100.0)
 }
 
+/// チャートヘッダ用の変動率と流通量（Python 版 _chart_stats 相当）。
+/// change_1h / change_day は market_embed と同じ計算、流通量は全トークン
+/// 残高の合計、総供給量は logic の TOTAL_TOKEN_SUPPLY。
+fn chart_stats(market: &MarketFeature) -> ChartStats {
+    let state = &market.state;
+    let now = now_secs();
+    let change_day = if state.day_open_rate != 0.0 {
+        Some(state.rate / state.day_open_rate - 1.0)
+    } else {
+        None
+    };
+    let mut change_1h = None;
+    for entry in state.history.iter().rev() {
+        if entry.t <= now - 3600 {
+            if entry.rate != 0.0 {
+                change_1h = Some(state.rate / entry.rate - 1.0);
+            }
+            break;
+        }
+    }
+    ChartStats {
+        rate: Some(state.rate),
+        change_1h,
+        change_day,
+        supply: Some(TOTAL_TOKEN_SUPPLY as i64),
+        circulating: Some(state.balances.values().sum::<f64>() as i64),
+    }
+}
+
+/// 履歴からチャート PNG を描く（Python 版 _render_chart 相当）。
+/// バケットの時刻ラベルはバケット開始時刻の "HH:MM" を JST (+09:00) で
+/// 計算する（Python 版は aware datetime のローカル表示で、運用環境の
+/// JST 前提と一致させるための明示変換。ここが原本との差分）。
+pub fn build_market_chart_png(
+    font: &TextFont,
+    history: &[HistoryEntry],
+    now: i64,
+    stats: &ChartStats,
+) -> Option<Vec<u8>> {
+    let raw = ohlc_buckets(history, 5, now);
+    if raw.is_empty() {
+        return None;
+    }
+    let buckets: Vec<ChartBucket> = raw
+        .iter()
+        .map(|bucket| {
+            let jst = (bucket.t + 9 * 3600).rem_euclid(86_400);
+            ChartBucket {
+                time_label: format!("{:02}:{:02}", jst / 3600, (jst % 3600) / 60),
+                open: bucket.open,
+                high: bucket.high,
+                low: bucket.low,
+                close: bucket.close,
+            }
+        })
+        .collect();
+    let closes: Vec<f64> = raw.iter().map(|bucket| bucket.close).collect();
+    let ma = moving_average(&closes, 20);
+    render_market_chart_png(font, &buckets, &ma, TOKEN_NAME, stats, "market-chart")
+}
+
+/// MarketFeature からチャート PNG を生成する。フォントが無い場合と
+/// バケットが空の場合は None。
+pub fn market_chart_png(market: &MarketFeature) -> Option<Vec<u8>> {
+    let font = load_board_font()?;
+    let stats = chart_stats(market);
+    build_market_chart_png(&font, &market.state.history, now_secs(), &stats)
+}
+
+/// パネルの (Embed, 添付) を返す。チャートが描ければ画像参照 Embed、
+/// 描けなければ従来のテキスト Embed（添付なし）。
+pub fn market_message_parts(data: &Data, user_id: u64) -> (CreateEmbed, Option<CreateAttachment>) {
+    let png = {
+        let market = data.market.lock().unwrap();
+        market_chart_png(&market)
+    };
+    let embed = {
+        let mut market = data.market.lock().unwrap();
+        market_embed_with_chart(&mut market, &data.wallet, user_id, png.is_some())
+    };
+    let attachment = png.map(|bytes| CreateAttachment::bytes(bytes, CHART_FILENAME.to_string()));
+    (embed, attachment)
+}
+
 /// 市場パネルの Embed（Python 版 _market_embed のテキスト版）。
 /// halt_status が期限切れの停止を解除するため &mut で受ける。
 pub fn market_embed(market: &mut MarketFeature, wallet: &LocalWallet, user_id: u64) -> CreateEmbed {
+    market_embed_with_chart(market, wallet, user_id, false)
+}
+
+/// with_chart=true のときはチャート画像への参照を持つ Embed にする
+/// （Python 版 _market_embed(with_chart=True) 相当。本文の二重表示を
+/// 避けるため、レート等の数値は従来どおり description に残す点は
+/// Rust 版の既存表示を維持する）。
+pub fn market_embed_with_chart(
+    market: &mut MarketFeature,
+    wallet: &LocalWallet,
+    user_id: u64,
+    with_chart: bool,
+) -> CreateEmbed {
     let state = &mut market.state;
     let now = now_secs();
     let change_day = if state.day_open_rate != 0.0 {
@@ -417,14 +521,18 @@ pub fn market_embed(market: &mut MarketFeature, wallet: &LocalWallet, user_id: u
             (remaining + 59) / 60
         ));
     }
-    CreateEmbed::new()
+    let mut embed = CreateEmbed::new()
         .title(format!("📈 {TOKEN_NAME} マーケット"))
         .description(description)
         .colour(0x2ECC71)
         .footer(serenity::CreateEmbedFooter::new(format!(
             "手数料 {}%（市場アイテムで半額）/ 上限は市場アイテムで拡大",
             (FEE_RATE * 100.0) as i64
-        )))
+        )));
+    if with_chart {
+        embed = embed.image(format!("attachment://{CHART_FILENAME}"));
+    }
+    embed
 }
 
 pub fn market_components() -> Vec<CreateActionRow> {
@@ -533,31 +641,28 @@ pub async fn drive_market_panel(
         };
         match interaction.data.custom_id.as_str() {
             "market:refresh" => {
-                let embed = {
-                    let mut market = data.market.lock().unwrap();
-                    market_embed(&mut market, &data.wallet, owner)
-                };
+                let (embed, attachment) = market_message_parts(data, owner);
+                let mut response = CreateInteractionResponseMessage::new()
+                    .embed(embed)
+                    .components(market_components());
+                if let Some(attachment) = attachment {
+                    response = response.add_file(attachment);
+                }
                 interaction
-                    .create_response(
-                        http,
-                        CreateInteractionResponse::UpdateMessage(
-                            CreateInteractionResponseMessage::new()
-                                .embed(embed)
-                                .components(market_components()),
-                        ),
-                    )
+                    .create_response(http, CreateInteractionResponse::UpdateMessage(response))
                     .await?;
             }
             "market:buy" | "market:sell" => {
                 let buying = interaction.data.custom_id == "market:buy";
                 run_trade_modal(ctx, data, &interaction, buying).await?;
-                let embed = {
-                    let mut market = data.market.lock().unwrap();
-                    market_embed(&mut market, &data.wallet, owner)
-                };
-                let _ = message
-                    .edit(http, serenity::EditMessage::new().embed(embed))
-                    .await;
+                let (embed, attachment) = market_message_parts(data, owner);
+                let mut edit = serenity::EditMessage::new()
+                    .embed(embed)
+                    .remove_all_attachments();
+                if let Some(attachment) = attachment {
+                    edit = edit.new_attachment(attachment);
+                }
+                let _ = message.edit(http, edit).await;
             }
             _ => {}
         }
@@ -569,17 +674,14 @@ pub async fn drive_market_panel(
 pub async fn market(ctx: Context<'_>) -> Result<(), Error> {
     let owner = ctx.author().id.get();
     let data = ctx.data();
-    let embed = {
-        let mut market = data.market.lock().unwrap();
-        market_embed(&mut market, &data.wallet, owner)
-    };
-    let reply = ctx
-        .send(
-            CreateReply::default()
-                .embed(embed)
-                .components(market_components()),
-        )
-        .await?;
+    let (embed, attachment) = market_message_parts(data, owner);
+    let mut reply = CreateReply::default()
+        .embed(embed)
+        .components(market_components());
+    if let Some(attachment) = attachment {
+        reply = reply.attachment(attachment);
+    }
+    let reply = ctx.send(reply).await?;
     let message = reply.message().await?.into_owned();
     drive_market_panel(&ctx, data, message, owner).await
 }
@@ -613,6 +715,33 @@ mod tests {
         let held: f64 = reloaded.state.balances.values().sum();
         assert!((reloaded.state.pool_token + held - TOTAL_TOKEN_SUPPLY).abs() <= 0.01);
         let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn market_chart_png_smoke() {
+        let Some(font) = load_board_font() else {
+            return;
+        };
+        let now = 1_700_000_000i64;
+        let history: Vec<HistoryEntry> = (0..30)
+            .map(|i| HistoryEntry {
+                t: now - (29 - i) * 300,
+                rate: 100.0 + (i as f64) * 0.5,
+                volume: 0.0,
+            })
+            .collect();
+        let stats = ChartStats {
+            rate: Some(114.5),
+            change_1h: Some(0.01),
+            change_day: Some(-0.02),
+            supply: Some(TOTAL_TOKEN_SUPPLY as i64),
+            circulating: Some(123),
+        };
+        let png = build_market_chart_png(&font, &history, now, &stats).expect("chart");
+        let img = image::load_from_memory(&png).unwrap();
+        assert_eq!((img.width(), img.height()), (1000, 640));
+        // 履歴が無ければ None（フォールバック側）。
+        assert!(build_market_chart_png(&font, &[], now, &stats).is_none());
     }
 
     #[test]

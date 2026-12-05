@@ -463,6 +463,23 @@ pub async fn respond_update(
         .await
 }
 
+/// コンポーネント操作へファイル付きで「その場でメッセージ更新」で応答する
+/// （type 7、パネル画像の差し替え用）。data には attachments メタを差し込む。
+pub async fn respond_update_with_files(
+    http: &Http,
+    interaction: &ComponentInteraction,
+    data: &Value,
+    files: Vec<CreateAttachment>,
+) -> serenity::Result<()> {
+    let mut data = data.clone();
+    if let Some(object) = data.as_object_mut() {
+        object.insert("attachments".to_string(), attachments_meta(&files));
+    }
+    let payload = json!({ "type": 7, "data": data });
+    http.create_interaction_response(interaction.id, &interaction.token, &payload, files)
+        .await
+}
+
 /// モーダル送信へ「その場でメッセージ更新」で応答する（type 7）。
 /// 設定画面のモーダル送信後リフレッシュ用（modal_refresh）。
 pub async fn respond_update_modal(
@@ -512,6 +529,29 @@ pub async fn respond_initial(
     }
     let payload = json!({ "type": 4, "data": data });
     http.create_interaction_response(interaction.id, &interaction.token, &payload, vec![])
+        .await?;
+    interaction.get_response(http).await
+}
+
+/// スラッシュコマンドへファイル付きでパネルを初期応答し、そのメッセージを
+/// 返す（type 4、パネル画像の同梱用）。data には attachments メタを差し込む。
+pub async fn respond_initial_with_files(
+    http: &Http,
+    interaction: &serenity::model::application::CommandInteraction,
+    data: &Value,
+    ephemeral: bool,
+    files: Vec<CreateAttachment>,
+) -> serenity::Result<Message> {
+    let mut data = data.clone();
+    if let Some(object) = data.as_object_mut() {
+        object.insert("attachments".to_string(), attachments_meta(&files));
+        if ephemeral {
+            let flags = object.get("flags").and_then(Value::as_u64).unwrap_or(0);
+            object.insert("flags".to_string(), json!(flags | EPHEMERAL));
+        }
+    }
+    let payload = json!({ "type": 4, "data": data });
+    http.create_interaction_response(interaction.id, &interaction.token, &payload, files)
         .await?;
     interaction.get_response(http).await
 }

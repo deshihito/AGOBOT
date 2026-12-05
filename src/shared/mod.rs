@@ -11,10 +11,14 @@
 //!   （core/store_flush.py と各ストアの flush）
 //! - `image`: フォント・テキスト・角丸パネル等の描画基盤
 //!   （core/game/hub/board_image.py / core/leaderboard_image.py）
+//! - `leaderboard`: 白基調リーダーボード画像（core/leaderboard_image.py）
+//! - `economy_image`: 経済系パネル/チャート画像（core/economy_image.py）
 
 pub mod bot_api;
 pub mod cv2;
+pub mod economy_image;
 pub mod http;
 pub mod image;
 pub mod json_store;
 pub mod kv;
+pub mod leaderboard;

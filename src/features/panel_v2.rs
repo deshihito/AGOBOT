@@ -8,7 +8,7 @@
 //! （Python 版のパネルは全てインタラクション起点のため対象外）。
 
 use poise::serenity_prelude as serenity;
-use serenity::{CreateActionRow, CreateEmbed, Message};
+use serenity::{CreateActionRow, CreateAttachment, CreateEmbed, Message};
 
 use crate::shared::cv2;
 
@@ -39,6 +39,42 @@ pub async fn send_panel_initial(
                 .embed(embed)
                 .components(rows)
                 .ephemeral(ephemeral);
+            let handle = ctx.send(reply).await?;
+            Ok(handle.message().await?.into_owned())
+        }
+    }
+}
+
+/// スラッシュコマンドの初期応答としてパネルをファイル付きで出す
+/// （PanelLayoutView 形、ステータス画像の同梱用）。プレフィックス文脈では
+/// 従来の V1 送信＋添付に倒す。
+pub async fn send_panel_initial_with_files(
+    ctx: Context<'_>,
+    embed: CreateEmbed,
+    rows: Vec<CreateActionRow>,
+    ephemeral: bool,
+    files: Vec<CreateAttachment>,
+) -> Result<Message, Error> {
+    match ctx {
+        poise::Context::Application(app) => {
+            let message = cv2::respond_initial_with_files(
+                &app.serenity_context.http,
+                &app.interaction,
+                &cv2::panel_data(&embed, &rows),
+                ephemeral,
+                files,
+            )
+            .await?;
+            Ok(message)
+        }
+        poise::Context::Prefix(_) => {
+            let mut reply = poise::CreateReply::default()
+                .embed(embed)
+                .components(rows)
+                .ephemeral(ephemeral);
+            for file in files {
+                reply = reply.attachment(file);
+            }
             let handle = ctx.send(reply).await?;
             Ok(handle.message().await?.into_owned())
         }

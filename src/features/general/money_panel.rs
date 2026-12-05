@@ -3,7 +3,9 @@
 //!
 //! カテゴリ切替つき統合パネル。スターター／デイリーボーナスの受け取り記録は
 //! Python 版と同形式の JSON（data/starter.json / data/daily_bonus.json）。
-//! ステータス画像（status_panel_png）は未移植のためテキスト Embed で代替。
+//! ステータスは Python 版と同じく白基調のステータスカード PNG
+//! （status_panel_png）を添付し、フォントが無い環境ではテキスト Embed
+//! へフォールバックする。
 //! パネルは /general のマネージャンルから開くのが Python 版の形態で、
 //! /general パネル本体は別バッチのため、本バッチでは /money も入口にする。
 //!
@@ -21,9 +23,9 @@ use poise::CreateReply;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 use serenity::{
-    ButtonStyle, CreateActionRow, CreateButton, CreateEmbed, CreateInteractionResponse,
-    CreateInteractionResponseMessage, CreateMessage, CreateSelectMenu, CreateSelectMenuKind,
-    CreateSelectMenuOption, Message,
+    ButtonStyle, CreateActionRow, CreateAttachment, CreateButton, CreateEmbed,
+    CreateInteractionResponse, CreateInteractionResponseMessage, CreateMessage, CreateSelectMenu,
+    CreateSelectMenuKind, CreateSelectMenuOption, Message,
 };
 
 use super::circulation;
@@ -37,6 +39,7 @@ use super::market;
 use super::mining;
 use super::pay;
 use super::workshop;
+use crate::features::game::board::load_board_font;
 use crate::features::game::hub;
 use crate::features::game::lobby::respond_ephemeral;
 use crate::features::game::prison_block;
@@ -53,9 +56,16 @@ use crate::logic::general::money_panel::{
 use crate::logic::general::wallet::{fmt_thousands, ChangeOutcome, NEW_USER_BALANCE};
 use crate::logic::support::common::Json;
 use crate::logic::support::messages::CLAIM_FAILED_RETRY;
+use crate::shared::economy_image::{render_panel_png, PanelHero, PanelRow, PanelSection};
+use crate::shared::image::TextFont;
 use crate::shared::json_store::{DirtyFlush, JsonStore};
 
 const PANEL_TIMEOUT: Duration = Duration::from_secs(300);
+
+/// ステータス PNG のファイル名（Python 版 STATUS_FILENAME）。
+pub const STATUS_FILENAME: &str = "money_status.png";
+/// ステータス PNG のアクセント色（Python 版 MONEY_ACCENT）。
+const MONEY_ACCENT: (u8, u8, u8) = (217, 164, 32);
 
 pub const CATEGORIES: [(&str, &str); 6] = [
     ("home", "概要"),
@@ -286,6 +296,18 @@ pub struct MoneyStatus {
     pub prison_remaining: Option<f64>,
     pub starter_claimed: Option<bool>,
     pub daily_claimed: Option<bool>,
+    /// 宝くじ（Python 版 lottery_pool / lottery_tickets / lottery_closes）。
+    pub lottery_pool: Option<i64>,
+    pub lottery_tickets: i64,
+    pub lottery_closes: String,
+    /// 採掘（Python 版 mining_session_left / mining_ready /
+    /// mining_remaining / mining_pool）。session_left が None の間は行を出さない。
+    pub mining_session_left: Option<i64>,
+    pub mining_ready: bool,
+    pub mining_remaining: f64,
+    pub mining_pool: i64,
+    /// 編成（Python 版 party_count）。
+    pub party_count: Option<usize>,
 }
 
 pub fn collect_status(data: &Data, user_id: u64) -> MoneyStatus {
@@ -370,6 +392,34 @@ pub fn collect_status(data: &Data, user_id: u64) -> MoneyStatus {
             Some(money.daily_claimed(user_id, &today)),
         )
     };
+    let (lottery_pool, lottery_tickets, lottery_closes) = {
+        let mut lottery = data.lottery.lock().unwrap();
+        let round = lottery.state.current_round(now);
+        let tickets = lottery.state.tickets_of(&uid, now);
+        let (_, month, day) = super::econ::civil_from_days(jst_day_number(round.closes_at as f64));
+        let jst_secs = (round.closes_at + 9 * 3600).rem_euclid(86_400);
+        let closes = format!(
+            "{month:02}/{day:02} {:02}:{:02}",
+            jst_secs / 3600,
+            (jst_secs % 3600) / 60
+        );
+        (Some(round.pool), tickets, closes)
+    };
+    let (mining_session_left, mining_ready, mining_remaining, mining_pool) = {
+        let mut mining_feature = data.mining.lock().unwrap();
+        let status = mining_feature.state.status(&uid, now as f64);
+        let pool = data.gambling.lock().unwrap().pool_balance();
+        (
+            Some(status.session_left),
+            status.cooldown_remaining <= 0.0,
+            status.cooldown_remaining,
+            pool,
+        )
+    };
+    let party_count = {
+        let gacha_feature = data.gacha.lock().unwrap();
+        Some(gacha_feature.collection.party(&uid).len())
+    };
     MoneyStatus {
         balance,
         rate,
@@ -390,6 +440,14 @@ pub fn collect_status(data: &Data, user_id: u64) -> MoneyStatus {
         prison_remaining,
         starter_claimed,
         daily_claimed,
+        lottery_pool,
+        lottery_tickets,
+        lottery_closes,
+        mining_session_left,
+        mining_ready,
+        mining_remaining,
+        mining_pool,
+        party_count,
     }
 }
 
@@ -501,6 +559,235 @@ pub fn status_embed(status: &MoneyStatus) -> CreateEmbed {
         embed = embed.field("発動中の効果", lines.join("\n"), false);
     }
     embed
+}
+
+/// バナー文の先頭絵文字を落とす（Python 版 _BANNER_EMOJI_RE 相当。
+/// 画像内ではカラー絵文字が豆腐化するため文字情報だけを残す）。
+fn strip_banner_emoji(text: &str) -> String {
+    let stripped: String = text
+        .chars()
+        .skip_while(|c| {
+            let cp = *c as u32;
+            cp >= 0x1F000 || (0x2600..=0x27BF).contains(&cp) || cp == 0xFE0F
+        })
+        .collect();
+    stripped.trim_start().to_string()
+}
+
+/// ステータスカード画像の (hero, banner, sections) を組み立てる
+/// （Python 版 status_panel_content 相当。行の値・並びは原本どおり）。
+pub fn status_panel_content(
+    status: &MoneyStatus,
+    user_id: Option<u64>,
+    name: &str,
+) -> (PanelHero, String, Vec<PanelSection>) {
+    let banner = next_step_line(status)
+        .map(|line| strip_banner_emoji(&line))
+        .unwrap_or_default();
+    let mut hero = PanelHero::new(
+        "AGOコイン",
+        format!("{} AGO", fmt_thousands(status.balance)),
+    );
+    if let Some(total) = status.total_assets {
+        hero = hero.with_sub(format!("総資産 {} AGO", fmt_thousands(total)));
+    }
+    if let Some(uid) = user_id {
+        hero = hero.with_user(uid, name);
+    }
+    let mut rows: Vec<PanelRow> = Vec::new();
+    if let Some(rate) = status.rate {
+        rows.push(
+            PanelRow::new(TOKEN_NAME, fmt_tokens(status.tokens))
+                .with_sub(format!("レート {} AGO", fmt_tokens(rate))),
+        );
+    }
+    {
+        let mut sub = format!("宝箱 {} 個", status.boxes);
+        if !status.effects.is_empty() {
+            sub.push_str(&format!("／効果発動中 {} 件", status.effects.len()));
+        }
+        rows.push(
+            PanelRow::new(
+                "アイテム",
+                format!("全 {} 個（{} 種）", status.items_total, status.items_kinds),
+            )
+            .with_sub(sub),
+        );
+    }
+    {
+        let (value, mut sub) = if status.machines > 0 {
+            let mut sub = format!("受け取り待ち {} サイクル分", status.pending_cycles);
+            if let Some(min) = status.min_cycles_left {
+                sub.push_str(&format!("／最短の残り寿命 {min} サイクル"));
+            }
+            if status.commissions_total > 0 {
+                sub.push_str(&format!(
+                    "／委託 {} 件（受け取り可能 {} 件）",
+                    status.commissions_total, status.commissions_ready
+                ));
+            }
+            (format!("{} 台", status.machines), sub)
+        } else {
+            ("加工機なし".to_string(), String::new())
+        };
+        if status.streak_days > 0 {
+            if !sub.is_empty() {
+                sub.push('／');
+            }
+            sub.push_str(&format!(
+                "ストリーク {} 日（生産ボーナスあり）",
+                status.streak_days
+            ));
+        }
+        rows.push(PanelRow::new("工房", value).with_sub(sub));
+    }
+    if let Some(pool) = status.lottery_pool {
+        rows.push(
+            PanelRow::new("宝くじ", format!("プール {} AGO", fmt_thousands(pool))).with_sub(
+                format!(
+                    "自分のチケット {} 枚（締切 {}）",
+                    status.lottery_tickets, status.lottery_closes
+                ),
+            ),
+        );
+    }
+    if let Some(session_left) = status.mining_session_left {
+        let state = if session_left > 0 {
+            format!("掘れます（セッション残り {session_left} 回）")
+        } else if status.mining_ready {
+            "いま掘れます".to_string()
+        } else {
+            format!("次まで {}", format_remaining(status.mining_remaining))
+        };
+        rows.push(
+            PanelRow::new("採掘", state)
+                .with_sub(format!("プール {} AGO", fmt_thousands(status.mining_pool))),
+        );
+    }
+    if let Some(kind) = status.session_kind {
+        let label = match kind {
+            "slot" => "スロット",
+            "double" => "ダブルアップ",
+            "blackjack" => "ブラックジャック",
+            other => other,
+        };
+        rows.push(PanelRow::new(
+            "ギャンブル",
+            format!("{label} のセッション進行中"),
+        ));
+    }
+    if let Some(count) = status.party_count {
+        rows.push(PanelRow::new("編成", format!("{count} 体")));
+    }
+    let mut sections = vec![PanelSection::new(None, rows)];
+    if !status.effects.is_empty() {
+        let effect_rows: Vec<PanelRow> = status
+            .effects
+            .iter()
+            .map(|(name, remaining)| {
+                PanelRow::new(
+                    name.clone(),
+                    format!("あと{}", format_remaining(*remaining)),
+                )
+            })
+            .collect();
+        sections.push(PanelSection::new(
+            Some("発動中の効果".to_string()),
+            effect_rows,
+        ));
+    }
+    (hero, banner, sections)
+}
+
+/// ステータス PNG を描く（Python 版 status_panel_png 相当）。
+pub fn render_status_panel(
+    font: &TextFont,
+    status: &MoneyStatus,
+    user_id: Option<u64>,
+    name: &str,
+    avatars: &std::collections::HashMap<u64, Option<Vec<u8>>>,
+) -> Vec<u8> {
+    let (hero, banner, sections) = status_panel_content(status, user_id, name);
+    render_panel_png(
+        font,
+        "マネーパネル",
+        &sections,
+        MONEY_ACCENT,
+        "",
+        &banner,
+        Some(&hero),
+        avatars,
+        "",
+        "money-status",
+    )
+}
+
+/// 画像参照だけを持つ Embed（Python 版 status_embed(image=True)）。
+pub fn status_embed_image() -> CreateEmbed {
+    CreateEmbed::new()
+        .title("マネーパネル")
+        .colour(0xF39C12)
+        .image(format!("attachment://{STATUS_FILENAME}"))
+}
+
+/// 表示名とアバター画像を解決する（leaderboard_image.fetch_avatar_bytes
+/// 相当）。shared::leaderboard::fetch_avatar_bytes は serenity の
+/// キャッシュ参照（NotSend）を await 跨ぎで保持してしまい poise
+/// コマンドの Send フューチャから呼べないため、exp.rs と同じく
+/// キャッシュからは文字列だけを取り出す同等実装を持つ。失敗は
+/// 空名／None（=プレースホルダ表示）。
+async fn fetch_status_identity(
+    http: &serenity::Context,
+    owner: u64,
+) -> (String, std::collections::HashMap<u64, Option<Vec<u8>>>) {
+    use crate::shared::http::{HttpRequest, HttpTransport, ReqwestTransport};
+    let id = serenity::UserId::new(owner);
+    // キャッシュ参照はこの文の中だけで使い、文字列化して落とす。
+    let cached = http
+        .cache
+        .user(id)
+        .map(|user| (user.name.clone(), user.face()));
+    let (name, url) = match cached {
+        Some(pair) => (pair.0, Some(pair.1)),
+        None => match id.to_user(http).await.ok() {
+            Some(user) => (user.name.clone(), Some(user.face())),
+            None => (String::new(), None),
+        },
+    };
+    let mut data = None;
+    if let Some(url) = url {
+        let transport = ReqwestTransport;
+        let request = HttpRequest::get(url).timeout(Duration::from_secs(10));
+        if let Ok(response) = transport.request(request).await {
+            if response.status == 200 && !response.body.is_empty() {
+                data = Some(response.body);
+            }
+        }
+    }
+    let mut avatars = std::collections::HashMap::new();
+    avatars.insert(owner, data);
+    (name, avatars)
+}
+
+/// パネルの (Embed, 添付, ステータス) を返す。PNG が生成できれば
+/// 画像版 Embed＋添付、できなければ従来のテキスト Embed。
+/// アバターと表示名は http 経由で解決する（失敗時はプレースホルダ）。
+async fn status_message_parts(
+    http: &serenity::Context,
+    data: &Data,
+    owner: u64,
+) -> (CreateEmbed, Option<CreateAttachment>, MoneyStatus) {
+    let status = collect_status(data, owner);
+    let Some(font) = load_board_font() else {
+        return (status_embed(&status), None, status);
+    };
+    let (name, avatars) = fetch_status_identity(http, owner).await;
+    let png = render_status_panel(&font, &status, Some(owner), &name, &avatars);
+    (
+        status_embed_image(),
+        Some(CreateAttachment::bytes(png, STATUS_FILENAME.to_string())),
+        status,
+    )
 }
 
 struct PanelButton {
@@ -621,17 +908,32 @@ async fn refresh_panel(
     owner: u64,
     category: &str,
 ) {
-    let status = collect_status(data, owner);
-    let _ = crate::shared::cv2::edit_message(
-        &http.http,
-        message.channel_id,
-        message.id,
-        &crate::shared::cv2::panel_edit_data(
-            &status_embed(&status),
-            &panel_components(category, &status),
-        ),
-    )
-    .await;
+    let (embed, attachment, status) = status_message_parts(http, data, owner).await;
+    let payload = crate::shared::cv2::panel_edit_data(
+        &embed,
+        &panel_components(category, &status),
+    );
+    match attachment {
+        Some(file) => {
+            let _ = crate::shared::cv2::edit_message_with_files(
+                &http.http,
+                message.channel_id,
+                message.id,
+                &payload,
+                vec![file],
+            )
+            .await;
+        }
+        None => {
+            let _ = crate::shared::cv2::edit_message(
+                &http.http,
+                message.channel_id,
+                message.id,
+                &payload,
+            )
+            .await;
+        }
+    }
 }
 
 /// マネーパネルを進行する（Python 版 MoneyPanelView）。
@@ -663,16 +965,26 @@ pub async fn drive_panel(
                     }
                 }
             }
-            let status = collect_status(data, owner);
-            crate::shared::cv2::respond_update(
-                &http.http,
-                &interaction,
-                &crate::shared::cv2::panel_edit_data(
-                    &status_embed(&status),
-                    &panel_components(&category, &status),
-                ),
-            )
-            .await?;
+            let (embed, attachment, status) = status_message_parts(http, data, owner).await;
+            let payload = crate::shared::cv2::panel_edit_data(
+                &embed,
+                &panel_components(&category, &status),
+            );
+            match attachment {
+                Some(file) => {
+                    crate::shared::cv2::respond_update_with_files(
+                        &http.http,
+                        &interaction,
+                        &payload,
+                        vec![file],
+                    )
+                    .await?;
+                }
+                None => {
+                    crate::shared::cv2::respond_update(&http.http, &interaction, &payload)
+                        .await?;
+                }
+            }
             continue;
         }
         let Some(action) = custom_id.strip_prefix("money:") else {
@@ -794,19 +1106,14 @@ pub async fn drive_panel(
                     .await?;
                 match action {
                     "market" => {
-                        let embed = {
-                            let mut market = data.market.lock().unwrap();
-                            market::market_embed(&mut market, &data.wallet, owner)
-                        };
-                        if let Ok(sub) = channel_id
-                            .send_message(
-                                http,
-                                CreateMessage::new()
-                                    .embed(embed)
-                                    .components(market::market_components()),
-                            )
-                            .await
-                        {
+                        let (embed, attachment) = market::market_message_parts(data, owner);
+                        let mut message = CreateMessage::new()
+                            .embed(embed)
+                            .components(market::market_components());
+                        if let Some(attachment) = attachment {
+                            message = message.add_file(attachment);
+                        }
+                        if let Ok(sub) = channel_id.send_message(http, message).await {
                             market::drive_market_panel(ctx, data, sub, owner).await?;
                         }
                     }
@@ -851,15 +1158,14 @@ pub async fn drive_panel(
                     }
                     "lottery" => {
                         lottery::settle_lottery(data);
-                        if let Ok(sub) = channel_id
-                            .send_message(
-                                http,
-                                CreateMessage::new()
-                                    .embed(lottery::lottery_embed(data, owner))
-                                    .components(lottery::lottery_components()),
-                            )
-                            .await
-                        {
+                        let (embed, attachment) = lottery::lottery_message_parts(data, owner);
+                        let mut message = CreateMessage::new()
+                            .embed(embed)
+                            .components(lottery::lottery_components());
+                        if let Some(attachment) = attachment {
+                            message = message.add_file(attachment);
+                        }
+                        if let Ok(sub) = channel_id.send_message(http, message).await {
                             lottery::drive_lottery_panel(ctx, data, sub, owner).await?;
                         }
                     }
@@ -928,16 +1234,26 @@ pub async fn open_panel(
             CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
         )
         .await?;
-    let status = collect_status(data, owner);
-    let sub = crate::shared::cv2::send_message(
-        &http.http,
-        interaction.channel_id,
-        &crate::shared::cv2::panel_data(
-            &status_embed(&status),
-            &panel_components(category, &status),
-        ),
-    )
-    .await?;
+    let (embed, attachment, status) = status_message_parts(http, data, owner).await;
+    let payload = crate::shared::cv2::panel_data(
+        &embed,
+        &panel_components(category, &status),
+    );
+    let sub = match attachment {
+        Some(file) => {
+            crate::shared::cv2::send_message_with_files(
+                &http.http,
+                interaction.channel_id,
+                &payload,
+                vec![file],
+            )
+            .await?
+        }
+        None => {
+            crate::shared::cv2::send_message(&http.http, interaction.channel_id, &payload)
+                .await?
+        }
+    };
     drive_panel(ctx, data, sub, owner, category.to_string()).await
 }
 
@@ -946,18 +1262,21 @@ pub async fn open_panel(
 pub async fn money(ctx: Context<'_>) -> Result<(), Error> {
     let owner = ctx.author().id.get();
     let data = ctx.data();
-    let status = collect_status(data, owner);
+    let http = ctx.serenity_context();
+    let (embed, attachment, status) = status_message_parts(http, data, owner).await;
     let prison_note = status.prison_remaining.map(|remaining| {
         format!(
             "🚔 **逮捕中**（釈放まであと{}）。マネー系の操作はできません。",
             format_remaining(remaining)
         )
     });
-    let message = crate::features::panel_v2::send_panel_initial(
+    let files: Vec<CreateAttachment> = attachment.into_iter().collect();
+    let message = crate::features::panel_v2::send_panel_initial_with_files(
         ctx,
-        status_embed(&status),
+        embed,
         panel_components("home", &status),
         false,
+        files,
     )
     .await?;
     if let Some(note) = prison_note {
@@ -1019,6 +1338,14 @@ mod tests {
             prison_remaining: Some(600.0),
             starter_claimed: Some(false),
             daily_claimed: Some(false),
+            lottery_pool: Some(5_000),
+            lottery_tickets: 2,
+            lottery_closes: "12/05 21:00".to_string(),
+            mining_session_left: Some(0),
+            mining_ready: true,
+            mining_remaining: 0.0,
+            mining_pool: 3_000,
+            party_count: Some(3),
         };
         let values: Vec<&str> = buttons_for("home", &status)
             .iter()
@@ -1028,5 +1355,116 @@ mod tests {
         assert!(values.contains(&"claim_daily"));
         assert!(values.contains(&"jailbreak"));
         assert!(next_step_line(&status).is_none());
+    }
+
+    #[test]
+    fn status_panel_content_matches_python_rows() {
+        let status = MoneyStatus {
+            balance: 1_500,
+            rate: Some(100.0),
+            tokens: 2.5,
+            total_assets: Some(1_750),
+            items_total: 4,
+            items_kinds: 2,
+            boxes: 1,
+            effects: vec![("採掘ブースト".to_string(), 600.0)],
+            machines: 1,
+            pending_cycles: 2,
+            min_cycles_left: Some(3),
+            commissions_total: 0,
+            commissions_ready: 0,
+            streak_days: 0,
+            workshop_ready: false,
+            session_kind: None,
+            prison_remaining: None,
+            starter_claimed: Some(true),
+            daily_claimed: Some(true),
+            lottery_pool: Some(5_000),
+            lottery_tickets: 2,
+            lottery_closes: "12/05 21:00".to_string(),
+            mining_session_left: Some(0),
+            mining_ready: true,
+            mining_remaining: 0.0,
+            mining_pool: 3_000,
+            party_count: Some(3),
+        };
+        let (hero, banner, sections) = status_panel_content(&status, Some(42), "名前");
+        assert_eq!(hero.value, "1,500 AGO");
+        assert_eq!(hero.sub, "総資産 1,750 AGO");
+        assert_eq!(hero.user_id, Some(42));
+        assert!(banner.is_empty());
+        let labels: Vec<&str> = sections[0]
+            .rows
+            .iter()
+            .map(|row| row.label.as_str())
+            .collect();
+        assert_eq!(
+            labels,
+            vec![TOKEN_NAME, "アイテム", "工房", "宝くじ", "採掘", "編成"]
+        );
+        assert_eq!(sections[0].rows[0].value, "2.50");
+        assert_eq!(sections[0].rows[0].sub, "レート 100.00 AGO");
+        assert_eq!(
+            sections[0].rows[3].sub,
+            "自分のチケット 2 枚（締切 12/05 21:00）"
+        );
+        assert_eq!(sections[0].rows[4].value, "いま掘れます");
+        assert_eq!(sections[1].title.as_deref(), Some("発動中の効果"));
+        assert_eq!(sections[1].rows[0].label, "採掘ブースト");
+        assert!(sections[1].rows[0].value.starts_with("あと"));
+        // バナーの絵文字落とし。
+        assert_eq!(
+            strip_banner_emoji("🏭 工房で受け取りができます。"),
+            "工房で受け取りができます。"
+        );
+        assert_eq!(
+            strip_banner_emoji("まずは採掘と宝くじから始めてみてください。"),
+            "まずは採掘と宝くじから始めてみてください。"
+        );
+    }
+
+    #[test]
+    fn status_panel_png_smoke() {
+        let Some(font) = load_board_font() else {
+            return;
+        };
+        let status = MoneyStatus {
+            balance: 500,
+            rate: None,
+            tokens: 0.0,
+            total_assets: None,
+            items_total: 0,
+            items_kinds: 0,
+            boxes: 0,
+            effects: Vec::new(),
+            machines: 0,
+            pending_cycles: 0,
+            min_cycles_left: None,
+            commissions_total: 0,
+            commissions_ready: 0,
+            streak_days: 0,
+            workshop_ready: false,
+            session_kind: None,
+            prison_remaining: None,
+            starter_claimed: Some(true),
+            daily_claimed: Some(true),
+            lottery_pool: None,
+            lottery_tickets: 0,
+            lottery_closes: String::new(),
+            mining_session_left: None,
+            mining_ready: false,
+            mining_remaining: 0.0,
+            mining_pool: 0,
+            party_count: None,
+        };
+        let png = render_status_panel(
+            &font,
+            &status,
+            Some(42),
+            "名前",
+            &std::collections::HashMap::new(),
+        );
+        let img = image::load_from_memory(&png).unwrap();
+        assert_eq!(img.width(), 1000);
     }
 }
