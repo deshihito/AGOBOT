@@ -9,6 +9,7 @@ use std::collections::HashSet;
 use crate::wb_mapgen::{biome_at, chunk_hash, BiomeId, CHUNK_SIZE, MAP_SEED};
 
 /// 特殊オブジェクト定義（配置に必要な分のみ）。
+#[allow(dead_code)]
 pub struct SpecialObjectDef {
     pub id: &'static str,
     pub biomes: &'static [BiomeId],
@@ -18,6 +19,16 @@ pub struct SpecialObjectDef {
     pub respawn_ms: f64,
     /// 移動の当たり判定を持つか。
     pub solid: bool,
+    /// 表示名（採取メッセージ等）。
+    pub name: &'static str,
+    /// インタラクション種別（harvest/mine/open/enter/rest/search/fish）。
+    pub interaction: &'static str,
+    /// 必要な道具カテゴリ（"axe" / "pickaxe" 等、無ければ None）。
+    pub tool: Option<&'static str>,
+    /// 必要な道具ティア（鉱脈系）。
+    pub min_tier: i64,
+    /// 罠の確率（宝箱系）。
+    pub trap_chance: f64,
 }
 
 const HOUR: f64 = 3600.0 * 1000.0;
@@ -29,6 +40,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.9,
         respawn_ms: 30.0 * 60.0 * 1000.0,
         solid: false,
+        name: "木の実の茂み",
+        interaction: "harvest",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "herb_patch",
@@ -36,6 +52,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.8,
         respawn_ms: 20.0 * 60.0 * 1000.0,
         solid: false,
+        name: "薬草の群生",
+        interaction: "harvest",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "mushroom_patch",
@@ -43,6 +64,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.7,
         respawn_ms: 40.0 * 60.0 * 1000.0,
         solid: false,
+        name: "キノコの群生",
+        interaction: "harvest",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "flower_meadow",
@@ -50,6 +76,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.6,
         respawn_ms: 15.0 * 60.0 * 1000.0,
         solid: false,
+        name: "花畑",
+        interaction: "harvest",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "beehive",
@@ -57,6 +88,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.35,
         respawn_ms: 2.0 * HOUR,
         solid: true,
+        name: "ミツバチの巣",
+        interaction: "harvest",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "bird_nest",
@@ -64,6 +100,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.4,
         respawn_ms: 1.0 * HOUR,
         solid: false,
+        name: "鳥の巣",
+        interaction: "harvest",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "copper_vein",
@@ -71,6 +112,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.6,
         respawn_ms: 3.0 * HOUR,
         solid: true,
+        name: "銅の鉱脈",
+        interaction: "mine",
+        tool: Some("pickaxe"),
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "coal_vein",
@@ -78,6 +124,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.55,
         respawn_ms: 3.0 * HOUR,
         solid: true,
+        name: "石炭の鉱脈",
+        interaction: "mine",
+        tool: Some("pickaxe"),
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "rare_vein",
@@ -85,6 +136,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.18,
         respawn_ms: 6.0 * HOUR,
         solid: true,
+        name: "希少な鉱脈",
+        interaction: "mine",
+        tool: Some("pickaxe"),
+        min_tier: 2,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "crystal_cluster",
@@ -92,6 +148,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.22,
         respawn_ms: 6.0 * HOUR,
         solid: true,
+        name: "水晶のクラスター",
+        interaction: "mine",
+        tool: Some("pickaxe"),
+        min_tier: 2,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "mithril_vein",
@@ -99,6 +160,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.0,
         respawn_ms: 6.0 * HOUR,
         solid: true,
+        name: "ミスリルの鉱脈",
+        interaction: "mine",
+        tool: Some("pickaxe"),
+        min_tier: 3,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "sulfur_vent",
@@ -106,6 +172,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.3,
         respawn_ms: 2.0 * HOUR,
         solid: false,
+        name: "硫黄の噴気",
+        interaction: "harvest",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "ruins_chest",
@@ -113,6 +184,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.12,
         respawn_ms: 0.0,
         solid: true,
+        name: "遺跡の宝箱",
+        interaction: "open",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.3,
     },
     SpecialObjectDef {
         id: "cave_chest",
@@ -120,6 +196,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.1,
         respawn_ms: 0.0,
         solid: true,
+        name: "洞窟の宝箱",
+        interaction: "open",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "dungeon_chest",
@@ -127,6 +208,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.07,
         respawn_ms: 0.0,
         solid: true,
+        name: "ダンジョンの宝箱",
+        interaction: "open",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "hot_spring",
@@ -134,6 +220,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.15,
         respawn_ms: 0.0,
         solid: false,
+        name: "温泉",
+        interaction: "rest",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "ancient_pillar",
@@ -141,6 +232,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.14,
         respawn_ms: 0.0,
         solid: true,
+        name: "古代の石柱",
+        interaction: "search",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "fallen_log",
@@ -148,6 +244,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.5,
         respawn_ms: 4.0 * HOUR,
         solid: true,
+        name: "倒木",
+        interaction: "search",
+        tool: Some("axe"),
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "fishing_spot",
@@ -155,6 +256,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.8,
         respawn_ms: 10.0 * 60.0 * 1000.0,
         solid: false,
+        name: "魚影",
+        interaction: "fish",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
     SpecialObjectDef {
         id: "driftwood",
@@ -162,6 +268,11 @@ pub const SPECIAL_OBJECTS: &[SpecialObjectDef] = &[
         density: 0.5,
         respawn_ms: 1.0 * HOUR,
         solid: false,
+        name: "流木",
+        interaction: "search",
+        tool: None,
+        min_tier: 0,
+        trap_chance: 0.0,
     },
 ];
 
@@ -262,6 +373,28 @@ pub fn surface_solid_tiles_in_rect(
 /// 既定シードでの固体集合。
 pub fn surface_solid_tiles(x0: i64, y0: i64, x1: i64, y1: i64) -> HashSet<String> {
     surface_solid_tiles_in_rect(MAP_SEED, x0, y0, x1, y1)
+}
+
+/// 指定タイルにある地表オブジェクト（surfaceObjectAt 相当）。
+pub fn surface_object_at(seed: i64, x: i64, y: i64) -> Option<PlacedObject> {
+    let cx = x.div_euclid(CHUNK_SIZE);
+    let cy = y.div_euclid(CHUNK_SIZE);
+    objects_for_chunk(seed, cx, cy)
+        .into_iter()
+        .find(|o| o.x == x && o.y == y)
+}
+
+/// 釣りスポット判定（fishingSpotAt 相当）。
+pub fn fishing_spot_at(seed: i64, x: i64, y: i64) -> bool {
+    surface_object_at(seed, x, y)
+        .map(|o| o.object_id == "fishing_spot")
+        .unwrap_or(false)
+}
+
+/// 釣りスポットの再出現判定（fishingReady 相当）。
+pub fn fishing_ready(caught_at: Option<f64>, now: f64) -> bool {
+    let def = special_object_by_id("fishing_spot").unwrap();
+    object_respawned(def, caught_at, now)
 }
 
 #[cfg(test)]

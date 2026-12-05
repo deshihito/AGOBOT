@@ -499,13 +499,62 @@ max-height:132px;overflow:hidden;justify-content:flex-end\"></div>\
 style=\"flex:1;min-width:0;padding:6px 8px;border-radius:8px;font-size:13px;\
 border:1px solid rgba(255,255,255,0.25);background:rgba(8,10,16,0.7);color:#fff\" />\
 </div></div>\
+<div data-wb-discovery-toast=\"1\" role=\"status\" style=\"display:none;position:absolute;\
+top:calc(44px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);\
+padding:6px 16px;border-radius:99px;background:rgba(10,12,20,0.88);color:#fff;\
+font-size:13px;white-space:nowrap;z-index:7;pointer-events:none;\
+border:1px solid rgba(255,255,255,0.25);max-width:calc(100% - 16px);\
+box-sizing:border-box;overflow:hidden;text-overflow:ellipsis\"></div>\
+<div data-wb-skill-gauge=\"1\" style=\"display:none;position:absolute;\
+left:calc(10px + env(safe-area-inset-left, 0px));top:calc(168px + env(safe-area-inset-top, 0px));\
+width:54px;height:54px;border-radius:50%;z-index:4;pointer-events:none\"></div>\
+<div data-wb-trade-banner=\"1\" style=\"display:none;position:absolute;\
+top:calc(64px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);\
+align-items:center;gap:8px;padding:6px 10px;border-radius:10px;\
+background:rgba(10,12,24,0.88);color:#fff;font-size:13px;z-index:5;white-space:nowrap\">\
+<span data-wb-trade-banner-text=\"1\"></span>\
+<button type=\"button\" data-wb-trade-open=\"1\" style=\"{btn}\">開く</button>\
+<button type=\"button\" data-wb-trade-decline=\"1\" style=\"{btn}\">断る</button></div>\
+<div data-wb-player-card=\"1\" style=\"display:none;position:absolute;left:50%;\
+bottom:calc(64px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);\
+align-items:center;gap:8px;padding:6px 10px;border-radius:10px;\
+background:rgba(10,12,24,0.9);color:#fff;font-size:13px;z-index:5;white-space:nowrap;\
+max-width:calc(100% - 16px);box-sizing:border-box\">\
+<span data-wb-player-card-info=\"1\" style=\"overflow:hidden;text-overflow:ellipsis\"></span>\
+<button type=\"button\" data-wb-player-trade=\"1\" style=\"{btn}\">取引</button>\
+<button type=\"button\" data-wb-player-invite=\"1\" style=\"{btn};display:none\">招待</button>\
+<button type=\"button\" data-wb-player-close=\"1\" style=\"{btn}\">閉じる</button></div>\
+<div data-wb-party-card=\"1\" style=\"display:none;position:absolute;\
+right:calc(10px + env(safe-area-inset-right, 0px));\
+bottom:calc(70px + env(safe-area-inset-bottom, 0px));width:168px;\
+flex-direction:column;gap:6px;padding:8px;border-radius:10px;\
+background:rgba(10,12,24,0.88);color:#fff;font-size:12px;z-index:5\">\
+<div data-wb-party-card-members=\"1\" style=\"display:flex;flex-direction:column;gap:3px\"></div>\
+<button type=\"button\" data-wb-party-enter=\"1\" style=\"{btn};display:none\">入場</button>\
+<button type=\"button\" data-wb-party-leave=\"1\" style=\"{btn};display:none\">離脱</button>\
+<button type=\"button\" data-wb-party-create=\"1\" style=\"{btn};display:none\">パーティ編成</button></div>\
+<div data-wb-party-members=\"1\" style=\"display:none;position:absolute;\
+right:calc(10px + env(safe-area-inset-right, 0px));\
+top:calc(52px + env(safe-area-inset-top, 0px));flex-direction:column;gap:2px;\
+padding:6px 8px;border-radius:10px;background:rgba(10,12,24,0.8);color:#fff;\
+font-size:14px;z-index:4;pointer-events:none\"></div>\
+<div data-wb-telescope-vignette=\"1\" style=\"display:none;position:absolute;inset:0;\
+z-index:5;pointer-events:none;\
+background:radial-gradient(circle at 50% 50%, transparent 52%, rgba(4,6,14,0.55) 78%, rgba(2,3,8,0.92) 100%)\"></div>\
+<div data-wb-telescope-bar=\"1\" style=\"display:none;position:absolute;\
+top:calc(10px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);\
+align-items:center;gap:8px;padding:6px 10px;border-radius:10px;\
+background:rgba(10,12,24,0.88);color:#fff;font-size:13px;z-index:6\">\
+<strong>望遠鏡</strong>\
+<button type=\"button\" data-wb-telescope-recenter=\"1\" style=\"{btn}\">戻す</button>\
+<button type=\"button\" data-wb-telescope-close=\"1\" style=\"{btn}\">閉じる</button></div>\
 <div data-wb-panel=\"1\" style=\"display:none;position:absolute;left:50%;top:50%;\
 transform:translate(-50%,-50%);width:min(600px,calc(100% - 20px));\
 max-height:calc(100% - 20px);overflow-y:auto;box-sizing:border-box;\
 background:rgba(10,12,18,0.93);color:#fff;border-radius:12px;z-index:6;\
 border:1px solid rgba(255,255,255,0.22)\">\
-<div style=\"display:flex;align-items:center;gap:8px;padding:10px 12px;\
-position:sticky;top:0;background:rgba(10,12,18,0.97)\">\
+<div data-wb-panel-head=\"1\" style=\"display:flex;align-items:center;gap:8px;padding:10px 12px;\
+position:sticky;top:0;background:rgba(10,12,18,0.97);z-index:3\">\
 <strong data-wb-panel-title=\"1\"></strong><span style=\"flex:1\"></span>\
 <button type=\"button\" data-wb-panel-close=\"1\" style=\"{btn}\">閉じる</button></div>\
 <div data-wb-panel-body=\"1\" style=\"padding:10px 12px\"></div></div>\
@@ -655,6 +704,26 @@ mod tests {
         assert!(html.contains("data-wb-party-invite=\"1\""));
         assert!(html.contains("data-wb-panel=\"1\""));
         assert!(html.contains("data-wb-panel-body=\"1\""));
+        assert!(html.contains("data-wb-panel-head=\"1\""));
+        // バッチCI の HUD 追加分（発見トースト/スキルゲージ/取引バナー/
+        // プレイヤーカード/パーティカード/望遠鏡）。
+        assert!(html.contains("data-wb-discovery-toast=\"1\""));
+        assert!(html.contains("data-wb-skill-gauge=\"1\""));
+        assert!(html.contains("data-wb-trade-banner=\"1\""));
+        assert!(html.contains("data-wb-trade-open=\"1\""));
+        assert!(html.contains("data-wb-trade-decline=\"1\""));
+        assert!(html.contains("data-wb-player-card=\"1\""));
+        assert!(html.contains("data-wb-player-trade=\"1\""));
+        assert!(html.contains("data-wb-player-invite=\"1\""));
+        assert!(html.contains("data-wb-player-close=\"1\""));
+        assert!(html.contains("data-wb-party-card=\"1\""));
+        assert!(html.contains("data-wb-party-enter=\"1\""));
+        assert!(html.contains("data-wb-party-leave=\"1\""));
+        assert!(html.contains("data-wb-party-create=\"1\""));
+        assert!(html.contains("data-wb-party-members=\"1\""));
+        assert!(html.contains("data-wb-telescope-vignette=\"1\""));
+        assert!(html.contains("data-wb-telescope-recenter=\"1\""));
+        assert!(html.contains("data-wb-telescope-close=\"1\""));
         // メニューの原本構成（アクション列・設定サブメニュー・季節フッター・
         // イベント・コレクション）と、鉄道/全体マップパネル、ステーション
         // チップ、トースト、別タブ通知。

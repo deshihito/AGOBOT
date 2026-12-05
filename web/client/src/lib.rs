@@ -43,6 +43,8 @@ mod vs_result;
 #[allow(dead_code)] // chat.ts の全 API を忠実移植したため UI 未使用の公開面を含む
 mod wb_chat;
 mod wb_daynight;
+#[allow(dead_code)] // lobby-discovery.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_discovery;
 mod wb_fx;
 mod wb_instances;
 #[allow(dead_code)] // items.ts の全 API を忠実移植したため UI 未使用の公開面を含む
@@ -56,12 +58,19 @@ mod wb_mobs;
 mod wb_move;
 mod wb_nations;
 mod wb_objects;
+#[allow(dead_code)] // WorldBox*Panel.tsx 群の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_panels;
 #[allow(dead_code)] // party.ts の全 API を忠実移植したため UI 未使用の公開面を含む
 mod wb_party;
 mod wb_presence;
 #[allow(dead_code)] // profile.ts の全 API を忠実移植したため UI 未使用の公開面を含む
 mod wb_profile;
+#[allow(dead_code)]
+// roles.ts / achievements.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_roles;
 mod wb_save;
+#[allow(dead_code)] // shops.ts / market.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_shops;
 #[allow(dead_code)] // sound.ts の全 API を忠実移植したため UI 未使用の公開面を含む
 mod wb_sound;
 mod wb_stamina;

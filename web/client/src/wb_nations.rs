@@ -15,6 +15,26 @@ pub struct NationView {
     pub color: String,
     pub capital: (i64, i64),
     pub members: i64,
+    /// 繁栄度（国民数から算出する所属指標）。
+    pub prosperity: i64,
+}
+
+/// 自分の所属（me）。
+#[derive(Debug, Clone, PartialEq)]
+pub struct NationMe {
+    pub nation_id: String,
+    pub role: String,
+}
+
+/// 自分が参加しているサーバー1件分（建国・参加の入口）。
+#[derive(Debug, Clone, PartialEq)]
+pub struct MyGuildView {
+    pub guild_id: String,
+    pub name: String,
+    pub owner: bool,
+    pub has_nation: bool,
+    pub my_role: String,
+    pub entry_fee: i64,
 }
 
 /// GET /api/worldbox/nations の解釈結果。
@@ -23,6 +43,14 @@ pub struct NationsState {
     pub nations: Vec<NationView>,
     /// 自分が所属しているか（me !== null）。
     pub me_present: bool,
+    /// 自分の所属の詳細（nationId / role）。
+    pub me: Option<NationMe>,
+    /// ログイン中か。
+    pub logged_in: bool,
+    /// ログイン中ユーザーの参加サーバー（建国・参加の候補）。
+    pub my_guilds: Vec<MyGuildView>,
+    /// サーバー一覧の取得に再ログインが必要か。
+    pub guilds_scope_required: bool,
     /// presenceId → 国の色（ネームプレートの枠色）。
     pub player_colors: HashMap<String, String>,
 }
@@ -32,8 +60,23 @@ fn text(v: Option<&Value>) -> Option<String> {
 }
 
 pub fn parse_nations(raw: &Value) -> NationsState {
+    let me = raw.get("me").filter(|m| !m.is_null()).map(|m| NationMe {
+        nation_id: text(m.get("nationId"))
+            .or_else(|| text(m.get("guildId")))
+            .unwrap_or_default(),
+        role: text(m.get("role")).unwrap_or_else(|| "citizen".to_string()),
+    });
     let mut state = NationsState {
-        me_present: raw.get("me").map(|m| !m.is_null()).unwrap_or(false),
+        me_present: me.is_some(),
+        me,
+        logged_in: raw
+            .get("loggedIn")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false),
+        guilds_scope_required: raw
+            .get("guildsScopeRequired")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false),
         ..Default::default()
     };
     if let Some(list) = raw.get("nations").and_then(|v| v.as_array()) {
@@ -53,8 +96,27 @@ pub fn parse_nations(raw: &Value) -> NationsState {
                     color,
                     capital: (x, y),
                     members: n.get("members").and_then(|v| v.as_i64()).unwrap_or(0),
+                    prosperity: n.get("prosperity").and_then(|v| v.as_i64()).unwrap_or(0),
                 });
             }
+        }
+    }
+    if let Some(list) = raw.get("myGuilds").and_then(|v| v.as_array()) {
+        for g in list {
+            let Some(guild_id) = text(g.get("guildId")) else {
+                continue;
+            };
+            state.my_guilds.push(MyGuildView {
+                guild_id,
+                name: text(g.get("name")).unwrap_or_default(),
+                owner: g.get("owner").and_then(|v| v.as_bool()).unwrap_or(false),
+                has_nation: g
+                    .get("hasNation")
+                    .and_then(|v| v.as_bool())
+                    .unwrap_or(false),
+                my_role: text(g.get("myRole")).unwrap_or_else(|| "citizen".to_string()),
+                entry_fee: g.get("entryFee").and_then(|v| v.as_i64()).unwrap_or(0),
+            });
         }
     }
     if let Some(map) = raw.get("playerNations").and_then(|v| v.as_object()) {
@@ -92,6 +154,9 @@ mod tests {
         assert!(state.me_present);
         assert_eq!(state.nations.len(), 1);
         assert_eq!(state.nations[0].capital, (100, -50));
+        assert_eq!(state.nations[0].prosperity, 10);
+        assert!(state.logged_in);
+        assert_eq!(state.me.as_ref().unwrap().nation_id, "g1");
         assert_eq!(
             state.player_colors.get("p1").map(|s| s.as_str()),
             Some("#e5484d")

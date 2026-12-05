@@ -5073,6 +5073,79 @@ pub fn is_seat_item(item_id: &str) -> bool {
     SEAT_ITEM_IDS.contains(&item_id)
 }
 
+/// 収納コンテナの容量（containers.ts の CONTAINER_DEFS）。0 は非コンテナ。
+pub fn container_capacity(item_id: &str) -> i64 {
+    match item_id {
+        "crate" => 8,
+        "barrel" => 10,
+        "chest_box" => 15,
+        "storage_chest" => 20,
+        _ => 0,
+    }
+}
+
+/// 収納コンテナか（containers.ts の isContainerItem）。
+pub fn is_container_item(item_id: &str) -> bool {
+    container_capacity(item_id) > 0
+}
+
+/// 自動収穫機か（machines.ts の isMachineItem）。
+pub fn is_machine_item(item_id: &str) -> bool {
+    item_id == "auto_harvester"
+}
+
+/// 屋台か（stalls.ts の isStallItem）。
+pub fn is_stall_item(item_id: &str) -> bool {
+    item_id == "market_stall"
+}
+
+/// 看板か（tiles.ts の SIGN_ITEM_IDS）。
+pub fn is_sign_item(item_id: &str) -> bool {
+    item_id == "sign_board"
+}
+
+/// 展示棚か。
+pub fn is_shelf_item(item_id: &str) -> bool {
+    item_id == "item_shelf"
+}
+
+/// 井戸か。
+pub fn is_well_item(item_id: &str) -> bool {
+    item_id == "well"
+}
+
+/// 花を植えられる鉢か。
+pub fn is_flower_pot_item(item_id: &str) -> bool {
+    matches!(item_id, "planter" | "flower_pot")
+}
+
+/// 看板テキストの最大長（tiles.ts の SIGN_TEXT_MAX）。
+pub const SIGN_TEXT_MAX: usize = 40;
+
+/// 看板テキストの整形（制御文字→空白・trim・40文字切り）。
+pub fn sanitize_sign_text(raw: &str) -> String {
+    let cleaned: String = raw
+        .chars()
+        .map(|c| if c.is_control() { ' ' } else { c })
+        .collect();
+    cleaned.trim().chars().take(SIGN_TEXT_MAX).collect()
+}
+
+/// 設置物 → 近くでできる作業種別（tiles.ts の PLACED_STATION_KINDS）。
+/// 作業台=合成、鍛冶台=合成+強化、金床=強化、かまど=精錬、
+/// 焚き火・調理鍋=調理、織り機=織り。
+pub fn placed_station_kinds(item_id: &str) -> &'static [&'static str] {
+    match item_id {
+        "workbench" => &["craft"],
+        "smithing_table" => &["craft", "enhance"],
+        "anvil" => &["enhance"],
+        "furnace" => &["smelt"],
+        "campfire" | "cooking_pot" => &["cook"],
+        "loom" => &["weave"],
+        _ => &[],
+    }
+}
+
 /// 設置物が移動の当たり判定を持つか（tiles.ts の placedBlockSolid）。
 pub fn placed_block_solid(item_id: &str) -> bool {
     if is_floor_item(item_id) {

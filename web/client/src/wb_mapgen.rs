@@ -207,6 +207,67 @@ pub fn moisture_at(seed: i64, x: i64, y: i64) -> f64 {
     )
 }
 
+// ---------------------------------------------------------------- マスの個体値
+// mapgen.ts の tileIvsAt（仕様書 §3.1 / §4.2）。座標と固定シードからの
+// 決定的な純関数で、保存はしない。
+
+/// マスの個体値（豊穣度・純度・標高、各 0〜100）。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TileIvs {
+    pub fertility: i64,
+    pub purity: i64,
+    pub altitude: i64,
+}
+
+const IV_ELEV_CELLS: f64 = 7.0;
+const IV_SPAN: f64 = 1024.0;
+
+fn iv_clamp01(v: f64) -> f64 {
+    v.clamp(0.0, 1.0)
+}
+
+/// fbm は中央（0.5）に寄るため、裾を広げて 0〜100 の全体を使えるようにする。
+fn iv_stretch(v: f64) -> f64 {
+    iv_clamp01(0.5 + (v - 0.5) * 1.7)
+}
+
+/// JS の Math.round（0.5 は切り上げ）。
+fn js_round(v: f64) -> i64 {
+    (v + 0.5).floor() as i64
+}
+
+/// そのタイルの個体値。
+pub fn tile_ivs_at(x: i64, y: i64) -> TileIvs {
+    let (tx, ty) = (x as f64, y as f64);
+    let altitude = fbm(
+        (tx * IV_ELEV_CELLS) / IV_SPAN,
+        (ty * IV_ELEV_CELLS) / IV_SPAN,
+        MAP_SEED,
+        4,
+    );
+    let jitter = lattice_hash(x, y, js_seed_xor(MAP_SEED, 0x27d4eb2d));
+    let soil = fbm(
+        (tx * 15.0) / IV_SPAN + 71.25,
+        (ty * 15.0) / IV_SPAN + 13.5,
+        js_seed_xor(MAP_SEED, 0x3f4a5b6),
+        3,
+    );
+    let fertility = js_round(100.0 * iv_clamp01(0.9 * iv_stretch(soil) + 0.1 * jitter));
+    let pure_noise = fbm(
+        (tx * 25.0) / IV_SPAN + 11.75,
+        (ty * 25.0) / IV_SPAN + 53.5,
+        js_seed_xor(MAP_SEED, 0x51ab3c7),
+        3,
+    );
+    let purity =
+        js_round(100.0 * iv_clamp01(0.6 * iv_stretch(pure_noise) + 0.4 * iv_stretch(altitude)));
+    TileIvs {
+        fertility,
+        purity,
+        altitude: js_round(100.0 * iv_clamp01(altitude)),
+    }
+}
+
 /// その座標が雪原帯か。
 pub fn is_snow_zone(seed: i64, x: i64, y: i64) -> bool {
     (y as f64) < snow_boundary_at(seed, x as f64)
@@ -435,6 +496,30 @@ mod tests {
         ];
         for &(x, y, want) in cases {
             assert_eq!(world_tile_at(x, y), want, "tileAt({x},{y})");
+        }
+    }
+
+    #[test]
+    fn tile_ivs_matches_oracle() {
+        // (x, y, fertility, purity, altitude)。サーバー側 g2 の
+        // オラクルテストと同一値（原本 TS の Node 実行値）。
+        let cases: &[(i64, i64, i64, i64, i64)] = &[
+            (0, 0, 41, 32, 35),
+            (10, 20, 54, 42, 38),
+            (100, 100, 25, 36, 45),
+            (-50, 999, 22, 70, 58),
+            (1234, -567, 43, 37, 27),
+            (9999, 9999, 55, 30, 47),
+            (-1000, -2000, 55, 56, 46),
+            (31, 479, 40, 44, 55),
+        ];
+        for &(x, y, f, p, a) in cases {
+            let ivs = tile_ivs_at(x, y);
+            assert_eq!(
+                (ivs.fertility, ivs.purity, ivs.altitude),
+                (f, p, a),
+                "tileIvsAt({x},{y})"
+            );
         }
     }
 

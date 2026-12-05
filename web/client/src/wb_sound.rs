@@ -1607,6 +1607,51 @@ fn wire_visibility() {
     cb.forget();
 }
 
+// ---------------------------------------------------------------------------
+// ジュークボックス専用オーディオ（原本 WorldBoxJukeboxPanel の AudioContext）。
+// パネルを開いている間だけ生きる独立コンテキストで、閉じたら close する。
+// ---------------------------------------------------------------------------
+
+pub struct JukeAudio {
+    ctx: AudioContext,
+}
+
+impl JukeAudio {
+    pub fn new() -> Option<JukeAudio> {
+        AudioContext::new().ok().map(|ctx| JukeAudio { ctx })
+    }
+
+    /// 1 音鳴らす（oscillator + gain エンベロープ、0.28 秒）。
+    pub fn play_note(&self, freq: f64, wave: &str) {
+        let t = self.ctx.current_time();
+        let Ok(osc) = self.ctx.create_oscillator() else {
+            return;
+        };
+        osc.set_type(match wave {
+            "square" => web_sys::OscillatorType::Square,
+            "triangle" => web_sys::OscillatorType::Triangle,
+            "sawtooth" => web_sys::OscillatorType::Sawtooth,
+            _ => web_sys::OscillatorType::Sine,
+        });
+        osc.frequency().set_value(freq as f32);
+        let Ok(gain) = self.ctx.create_gain() else {
+            return;
+        };
+        let param = gain.gain();
+        let _ = param.set_value_at_time(0.0001, t);
+        let _ = param.exponential_ramp_to_value_at_time(0.16, t + 0.02);
+        let _ = param.exponential_ramp_to_value_at_time(0.0001, t + 0.28);
+        let _ = osc.connect_with_audio_node(&gain);
+        let _ = gain.connect_with_audio_node(&self.ctx.destination());
+        let _ = osc.start_with_when(t);
+        let _ = osc.stop_with_when(t + 0.3);
+    }
+
+    pub fn close(self) {
+        let _ = self.ctx.close();
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
