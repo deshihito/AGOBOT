@@ -82,4 +82,6 @@ pub fn main() {
             Some("dreaming") => dreaming::mount(&el),
             Some("lll") => lll::mount(&el),
             _ => {}
+        }
+    }
 }
