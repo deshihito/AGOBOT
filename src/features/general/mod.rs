@@ -4,6 +4,7 @@
 #[allow(unreachable_code)]
 pub mod ai;
 pub mod ai_client;
+pub mod ai_math;
 pub mod ai_ui;
 pub mod bg_cutout;
 pub mod circulation;

@@ -18,8 +18,9 @@
 //! 既知の差分:
 //! - tts.quest の API キーは Python 版ではソース内に直書きされているが、
 //!   Rust 版は環境変数 TTS_QUEST_API_KEY から読む（無ければキー無しで呼ぶ）。
-//! - say / settings は Python 版ではモーダルだが、Rust 版はサブコマンドの
-//!   引数で受ける。
+//! - say / settings は Python 版どおりモーダルで受ける（TTSSayModal /
+//!   TTSSettingsModal）。スラッシュコマンドからは直接モーダルを開き、
+//!   /vc パネルからはこのモジュール内の他フローと同じくボタン経由で開く。
 //! - 話者名の解決（名前の一部→ID）は tts.quest の話者一覧 API を引く。
 //!   一覧が取れない場合は ID 直接指定のみ使える。
 
@@ -29,7 +30,11 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use poise::serenity_prelude as serenity;
-use serenity::{GuildId, Message};
+use serenity::{
+    CreateActionRow, CreateButton, CreateEmbed, CreateInputText, CreateInteractionResponse,
+    CreateInteractionResponseMessage, CreateModal, GuildId, InputTextStyle, Message,
+    ModalInteraction,
+};
 use songbird::events::TrackEvent;
 use songbird::input::Input;
 
@@ -44,6 +49,12 @@ use crate::shared::http::{HttpRequest, HttpTransport, ReqwestTransport};
 
 const TTS_API_BASE: &str = "https://api.tts.quest/v3/voicevox";
 
+/// 読み上げ文章の上限（元: TTS_MAX_CHARS。TTSSayModal の max_length）。
+const TTS_MAX_CHARS: u16 = 300;
+
+/// 一時メッセージの自動削除までの秒数（元: TRANSIENT_LOG_DELETE_AFTER_SECONDS）。
+const TRANSIENT_DELETE_SECONDS: u64 = 15;
+
 /// 読み上げの配線状態（元: TTSCog の settings / read_channels / queues / workers）。
 pub struct TtsState {
     pub settings: Mutex<HashMap<u64, TtsSettings>>,
@@ -54,6 +65,8 @@ pub struct TtsState {
     pub queues: Mutex<HashMap<u64, VecDeque<(String, TtsSettings)>>>,
     /// ワーカーが動いているギルド。
     pub worker_running: Mutex<HashSet<u64>>,
+    /// 話者一覧のキャッシュ（元: TTSCog._speakers）。
+    pub speakers: Mutex<Option<Vec<String>>>,
 }
 
 impl TtsState {
@@ -91,6 +104,7 @@ impl TtsState {
             read_channels: Mutex::new(HashMap::new()),
             queues: Mutex::new(HashMap::new()),
             worker_running: Mutex::new(HashSet::new()),
+            speakers: Mutex::new(None),
         }
     }
 
@@ -190,6 +204,202 @@ pub fn settings_line(cfg: &TtsSettings) -> String {
             "話者ID: **{}** / ピッチ {:+} / 話速 {}倍",
             cfg.speaker_id, cfg.pitch, cfg.speed
         ),
+    }
+}
+
+/// Python の `{:g}` / `{:+g}` 書式（有効数字6桁、末尾ゼロ除去）。
+fn fmt_g(value: f64) -> String {
+    if value == 0.0 {
+        return "0".to_string();
+    }
+    // {:.5e} で有効数字6桁の指数表記にしてから %g の規則で整形する。
+    let sci = format!("{value:.5e}");
+    let (mantissa, exp) = sci.split_once('e').expect("scientific notation");
+    let exp: i32 = exp.parse().expect("exponent");
+    let digits: String = mantissa
+        .chars()
+        .filter(|c| *c != '.' && *c != '-')
+        .collect();
+    let digits = digits.trim_end_matches('0');
+    let digits = if digits.is_empty() { "0" } else { digits };
+    let sign = if value < 0.0 { "-" } else { "" };
+    if !(-4..6).contains(&exp) {
+        let mut m = String::new();
+        for (i, c) in digits.chars().enumerate() {
+            if i == 1 {
+                m.push('.');
+            }
+            m.push(c);
+        }
+        return format!(
+            "{sign}{m}e{}{:02}",
+            if exp < 0 { "-" } else { "+" },
+            exp.abs()
+        );
+    }
+    if exp >= 0 {
+        let int_len = (exp + 1) as usize;
+        if digits.len() <= int_len {
+            let mut out = digits.to_string();
+            while out.len() < int_len {
+                out.push('0');
+            }
+            return format!("{sign}{out}");
+        }
+        return format!("{sign}{}.{}", &digits[..int_len], &digits[int_len..]);
+    }
+    let zeros = (-exp - 1) as usize;
+    format!("{sign}0.{}{digits}", "0".repeat(zeros))
+}
+
+/// `{:g}` の符号付き版（`{:+g}`）。
+fn fmt_g_signed(value: f64) -> String {
+    if value > 0.0 {
+        format!("+{}", fmt_g(value))
+    } else {
+        fmt_g(value)
+    }
+}
+
+/// 話者一覧を取得する（元: _load_speakers）。取得できたらキャッシュする。
+pub async fn load_speakers(state: &TtsState) -> Vec<String> {
+    if let Some(cached) = state.speakers.lock().unwrap().clone() {
+        return cached;
+    }
+    let transport = ReqwestTransport;
+    let url = format!("{TTS_API_BASE}/speakers_array");
+    let fetched = async {
+        let resp = transport
+            .request(HttpRequest::get(&url).timeout(Duration::from_secs(30)))
+            .await
+            .ok()?;
+        let data = resp.json()?;
+        let list = data.get("speakers")?.as_array()?;
+        Some(
+            list.iter()
+                .map(|item| item.as_str().unwrap_or("").to_string())
+                .collect::<Vec<String>>(),
+        )
+    }
+    .await;
+    match fetched {
+        Some(speakers) => {
+            *state.speakers.lock().unwrap() = Some(speakers.clone());
+            speakers
+        }
+        None => Vec::new(),
+    }
+}
+
+/// 話者の表示名（元: _speaker_name）。範囲外・空名は「話者ID n」。
+pub fn speaker_name(speakers: &[String], speaker: i64) -> String {
+    if speaker >= 0 {
+        if let Some(name) = speakers.get(speaker as usize) {
+            if !name.is_empty() {
+                return name.clone();
+            }
+        }
+    }
+    format!("話者ID {speaker}")
+}
+
+/// 現在の声の表示（元: _voice_display）。
+pub fn voice_display(cfg: &TtsSettings, speakers: &[String]) -> String {
+    match cfg.engine {
+        TtsEngine::Sarashina => format!("Sarashina（{}）", cfg.sarashina_voice),
+        TtsEngine::Voicevox => speaker_name(speakers, cfg.speaker_id),
+    }
+}
+
+/// 話者の解決（元: _resolve_speaker）。数字なら ID、そうでなければ
+/// 話者名の部分一致（大文字小文字を区別しない）で探す。
+pub fn resolve_speaker(value: &str, speakers: &[String]) -> Result<i64, String> {
+    let value = value.trim();
+    if !value.is_empty() && value.chars().all(|c| c.is_ascii_digit()) {
+        if let Ok(id) = value.parse::<i64>() {
+            return Ok(id);
+        }
+    }
+    if speakers.is_empty() {
+        return Err("話者一覧を取得できませんでした。話者IDを数字で入力してください。".to_string());
+    }
+    let needle = value.to_lowercase();
+    let matches: Vec<(usize, &String)> = speakers
+        .iter()
+        .enumerate()
+        .filter(|(_, name)| !name.is_empty() && name.to_lowercase().contains(&needle))
+        .collect();
+    if matches.is_empty() {
+        return Err(format!("「{value}」に当てはまる話者がいません。"));
+    }
+    if matches.len() == 1 {
+        return Ok(matches[0].0 as i64);
+    }
+    let listing = matches
+        .iter()
+        .take(25)
+        .map(|(i, name)| format!("`{i}` {name}"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let more = if matches.len() > 25 {
+        format!("\n…ほか {} 件", matches.len() - 25)
+    } else {
+        String::new()
+    };
+    Err(format!(
+        "「{value}」は {} 件あります。IDで指定してください。\n{listing}{more}",
+        matches.len()
+    ))
+}
+
+impl TtsState {
+    /// 設定を検証・保存し、完了メッセージを返す（元: _apply_config）。
+    /// speakers は話者 ID の可用性検証用（取得できていなければ空でよい）。
+    #[allow(clippy::too_many_arguments)]
+    pub fn apply_config_message(
+        &self,
+        user_id: u64,
+        speaker: Option<i64>,
+        pitch: f64,
+        speed: f64,
+        engine: TtsEngine,
+        sarashina_voice: Option<&str>,
+        speakers: &[String],
+    ) -> Result<String, String> {
+        let availability: Vec<bool> = speakers.iter().map(|name| !name.is_empty()).collect();
+        let availability = if availability.is_empty() {
+            None
+        } else {
+            Some(availability.as_slice())
+        };
+        let mut cfg = self.get_settings(user_id);
+        cfg.engine = engine;
+        if let Some(voice) = sarashina_voice {
+            cfg.sarashina_voice = crate::logic::vc::tts::resolve_sarashina_voice(voice)?;
+        }
+        if let Some(speaker) = speaker {
+            validate_speaker(speaker, availability)?;
+            cfg.speaker_id = speaker;
+        }
+        cfg.pitch = validate_pitch(pitch)?;
+        cfg.speed = validate_speed(speed)?;
+        self.settings.lock().unwrap().insert(user_id, cfg.clone());
+        self.save();
+        Ok(match cfg.engine {
+            TtsEngine::Sarashina => format!(
+                "🗣️ 読み上げ設定\nエンジン: **Sarashina**\n声: **{}**\nピッチ: **{}** 半音 / 話速: **{}** 倍",
+                cfg.sarashina_voice,
+                fmt_g_signed(cfg.pitch),
+                fmt_g(cfg.speed)
+            ),
+            TtsEngine::Voicevox => format!(
+                "🗣️ 読み上げ設定\n話者: **{}**（ID {}）\nピッチ: **{}** 半音 / 話速: **{}** 倍",
+                speaker_name(speakers, cfg.speaker_id),
+                cfg.speaker_id,
+                fmt_g_signed(cfg.pitch),
+                fmt_g(cfg.speed)
+            ),
+        })
     }
 }
 
@@ -592,21 +802,41 @@ async fn ensure_tts_connection(ctx: Context<'_>) -> Result<GuildId, String> {
     let guild_id = ctx
         .guild_id()
         .ok_or_else(|| "サーバーの中で実行してください。".to_string())?;
+    ensure_connection_for(
+        ctx.serenity_context(),
+        ctx.data(),
+        guild_id,
+        ctx.author().id,
+        &ctx.author().name,
+        ctx.channel_id().get(),
+    )
+    .await
+}
+
+/// 接続確保の serenity レベル版（モーダル送信後の処理からも使う）。
+async fn ensure_connection_for(
+    http: &serenity::Context,
+    data: &crate::features::Data,
+    guild_id: GuildId,
+    user_id: serenity::UserId,
+    user_name: &str,
+    text_channel_id: u64,
+) -> Result<GuildId, String> {
     // 既に接続済みならそのチャンネル、無ければ実行者のチャンネルへ。
-    let channel = match super::bot_voice_channel(ctx.serenity_context(), guild_id).await {
+    let channel = match super::bot_voice_channel(http, guild_id).await {
         Some(channel) => channel,
-        None => super::user_voice_channel(ctx.serenity_context(), guild_id, ctx.author().id)
+        None => super::user_voice_channel(http, guild_id, user_id)
             .ok_or_else(|| "先にボイスチャンネルに参加してください。".to_string())?,
     };
     super::acquire_connection(
-        ctx.serenity_context(),
-        ctx.data(),
+        http,
+        data,
         guild_id.get(),
         channel.get(),
         "tts",
-        ctx.author().id.get(),
-        &ctx.author().name,
-        ctx.channel_id().get(),
+        user_id.get(),
+        user_name,
+        text_channel_id,
     )
     .await?;
     Ok(guild_id)
@@ -665,93 +895,387 @@ pub async fn stop_impl(ctx: Context<'_>) -> Result<(), Error> {
     Ok(())
 }
 
-/// /voice tts say（元: _say_impl）。
-pub async fn say_impl(ctx: Context<'_>, text: String) -> Result<(), Error> {
-    let text = text.trim().to_string();
-    if text.is_empty() {
-        ctx.send(
+/// スラッシュコマンドの応答として直接モーダルを開き、送信を待つ
+/// （元: hub.voice_tts の send_modal。flash.rs と同じ型）。
+async fn open_modal_direct(
+    ctx: Context<'_>,
+    modal: CreateModal,
+    custom_id: String,
+) -> Option<ModalInteraction> {
+    let poise::Context::Application(app_ctx) = ctx else {
+        return None;
+    };
+    let http = app_ctx.serenity_context;
+    let shard = http.shard.clone();
+    let author = app_ctx.interaction.user.id;
+    app_ctx
+        .interaction
+        .create_response(http, CreateInteractionResponse::Modal(modal))
+        .await
+        .ok()?;
+    serenity::collector::ModalInteractionCollector::new(&shard)
+        .author_id(author)
+        .timeout(Duration::from_secs(300))
+        .filter(move |i| i.data.custom_id == custom_id)
+        .await
+}
+
+/// パネル経由でモーダルを開く（ボタン→モーダルの2段。globalvc 等と同じ型）。
+async fn open_modal_via_button(
+    ctx: Context<'_>,
+    button_id: &str,
+    button_label: &str,
+    modal: CreateModal,
+    custom_id: &str,
+) -> Option<ModalInteraction> {
+    use poise::futures_util::StreamExt;
+    let reply = ctx
+        .send(
             poise::CreateReply::default()
-                .content("読み上げる文章を入力してください。")
+                .content("フォームを開きます。")
+                .components(vec![CreateActionRow::Buttons(vec![CreateButton::new(
+                    button_id.to_string(),
+                )
+                .label(button_label.to_string())])])
                 .ephemeral(true),
         )
-        .await?;
-        return Ok(());
-    }
-    let guild_id = match ensure_tts_connection(ctx).await {
-        Ok(id) => id,
-        Err(message) => {
-            ctx.send(
-                poise::CreateReply::default()
-                    .content(message)
+        .await
+        .ok()?;
+    let message = reply.into_message().await.ok()?;
+    let shard = ctx.serenity_context().shard.clone();
+    let mut stream = Box::pin(
+        message
+            .await_component_interactions(&shard)
+            .author_id(ctx.author().id)
+            .timeout(Duration::from_secs(300))
+            .stream(),
+    );
+    let interaction = stream.next().await?;
+    crate::features::game::lobby::prompt_modal(
+        ctx.serenity_context(),
+        &shard,
+        &interaction,
+        modal,
+        custom_id,
+        ctx.author().id.get(),
+        Duration::from_secs(300),
+    )
+    .await
+}
+
+/// 1回だけ読み上げのモーダル（元: TTSSayModal）。
+fn say_modal() -> CreateModal {
+    CreateModal::new("tts:say", "1回だけ読み上げ").components(vec![CreateActionRow::InputText(
+        CreateInputText::new(InputTextStyle::Paragraph, "読み上げる文章", "text")
+            .required(true)
+            .max_length(TTS_MAX_CHARS),
+    )])
+}
+
+/// 読み上げ設定のモーダル（元: TTSSettingsModal。初期値は現在の設定）。
+fn settings_modal(cfg: &TtsSettings) -> CreateModal {
+    CreateModal::new("tts:settings", "読み上げ設定").components(vec![
+        CreateActionRow::InputText(
+            CreateInputText::new(
+                InputTextStyle::Short,
+                "エンジン（voicevox / sarashina）",
+                "engine",
+            )
+            .required(true)
+            .max_length(10)
+            .value(cfg.engine.as_str()),
+        ),
+        CreateActionRow::InputText(
+            CreateInputText::new(
+                InputTextStyle::Short,
+                "話者（VOICEVOX用。IDか名前の一部。例: 3 / ずんだ）",
+                "speaker",
+            )
+            .required(true)
+            .max_length(40)
+            .value(cfg.speaker_id.to_string()),
+        ),
+        CreateActionRow::InputText(
+            CreateInputText::new(
+                InputTextStyle::Short,
+                "Sarashinaの声（名前。例: aiku / haruka）",
+                "sarashina_voice",
+            )
+            .required(true)
+            .max_length(40)
+            .value(cfg.sarashina_voice.clone()),
+        ),
+        CreateActionRow::InputText(
+            CreateInputText::new(
+                InputTextStyle::Short,
+                "ピッチ（半音 -12〜12、0が標準）",
+                "pitch",
+            )
+            .required(true)
+            .max_length(6)
+            .value(fmt_g(cfg.pitch)),
+        ),
+        CreateActionRow::InputText(
+            CreateInputText::new(
+                InputTextStyle::Short,
+                "話速（0.5〜2.0、1.0が標準）",
+                "speed",
+            )
+            .required(true)
+            .max_length(5)
+            .value(fmt_g(cfg.speed)),
+        ),
+    ])
+}
+
+/// モーダル送信への ephemeral 応答（Defer 済みなら followup、未応答なら応答）。
+async fn modal_ephemeral(
+    http: &serenity::Context,
+    submit: &ModalInteraction,
+    deferred: bool,
+    content: &str,
+) {
+    if deferred {
+        let _ = submit
+            .create_followup(
+                http,
+                serenity::CreateInteractionResponseFollowup::new()
+                    .content(content)
                     .ephemeral(true),
             )
-            .await?;
-            return Ok(());
+            .await;
+    } else {
+        let _ = submit
+            .create_response(
+                http,
+                CreateInteractionResponse::Message(
+                    CreateInteractionResponseMessage::new()
+                        .content(content)
+                        .ephemeral(true),
+                ),
+            )
+            .await;
+    }
+}
+
+/// say モーダルの送信処理（元: TTSSayModal.on_submit → _say_impl）。
+async fn run_say_submit(
+    http: &serenity::Context,
+    data: &crate::features::Data,
+    submit: &ModalInteraction,
+) {
+    use crate::logic::support::emojis::FAILED;
+    let text = crate::features::game::party::modal_field(submit, "text");
+    let text = text.trim().to_string();
+    if text.is_empty() {
+        modal_ephemeral(
+            http,
+            submit,
+            false,
+            &format!("{FAILED} 読み上げる文章を入力してください。"),
+        )
+        .await;
+        return;
+    }
+    let _ = submit
+        .create_response(
+            http,
+            CreateInteractionResponse::Defer(CreateInteractionResponseMessage::new()),
+        )
+        .await;
+    let Some(guild_id) = submit.guild_id else {
+        modal_ephemeral(http, submit, true, "サーバーの中で実行してください。").await;
+        return;
+    };
+    let guild_id = match ensure_connection_for(
+        http,
+        data,
+        guild_id,
+        submit.user.id,
+        &submit.user.name,
+        submit.channel_id.get(),
+    )
+    .await
+    {
+        Ok(id) => id,
+        Err(message) => {
+            modal_ephemeral(http, submit, true, &message).await;
+            return;
         }
     };
-    if enqueue(
-        ctx.serenity_context(),
-        ctx.data(),
-        guild_id.get(),
-        text,
-        ctx.author().id.get(),
-    ) {
-        ctx.send(
-            poise::CreateReply::default()
-                .content("読み上げキューに追加しました。")
-                .ephemeral(true),
+    if !enqueue(http, data, guild_id.get(), text, submit.user.id.get()) {
+        modal_ephemeral(
+            http,
+            submit,
+            true,
+            "読み上げ待ちがいっぱいです。少し待ってからもう一度どうぞ。",
         )
-        .await?;
-    } else {
-        ctx.send(
-            poise::CreateReply::default()
-                .content("読み上げキューがいっぱいです。少し待ってからお試しください。")
-                .ephemeral(true),
+        .await;
+        return;
+    }
+    let cfg = data.vc.tts.get_settings(submit.user.id.get());
+    let speakers = load_speakers(&data.vc.tts).await;
+    let message = submit
+        .create_followup(
+            http,
+            serenity::CreateInteractionResponseFollowup::new().embed(
+                CreateEmbed::new().description(format!(
+                    "🗣️ 読み上げます（{}）",
+                    voice_display(&cfg, &speakers)
+                )),
+            ),
         )
-        .await?;
+        .await;
+    // 一時メッセージは15秒後に消す（元: delete_after=TRANSIENT）。
+    if let Ok(sent) = message {
+        let http = http.http.clone();
+        let channel_id = sent.channel_id;
+        let message_id = sent.id;
+        tokio::spawn(async move {
+            tokio::time::sleep(Duration::from_secs(TRANSIENT_DELETE_SECONDS)).await;
+            let _ = channel_id.delete_message(&http, message_id).await;
+        });
+    }
+}
+
+/// settings モーダルの送信処理（元: TTSSettingsModal.on_submit）。
+async fn run_settings_submit(
+    http: &serenity::Context,
+    data: &crate::features::Data,
+    submit: &ModalInteraction,
+) {
+    use crate::logic::support::emojis::FAILED;
+    let field = |id: &str| crate::features::game::party::modal_field(submit, id);
+    let _ = submit
+        .create_response(
+            http,
+            CreateInteractionResponse::Defer(
+                CreateInteractionResponseMessage::new().ephemeral(true),
+            ),
+        )
+        .await;
+    let fail = |message: String| format!("{FAILED} {message}");
+    let engine_raw = field("engine").trim().to_lowercase();
+    let engine = match engine_raw.as_str() {
+        "voicevox" => TtsEngine::Voicevox,
+        "sarashina" => TtsEngine::Sarashina,
+        _ => {
+            modal_ephemeral(
+                http,
+                submit,
+                true,
+                &fail("エンジンは voicevox か sarashina で入力してください。".to_string()),
+            )
+            .await;
+            return;
+        }
+    };
+    let (Ok(pitch), Ok(speed)) = (
+        field("pitch").trim().parse::<f64>(),
+        field("speed").trim().parse::<f64>(),
+    ) else {
+        modal_ephemeral(
+            http,
+            submit,
+            true,
+            &fail("ピッチと話速は数値で入力してください。".to_string()),
+        )
+        .await;
+        return;
+    };
+    let state = &data.vc.tts;
+    let result = match engine {
+        // Sarashina 時は話者欄ではなく声の名前で指定する（話者IDは保持する）。
+        TtsEngine::Sarashina => state.apply_config_message(
+            submit.user.id.get(),
+            None,
+            pitch,
+            speed,
+            engine,
+            Some(field("sarashina_voice").as_str()),
+            &[],
+        ),
+        TtsEngine::Voicevox => {
+            let speakers = load_speakers(state).await;
+            match resolve_speaker(&field("speaker"), &speakers) {
+                Ok(speaker) => state.apply_config_message(
+                    submit.user.id.get(),
+                    Some(speaker),
+                    pitch,
+                    speed,
+                    engine,
+                    None,
+                    &speakers,
+                ),
+                Err(message) => Err(message),
+            }
+        }
+    };
+    match result {
+        Ok(message) => {
+            let _ = submit
+                .create_followup(
+                    http,
+                    serenity::CreateInteractionResponseFollowup::new()
+                        .embed(CreateEmbed::new().description(message))
+                        .ephemeral(true),
+                )
+                .await;
+        }
+        Err(message) => {
+            modal_ephemeral(http, submit, true, &fail(message)).await;
+        }
+    }
+}
+
+/// /voice tts say（元: hub.voice_tts の say → TTSSayModal を直接開く）。
+pub async fn say_impl(ctx: Context<'_>) -> Result<(), Error> {
+    if let Some(submit) = open_modal_direct(ctx, say_modal(), "tts:say".to_string()).await {
+        run_say_submit(ctx.serenity_context(), ctx.data(), &submit).await;
     }
     Ok(())
 }
 
-/// /voice tts settings（元: TTSSettingsModal の送信処理）。
-#[allow(clippy::too_many_arguments)]
-pub async fn settings_impl(
-    ctx: Context<'_>,
-    speaker: Option<i64>,
-    pitch: Option<f64>,
-    speed: Option<f64>,
-    engine: Option<String>,
-    voice: Option<String>,
-) -> Result<(), Error> {
-    let result = ctx.data().vc.tts.apply_settings(
-        ctx.author().id.get(),
-        speaker,
-        pitch,
-        speed,
-        engine.as_deref(),
-        voice,
-        None,
-    );
-    match result {
-        Ok(cfg) => {
-            ctx.send(
-                poise::CreateReply::default()
-                    .content(format!(
-                        "読み上げ設定を保存しました。\n{}",
-                        settings_line(&cfg)
-                    ))
-                    .ephemeral(true),
-            )
-            .await?;
-        }
-        Err(message) => {
-            ctx.send(
-                poise::CreateReply::default()
-                    .content(message)
-                    .ephemeral(true),
-            )
-            .await?;
-        }
+/// /vc パネルからの say（ボタン経由で TTSSayModal を開く）。
+pub async fn say_panel_flow(ctx: Context<'_>) -> Result<(), Error> {
+    if let Some(submit) = open_modal_via_button(
+        ctx,
+        "tts:say_open",
+        "🗣️ 1回だけ読み上げ",
+        say_modal(),
+        "tts:say",
+    )
+    .await
+    {
+        run_say_submit(ctx.serenity_context(), ctx.data(), &submit).await;
+    }
+    Ok(())
+}
+
+/// /voice tts settings（元: hub.voice_tts の settings → TTSSettingsModal）。
+pub async fn settings_impl(ctx: Context<'_>) -> Result<(), Error> {
+    let cfg = ctx.data().vc.tts.get_settings(ctx.author().id.get());
+    if let Some(submit) =
+        open_modal_direct(ctx, settings_modal(&cfg), "tts:settings".to_string()).await
+    {
+        run_settings_submit(ctx.serenity_context(), ctx.data(), &submit).await;
+    }
+    Ok(())
+}
+
+/// /vc パネルからの settings（ボタン経由で TTSSettingsModal を開く）。
+pub async fn settings_panel_flow(ctx: Context<'_>) -> Result<(), Error> {
+    let cfg = ctx.data().vc.tts.get_settings(ctx.author().id.get());
+    if let Some(submit) = open_modal_via_button(
+        ctx,
+        "tts:settings_open",
+        "🗣️ 読み上げ設定",
+        settings_modal(&cfg),
+        "tts:settings",
+    )
+    .await
+    {
+        run_settings_submit(ctx.serenity_context(), ctx.data(), &submit).await;
     }
     Ok(())
 }
@@ -812,6 +1336,60 @@ mod tests {
         assert!(settings_line(&cfg).contains("話者ID"));
         cfg.engine = TtsEngine::Sarashina;
         assert!(settings_line(&cfg).contains("Sarashina"));
+    }
+
+    #[test]
+    fn fmt_g_matches_python() {
+        // Python の f"{v:g}" / f"{v:+g}" と同じ表記になること。
+        assert_eq!(fmt_g(0.0), "0");
+        assert_eq!(fmt_g(1.0), "1");
+        assert_eq!(fmt_g(0.5), "0.5");
+        assert_eq!(fmt_g(2.0), "2");
+        assert_eq!(fmt_g(-3.5), "-3.5");
+        assert_eq!(fmt_g(12.0), "12");
+        assert_eq!(fmt_g(0.25), "0.25");
+        assert_eq!(fmt_g(1.23456789), "1.23457");
+        assert_eq!(fmt_g(0.00001234), "1.234e-05");
+        assert_eq!(fmt_g(1234567.0), "1.23457e+06");
+        assert_eq!(fmt_g(100000.0), "100000");
+        assert_eq!(fmt_g_signed(3.0), "+3");
+        assert_eq!(fmt_g_signed(-3.0), "-3");
+        assert_eq!(fmt_g_signed(0.0), "0");
+    }
+
+    #[test]
+    fn resolve_speaker_by_id_and_name() {
+        let speakers: Vec<String> = vec![
+            "".to_string(),
+            "四国めたん".to_string(),
+            "ずんだもん".to_string(),
+            "春日部つむぎ".to_string(),
+        ];
+        // 数字は ID として解決する。
+        assert_eq!(resolve_speaker("3", &speakers), Ok(3));
+        assert_eq!(resolve_speaker(" 2 ", &speakers), Ok(2));
+        // 名前の一部（大小無視）で解決する。
+        assert_eq!(resolve_speaker("ずんだ", &speakers), Ok(2));
+        // 当てはまらない場合と一覧が無い場合の文言。
+        assert_eq!(
+            resolve_speaker("不在", &speakers),
+            Err("「不在」に当てはまる話者がいません。".to_string())
+        );
+        assert_eq!(
+            resolve_speaker("ずんだ", &[]),
+            Err("話者一覧を取得できませんでした。話者IDを数字で入力してください。".to_string())
+        );
+        // 複数件は候補一覧つきエラー。
+        let err = resolve_speaker("ん", &speakers).unwrap_err();
+        assert!(
+            err.starts_with("「ん」は 2 件あります。IDで指定してください。\n"),
+            "{err}"
+        );
+        assert!(err.contains("`2` ずんだもん"), "{err}");
+        // 表示名: 空名・範囲外は「話者ID n」。
+        assert_eq!(speaker_name(&speakers, 2), "ずんだもん");
+        assert_eq!(speaker_name(&speakers, 0), "話者ID 0");
+        assert_eq!(speaker_name(&speakers, 99), "話者ID 99");
     }
 
     #[test]

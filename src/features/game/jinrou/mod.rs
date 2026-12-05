@@ -13,7 +13,8 @@
 //! - グローバル対局（他サーバーとのマッチング・Webhook 中継）は未対応。
 //!   ハブで「全体」を選ぶと未対応の案内を返す。
 //! - AI 補完（ai_fill.py の LLM 席）と放置時の代打ち（autoplay.py）は
-//!   LLM 実行基盤が未移植のため未配線。募集パネルの AI 補完トグルも無い。
+//!   ai_fill.rs / autoplay.rs で配線済み（生成は DeepAI Code 経由、
+//!   代打ちは d1 エンドポイント経由）。
 //! - レートは原本では Supabase の jinrou_ratings テーブル。ここでは
 //!   data/jinrou_ratings.json に同じ項目（rating/wins/losses/games_played）
 //!   で保持するローカル台帳で代替する。
@@ -23,6 +24,8 @@
 //!   挙動はこちらに近い）。
 //! - 対局スナップショットによる再起動復旧（jinrou_snapshot.py）は未配線。
 
+pub mod ai_fill;
+pub mod autoplay;
 pub mod flow;
 
 pub use flow::{jinrou, start_from_hub, HubStart};
@@ -80,6 +83,8 @@ pub struct JinrouSession {
     pub end_request: Mutex<Option<u64>>,
     /// 振り返り表の記録。
     pub review: Mutex<ReviewLog>,
+    /// AI 補完の状態（トグル・AI 席・私的情報・公開ログ）。
+    pub ai: Mutex<ai_fill::AiFillState>,
     pub guild_id: u64,
     pub channel_id: u64,
 }
@@ -95,6 +100,7 @@ impl JinrouSession {
             chairman_skip: AtomicBool::new(false),
             end_request: Mutex::new(None),
             review: Mutex::new(ReviewLog::default()),
+            ai: Mutex::new(ai_fill::AiFillState::default()),
             guild_id,
             channel_id,
         }
@@ -304,6 +310,23 @@ pub fn record_team_result(data: &Data, guild_id: u64, game: &JinrouGame, winner_
     let winners = team_winners(game, winner_is_wolf);
     party::record_wins(data, guild_id, GAME_ID, &winners);
     process_elo(data, game, winner_is_wolf);
+}
+
+/// AI 補完戦の陣営勝利の記録（元: results.py の _record_wins が AI 席を
+/// 除外し、entry.py の _process_elo_ratings が AI 補完戦をレート対象外
+/// にする）。勝利記録は人間の勝者だけ、Elo は更新しない。
+pub fn record_team_result_ai(
+    data: &Data,
+    guild_id: u64,
+    game: &JinrouGame,
+    winner_is_wolf: bool,
+    ai: &ai_fill::AiFillState,
+) {
+    let winners: Vec<u64> = team_winners(game, winner_is_wolf)
+        .into_iter()
+        .filter(|pid| !ai.is_ai(*pid))
+        .collect();
+    party::record_wins(data, guild_id, GAME_ID, &winners);
 }
 
 /// Elo レーティングの更新（元: _process_elo_ratings）。
@@ -721,7 +744,31 @@ pub async fn handle_message(ctx: &serenity::Context, msg: &Message, data: &Data)
         Act::None
     });
     match act {
-        Act::None => {}
+        Act::None => {
+            // AI 補完戦では、人間の公開発言を AI の文脈（公開ログ）へ
+            // 取り込む（元: lifecycle.py の on_message。削除対象の発言は
+            // ここへ来ない）。
+            let capture = session.with_game(|game| game.in_discussion && game.is_alive(author_id));
+            if capture {
+                let mut ai = session.ai.lock().unwrap();
+                if ai.has_seats() {
+                    let name = msg
+                        .member
+                        .as_ref()
+                        .and_then(|member| member.nick.clone())
+                        .filter(|nick| !nick.is_empty())
+                        .unwrap_or_else(|| msg.author.name.clone());
+                    ai.public_log.push(ai_fill::AiLogEntry {
+                        name,
+                        text: msg.content.chars().take(200).collect(),
+                    });
+                    if ai.public_log.len() > 200 {
+                        let overflow = ai.public_log.len() - 200;
+                        ai.public_log.drain(..overflow);
+                    }
+                }
+            }
+        }
         Act::Delete => {
             let _ = msg.delete(ctx).await;
         }

@@ -9,10 +9,12 @@
 //! キューには一時ストリーム URL ではなくページ URL を保持し、再生時に
 //! Songbird の YoutubeDl 入力が再解決する（Python 版 check_queue と同じ）。
 //!
-//! TODO（未配線・既知の差分）:
-//! - speed / eq / spatial / files（音声ファイル ID）は未配線で、案内文を
-//!   返す。Python 版は ffmpeg フィルタや DB 連携で実現しており、
-//!   Songbird には相当の実行部が無い。
+//! 既知の差分:
+//! - speed / eq は ffmpeg フィルタ経路（RawAdapter への PCM 供給）で
+//!   実装した。立体音響（spatial）の DSP 本体（spatial.py の
+//!   PythonSpatialAudioSource）は未移植で、状態・パネル・引数検証と
+//!   eq='spatial' の保持のみ実装し、再生音声への立体音響処理は
+//!   かからない。spatial 選択時の速度変更は atempo のみ適用される。
 //! - Spotify プレイリストの展開は未配線（API 連携待ち）。YouTube /
 //!   SoundCloud のプレイリストは yt-dlp の flat 抽出で展開する。
 //! - 再生履歴はメモリ上のみ（Python 版はファイルへ永続化する。
@@ -153,6 +155,32 @@ pub struct MusicGuild {
     pub autoplay_consecutive: u32,
     /// このギルドでリクエストしたユーザー（履歴候補の母集団）。
     pub requesters: HashSet<u64>,
+    /// 再生速度（元: state['speed']。0 は未設定＝既定 1.0）。
+    pub speed: f64,
+    /// EQ モード（元: state['eq']。空は未設定＝ "flat"）。
+    pub eq: String,
+    /// カスタム EQ フィルタ（元: state['custom_eq_filter']）。
+    pub custom_eq_filter: Option<String>,
+    /// 現在の曲の再生開始時刻（速度変更時の位置計算用）。
+    pub started_at: Option<std::time::Instant>,
+    /// 現在の曲の再生位置オフセット秒（元: state['elapsed_offset']）。
+    pub elapsed_offset: f64,
+    /// 立体音響: 音像の距離（元: state['spatial_distance']、既定 2.0）。
+    pub spatial_distance: Option<f64>,
+    /// 立体音響: 部屋のリバーブ量（元: state['spatial_room_size']、既定 0.3）。
+    pub spatial_room_size: Option<f64>,
+    /// 立体音響: 部屋の広さ m（元: state['spatial_room_m']、既定 6.0）。
+    pub spatial_room_m: Option<f64>,
+    /// 立体音響: スピーカー特性（元: state['spatial_speaker']、既定 "studio"）。
+    pub spatial_speaker: String,
+    /// 立体音響: 回転モード（元: state['spatial_rot_mode']、既定 "standard"）。
+    pub spatial_rot_mode: String,
+    /// リバーブのフィードバック（元: state['fdn_feedback']）。
+    pub fdn_feedback: Option<f64>,
+    /// リバーブのウェット量（元: state['fdn_wet']）。
+    pub fdn_wet: Option<f64>,
+    /// リバーブ解像度（元: state['fdn_resolution']）。
+    pub fdn_resolution: Option<i64>,
 }
 
 impl MusicGuild {
@@ -163,6 +191,90 @@ impl MusicGuild {
             1.0
         }
     }
+
+    /// 再生速度（未設定は 1.0）。
+    pub fn speed_or_default(&self) -> f64 {
+        if self.speed > 0.0 {
+            self.speed
+        } else {
+            1.0
+        }
+    }
+
+    /// EQ モード（未設定は "flat"）。
+    pub fn eq_mode(&self) -> &str {
+        if self.eq.is_empty() {
+            "flat"
+        } else {
+            &self.eq
+        }
+    }
+
+    pub fn spatial_distance_or_default(&self) -> f64 {
+        self.spatial_distance.unwrap_or(2.0)
+    }
+
+    pub fn spatial_room_size_or_default(&self) -> f64 {
+        self.spatial_room_size.unwrap_or(0.3)
+    }
+
+    pub fn spatial_room_m_or_default(&self) -> f64 {
+        self.spatial_room_m.unwrap_or(6.0)
+    }
+
+    pub fn spatial_speaker_or_default(&self) -> &str {
+        if self.spatial_speaker.is_empty() {
+            "studio"
+        } else {
+            &self.spatial_speaker
+        }
+    }
+
+    pub fn spatial_rot_mode_or_default(&self) -> &str {
+        if self.spatial_rot_mode.is_empty() {
+            "standard"
+        } else {
+            &self.spatial_rot_mode
+        }
+    }
+
+    /// 5帯域立体回転が有効か（元: state['is_rotating']。回転モードと連動）。
+    pub fn is_rotating(&self) -> bool {
+        self.spatial_rot_mode_or_default() != "off"
+    }
+}
+
+/// Python の str(float) 表記（1.0 → "1.0"、0.3 → "0.3"）。
+fn py_float(value: f64) -> String {
+    if value == value.trunc() && value.abs() < 1e15 {
+        format!("{value:.1}")
+    } else {
+        format!("{value}")
+    }
+}
+
+/// 再生時の ffmpeg フィルタ列（元: playback.check_queue の audio_filters）。
+/// 立体音響（spatial）のときは速度フィルタのみ（DSP 本体は未移植）。
+fn build_filter_chain(guild: &MusicGuild) -> Vec<String> {
+    let speed = guild.speed_or_default().clamp(0.5, 64.0);
+    let mut filters = crate::logic::vc::music::build_atempo_filters(speed);
+    let eq = guild.eq_mode();
+    if eq != "spatial" {
+        let volume = f64::from(guild.volume_or_default()).clamp(0.0, 2.0);
+        filters.push(format!("volume={volume:.3}"));
+        if eq == "custom" {
+            if let Some(custom) = &guild.custom_eq_filter {
+                if crate::logic::vc::music::is_safe_custom_audio_filter(custom) {
+                    filters.push(custom.clone());
+                }
+            }
+        } else if crate::logic::vc::music::is_ffmpeg_realtime_preset(eq) {
+            if let Some(Some(filter)) = crate::logic::vc::music::eq_setting(eq) {
+                filters.push(filter.to_string());
+            }
+        }
+    }
+    filters
 }
 
 /// VC 接続が全解放されたときの後片付け（mod.rs の release_connection から）。
@@ -400,6 +512,127 @@ fn decide_next(guild: &mut MusicGuild, finished: Option<MusicTrack>) -> Option<M
     }
 }
 
+/// ffmpeg の出力を Songbird へ流すための MediaSource（子プロセスの
+/// stdout を読み、終了時にプロセスを止める）。
+struct FfmpegPipeSource {
+    child: std::process::Child,
+    stdout: std::process::ChildStdout,
+}
+
+impl std::io::Read for FfmpegPipeSource {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        self.stdout.read(buf)
+    }
+}
+
+impl std::io::Seek for FfmpegPipeSource {
+    fn seek(&mut self, _pos: std::io::SeekFrom) -> std::io::Result<u64> {
+        Err(std::io::Error::from(std::io::ErrorKind::Unsupported))
+    }
+}
+
+impl symphonia::core::io::MediaSource for FfmpegPipeSource {
+    fn is_seekable(&self) -> bool {
+        false
+    }
+
+    fn byte_len(&self) -> Option<u64> {
+        None
+    }
+}
+
+impl Drop for FfmpegPipeSource {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+    }
+}
+
+/// 通常経路の再生入力（直接メディアは HTTP、それ以外は YoutubeDl）。
+fn fallback_input(state: &Arc<super::VcState>, track: &MusicTrack) -> Input {
+    if is_direct_media_url(&track.input) {
+        HttpRequest::new(state.songbird_client.clone(), track.input.clone()).into()
+    } else {
+        YoutubeDl::new(state.songbird_client.clone(), track.input.clone()).into()
+    }
+}
+
+/// ffmpeg 経路が要るか（速度・EQ フィルタ・位置引き継ぎのいずれか）。
+/// 音量だけの違いは通常経路の set_volume で賄う。
+fn needs_ffmpeg(guild: &MusicGuild, offset: f64) -> bool {
+    if offset > 0.5 || guild.speed_or_default() != 1.0 {
+        return true;
+    }
+    let eq = guild.eq_mode();
+    if eq == "custom" {
+        return guild
+            .custom_eq_filter
+            .as_deref()
+            .map(crate::logic::vc::music::is_safe_custom_audio_filter)
+            .unwrap_or(false);
+    }
+    crate::logic::vc::music::is_ffmpeg_realtime_preset(eq)
+}
+
+/// yt-dlp で直接ストリーム URL を引く（ffmpeg 経路用）。
+async fn yt_stream_url(page_url: &str) -> Option<String> {
+    let mut cmd = tokio::process::Command::new("yt-dlp");
+    cmd.args([
+        "-g",
+        "--no-warnings",
+        "--no-playlist",
+        "-f",
+        "bestaudio/best",
+    ]);
+    cmd.arg(page_url);
+    cmd.kill_on_drop(true);
+    let output = tokio::time::timeout(Duration::from_secs(45), cmd.output())
+        .await
+        .ok()?
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    String::from_utf8_lossy(&output.stdout)
+        .lines()
+        .next()
+        .map(|line| line.trim().to_string())
+        .filter(|line| !line.is_empty())
+}
+
+/// ffmpeg フィルタ経路の入力を作る（失敗したら None＝通常経路へ）。
+async fn ffmpeg_input(track: &MusicTrack, filters: &[String], offset: f64) -> Option<Input> {
+    let url = if is_direct_media_url(&track.input) {
+        track.input.clone()
+    } else {
+        yt_stream_url(&track.input).await?
+    };
+    let mut cmd = std::process::Command::new("ffmpeg");
+    cmd.args([
+        "-reconnect",
+        "1",
+        "-reconnect_streamed",
+        "1",
+        "-reconnect_delay_max",
+        "5",
+    ]);
+    if offset > 0.0 {
+        cmd.args(["-ss", &format!("{offset:.3}")]);
+    }
+    cmd.args(["-i", &url, "-vn", "-ar", "48000", "-ac", "2"]);
+    if !filters.is_empty() {
+        cmd.args(["-af", &filters.join(",")]);
+    }
+    cmd.args(["-f", "f32le", "pipe:1"]);
+    cmd.stdout(std::process::Stdio::piped());
+    cmd.stderr(std::process::Stdio::null());
+    cmd.stdin(std::process::Stdio::null());
+    let mut child = cmd.spawn().ok()?;
+    let stdout = child.stdout.take()?;
+    let source = FfmpegPipeSource { child, stdout };
+    let input: Input = songbird::input::RawAdapter::new(source, 48_000, 2).into();
+    Some(input)
+}
+
 /// 1曲の再生を開始する（世代採番・ハンドル保持・「再生中」投稿まで）。
 async fn start_track(
     ctx: &serenity::Context,
@@ -407,16 +640,34 @@ async fn start_track(
     guild_id: u64,
     track: MusicTrack,
 ) {
+    start_track_with(ctx, state, guild_id, track, 0.0, false).await;
+}
+
+/// 再生位置オフセットつきの開始（設定変更時の再開用）。
+async fn start_track_with(
+    ctx: &serenity::Context,
+    state: &Arc<super::VcState>,
+    guild_id: u64,
+    track: MusicTrack,
+    offset: f64,
+    paused: bool,
+) {
     let guild_state = state.music_guild(guild_id);
-    let (seq, volume, text_channel_id) = {
+    let (seq, volume, text_channel_id, filters, use_ffmpeg) = {
         let mut guild = guild_state.lock().unwrap();
         guild.current_seq += 1;
         guild.current = Some(track.clone());
         guild.paused = false;
+        guild.started_at = Some(std::time::Instant::now());
+        guild.elapsed_offset = offset;
+        let filters = build_filter_chain(&guild);
+        let use_ffmpeg = needs_ffmpeg(&guild, offset);
         (
             guild.current_seq,
             guild.volume_or_default(),
             guild.text_channel_id,
+            filters,
+            use_ffmpeg,
         )
     };
     let Some(manager) = super::songbird(ctx).await else {
@@ -425,16 +676,29 @@ async fn start_track(
     let Some(call) = manager.get(GuildId::new(guild_id)) else {
         return;
     };
-    let input: Input = if is_direct_media_url(&track.input) {
-        HttpRequest::new(state.songbird_client.clone(), track.input.clone()).into()
+    let mut via_ffmpeg = false;
+    let input: Input = if use_ffmpeg {
+        match ffmpeg_input(&track, &filters, offset).await {
+            Some(input) => {
+                via_ffmpeg = true;
+                input
+            }
+            None => fallback_input(state, &track),
+        }
     } else {
-        YoutubeDl::new(state.songbird_client.clone(), track.input.clone()).into()
+        fallback_input(state, &track)
     };
     let handle = {
         let mut handler = call.lock().await;
         handler.play_input(input)
     };
-    let _ = handle.set_volume(volume);
+    if !via_ffmpeg {
+        let _ = handle.set_volume(volume);
+    }
+    if paused {
+        let _ = handle.pause();
+        guild_state.lock().unwrap().paused = true;
+    }
     let tx = guild_state.lock().unwrap().advance_tx.clone();
     if let Some(tx) = tx {
         let _ = handle.add_event(
@@ -645,14 +909,11 @@ pub async fn music(
         MusicAction::Search => search_impl(ctx, guild_id, query).await,
         MusicAction::Seek => seek_impl(ctx, guild_id, value).await,
         MusicAction::Playlist => open_playlist_panel(ctx, guild_id).await,
-        MusicAction::Speed | MusicAction::Eq | MusicAction::Spatial | MusicAction::Files => {
-            ctx.send(
-                poise::CreateReply::default()
-                    .content("その操作は Rust 版ではまだ利用できません。")
-                    .ephemeral(true),
-            )
-            .await?;
-            Ok(())
+        MusicAction::Speed => speed_impl(ctx, guild_id, value).await,
+        MusicAction::Eq => eq_impl(ctx, guild_id, query).await,
+        MusicAction::Spatial => spatial_impl(ctx, guild_id, query).await,
+        MusicAction::Files => {
+            files_impl(ctx, guild_id, value.map(|v| v as i64).unwrap_or(20)).await
         }
     }
 }
@@ -751,7 +1012,9 @@ async fn play_impl(
             panel_impl(ctx, guild_id).await?;
             return Ok(());
         };
-        if is_direct_media_url(&query) {
+        if let Some(track) = resolve_attachment_id(ctx, guild_id, &query).await {
+            track
+        } else if is_direct_media_url(&query) {
             MusicTrack {
                 title: query.clone(),
                 input: query,
@@ -1030,6 +1293,594 @@ async fn volume_impl(ctx: Context<'_>, guild_id: GuildId, value: Option<f64>) ->
     ctx.say(format!("🔊 音量を {:.0}% にしました。", volume * 100.0))
         .await?;
     Ok(())
+}
+
+// ---------------------------------------------------------------- 速度・EQ・立体音響・ファイル
+
+/// この操作は Bot と同じ VC にいるメンバーだけが行える、の文言
+/// （元: core/support/messages.py の MUSIC_VC_REQUIRED）。
+const MUSIC_VC_REQUIRED_MESSAGE: &str =
+    "この操作は、Bot が接続しているボイスチャンネルに参加しているメンバーだけが行えます。";
+
+/// Python 版の VC チェック（Bot が接続しているときだけ、別 VC の
+/// メンバーを弾く）。弾く場合は理由文を返す。
+async fn music_vc_block_reason(ctx: Context<'_>, guild_id: GuildId) -> Option<String> {
+    let bot_channel = super::bot_voice_channel(ctx.serenity_context(), guild_id).await?;
+    let user_channel = super::user_voice_channel(ctx.serenity_context(), guild_id, ctx.author().id);
+    if user_channel != Some(bot_channel) {
+        Some(MUSIC_VC_REQUIRED_MESSAGE.to_string())
+    } else {
+        None
+    }
+}
+
+/// 設定変更を再生中の曲へ即時反映する（元: panel.apply_immediate_setting）。
+/// 再生位置を畳んで、同じ曲を現在位置から作り直す。
+async fn apply_immediate_setting(ctx: Context<'_>, guild_id: GuildId, elapsed_speed: Option<f64>) {
+    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+    let (track, position, paused) = {
+        let mut guild = guild_state.lock().unwrap();
+        let Some(current) = guild.current.clone() else {
+            return;
+        };
+        if guild.current_handle.is_none() {
+            return;
+        }
+        let speed = elapsed_speed.unwrap_or_else(|| guild.speed_or_default());
+        let played = guild
+            .started_at
+            .map(|started| started.elapsed().as_secs_f64())
+            .unwrap_or(0.0)
+            * speed;
+        guild.elapsed_offset += played;
+        let position = guild.elapsed_offset;
+        let paused = guild.paused;
+        guild.current_seq += 1;
+        if let Some(handle) = guild.current_handle.take() {
+            let _ = handle.stop();
+        }
+        guild.current = None;
+        (current, position, paused)
+    };
+    start_track_with(
+        ctx.serenity_context(),
+        &ctx.data().vc,
+        guild_id.get(),
+        track,
+        position,
+        paused,
+    )
+    .await;
+}
+
+/// 再生速度（元: panel._speed_impl）。範囲 0.5〜64。
+async fn speed_impl(ctx: Context<'_>, guild_id: GuildId, value: Option<f64>) -> Result<(), Error> {
+    let Some(value) = value else {
+        ctx.send(
+            poise::CreateReply::default()
+                .content("速度は `value` に数値で指定してください。")
+                .ephemeral(true),
+        )
+        .await?;
+        return Ok(());
+    };
+    if !(0.5..=64.0).contains(&value) {
+        ctx.send(
+            poise::CreateReply::default()
+                .content("速度は 0.5 から 64 の間で指定してください。")
+                .ephemeral(true),
+        )
+        .await?;
+        return Ok(());
+    }
+    if let Some(reason) = music_vc_block_reason(ctx, guild_id).await {
+        ctx.send(
+            poise::CreateReply::default()
+                .content(reason)
+                .ephemeral(true),
+        )
+        .await?;
+        return Ok(());
+    }
+    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+    let previous_speed = {
+        let mut guild = guild_state.lock().unwrap();
+        let previous = guild.speed_or_default();
+        guild.speed = value;
+        previous
+    };
+    ctx.say(format!(
+        "{} 再生速度を `{}` 倍に設定しました（現在位置から反映）。",
+        crate::logic::support::emojis::THU,
+        py_float(value)
+    ))
+    .await?;
+    apply_immediate_setting(ctx, guild_id, Some(previous_speed)).await;
+    Ok(())
+}
+
+/// EQ（元: panel._eq_impl）。プリセット名ならプリセット、それ以外は
+/// カスタムフィルタとして保持する。曲は再開せず次曲から効く。
+async fn eq_impl(ctx: Context<'_>, guild_id: GuildId, mode: Option<String>) -> Result<(), Error> {
+    let mode = mode
+        .map(|mode| mode.trim().to_string())
+        .filter(|mode| !mode.is_empty())
+        .unwrap_or_else(|| "flat".to_string());
+    if let Some(reason) = music_vc_block_reason(ctx, guild_id).await {
+        ctx.send(
+            poise::CreateReply::default()
+                .content(reason)
+                .ephemeral(true),
+        )
+        .await?;
+        return Ok(());
+    }
+    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+    let message = {
+        let mut guild = guild_state.lock().unwrap();
+        if crate::logic::vc::music::eq_setting(&mode).is_some() {
+            guild.eq = mode.clone();
+            guild.custom_eq_filter = None;
+            format!("🎬 エフェクトをプリセット `{mode}` に変更しました。")
+        } else {
+            guild.eq = "custom".to_string();
+            guild.custom_eq_filter = Some(mode.clone());
+            format!(
+                "{} カスタムEQフィルターを設定しました:\n`{mode}`",
+                crate::logic::support::emojis::GEAR
+            )
+        }
+    };
+    ctx.say(message).await?;
+    Ok(())
+}
+
+/// 立体音響パネルの Embed（元: spatial.spatial_panel_embed）。
+/// エンジン行は HRTF / スピーカー実測データが未移植のため「簡易」。
+fn spatial_embed(guild: &MusicGuild) -> CreateEmbed {
+    let room_m = guild.spatial_room_m_or_default();
+    let room_label = match room_m {
+        3.0 => "小部屋",
+        6.0 => "リビング",
+        12.0 => "大部屋",
+        25.0 => "ホール",
+        _ => "",
+    };
+    let room_text = if room_label.is_empty() {
+        format!("{} ({room_m:.0}m)", py_float(room_m))
+    } else {
+        format!("{room_label} ({room_m:.0}m)")
+    };
+    let speaker_name = match guild.spatial_speaker_or_default() {
+        "studio" => "🎙️ スタジオモニター（Neumann KH120A）".to_string(),
+        "theater" => "🎬 シアター（Tannoy System 1200）".to_string(),
+        "pa" => format!(
+            "{} PAスピーカー（Yamaha DXR8）",
+            crate::logic::support::emojis::VOL
+        ),
+        "small" => "📻 小型スピーカー（Genelec 8020）".to_string(),
+        other => other.to_string(),
+    };
+    CreateEmbed::new()
+        .title("🎧 立体音響の設定")
+        .description(format!(
+            "現在のモード: **{}**\n音像の距離: **{}x**\n部屋のリバーブ: **{}**\n部屋の広さ: **{}**\nスピーカー特性: **{}**\n5帯域立体回転: **{}**\nエンジン: HRTF: **簡易** / リバーブ: **FDN** / スピーカー: **簡易**",
+            guild.eq_mode(),
+            py_float(guild.spatial_distance_or_default()),
+            py_float(guild.spatial_room_size_or_default()),
+            room_text,
+            speaker_name,
+            if guild.is_rotating() { "ON" } else { "OFF" },
+        ))
+        .color(0x3498DB)
+}
+
+/// 立体音響パネルの部品（元: spatial.SpatialControlView）。
+fn spatial_components(guild: &MusicGuild) -> Vec<CreateActionRow> {
+    let rot_label = match guild.spatial_rot_mode_or_default() {
+        "off" => "回転: OFF",
+        "3d" => "🪐 回転: 3D",
+        "live" => "🎤 回転: ライブ",
+        _ => "🌀 回転: 通常",
+    };
+    let mark = |options: Vec<(CreateSelectMenuOption, String)>, current: &str| {
+        options
+            .into_iter()
+            .map(|(option, value)| option.default_selection(value == current))
+            .collect::<Vec<_>>()
+    };
+    let opt = |label: &str, value: &str, description: Option<&str>| {
+        let mut option = CreateSelectMenuOption::new(label, value);
+        if let Some(description) = description {
+            option = option.description(description);
+        }
+        (option, value.to_string())
+    };
+    vec![
+        CreateActionRow::Buttons(vec![
+            CreateButton::new("music:spatial:rot")
+                .label(rot_label)
+                .style(serenity::ButtonStyle::Primary),
+            CreateButton::new("music:spatial:on")
+                .label("🎧 Spatial ON")
+                .style(serenity::ButtonStyle::Primary),
+        ]),
+        CreateActionRow::SelectMenu(
+            CreateSelectMenu::new(
+                "music:spatial:reverb",
+                CreateSelectMenuKind::String {
+                    options: mark(
+                        vec![
+                            opt("リバーブ OFF (0.0)", "0.0", Some("残響なし・ドライな音")),
+                            opt("控えめ (0.15)", "0.15", Some("小さな防音室程度の響き")),
+                            opt("標準 (0.3)", "0.3", Some("一般的なリスニングルーム")),
+                            opt("深い残響 (0.5)", "0.5", Some("ライブハウス・スタジオ感")),
+                            opt(
+                                "大空間ホール (0.75)",
+                                "0.75",
+                                Some("コンサートホール級の豊かな残響"),
+                            ),
+                        ],
+                        &py_float(guild.spatial_room_size_or_default()),
+                    ),
+                },
+            )
+            .placeholder("部屋のリバーブ (残響量) を選択..."),
+        ),
+        CreateActionRow::SelectMenu(
+            CreateSelectMenu::new(
+                "music:spatial:distance",
+                CreateSelectMenuKind::String {
+                    options: mark(
+                        vec![
+                            opt("すぐ近く (0.5x)", "0.5", None),
+                            opt("近い (1.0x)", "1.0", None),
+                            opt("やや近い (1.5x)", "1.5", None),
+                            opt("標準 (2.0x)", "2.0", None),
+                            opt("遠め (3.0x)", "3.0", None),
+                            opt("遠い (5.0x)", "5.0", None),
+                            opt("かなり遠い (8.0x)", "8.0", None),
+                        ],
+                        &py_float(guild.spatial_distance_or_default()),
+                    ),
+                },
+            )
+            .placeholder("音像の距離を選択..."),
+        ),
+        CreateActionRow::SelectMenu(
+            CreateSelectMenu::new(
+                "music:spatial:speaker",
+                CreateSelectMenuKind::String {
+                    options: mark(
+                        vec![
+                            opt("スタジオモニター (Neumann KH120A 実測)", "studio", None),
+                            opt("シアター用 (Tannoy System 1200 実測)", "theater", None),
+                            opt("PAスピーカー (Yamaha DXR8 実測)", "pa", None),
+                            opt("小型スピーカー (Genelec 8020 実測)", "small", None),
+                        ],
+                        guild.spatial_speaker_or_default(),
+                    ),
+                },
+            )
+            .placeholder("スピーカー特性を選択..."),
+        ),
+        CreateActionRow::SelectMenu(
+            CreateSelectMenu::new(
+                "music:spatial:room",
+                CreateSelectMenuKind::String {
+                    options: mark(
+                        vec![
+                            opt("小部屋 (3m)", "3.0", Some("タイトで近い反響")),
+                            opt("リビング (6m)", "6.0", Some("標準的な部屋の響き")),
+                            opt("大部屋 (12m)", "12.0", Some("広がりのある残響")),
+                            opt("ホール (25m)", "25.0", Some("長い残響のコンサートホール")),
+                        ],
+                        &py_float(guild.spatial_room_m_or_default()),
+                    ),
+                },
+            )
+            .placeholder("部屋の広さを選択..."),
+        ),
+    ]
+}
+
+/// 立体音響パネルを開く（元: panel._spatial_panel / SpatialControlView）。
+pub async fn open_spatial_panel(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
+    use poise::futures_util::StreamExt;
+    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+    let (embed, components) = {
+        let guild = guild_state.lock().unwrap();
+        (spatial_embed(&guild), spatial_components(&guild))
+    };
+    let reply = ctx
+        .send(
+            poise::CreateReply::default()
+                .embed(embed)
+                .components(components),
+        )
+        .await?;
+    let mut message = reply.into_message().await?;
+    let shard = ctx.serenity_context().shard.clone();
+    let mut stream = Box::pin(
+        message
+            .await_component_interactions(&shard)
+            .timeout(Duration::from_secs(
+                crate::logic::vc::music::PANEL_TIMEOUT_SECONDS,
+            ))
+            .stream(),
+    );
+    while let Some(interaction) = stream.next().await {
+        // パネルの操作は Bot と同じ VC のメンバーだけ（元: _require_same_vc）。
+        let user_channel =
+            super::user_voice_channel(ctx.serenity_context(), guild_id, interaction.user.id);
+        let bot_channel = super::bot_voice_channel(ctx.serenity_context(), guild_id).await;
+        if bot_channel.is_some() && user_channel != bot_channel {
+            let _ = interaction
+                .create_response(
+                    ctx.serenity_context(),
+                    serenity::CreateInteractionResponse::Message(
+                        serenity::CreateInteractionResponseMessage::new()
+                            .content(MUSIC_VC_REQUIRED_MESSAGE)
+                            .ephemeral(true),
+                    ),
+                )
+                .await;
+            continue;
+        }
+        let _ = interaction
+            .create_response(
+                ctx.serenity_context(),
+                serenity::CreateInteractionResponse::Acknowledge,
+            )
+            .await;
+        let custom_id = interaction.data.custom_id.as_str();
+        let mut apply_now = false;
+        {
+            let mut guild = guild_state.lock().unwrap();
+            match custom_id {
+                "music:spatial:rot" => {
+                    let next = match guild.spatial_rot_mode_or_default() {
+                        "standard" => "3d",
+                        "3d" => "live",
+                        "live" => "off",
+                        _ => "standard",
+                    };
+                    guild.spatial_rot_mode = next.to_string();
+                }
+                "music:spatial:on" => {
+                    guild.eq = "spatial".to_string();
+                    apply_now = true;
+                }
+                "music:spatial:reverb" => {
+                    if let serenity::ComponentInteractionDataKind::StringSelect { values } =
+                        &interaction.data.kind
+                    {
+                        if let Some(value) = values.first().and_then(|v| v.parse::<f64>().ok()) {
+                            guild.spatial_room_size = Some(value);
+                        }
+                    }
+                }
+                "music:spatial:distance" => {
+                    if let serenity::ComponentInteractionDataKind::StringSelect { values } =
+                        &interaction.data.kind
+                    {
+                        if let Some(value) = values.first().and_then(|v| v.parse::<f64>().ok()) {
+                            guild.spatial_distance = Some(value);
+                        }
+                    }
+                }
+                "music:spatial:speaker" => {
+                    if let serenity::ComponentInteractionDataKind::StringSelect { values } =
+                        &interaction.data.kind
+                    {
+                        if let Some(value) = values.first() {
+                            guild.spatial_speaker = value.clone();
+                        }
+                    }
+                }
+                "music:spatial:room" => {
+                    if let serenity::ComponentInteractionDataKind::StringSelect { values } =
+                        &interaction.data.kind
+                    {
+                        if let Some(value) = values.first().and_then(|v| v.parse::<f64>().ok()) {
+                            guild.spatial_room_m = Some(value);
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        if apply_now {
+            apply_immediate_setting(ctx, guild_id, None).await;
+        }
+        let (embed, components) = {
+            let guild = guild_state.lock().unwrap();
+            (spatial_embed(&guild), spatial_components(&guild))
+        };
+        let _ = message
+            .edit(
+                ctx.serenity_context(),
+                serenity::EditMessage::new()
+                    .embed(embed)
+                    .components(components),
+            )
+            .await;
+    }
+    Ok(())
+}
+
+/// 立体音響（元: panel._spatial_impl）。引数が無ければパネルを開き、
+/// 指定があればリバーブの値を検証して設定する。
+async fn spatial_impl(
+    ctx: Context<'_>,
+    guild_id: GuildId,
+    query: Option<String>,
+) -> Result<(), Error> {
+    let mut feedback: Option<f64> = None;
+    let mut wet: Option<f64> = None;
+    let mut resolution: Option<i64> = None;
+    if let Some(query) = query.as_deref() {
+        for token in query.split_whitespace() {
+            let Some((key, value)) = token.split_once([':', '=']) else {
+                continue;
+            };
+            match key {
+                "feedback" => feedback = value.parse().ok(),
+                "wet" => wet = value.parse().ok(),
+                "resolution" => resolution = value.parse().ok(),
+                _ => {}
+            }
+        }
+    }
+    if feedback.is_none() && wet.is_none() && resolution.is_none() {
+        return open_spatial_panel(ctx, guild_id).await;
+    }
+    if let Some(feedback) = feedback {
+        if !(0.0..=0.95).contains(&feedback) {
+            ctx.send(
+                poise::CreateReply::default()
+                    .content(
+                        "フィードバック値（残響の長さ）は 0.0 〜 0.95 の間で指定してください。",
+                    )
+                    .ephemeral(true),
+            )
+            .await?;
+            return Ok(());
+        }
+    }
+    if let Some(wet) = wet {
+        if !(0.0..=1.0).contains(&wet) {
+            ctx.send(
+                poise::CreateReply::default()
+                    .content("ウェット量（残響の音量）は 0.0 〜 1.0 の間で指定してください。")
+                    .ephemeral(true),
+            )
+            .await?;
+            return Ok(());
+        }
+    }
+    if let Some(resolution) = resolution {
+        if resolution != 4 && resolution != 8 {
+            ctx.send(
+                poise::CreateReply::default()
+                    .content("解像度は `4` (通常) または `8` (高解像度・滑らか) のどちらかを指定してください。")
+                    .ephemeral(true),
+            )
+            .await?;
+            return Ok(());
+        }
+    }
+    let guild_state = ctx.data().vc.music_guild(guild_id.get());
+    let mut lines: Vec<String> = Vec::new();
+    {
+        let mut guild = guild_state.lock().unwrap();
+        if let Some(feedback) = feedback {
+            guild.fdn_feedback = Some(feedback);
+            lines.push(format!(
+                "{} リバーブのフィードバック（長さ）を `{}` に設定しました。",
+                crate::logic::support::emojis::CROCK,
+                py_float(feedback)
+            ));
+        }
+        if let Some(wet) = wet {
+            guild.fdn_wet = Some(wet);
+            lines.push(format!(
+                "💧 残響のミックス（ウェット量）を `{}` に設定しました。",
+                py_float(wet)
+            ));
+        }
+        if let Some(resolution) = resolution {
+            guild.fdn_resolution = Some(resolution);
+            let mode_str = if resolution == 8 {
+                "8 (高解像度)"
+            } else {
+                "4 (通常)"
+            };
+            lines.push(format!(
+                "{} リバーブ解像度を `{resolution}` に切り替えました。\n現在のモード: **{mode_str}**",
+                crate::logic::support::emojis::GEAR
+            ));
+        }
+    }
+    ctx.say(lines.join("\n")).await?;
+    Ok(())
+}
+
+/// チャンネル内音声リスト（元: playback._files_impl）。
+async fn files_impl(ctx: Context<'_>, guild_id: GuildId, limit: i64) -> Result<(), Error> {
+    let _ = guild_id;
+    let limit = limit.clamp(1, 100);
+    ctx.defer().await?;
+    let messages = ctx
+        .channel_id()
+        .messages(
+            ctx.serenity_context(),
+            serenity::GetMessages::new().limit(limit as u8),
+        )
+        .await
+        .unwrap_or_default();
+    let mut lines: Vec<String> = Vec::new();
+    for message in &messages {
+        if let Some(attachment) = message.attachments.first() {
+            let b62 = crate::logic::vc::music::encode_full_id(
+                guild_id.get(),
+                ctx.channel_id().get(),
+                message.id.get(),
+            );
+            lines.push(format!("`{b62}` : **{}**", attachment.filename));
+        }
+    }
+    let mut description =
+        "このサーバー内で再生可能な音声ID（`/vc` の音楽操作パネルから再生できます）\n".to_string();
+    description.push_str(&"─".repeat(20));
+    description.push('\n');
+    if lines.is_empty() {
+        description.push_str("音声ファイルは見つかりませんでした。");
+    } else {
+        description.push_str(&lines.join("\n"));
+    }
+    let description: String = description.chars().take(4000).collect();
+    ctx.send(
+        poise::CreateReply::default().embed(
+            CreateEmbed::new()
+                .title("チャンネル内音声リスト")
+                .description(description),
+        ),
+    )
+    .await?;
+    Ok(())
+}
+
+/// /vc パネルからの音声ファイル ID 一覧。
+pub async fn open_files(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error> {
+    files_impl(ctx, guild_id, 20).await
+}
+
+/// 音声ファイル ID から添付を解決する（元: loader.get_attachment_info）。
+async fn resolve_attachment_id(
+    ctx: Context<'_>,
+    guild_id: GuildId,
+    query: &str,
+) -> Option<MusicTrack> {
+    if query.split_whitespace().count() != 1 || !query.chars().all(|c| c.is_ascii_alphanumeric()) {
+        return None;
+    }
+    let (target_guild, channel_id, message_id) = crate::logic::vc::music::decode_full_id(query)?;
+    if target_guild != guild_id.get() {
+        return None;
+    }
+    let message = serenity::ChannelId::new(channel_id)
+        .message(ctx.serenity_context(), serenity::MessageId::new(message_id))
+        .await
+        .ok()?;
+    let attachment = message.attachments.first()?;
+    Some(MusicTrack {
+        input: attachment.url.clone(),
+        title: attachment.filename.clone(),
+        duration: None,
+        requester_id: ctx.author().id.get(),
+        is_yt: false,
+    })
 }
 
 async fn search_impl(
@@ -1542,6 +2393,45 @@ pub async fn open_queue(ctx: Context<'_>, guild_id: GuildId) -> Result<(), Error
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn py_float_matches_python_str() {
+        assert_eq!(py_float(1.0), "1.0");
+        assert_eq!(py_float(0.3), "0.3");
+        assert_eq!(py_float(64.0), "64.0");
+        assert_eq!(py_float(1.5), "1.5");
+        assert_eq!(py_float(0.0), "0.0");
+    }
+
+    #[test]
+    fn filter_chain_follows_python_rules() {
+        // 既定（速度1・flat）は音量のみ。
+        let guild = MusicGuild::default();
+        assert_eq!(build_filter_chain(&guild), vec!["volume=1.000".to_string()]);
+        assert!(!needs_ffmpeg(&guild, 0.0));
+        // 速度を変えると atempo が付き、ffmpeg 経路になる。
+        let mut guild = MusicGuild::default();
+        guild.speed = 2.0;
+        let chain = build_filter_chain(&guild);
+        assert!(chain.iter().any(|f| f.starts_with("atempo")), "{chain:?}");
+        assert!(needs_ffmpeg(&guild, 0.0));
+        // リアルタイムプリセット EQ が付く。
+        let mut guild = MusicGuild::default();
+        guild.eq = "bass".to_string();
+        let chain = build_filter_chain(&guild);
+        assert!(chain.iter().any(|f| f.contains("bass=g=10")), "{chain:?}");
+        // spatial では音量も EQ も付けない（速度のみ）。
+        let mut guild = MusicGuild::default();
+        guild.eq = "spatial".to_string();
+        guild.speed = 1.5;
+        let chain = build_filter_chain(&guild);
+        assert!(chain.iter().all(|f| f.starts_with("atempo")), "{chain:?}");
+        // 危険なカスタムフィルタは通らない。
+        let mut guild = MusicGuild::default();
+        guild.eq = "custom".to_string();
+        guild.custom_eq_filter = Some("volume=1,unknownfilter=2".to_string());
+        assert!(!needs_ffmpeg(&guild, 0.0));
+    }
 
     #[test]
     fn loop_mode_cycles() {

@@ -397,6 +397,11 @@ async fn event_handler(
             agobot::features::support::logs::handle_member_removal(ctx, data, *guild_id, user)
                 .await;
         }
+        // チャンネル削除時のグロチャ連携解除（バッチ BN、元: chat.py）。
+        serenity::FullEvent::ChannelDelete { channel, .. } => {
+            agobot::features::vc::globalvc::handle_channel_delete(ctx, data, channel.id.get())
+                .await;
+        }
         // サーバー参加時の導入メッセージ（バッチ BG）。
         serenity::FullEvent::GuildCreate {
             guild,
