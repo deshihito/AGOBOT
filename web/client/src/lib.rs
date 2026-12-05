@@ -43,13 +43,19 @@ mod vs_result;
 #[allow(dead_code)] // chat.ts の全 API を忠実移植したため UI 未使用の公開面を含む
 mod wb_chat;
 mod wb_daynight;
+mod wb_fx;
+mod wb_instances;
 #[allow(dead_code)] // items.ts の全 API を忠実移植したため UI 未使用の公開面を含む
 mod wb_items;
+mod wb_lobby;
+mod wb_lobby_data;
 mod wb_mapgen;
 #[allow(dead_code)]
 // mobs.ts / mob-behavior.ts / combat.ts の全 API を忠実移植したため UI 未使用の公開面を含む
 mod wb_mobs;
 mod wb_move;
+mod wb_nations;
+mod wb_objects;
 #[allow(dead_code)] // party.ts の全 API を忠実移植したため UI 未使用の公開面を含む
 mod wb_party;
 mod wb_presence;
@@ -60,6 +66,7 @@ mod wb_save;
 mod wb_sound;
 mod wb_stamina;
 mod wb_textures;
+mod wb_tiles;
 mod worldbox;
 
 use wasm_bindgen::prelude::*;
