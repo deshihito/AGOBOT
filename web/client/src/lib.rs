@@ -18,7 +18,22 @@ mod home_intro;
 mod one_prompter;
 mod op_menu;
 mod prompter_core;
+mod balku;
+mod balku_art;
+mod dom;
+#[allow(deprecated)]
+// web-sys の Canvas 系 setter は現行 API でも同名が正（移植コードのため一括許可）
+mod dreaming;
+#[allow(dead_code)] // dreaming-model.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod dreaming_model;
+mod lll;
+mod lll_sound;
+mod net;
+mod online_games;
+mod online_room;
+mod online_shell;
 mod settings_form;
+mod sound;
 mod status_charts;
 mod util;
 mod viewslopper;
@@ -53,4 +68,18 @@ pub fn main() {
     status_charts::init();
     settings_form::init();
     worldbox::init();
+    sound::init();
+    // オンライン対戦の各ゲーム詳細ページ（data-online-game="<slug>"）
+    for el in util::query_all_doc("[data-online-game]") {
+        if let Some(slug) = el.get_attribute("data-online-game") {
+            online_shell::mount(&el, &slug);
+        }
+    }
+    // 専用クライアントを持つゲーム詳細ページ（data-game-client="<slug>"）
+    for el in util::query_all_doc("[data-game-client]") {
+        match el.get_attribute("data-game-client").as_deref() {
+            Some("balku") => balku::mount(&el),
+            Some("dreaming") => dreaming::mount(&el),
+            Some("lll") => lll::mount(&el),
+            _ => {}
 }

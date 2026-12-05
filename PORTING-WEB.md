@@ -76,6 +76,13 @@
 - BgCutClient のブラウザ内処理: 純粋ロジック（bgcut_core: 寸法・上限・α後処理・単色背景検出・間引き計画・エンコードラダー・formatBytes）は原本 bgcut-core.ts と同一規則で全量移植。GIF 読み書きと PNG 書き出しは gif/png クレート＋メディアンカット量子化（gifenc/UPNG と同じ方式の再現。パレットの中身は実装依存）。静止画デコードは createImageBitmap＋Canvas。
   - 差分（方式限界）: 背景除去の推論は ONNX Runtime Web を使うが、原本が npm バンドルで内包していた ort 本体とモデル（/ort/ort.web.min.mjs、/models/silueta.onnx・u2netp.onnx）は原本リポでも配備時にリポ外から置かれる実行時資産のため、移植版は同じパスから動的 import＋fetch で読み込む。資産が無い環境では原本と同じくモデル読み込みエラーで停止する（処理手順・文言は同一）。
 
+### ゲームクライアント WASM 化（バッチCE・2026-12-05）
+
+- balku: ✅ BalkuClient を WASM 実装（`web/client/src/balku.rs`＋素材/企画アート `balku_art.rs`、SE/BGM は `sound.rs`）。ルーム作成/参加・公開ルーム・SSE＋1秒ポーリング・チャット・全アクション（提出/購入/売却/入札/BALKU/強制BALKU/手番終了）・終局精算まで原本どおり。操作はタップ経路を正とする（原本にも存在）。残件: ドラッグ＆ドロップ自体とフライ/パーティクル/シェイク等の移動演出（タップ代替操作を実装済み: 売却はポケットタップで売却モード→手札タップ、強制BALKU はチップタップで武装→相手の束タップ、添付素材の取り外しはタップ）。
+- online: ✅ OnlineShell＋useOnlineRoom を WASM 実装（`online_shell.rs` / `online_room.rs`）。REST 作成/参加、SSE 主経路＋失敗時1秒ポーリング、sessionStorage 復元、公開ルーム4秒ポーリング、招待リンク参加、チャット、CPU 追加、409 時 notice＋再取得、pagehide leave まで原本どおり。全26ゲームの盤面（`online_games/`）をプレイ可能に実装（daifugo / werewolf / wordwolf は作成オプション付き）。残件: 各ゲームの Scene3D（three.js）— 原本も WebGL 失敗時は 2D へ倒れる構造で、本移植は 2D 盤面を正とする（liarsdice は原本に 2D フォールバックが無いため DOM 表現で代替）。useRoomJuice（ヒットストップ等の演出フック）は未移植。
+- lll: ✅ LLL クライアントを WASM 実装（`lll.rs`＋SE/BGM `lll_sound.rs`）。セッション/ログインボーナス、ハブ、出撃（ラダー/深淵/PvP・デッキ選択・カスタムデッキ編集）、バトル主ループ（通常/技/バースト/防御/戦術カード/AUTO）、編成・遺物工房、スカウト（画像鑑定の特徴量算出 processImage 含む）、図鑑・ミッション・実績まで原本どおり。残件: 3D 表示（BattleScene3D / Card3DViewer。トグル UI は残置し常時 2D）、バトル逐次再生（playback・カットイン・VFX・浮動数字・ランジ/シェイク。最終状態を即時表示）、ドラッグ操作とダメージ予測・属性反応プレビュー（タップ選択が正）、編成ドラッグ＆ドロップ（タップ割当が正）、初回ガイド戦の推奨ハイライト、一部アイコンの文字・記号代替。
+- dreaming: ✅ DreamingClient を WASM 実装（`dreaming.rs`＋状態機械/生成モデル `dreaming_model.rs`、dreaming.ts / dreaming-model.ts を忠実移植し JS 32bit 演算は wrapping で再現）。全面キャンバス2D描画、キーボード/ジョイスティック移動、残響の影と視線光錐、アンカー定着、パルス、drift、温度連動、心音・環境音 SFX、localStorage レコード保存まで実装。残件: 高度な視覚効果（頂点ワープ場・流体リボン・液状クロスモーフ・残像フィードバック・モチーフ線画の一部簡略化）。
+
 ## 着手順（Webトラック）
 1. Axum サーバー土台（静的配信＋ヘルスチェック）で Next を置き換える器を作る
 2. lib の純粋ロジックを共有クレートへ（ゲームロジック→ worldbox → online → lll の順）
@@ -92,9 +99,9 @@
   - commands の生成データ: 原本リポの生成物 web/data/action-guides.json の実物をそのまま同梱（web/src/pages/action-guides.json、total=256 / game_count=48）。サイト側の補完・上書き表（GENRE_DESCRIPTIONS 29件 / FUNCTION_OVERRIDES 175件）は原本 lib/command-guides.ts から機械変換して web/src/pages/guides_overrides.rs に生成。合成規則（ジャンル説明の補完、game ルートのタイトル接頭辞除去、上書き優先）も原本 buildCommandGuides どおり
   - folio の CSS・背景 SVG・画像 data URI は原本 page.tsx の定数を機械抽出して実物転記（web/src/pages/folio/ 配下）。tadanoen の泡42個は原本の決定的生成式を Rust で再現
 - クライアント WASM 化（バッチCA）: ✅ 基盤（web/client/ 独立クレート、プログレッシブ・エンハンスメント方式、build-client.sh）＋主要画面を実装：dashboard編集フォーム（原本 SettingsForm どおり、PUT 保存まで）、ビルド帯ポーリング、GamesGrid の検索/絞り込み、status 対話チャート、HomeIntro。lll.css / dreaming.css も配信開始
-  - 残りのクライアント部品: ゲーム本体（worldbox/balku/online/lll/dreaming 等の Client/Scene3D）のみ（ページ固有クライアントはバッチCCで全件実装済み）
+  - 残りのクライアント部品: worldbox の後続分のみ（ページ固有クライアントはバッチCC、balku/online/lll/dreaming はバッチCEで実装済み）
 - クライアント WASM 化（バッチCC）: ✅ ページ固有クライアント全件を実装：AdsClient、AdminAdsClient、CoderClient、BgCutClient、OpMenu、OnePrompterClient、ViewslopperClient、viewslopper/history（詳細は「ページ固有クライアント（バッチCC）」節）。サーバー側の追随は one-prompter への #op-config（OpMenu 用データ）と bgcut への #bgcut-config（トークン・用途・期限）の JSON アイランド追加、ads 審査/申請ページへの受け皿 id 付与のみ。残るはゲーム本体の WASM 化のみ
 - worldbox クライアント（バッチCD）: ✅ コアを WASM 実装（web/client/src/worldbox.rs + wb_* 純粋ロジック群、原本 app/games/worldbox/ 8,968行 + lib/worldbox/ 約25,000行のうち共有ワールド分）。ゲート画面（/api/worldbox/gate、未ログイン時は原本どおりのログイン導線）、セーブ v6 の読込（オンライン優先・ローカル移行保存・他空間セーブは worldReturn から再開）と自動保存、Canvas 2D 描画（決定的地形 tileAt・構造物配置・/img/worldbox テクスチャ+水/砂 data URI・アバター /img/nomal.png・ネームプレート・夜の暗幕+朝焼け夕焼けティント・ミニマップ 128 タイル）、移動（WASD/矢印+固定スティック、軸分離の円衝突、ダッシュ2度押し/スティック倒し、スタミナ、泳ぎ+水中空の陸救済、カメラ damp 先読み）、プレゼンス REST（ハートビート 500ms/2s・409 の tab_superseded/position_jump 対応、ポーリング 1s+時計ずれ補正、遠隔トラックの臨界減衰バネ、欠落2回で削除）。地形ハッシュは JS の f64 演算+ToInt32 まで再現し、原本 TS を Node 実行したオラクル値でテスト固定（tileAt 23点・チャンク合計・雪境界・構造物配置・スタミナ・遠隔トラック・季節/天気）
   - ⚠️ 発見: サーバー側移植 web/src/weblib/worldbox/g1/mapgen.rs の lattice_hash は i64 ラップ演算で、積が 2^53 を超える箇所で原本 JS（f64）と下位ビットがずれる可能性が高い（クライアント側は f64 再現でオラクル一致を確認済み）。サーバー側のオラクル照合と修正は別バッチで要対応
   - worldbox の残り（後続バッチ）: ロビー/ロビー2F/3F/テント/洞窟/遺跡/ダンジョン等の空間描画と遷移、≡メニューの大半の項目（ワープ・テント拡張・旅・鉄道・ギルドショップ・図鑑・経済・全体マップ表示モード等。コアでは季節/天気フッター・マップ表示切替・閉じるのみ）、パネル群（カジノ・経済・ギルドボード・闘技場・取引・スタンプ・金庫パズル・射撃・ジュークボックス・競馬・図鑑・資料室・祠・機械・ピアノ・アーケード等）、モブ・戦闘・スキル、タイル上書き（畑・設置ブロック・光源の穴あき含む）、地形アクセントと雨天候の描画、国・首都マーカー、インベントリ/ホットバー/チャット/パーティ等の HUD、音響（BGM/効果音）、WS 中継（原本でも Next 外プロセスで、Rust サーバーには無いため REST が正）
-  - 残りのクライアント部品: ゲーム本体の残り（worldbox の後続分＝上記、balku/online/lll/dreaming の Client/Scene3D）
+  - 残りのクライアント部品: worldbox の後続分のみ（balku/online/lll/dreaming はバッチCEで実装済み。詳細は「ゲームクライアント（バッチCE）」節）
