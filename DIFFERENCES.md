@@ -84,7 +84,7 @@ AGOBOT（Rust 移植版）と Python 原本（BOT main `0b5528a`）の間で、�
 
 | 機能 | 原本の挙動 | Rust版の現状 | 分類 |
 |---|---|---|---|
-| vc/music | `/music` の speed（再生速度）・eq・spatial（立体音響）・files（音声ファイルID一覧）が ffmpeg フィルタ／HRTF／DB 連携で動作する | speed／eq／files はバッチ BN で実装済み。spatial は状態・パネル・eq='spatial' の保持まで実装済みで、再生音声への立体音響 DSP 本体（spatial.py の WFS/FDN 処理）のみ未移植 | 方式限界（DSP 本体のみ） |
+| vc/music | `/music` の speed（再生速度）・eq・spatial（立体音響）・files（音声ファイルID一覧）が ffmpeg フィルタ／HRTF／DB 連携で動作する | 解消済み（speed／eq／files はバッチ BN で実装済み。spatial の DSP 本体はバッチ BX で logic/vc/spatial.rs へ移植し、再生経路にも接続した: 実測 KEMAR HRTF・実測スピーカー FIR/指向性・空気吸収（ISO 9613-1）・5帯域 Butterworth 分割・帯域別回転＋WFS タップ・FDN リバーブ（初期反射＋フィードバック遅延網）を Python 原本の実測オラクル（フレーム RMS/ピーク統計・帯域応答・FDN インパルス応答）で検証済み。eq='spatial' の曲は ffmpeg の s16le 出力を SpatialPipeSource でフレーム変換して流し、パラメータはフレームごとにギルド状態から読み直す） | 解消済み |
 | vc/music | Spotify プレイリストの URL を渡すと展開して全曲をキューへ投入する | バッチ BR で修正済み（認証不要の embed スクレイピングで曲目を取得し、原本どおり ytsearch1 変換・上限50件・ステータス文言でキューへ投入） | 修正可能 |
 | vc/music | 再生履歴は `data/music_history.json` に永続化され、Bot 再起動後も残る | バッチ BR で修正済み（原本形式で永続化し、5件／10秒のフラッシュ判定で書き出す） | 修正可能 |
 | vc/music | Bot 再起動時、スナップショットから再生状態（キュー等）を、人が残っている VC へ通知なしで自動復旧する | バッチ BR で修正済み（節目保存＋30秒定期保存、起動時に復旧）。保存済みパネルへの再装着もバッチ BV で修正済み（保存済みメッセージを取り直して駆動ループを付け直す。取れない場合は参照を落とし、新規投稿はしない＝原本 restore.py の作法どおり） | 修正可能 |
