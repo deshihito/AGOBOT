@@ -22,29 +22,47 @@ use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::{spawn_local, JsFuture};
 use web_sys::{
-    CanvasRenderingContext2d, HtmlCanvasElement, HtmlElement, HtmlImageElement, KeyboardEvent,
-    PointerEvent, RequestInit,
+    CanvasRenderingContext2d, HtmlCanvasElement, HtmlElement, HtmlImageElement, HtmlInputElement,
+    KeyboardEvent, PointerEvent, RequestInit,
 };
 
 use crate::util::{document, query, window};
-use crate::wb_daynight::{
-    night_amount, phase_at_time, season_days_left, season_name, season_of, weather_at, weather_name,
+use crate::wb_chat::{
+    can_send_chat, chat_get_url, chat_post_body, hud_chat_lines, parse_chat_message, ChatChannel,
+    ChatMessage,
 };
+use crate::wb_daynight::{
+    is_night_phase, night_amount, phase_at_time, season_days_left, season_name, season_of,
+    weather_at, weather_name,
+};
+use crate::wb_items::item_by_id;
+use crate::wb_mapgen::biome_at;
 use crate::wb_mapgen::{
     structures_for_chunk, world_bounds, world_tile_at, T_DIRT, T_GRASS, T_ROCK, T_SAND, T_SNOW,
     T_SNOW_TREE, T_TREE, T_WATER,
+};
+use crate::wb_mobs::{
+    attack_target, create_behavior_state, knockback_target, locomotion_for, locomotion_pose,
+    mob_by_id, mob_distance, mob_hp_now, mob_key_of, mob_sprite, parse_mob_state,
+    step_mob_behavior, visible_mobs, BehaviorInput, MobBehaviorState, MobState, PlacedMob,
 };
 use crate::wb_move::{
     can_stand_at, circle_hits_solid, find_free_near, is_stick_touch, is_water_at, step_move,
     stick_base, stick_vector, DASH_SPEED, PLAYER_RADIUS, STICK_RADIUS, SWIM_DASH_SPEED, SWIM_SPEED,
     WALK_SPEED,
 };
+use crate::wb_party::{parse_party_response, party_get_url, party_post_body, PartyResponse};
 use crate::wb_presence::{
     clock_offset_estimate, create_remote_track, parse_presence_entry, select_visible_players,
     step_remote_track, update_remote_track, PresenceEntry, RemoteTrack,
 };
+use crate::wb_profile::{max_hp_for, parse_profile, PlayerProfile, HUNGER_MAX};
 use crate::wb_save::{
     choose_initial_save, parse_save, serialize_save, Pos, WorldBoxState, SAVE_KEY,
+};
+use crate::wb_sound::{
+    bgm_scene_for, footstep_material_for, play_wb_se, play_wb_step, set_wb_bgm_scene,
+    set_wb_bgm_tension, tension_for, unlock_wb_audio, WbSeName, WbSeOptions,
 };
 use crate::wb_stamina::{
     can_dash, create_stamina, create_tap_tracker, is_stick_dash as stick_dash, register_key_tap,
@@ -120,6 +138,24 @@ fn atmosphere_tint(phase: f64) -> Option<(&'static str, f64)> {
     None
 }
 
+/// モブの見た目ランタイム（原本の mobRenders 相当）。
+/// 配置と HP/死亡は決定的配置＋サーバー状態が正で、ここは動きの表現だけを持つ。
+struct MobRuntime {
+    placed: PlacedMob,
+    /// 現在位置（タイル座標、中心基準）。
+    wx: f64,
+    wy: f64,
+    behavior: MobBehaviorState,
+    phase: f64,
+    face: i32,
+    /// 直近フレームの移動速度（タイル/秒、姿勢判定用）。
+    last_speed: f64,
+    /// 被弾後などの逃走期限（epoch ms）。
+    flee_until: f64,
+    /// 中立の挑発期限（epoch ms）。
+    provoked_until: f64,
+}
+
 /// ゲームの実行時状態（原本の ref 群に相当）。
 struct Game {
     // プレイヤー
@@ -167,6 +203,31 @@ struct Game {
     last_minimap_at: f64,
     last_status_at: f64,
     others_count: usize,
+    // プロフィール / インベントリ（バッチCH）
+    profile: Option<PlayerProfile>,
+    sel_slot: usize,
+    last_slot_tap: Option<(usize, f64)>,
+    held_slot: Option<(String, usize)>,
+    storage_open: bool,
+    // チャット（バッチCH）
+    chat_channel: ChatChannel,
+    chat_msgs: Vec<ChatMessage>,
+    last_chat_poll_at: f64,
+    last_chat_sent_at: f64,
+    // パーティ（バッチCH）
+    party: PartyResponse,
+    last_party_poll_at: f64,
+    // モブ（バッチCH）
+    mob_states: HashMap<String, MobState>,
+    mobs: HashMap<String, MobRuntime>,
+    mob_cache_key: String,
+    last_mob_fetch_at: f64,
+    mob_imgs: HashMap<String, HtmlImageElement>,
+    last_contact_at: f64,
+    // 音響（バッチCH）
+    step_acc: f64,
+    last_bgm_at: f64,
+    last_vitals_at: f64,
     // 描画リソース
     avatar: HtmlImageElement,
     tile_imgs: HashMap<i64, HtmlImageElement>,
@@ -243,6 +304,26 @@ impl Game {
             last_minimap_at: 0.0,
             last_status_at: 0.0,
             others_count: 0,
+            profile: None,
+            sel_slot: 0,
+            last_slot_tap: None,
+            held_slot: None,
+            storage_open: false,
+            chat_channel: ChatChannel::Proximity,
+            chat_msgs: Vec::new(),
+            last_chat_poll_at: -1.0e9,
+            last_chat_sent_at: 0.0,
+            party: PartyResponse::default(),
+            last_party_poll_at: -1.0e9,
+            mob_states: HashMap::new(),
+            mobs: HashMap::new(),
+            mob_cache_key: String::new(),
+            last_mob_fetch_at: -1.0e9,
+            mob_imgs: HashMap::new(),
+            last_contact_at: 0.0,
+            step_acc: 0.0,
+            last_bgm_at: 0.0,
+            last_vitals_at: -1.0e9,
             avatar,
             tile_imgs,
             dark: RefCell::new(None),
@@ -352,6 +433,7 @@ pub fn init() {
     let game = Rc::new(RefCell::new(Game::new(avatar.clone())));
 
     wire_chrome(&root, &game);
+    wire_hud(&root, &game);
     spawn_local(boot(root, gate_el, stage_wrap, canvas, game, avatar));
 }
 
@@ -421,7 +503,7 @@ fn wire_chrome(root: &web_sys::Element, game: &Rc<RefCell<Game>>) {
         let cb = Closure::wrap(Box::new(move |_e: web_sys::Event| {
             let doc = document();
             if doc.fullscreen_element().is_some() {
-                let _ = doc.exit_fullscreen();
+                doc.exit_fullscreen();
             } else if let Some(el) = doc.document_element() {
                 let _ = el.request_fullscreen();
             }
@@ -539,6 +621,12 @@ async fn boot(
     if choice.push_local_to_online {
         save_now(&game, true).await;
     }
+    // プロフィール読込（原本 refreshInv: GET /api/worldbox/profile が正）。
+    if let Some((200, v)) = fetch_json("/api/worldbox/profile").await {
+        if let Some(pv) = v.get("profile") {
+            game.borrow_mut().profile = Some(parse_profile(pv));
+        }
+    }
 
     // ステージ表示へ切り替えてループ開始。
     set_display(&gate_el, "none");
@@ -552,7 +640,7 @@ fn perf_now() -> f64 {
     window()
         .performance()
         .map(|p| p.now())
-        .unwrap_or_else(|| js_sys::Date::now())
+        .unwrap_or_else(js_sys::Date::now)
 }
 
 /// setTimeout ベースの sleep。
@@ -590,6 +678,7 @@ fn wire_input(canvas: &HtmlCanvasElement, game: &Rc<RefCell<Game>>) {
     {
         let game = game.clone();
         let cb = Closure::wrap(Box::new(move |e: KeyboardEvent| {
+            unlock_wb_audio();
             let code = e.code();
             if is_move_key(&code) {
                 e.prevent_default();
@@ -628,6 +717,7 @@ fn wire_input(canvas: &HtmlCanvasElement, game: &Rc<RefCell<Game>>) {
         let game = game.clone();
         let canvas2 = canvas.clone();
         let cb = Closure::wrap(Box::new(move |e: PointerEvent| {
+            unlock_wb_audio();
             let rect = canvas2.get_bounding_client_rect();
             let (px, py) = (e.offset_x() as f64, e.offset_y() as f64);
             let base = stick_base(rect.width(), rect.height());
@@ -638,6 +728,17 @@ fn wire_input(canvas: &HtmlCanvasElement, game: &Rc<RefCell<Game>>) {
                 g.joy_dx = 0.0;
                 g.joy_dy = 0.0;
                 let _ = canvas2.set_pointer_capture(e.pointer_id());
+            } else {
+                // スティック外のタップはタイル行為（モブ攻撃）。
+                // 画面座標 → ワールドタイルへ変換して attack_at に渡す。
+                let (tx, ty) = {
+                    let g = game.borrow();
+                    (
+                        (g.cam_x + (px - rect.width() / 2.0) / TILE).floor() as i64,
+                        (g.cam_y + (py - rect.height() / 2.0) / TILE).floor() as i64,
+                    )
+                };
+                attack_at(&game, tx, ty);
             }
         }) as Box<dyn FnMut(_)>);
         canvas
@@ -882,6 +983,39 @@ fn poll_presence(game: &Rc<RefCell<Game>>) {
     });
 }
 
+/// HUD の DOM 参照（シェル側の data-wb-* 要素群、バッチCH）。
+struct HudEls {
+    vitals: Option<web_sys::Element>,
+    hp_bar: Option<web_sys::Element>,
+    hp_num: Option<web_sys::Element>,
+    hunger_bar: Option<web_sys::Element>,
+    hunger_num: Option<web_sys::Element>,
+    vital_extra: Option<web_sys::Element>,
+    hotbar: Option<web_sys::Element>,
+    slots: Vec<web_sys::Element>,
+    chat: Option<web_sys::Element>,
+    chat_msgs: Option<web_sys::Element>,
+    party_invite: Option<web_sys::Element>,
+    party_invite_text: Option<web_sys::Element>,
+}
+
+fn collect_hud(root: &web_sys::Element) -> HudEls {
+    HudEls {
+        vitals: query(root, "[data-wb-vitals]"),
+        hp_bar: query(root, "[data-wb-hp-bar]"),
+        hp_num: query(root, "[data-wb-hp-num]"),
+        hunger_bar: query(root, "[data-wb-hunger-bar]"),
+        hunger_num: query(root, "[data-wb-hunger-num]"),
+        vital_extra: query(root, "[data-wb-vital-extra]"),
+        hotbar: query(root, "[data-wb-hotbar]"),
+        slots: crate::util::query_all(root, "[data-wb-slot]"),
+        chat: query(root, "[data-wb-chat]"),
+        chat_msgs: query(root, "[data-wb-chat-msgs]"),
+        party_invite: query(root, "[data-wb-party-invite]"),
+        party_invite_text: query(root, "[data-wb-party-invite-text]"),
+    }
+}
+
 /// requestAnimationFrame ループを開始する。
 fn start_loop(root: web_sys::Element, canvas: HtmlCanvasElement, game: Rc<RefCell<Game>>) {
     let cb = Rc::new(RefCell::new(None::<Closure<dyn FnMut(f64)>>));
@@ -889,8 +1023,9 @@ fn start_loop(root: web_sys::Element, canvas: HtmlCanvasElement, game: Rc<RefCel
     let minimap =
         query(&root, "[data-wb-minimap]").and_then(|el| el.dyn_into::<HtmlCanvasElement>().ok());
     let status_el = query(&root, "[data-wb-status]");
+    let hud = collect_hud(&root);
     *cb.borrow_mut() = Some(Closure::wrap(Box::new(move |_t: f64| {
-        step_frame(&canvas, &game, minimap.as_ref(), status_el.as_ref());
+        step_frame(&canvas, &game, minimap.as_ref(), status_el.as_ref(), &hud);
         window()
             .request_animation_frame(cb2.borrow().as_ref().unwrap().as_ref().unchecked_ref())
             .ok();
@@ -906,6 +1041,7 @@ fn step_frame(
     game: &Rc<RefCell<Game>>,
     minimap: Option<&HtmlCanvasElement>,
     status_el: Option<&web_sys::Element>,
+    hud: &HudEls,
 ) {
     let now = perf_now();
     // キャンバスのサイズ追従（DPR は最大 1.5）。
@@ -914,7 +1050,7 @@ fn step_frame(
     if cw < 1.0 || ch < 1.0 {
         return;
     }
-    let dpr = window().device_pixel_ratio().min(1.5).max(1.0);
+    let dpr = window().device_pixel_ratio().clamp(1.0, 1.5);
     let pw = (cw * dpr).round() as u32;
     let ph = (ch * dpr).round() as u32;
     if canvas.width() != pw || canvas.height() != ph {
@@ -933,12 +1069,18 @@ fn step_frame(
     let mut need_poll = false;
     let mut need_save = false;
     let mut need_online_flush = false;
+    let mut need_chat = false;
+    let mut need_party = false;
+    let mut need_mobs_fetch = false;
+    let mut need_vitals = false;
+    let mut contact_hit: Option<(String, i64, i64, i64, i64)> = None;
     {
         let mut g = game.borrow_mut();
         let dt = ((now - g.last_frame_ms) / 1000.0).clamp(0.0, 0.1);
         g.last_frame_ms = now;
         if dt > 0.0 {
             step_player(&mut g, dt);
+            contact_hit = step_mobs(&mut g, dt, cw, ch);
         }
         // カメラ（damp 追従 + 速度の 0.35 倍先読み）。
         let tx = g.x + g.vx * 0.35;
@@ -970,6 +1112,46 @@ fn step_frame(
         if now - g.last_poll_at >= 1000.0 {
             need_poll = true;
         }
+        // チャット取得: 原本の 3 秒間隔（WS 中継が無いため REST が正）。
+        if now - g.last_chat_poll_at >= 3000.0 {
+            need_chat = true;
+            g.last_chat_poll_at = now;
+        }
+        // パーティ取得: 原本の 4 秒間隔。
+        if now - g.last_party_poll_at >= 4000.0 {
+            need_party = true;
+            g.last_party_poll_at = now;
+        }
+        // モブ状態取得: 5 秒間隔でサーバー状態（HP/死亡/凍結）を重ねる。
+        if now - g.last_mob_fetch_at >= 5000.0 {
+            need_mobs_fetch = true;
+            g.last_mob_fetch_at = now;
+        }
+        // バイタル定期精算: 原本の 15 秒間隔（空腹・毒はサーバー時刻で進む）。
+        if now - g.last_vitals_at >= 15000.0 {
+            need_vitals = true;
+            g.last_vitals_at = now;
+        }
+        // BGM 場面と緊張レイヤー: 500ms ごとに見る（原本の tension 監視と同じ）。
+        if now - g.last_bgm_at >= 500.0 {
+            g.last_bgm_at = now;
+            let phase = phase_at_time(js_sys::Date::now() / 1000.0);
+            set_wb_bgm_scene(Some(bgm_scene_for("world", night_amount(phase), false)));
+            let hostile_near = g.mobs.values().any(|m| {
+                mob_by_id(&m.placed.mob_id)
+                    .map(|d| {
+                        d.temperament == crate::wb_mobs::MobTemperament::Hostile
+                            && (m.wx - g.x).hypot(m.wy - g.y) <= 8.0
+                    })
+                    .unwrap_or(false)
+            });
+            let hp_frac = g
+                .profile
+                .as_ref()
+                .map(|p| p.hp / max_hp_for(p) as f64)
+                .unwrap_or(1.0);
+            set_wb_bgm_tension(tension_for(hostile_near, hp_frac));
+        }
         // 自動保存: 1 タイル動いた、または 0.25 タイル + 5 秒経過。
         let moved = (g.x - g.last_saved_x).hypot(g.y - g.last_saved_y);
         if moved >= 1.0 || (moved >= 0.25 && now - g.last_saved_at >= 5000.0) {
@@ -1000,6 +1182,25 @@ fn step_frame(
     }
     if need_poll {
         poll_presence(game);
+    }
+    if need_chat {
+        fetch_chat_into(game);
+    }
+    if need_party {
+        fetch_party_into(game);
+    }
+    if need_mobs_fetch {
+        fetch_mobs_into(game);
+    }
+    if need_vitals {
+        post_vitals_sync(game);
+    }
+    if let Some(hit) = contact_hit {
+        post_mob_damage(game, hit);
+    }
+    {
+        let g = game.borrow();
+        update_hud(hud, &g);
     }
     if need_save {
         let game = game.clone();
@@ -1084,6 +1285,18 @@ fn step_player(g: &mut Game, dt: f64) {
             g.face = if vx > 0.0 { 1 } else { -1 };
         }
         g.phase = crate::wb_daynight::advance_walk_phase(g.phase, vx.hypot(vy), dt);
+        // 足音（原本: 素材別の合成 SE、歩行距離で鳴らす）。
+        g.step_acc += speed * dt;
+        let stride = if swimming { 2.6 } else { 2.0 };
+        if g.step_acc >= stride {
+            g.step_acc = 0.0;
+            let biome = biome_at(
+                crate::wb_mapgen::MAP_SEED,
+                g.x.floor() as i64,
+                g.y.floor() as i64,
+            );
+            play_wb_step(footstep_material_for(Some(biome), Some("world"), swimming));
+        }
     }
     // スタミナ。
     let use_ = if !moving {
@@ -1175,6 +1388,15 @@ fn draw_world(ctx: &CanvasRenderingContext2d, g: &Game, cw: f64, ch: f64, now_ms
                     to_sy(s.y as f64 + 1.0),
                 );
             }
+        }
+    }
+
+    // モブ群（y 順で奥行き感、プレイヤーより先に描く）。
+    {
+        let mut mob_list: Vec<&MobRuntime> = g.mobs.values().collect();
+        mob_list.sort_by(|a, b| a.wy.partial_cmp(&b.wy).unwrap_or(std::cmp::Ordering::Equal));
+        for rt in mob_list {
+            draw_mob(ctx, g, rt, &to_sx, &to_sy);
         }
     }
 
@@ -1658,4 +1880,1033 @@ fn draw_minimap(mm: &HtmlCanvasElement, g: &Game) {
     );
     mctx.fill();
     mctx.stroke();
+}
+
+// ---------------------------------------------------------------- バッチCH: モブ・HUD・チャット・パーティ・音響の統合
+
+/// モブの行動を1フレーム進める。接触ダメージが発生したら
+/// (mobId, アンカーx, アンカーy, 現在タイルx, 現在タイルy) を返す。
+fn step_mobs(g: &mut Game, dt: f64, cw: f64, ch: f64) -> Option<(String, i64, i64, i64, i64)> {
+    if dt <= 0.0 {
+        return None;
+    }
+    let epoch = js_sys::Date::now();
+    let is_night = is_night_phase(phase_at_time(epoch / 1000.0));
+    let x0 = (g.cam_x - cw / 2.0 / TILE).floor() as i64 - 3;
+    let x1 = (g.cam_x + cw / 2.0 / TILE).floor() as i64 + 3;
+    let y0 = (g.cam_y - ch / 2.0 / TILE).floor() as i64 - 3;
+    let y1 = (g.cam_y + ch / 2.0 / TILE).floor() as i64 + 3;
+    // 原本と同じく 32 タイル窓単位で配置キャッシュを差し替える。
+    let cache_key = format!(
+        "{}:{}:{}:{}:{}",
+        x0 >> 5,
+        y0 >> 5,
+        x1 >> 5,
+        y1 >> 5,
+        is_night as i32
+    );
+    if cache_key != g.mob_cache_key {
+        g.mob_cache_key = cache_key;
+        let placed = visible_mobs(crate::wb_mapgen::MAP_SEED, x0, y0, x1, y1, is_night);
+        let keys: HashSet<String> = placed
+            .iter()
+            .map(|m| mob_key_of(&m.mob_id, m.x, m.y))
+            .collect();
+        g.mobs.retain(|k, _| keys.contains(k));
+        for m in placed {
+            if !g.mob_imgs.contains_key(&m.mob_id) {
+                if let Some(src) = mob_sprite(&m.mob_id) {
+                    let img = HtmlImageElement::new().expect("img");
+                    img.set_src(src);
+                    g.mob_imgs.insert(m.mob_id.clone(), img);
+                }
+            }
+            let key = mob_key_of(&m.mob_id, m.x, m.y);
+            g.mobs.entry(key).or_insert_with(|| MobRuntime {
+                wx: m.x as f64 + 0.5,
+                wy: m.y as f64 + 0.5,
+                behavior: create_behavior_state(m.x as f64 + 0.5, m.y as f64 + 0.5),
+                phase: js_sys::Math::random() * 6.0,
+                face: 1,
+                last_speed: 0.0,
+                flee_until: 0.0,
+                provoked_until: 0.0,
+                placed: m.clone(),
+            });
+        }
+    }
+    let mut contact: Option<(String, i64, i64, i64, i64)> = None;
+    let keys: Vec<String> = g.mobs.keys().cloned().collect();
+    for key in keys {
+        let (placed, wx, wy, behavior, flee_until, provoked_until) = {
+            let rt = g.mobs.get(&key).unwrap();
+            (
+                rt.placed.clone(),
+                rt.wx,
+                rt.wy,
+                rt.behavior.clone(),
+                rt.flee_until,
+                rt.provoked_until,
+            )
+        };
+        let Some(def) = mob_by_id(&placed.mob_id) else {
+            continue;
+        };
+        let state = g.mob_states.get(&key);
+        let (hp, alive) = mob_hp_now(def, state, epoch);
+        if !alive {
+            g.mobs.remove(&key);
+            continue;
+        }
+        let frozen = state
+            .and_then(|s| s.frozen_until)
+            .map(|u| u > epoch)
+            .unwrap_or(false);
+        let mut rng = || js_sys::Math::random();
+        let bout = step_mob_behavior(
+            &behavior,
+            BehaviorInput {
+                def,
+                now: epoch,
+                pos: (wx, wy),
+                anchor: (placed.x as f64 + 0.5, placed.y as f64 + 0.5),
+                player: Some((g.x, g.y)),
+                fleeing: epoch < flee_until,
+                provoked: epoch < provoked_until,
+                frozen,
+                hp_frac: hp as f64 / def.hp as f64,
+                rng: &mut rng,
+            },
+        );
+        let rt = g.mobs.get_mut(&key).unwrap();
+        rt.behavior = bout.state;
+        if let Some((tx, ty)) = bout.teleport {
+            rt.wx = tx;
+            rt.wy = ty;
+        }
+        let (tx, ty) = bout.target;
+        let speed = bout.speed;
+        let dx = tx - rt.wx;
+        let dy = ty - rt.wy;
+        let dist_t = dx.hypot(dy);
+        let stop_at = if rt.behavior.mode == crate::wb_mobs::MobMode::Chase {
+            0.85
+        } else {
+            0.03
+        };
+        rt.last_speed = 0.0;
+        if dist_t > stop_at && speed > 0.0 {
+            let step = (dist_t - stop_at).min(speed * dt);
+            rt.wx += dx / dist_t * step;
+            rt.wy += dy / dist_t * step;
+            rt.phase = crate::wb_daynight::advance_walk_phase(rt.phase, speed, dt);
+            rt.last_speed = speed;
+            if dx < -0.02 {
+                rt.face = -1;
+            } else if dx > 0.02 {
+                rt.face = 1;
+            }
+        }
+        // 接触ダメージ（ダメージ適用はサーバーの vitals が正）。
+        let cur = PlacedMob {
+            mob_id: placed.mob_id.clone(),
+            x: rt.wx.floor() as i64,
+            y: rt.wy.floor() as i64,
+            biome: placed.biome,
+            size: placed.size,
+        };
+        let hostile = def.temperament == crate::wb_mobs::MobTemperament::Hostile
+            || (def.temperament == crate::wb_mobs::MobTemperament::Neutral
+                && epoch < provoked_until);
+        if hostile
+            && contact.is_none()
+            && mob_distance(g.x.floor() as i64, g.y.floor() as i64, &cur) == 0
+            && epoch - g.last_contact_at >= 1000.0
+        {
+            g.last_contact_at = epoch;
+            let (kx, ky) = knockback_target(&cur, (g.x, g.y), 1.2);
+            g.x = kx;
+            g.y = ky;
+            contact = Some((placed.mob_id.clone(), placed.x, placed.y, cur.x, cur.y));
+        }
+    }
+    contact
+}
+
+/// バイタル応答（profile / died / respawn）を反映する。
+fn apply_vitals_response(game: &Rc<RefCell<Game>>, data: &Value) {
+    if let Some(pv) = data.get("profile") {
+        game.borrow_mut().profile = Some(parse_profile(pv));
+    }
+    // 死亡時はリスポーン地点へ戻す（原本 applyVitalsResult の respawn 処理）。
+    if data.get("died").and_then(|d| d.as_bool()) == Some(true) {
+        if let Some(r) = data.get("respawn") {
+            if let (Some(x), Some(y)) = (
+                r.get("x").and_then(|n| n.as_f64()),
+                r.get("y").and_then(|n| n.as_f64()),
+            ) {
+                let (fx, fy) = find_free_near(x, y, true);
+                let mut g = game.borrow_mut();
+                g.x = fx;
+                g.y = fy;
+                g.cam_x = fx;
+                g.cam_y = fy;
+            }
+        }
+    }
+}
+
+/// バイタルの定期精算（原本: 15 秒間隔で action:"sync"）。
+fn post_vitals_sync(game: &Rc<RefCell<Game>>) {
+    let (px, py) = {
+        let g = game.borrow();
+        (g.x, g.y)
+    };
+    let game = game.clone();
+    spawn_local(async move {
+        if let Some((200, data)) = fetch_send(
+            "POST",
+            "/api/worldbox/vitals",
+            Some(json!({ "action": "sync", "px": px, "py": py, "space": "world" })),
+            false,
+        )
+        .await
+        {
+            apply_vitals_response(&game, &data);
+        }
+    });
+}
+
+/// モブ接触ダメージの申告（原本 postMobDamage）。
+fn post_mob_damage(game: &Rc<RefCell<Game>>, hit: (String, i64, i64, i64, i64)) {
+    let (px, py) = {
+        let g = game.borrow();
+        (g.x, g.y)
+    };
+    let game = game.clone();
+    spawn_local(async move {
+        if let Some((200, data)) = fetch_send(
+            "POST",
+            "/api/worldbox/vitals",
+            Some(json!({
+                "action": "damage", "mobId": hit.0, "x": hit.1, "y": hit.2,
+                "px": px, "py": py, "mx": hit.3, "my": hit.4,
+            })),
+            false,
+        )
+        .await
+        {
+            apply_vitals_response(&game, &data);
+            if let Some(name) = WbSeName::from_str("hit") {
+                play_wb_se(name, WbSeOptions::default());
+            }
+        }
+    });
+}
+
+/// チャット取得（原本: 3 秒間隔、対象チャンネル＋空間 world）。
+fn fetch_chat_into(game: &Rc<RefCell<Game>>) {
+    let channel = game.borrow().chat_channel;
+    let game = game.clone();
+    spawn_local(async move {
+        if let Some((200, v)) = fetch_json(&chat_get_url(channel, "world")).await {
+            if let Some(list) = v.get("messages").and_then(|m| m.as_array()) {
+                let msgs: Vec<ChatMessage> = list.iter().filter_map(parse_chat_message).collect();
+                game.borrow_mut().chat_msgs = msgs;
+            }
+        }
+    });
+}
+
+/// パーティ取得（原本: 4 秒間隔）。
+fn fetch_party_into(game: &Rc<RefCell<Game>>) {
+    let game = game.clone();
+    spawn_local(async move {
+        if let Some((200, v)) = fetch_json(&party_get_url(None)).await {
+            game.borrow_mut().party = parse_party_response(&v);
+        }
+    });
+}
+
+/// パーティ操作（参加/辞退/作成/離脱など。送信後に取り直す）。
+fn post_party_action(game: &Rc<RefCell<Game>>, action: &str, extra: Value) {
+    let (px, py) = {
+        let g = game.borrow();
+        (g.x, g.y)
+    };
+    let body = party_post_body(action, px, py, extra);
+    let game = game.clone();
+    spawn_local(async move {
+        let _ = fetch_send("POST", "/api/worldbox/party", Some(body), false).await;
+        fetch_party_into(&game);
+    });
+}
+
+/// モブ状態取得（HP/死亡/凍結はサーバーが正。プレイヤー中心 ±64 タイル）。
+fn fetch_mobs_into(game: &Rc<RefCell<Game>>) {
+    let (x0, y0) = {
+        let g = game.borrow();
+        (g.x.floor() as i64 - 64, g.y.floor() as i64 - 64)
+    };
+    let url = format!(
+        "/api/worldbox/mobs?x0={x0}&y0={y0}&x1={}&y1={}",
+        x0 + 127,
+        y0 + 127
+    );
+    let game = game.clone();
+    spawn_local(async move {
+        if let Some((200, v)) = fetch_json(&url).await {
+            if let Some(states) = v.get("states").and_then(|s| s.as_object()) {
+                let mut g = game.borrow_mut();
+                for (k, raw) in states {
+                    if let Some(st) = parse_mob_state(raw) {
+                        g.mob_states.insert(k.clone(), st);
+                    }
+                }
+            }
+        }
+    });
+}
+
+/// タップしたタイルへのモブ攻撃（原本 attackMob: サーバーが配置・距離・HP の正）。
+fn attack_at(game: &Rc<RefCell<Game>>, tx: i64, ty: i64) {
+    let (target, px, py) = {
+        let g = game.borrow();
+        let placed: Vec<PlacedMob> = g.mobs.values().map(|r| r.placed.clone()).collect();
+        let t = attack_target(g.x.floor() as i64, g.y.floor() as i64, tx, ty, &placed).cloned();
+        (t, g.x, g.y)
+    };
+    let Some(placed) = target else {
+        return;
+    };
+    let key = mob_key_of(&placed.mob_id, placed.x, placed.y);
+    let cur = {
+        let g = game.borrow();
+        g.mobs
+            .get(&key)
+            .map(|r| (r.wx.floor() as i64, r.wy.floor() as i64))
+    };
+    let game = game.clone();
+    spawn_local(async move {
+        let mut body = json!({
+            "action": "attack", "mobId": placed.mob_id, "x": placed.x, "y": placed.y,
+            "px": px, "py": py,
+        });
+        if let Some((mx, my)) = cur {
+            body["mx"] = json!(mx);
+            body["my"] = json!(my);
+        }
+        let Some((status, data)) =
+            fetch_send("POST", "/api/worldbox/mobs", Some(body), false).await
+        else {
+            return;
+        };
+        // 攻撃した個体は挑発（中立）/逃走（非敵対）させる。
+        {
+            let mut g = game.borrow_mut();
+            let now = js_sys::Date::now();
+            if let Some(rt) = g.mobs.get_mut(&key) {
+                rt.provoked_until = now + 8000.0;
+                if mob_by_id(&placed.mob_id)
+                    .map(|d| d.temperament == crate::wb_mobs::MobTemperament::Passive)
+                    .unwrap_or(false)
+                {
+                    rt.flee_until = now + 3000.0;
+                }
+            }
+        }
+        if status != 200 {
+            return;
+        }
+        if let Some(name) = WbSeName::from_str("hit") {
+            play_wb_se(name, WbSeOptions::default());
+        }
+        let resp_key = data
+            .get("key")
+            .and_then(|k| k.as_str())
+            .unwrap_or(&key)
+            .to_string();
+        {
+            let mut g = game.borrow_mut();
+            if let Some(pv) = data.get("profile") {
+                g.profile = Some(parse_profile(pv));
+            }
+            let dead = data.get("dead").and_then(|d| d.as_bool()) == Some(true);
+            let hp = data.get("hp").and_then(|n| n.as_f64());
+            if dead || hp.is_some() {
+                let prev = g.mob_states.get(&resp_key).cloned();
+                g.mob_states.insert(
+                    resp_key.clone(),
+                    MobState {
+                        hp: if dead { 0 } else { hp.unwrap_or(0.0) as i64 },
+                        dead_until: if dead {
+                            data.get("deadUntil")
+                                .and_then(|n| n.as_f64())
+                                .or(Some(js_sys::Date::now() + crate::wb_mobs::MOB_RESPAWN_MS))
+                        } else {
+                            None
+                        },
+                        frozen_until: prev.and_then(|s| s.frozen_until),
+                        dmg: None,
+                    },
+                );
+            }
+            if data.get("broke").and_then(|b| b.as_str()).is_some() {
+                if let Some(name) = WbSeName::from_str("debris") {
+                    play_wb_se(name, WbSeOptions::default());
+                }
+            }
+        }
+    });
+}
+
+/// スロット1枠の中身 HTML（アイコン画像 or 名前 + 個数）。
+fn slot_inner_html(slot: &crate::wb_profile::ItemSlot) -> String {
+    let Some(s) = slot else {
+        return String::new();
+    };
+    let count = if s.count > 1 {
+        format!("<span style=\"font-size:10px\">{}</span>", s.count)
+    } else {
+        String::new()
+    };
+    match item_by_id(&s.id) {
+        Some(def) => match def.icon() {
+            Some(icon) => format!(
+                "<img src=\"{}\" alt=\"\" style=\"width:26px;height:26px;image-rendering:pixelated;vertical-align:middle\">{count}",
+                crate::util::esc_html(&icon)
+            ),
+            None => format!(
+                "<span style=\"font-size:10px;line-height:1.1\">{}</span>{count}",
+                crate::util::esc_html(&def.name.chars().take(4).collect::<String>())
+            ),
+        },
+        None => format!(
+            "<span style=\"font-size:10px;line-height:1.1\">{}</span>{count}",
+            crate::util::esc_html(&s.id.chars().take(4).collect::<String>())
+        ),
+    }
+}
+
+/// HUD の定期反映（バイタル/ホットバー/チャット/パーティ招待）。
+fn update_hud(hud: &HudEls, g: &Game) {
+    match &g.profile {
+        Some(p) => {
+            if let Some(el) = &hud.vitals {
+                set_display(el, "flex");
+            }
+            if let Some(el) = &hud.hotbar {
+                set_display(el, "flex");
+            }
+            let max_hp = max_hp_for(p) as f64;
+            let hp_pct = (p.hp / max_hp * 100.0).clamp(0.0, 100.0);
+            if let Some(el) = &hud.hp_bar {
+                if let Ok(h) = el.clone().dyn_into::<HtmlElement>() {
+                    let _ = h.style().set_property("width", &format!("{hp_pct:.1}%"));
+                    let _ = h.style().set_property(
+                        "background",
+                        if p.hp <= 25.0 { "#e2483a" } else { "#7ed957" },
+                    );
+                }
+            }
+            if let Some(el) = &hud.hp_num {
+                el.set_text_content(Some(&format!("{}", p.hp.floor() as i64)));
+            }
+            let hunger_pct = (p.hunger / HUNGER_MAX as f64 * 100.0).clamp(0.0, 100.0);
+            if let Some(el) = &hud.hunger_bar {
+                if let Ok(h) = el.clone().dyn_into::<HtmlElement>() {
+                    let _ = h
+                        .style()
+                        .set_property("width", &format!("{hunger_pct:.1}%"));
+                    let _ = h.style().set_property(
+                        "background",
+                        if p.hunger <= 20.0 {
+                            "#ff7a59"
+                        } else {
+                            "#ffd23e"
+                        },
+                    );
+                }
+            }
+            if let Some(el) = &hud.hunger_num {
+                el.set_text_content(Some(&format!("{}", p.hunger.floor() as i64)));
+            }
+            if let Some(el) = &hud.vital_extra {
+                let now = js_sys::Date::now() as i64;
+                let mut lines: Vec<String> = Vec::new();
+                if p.status
+                    .iter()
+                    .any(|e| e.kind == crate::wb_profile::StatusKind::Poison)
+                {
+                    lines.push("<span style=\"color:#b6f26d\">毒</span>".to_string());
+                }
+                for e in &p.status {
+                    if (e.kind == crate::wb_profile::StatusKind::Warm
+                        || e.kind == crate::wb_profile::StatusKind::Alert)
+                        && e.until > now
+                    {
+                        let mins = (((e.until - now) as f64) / 60000.0).ceil().max(1.0) as i64;
+                        let (label, color) = if e.kind == crate::wb_profile::StatusKind::Warm {
+                            ("温かい食事", "#ffb37a")
+                        } else {
+                            ("自然回復", "#9adfff")
+                        };
+                        lines.push(format!(
+                            "<span style=\"color:{color}\">{label} あと{mins}分</span>"
+                        ));
+                    }
+                }
+                if p.role != "free" {
+                    lines.push(format!(
+                        "<span style=\"color:#fff\">役職 {}</span>",
+                        role_symbol(Some(&p.role))
+                    ));
+                }
+                el.set_inner_html(&lines.join("<br>"));
+            }
+            for (i, el) in hud.slots.iter().enumerate() {
+                let slot = p.hotbar.get(i).cloned().unwrap_or(None);
+                el.set_inner_html(&slot_inner_html(&slot));
+                let label = match &slot {
+                    Some(s) => item_by_id(&s.id)
+                        .map(|d| d.name.to_string())
+                        .unwrap_or_else(|| s.id.clone()),
+                    None => "空き枠".to_string(),
+                };
+                el.set_attribute("aria-label", &label).ok();
+                el.set_attribute(
+                    "aria-pressed",
+                    if i == g.sel_slot { "true" } else { "false" },
+                )
+                .ok();
+                if let Ok(h) = el.clone().dyn_into::<HtmlElement>() {
+                    if i == g.sel_slot {
+                        let _ = h
+                            .style()
+                            .set_property("background", "rgba(255,210,62,0.30)");
+                        let _ = h
+                            .style()
+                            .set_property("border-color", "rgba(255,210,62,0.85)");
+                    } else {
+                        let _ = h
+                            .style()
+                            .set_property("background", "rgba(255,255,255,0.06)");
+                        let _ = h
+                            .style()
+                            .set_property("border-color", "rgba(255,255,255,0.25)");
+                    }
+                }
+            }
+        }
+        None => {
+            if let Some(el) = &hud.vitals {
+                set_display(el, "none");
+            }
+            if let Some(el) = &hud.hotbar {
+                set_display(el, "none");
+            }
+        }
+    }
+    if let Some(el) = &hud.chat {
+        set_display(el, "flex");
+    }
+    if let Some(el) = &hud.chat_msgs {
+        let mut html = String::new();
+        for m in hud_chat_lines(&g.chat_msgs) {
+            html.push_str(&format!(
+                "<div style=\"align-self:flex-start;max-width:100%;padding:2px 8px;border-radius:8px;background:rgba(8,10,16,0.55);color:#fff;font-size:12px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\"><strong style=\"margin-right:5px\">{}</strong>{}{}</div>",
+                crate::util::esc_html(&m.name),
+                if m.source.as_deref() == Some("discord") {
+                    "<span style=\"margin-right:5px;font-size:9px;padding:0 4px;border-radius:5px;border:1px solid rgba(255,255,255,0.4)\">Discord</span>"
+                } else {
+                    ""
+                },
+                crate::util::esc_html(&m.text),
+            ));
+        }
+        el.set_inner_html(&html);
+    }
+    match &g.party.invite {
+        Some(inv) => {
+            if let Some(el) = &hud.party_invite {
+                set_display(el, "flex");
+            }
+            if let Some(el) = &hud.party_invite_text {
+                el.set_text_content(Some(&format!("{} のパーティ", inv.leader_name)));
+            }
+        }
+        None => {
+            if let Some(el) = &hud.party_invite {
+                set_display(el, "none");
+            }
+        }
+    }
+}
+
+/// インベントリパネル（原本の storageOpen パネル: ストレージ10枠＋ホットバー5枠、
+/// タップで持ち替え、もう一度タップで移動をサーバーへ送る）。
+fn render_storage_panel(root: &web_sys::Element, game: &Rc<RefCell<Game>>) {
+    let Some(panel) = query(root, "[data-wb-panel]") else {
+        return;
+    };
+    let Some(body) = query(root, "[data-wb-panel-body]") else {
+        return;
+    };
+    let Some(title) = query(root, "[data-wb-panel-title]") else {
+        return;
+    };
+    let grid = |slots: &[crate::wb_profile::ItemSlot],
+                zone: &str,
+                held: &Option<(String, usize)>| {
+        let mut html = String::new();
+        for (i, slot) in slots.iter().enumerate() {
+            let is_held = held
+                .as_ref()
+                .map(|(z, idx)| z == zone && *idx == i)
+                .unwrap_or(false);
+            html.push_str(&format!(
+                "<button type=\"button\" data-wb-store-slot=\"{zone}:{i}\" aria-label=\"{}\" style=\"width:42px;height:42px;padding:2px;border-radius:8px;cursor:pointer;border:1px solid {};background:{};color:#fff\">{}</button>",
+                match slot {
+                    Some(s) => crate::util::esc_html(
+                        &item_by_id(&s.id).map(|d| d.name.to_string()).unwrap_or_else(|| s.id.clone()),
+                    ),
+                    None => "空き枠".to_string(),
+                },
+                if is_held { "#ffd75e" } else { "rgba(255,255,255,0.25)" },
+                if is_held { "rgba(255,215,94,0.25)" } else { "rgba(255,255,255,0.06)" },
+                slot_inner_html(slot),
+            ));
+        }
+        html
+    };
+    {
+        let mut g = game.borrow_mut();
+        let Some(p) = g.profile.clone() else {
+            return;
+        };
+        let held = g.held_slot.clone();
+        body.set_inner_html(&format!(
+            "<div style=\"font-size:12px;opacity:0.85;margin-bottom:4px\">ストレージ</div>\
+<div style=\"display:grid;grid-template-columns:repeat(5,42px);gap:4px;margin-bottom:10px\">{}</div>\
+<div style=\"font-size:12px;opacity:0.85;margin-bottom:4px\">ホットバー</div>\
+<div style=\"display:grid;grid-template-columns:repeat(5,42px);gap:4px\">{}</div>",
+            grid(&p.storage, "storage", &held),
+            grid(&p.hotbar, "hotbar", &held),
+        ));
+        g.storage_open = true;
+    }
+    title.set_text_content(Some("インベントリ"));
+    set_display(&panel, "block");
+}
+
+/// ホットバーのタップ（原本 tapHotbar: 選択、食べ物はダブルタップで食べる）。
+fn tap_hotbar(game: &Rc<RefCell<Game>>, idx: usize) {
+    let now = perf_now();
+    let mut eat_id: Option<String> = None;
+    {
+        let mut g = game.borrow_mut();
+        let double = g
+            .last_slot_tap
+            .map(|(i, t)| i == idx && now - t < 350.0)
+            .unwrap_or(false);
+        g.last_slot_tap = Some((idx, now));
+        g.sel_slot = idx;
+        if double {
+            if let Some(p) = &g.profile {
+                if let Some(slot) = p.hotbar.get(idx).cloned().unwrap_or(None) {
+                    if let Some(def) = item_by_id(&slot.id) {
+                        if def.hunger.is_some()
+                            || def.heal.is_some()
+                            || def.cure_poison == Some(true)
+                        {
+                            eat_id = Some(slot.id.clone());
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if let Some(id) = eat_id {
+        let game = game.clone();
+        spawn_local(async move {
+            if let Some((200, data)) = fetch_send(
+                "POST",
+                "/api/worldbox/profile",
+                Some(json!({ "action": "eat", "itemId": id })),
+                false,
+            )
+            .await
+            {
+                if let Some(pv) = data.get("profile") {
+                    game.borrow_mut().profile = Some(parse_profile(pv));
+                }
+                if let Some(name) = WbSeName::from_str("note") {
+                    play_wb_se(name, WbSeOptions::default());
+                }
+            }
+        });
+    }
+}
+
+/// チャット送信（原本 sendChat: 空は送らず、最小間隔を守る）。
+fn send_chat(game: &Rc<RefCell<Game>>, input: &HtmlInputElement) {
+    let text = input.value();
+    if text.trim().is_empty() {
+        return;
+    }
+    let now = js_sys::Date::now();
+    let channel = {
+        let mut g = game.borrow_mut();
+        if !can_send_chat(&text, g.last_chat_sent_at, now) {
+            return;
+        }
+        g.last_chat_sent_at = now;
+        g.chat_channel
+    };
+    input.set_value("");
+    let game = game.clone();
+    spawn_local(async move {
+        if let Some((200, data)) = fetch_send(
+            "POST",
+            "/api/worldbox/chat",
+            Some(chat_post_body(channel, &text, "world")),
+            false,
+        )
+        .await
+        {
+            if let Some(msg) = data.get("message") {
+                if let Some(parsed) = parse_chat_message(msg) {
+                    let mut g = game.borrow_mut();
+                    g.chat_msgs.insert(0, parsed);
+                    g.chat_msgs.truncate(crate::wb_chat::CHAT_MAX_MESSAGES);
+                }
+            }
+        }
+    });
+}
+
+/// HUD の DOM 配線（チャット/パーティ/パネル/ホットバー）。
+fn wire_hud(root: &web_sys::Element, game: &Rc<RefCell<Game>>) {
+    // チャンネル切替ボタン。
+    let buttons = crate::util::query_all(root, "[data-wb-chat-ch]");
+    for btn in &buttons {
+        let game = game.clone();
+        let all = buttons.clone();
+        let btn2 = btn.clone();
+        let cb = Closure::wrap(Box::new(move |_e: web_sys::Event| {
+            let Some(ch) = btn2
+                .get_attribute("data-wb-chat-ch")
+                .and_then(|s| ChatChannel::from_str(&s))
+            else {
+                return;
+            };
+            {
+                let mut g = game.borrow_mut();
+                g.chat_channel = ch;
+                g.last_chat_poll_at = -1.0e9;
+            }
+            for b in &all {
+                let on = b.get_attribute("data-wb-chat-ch").as_deref() == Some(ch.as_str());
+                b.set_attribute("aria-pressed", if on { "true" } else { "false" })
+                    .ok();
+            }
+        }) as Box<dyn FnMut(_)>);
+        btn.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref())
+            .ok();
+        cb.forget();
+    }
+    // チャット入力（Enter で送信、キー伝播は止める）。
+    if let Some(input_el) = query(root, "[data-wb-chat-input]") {
+        if let Ok(input) = input_el.dyn_into::<HtmlInputElement>() {
+            let game = game.clone();
+            let input2 = input.clone();
+            let cb = Closure::wrap(Box::new(move |e: KeyboardEvent| {
+                e.stop_propagation();
+                if e.key() == "Enter" {
+                    e.prevent_default();
+                    send_chat(&game, &input2);
+                }
+            }) as Box<dyn FnMut(_)>);
+            input
+                .add_event_listener_with_callback("keydown", cb.as_ref().unchecked_ref())
+                .ok();
+            cb.forget();
+        }
+    }
+    // パーティ招待への応答。
+    for (selector, action) in [
+        ("[data-wb-party-accept]", "accept"),
+        ("[data-wb-party-decline]", "decline"),
+    ] {
+        if let Some(btn) = query(root, selector) {
+            let game = game.clone();
+            let cb = Closure::wrap(Box::new(move |_e: web_sys::Event| {
+                let invite = game.borrow().party.invite.clone();
+                if let Some(inv) = invite {
+                    post_party_action(&game, action, json!({ "partyId": inv.party_id }));
+                }
+            }) as Box<dyn FnMut(_)>);
+            btn.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref())
+                .ok();
+            cb.forget();
+        }
+    }
+    // パネルの閉じるボタン。
+    if let Some(close_btn) = query(root, "[data-wb-panel-close]") {
+        let root2 = root.clone();
+        let game = game.clone();
+        let cb = Closure::wrap(Box::new(move |_e: web_sys::Event| {
+            if let Some(panel) = query(&root2, "[data-wb-panel]") {
+                set_display(&panel, "none");
+            }
+            let mut g = game.borrow_mut();
+            g.storage_open = false;
+            g.held_slot = None;
+        }) as Box<dyn FnMut(_)>);
+        close_btn
+            .add_event_listener_with_callback("click", cb.as_ref().unchecked_ref())
+            .ok();
+        cb.forget();
+    }
+    // インベントリ開閉。
+    if let Some(inv_btn) = query(root, "[data-wb-inventory-btn]") {
+        let root2 = root.clone();
+        let game = game.clone();
+        let inv_btn2 = inv_btn.clone();
+        let cb = Closure::wrap(Box::new(move |_e: web_sys::Event| {
+            let open = game.borrow().storage_open;
+            if open {
+                if let Some(panel) = query(&root2, "[data-wb-panel]") {
+                    set_display(&panel, "none");
+                }
+                let mut g = game.borrow_mut();
+                g.storage_open = false;
+                g.held_slot = None;
+                inv_btn2.set_attribute("aria-expanded", "false").ok();
+            } else {
+                render_storage_panel(&root2, &game);
+                inv_btn2.set_attribute("aria-expanded", "true").ok();
+            }
+        }) as Box<dyn FnMut(_)>);
+        inv_btn
+            .add_event_listener_with_callback("click", cb.as_ref().unchecked_ref())
+            .ok();
+        cb.forget();
+    }
+    // ホットバーのタップ。
+    for btn in crate::util::query_all(root, "[data-wb-slot]") {
+        let game = game.clone();
+        let idx = btn
+            .get_attribute("data-wb-slot")
+            .and_then(|s| s.parse::<usize>().ok())
+            .unwrap_or(0);
+        let cb = Closure::wrap(Box::new(move |_e: web_sys::Event| {
+            tap_hotbar(&game, idx);
+        }) as Box<dyn FnMut(_)>);
+        btn.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref())
+            .ok();
+        cb.forget();
+    }
+    // パネル内スロットのクリック（持ち替え→移動）。
+    if let Some(body) = query(root, "[data-wb-panel-body]") {
+        let root2 = root.clone();
+        let game = game.clone();
+        let cb = Closure::wrap(Box::new(move |e: web_sys::Event| {
+            let Some(target) = e
+                .target()
+                .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
+            else {
+                return;
+            };
+            let Ok(Some(btn)) = target.closest("[data-wb-store-slot]") else {
+                return;
+            };
+            let Some(spec) = btn.get_attribute("data-wb-store-slot") else {
+                return;
+            };
+            let Some((zone_s, idx_s)) = spec.split_once(':') else {
+                return;
+            };
+            let zone = zone_s.to_string();
+            let Ok(idx) = idx_s.parse::<usize>() else {
+                return;
+            };
+            let held = game.borrow().held_slot.clone();
+            match held {
+                None => {
+                    game.borrow_mut().held_slot = Some((zone.to_string(), idx));
+                    render_storage_panel(&root2, &game);
+                }
+                Some((hz, hi)) if hz == zone && hi == idx => {
+                    game.borrow_mut().held_slot = None;
+                    render_storage_panel(&root2, &game);
+                }
+                Some((hz, hi)) => {
+                    game.borrow_mut().held_slot = None;
+                    let game2 = game.clone();
+                    let root3 = root2.clone();
+                    spawn_local(async move {
+                        if let Some((200, data)) = fetch_send(
+                            "POST",
+                            "/api/worldbox/profile",
+                            Some(json!({
+                                "action": "move",
+                                "from": { "zone": hz, "index": hi },
+                                "to": { "zone": zone, "index": idx },
+                            })),
+                            false,
+                        )
+                        .await
+                        {
+                            if let Some(pv) = data.get("profile") {
+                                game2.borrow_mut().profile = Some(parse_profile(pv));
+                            }
+                        }
+                        render_storage_panel(&root3, &game2);
+                    });
+                }
+            }
+        }) as Box<dyn FnMut(_)>);
+        body.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref())
+            .ok();
+        cb.forget();
+    }
+}
+
+/// モブ描画（スプライト＋移動様式の姿勢、素材が無ければ原本フォールバック図形）。
+fn draw_mob(
+    ctx: &CanvasRenderingContext2d,
+    g: &Game,
+    rt: &MobRuntime,
+    to_sx: &impl Fn(f64) -> f64,
+    to_sy: &impl Fn(f64) -> f64,
+) {
+    let Some(def) = mob_by_id(&rt.placed.mob_id) else {
+        return;
+    };
+    let epoch = js_sys::Date::now();
+    let key = mob_key_of(&rt.placed.mob_id, rt.placed.x, rt.placed.y);
+    let (hp, alive) = mob_hp_now(def, g.mob_states.get(&key), epoch);
+    if !alive {
+        return;
+    }
+    let size_px = def.size as f64 * TILE;
+    let moving = rt.last_speed > 0.05;
+    let pose = locomotion_pose(locomotion_for(def.id), rt.phase, moving);
+    let cx = to_sx(rt.wx) + pose.sway * TILE;
+    let foot = to_sy(rt.wy) + size_px * 0.5;
+    let bob_px = pose.bob * TILE;
+    // 影。
+    ctx.set_fill_style_str("rgba(20,30,16,0.30)");
+    ctx.begin_path();
+    let _ = ctx.ellipse(
+        cx,
+        foot,
+        size_px * 0.32,
+        size_px * 0.11,
+        0.0,
+        0.0,
+        std::f64::consts::TAU,
+    );
+    ctx.fill();
+    let img = g.mob_imgs.get(def.id).filter(|i| tex_ready(i));
+    match img {
+        Some(img) => {
+            ctx.save();
+            let _ = ctx.translate(cx, foot - bob_px);
+            let _ = ctx.rotate(pose.tilt);
+            let _ = ctx.scale(
+                rt.face as f64 * (1.0 + (1.0 - pose.squash_y) * 0.7),
+                pose.squash_y,
+            );
+            let _ = ctx.draw_image_with_html_image_element_and_dw_and_dh(
+                img,
+                -size_px / 2.0,
+                -size_px,
+                size_px,
+                size_px,
+            );
+            ctx.restore();
+        }
+        None => {
+            // 素材未読込時の最小限の図形（原本フォールバック）。
+            ctx.set_fill_style_str(
+                if def.temperament == crate::wb_mobs::MobTemperament::Hostile {
+                    "#a04a4a"
+                } else {
+                    "#b8b0a2"
+                },
+            );
+            ctx.begin_path();
+            let _ = ctx.ellipse(
+                cx,
+                foot - size_px * 0.30 - bob_px,
+                size_px * 0.38,
+                size_px * 0.30,
+                0.0,
+                0.0,
+                std::f64::consts::TAU,
+            );
+            ctx.fill();
+            ctx.set_fill_style_str(
+                if def.temperament == crate::wb_mobs::MobTemperament::Hostile {
+                    "#c22e2e"
+                } else {
+                    "#26221e"
+                },
+            );
+            for s in [-1.0, 1.0] {
+                ctx.begin_path();
+                let _ = ctx.arc(
+                    cx + rt.face as f64 * size_px * 0.08 + s * size_px * 0.11,
+                    foot - size_px * 0.34 - bob_px,
+                    (size_px * 0.045).max(1.8),
+                    0.0,
+                    std::f64::consts::TAU,
+                );
+                ctx.fill();
+            }
+        }
+    }
+    // 凍結中は氷色で覆う。
+    let frozen = g
+        .mob_states
+        .get(&key)
+        .and_then(|s| s.frozen_until)
+        .map(|u| u > epoch)
+        .unwrap_or(false);
+    if frozen {
+        ctx.set_fill_style_str("rgba(150,220,255,0.45)");
+        ctx.begin_path();
+        let _ = ctx.ellipse(
+            cx,
+            foot - size_px * 0.5,
+            size_px * 0.42,
+            size_px * 0.5,
+            0.0,
+            0.0,
+            std::f64::consts::TAU,
+        );
+        ctx.fill();
+    }
+    // HP バー（ダメージを受けた個体だけ）。
+    if hp < def.hp {
+        let bw = (size_px * 0.92).clamp(28.0, 200.0);
+        let bh = 4.0;
+        let bx = cx - bw / 2.0;
+        let by = foot - size_px - 9.0;
+        ctx.set_fill_style_str("rgba(10,12,14,0.68)");
+        ctx.fill_rect(bx - 1.0, by - 1.0, bw + 2.0, bh + 2.0);
+        ctx.set_fill_style_str("rgba(255,255,255,0.22)");
+        ctx.fill_rect(bx, by, bw, bh);
+        let frac = (hp as f64 / def.hp as f64).clamp(0.0, 1.0);
+        ctx.set_fill_style_str(if frac > 0.5 {
+            "#7ed957"
+        } else if frac > 0.25 {
+            "#f2c53c"
+        } else {
+            "#e2483a"
+        });
+        ctx.fill_rect(bx, by, bw * frac, bh);
+    }
 }

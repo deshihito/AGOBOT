@@ -471,6 +471,7 @@ mod tests {
 
     /// 原本 TS（maplogic.ts）を Node で実行したオラクル値。
     #[test]
+    #[allow(clippy::type_complexity)]
     fn structures_match_oracle() {
         let cases: &[((i64, i64), Option<(&str, i64, i64, &str)>)] = &[
             ((0, 0), None),

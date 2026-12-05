@@ -30,6 +30,7 @@ features = [
     "BlobPropertyBag",
     "CanvasRenderingContext2d",
     "Clipboard",
+    "ConvolverNode",
     "CanvasGradient",
     "AudioBuffer",
     "AudioBufferSourceNode",

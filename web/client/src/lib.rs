@@ -8,30 +8,30 @@
 mod admin_ads;
 mod ads;
 mod ads_core;
+mod balku;
+mod balku_art;
 mod banner;
 mod bgcut;
 mod bgcut_core;
 mod bgcut_encode;
 mod coder;
-mod games_grid;
-mod home_intro;
-mod one_prompter;
-mod op_menu;
-mod prompter_core;
-mod balku;
-mod balku_art;
 mod dom;
 #[allow(deprecated)]
 // web-sys の Canvas 系 setter は現行 API でも同名が正（移植コードのため一括許可）
 mod dreaming;
 #[allow(dead_code)] // dreaming-model.ts の全 API を忠実移植したため UI 未使用の公開面を含む
 mod dreaming_model;
+mod games_grid;
+mod home_intro;
 mod lll;
 mod lll_sound;
 mod net;
+mod one_prompter;
 mod online_games;
 mod online_room;
 mod online_shell;
+mod op_menu;
+mod prompter_core;
 mod settings_form;
 mod sound;
 mod status_charts;
@@ -40,11 +40,24 @@ mod viewslopper;
 mod vs_core;
 mod vs_history;
 mod vs_result;
+#[allow(dead_code)] // chat.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_chat;
 mod wb_daynight;
+#[allow(dead_code)] // items.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_items;
 mod wb_mapgen;
+#[allow(dead_code)]
+// mobs.ts / mob-behavior.ts / combat.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_mobs;
 mod wb_move;
+#[allow(dead_code)] // party.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_party;
 mod wb_presence;
+#[allow(dead_code)] // profile.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_profile;
 mod wb_save;
+#[allow(dead_code)] // sound.ts の全 API を忠実移植したため UI 未使用の公開面を含む
+mod wb_sound;
 mod wb_stamina;
 mod wb_textures;
 mod worldbox;

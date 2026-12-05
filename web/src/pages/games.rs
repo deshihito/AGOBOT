@@ -393,6 +393,64 @@ max-width:calc(100% - 20px);box-sizing:border-box;overflow-y:auto;overscroll-beh
 <button type=\"button\" data-wb-menu-map=\"1\" style=\"{btn}\">マップを隠す</button>\
 <button type=\"button\" data-wb-menu-close=\"1\" style=\"{btn}\">閉じる</button>\
 </div>\
+<div data-wb-vitals=\"1\" aria-label=\"HPと空腹度\" style=\"display:none;position:absolute;\
+left:calc(10px + env(safe-area-inset-left, 0px));top:calc(52px + env(safe-area-inset-top, 0px));\
+flex-direction:column;gap:4px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,0.6);\
+color:#fff;z-index:4;pointer-events:none;min-width:132px\">\
+<div style=\"display:flex;align-items:center;gap:6px\">\
+<span style=\"color:#ff8a7a;font-size:11px;width:28px\">HP</span>\
+<span style=\"flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,0.18);overflow:hidden\">\
+<span data-wb-hp-bar=\"1\" style=\"display:block;width:100%;height:100%;background:#7ed957\"></span></span>\
+<strong data-wb-hp-num=\"1\" style=\"font-size:11px\">100</strong></div>\
+<div style=\"display:flex;align-items:center;gap:6px\">\
+<span style=\"color:#ffd23e;font-size:11px;width:28px\">空腹</span>\
+<span style=\"flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,0.18);overflow:hidden\">\
+<span data-wb-hunger-bar=\"1\" style=\"display:block;width:100%;height:100%;background:#ffd23e\"></span></span>\
+<strong data-wb-hunger-num=\"1\" style=\"font-size:11px\">100</strong></div>\
+<div data-wb-vital-extra=\"1\" style=\"font-size:11px\"></div></div>\
+<div data-wb-hotbar=\"1\" style=\"display:none;position:absolute;left:50%;\
+bottom:calc(10px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);\
+gap:4px;align-items:stretch;padding:4px;border-radius:10px;background:rgba(0,0,0,0.6);\
+z-index:4;max-width:calc(100% - 16px);box-sizing:border-box\">\
+<button type=\"button\" data-wb-slot=\"0\" aria-label=\"空き枠\" style=\"{btn};width:42px;height:42px;min-height:42px;padding:2px\"></button>\
+<button type=\"button\" data-wb-slot=\"1\" aria-label=\"空き枠\" style=\"{btn};width:42px;height:42px;min-height:42px;padding:2px\"></button>\
+<button type=\"button\" data-wb-slot=\"2\" aria-label=\"空き枠\" style=\"{btn};width:42px;height:42px;min-height:42px;padding:2px\"></button>\
+<button type=\"button\" data-wb-slot=\"3\" aria-label=\"空き枠\" style=\"{btn};width:42px;height:42px;min-height:42px;padding:2px\"></button>\
+<button type=\"button\" data-wb-slot=\"4\" aria-label=\"空き枠\" style=\"{btn};width:42px;height:42px;min-height:42px;padding:2px\"></button>\
+<button type=\"button\" data-wb-inventory-btn=\"1\" aria-expanded=\"false\" \
+style=\"{btn};height:42px;min-height:42px;padding:2px 8px;font-size:11px;color:#fff;background:rgba(255,255,255,0.08)\">インベントリ</button>\
+</div>\
+<div data-wb-party-invite=\"1\" style=\"display:none;position:absolute;\
+top:calc(64px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);\
+align-items:center;gap:8px;padding:6px 10px;border-radius:10px;\
+background:rgba(10,12,24,0.88);color:#fff;font-size:13px;z-index:5\">\
+<span data-wb-party-invite-text=\"1\"></span>\
+<button type=\"button\" data-wb-party-accept=\"1\" style=\"{btn}\">参加</button>\
+<button type=\"button\" data-wb-party-decline=\"1\" style=\"{btn}\">断る</button></div>\
+<div data-wb-chat=\"1\" style=\"display:none;position:absolute;z-index:5;\
+right:calc(10px + env(safe-area-inset-right, 0px));\
+bottom:calc(70px + env(safe-area-inset-bottom, 0px));width:min(300px,calc(100% - 20px));\
+flex-direction:column;gap:4px\">\
+<div data-wb-chat-msgs=\"1\" style=\"display:flex;flex-direction:column;gap:2px;\
+max-height:132px;overflow:hidden;justify-content:flex-end\"></div>\
+<div style=\"display:flex;gap:4px;align-items:center\">\
+<button type=\"button\" data-wb-chat-ch=\"proximity\" aria-pressed=\"true\" style=\"{btn};min-height:30px;padding:2px 8px;font-size:12px\">近</button>\
+<button type=\"button\" data-wb-chat-ch=\"global\" aria-pressed=\"false\" style=\"{btn};min-height:30px;padding:2px 8px;font-size:12px\">全</button>\
+<button type=\"button\" data-wb-chat-ch=\"union\" aria-pressed=\"false\" style=\"{btn};min-height:30px;padding:2px 8px;font-size:12px\">ユ</button>\
+<input data-wb-chat-input=\"1\" maxlength=\"120\" placeholder=\"チャット\" \
+style=\"flex:1;min-width:0;padding:6px 8px;border-radius:8px;font-size:13px;\
+border:1px solid rgba(255,255,255,0.25);background:rgba(8,10,16,0.7);color:#fff\" />\
+</div></div>\
+<div data-wb-panel=\"1\" style=\"display:none;position:absolute;left:50%;top:50%;\
+transform:translate(-50%,-50%);width:min(600px,calc(100% - 20px));\
+max-height:calc(100% - 20px);overflow-y:auto;box-sizing:border-box;\
+background:rgba(10,12,18,0.93);color:#fff;border-radius:12px;z-index:6;\
+border:1px solid rgba(255,255,255,0.22)\">\
+<div style=\"display:flex;align-items:center;gap:8px;padding:10px 12px;\
+position:sticky;top:0;background:rgba(10,12,18,0.97)\">\
+<strong data-wb-panel-title=\"1\"></strong><span style=\"flex:1\"></span>\
+<button type=\"button\" data-wb-panel-close=\"1\" style=\"{btn}\">閉じる</button></div>\
+<div data-wb-panel-body=\"1\" style=\"padding:10px 12px\"></div></div>\
 </div></div></div>"
     )
 }
@@ -526,6 +584,19 @@ mod tests {
         assert!(html.contains("data-wb-fs-btn=\"1\""));
         assert!(html.contains("data-wb-minimap=\"1\""));
         assert!(html.contains("data-wb-menu=\"1\""));
+        // HUD（バイタル/ホットバー/チャット/パーティ招待/パネル基盤）。
+        assert!(html.contains("data-wb-vitals=\"1\""));
+        assert!(html.contains("data-wb-hp-bar=\"1\""));
+        assert!(html.contains("data-wb-hunger-bar=\"1\""));
+        assert!(html.contains("data-wb-hotbar=\"1\""));
+        assert!(html.contains("data-wb-slot=\"4\""));
+        assert!(html.contains("data-wb-inventory-btn=\"1\""));
+        assert!(html.contains("data-wb-chat=\"1\""));
+        assert!(html.contains("data-wb-chat-input=\"1\""));
+        assert!(html.contains("data-wb-chat-ch=\"union\""));
+        assert!(html.contains("data-wb-party-invite=\"1\""));
+        assert!(html.contains("data-wb-panel=\"1\""));
+        assert!(html.contains("data-wb-panel-body=\"1\""));
         // 初期状態ではステージとメニューは隠れている。
         assert!(html.contains("data-wb-stage-wrap=\"1\" style=\"display:none"));
         assert!(html.contains("data-wb-menu=\"1\" style=\"display:none"));
