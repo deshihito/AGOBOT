@@ -2,3 +2,4 @@
 /target-web
 .env
 data/
+/target-client
