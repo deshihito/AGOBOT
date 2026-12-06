@@ -1,0 +1,83 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 46,
+ "converted": 35,
+ "coverage_percent": 76.1,
+ "full": 34,
+ "partial": 1,
+ "unsupported_count": 11,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:15:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:23:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `r` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:27:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:38:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:50:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:59:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:63:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:67:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:91:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:106:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

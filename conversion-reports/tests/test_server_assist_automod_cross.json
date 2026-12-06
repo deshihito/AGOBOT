@@ -1,0 +1,107 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 38,
+ "converted": 23,
+ "coverage_percent": 60.5,
+ "full": 20,
+ "partial": 3,
+ "unsupported_count": 15,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.storage` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.features` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tests.fake_kv_supabase` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:21:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:47:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:100:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:9:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `abspath` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:9:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:9:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:11:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_automod_cross.py:124:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

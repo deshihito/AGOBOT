@@ -1,0 +1,173 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 47,
+ "converted": 21,
+ "coverage_percent": 44.7,
+ "full": 18,
+ "partial": 3,
+ "unsupported_count": 26,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:25:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.commentgacha` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.commentgacha.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:32:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:86:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:107:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:130:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `name` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:137:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:142:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:177:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `msg_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:185:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:191:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:201:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:207:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:276:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `remote` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:296:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:17:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `abspath` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:17:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:17:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:19:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_commentgacha_settings.py:370:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

@@ -1,0 +1,101 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 17,
+ "converted": 3,
+ "coverage_percent": 17.6,
+ "full": 3,
+ "partial": 0,
+ "unsupported_count": 14,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `game_fakes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.shinkei.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:18:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:70:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:15:10",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shinkei_flow.py:191:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

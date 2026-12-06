@@ -1,0 +1,161 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 29,
+ "converted": 5,
+ "coverage_percent": 17.2,
+ "full": 5,
+ "partial": 0,
+ "unsupported_count": 24,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.seizon.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.game` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:18:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Exception is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:24:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Exception is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:28:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `name` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:32:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:61:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:70:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `users` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:80:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `ts` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:84:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:111:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:167:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:192:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:234:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:291:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:331:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:375:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:457:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:504:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_seizon.py:513:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

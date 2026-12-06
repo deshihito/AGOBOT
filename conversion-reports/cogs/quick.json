@@ -1,0 +1,23 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/cogs/quick.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 2,
+ "converted": 1,
+ "coverage_percent": 50.0,
+ "full": 1,
+ "partial": 0,
+ "unsupported_count": 1,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/quick.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.quick.cog` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

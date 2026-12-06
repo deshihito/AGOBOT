@@ -1,0 +1,1337 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 611,
+ "converted": 391,
+ "coverage_percent": 64.0,
+ "full": 385,
+ "partial": 6,
+ "unsupported_count": 220,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `html` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `inspect` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `xml.etree.ElementTree` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `email.utils` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `urllib.parse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `aiohttp` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:25:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:31:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.channel_safety` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:32:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:33:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:34:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.usage_stats` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:35:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:36:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:196:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:204:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:293:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:299:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:336:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:367:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:394:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guild` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:415:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `interaction` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:424:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `interaction` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:430:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `interaction` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:434:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `interaction` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:438:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:463:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:468:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:475:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:490:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `member` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:507:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:529:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:38:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:41:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:48:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:76:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:76:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:77:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:77:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:78:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:78:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:79:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:79:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:80:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:80:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:81:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:81:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:85:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:85:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:86:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:86:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:87:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:87:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:88:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:88:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:89:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:89:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:90:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:90:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:91:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:91:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:92:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:92:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:93:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:93:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:94:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:94:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:95:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:95:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:96:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:96:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:97:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:97:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:98:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:98:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:99:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:99:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:100:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:100:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:101:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:101:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:102:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:102:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:103:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:103:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:104:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:104:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:105:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:105:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:106:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:106:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:107:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:107:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:108:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:108:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:109:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:109:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:110:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:110:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:111:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:111:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:112:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:112:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:113:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:113:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:114:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:114:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:117:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:117:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:118:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:118:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:119:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:119:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:120:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:120:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:121:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:121:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:122:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:122:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:123:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:123:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:124:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:124:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:125:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:125:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:126:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:126:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:127:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:127:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:132:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:132:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:133:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:133:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:134:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:134:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:135:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:135:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:136:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:136:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:137:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:137:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:138:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:138:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:139:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:139:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:140:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:140:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:141:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:141:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:142:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:142:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:143:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:143:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:144:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:144:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:145:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:145:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:146:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:146:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:147:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:147:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:148:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:148:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:149:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:149:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:150:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:150:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:151:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:151:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:152:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:152:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:153:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:153:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:154:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:154:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:155:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:155:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:156:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:156:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:157:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:157:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:158:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:158:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:159:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:159:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:160:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:160:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:161:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:161:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:162:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:162:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:163:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:163:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:164:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:164:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:165:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:165:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:166:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:166:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:167:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:167:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:168:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:168:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:169:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:169:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:170:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:170:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Choice` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:201:27",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/common.py:279:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `discord.PartialEmoji` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

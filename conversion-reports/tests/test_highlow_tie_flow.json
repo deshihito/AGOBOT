@@ -1,0 +1,65 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_highlow_tie_flow.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 10,
+ "converted": 2,
+ "coverage_percent": 20.0,
+ "full": 2,
+ "partial": 0,
+ "unsupported_count": 8,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_highlow_tie_flow.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_highlow_tie_flow.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_highlow_tie_flow.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `game_fakes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_highlow_tie_flow.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.highlow.highlow` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_highlow_tie_flow.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.highlow.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_highlow_tie_flow.py:11:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_highlow_tie_flow.py:23:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_highlow_tie_flow.py:77:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

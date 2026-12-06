@@ -1,0 +1,119 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 45,
+ "converted": 28,
+ "coverage_percent": 62.2,
+ "full": 24,
+ "partial": 4,
+ "unsupported_count": 17,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.public_ranking.snapshot` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:22:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:26:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:100:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.public_ranking.snapshot` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:105:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:110:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:136:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:174:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:13:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `abspath` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:13:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:13:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:15:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:19:6",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `datetime.datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:97:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

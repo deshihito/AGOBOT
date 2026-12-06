@@ -1,0 +1,65 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_warps.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 30,
+ "converted": 22,
+ "coverage_percent": 73.3,
+ "full": 15,
+ "partial": 7,
+ "unsupported_count": 8,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_warps.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_warps.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.panel_warps` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_warps.py:20:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_warps.py:36:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_warps.py:91:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_warps.py:128:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_warps.py:15:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_warps.py:153:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

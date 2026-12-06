@@ -1,0 +1,311 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 356,
+ "converted": 307,
+ "coverage_percent": 86.2,
+ "full": 286,
+ "partial": 21,
+ "unsupported_count": 49,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.shiritori.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.user_names` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.ui` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.ui` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:50:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:52:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:53:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:54:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:55:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:56:55",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:58:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:59:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:59:63",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:60:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:61:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:62:27",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:71:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:73:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:74:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:75:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:76:12",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:81:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:81:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bool` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:82:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:82:48",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:82:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:87:11",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:104:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `is_kana_word` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:106:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `normalize` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:108:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `endswith` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:117:60",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `set` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:117:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `check_answer` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:136:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:172:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:194:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:222:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:245:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from AssistFeatureView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:23:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:28:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:28:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Feature` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:90:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/shiritori_resident.py:139:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

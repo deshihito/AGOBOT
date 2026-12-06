@@ -1,0 +1,107 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 52,
+ "converted": 37,
+ "coverage_percent": 71.2,
+ "full": 27,
+ "partial": 10,
+ "unsupported_count": 15,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `ast` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `importlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `inspect` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:25:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:41:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:43:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.game` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:44:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:47:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:51:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:64:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:77:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:92:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:30:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:39:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:144:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

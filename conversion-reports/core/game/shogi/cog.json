@@ -1,0 +1,281 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 168,
+ "converted": 124,
+ "coverage_percent": 73.8,
+ "full": 120,
+ "partial": 4,
+ "unsupported_count": 44,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `copy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.paths` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.legacy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.game_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `PIL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.shogi.shogi_engine` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:59:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `positions` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:82:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `piece` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:98:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:118:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:130:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:160:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:195:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:208:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:229:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:258:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `font_label` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:330:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:346:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `data` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:372:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `channel_id` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:392:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `timeout` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:397:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Select is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:422:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from GamePanelView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:453:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from GamePanelView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:482:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:491:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:500:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:518:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:527:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.Cog is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:21:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:24:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `register` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:27:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:45:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `asset_path` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:51:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:192:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:918:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

@@ -1,0 +1,83 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 32,
+ "converted": 21,
+ "coverage_percent": 65.6,
+ "full": 18,
+ "partial": 3,
+ "unsupported_count": 11,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.settings` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:16:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from SettingsMixin is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:22:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:9:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `abspath` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:9:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:9:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:11:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:44:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

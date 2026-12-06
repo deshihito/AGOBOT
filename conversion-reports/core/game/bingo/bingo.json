@@ -1,0 +1,47 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/bingo.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 63,
+ "converted": 58,
+ "coverage_percent": 92.1,
+ "full": 52,
+ "partial": 6,
+ "unsupported_count": 5,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/bingo.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/bingo.py:14:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `grid` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/bingo.py:65:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `cards` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/bingo.py:107:29",
+   "node": "JoinedStr",
+   "rule": "py-print",
+   "reason": "f-string format specifiers are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/bingo.py:109:29",
+   "node": "JoinedStr",
+   "rule": "py-print",
+   "reason": "f-string format specifiers are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

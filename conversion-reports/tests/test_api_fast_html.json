@@ -1,0 +1,101 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 26,
+ "converted": 12,
+ "coverage_percent": 46.2,
+ "full": 8,
+ "partial": 4,
+ "unsupported_count": 14,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `contextlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `fastapi.testclient` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `api.app` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `api.app` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:21:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `connection` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:41:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@contextmanager` is unsupported by default"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:42:8",
+   "node": "Yield",
+   "rule": null,
+   "reason": "expression Yield is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:44:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `_statement` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:47:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:51:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `opened` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:70:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:120:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

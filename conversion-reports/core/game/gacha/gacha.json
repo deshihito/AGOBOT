@@ -1,0 +1,235 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 480,
+ "converted": 444,
+ "coverage_percent": 92.5,
+ "full": 407,
+ "partial": 37,
+ "unsupported_count": 36,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `copy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:32:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:34:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.store_flush` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:35:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:152:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:159:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:169:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:202:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:224:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:226:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:227:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:228:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:229:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:231:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:233:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:234:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:235:54",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:237:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:241:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:240:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:241:14",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:242:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:243:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:247:45",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:248:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:257:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:260:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from DirtyFlushMixin is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:37:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:134:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:145:18",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gacha/gacha.py:146:46",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 30,
+ "converted": 15,
+ "coverage_percent": 50.0,
+ "full": 7,
+ "partial": 8,
+ "unsupported_count": 15,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.money_panel` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:23:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:43:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:65:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:69:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `_wallet` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:82:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:124:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:17:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_starter.py:146:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

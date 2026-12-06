@@ -1,0 +1,90 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 153,
+ "converted": 142,
+ "coverage_percent": 92.8,
+ "full": 133,
+ "partial": 9,
+ "unsupported_count": 11,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:60:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:64:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:69:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:90:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:104:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `pack` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:114:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:155:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `abilities` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:160:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `character` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:190:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `character` has no usable type annotation (type inference is out of scope in v1)"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `CORE_SKILLS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

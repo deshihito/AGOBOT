@@ -1,0 +1,83 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 13,
+ "converted": 2,
+ "coverage_percent": 15.4,
+ "full": 2,
+ "partial": 0,
+ "unsupported_count": 11,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `game_fakes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.shiritori.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:11:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `author` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:15:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:74:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shiritori_flow.py:172:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

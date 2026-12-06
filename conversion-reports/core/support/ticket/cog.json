@@ -1,0 +1,491 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 493,
+ "converted": 414,
+ "coverage_percent": 84.0,
+ "full": 351,
+ "partial": 63,
+ "unsupported_count": 79,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `uuid` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.auto_defer` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:32:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:36:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:36:41",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:44:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:47:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:49:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:51:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:51:51",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:52:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `casefold` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:54:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `casefold` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:54:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:55:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:57:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:57:40",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `uuid.uuid4` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:57:57",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:61:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:61:56",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:64:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:64:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:74:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `splitlines` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:75:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:78:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:78:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:82:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isdigit` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:85:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:85:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:85:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:86:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:87:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isdigit` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:90:18",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `uuid.uuid4` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:90:35",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:108:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:111:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:112:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isdigit` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:112:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:112:67",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:123:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:124:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:124:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strftime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:125:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:127:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:128:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:129:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:131:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:134:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:133:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:143:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:181:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:205:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:223:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:244:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Select is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:261:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:275:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:289:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.RoleSelect is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:299:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:310:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:338:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:363:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:383:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:402:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:430:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:444:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:481:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.Cog is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:20:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ticket/cog.py:906:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

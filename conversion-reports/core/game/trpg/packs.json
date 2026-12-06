@@ -1,0 +1,35 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/packs.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 8,
+ "converted": 5,
+ "coverage_percent": 62.5,
+ "full": 5,
+ "partial": 0,
+ "unsupported_count": 3,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/packs.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/packs.py:115:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/packs.py:11:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

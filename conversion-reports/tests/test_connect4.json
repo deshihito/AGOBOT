@@ -1,0 +1,59 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 16,
+ "converted": 9,
+ "coverage_percent": 56.2,
+ "full": 9,
+ "partial": 0,
+ "unsupported_count": 7,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.connect4.connect4` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:10:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:18:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:34:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:55:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:71:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

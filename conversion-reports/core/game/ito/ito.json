@@ -1,0 +1,29 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/ito/ito.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 115,
+ "converted": 113,
+ "coverage_percent": 98.3,
+ "full": 113,
+ "partial": 0,
+ "unsupported_count": 2,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ito/ito.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ito/ito.py:39:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

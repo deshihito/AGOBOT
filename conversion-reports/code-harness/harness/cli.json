@@ -1,0 +1,491 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 165,
+ "converted": 86,
+ "coverage_percent": 52.1,
+ "full": 83,
+ "partial": 3,
+ "unsupported_count": 79,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `argparse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `agent` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `config` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `deepai` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:14:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `args` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:27:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `args` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:64:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `args` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:79:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `args` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:90:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `args` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:97:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `args` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:104:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `argparse.ArgumentParser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:105:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:105:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:106:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:106:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_subparsers` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:108:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:108:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_parser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:109:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:109:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:110:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:111:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:111:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:112:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:112:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:113:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:113:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:114:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:114:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:116:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:116:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:117:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:117:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:118:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:118:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:119:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:119:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:121:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:121:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_defaults` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:123:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:123:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_parser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:124:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:124:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_defaults` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:126:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:126:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_parser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:127:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:127:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:128:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:128:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:129:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:129:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_defaults` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:131:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:131:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_parser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:132:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:132:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:133:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:133:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:134:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:134:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_defaults` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:136:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:136:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_parser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:137:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:137:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:138:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:138:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:139:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:139:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:140:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:140:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_defaults` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:142:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:142:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_parser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:143:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:143:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:144:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:144:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_defaults` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:146:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_args` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:147:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:149:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `func` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/cli.py:153:4",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

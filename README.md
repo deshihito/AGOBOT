@@ -1,40 +1,51 @@
-# AGOBOT (Rust)
+# AGOBOT — 機械変換ベースへの方針転換（2026-12-06）
 
-AGO BOT の Rust 移植版。オリジナルは [deshihito/BOT](https://github.com/deshihito/BOT)（Python / discord.py）。
+このリポジトリの内容は、2026-12-06 の方針転換により、手書き移植版から
+**変換エンジン code-xlate による機械変換版**へ置き換えた。
 
-- 移植台帳: [PORTING.md](PORTING.md)（全184機能の難易度と進捗）
-- 設計: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- ビルドは GitHub Actions（aarch64）で実施し、Raspberry Pi ではコンパイルしない
+理由：手書き移植版は本番稼働させてみたところ、RTA 通知などで embed が
+外れ、内容も原本と一致しなかった。原本の内容をそのまま維持するには、
+人手の再実装ではなく機械変換を通したものを整形する方がよい、という
+ユーザー判断による。
 
-## 起動
+## 保全
 
-```bash
-DISCORD_TOKEN=... ./agobot
-```
+- 旧 main（手書き移植版、コミット `48754acc3fd69d90b9b13274898df7145797ee27`）は
+  ブランチ `archive/hand-port-2026-12-06` とタグ `archive-hand-port-2026-12-06`
+  に保全してある。必要な場合はそちらから復元できる。
 
-## 開発
+## 変換元
 
-```bash
-cargo test
-cargo build --release
-```
+- deshihito/BOT main、コミット `0b5528a1e9d2813939f33fafae01d6e710d132cf`
+  （2026-12-03）の Python ファイル全 922 本。
+- 変換エンジン：code-xlate（`PYTHONPATH=src python3 -m xlate convert
+  --from python --to rust`、ライブラリ API `convert_source` で一括実行）。
 
-## ディレクトリ構成
+## 構成
 
-```
-src/
-├── main.rs          エントリポイント（Bot起動・イベント振り分け）
-├── logic/           純粋ロジック（Discordに触らない）— Python版 core/ と 1:1 配置
-│   ├── game/        ゲームの判定・デッキ・集計
-│   ├── general/     （移植に合わせて追加）
-│   ├── support/
-│   ├── vc/
-│   └── help/
-├── features/        Discord配線（コマンド / View / イベント）— logic と同じカテゴリ分け
-└── shared/          カテゴリをまたぐ共通部品（DB・bot_kv・画像描画の土台）
-docs/                設計メモ
-PORTING.md           全184機能の移植台帳（難易度・進捗）
-```
+- `src/` — 変換出力。原本のディレクトリ構造をそのまま写し、各 `.py` が
+  同名の `.rs` になっている。モジュール配線（`lib.rs` / 各 `mod.rs`）と
+  `Cargo.toml` は生成した足場で、変換本体ではない。
+- `conversion-reports/` — ファイルごとのエンジンカバレッジレポート（922件）。
+- `conversion-summary.json` — 全体の集計。
+- `module-name-map.json` — Rust の識別子として不正なため改名したモジュール名の対応表。
+- `CONVERSION.md` — カバレッジ実数とビルド到達点の詳細。
 
-ルール: 1機能 = 1ファイル、パスは Python 版 `core/<category>/<feature>` と対応させる。
-各ファイル冒頭に元の Python パスを書くので、元のコードと見比べながら読める。
+## 機械変換とそれ以外の区別
+
+- 変換出力はすべて機械変換であり、**LLM が埋めた箇所は 0 件**
+  （全レポートの `llm_filled` 合計 = 0）。
+- 未対応ノードは削除されず、出力内に `// UNIMPLEMENTED: <理由> (<元ファイル>:<行>:<列>)`
+  のコメントとして残っている。
+- 人手・生成による足場は `Cargo.toml`、`src/lib.rs`、各 `mod.rs`、
+  本 README、`CONVERSION.md` のみ。
+
+## 整形とビルドの到達点（実測、2026-12-06）
+
+- rustfmt：1,052 ファイル中 1,035 が整形完了。失敗 17 件の根因は変換元
+  6 ファイル（エンジン出力の構文問題。詳細は CONVERSION.md）。
+- `cargo check`：エラー 8,853 件。変換ファイル 922 本中、エラー 0 で
+  通ったのは 198 本。現状ではビルドは通らない（到達点と切り分けは
+  CONVERSION.md）。
+- 本番（Pi で稼働中の Rust 版）には一切触れていない。このツリーは
+  本番未投入の変換ベースラインである。

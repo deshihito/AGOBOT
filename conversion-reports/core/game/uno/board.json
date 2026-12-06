@@ -1,0 +1,137 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 200,
+ "converted": 180,
+ "coverage_percent": 90.0,
+ "full": 163,
+ "partial": 17,
+ "unsupported_count": 20,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `functools` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.paths` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `PIL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:48:0",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@lru_cache(maxsize=64)` is unsupported by default"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:48:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:63:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `round` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:70:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ord` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:77:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:85:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:98:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "str method `split` argument shape has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:107:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:135:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:162:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `img` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:235:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:311:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:327:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:372:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `playable` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:22:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `font_path` (no rule; not defined in this module)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

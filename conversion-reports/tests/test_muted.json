@@ -1,0 +1,137 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 49,
+ "converted": 29,
+ "coverage_percent": 59.2,
+ "full": 21,
+ "partial": 8,
+ "unsupported_count": 20,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.muted` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.storage` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tests.fake_kv_supabase` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:26:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `roles` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:43:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:59:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `guilds` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:75:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:98:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:157:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:15:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:23:6",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:23:6",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `datetime` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_muted.py:243:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

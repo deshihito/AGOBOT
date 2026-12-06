@@ -1,0 +1,155 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 79,
+ "converted": 56,
+ "coverage_percent": 70.9,
+ "full": 53,
+ "partial": 3,
+ "unsupported_count": 23,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `uuid` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.help.help.command_catalog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:27:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `uuid.uuid4` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:27:28",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:30:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `names` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:36:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:38:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:50:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:53:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `command` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:72:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:135:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:143:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `ctx` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:150:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `interaction` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:164:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.Cog is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:23:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/errorhandler/cog.py:234:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

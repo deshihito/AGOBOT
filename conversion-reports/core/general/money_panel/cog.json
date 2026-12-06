@@ -1,0 +1,239 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 68,
+ "converted": 31,
+ "coverage_percent": 45.6,
+ "full": 30,
+ "partial": 1,
+ "unsupported_count": 37,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:31:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:32:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `inspect` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:33:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:34:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:35:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:37:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:38:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:40:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:41:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:43:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `config` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:44:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:45:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.economy_image` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:46:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.money_panel` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:47:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:48:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.market` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:49:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.user_names` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:50:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:51:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.money_panel` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:52:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.leaderboard_image` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:53:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:54:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.auto_defer` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:55:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:56:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:90:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format_remaining` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:93:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `status` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:118:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `status` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:156:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `row` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:176:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `status` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:251:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `status` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:264:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:554:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.Cog is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:58:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:67:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:75:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:172:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/cog.py:878:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

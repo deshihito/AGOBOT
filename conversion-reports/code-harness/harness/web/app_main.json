@@ -1,0 +1,29 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app_main.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 17,
+ "converted": 15,
+ "coverage_percent": 88.2,
+ "full": 11,
+ "partial": 4,
+ "unsupported_count": 2,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app_main.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `app` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app_main.py:7:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `serve` (no rule; not defined in this module)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

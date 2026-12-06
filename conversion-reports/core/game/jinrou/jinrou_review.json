@@ -1,0 +1,71 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 43,
+ "converted": 34,
+ "coverage_percent": 79.1,
+ "full": 34,
+ "partial": 0,
+ "unsupported_count": 9,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.game_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:37:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:43:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:50:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:57:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:89:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:98:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

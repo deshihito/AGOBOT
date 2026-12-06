@@ -1,0 +1,90 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 50,
+ "converted": 39,
+ "coverage_percent": 78.0,
+ "full": 30,
+ "partial": 9,
+ "unsupported_count": 11,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `PIL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.exp` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:30:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:66:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:89:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:119:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:170:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:204:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:223:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:16:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type inferred as Value from the return expressions (no return annotation in the source)"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

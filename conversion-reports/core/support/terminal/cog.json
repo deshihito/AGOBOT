@@ -1,0 +1,89 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 18,
+ "converted": 6,
+ "coverage_percent": 33.3,
+ "full": 5,
+ "partial": 1,
+ "unsupported_count": 12,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `pty` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:110:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:143:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:161:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.Cog is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:191:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guilds` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:7:19",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:11:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `expanduser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:13:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/terminal/cog.py:206:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

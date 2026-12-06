@@ -1,0 +1,125 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 53,
+ "converted": 35,
+ "coverage_percent": 66.0,
+ "full": 32,
+ "partial": 3,
+ "unsupported_count": 18,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.detect` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:34:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `author_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:54:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:63:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `text` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:67:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:71:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:15:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `abspath` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:15:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:15:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dirname` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:17:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:18:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:19:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:120:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

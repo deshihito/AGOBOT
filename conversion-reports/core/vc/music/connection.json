@@ -1,0 +1,257 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 49,
+ "converted": 9,
+ "coverage_percent": 18.4,
+ "full": 5,
+ "partial": 4,
+ "unsupported_count": 40,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `string` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `subprocess` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `shlex` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `yt_dlp` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `struct` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `math` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `numpy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `scipy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:25:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `numpy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `wave` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.opus` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_session` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:31:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_media` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:32:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.legacy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:33:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:34:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.music.music_activity` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:36:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.music.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:42:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:69:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:98:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@staticmethod` is unsupported by default"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:99:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_session` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:100:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `stop_hint` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:104:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:129:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/connection.py:38:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

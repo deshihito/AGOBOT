@@ -1,0 +1,197 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 72,
+ "converted": 42,
+ "coverage_percent": 58.3,
+ "full": 39,
+ "partial": 3,
+ "unsupported_count": 30,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hashlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `PIL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.board_image` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.leaderboard_image` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.leaderboard_image` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:45:4",
+   "node": "Expr",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:47:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:48:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:49:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:50:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:55:4",
+   "node": "Expr",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:57:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:58:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:59:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:60:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:61:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:67:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:102:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `title` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:121:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `sections` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:133:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:153:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:167:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:248:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:274:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:308:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `buckets` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:320:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:341:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

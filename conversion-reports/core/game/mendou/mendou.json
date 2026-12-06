@@ -1,0 +1,29 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/mendou/mendou.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 19,
+ "converted": 17,
+ "coverage_percent": 89.5,
+ "full": 16,
+ "partial": 1,
+ "unsupported_count": 2,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/mendou/mendou.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/mendou/mendou.py:27:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

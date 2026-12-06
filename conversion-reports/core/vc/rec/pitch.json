@@ -1,0 +1,299 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 211,
+ "converted": 164,
+ "coverage_percent": 77.7,
+ "full": 142,
+ "partial": 22,
+ "unsupported_count": 47,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `subprocess` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `wave` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `ctypes.util` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `math` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `numpy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `scipy.signal` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.opus` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.legacy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_session` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_recv_patch` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec.sink` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:41:35",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `math.log2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:41:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `round` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:51:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:51:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `frombuffer` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:51:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astype` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:52:22",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:53:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `hamming` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:54:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rfft` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:54:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `abs` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:55:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:55:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rfftfreq` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:57:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `max` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:61:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:61:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `find_peaks` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:65:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:65:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sorted` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:65:78",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:66:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `set` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:70:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:83:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:31:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

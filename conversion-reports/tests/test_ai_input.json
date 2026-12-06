@@ -1,0 +1,59 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_input.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 9,
+ "converted": 2,
+ "coverage_percent": 22.2,
+ "full": 1,
+ "partial": 1,
+ "unsupported_count": 7,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_input.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_input.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_input.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.ai.ai_input` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_input.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.ai.ai_provider_router` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_input.py:9:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `filename` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_input.py:20:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_input.py:66:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

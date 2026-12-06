@@ -1,0 +1,714 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 561,
+ "converted": 449,
+ "coverage_percent": 80.0,
+ "full": 388,
+ "partial": 61,
+ "unsupported_count": 112,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hashlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hmac` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `secrets` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `shutil` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `subprocess` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `yt_dlp` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `flask` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:48:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from RuntimeError is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:52:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `info` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:70:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:80:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:81:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:82:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:83:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.fullmatch` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:83:56",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.fullmatch` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:85:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:86:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:90:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:90:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_data` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:90:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `hashlib.sha256` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:90:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `hexdigest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:91:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:92:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:92:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `hmac.new` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:92:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `hexdigest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:93:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `hmac.compare_digest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:95:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.monotonic` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:97:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:99:16",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:107:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:108:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:109:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:119:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `yt_dlp.YoutubeDL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:120:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:120:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `extract_info` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:122:71",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:142:18",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `subprocess.Popen` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:146:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `proc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:155:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `threading.Thread` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:155:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:157:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.monotonic` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:158:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:158:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:158:67",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.monotonic` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:159:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.sleep` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:160:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:161:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:162:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `terminate` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:163:16",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:164:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.sleep` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:166:12",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:181:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:181:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:185:33",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:188:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:193:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.monotonic` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:194:20",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:195:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:196:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:199:61",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:200:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:204:33",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:204:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stat` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:209:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:210:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `terminate` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:211:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:212:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:216:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:216:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:217:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `iterdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:218:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:218:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `unlink` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:220:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `threading.Thread` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:220:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:225:0",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@app.post('/v1/hls')` is unsupported by default"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:225:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:263:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.sleep` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:264:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:266:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:266:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:270:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:271:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `terminate` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:272:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:273:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:274:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:275:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:276:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `iterdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:277:16",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:278:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_dir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:278:52",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stat` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:279:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `shutil.rmtree` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:26:6",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Flask` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:28:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:30:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `os.getenv` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:31:55",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `tempfile.gettempdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:31:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `os.getenv` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:32:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `os.getenv` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:36:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:37:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:39:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `threading.RLock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:40:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:41:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:285:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.basicConfig` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:286:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `threading.Thread` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:286:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:287:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:287:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `run` has no rule"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:42:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_status` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_last_access` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:44:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_used_nonces` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:45:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_errors` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

@@ -1,0 +1,47 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/majority/majority.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 38,
+ "converted": 33,
+ "coverage_percent": 86.8,
+ "full": 32,
+ "partial": 1,
+ "unsupported_count": 5,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/majority/majority.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unicodedata` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/majority/majority.py:42:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unicodedata.normalize` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/majority/majority.py:42:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/majority/majority.py:42:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/majority/majority.py:45:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `topics` has no usable type annotation (from the __init__ parameter)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

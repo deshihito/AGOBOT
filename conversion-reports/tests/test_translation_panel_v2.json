@@ -1,0 +1,119 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 21,
+ "converted": 4,
+ "coverage_percent": 19.0,
+ "full": 4,
+ "partial": 0,
+ "unsupported_count": 17,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.utils` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:25:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.webhook.async_` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.translation` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:33:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:38:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:54:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:69:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:82:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `kwargs` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:95:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `wrapper` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:102:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:35:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `discord.MessageFlags` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:179:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

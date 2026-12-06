@@ -1,0 +1,185 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 67,
+ "converted": 39,
+ "coverage_percent": 58.2,
+ "full": 39,
+ "partial": 0,
+ "unsupported_count": 28,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:33:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.music.entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:34:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.radio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:35:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.music.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:42:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:55:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:61:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec.entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:67:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.saito` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:73:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.transcription.entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:74:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.transcription.buffer` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:80:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voicechanger.entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:81:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voicechanger.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:82:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voicechanger.shifter` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:83:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voicechanger.source` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:89:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.karaoke.entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:90:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.karaoke.dsp` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:97:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:98:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:99:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:100:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.karaoke` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:101:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:102:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.music` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:103:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:104:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.transcription` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:105:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voicechanger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:120:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

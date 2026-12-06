@@ -1,0 +1,71 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 11,
+ "converted": 2,
+ "coverage_percent": 18.2,
+ "full": 1,
+ "partial": 1,
+ "unsupported_count": 9,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:7:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Select is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:42:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:68:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:105:4",
+   "node": "Expr",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:107:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:122:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:59:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

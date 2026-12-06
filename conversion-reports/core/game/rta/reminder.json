@@ -1,0 +1,227 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 40,
+ "converted": 5,
+ "coverage_percent": 12.5,
+ "full": 2,
+ "partial": 3,
+ "unsupported_count": 35,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `socket` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `struct` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `concurrent.futures` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `statistics` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.api_retry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.helpers` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:26:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:35:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `source` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:44:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:51:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rem` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:61:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `mid` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:70:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guild_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:76:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `message` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:98:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:113:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:129:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:143:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:157:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rem` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:161:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:182:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:194:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:201:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:241:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/reminder.py:22:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

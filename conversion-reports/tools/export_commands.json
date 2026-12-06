@@ -1,0 +1,296 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 205,
+ "converted": 160,
+ "coverage_percent": 78.0,
+ "full": 130,
+ "partial": 30,
+ "unsupported_count": 45,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `argparse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `contextlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `importlib.util` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `socket` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `subprocess` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:43:4",
+   "node": "Expr",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:45:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `name` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:48:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:56:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:57:4",
+   "node": "Assign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:60:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:69:0",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@contextlib.contextmanager` is unsupported by default"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:71:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:74:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `os.getcwd` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:75:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:75:48",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `contextlib.ExitStack` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:77:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:78:16",
+   "node": "MethodCall",
+   "rule": "py-path",
+   "reason": "Path method `symlink_to` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:79:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `config` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:80:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:81:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `object` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:81:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `enter_context` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:82:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `object` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:82:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `enter_context` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:91:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `object` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:91:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `enter_context` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:92:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `os.chdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:93:8",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:94:12",
+   "node": "Yield",
+   "rule": null,
+   "reason": "expression Yield is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:132:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:28:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:64:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:99:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:148:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `argparse.ArgumentParser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:149:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:149:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:150:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_args` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:156:8",
+   "node": "Call",
+   "rule": "py-print",
+   "reason": "print keyword arguments (sep/end/file) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:158:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:163:4",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:51:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type inferred as _Result from the return expressions (no return annotation in the source)"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
+}

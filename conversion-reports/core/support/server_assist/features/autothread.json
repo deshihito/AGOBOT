@@ -1,0 +1,221 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 139,
+ "converted": 105,
+ "coverage_percent": 75.5,
+ "full": 95,
+ "partial": 10,
+ "unsupported_count": 34,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.ui` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.ui` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:43:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:44:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:45:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:47:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:47:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bool` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:50:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:50:51",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:58:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:59:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `splitlines` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:59:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:60:51",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:64:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:72:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `popitem` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:149:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Select is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:173:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from AssistFeatureView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:16:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:30:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:31:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:33:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:33:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Feature` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:76:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:82:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:91:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:103:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

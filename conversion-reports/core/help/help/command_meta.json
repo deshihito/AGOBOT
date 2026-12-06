@@ -1,0 +1,41 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 66,
+ "converted": 62,
+ "coverage_percent": 93.9,
+ "full": 56,
+ "partial": 6,
+ "unsupported_count": 4,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py:159:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py:168:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `meta` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py:103:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

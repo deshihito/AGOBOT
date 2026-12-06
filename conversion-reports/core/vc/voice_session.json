@@ -1,0 +1,270 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 148,
+ "converted": 107,
+ "coverage_percent": 72.3,
+ "full": 98,
+ "partial": 9,
+ "unsupported_count": 41,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:25:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `inspect` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:31:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.embeds` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:32:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:33:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:85:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:89:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `member` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:97:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `channel` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:104:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:105:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:106:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:107:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:108:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:109:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:114:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:115:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:116:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:117:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:118:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:119:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:120:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:121:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:122:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:123:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:125:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:126:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:129:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@property` is unsupported by default"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:133:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@property` is unsupported by default"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:137:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Exception is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:145:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `bot` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:495:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:35:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:37:0",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:38:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:62:28",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:62:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:47:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

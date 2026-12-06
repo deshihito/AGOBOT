@@ -1,0 +1,65 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_select_menu.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 9,
+ "converted": 1,
+ "coverage_percent": 11.1,
+ "full": 1,
+ "partial": 0,
+ "unsupported_count": 8,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_select_menu.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_select_menu.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_select_menu.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.game` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_select_menu.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.game` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_select_menu.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.othello.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_select_menu.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.game` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_select_menu.py:10:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_select_menu.py:33:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

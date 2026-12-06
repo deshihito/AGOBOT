@@ -1,0 +1,83 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 35,
+ "converted": 24,
+ "coverage_percent": 68.6,
+ "full": 15,
+ "partial": 9,
+ "unsupported_count": 11,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.storage` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tests.fake_kv_supabase` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:19:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:33:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:184:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:232:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:13:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_storage.py:287:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

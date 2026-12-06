@@ -1,0 +1,137 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 47,
+ "converted": 27,
+ "coverage_percent": 57.4,
+ "full": 23,
+ "partial": 4,
+ "unsupported_count": 20,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hashlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hmac` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `importlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `secrets` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:35:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guild_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:44:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:59:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:19:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:21:25",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `types.ModuleType` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:22:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:27:0",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:28:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `importlib.import_module` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_activity_api.py:165:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

@@ -1,0 +1,119 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 65,
+ "converted": 48,
+ "coverage_percent": 73.8,
+ "full": 43,
+ "partial": 5,
+ "unsupported_count": 17,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:31:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `copy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:33:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:35:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:36:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:38:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:40:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.store_flush` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:41:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:57:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:61:11",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:64:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from DirtyFlushMixin is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:188:4",
+   "node": "Global",
+   "rule": null,
+   "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:195:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `path` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:43:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:45:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `data_path` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:48:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stray_path` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_restore.py:184:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `threading.Lock` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

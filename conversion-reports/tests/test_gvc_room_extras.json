@@ -1,0 +1,191 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 62,
+ "converted": 33,
+ "coverage_percent": 53.2,
+ "full": 23,
+ "partial": 10,
+ "unsupported_count": 29,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.chat` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.rooms` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:31:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.ui` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:34:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `item` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:40:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:51:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:63:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:67:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guild_id` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:73:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:98:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from RoomStateTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:112:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from RoomStateTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:124:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:141:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:169:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:183:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:214:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:243:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:263:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:301:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:21:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:24:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:313:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

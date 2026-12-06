@@ -1,0 +1,281 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 81,
+ "converted": 37,
+ "coverage_percent": 45.7,
+ "full": 31,
+ "partial": 6,
+ "unsupported_count": 44,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `subprocess` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `wave` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `ctypes.util` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `math` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `numpy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `scipy.signal` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.opus` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.legacy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_session` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_recv_patch` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec.sink` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:35:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:36:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `wave.open` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:37:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setnchannels` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:38:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setsampwidth` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:39:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setframerate` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:40:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `writeframes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:41:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getvalue` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:47:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:58:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:102:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:127:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:137:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:182:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@staticmethod` is unsupported by default"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:183:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `divmod` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:184:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `divmod` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:185:15",
+   "node": "JoinedStr",
+   "rule": "py-print",
+   "reason": "f-string format specifiers are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:185:52",
+   "node": "JoinedStr",
+   "rule": "py-print",
+   "reason": "f-string format specifiers are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:31:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

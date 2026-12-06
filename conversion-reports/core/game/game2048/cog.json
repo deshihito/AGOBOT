@@ -1,0 +1,119 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 33,
+ "converted": 16,
+ "coverage_percent": 48.5,
+ "full": 15,
+ "partial": 1,
+ "unsupported_count": 17,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.board_image` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.game2048.game2048` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.game_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:29:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:29:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:30:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_2048` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:30:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:33:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:37:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from GamePanelView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:112:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.Cog is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:123:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

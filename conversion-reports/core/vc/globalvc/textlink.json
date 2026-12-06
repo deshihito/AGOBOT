@@ -1,0 +1,233 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 52,
+ "converted": 16,
+ "coverage_percent": 30.8,
+ "full": 11,
+ "partial": 5,
+ "unsupported_count": 36,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `array` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.opus` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.legacy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_session` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_recv_patch` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_media` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.rooms` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:36:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:37:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:38:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:47:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:64:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:65:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_store` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:66:44",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:66:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_section` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:23:0",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:24:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `numpy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:31:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:75:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:133:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

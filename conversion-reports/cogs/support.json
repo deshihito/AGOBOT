@@ -1,0 +1,209 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 91,
+ "converted": 59,
+ "coverage_percent": 64.8,
+ "full": 58,
+ "partial": 1,
+ "unsupported_count": 32,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:43:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:45:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `importlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:46:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:48:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:59:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:60:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.guild_settings` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:63:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.auth.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:80:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.clear.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:83:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.terminal.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:109:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:114:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.daily_report.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:119:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.earthquake.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:124:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.errorhandler.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:141:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.globalchat.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:146:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.localization.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:158:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.log_viewer.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:167:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.muted.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:172:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.ngword.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:197:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_recovery.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:208:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.person_analysis.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:217:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_analytics.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:225:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:234:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_setup.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:260:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.stat.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:265:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.status_updater.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:280:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.ticket.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:315:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.usage_stats.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:374:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:50:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:356:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:371:28",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/support.py:371:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

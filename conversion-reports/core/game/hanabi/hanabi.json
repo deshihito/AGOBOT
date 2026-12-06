@@ -1,0 +1,35 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/hanabi/hanabi.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 44,
+ "converted": 41,
+ "coverage_percent": 93.2,
+ "full": 40,
+ "partial": 1,
+ "unsupported_count": 3,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hanabi/hanabi.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hanabi/hanabi.py:20:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hanabi/hanabi.py:30:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

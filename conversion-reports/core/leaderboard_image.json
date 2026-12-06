@@ -1,0 +1,257 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 215,
+ "converted": 175,
+ "coverage_percent": 81.4,
+ "full": 169,
+ "partial": 6,
+ "unsupported_count": 40,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hashlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unicodedata` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `PIL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.board_image` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:49:4",
+   "node": "Expr",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:51:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:52:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:53:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:54:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:55:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:58:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:72:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:81:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:89:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:89:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:90:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:90:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:91:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:93:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:93:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:93:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:95:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getextrema` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:98:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `name` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:111:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:131:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:146:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:172:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:181:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `color` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:185:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `color` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:190:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:200:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:216:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `sections` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:230:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:250:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:305:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:347:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:383:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

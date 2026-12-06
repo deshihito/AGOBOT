@@ -1,0 +1,173 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 135,
+ "converted": 109,
+ "coverage_percent": 80.7,
+ "full": 98,
+ "partial": 11,
+ "unsupported_count": 26,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `itertools` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:35:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:48:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:69:28",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `itertools.count` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:70:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `itertools.count` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:71:31",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `itertools.count` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:73:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `monotonic` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:74:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `addCleanup` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:81:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:132:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from AdsStateMixin, unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:160:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from AdsStateMixin, unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:22:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:25:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:29:6",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:29:6",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `datetime` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:30:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:30:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:30:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:31:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:31:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:31:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:213:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

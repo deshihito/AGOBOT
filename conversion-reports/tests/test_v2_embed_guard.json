@@ -1,0 +1,77 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 29,
+ "converted": 19,
+ "coverage_percent": 65.5,
+ "full": 12,
+ "partial": 7,
+ "unsupported_count": 10,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `ast` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:32:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `expr` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:36:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `expr` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:46:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `src` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:66:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `path` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:71:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:23:16",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:27:18",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:102:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

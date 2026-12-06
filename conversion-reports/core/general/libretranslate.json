@@ -1,0 +1,47 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/general/libretranslate.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 7,
+ "converted": 2,
+ "coverage_percent": 28.6,
+ "full": 1,
+ "partial": 1,
+ "unsupported_count": 5,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/libretranslate.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/libretranslate.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/libretranslate.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `aiohttp` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/libretranslate.py:10:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from RuntimeError is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/libretranslate.py:14:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `base_url` has no usable type annotation (from the __init__ parameter)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

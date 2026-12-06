@@ -1,0 +1,215 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 112,
+ "converted": 79,
+ "coverage_percent": 70.5,
+ "full": 67,
+ "partial": 12,
+ "unsupported_count": 33,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:25:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:32:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:33:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:34:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:35:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.gambling` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:36:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.zeta` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:37:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.circulation` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:38:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:39:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.market` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:40:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.usage_stats` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:41:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:63:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:67:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:91:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:117:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:192:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:236:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:255:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:273:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:293:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:309:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:325:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:340:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:381:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:395:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:412:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:453:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from _MigrationBase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:469:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:30:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:511:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

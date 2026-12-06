@@ -1,0 +1,96 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 17,
+ "converted": 5,
+ "coverage_percent": 29.4,
+ "full": 2,
+ "partial": 3,
+ "unsupported_count": 12,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `concurrent.futures` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hashlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hmac` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `keep_alive` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.ai.coder_service` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:13:4",
+   "node": "Assign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:19:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `coroutine` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:26:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `secret` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:42:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `monkeypatch` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:49:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `monkeypatch` has no usable type annotation (type inference is out of scope in v1)"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:15:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type inferred as bool from the return expressions (no return annotation in the source)"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

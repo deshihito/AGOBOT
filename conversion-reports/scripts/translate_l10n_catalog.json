@@ -1,0 +1,145 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 126,
+ "converted": 105,
+ "coverage_percent": 83.3,
+ "full": 86,
+ "partial": 19,
+ "unsupported_count": 21,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `concurrent.futures` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `openai` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:43:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `batch` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:6:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Path` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:6:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resolve` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:12:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:12:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:13:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:77:17",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:79:5",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:79:5",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ThreadPoolExecutor` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:80:14",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:81:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `as_completed` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:81:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:83:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `result` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:83:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:84:8",
+   "node": "Call",
+   "rule": "py-print",
+   "reason": "print keyword arguments (sep/end/file) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:86:10",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:87:0",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/translate_l10n_catalog.py:87:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write_text` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
+}

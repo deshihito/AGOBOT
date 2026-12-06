@@ -1,0 +1,101 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 36,
+ "converted": 22,
+ "coverage_percent": 61.1,
+ "full": 14,
+ "partial": 8,
+ "unsupported_count": 14,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.globalchat` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.storage` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.globalchat` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:20:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:36:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:71:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `hook` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:83:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `gid` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:87:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalchat_moderation.py:12:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

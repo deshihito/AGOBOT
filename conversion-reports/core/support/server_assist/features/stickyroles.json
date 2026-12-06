@@ -1,0 +1,197 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 126,
+ "converted": 96,
+ "coverage_percent": 76.2,
+ "full": 90,
+ "partial": 6,
+ "unsupported_count": 30,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.ui` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.ui` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.storage` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:33:4",
+   "node": "Global",
+   "rule": null,
+   "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:39:4",
+   "node": "Global",
+   "rule": null,
+   "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:41:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:57:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:59:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:59:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bool` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:60:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:60:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bool` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:65:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:65:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:68:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:68:75",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:71:12",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:78:18",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:118:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from AssistFeatureView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:15:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:20:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:20:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Feature` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:45:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:81:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stickyroles.py:97:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

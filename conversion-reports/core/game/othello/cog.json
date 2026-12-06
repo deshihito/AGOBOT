@@ -1,0 +1,233 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 76,
+ "converted": 40,
+ "coverage_percent": 52.6,
+ "full": 39,
+ "partial": 1,
+ "unsupported_count": 36,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.paths` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.game_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `PIL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:32:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `moves` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:38:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:74:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:79:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:85:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:99:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:103:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:140:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:144:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:150:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:160:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:181:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:193:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:199:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:220:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `board_image_panel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:223:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Select is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:244:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from GamePanelView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:262:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.Cog is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:16:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:19:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `register` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:25:13",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:26:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `asset_path` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:28:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:113:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:470:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

@@ -1,0 +1,216 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 222,
+ "converted": 190,
+ "coverage_percent": 85.6,
+ "full": 175,
+ "partial": 15,
+ "unsupported_count": 32,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.help.help.command_catalog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.help.help.command_meta` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:39:48",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:44:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:44:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:47:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `catalog` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:51:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:57:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:92:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:93:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:95:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `default_registry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:95:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `all` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:118:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `catalog` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:135:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `catalog` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:163:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:192:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:197:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `catalog` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:222:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Select is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:240:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Select is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:266:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Select is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:296:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:373:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:400:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:436:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.HelpCommand is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:484:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.Cog is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:534:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:68:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ACTION_CATEGORY_MAP` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

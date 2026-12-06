@@ -1,0 +1,102 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 240,
+ "converted": 228,
+ "coverage_percent": 95.0,
+ "full": 196,
+ "partial": 32,
+ "unsupported_count": 12,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `urllib.parse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.game_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:73:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `help_roles` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:86:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:86:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `quote` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:125:43",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:140:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:26:22",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:26:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:69:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_roles` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:70:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROLE_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

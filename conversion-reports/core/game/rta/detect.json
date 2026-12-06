@@ -1,0 +1,161 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 29,
+ "converted": 5,
+ "coverage_percent": 17.2,
+ "full": 3,
+ "partial": 2,
+ "unsupported_count": 24,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `socket` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `struct` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `concurrent.futures` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `statistics` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.api_retry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.helpers` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:27:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `text` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:59:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `embeds` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:71:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `embeds` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:82:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `message` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:21:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:24:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:24:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:24:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timezone` (no rule; not defined in this module)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

@@ -1,0 +1,215 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 172,
+ "converted": 139,
+ "coverage_percent": 80.8,
+ "full": 124,
+ "partial": 15,
+ "unsupported_count": 33,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.paths` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:12:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `round` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:34:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:42:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:50:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:66:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_shared_repo_root` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:83:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:91:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:129:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:146:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:146:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:147:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `with_name` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:148:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:148:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:149:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:150:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:151:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fileno` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:151:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fsync` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:152:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:155:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:201:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `dst` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:222:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `data` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:237:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:247:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `user` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:264:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guild` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:278:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guild` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:71:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getenv` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:79:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:80:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:182:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp.py:186:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

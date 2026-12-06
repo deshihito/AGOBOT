@@ -1,0 +1,59 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_provider_router.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 9,
+ "converted": 2,
+ "coverage_percent": 22.2,
+ "full": 1,
+ "partial": 1,
+ "unsupported_count": 7,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_provider_router.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_provider_router.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_provider_router.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_provider_router.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_provider_router.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `aiohttp` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_provider_router.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.ai` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_provider_router.py:12:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

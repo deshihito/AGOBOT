@@ -1,0 +1,131 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 34,
+ "converted": 15,
+ "coverage_percent": 44.1,
+ "full": 14,
+ "partial": 1,
+ "unsupported_count": 19,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.embeds` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.globalchat` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_setup.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:36:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:44:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guild` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:51:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:60:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `channel` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:71:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:112:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:210:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:219:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:25:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

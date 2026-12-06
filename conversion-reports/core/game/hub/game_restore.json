@@ -1,0 +1,233 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 166,
+ "converted": 130,
+ "coverage_percent": 78.3,
+ "full": 111,
+ "partial": 19,
+ "unsupported_count": 36,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:48:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:50:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `copy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:52:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:54:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:55:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:56:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:58:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:60:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.store_flush` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:61:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:81:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:85:11",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:88:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from DirtyFlushMixin is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:202:4",
+   "node": "Global",
+   "rule": null,
+   "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:209:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `path` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:224:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:229:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:230:21",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `copy.deepcopy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:233:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:234:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_flush` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:244:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:246:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:247:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_flush` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:257:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:258:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `section` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:264:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:265:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:267:8",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:276:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:277:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:277:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bool` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:283:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `member` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:291:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guild` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:63:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:65:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `data_path` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:68:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stray_path` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:198:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `threading.Lock` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

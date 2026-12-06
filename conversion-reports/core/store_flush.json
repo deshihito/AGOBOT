@@ -1,0 +1,83 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 44,
+ "converted": 33,
+ "coverage_percent": 75.0,
+ "full": 32,
+ "partial": 1,
+ "unsupported_count": 11,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:19:4",
+   "node": "Expr",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:21:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:22:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:23:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:24:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:29:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.monotonic` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:31:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:34:27",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.monotonic` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:35:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

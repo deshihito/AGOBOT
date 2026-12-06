@@ -1,0 +1,222 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 88,
+ "converted": 55,
+ "coverage_percent": 62.5,
+ "full": 50,
+ "partial": 5,
+ "unsupported_count": 33,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `socket` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `struct` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `concurrent.futures` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `statistics` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.api_client` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.api_retry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.clock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.helpers` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:29:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:46:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:50:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:103:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:111:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:127:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.monotonic` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:131:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:133:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:138:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `fmt` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:138:62",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `fmt` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:139:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_send_lead` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:136:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `info` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:142:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `warning` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:24:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/worker.py:126:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type inferred as String from the return expressions (no return annotation in the source)"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

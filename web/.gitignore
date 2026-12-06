@@ -1,5 +1,0 @@
-/target
-# WASM クライアントのビルド成果物とビルド用ツール（build-client.sh が再生成する）
-/client/target
-/public/assets/client/
-/tools/

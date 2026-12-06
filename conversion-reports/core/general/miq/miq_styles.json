@@ -1,0 +1,191 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 30,
+ "converted": 1,
+ "coverage_percent": 3.3,
+ "full": 1,
+ "partial": 0,
+ "unsupported_count": 29,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `miq` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:16:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:59:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:124:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:207:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:261:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:340:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:397:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `created_at` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:413:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `text` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:419:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `text` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:424:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:444:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `avatar_bytes` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:455:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `avatar_bytes` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:466:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:478:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:488:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:498:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `img` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:522:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `img` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:553:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:562:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:640:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:713:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `font` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:739:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:764:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `img` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:782:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:843:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_styles.py:893:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

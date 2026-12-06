@@ -1,0 +1,125 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 21,
+ "converted": 3,
+ "coverage_percent": 14.3,
+ "full": 3,
+ "partial": 0,
+ "unsupported_count": 18,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:25:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.board_image` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.game_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:27:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.sudoku.sudoku` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:33:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:39:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:43:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from GamePanelView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:165:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from GamePanelView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:201:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from commands.Cog is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/cog.py:210:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

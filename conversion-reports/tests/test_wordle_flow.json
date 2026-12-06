@@ -1,0 +1,113 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 30,
+ "converted": 14,
+ "coverage_percent": 46.7,
+ "full": 14,
+ "partial": 0,
+ "unsupported_count": 16,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `contextlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `game_fakes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.wordle.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.wordle` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:17:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:53:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:127:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:154:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from FakeChannel is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:167:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_wordle_flow.py:266:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

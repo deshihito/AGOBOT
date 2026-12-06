@@ -1,0 +1,35 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/codenames/codenames.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 273,
+ "converted": 270,
+ "coverage_percent": 98.9,
+ "full": 269,
+ "partial": 1,
+ "unsupported_count": 3,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/codenames/codenames.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/codenames/codenames.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/codenames/codenames.py:50:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `rng` has no usable type annotation (from the __init__ parameter)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

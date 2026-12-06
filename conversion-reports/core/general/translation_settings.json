@@ -1,0 +1,95 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 53,
+ "converted": 40,
+ "coverage_percent": 75.5,
+ "full": 32,
+ "partial": 8,
+ "unsupported_count": 13,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.localization` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.guild_settings` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.libretranslate` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.storage` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:29:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:13:23",
+   "node": "DictLit",
+   "rule": "py-dict-literal",
+   "reason": "dict unpacking (**) is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:14:22",
+   "node": "DictLit",
+   "rule": "py-dict-literal",
+   "reason": "dict unpacking (**) is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:16:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:19:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:52:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:70:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

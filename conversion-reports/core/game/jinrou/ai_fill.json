@@ -1,0 +1,239 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 149,
+ "converted": 112,
+ "coverage_percent": 75.2,
+ "full": 108,
+ "partial": 4,
+ "unsupported_count": 37,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:25:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.jinrou` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.jinrou.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:67:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `bot` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:93:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:97:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:101:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:105:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:112:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:116:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:128:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:162:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:176:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:235:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:260:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:298:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `legal_names` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:347:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:359:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:370:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:409:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:417:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:425:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:436:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:448:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:456:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:574:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:32:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:256:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:269:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:284:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:336:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:487:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:533:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:585:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

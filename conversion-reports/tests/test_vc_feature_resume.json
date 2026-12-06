@@ -1,0 +1,197 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 63,
+ "converted": 33,
+ "coverage_percent": 52.4,
+ "full": 23,
+ "partial": 10,
+ "unsupported_count": 30,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:32:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.ai` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:33:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:34:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.karaoke` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:35:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:36:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.transcription` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:37:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voicechanger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:41:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `guild_permissions` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:49:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `name` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:69:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `connected` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:103:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `members` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:116:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `voice_client` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:130:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `guilds` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:140:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:151:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:164:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:175:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from StoreTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:208:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:293:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `kwargs` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:309:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:362:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:425:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:25:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:28:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_feature_resume.py:492:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

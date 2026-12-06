@@ -1,0 +1,107 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 27,
+ "converted": 12,
+ "coverage_percent": 44.4,
+ "full": 12,
+ "partial": 0,
+ "unsupported_count": 15,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hashlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:364:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:369:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `now` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:379:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:379:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `hashlib.md5` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:379:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `digest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:380:33",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:380:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `from_bytes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:383:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `day` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:19:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:63:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:361:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `datetime.timedelta` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/themes.py:361:6",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `datetime.timezone` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

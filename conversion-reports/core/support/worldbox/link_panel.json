@@ -1,0 +1,125 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 35,
+ "converted": 17,
+ "coverage_percent": 48.6,
+ "full": 15,
+ "partial": 2,
+ "unsupported_count": 18,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.embeds` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.emojis` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.globalchat.globalchat_panel` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.panel_v2` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.storage` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:31:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.worldbox.link` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:51:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `channel` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:63:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:66:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:88:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:246:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:41:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

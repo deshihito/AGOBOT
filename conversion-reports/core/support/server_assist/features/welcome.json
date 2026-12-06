@@ -1,0 +1,834 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 920,
+ "converted": 785,
+ "coverage_percent": 85.3,
+ "full": 739,
+ "partial": 46,
+ "unsupported_count": 135,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.paths` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.ui` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.server_assist.ui` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:49:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_shared_repo_root` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:79:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:80:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `fontTools.ttLib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:83:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:84:8",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:85:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `TTFont` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:85:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getBestCmap` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:90:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ord` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:104:4",
+   "node": "Global",
+   "rule": null,
+   "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:107:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `PIL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:112:27",
+   "node": "MethodCall",
+   "rule": "py-path",
+   "reason": "Path method `is_file` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:114:8",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:115:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `truetype` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:126:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `warning` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:134:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:152:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ord` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:171:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `PIL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:178:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `round` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:180:10",
+   "node": "Starred",
+   "rule": null,
+   "reason": "starred expressions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:181:11",
+   "node": "Starred",
+   "rule": null,
+   "reason": "starred expressions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:182:12",
+   "node": "Starred",
+   "rule": null,
+   "reason": "starred expressions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:183:14",
+   "node": "Starred",
+   "rule": null,
+   "reason": "starred expressions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:184:12",
+   "node": "Starred",
+   "rule": null,
+   "reason": "starred expressions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:185:12",
+   "node": "Starred",
+   "rule": null,
+   "reason": "starred expressions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:187:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:188:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:189:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:189:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:192:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:193:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:194:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:195:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:197:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:197:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:200:8",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:201:32",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:201:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:201:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:201:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:206:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:207:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:208:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:208:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:209:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:209:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:210:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:211:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:211:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:211:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:212:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:215:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:216:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:220:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:220:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:222:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:222:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:222:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:223:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:223:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:224:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:224:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:224:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:226:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:226:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:227:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:227:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:227:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:228:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:228:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:229:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:229:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:229:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:232:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:234:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:234:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:235:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:235:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:235:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:236:46",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:236:46",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:237:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `px` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:237:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:237:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:239:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:240:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:241:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:241:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:242:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getvalue` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:246:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:247:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:249:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:249:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bool` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:250:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:250:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bool` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:251:74",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:251:63",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:251:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:252:74",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:252:63",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:252:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:253:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:253:78",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:254:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:254:78",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:255:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:255:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bool` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:261:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:261:52",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:265:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:266:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:269:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:290:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:308:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:334:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Button is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:352:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:382:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from AssistFeatureView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:18:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:25:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:25:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Feature` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:95:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:428:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:452:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:503:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:512:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/welcome.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `CARD_THEMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

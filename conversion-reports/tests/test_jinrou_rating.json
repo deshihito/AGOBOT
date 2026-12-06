@@ -1,0 +1,125 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 47,
+ "converted": 29,
+ "coverage_percent": 61.7,
+ "full": 19,
+ "partial": 10,
+ "unsupported_count": 18,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `game_fakes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.jinrou.entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:18:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "__init__ parameter `db` has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:21:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:24:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `values` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:27:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `values` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:30:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `col` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:33:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `col` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:36:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `n` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:39:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:56:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `rows` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:65:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `roles` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:73:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:11:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_rating.py:145:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

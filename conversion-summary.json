@@ -1,0 +1,474 @@
+{
+ "source_repo": "deshihito/BOT",
+ "source_commit": "0b5528a1e9d2813939f33fafae01d6e710d132cf",
+ "files_total": 922,
+ "files_converted": 922,
+ "files_failed": 0,
+ "total_nodes": 76737,
+ "converted_nodes": 57646,
+ "full": 51489,
+ "partial": 6157,
+ "unsupported": 19091,
+ "llm_filled_total": 0,
+ "elapsed_sec": 6.9,
+ "node_coverage_percent": 75.12,
+ "unsupported_by_node": [
+  [
+   "Import",
+   7121
+  ],
+  [
+   "Call",
+   2897
+  ],
+  [
+   "MethodCall",
+   2711
+  ],
+  [
+   "Class",
+   2473
+  ],
+  [
+   "Function",
+   1640
+  ],
+  [
+   "AsyncFunctionDef",
+   751
+  ],
+  [
+   "AnnAssign",
+   441
+  ],
+  [
+   "Try",
+   213
+  ],
+  [
+   "Slice",
+   179
+  ],
+  [
+   "Assert",
+   138
+  ],
+  [
+   "Raise",
+   104
+  ],
+  [
+   "Set",
+   90
+  ],
+  [
+   "Global",
+   57
+  ],
+  [
+   "Expr",
+   53
+  ],
+  [
+   "JoinedStr",
+   47
+  ],
+  [
+   "DictComp",
+   46
+  ],
+  [
+   "Decorator",
+   40
+  ],
+  [
+   "Constant",
+   23
+  ],
+  [
+   "Assign",
+   22
+  ],
+  [
+   "Starred",
+   14
+  ],
+  [
+   "DictLit",
+   11
+  ],
+  [
+   "SetComp",
+   7
+  ],
+  [
+   "Yield",
+   5
+  ],
+  [
+   "Delete",
+   3
+  ],
+  [
+   "ListComp",
+   2
+  ],
+  [
+   "GeneratorExp",
+   1
+  ],
+  [
+   "For",
+   1
+  ],
+  [
+   "ClassDef",
+   1
+  ]
+ ],
+ "unsupported_by_reason": [
+  [
+   "inheritance from unittest.TestCase is not supported in v1",
+   712
+  ],
+  [
+   "method `get` has no rule",
+   544
+  ],
+  [
+   "keyword arguments are not supported",
+   538
+  ],
+  [
+   "async functions are not supported in v1",
+   457
+  ],
+  [
+   "unknown function `isinstance` (no rule; not defined in this module)",
+   423
+  ],
+  [
+   "import of `__future__` has no rule",
+   414
+  ],
+  [
+   "class-level statements other than methods are not supported in v1",
+   409
+  ],
+  [
+   "import of `discord` has no rule",
+   389
+  ],
+  [
+   "import of `unittest` has no rule",
+   354
+  ],
+  [
+   "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1",
+   353
+  ],
+  [
+   "module function `unittest.main` has no rule",
+   324
+  ],
+  [
+   "import of `asyncio` has no rule",
+   294
+  ],
+  [
+   "async methods are not supported in v1",
+   294
+  ],
+  [
+   "import of `logging` has no rule",
+   289
+  ],
+  [
+   "module function `logging.getLogger` has no rule",
+   288
+  ],
+  [
+   "import of `discord.ext` has no rule",
+   266
+  ],
+  [
+   "import of `types` has no rule",
+   222
+  ],
+  [
+   "try/except has no error mapping table in v1; the try body is emitted, the handlers are not",
+   213
+  ],
+  [
+   "method `insert` has no rule",
+   180
+  ],
+  [
+   "expression Slice is not supported in v1",
+   179
+  ],
+  [
+   "import of `random` has no rule",
+   178
+  ],
+  [
+   "import of `time` has no rule",
+   171
+  ],
+  [
+   "return type annotation has no Rust equivalent in v1",
+   165
+  ],
+  [
+   "variadic parameters (*args/**kwargs) are not supported in v1",
+   164
+  ],
+  [
+   "import of `core.game.hub` has no rule",
+   158
+  ],
+  [
+   "import of `unittest.mock` has no rule",
+   155
+  ],
+  [
+   "import of `typing` has no rule",
+   146
+  ],
+  [
+   "unknown function `getattr` (no rule; not defined in this module)",
+   146
+  ],
+  [
+   "method `strip` has no rule",
+   144
+  ],
+  [
+   "import of `datetime` has no rule",
+   139
+  ],
+  [
+   "statement Assert is not supported in v1",
+   138
+  ],
+  [
+   "method `dirname` has no rule",
+   136
+  ],
+  [
+   "inheritance from discord.ui.View is not supported in v1",
+   136
+  ],
+  [
+   "import of `tempfile` has no rule",
+   134
+  ],
+  [
+   "import of `io` has no rule",
+   133
+  ],
+  [
+   "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)",
+   131
+  ],
+  [
+   "method `Choice` has no rule",
+   131
+  ],
+  [
+   "field `id` has no usable type annotation (from the __init__ parameter)",
+   125
+  ],
+  [
+   "import of `core.support` has no rule",
+   121
+  ],
+  [
+   "inheritance from discord.ui.Button is not supported in v1",
+   111
+  ]
+ ],
+ "failed_files": [],
+ "worst_files": [
+  {
+   "file": "core/support/server_assist/features/luna_ai.py",
+   "total": 1734,
+   "converted": 1432,
+   "unsupported": 302
+  },
+  {
+   "file": "core/support/common.py",
+   "total": 611,
+   "converted": 391,
+   "unsupported": 220
+  },
+  {
+   "file": "core/support/sns.py",
+   "total": 697,
+   "converted": 539,
+   "unsupported": 158
+  },
+  {
+   "file": "keep_alive.py",
+   "total": 682,
+   "converted": 543,
+   "unsupported": 139
+  },
+  {
+   "file": "core/general/miq/miq.py",
+   "total": 1093,
+   "converted": 958,
+   "unsupported": 135
+  },
+  {
+   "file": "core/support/server_assist/features/welcome.py",
+   "total": 920,
+   "converted": 785,
+   "unsupported": 135
+  },
+  {
+   "file": "core/general/ai/ai_latex.py",
+   "total": 979,
+   "converted": 857,
+   "unsupported": 122
+  },
+  {
+   "file": "core/general/ai/ai_context.py",
+   "total": 677,
+   "converted": 557,
+   "unsupported": 120
+  },
+  {
+   "file": "tests/test_worldbox_chat.py",
+   "total": 306,
+   "converted": 189,
+   "unsupported": 117
+  },
+  {
+   "file": "activity_media_worker.py",
+   "total": 561,
+   "converted": 449,
+   "unsupported": 112
+  },
+  {
+   "file": "core/support/server_analytics/render.py",
+   "total": 667,
+   "converted": 559,
+   "unsupported": 108
+  },
+  {
+   "file": "core/general/action_registry.py",
+   "total": 531,
+   "converted": 426,
+   "unsupported": 105
+  },
+  {
+   "file": "core/game/hub/game_records.py",
+   "total": 741,
+   "converted": 646,
+   "unsupported": 95
+  },
+  {
+   "file": "tests/test_worldbox_discord.py",
+   "total": 500,
+   "converted": 408,
+   "unsupported": 92
+  },
+  {
+   "file": "tests/test_all_commands.py",
+   "total": 423,
+   "converted": 335,
+   "unsupported": 88
+  },
+  {
+   "file": "api/app.py",
+   "total": 233,
+   "converted": 146,
+   "unsupported": 87
+  },
+  {
+   "file": "core/support/server_assist/features/timed.py",
+   "total": 357,
+   "converted": 271,
+   "unsupported": 86
+  },
+  {
+   "file": "core/vc/globalvc/rooms.py",
+   "total": 302,
+   "converted": 219,
+   "unsupported": 83
+  },
+  {
+   "file": "core/support/server_assist/features/automod.py",
+   "total": 606,
+   "converted": 525,
+   "unsupported": 81
+  },
+  {
+   "file": "core/support/server_assist/features/embedbuilder.py",
+   "total": 436,
+   "converted": 355,
+   "unsupported": 81
+  },
+  {
+   "file": "core/support/quest.py",
+   "total": 364,
+   "converted": 284,
+   "unsupported": 80
+  },
+  {
+   "file": "code-harness/harness/cli.py",
+   "total": 165,
+   "converted": 86,
+   "unsupported": 79
+  },
+  {
+   "file": "core/support/ticket/cog.py",
+   "total": 493,
+   "converted": 414,
+   "unsupported": 79
+  },
+  {
+   "file": "tools/economy_reset.py",
+   "total": 583,
+   "converted": 508,
+   "unsupported": 75
+  },
+  {
+   "file": "core/support/server_assist/features/customreplies.py",
+   "total": 373,
+   "converted": 302,
+   "unsupported": 71
+  },
+  {
+   "file": "core/game/gambling/gambling.py",
+   "total": 633,
+   "converted": 563,
+   "unsupported": 70
+  },
+  {
+   "file": "core/support/localization/localization.py",
+   "total": 562,
+   "converted": 493,
+   "unsupported": 69
+  },
+  {
+   "file": "core/vc/music/common.py",
+   "total": 322,
+   "converted": 253,
+   "unsupported": 69
+  },
+  {
+   "file": "core/game/clan/clan.py",
+   "total": 515,
+   "converted": 447,
+   "unsupported": 68
+  },
+  {
+   "file": "core/general/ai/ai_deepai_code.py",
+   "total": 395,
+   "converted": 327,
+   "unsupported": 68
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 18,
+ "converted": 8,
+ "coverage_percent": 44.4,
+ "full": 3,
+ "partial": 5,
+ "unsupported_count": 10,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `contextlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tools` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:12:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `_row` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:25:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:29:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `statements` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:50:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:100:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_import_bot_kv_json.py:22:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type inferred as Self from the return expressions (no return annotation in the source)"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

@@ -1,0 +1,47 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_majority.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 7,
+ "converted": 2,
+ "coverage_percent": 28.6,
+ "full": 2,
+ "partial": 0,
+ "unsupported_count": 5,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_majority.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_majority.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.majority.majority` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_majority.py:8:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_majority.py:16:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_majority.py:55:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

@@ -1,0 +1,59 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_cipher.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 19,
+ "converted": 12,
+ "coverage_percent": 63.2,
+ "full": 12,
+ "partial": 0,
+ "unsupported_count": 7,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cipher.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cipher.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.cipher.cipher` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cipher.py:9:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cipher.py:15:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `actual` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cipher.py:19:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cipher.py:31:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cipher.py:118:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

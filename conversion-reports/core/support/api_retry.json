@@ -1,0 +1,71 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 25,
+ "converted": 16,
+ "coverage_percent": 64.0,
+ "full": 15,
+ "partial": 1,
+ "unsupported_count": 9,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `collections.abc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:15:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:18:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `operation` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:8:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `TypeVar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:9:28",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:9:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

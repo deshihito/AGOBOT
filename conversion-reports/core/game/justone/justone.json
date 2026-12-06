@@ -1,0 +1,65 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 184,
+ "converted": 176,
+ "coverage_percent": 95.7,
+ "full": 175,
+ "partial": 1,
+ "unsupported_count": 8,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unicodedata` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unicodedata.normalize` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:40:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `hints` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:54:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

@@ -1,0 +1,65 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 12,
+ "converted": 4,
+ "coverage_percent": 33.3,
+ "full": 3,
+ "partial": 1,
+ "unsupported_count": 8,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `math` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `urllib.parse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:12:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `url` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:43:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:51:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `state` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:9:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

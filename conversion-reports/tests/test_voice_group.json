@@ -1,0 +1,197 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 63,
+ "converted": 33,
+ "coverage_percent": 52.4,
+ "full": 23,
+ "partial": 10,
+ "unsupported_count": 30,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `inspect` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:35:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:36:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `numpy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:38:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.ai` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:39:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:40:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.legacy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:41:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:42:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:43:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:44:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.karaoke` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:45:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.music` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:46:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.rec` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:47:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.transcription` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:48:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voicechanger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:49:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tests.test_all_commands` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:50:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tests.test_music_group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:51:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tests.test_voice_session` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:54:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:120:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:207:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:238:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:263:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:312:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:348:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Base is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:30:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:33:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:376:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

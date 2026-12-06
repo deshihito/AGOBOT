@@ -1,0 +1,66 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 34,
+ "converted": 28,
+ "coverage_percent": 82.4,
+ "full": 23,
+ "partial": 5,
+ "unsupported_count": 6,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:21:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:48:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:74:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:88:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:13:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type inferred as Vec<String> from the return expressions (no return annotation in the source)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:17:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type inferred as Vec<String> from the return expressions (no return annotation in the source)"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

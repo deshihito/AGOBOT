@@ -1,0 +1,164 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 131,
+ "converted": 107,
+ "coverage_percent": 81.7,
+ "full": 88,
+ "partial": 19,
+ "unsupported_count": 24,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `ast` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:6:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Path` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:6:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resolve` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:9:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:11:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rglob` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:12:8",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:13:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:13:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:13:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `ast.parse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:16:20",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `ast.walk` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:17:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:17:57",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:20:71",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:22:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:24:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:26:12",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:28:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `relative_to` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:30:0",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:30:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:31:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:31:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:31:0",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/generate_l10n_catalog.py:31:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write_text` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
+}

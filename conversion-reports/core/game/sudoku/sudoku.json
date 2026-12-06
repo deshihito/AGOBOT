@@ -1,0 +1,119 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 39,
+ "converted": 22,
+ "coverage_percent": 56.4,
+ "full": 21,
+ "partial": 1,
+ "unsupported_count": 17,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hashlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:24:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `grid` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:31:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `grid` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:45:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `grid` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:68:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `grid` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:87:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:108:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `hashlib.sha256` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `hexdigest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:79",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `int` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:132:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:136:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:152:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

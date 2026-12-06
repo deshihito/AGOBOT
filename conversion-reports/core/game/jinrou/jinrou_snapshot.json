@@ -1,0 +1,65 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 27,
+ "converted": 19,
+ "coverage_percent": 70.4,
+ "full": 19,
+ "partial": 0,
+ "unsupported_count": 8,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:41:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `member` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:45:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:97:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:115:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:127:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:31:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

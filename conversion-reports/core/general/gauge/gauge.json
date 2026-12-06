@@ -1,0 +1,31 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/general/gauge/gauge.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 147,
+ "converted": 145,
+ "coverage_percent": 98.6,
+ "full": 142,
+ "partial": 3,
+ "unsupported_count": 2,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/gauge/gauge.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/gauge/gauge.py:47:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `teams` has no usable type annotation (from the __init__ parameter)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
+}

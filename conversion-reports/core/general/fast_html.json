@@ -1,0 +1,191 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 100,
+ "converted": 71,
+ "coverage_percent": 71.0,
+ "full": 63,
+ "partial": 8,
+ "unsupported_count": 29,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `base64` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hashlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `hmac` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:24:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.attachment_wait` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:57:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `message` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:66:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `att` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:82:34",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:88:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `url` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:94:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `base64.urlsafe_b64encode` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:94:48",
+   "node": "Constant",
+   "rule": null,
+   "reason": "literal of type bytes is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:94:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rstrip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:94:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:98:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `os.getenv` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:98:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:99:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:102:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:127:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from AttachmentWaitCancelView is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:138:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.View is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:181:4",
+   "node": "Expr",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:183:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:214:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:32:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:42:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `os.getenv` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/fast_html.py:41:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rstrip` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

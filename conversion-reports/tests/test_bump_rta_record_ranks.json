@@ -1,0 +1,137 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 30,
+ "converted": 10,
+ "coverage_percent": 33.3,
+ "full": 9,
+ "partial": 1,
+ "unsupported_count": 20,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.game` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.helpers` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:28:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:33:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `filters` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:80:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "__init__ parameter `db` has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:83:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:87:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `combined_ranks` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:229:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `db` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:240:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `db` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:247:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:252:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:256:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:504:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:25:5",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:25:5",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `datetime` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:513:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

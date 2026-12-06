@@ -1,0 +1,275 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 145,
+ "converted": 102,
+ "coverage_percent": 70.3,
+ "full": 77,
+ "partial": 25,
+ "unsupported_count": 43,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `ast` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `importlib.util` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:13:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:23:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:23:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:23:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `ast.parse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:25:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:27:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:28:27",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `ast.literal_eval` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:29:4",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:34:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:35:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:35:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_state_lines` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:51:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:52:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:53:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:54:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:59:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:59:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_state_lines` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:68:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:69:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:71:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:71:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_state_lines` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:81:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:82:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:87:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:88:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:89:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:91:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:92:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `set` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:93:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `glob` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:94:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:94:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:94:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `findall` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:94:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:96:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:96:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:96:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `findall` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:95:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:99:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `set` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:99:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sorted` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_state.py:100:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

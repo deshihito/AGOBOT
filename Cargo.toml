@@ -2,37 +2,10 @@
 name = "agobot"
 version = "0.1.0"
 edition = "2021"
-description = "AGO BOT — Rust rewrite of deshihito/BOT"
-license = "MIT"
+
+[lib]
+name = "agobot"
+path = "src/lib.rs"
 
 [dependencies]
-poise = "0.6"
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time", "process", "fs"] }
-reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
-songbird = { version = "0.4", features = ["serenity", "builtin-queue", "receive"] }
-# songbird の入力（YoutubeDl / HttpRequest）が要求する reqwest 0.11。本体の 0.12 と併存させる。
-reqwest011 = { package = "reqwest", version = "0.11", default-features = false, features = ["rustls-tls"] }
-indexmap = "2"
 serde_json = "1"
-encoding_rs = "0.8"
-async-trait = "0.1"
-# songbird の File 入力が使う symphonia の対応形式を有効化する（機能統合で songbird 側にも効く）。
-symphonia = { version = "0.5", default-features = false, features = ["wav", "mp3", "ogg", "flac", "isomp4", "mkv", "aac", "vorbis", "pcm"] }
-rand = "0.8"
-unicode-normalization = "0.1"
-image = "0.25"
-imageproc = "0.25"
-ab_glyph = "0.2"
-tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-pdf-extract = "0.12.1"
-# all_stats の statvfs / uname と terminal の PTY（openpty）に使う。
-libc = "0.2"
-zip = { version = "2", default-features = false, features = ["deflate"] }
-# 立体音響 DSP（HRTF 畳み込み・スピーカー FIR）の FFT。symphonia 経由で
-# 既に依存ツリーにあるものを直接使う。
-rustfft = "6"
-quick-xml = "0.42.0"
-
-[profile.release]
-opt-level = 3

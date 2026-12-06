@@ -1,0 +1,311 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 112,
+ "converted": 63,
+ "coverage_percent": 56.2,
+ "full": 57,
+ "partial": 6,
+ "unsupported_count": 49,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.circulation` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:20:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `fail_load` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:47:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Exception is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:53:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `none_on_positive` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:96:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `pay_calls` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:121:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:170:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:206:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from WorkerCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:238:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from WorkerCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:374:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from WorkerCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:423:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from WorkerCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:470:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from WorkerCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:555:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from WorkerCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:621:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from WorkerCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:691:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:896:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:914:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:935:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:992:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.circulation.worldbox_economy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:994:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:995:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:996:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:997:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:998:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:999:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `apply_metric` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1000:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1001:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1002:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1003:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1004:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1005:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1009:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.worldbox.state` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1011:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1011:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_state_lines` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1025:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1026:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1027:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1028:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1029:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1030:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1030:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_state_lines` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1034:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1037:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from FakeKV is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1062:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from FakeKV is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1074:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:988:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

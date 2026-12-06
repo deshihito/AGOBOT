@@ -1,0 +1,185 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 98,
+ "converted": 70,
+ "coverage_percent": 71.4,
+ "full": 59,
+ "partial": 11,
+ "unsupported_count": 28,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `array` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:21:20",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:21:53",
+   "node": "Constant",
+   "rule": null,
+   "reason": "literal of type bytes is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:21:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ljust` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:23:15",
+   "node": "Constant",
+   "rule": null,
+   "reason": "literal of type bytes is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:26:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `array.array` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:28:18",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `array.array` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:29:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `frombytes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:30:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:34:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `array.array` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:35:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `extend` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:36:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tobytes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:39:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.AudioSource is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:143:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from voice_recv.AudioSink is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:192:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:200:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:208:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:213:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:218:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:225:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:230:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:242:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voice_media.py:16:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

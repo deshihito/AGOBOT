@@ -1,0 +1,12 @@
+#[path = "game.rs"]
+pub mod game;
+#[path = "general.rs"]
+pub mod general;
+#[path = "help.rs"]
+pub mod help;
+#[path = "quick.rs"]
+pub mod quick;
+#[path = "support.rs"]
+pub mod support;
+#[path = "vc.rs"]
+pub mod vc;

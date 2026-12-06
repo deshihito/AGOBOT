@@ -1,0 +1,749 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 979,
+ "converted": 857,
+ "coverage_percent": 87.5,
+ "full": 778,
+ "partial": 79,
+ "unsupported_count": 122,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:23:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:46:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Exception is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:52:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:53:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:54:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:55:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:56:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:61:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:62:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:80:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:81:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:82:4",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:114:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `search` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:115:8",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:117:8",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:119:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:121:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:121:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:121:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:122:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:124:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:124:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:127:8",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:129:8",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:139:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:140:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `matplotlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:141:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `matplotlib.backends.backend_agg` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:142:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `matplotlib.figure` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:146:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:147:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rc_context` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:148:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:148:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Figure` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:149:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FigureCanvasAgg` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:150:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_renderer` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:154:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:154:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:155:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_window_extent` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:159:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:161:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_size_inches` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:163:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `zip` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:165:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_position` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:167:18",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:168:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:168:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `savefig` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:169:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getvalue` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:224:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.fullmatch` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:230:20",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:237:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `match` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:256:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:257:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:258:68",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:258:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:261:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:262:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:262:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:262:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:263:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:263:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:263:66",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:263:66",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:263:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:266:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:267:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:267:53",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:267:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:267:53",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:267:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:272:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:272:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:273:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:345:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `matplotlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:346:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `PIL` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:348:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_data_path` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:349:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `truetype` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:350:23",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:350:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:350:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:352:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getlength` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:352:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:353:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:355:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:356:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:358:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `zip` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:358:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:359:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:360:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:360:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:363:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:363:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:365:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:366:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:366:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:368:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getvalue` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:368:31",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:25:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:66:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:67:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:75:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:86:0",
+   "node": "AnnAssign",
+   "rule": null,
+   "reason": "annotated assignment has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:108:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:109:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:134:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `threading.Lock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:205:9",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:211:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `zip` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:211:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:212:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `zip` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:212:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:214:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:215:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:216:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:217:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:218:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:219:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:277:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:286:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:319:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:371:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

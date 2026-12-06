@@ -1,0 +1,125 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 20,
+ "converted": 2,
+ "coverage_percent": 10.0,
+ "full": 2,
+ "partial": 0,
+ "unsupported_count": 18,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.legacy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.tts` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.music.panel` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.music.search` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.music.state` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:21:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `send_result` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:30:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:42:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:58:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:98:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from StateMixin, SearchMixin, PanelMixin is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:102:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `events` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:115:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `mid` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:125:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:172:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

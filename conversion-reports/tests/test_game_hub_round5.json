@@ -1,0 +1,53 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub_round5.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 25,
+ "converted": 19,
+ "coverage_percent": 76.0,
+ "full": 16,
+ "partial": 3,
+ "unsupported_count": 6,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub_round5.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub_round5.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub_round5.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.game_guides` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub_round5.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.party_ranking` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub_round5.py:15:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub_round5.py:51:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

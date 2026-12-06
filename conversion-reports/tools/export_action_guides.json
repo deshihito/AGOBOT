@@ -1,0 +1,139 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 121,
+ "converted": 101,
+ "coverage_percent": 83.5,
+ "full": 83,
+ "partial": 18,
+ "unsupported_count": 20,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `argparse` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:34:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:36:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:38:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `cogs.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:40:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:42:8",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:44:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:51:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:53:11",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:60:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:133:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:29:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:141:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `argparse.ArgumentParser` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:143:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:143:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:144:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_args` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:150:8",
+   "node": "Call",
+   "rule": "py-print",
+   "reason": "print keyword arguments (sep/end/file) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:152:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:157:4",
+   "node": "Raise",
+   "rule": "py-try-except",
+   "reason": "raise is not supported in v1 (no exception mapping)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
+}

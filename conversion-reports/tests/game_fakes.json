@@ -1,0 +1,179 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 69,
+ "converted": 42,
+ "coverage_percent": 60.9,
+ "full": 31,
+ "partial": 11,
+ "unsupported_count": 27,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `contextlib` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `itertools` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:26:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:38:0",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@contextlib.contextmanager` is unsupported by default"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:38:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `scale` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:45:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:80:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:95:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "__init__ parameter `role_id` has no usable type annotation"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:99:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:123:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:153:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:174:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `interaction` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:207:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:218:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:234:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `channels` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:249:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `author` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:263:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:21:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:24:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:31:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:31:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PartyRanking` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:34:7",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `itertools.count` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:276:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/game_fakes.py:280:0",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

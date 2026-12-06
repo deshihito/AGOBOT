@@ -1,0 +1,47 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 7,
+ "converted": 2,
+ "coverage_percent": 28.6,
+ "full": 1,
+ "partial": 1,
+ "unsupported_count": 5,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tempfile` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.hub.game_records` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py:9:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py:42:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

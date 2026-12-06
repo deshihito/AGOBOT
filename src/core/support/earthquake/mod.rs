@@ -1,0 +1,14 @@
+#[path = "__init__.rs"]
+pub mod __init__;
+#[path = "badge.rs"]
+pub mod badge;
+#[path = "cog.rs"]
+pub mod cog;
+#[path = "feed.rs"]
+pub mod feed;
+#[path = "map_render.rs"]
+pub mod map_render;
+#[path = "render.rs"]
+pub mod render;
+#[path = "store.rs"]
+pub mod store;

@@ -1,0 +1,719 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 306,
+ "converted": 189,
+ "coverage_percent": 61.8,
+ "full": 163,
+ "partial": 26,
+ "unsupported_count": 117,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.general.circulation` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:9:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `records` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:30:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:45:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:46:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:47:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:48:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:49:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:50:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:56:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:61:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:61:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:62:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:62:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `asyncio.run` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:63:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:64:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:65:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:69:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:73:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:73:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:74:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:74:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `asyncio.run` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:75:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:76:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:77:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:81:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:84:18",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:87:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:87:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:89:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:89:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:90:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:90:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `asyncio.run` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:91:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:92:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:97:8",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async methods are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:100:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:103:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:103:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:104:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:113:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:118:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:118:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:119:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:120:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:121:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:122:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:128:4",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from FakeKV is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:134:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:138:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DeleteFailsKV` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:139:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:139:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:140:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:140:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `asyncio.run` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:141:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:143:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:143:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `asyncio.run` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:144:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:151:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:155:18",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:156:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:156:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:157:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:157:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:158:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:159:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:160:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:167:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:171:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `time.time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:172:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:172:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:173:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:173:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:174:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:175:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:176:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:177:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:184:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:189:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:189:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:190:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:191:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:192:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:193:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:195:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:196:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:202:4",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from FakeKV is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:210:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:214:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RaceLostKV` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:215:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:215:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:216:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:217:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:222:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:222:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_outbox_entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:223:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:224:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:225:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:227:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:227:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_outbox_entry` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:228:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:229:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:230:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:235:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:239:4",
+   "node": "AsyncFunctionDef",
+   "rule": null,
+   "reason": "async functions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:244:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:245:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:244:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:245:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:247:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:247:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorldBoxChatWorker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:248:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:249:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:250:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:251:4",
+   "node": "Assert",
+   "rule": null,
+   "reason": "statement Assert is not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

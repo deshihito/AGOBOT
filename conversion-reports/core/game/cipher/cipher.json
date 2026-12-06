@@ -1,0 +1,53 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 179,
+ "converted": 173,
+ "coverage_percent": 96.6,
+ "full": 173,
+ "partial": 0,
+ "unsupported_count": 6,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `itertools` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `random` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:42:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `code` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:46:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `teams` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:39:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `itertools.permutations` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:39:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list` (no rule; not defined in this module)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

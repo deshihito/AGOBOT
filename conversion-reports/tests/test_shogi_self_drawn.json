@@ -1,0 +1,71 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 42,
+ "converted": 33,
+ "coverage_percent": 78.6,
+ "full": 23,
+ "partial": 10,
+ "unsupported_count": 9,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.shogi.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.shogi.shogi_engine` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py:25:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `img` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py:30:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `img` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py:39:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py:16:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py:19:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_shogi_self_drawn.py:75:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

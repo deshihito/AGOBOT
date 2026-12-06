@@ -1,0 +1,167 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 51,
+ "converted": 26,
+ "coverage_percent": 51.0,
+ "full": 25,
+ "partial": 1,
+ "unsupported_count": 25,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `unittest.mock` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.rta.worker` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.game.seizon.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.api_client` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.public_ranking.cog` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:24:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `cm` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:29:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:47:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from WorkerMixin is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:51:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:59:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:87:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:88:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `types.SimpleNamespace` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:91:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:91:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:95:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:129:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:20:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:20:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `APIError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:21:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:21:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `APIError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_periodic_api_error_logging.py:158:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `unittest.main` has no rule"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

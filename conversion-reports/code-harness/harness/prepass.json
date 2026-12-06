@@ -1,0 +1,251 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 283,
+ "converted": 244,
+ "coverage_percent": 86.2,
+ "full": 196,
+ "partial": 48,
+ "unsupported_count": 39,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `subprocess` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tools` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:27:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:28:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `subprocess.run` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:34:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `splitlines` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:34:57",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:39:40",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `os.walk` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:40:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sorted` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:40:17",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:42:27",
+   "node": "MethodCall",
+   "rule": "py-path",
+   "reason": "Path method `relative_to` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:47:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:48:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `iterdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:49:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_dir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:49:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:48:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sorted` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:56:4",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:57:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stat` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:59:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_bytes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:62:7",
+   "node": "Constant",
+   "rule": null,
+   "reason": "literal of type bytes is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:62:23",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:66:22",
+   "node": "Constant",
+   "rule": null,
+   "reason": "literal of type bytes is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:66:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `count` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:66:51",
+   "node": "Constant",
+   "rule": null,
+   "reason": "literal of type bytes is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:66:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `endswith` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:73:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `is_denied` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:83:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sum` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:92:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:97:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:97:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sorted` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:97:77",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:100:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:100:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sorted` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:100:67",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:104:23",
+   "node": "JoinedStr",
+   "rule": "py-print",
+   "reason": "f-string format specifiers are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:106:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `set` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:106:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `set` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:113:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `files` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/prepass.py:149:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `root` has no usable type annotation (type inference is out of scope in v1)"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

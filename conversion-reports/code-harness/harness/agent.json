@@ -1,0 +1,197 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 216,
+ "converted": 186,
+ "coverage_percent": 86.1,
+ "full": 163,
+ "partial": 23,
+ "unsupported_count": 30,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `subprocess` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:7:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:8:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `uuid` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `concurrent.futures` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `datetime` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `config` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `deepai` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `prepass` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `tools` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:46:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `re.sub` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:46:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:47:14",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:47:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:50:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:65:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_dir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:67:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `iterdir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:67:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_dir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:67:62",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:67:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sorted` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:84:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:86:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:89:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `root` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:540:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `messages` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:556:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `messages` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:565:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `text` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:570:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `args` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:612:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `args` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:621:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `splitlines` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/agent.py:622:17",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

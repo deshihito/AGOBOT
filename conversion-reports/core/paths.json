@@ -1,0 +1,47 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/paths.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 67,
+ "converted": 62,
+ "coverage_percent": 92.5,
+ "full": 48,
+ "partial": 14,
+ "unsupported_count": 5,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:26:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_file` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:26:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_dir` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:54:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:59:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}

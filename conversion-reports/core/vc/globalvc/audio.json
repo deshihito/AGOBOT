@@ -1,0 +1,377 @@
+{
+ "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py",
+ "from": "python",
+ "to": "rust",
+ "total_nodes": 152,
+ "converted": 92,
+ "coverage_percent": 60.5,
+ "full": 82,
+ "partial": 10,
+ "unsupported_count": 60,
+ "unsupported": [
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:1:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `__future__` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:2:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `array` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:3:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `asyncio` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:4:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `dataclasses` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:5:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `io` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:6:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `logging` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:9:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `threading` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:10:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `time` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:11:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `types` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:12:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `typing` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:13:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:14:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.opus` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:15:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:16:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `discord.ext` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:17:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:18:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.legacy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:19:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_session` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:20:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_recv_patch` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:21:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.support.messages` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:22:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.voice_media` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:28:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:29:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:30:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.rooms` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:31:0",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `core.vc.globalvc.common` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:39:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from voice_recv.AudioSink is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:119:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:119:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `frombuffer` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:119:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astype` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:120:28",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:121:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:121:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `frombuffer` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:122:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:122:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clip` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:123:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astype` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:123:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tobytes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:126:18",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `array.array` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:127:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `frombytes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:129:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `byteswap` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:131:83",
+   "node": "Starred",
+   "rule": null,
+   "reason": "starred expressions are not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:131:79",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `zip` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:131:53",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sum` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:131:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `array.array` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:133:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `byteswap` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:134:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tobytes` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:137:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `buf` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:147:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.AudioSource is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:214:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `error` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:219:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:245:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:245:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:249:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:264:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from Exception is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:272:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:279:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "parameter `origin_vc` has no usable type annotation (type inference is out of scope in v1)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:309:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.AudioSource is not supported in v1"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:23:0",
+   "node": "Try",
+   "rule": "py-try-except",
+   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:24:4",
+   "node": "Import",
+   "rule": null,
+   "reason": "import of `numpy` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:33:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "module function `logging.getLogger` has no rule"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:36:0",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `patch_voice_recv_client` (no rule; not defined in this module)"
+  },
+  {
+   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:109:11",
+   "node": "Constant",
+   "rule": null,
+   "reason": "literal of type bytes is not supported in v1"
+  }
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
+}
