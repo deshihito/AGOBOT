@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-10-21T00:01:14+09:00",
+  "categories": [
+    { "id": "game", "label": "ゲーム", "description": "ゲームを選び、ルール確認と募集を始めます。", "guide": null },
+    { "id": "general", "label": "一般機能", "description": "コイン・ランキング、生存確認、ショートカットを操作します。", "guide": null },
+    { "id": "help", "label": "ヘルプ", "description": "コマンドの使い方をカテゴリまたは名前から探します。", "guide": null },
+    { "id": "vc", "label": "VC・音楽", "description": "ボイスチャンネルと音楽の機能を操作します。", "guide": null },
+    { "id": "support", "label": "サポート", "description": "サーバー運用、通知、イベントに関する機能です。", "guide": null }
+  ],
+  "commands": [
+    { "name": "game", "kind": "slash", "category": "game", "summary": "パーティーゲームとダンジョンのルール確認と開始", "usage": "/game", "options": [], "permissions": [], "guild_only": false, "aliases": [], "hidden": false, "guide": null },
+    { "name": "general", "kind": "slash", "category": "general", "summary": "一般機能の操作パネルを表示します", "usage": "/general", "options": [], "permissions": [], "guild_only": false, "aliases": [], "hidden": false, "guide": null },
+    { "name": "help", "kind": "slash", "category": "help", "summary": "コマンドの一覧と使い方を表示します", "usage": "/help [command:<文字>]", "options": [{ "name": "command", "type": "string", "required": false, "description": "使い方を見たいコマンド（入力すると候補が出ます）" }], "permissions": [], "guild_only": false, "aliases": [], "hidden": false, "guide": null },
+    { "name": "vc", "kind": "slash", "category": "vc", "summary": "音楽・ボイス機能の操作パネルを表示します", "usage": "/vc", "options": [], "permissions": [], "guild_only": false, "aliases": [], "hidden": false, "guide": null },
+    { "name": "support", "kind": "slash", "category": "support", "summary": "サポート機能の操作パネルを表示します", "usage": "/support", "options": [], "permissions": [], "guild_only": true, "aliases": [], "hidden": false, "guide": null }
+  ]
+}

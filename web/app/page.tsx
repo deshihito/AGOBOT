@@ -1,0 +1,142 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { COMMAND_GUIDES, GAME_COUNT, TOTAL_FUNCTIONS } from "@/lib/command-guides";
+import { isBotApiConfigured, kvGet } from "@/lib/bot-api";
+import {
+  BOT_STATUS_KEY,
+  BOT_STATUS_NAMESPACE,
+  isBotStatusFresh,
+  parseBotStatusSnapshot,
+  type BotStatusSnapshot,
+} from "@/lib/site";
+import { InviteButton } from "./InviteCta";
+import HomeIntro from "./HomeIntro";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+export const dynamic = "force-dynamic";
+
+async function loadBotStatus(): Promise<BotStatusSnapshot | null> {
+  if (!isBotApiConfigured()) return null;
+  try {
+    return parseBotStatusSnapshot(await kvGet(BOT_STATUS_NAMESPACE, BOT_STATUS_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function formatDateTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+const HOME_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "AGOBOT",
+  applicationCategory: "CommunicationApplication",
+  operatingSystem: "Discord",
+  inLanguage: "ja",
+  description:
+    `ゲーム${GAME_COUNT}種・音楽とVC・コイン経済・サーバー運営・AIまで、${TOTAL_FUNCTIONS}の機能を6つのスラッシュコマンドに集約した多機能Discordボット。`,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+};
+
+export default async function Home() {
+  const botStatus = await loadBotStatus();
+  const statusFresh = botStatus !== null && isBotStatusFresh(botStatus);
+  return (
+    <>
+      <HomeIntro />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD) }}
+      />
+      <section className="home-video">
+        <h2>紹介動画</h2>
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          preload="metadata"
+          poster="/video/intro-poster.jpg"
+          src="/video/intro.mp4"
+        />
+      </section>
+      <section className="home-hero">
+        <div className="home-brand">
+          <img src="/img/nomal.png" alt="AGOBOT" />
+          <span className="home-brand-name">AGOBOT</span>
+        </div>
+        <h1>使いたいこと、全部このボットでいい。</h1>
+        <p className="home-hero-actions">
+          <InviteButton className="primary-link invite-hero" />
+          <Link href="/commands">コマンド一覧を見る</Link>
+        </p>
+      </section>
+      <section className="home-entries" aria-label="コマンドと遊び場への入口">
+        <h2>コマンドから探す</h2>
+        <nav className="home-command-grid" aria-label="コマンド">
+          {COMMAND_GUIDES.map((guide) => (
+            <Link key={guide.slug} href={`/commands/${guide.slug}`} className="home-command-link">
+              <code>{guide.command}</code>
+              <span>{guide.title}</span>
+            </Link>
+          ))}
+        </nav>
+        <h2 style={{ marginTop: 26 }}>遊ぶ・見る</h2>
+        <nav className="home-command-grid" aria-label="遊ぶ・見る">
+          <Link href="/games" className="home-command-link">
+            <span>ゲーム</span>
+            <span>ブラウザでそのまま遊べる</span>
+          </Link>
+          <Link href="/ranking" className="home-command-link">
+            <span>ランキング</span>
+            <span>全サーバー横断の記録</span>
+          </Link>
+        </nav>
+      </section>
+      <section className="home-repeater" aria-label="よく使うページと更新情報">
+        <div>
+          <h2>よく使うページ</h2>
+          <nav className="quick-links" aria-label="クイックリンク">
+            <Link href="/dashboard">ダッシュボード</Link>
+            <Link href="/status">ステータス</Link>
+            <Link href="/ranking">ランキング</Link>
+            <Link href="/games">ゲーム</Link>
+          </nav>
+        </div>
+        <div>
+          <h2>更新情報</h2>
+          <ul className="home-updates">
+            {botStatus ? (
+              <li>
+                Bot の稼働状況：{statusFresh ? "稼働中" : "最新の状態を確認中"}
+                <span className="muted">（最終確認 {formatDateTime(botStatus.updated_at)}）</span>{" "}
+                <Link href="/status">ステータスを見る</Link>
+              </li>
+            ) : (
+              <li>
+                Bot の稼働状況は <Link href="/status">ステータス</Link> で確認できます。
+              </li>
+            )}
+            <li>
+              ランキングは1時間ごとに更新されます。<Link href="/ranking">ランキングを見る</Link>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
