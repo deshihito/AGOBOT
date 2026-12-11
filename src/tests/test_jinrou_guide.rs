@@ -264,6 +264,21 @@ impl __XlatePattern {
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_jinrou_guide.py:7:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_jinrou_guide.py:14:0)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_jinrou_guide.py:15:0)
@@ -273,6 +288,11 @@ impl __XlatePattern {
 // project import `core.game.jinrou` resolved via crate::
 
 // UNIMPLEMENTED: function `view_text` has unannotated parameter(s): view (tests/test_jinrou_guide.py:20:0)
+
+pub fn __data_SLUG() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^[a-z0-9]+(?:-[a-z0-9]+)*$"))
+}
 
 // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): uid (tests/test_jinrou_guide.py:29:0)
 
@@ -289,24 +309,14 @@ impl __XlatePattern {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        for p in (ROOT, ROOT.join("tests")).into_iter() {
-            if !sys.path.contains(&format!("{}", p)) {
+        for p in (__data_ROOT(), __data_ROOT().join("tests")).into_iter() {
+            if !Vec::<String>::new().contains(&format!("{}", p)) {
                 {
                     let _ = 0;
                     let _ = format!("{}", p);
                 };
             }
         }
-        let mut SLUG = __XlatePattern::new(&"^[a-z0-9]+(?:-[a-z0-9]+)*$");
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

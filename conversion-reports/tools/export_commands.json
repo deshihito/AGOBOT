@@ -2,9 +2,9 @@
  "source": "tools/export_commands.py",
  "from": "python",
  "to": "rust",
- "total": 90,
- "full": 63,
- "partial": 16,
+ "total": 89,
+ "full": 60,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tools/export_commands.py:13:0",
@@ -117,6 +117,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tools/export_commands.py:26:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tools/export_commands.py:48:4",
    "node": "Function",
    "rule": "return-type-inference",
@@ -145,6 +151,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tools/export_commands.py:27:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tools/export_commands.py:28:4",

@@ -149,6 +149,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -602,6 +605,11 @@ pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
 // project import `core.support.person_analysis` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.person_analysis.cog"))
+}
+
 pub const CARD_FILENAME: &str = "person_analysis.png";
 
 // UNIMPLEMENTED: function `message_targets` has unannotated parameter(s): message (core/support/person_analysis/cog.py:36:0)
@@ -682,19 +690,4 @@ pub fn _started_date(started_at: String) -> String {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/person_analysis/cog.py:417:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.person_analysis.cog");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

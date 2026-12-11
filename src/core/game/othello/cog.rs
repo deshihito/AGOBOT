@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -76,6 +79,11 @@ pub use crate::core::game::hub::game_v2::GAME_MSG_ONLY_CURRENT_PLAYER;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel (core/game/othello/cog.py:13:0)
 
 // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/othello/cog.py:14:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.othello.cog"))
+}
 
 pub const GAME_ID: &str = "othello";
 
@@ -132,7 +140,6 @@ pub fn board_panel(title: String, body: String, filename: String) -> GamePanelVi
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/othello/cog.py:470:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.othello.cog");
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let (mut EMPTY, mut BLACK, mut WHITE) = (".", "●", "○");
     let mut DIRECTIONS =

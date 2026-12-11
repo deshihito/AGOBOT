@@ -146,6 +146,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -314,6 +317,11 @@ impl __XlatePattern {
 // typing import (Any) (erased)
 
 // UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/ai/ai_provider_router.py:13:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.ai.ai_provider_router"))
+}
 
 pub const AUTO_MODEL: &str = "ai/auto";
 
@@ -627,7 +635,6 @@ pub fn _retry_after(value: Option<String>) -> f64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.ai.ai_provider_router");
         let mut TIMEOUT = aiohttp.ClientTimeout();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

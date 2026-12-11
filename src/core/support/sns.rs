@@ -740,6 +740,26 @@ pub const _SNS_NS: &[(&str, &str)] = &[
     ("media", "http://search.yahoo.com/mrss/"),
 ];
 
+pub fn __data__YT_ID_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"UC[0-9A-Za-z_-]{22}"))
+}
+
+pub fn __data__X_USER_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[A-Za-z0-9_]{1,15}"))
+}
+
+pub fn __data__GH_OWNER_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?"))
+}
+
+pub fn __data__GH_REPO_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[A-Za-z0-9._-]{1,100}"))
+}
+
 pub const SNS_GITHUB_KINDS: &[(&str, &str)] =
     &[("prs", "PR"), ("issues", "Issue"), ("commits", "コミット")];
 
@@ -781,8 +801,8 @@ pub fn parse_github_repo(raw: String) -> String {
         let (mut owner, mut repo) = parts;
     }
     let mut repo = repo.removesuffix(".git");
-    if !(_GH_OWNER_RE.fullmatch(owner))
-        || !(_GH_REPO_RE.fullmatch(repo))
+    if !((__data__GH_OWNER_RE().fullmatch(&owner)).is_some())
+        || !((__data__GH_REPO_RE().fullmatch(&repo)).is_some())
         || std::collections::HashSet::from([".".to_string(), "..".to_string()]).contains(&repo)
     {
         __xlate_raise(
@@ -1152,7 +1172,7 @@ pub fn parse_x_username(raw: String) -> String {
                 .to_string()
         }
     };
-    if !(_X_USER_RE.fullmatch(name)) {
+    if !((__data__X_USER_RE().fullmatch(&name)).is_some()) {
         __xlate_raise(
             "SnsError|Exception|Exception",
             format!(
@@ -1334,11 +1354,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut SNS_POLL_SECONDS = _sns_env_int("SNS_POLL_SECONDS".to_string(), 300, 60);
-        let mut _YT_ID_RE = __XlatePattern::new(&"UC[0-9A-Za-z_-]{22}");
-        let mut _X_USER_RE = __XlatePattern::new(&"[A-Za-z0-9_]{1,15}");
-        let mut _GH_OWNER_RE =
-            __XlatePattern::new(&"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?");
-        let mut _GH_REPO_RE = __XlatePattern::new(&"[A-Za-z0-9._-]{1,100}");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

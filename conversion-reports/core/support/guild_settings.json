@@ -2,9 +2,9 @@
  "source": "core/support/guild_settings.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 54,
- "partial": 8,
+ "total": 100,
+ "full": 80,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/support/guild_settings.py:20:0",
@@ -59,18 +59,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function news_settings: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/guild_settings.py:181:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `WEATHER_DEFAULTS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/guild_settings.py:233:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `NEWS_DEFAULTS` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -93,10 +81,28 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/guild_settings.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/guild_settings.py:143:0",
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/guild_settings.py:181:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `WEATHER_DEFAULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/guild_settings.py:233:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `NEWS_DEFAULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/general/garden/garden.py",
  "from": "python",
  "to": "rust",
- "total": 223,
- "full": 179,
- "partial": 15,
+ "total": 256,
+ "full": 208,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/general/garden/garden.py:15:0",
@@ -173,12 +173,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/general/garden/garden.py:57:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `SPECIES` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -231,6 +225,42 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/garden/garden.py:29:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/garden/garden.py:40:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `WATER_BOOST_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/garden/garden.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `WATER_COOLDOWN_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/garden/garden.py:46:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `PRUNE_COOLDOWN_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/garden/garden.py:57:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SPECIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/garden/garden.py:83:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_STAGE_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/garden/garden.py:91:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -253,12 +283,6 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/general/garden/garden.py:83:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

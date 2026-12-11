@@ -203,6 +203,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -231,13 +234,38 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.garden.garden"))
+}
+
 pub const POT_COUNT: i64 = 3;
+
+pub fn __data_WATER_BOOST_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 2 * 3600)
+}
+
+pub fn __data_WATER_COOLDOWN_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 4 * 3600)
+}
+
+pub fn __data_PRUNE_COOLDOWN_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 24 * 3600)
+}
 
 pub const PRUNE_FORM_POINTS: f64 = 10.0;
 
 pub const WATER_FORM_POINTS: f64 = 2.0;
 
 pub const FORM_PASSIVE_PER_DAY: f64 = 1.0;
+
+pub fn __data_SPECIES() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "grass": serde_json::json!({ "name": "草", "mature_seconds": 12 * 3600 }), "tree": serde_json::json!({ "name": "木", "mature_seconds": 4 * 24 * 3600, "fruit_cycle_seconds": 24 * 3600 }), "bonsai": serde_json::json!({ "name": "盆栽", "mature_seconds": 7 * 24 * 3600 }) }))
+}
 
 pub const STAGE_SEED: &str = "seed";
 
@@ -246,6 +274,11 @@ pub const STAGE_SPROUT: &str = "sprout";
 pub const STAGE_GROWING: &str = "growing";
 
 pub const STAGE_MATURE: &str = "mature";
+
+pub fn __data__STAGE_LABELS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ STAGE_SEED: "種", STAGE_SPROUT: "芽", STAGE_GROWING: "成長中", STAGE_MATURE: "成熟" }))
+}
 
 pub fn __data_BONSAI_TRAITS() -> &'static Vec<String> {
     static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
@@ -501,22 +534,11 @@ pub fn _empty_records() -> HashMap<String, i64> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.garden.garden");
-        let mut WATER_BOOST_SECONDS = 2 * 3600;
-        let mut WATER_COOLDOWN_SECONDS = 4 * 3600;
-        let mut PRUNE_COOLDOWN_SECONDS = 24 * 3600;
-        // UNIMPLEMENTED: annotated assignment `SPECIES` has an unsupported type annotation (core/general/garden/garden.py:57:0)
         let mut _STAGE_THRESHOLDS: Vec<(f64, String)> = (
             (0.45, STAGE_GROWING),
             (0.12, STAGE_SPROUT),
             (0.0, STAGE_SEED),
         );
-        let mut _STAGE_LABELS = HashMap::from([
-            (STAGE_SEED.to_string(), "種"),
-            (STAGE_SPROUT.to_string(), "芽"),
-            (STAGE_GROWING.to_string(), "成長中"),
-            (STAGE_MATURE.to_string(), "成熟"),
-        ]);
         let mut _DEFAULT_PATH = default_path();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

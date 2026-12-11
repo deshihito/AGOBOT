@@ -181,6 +181,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.

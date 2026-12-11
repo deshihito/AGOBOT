@@ -2,9 +2,9 @@
  "source": "tests/test_story54.py",
  "from": "python",
  "to": "rust",
- "total": 32,
- "full": 17,
- "partial": 7,
+ "total": 31,
+ "full": 15,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_story54.py:12:0",
@@ -73,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_story54.py:15:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_story54.py:16:4",

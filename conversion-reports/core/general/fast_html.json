@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 150,
- "full": 123,
- "partial": 11,
+ "full": 120,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/general/fast_html.py:24:0",
@@ -151,6 +151,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/fast_html.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/fast_html.py:35:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FAST_HTML_TTL_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/fast_html.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FAST_HTML_MAX_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

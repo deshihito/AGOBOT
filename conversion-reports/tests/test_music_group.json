@@ -2,9 +2,9 @@
  "source": "tests/test_music_group.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 60,
- "partial": 11,
+ "total": 90,
+ "full": 58,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_music_group.py:22:0",
@@ -157,6 +157,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_music_group.py:32:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_music_group.py:33:4",

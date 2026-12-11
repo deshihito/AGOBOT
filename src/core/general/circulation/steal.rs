@@ -70,6 +70,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -99,6 +102,11 @@ pub use crate::core::general::items::items::ItemError;
 
 pub use crate::core::store_flush::DirtyFlushMixin;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.circulation.steal"))
+}
+
 pub const SUCCESS_RATE: f64 = 0.4;
 
 pub const STEAL_BALANCE_RATE: f64 = 0.05;
@@ -110,6 +118,11 @@ pub const TARGET_MIN_BALANCE: i64 = 1000;
 pub const FINE_AMOUNT: i64 = 100;
 
 pub const ACTOR_COOLDOWN_SECONDS: i64 = 3600;
+
+pub fn __data_TARGET_COOLDOWN_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 6 * 3600)
+}
 
 pub const DAILY_ACTOR_LIMIT: i64 = 3;
 
@@ -136,26 +149,29 @@ pub fn fine_amount(actor_balance: i64) -> i64 {
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/circulation/steal.py:100:0)
 
+pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("data")
+            .join("steal.json")
+    })
+}
+
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"STEAL_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"STEAL_DATA_PATH").ok() || __data__DEFAULT_PATH())
 }
 
 // UNIMPLEMENTED: class StealStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/circulation/steal.py:132:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.circulation.steal");
-    let mut TARGET_COOLDOWN_SECONDS = 6 * 3600;
-    let mut _DEFAULT_PATH = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .join("data")
-        .join("steal.json");
-}
+fn main() {}

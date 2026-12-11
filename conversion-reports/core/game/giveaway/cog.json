@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 49,
- "full": 34,
- "partial": 4,
+ "full": 32,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/giveaway/cog.py:18:0",
@@ -97,6 +97,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:26:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:34:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `KEEP_FINISHED_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

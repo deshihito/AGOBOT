@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 674,
- "full": 572,
- "partial": 17,
+ "full": 570,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/support/quest.py:5:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `common` has unresolved symbol(s): _support_int"
-  },
-  {
-   "src": "core/support/quest.py:49:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fullmatch` has no rule"
   },
   {
    "src": "core/support/quest.py:51:11",
@@ -149,12 +143,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_quest_http_url` has unannotated parameter(s): value"
-  },
-  {
-   "src": "core/support/quest.py:137:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
   },
   {
    "src": "core/support/quest.py:140:0",
@@ -519,6 +507,30 @@
  ],
  "partial_notes": [
   {
+   "src": "core/support/quest.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_ORBS_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/quest.py:19:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/quest.py:41:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_QUEST_LANG_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/quest.py:41:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "core/support/quest.py:50:15",
    "node": "Call",
    "rule": "py-builtin-set",
@@ -573,12 +585,6 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "core/support/quest.py:19:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
    "src": "core/support/quest.py:29:16",
    "node": "DictLit",
    "rule": "py-dict",
@@ -601,12 +607,6 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/support/quest.py:41:17",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

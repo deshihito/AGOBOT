@@ -2,9 +2,9 @@
  "source": "core/support/server_analytics/store.py",
  "from": "python",
  "to": "rust",
- "total": 110,
- "full": 75,
- "partial": 18,
+ "total": 106,
+ "full": 70,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/server_analytics/store.py:22:0",
@@ -35,24 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `server_ranking_opted_out` has unannotated parameter(s): store, guild_id"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:149:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findall` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:149:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findall` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:150:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findall` has no rule"
   },
   {
    "src": "core/support/server_analytics/store.py:154:0",
@@ -95,18 +77,6 @@
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:408:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:408:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
   }
  ],
  "partial_notes": [
@@ -159,6 +129,36 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/server_analytics/store.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:58:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_CUSTOM_EMOJI_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:58:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:60:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_UNICODE_EMOJI_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:60:20",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "core/support/server_analytics/store.py:78:16",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -177,16 +177,10 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
-   "src": "core/support/server_analytics/store.py:58:19",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:60:20",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   "src": "core/support/server_analytics/store.py:408:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

@@ -152,6 +152,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 struct __XlateLock {
     state: std::sync::Mutex<bool>,
@@ -207,6 +210,11 @@ impl __XlateLock {
 
 // UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/general/money_panel/daily_bonus.py:23:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.money_panel.daily_bonus"))
+}
+
 pub const DAILY_BONUS_COINS: i64 = 300;
 
 pub const BOX_CHANCE: f64 = 0.2;
@@ -251,6 +259,11 @@ pub fn __global__SHARED_STORE() -> &'static std::sync::Mutex<Option<DailyBonusSt
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __data__SHARED_LOCK() -> &'static std::sync::Arc<__XlateLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLock::new())
+}
+
 pub fn shared_store() -> DailyBonusStore {
     if __global__SHARED_STORE().lock().unwrap().clone().is_none() {
         // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:156:8)
@@ -258,20 +271,4 @@ pub fn shared_store() -> DailyBonusStore {
     __global__SHARED_STORE().lock().unwrap().clone().unwrap()
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.money_panel.daily_bonus");
-        let mut _SHARED_LOCK = __XlateLock::new();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

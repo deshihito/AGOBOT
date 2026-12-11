@@ -2,9 +2,9 @@
  "source": "core/vc/music/hrtf.py",
  "from": "python",
  "to": "rust",
- "total": 27,
- "full": 22,
- "partial": 3,
+ "total": 41,
+ "full": 32,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/vc/music/hrtf.py:14:0",
@@ -13,10 +13,10 @@
    "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "core/vc/music/hrtf.py:25:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `load_hrtf_tables` cannot be determined uniquely from its return statements"
+   "src": "core/vc/music/hrtf.py:34:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_cache) escape into enclosing scope"
   }
  ],
  "partial_notes": [
@@ -33,10 +33,28 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "core/vc/music/hrtf.py:20:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "core/vc/music/hrtf.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/hrtf.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_ELEVATION_TO_Y` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/hrtf.py:22:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/vc/music/hrtf.py:25:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `load_hrtf_tables` inferred as `()`"
   }
  ],
  "llm_filled": 0,

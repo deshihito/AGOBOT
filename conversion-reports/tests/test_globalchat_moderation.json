@@ -2,9 +2,9 @@
  "source": "tests/test_globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 42,
- "full": 24,
- "partial": 9,
+ "total": 41,
+ "full": 22,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_globalchat_moderation.py:6:0",
@@ -97,6 +97,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `webhooks` inferred as `Vec<__XlateNamespace>`"
+  },
+  {
+   "src": "tests/test_globalchat_moderation.py:11:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_globalchat_moderation.py:12:4",

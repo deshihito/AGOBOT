@@ -2,9 +2,9 @@
  "source": "tests/test_zeta_localization_skip.py",
  "from": "python",
  "to": "rust",
- "total": 38,
- "full": 24,
- "partial": 7,
+ "total": 37,
+ "full": 22,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_zeta_localization_skip.py:18:0",
@@ -67,6 +67,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_zeta_localization_skip.py:22:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_zeta_localization_skip.py:23:4",

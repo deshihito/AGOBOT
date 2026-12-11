@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 136,
- "full": 93,
- "partial": 22,
+ "full": 91,
+ "partial": 24,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:28:0",
@@ -195,28 +195,16 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "code-harness/harness/web/app.py:76:19",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
+   "src": "code-harness/harness/web/app.py:46:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "code-harness/harness/web/app.py:807:44",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:808:40",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:810:36",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
+   "src": "code-harness/harness/web/app.py:47:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SECRET_PATTERNS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "code-harness/harness/web/app.py:48:4",
@@ -241,6 +229,30 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:76:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:807:44",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:808:40",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:810:36",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

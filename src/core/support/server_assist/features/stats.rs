@@ -50,6 +50,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -73,6 +76,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/stats.py:13:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.stats"))
+}
 
 pub const KEY: &str = "stats";
 
@@ -137,12 +145,11 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/stats.py:218:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.features.stats");
     let mut FEATURE = Feature::new(
         KEY,
         "サーバースタッツ",
         "メンバー数・オンライン数・ブースト数をVC名に反映します。",
         90,
-        __name__,
+        "core.support.server_assist.features.stats".to_string(),
     );
 }

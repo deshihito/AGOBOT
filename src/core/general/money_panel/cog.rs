@@ -73,6 +73,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -278,6 +281,11 @@ pub use crate::core::support::messages::WORKSHOP_NOT_LOADED;
 
 // project import `cogs` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.money_panel.cog"))
+}
+
 pub const MONEY_PANEL_COLOR: i64 = 15965202;
 
 pub const STATUS_FILENAME: &str = "money_status.png";
@@ -314,6 +322,11 @@ pub fn _fmt_minutes(seconds: f64) -> String {
 
 // UNIMPLEMENTED: function `_status_field_value` has unannotated parameter(s): row (core/general/money_panel/cog.py:156:0)
 
+pub fn __data__BANNER_EMOJI_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^[\\U0001F000-\\U0001FAFF☀-➿️]+\\s*"))
+}
+
 // UNIMPLEMENTED: function `status_panel_content` has unannotated parameter(s): status (core/general/money_panel/cog.py:176:0)
 
 // UNIMPLEMENTED: function `status_panel_png` has unannotated parameter(s): status (core/general/money_panel/cog.py:251:0)
@@ -325,8 +338,6 @@ pub fn _fmt_minutes(seconds: f64) -> String {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/money_panel/cog.py:878:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.money_panel.cog");
     let mut CATEGORY_LABELS = dict(__data_CATEGORIES());
     let mut _fmt_tokens = crate::core::general::economy_helpers::fmt_tokens;
-    let mut _BANNER_EMOJI_RE = __XlatePattern::new(&"^[\\U0001F000-\\U0001FAFF☀-➿️]+\\s*");
 }

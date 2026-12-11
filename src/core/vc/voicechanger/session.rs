@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -93,6 +96,11 @@ pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/voicechanger/session.py:20:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger")))
+}
+
 pub struct SessionMixin {}
 impl SessionMixin {
     // UNIMPLEMENTED: return type of `_changer_impl` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:26:4)
@@ -103,6 +111,4 @@ impl SessionMixin {
     // UNIMPLEMENTED: return type of `_cleanup` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:144:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger"));
-}
+fn main() {}

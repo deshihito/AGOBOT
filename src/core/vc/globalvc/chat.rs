@@ -140,6 +140,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -204,6 +207,11 @@ pub use crate::core::vc::globalvc::textlink::_remove_text_link;
 pub use crate::core::vc::globalvc::textlink::TextLink;
 // UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): CHANNEL_TO_ROOM, ROOM_TEXT_LINKS (core/vc/globalvc/chat.py:33:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
+}
+
 pub struct ChatMixin {}
 impl ChatMixin {
     // UNIMPLEMENTED: return type of `_chat_connect_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/chat.py:39:4)
@@ -267,7 +275,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

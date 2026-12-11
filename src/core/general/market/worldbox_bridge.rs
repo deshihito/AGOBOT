@@ -157,6 +157,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -738,9 +741,24 @@ impl __XlatePattern {
 
 // UNIMPLEMENTED: import `typing` has runtime use (Any, Awaitable, Callable) and is not erased (core/general/market/worldbox_bridge.py:26:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.market.worldbox_bridge"))
+}
+
 pub const NAMESPACE: &str = "worldbox_market";
 
 pub const SNAPSHOT_KEY: &str = "snapshot";
+
+pub fn __data_OP_ID_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^[A-Za-z0-9-]{8,64}$"))
+}
+
+pub fn __data_DISCORD_ID_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^\\d{5,25}$"))
+}
 
 pub const MAX_BATCH: i64 = 10;
 
@@ -771,11 +789,8 @@ pub fn _now_ms() -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.market.worldbox_bridge");
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
-        let mut OP_ID_RE = __XlatePattern::new(&"^[A-Za-z0-9-]{8,64}$");
-        let mut DISCORD_ID_RE = __XlatePattern::new(&"^\\d{5,25}$");
         let mut _KINDS = (KIND_BUY, KIND_SELL, KIND_CONVERT);
         let mut BuyFn = Callable[(vec![int, int], Awaitable[dict[(str, Any)]])];
         let mut SellFn = Callable[(vec![int, float], Awaitable[dict[(str, Any)]])];

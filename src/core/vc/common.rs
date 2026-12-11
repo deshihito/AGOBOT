@@ -115,6 +115,19 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateChoice {
+    name: String,
+    value: serde_json::Value,
+}
+impl __XlateChoice {
+    fn new(name: String, value: serde_json::Value) -> Self {
+        Self { name, value }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        serde_json::json!({ "name": self.name, "value": self.value })
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -162,6 +175,9 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
     }
 }
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
@@ -412,7 +428,7 @@ pub fn main() {
                                     let mut sf = ();
                                     let mut torch = ();
                                     let mut VOICE_TRIGGER_AVAILABLE = false;
-                                    __XlateLogger::new("core.vc.common").warning("EnCodec/torch/soundfile を読み込めなかったため、音声トリガー機能は無効になります");
+                                    __XlateLogger::new("core.vc.common").warning(&format!("{}", "EnCodec/torch/soundfile を読み込めなかったため、音声トリガー機能は無効になります"));
                                     None
                                 },
                             ));
@@ -440,31 +456,37 @@ pub fn main() {
             }
         }
         let mut CONNECTION_ACTIONS = vec![
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
+            __XlateChoice::new("参加".to_string(), serde_json::json!("join")),
+            __XlateChoice::new("退出".to_string(), serde_json::json!("leave")),
+            __XlateChoice::new("状態".to_string(), serde_json::json!("status")),
         ];
         let mut STUDIO_FEATURES = vec![
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
+            __XlateChoice::new("録音".to_string(), serde_json::json!("record")),
+            __XlateChoice::new("やまびこ".to_string(), serde_json::json!("echo")),
+            __XlateChoice::new("文字起こし".to_string(), serde_json::json!("transcribe")),
+            __XlateChoice::new("カラオケ".to_string(), serde_json::json!("karaoke")),
         ];
         let mut STUDIO_ACTIONS = vec![
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
+            __XlateChoice::new("開始".to_string(), serde_json::json!("start")),
+            __XlateChoice::new("停止/終了".to_string(), serde_json::json!("stop")),
+            __XlateChoice::new("状態".to_string(), serde_json::json!("status")),
+            __XlateChoice::new("音程解析".to_string(), serde_json::json!("pitch")),
+            __XlateChoice::new("遅延変更".to_string(), serde_json::json!("delay")),
+            __XlateChoice::new("採点".to_string(), serde_json::json!("score")),
         ];
         let mut EFFECT_ACTIONS = vec![
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
+            __XlateChoice::new("開始".to_string(), serde_json::json!("start")),
+            __XlateChoice::new("停止".to_string(), serde_json::json!("stop")),
+            __XlateChoice::new("状態/設定変更".to_string(), serde_json::json!("status")),
         ];
-        let mut COMMUNITY_NETWORKS = vec![app_commands.Choice(), app_commands.Choice()];
-        let mut COMMUNITY_ACTIONS = vec![app_commands.Choice(), app_commands.Choice()];
+        let mut COMMUNITY_NETWORKS = vec![
+            __XlateChoice::new("ランダム通話".to_string(), serde_json::json!("match")),
+            __XlateChoice::new("グローバルVC".to_string(), serde_json::json!("global")),
+        ];
+        let mut COMMUNITY_ACTIONS = vec![
+            __XlateChoice::new("開始/参加".to_string(), serde_json::json!("start")),
+            __XlateChoice::new("終了/退出".to_string(), serde_json::json!("stop")),
+        ];
         let mut VOICE_ACTIONS_BY_GENRE = HashMap::from([
             (
                 "connection".to_string(),

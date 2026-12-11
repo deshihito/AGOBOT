@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 573,
- "full": 494,
- "partial": 19,
+ "full": 492,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/general/ai/ai_context.py:11:0",
@@ -47,60 +47,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:109:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:111:59",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:111:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:113:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:114:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:114:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:115:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:120:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findall` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:121:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
   },
   {
    "src": "core/general/ai/ai_context.py:130:4",
@@ -405,6 +351,72 @@
    "reason": "Python `io` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/ai/ai_context.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ALLOWED_PORTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:32:16",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:42:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TEXT_TYPES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:42:13",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:53:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_URL_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:53:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:54:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_HISTORY_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:54:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:55:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_NOLINK_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:55:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "core/general/ai/ai_context.py:93:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -433,36 +445,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:32:16",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:42:13",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:53:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:54:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:55:13",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

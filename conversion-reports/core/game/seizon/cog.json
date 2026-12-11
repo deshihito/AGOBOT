@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 332,
- "full": 300,
- "partial": 11,
+ "full": 299,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/seizon/cog.py:28:0",
@@ -125,12 +125,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `setup` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/game/seizon/cog.py:74:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_ACTIVITY_INSERT_SEM` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -169,6 +163,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/cog.py:59:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/seizon/cog.py:74:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/game/seizon/cog.py:144:4",

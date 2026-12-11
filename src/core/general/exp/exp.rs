@@ -229,6 +229,33 @@ pub fn _repo_root() -> PathBuf {
     _shared_repo_root()
 }
 
+pub fn __data__EXP_STRAY_FILE() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            2 as i64,
+        )
+        .join("data")
+        .join("exp.json")
+    })
+}
+
+pub fn __global__EXP_DATA() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__EXP_LOCK() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 // UNIMPLEMENTED: function _exp_lock: return type annotation has no Rust equivalent in v1 (core/general/exp/exp.py:83:0)
 
 // UNIMPLEMENTED: function `_store_fetch` has unannotated parameter(s): store (core/general/exp/exp.py:91:0)
@@ -275,19 +302,6 @@ pub fn main() {
                 _REPO_ROOT.join("data").join("exp.json")
             }
         });
-        let mut _EXP_STRAY_FILE = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            2 as i64,
-        )
-        .join("data")
-        .join("exp.json");
-        // UNIMPLEMENTED: annotated assignment `_EXP_DATA` has an unsupported type annotation (core/general/exp/exp.py:79:0)
-        // UNIMPLEMENTED: annotated assignment `_EXP_LOCK` has an unsupported type annotation (core/general/exp/exp.py:80:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -119,12 +119,10 @@ pub const ROUND5_GAMES: (&str, &str, &str, &str, &str) =
 
 pub const RANKING_GAMES: (&str, &str, &str) = ("cipher", "liardice", "mendou");
 
-// UNIMPLEMENTED: class Round5HubTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_game_hub_round5.py:15:0)
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut REPO_ROOT = __xlate_index(
+pub fn __data_REPO_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
             &std::env::current_exe()
                 .unwrap()
                 .ancestors()
@@ -132,7 +130,15 @@ pub fn main() {
                 .map(|__p| __p.to_path_buf())
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
-        );
+        )
+    })
+}
+
+// UNIMPLEMENTED: class Round5HubTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_game_hub_round5.py:15:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

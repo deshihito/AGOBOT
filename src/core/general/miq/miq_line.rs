@@ -294,6 +294,11 @@ pub use crate::core::general::miq::miq_cards::render_miq_ticket_png;
 
 pub const MIQ_AGO_RARE_RATE: f64 = 0.02;
 
+pub fn __global__MIQ_AGO_CACHE() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 // UNIMPLEMENTED: function _miq_ago_images: return type annotation has no Rust equivalent in v1 (core/general/miq/miq_line.py:65:0)
 
 // UNIMPLEMENTED: function `apply_ago_overlay` has unannotated parameter(s): rng (core/general/miq/miq_line.py:88:0)
@@ -306,70 +311,32 @@ pub const MIQ_AGO_RARE_RATE: f64 = 0.02;
 
 // UNIMPLEMENTED: function `_miq_line_avatar_image` has unannotated parameter(s): entry (core/general/miq/miq_line.py:183:0)
 
+pub fn __global__MIQ_UNICODE_EMOJI_SUPPORTED() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn _miq_unicode_emoji_supported() -> bool {
-    if _MIQ_UNICODE_EMOJI_SUPPORTED.is_some() {
-        return _MIQ_UNICODE_EMOJI_SUPPORTED;
+    if __global__MIQ_UNICODE_EMOJI_SUPPORTED()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_some()
+    {
+        return __global__MIQ_UNICODE_EMOJI_SUPPORTED()
+            .lock()
+            .unwrap()
+            .clone();
     }
-    let mut _MIQ_UNICODE_EMOJI_SUPPORTED = false;
+    *__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap() = false;
     let mut path = _miq_emoji_font_path();
     if (path).is_some() {
-        {
-            __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<bool> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq_line.py:213:12)
-                    let mut font = ImageFont.truetype(path, _MIQ_EMOJI_SIZE);
-                    let mut tmp = Image.new("RGBA", (160, 160), (0, 0, 0, 0));
-                    ImageDraw.Draw(tmp).text((10, 10), "😀");
-                    if tmp.getbbox() {
-                        _MIQ_UNICODE_EMOJI_SUPPORTED = true;
-                    }
-                    None
-                }));
-            match __try_res_0 {
-                Ok(__r) => {
-                    if __r.is_some() {
-                        __try_ret_1 = __r;
-                    } else {
-                    }
-                }
-                Err(__payload) => {
-                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                        let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<bool> {
-                                    logger.debug("MIQ: Unicode絵文字のプローブに失敗しました");
-                                    None
-                                },
-                            ));
-                            match __h_res_3 {
-                                Ok(__hr) => {
-                                    __try_ret_1 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
-                                }
-                            }
-                        } else {
-                            __try_pend_2 = Some(__payload);
-                        }
-                    } else {
-                        __try_pend_2 = Some(__payload);
-                    }
-                }
-            }
-            if let Some(__p) = __try_pend_2 {
-                std::panic::resume_unwind(__p);
-            }
-            if let Some(__v) = __try_ret_1 {
-                return __v;
-            }
-        }
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_MIQ_UNICODE_EMOJI_SUPPORTED) escape into enclosing scope (core/general/miq/miq_line.py:212:8)
     }
-    _MIQ_UNICODE_EMOJI_SUPPORTED
+    __global__MIQ_UNICODE_EMOJI_SUPPORTED()
+        .lock()
+        .unwrap()
+        .clone()
 }
 
 // UNIMPLEMENTED: function `_miq_line_media_image` has unannotated parameter(s): value (core/general/miq/miq_line.py:225:0)
@@ -391,6 +358,11 @@ pub fn _miq_unicode_emoji_supported() -> bool {
 // UNIMPLEMENTED: function `render_miq_versus_png` has unannotated parameter(s): entries (core/general/miq/miq_line.py:660:0)
 
 // UNIMPLEMENTED: function `miq_collect_line_chain` has unannotated parameter(s): message, channel_resolver (core/general/miq/miq_line.py:782:0)
+
+pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"<(a?):(\\w+):(\\d+)>"))
+}
 
 // UNIMPLEMENTED: function `_miq_line_split_segments` has unannotated parameter(s): emoji_images (core/general/miq/miq_line.py:842:0)
 
@@ -428,9 +400,6 @@ pub fn main() {
             (__truediv((_MIQ_REPO_ROOT as f64), ("assets" as f64)) as f64),
             ("miq_ago" as f64),
         );
-        // UNIMPLEMENTED: annotated assignment `_MIQ_AGO_CACHE` has an unsupported type annotation (core/general/miq/miq_line.py:62:0)
-        let mut _MIQ_UNICODE_EMOJI_SUPPORTED = ();
-        let mut _MIQ_CUSTOM_EMOJI_TOKEN = __XlatePattern::new(&"<(a?):(\\w+):(\\d+)>");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

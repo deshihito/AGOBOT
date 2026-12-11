@@ -1,5 +1,7 @@
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -117,6 +119,19 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateChoice {
+    name: String,
+    value: serde_json::Value,
+}
+impl __XlateChoice {
+    fn new(name: String, value: serde_json::Value) -> Self {
+        Self { name, value }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        serde_json::json!({ "name": self.name, "value": self.value })
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -164,6 +179,9 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
     }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
@@ -705,6 +723,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/common.py:34:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub const YTDL_OPTIONS: &[(&str, &str)] = &[
     ("format", "bestaudio[acodec!=none]/bestaudio/best"),
     ("noplaylist", true),
@@ -722,6 +745,16 @@ pub const MAX_QUEUE_SIZE: i64 = 50;
 
 pub const MAX_PLAYLIST_ITEMS: i64 = 50;
 
+pub fn __data_SOUNDCLOUD_URL_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlatePattern::new(&format!(
+            "(?i){}",
+            "https?://(?:[a-z0-9-]+\\.)?soundcloud\\.com/"
+        ))
+    })
+}
+
 pub fn soundcloud_url_kind(value: String) -> Option<String> {
     let mut text = {
         let __v = (value).clone();
@@ -732,7 +765,7 @@ pub fn soundcloud_url_kind(value: String) -> Option<String> {
         }
     }
     .strip();
-    if !(SOUNDCLOUD_URL_RE.r#match(text)) {
+    if !((__data_SOUNDCLOUD_URL_RE().match_(&text)).is_some()) {
         return None;
     }
     let mut path = text.split("soundcloud.com", 1)[-1 as usize];
@@ -746,6 +779,16 @@ pub fn soundcloud_url_kind(value: String) -> Option<String> {
     )
 }
 
+pub fn __data_NICOVIDEO_URL_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlatePattern::new(&format!(
+            "(?i){}",
+            "https?://(?:www\\.nicovideo\\.jp/watch/|nico\\.ms/)([a-z]{0,2}\\d+)"
+        ))
+    })
+}
+
 pub fn niconico_url_kind(value: String) -> Option<String> {
     let mut text = {
         let __v = (value).clone();
@@ -756,7 +799,7 @@ pub fn niconico_url_kind(value: String) -> Option<String> {
         }
     }
     .strip();
-    Some(if NICOVIDEO_URL_RE.r#match(text) {
+    Some(if (__data_NICOVIDEO_URL_RE().match_(&text)).is_some() {
         "track"
     } else {
         ()
@@ -772,6 +815,29 @@ pub const MAX_PLAYBACK_SPEED: f64 = 64.0;
 pub const PANEL_TIMEOUT_SECONDS: i64 = 900;
 
 pub const SNAPSHOT_INTERVAL_SECONDS: f64 = 30.0;
+
+pub fn __data_SAFE_CUSTOM_AUDIO_FILTERS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "acompressor".to_string(),
+            "aecho".to_string(),
+            "alimiter".to_string(),
+            "apulsator".to_string(),
+            "bass".to_string(),
+            "dynaudnorm".to_string(),
+            "equalizer".to_string(),
+            "extrastereo".to_string(),
+            "highpass".to_string(),
+            "lowpass".to_string(),
+            "loudnorm".to_string(),
+            "treble".to_string(),
+            "tremolo".to_string(),
+            "vibrato".to_string(),
+            "volume".to_string(),
+        ])
+    })
+}
 
 // UNIMPLEMENTED: function `is_same_voice_channel` has unannotated parameter(s): user, voice_client (core/vc/music/common.py:126:0)
 
@@ -816,7 +882,7 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
         )
         .trim()
         .to_string();
-        if !SAFE_CUSTOM_AUDIO_FILTERS.contains(&name) {
+        if !__data_SAFE_CUSTOM_AUDIO_FILTERS().contains(&name) {
             return false;
         }
     }
@@ -849,7 +915,6 @@ pub fn encode_full_id(guild_id: i64, channel_id: i64, message_id: i64) -> String
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
         let mut YTDL_COOKIE_FILE = std::env::var(&"YTDLP_COOKIE_FILE").ok();
         if (YTDL_COOKIE_FILE).is_some() {
             // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/common.py:59:4)
@@ -859,43 +924,24 @@ pub fn main() {
             "(?i){}",
             "https?://open\\.spotify\\.com/(?:intl-[^/]+/)?playlist/([A-Za-z0-9]+)"
         ));
-        let mut SOUNDCLOUD_URL_RE = __XlatePattern::new(&format!(
-            "(?i){}",
-            "https?://(?:[a-z0-9-]+\\.)?soundcloud\\.com/"
-        ));
-        let mut NICOVIDEO_URL_RE = __XlatePattern::new(&format!(
-            "(?i){}",
-            "https?://(?:www\\.nicovideo\\.jp/watch/|nico\\.ms/)([a-z]{0,2}\\d+)"
-        ));
         let mut LOOP_CHOICES = vec![
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
+            __XlateChoice::new("OFF".to_string(), serde_json::json!("off")),
+            __XlateChoice::new("1曲を繰り返す".to_string(), serde_json::json!("track")),
+            __XlateChoice::new(
+                "キュー全体を繰り返す".to_string(),
+                serde_json::json!("queue"),
+            ),
         ];
         let mut PLAYLIST_ACTION_CHOICES = vec![
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
+            __XlateChoice::new("保存".to_string(), serde_json::json!("save")),
+            __XlateChoice::new("一覧".to_string(), serde_json::json!("list")),
+            __XlateChoice::new("再生".to_string(), serde_json::json!("play")),
+            __XlateChoice::new("削除".to_string(), serde_json::json!("delete")),
         ];
-        let mut PLAYLIST_SCOPE_CHOICES = vec![app_commands.Choice(), app_commands.Choice()];
-        let mut SAFE_CUSTOM_AUDIO_FILTERS = std::collections::HashSet::from([
-            "acompressor".to_string(),
-            "aecho".to_string(),
-            "alimiter".to_string(),
-            "apulsator".to_string(),
-            "bass".to_string(),
-            "dynaudnorm".to_string(),
-            "equalizer".to_string(),
-            "extrastereo".to_string(),
-            "highpass".to_string(),
-            "lowpass".to_string(),
-            "loudnorm".to_string(),
-            "treble".to_string(),
-            "tremolo".to_string(),
-            "vibrato".to_string(),
-            "volume".to_string(),
-        ]);
+        let mut PLAYLIST_SCOPE_CHOICES = vec![
+            __XlateChoice::new("自分".to_string(), serde_json::json!("me")),
+            __XlateChoice::new("サーバー".to_string(), serde_json::json!("server")),
+        ];
         let mut MUSIC_VC_REQUIRED_MESSAGE = MUSIC_VC_REQUIRED;
         let mut EQ_SETTINGS = serde_json::json!({ "flat": (), "wfs": "wfs", "bass": "bass=g=10,dynaudnorm", "echo": "aecho=0.8:0.8:200:0.4", "hall": "extrastereo=m=2.5", "vocal": "firequalizer=gain_entry='entry(100, -5); entry(1000, 5); entry(4000, 5); entry(8000, 0)'", "superbass": "firequalizer=gain_entry='entry(31, 15); entry(62, 10); entry(125, 5)'", "live": "aecho=0.8:0.88:60:0.4,lowpass=f=15000,surround,extrastereo=m=1.5", "rotate": "apulsator=hz=0.125:amount=1", "reverb": "afir", "spatial": "asplit=2[main][hrir_dummy];[hrir_dummy]pan=4c|c0=c0|c1=c1|c2=c0|c3=c1[hrirs];[main][hrirs]headphone=map=FL|FR:hrir=multich:type=freq" });
         let mut FFMPEG_REALTIME_PRESETS = (

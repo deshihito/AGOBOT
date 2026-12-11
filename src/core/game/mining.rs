@@ -75,6 +75,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -105,6 +108,11 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 pub use crate::core::general::items::items::ItemError;
 // UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/game/mining.py:44:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.mining"))
+}
 
 pub const COOLDOWN_SECONDS: i64 = 60;
 
@@ -149,7 +157,6 @@ pub fn default_path() -> PathBuf {
 // UNIMPLEMENTED: class MiningStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/mining.py:141:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.mining");
     let mut _DEFAULT_PATH = crate::core::support::data_paths::data_path("mining.json".to_string());
     let mut _STRAY_PATH = data_paths.stray_path(std::path::PathBuf::from(file!()), "mining.json");
 }

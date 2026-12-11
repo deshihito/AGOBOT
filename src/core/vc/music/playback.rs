@@ -232,6 +232,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/playback.py:1:0)
@@ -311,6 +314,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // UNIMPLEMENTED: project import `core.vc.music.spatial` has unresolved symbol(s): PythonSpatialAudioSource (core/vc/music/playback.py:36:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub struct PlaybackMixin {}
 impl PlaybackMixin {
     // UNIMPLEMENTED: return type of `check_queue` cannot be determined uniquely from its return statements (core/vc/music/playback.py:42:4)
@@ -362,19 +370,4 @@ impl PlaybackMixin {
     }
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

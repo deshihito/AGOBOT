@@ -161,6 +161,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
@@ -177,6 +180,11 @@ pub const __all__: &[&str] = &[
     "preview_notice_line",
     "text_panel",
 ];
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.hub.game_v2"))
+}
 
 pub const MAX_ROWS: i64 = 5;
 
@@ -269,19 +277,4 @@ pub fn _page_starts(total: i64) -> Vec<i64> {
 
 // UNIMPLEMENTED: function `paginate_labels` has unannotated parameter(s): labels, page (core/game/hub/game_v2.py:451:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.hub.game_v2");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

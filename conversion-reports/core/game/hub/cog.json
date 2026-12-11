@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 236,
- "full": 194,
- "partial": 5,
+ "full": 191,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/hub/cog.py:12:0",
@@ -249,10 +249,28 @@
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/hub/cog.py:37:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/hub/cog.py:94:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `RANKED_GAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/hub/cog.py:94:15",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/hub/cog.py:549:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ENDABLE_GAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/hub/cog.py:549:16",

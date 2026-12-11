@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 52,
- "full": 28,
- "partial": 8,
+ "full": 27,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/karaoke/restore.py:9:0",
@@ -145,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/karaoke/restore.py:31:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/karaoke/restore.py:53:8",

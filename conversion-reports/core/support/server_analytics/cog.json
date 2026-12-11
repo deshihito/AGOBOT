@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 45,
- "full": 31,
- "partial": 4,
+ "full": 30,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/support/server_analytics/cog.py:20:0",
@@ -91,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_analytics/cog.py:33:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

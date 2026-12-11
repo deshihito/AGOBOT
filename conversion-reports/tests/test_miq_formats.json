@@ -2,9 +2,9 @@
  "source": "tests/test_miq_formats.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 38,
- "partial": 18,
+ "total": 90,
+ "full": 36,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:18:0",
@@ -277,6 +277,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_miq_formats.py:23:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_miq_formats.py:24:4",

@@ -64,6 +64,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -75,6 +78,11 @@ impl __XlateLogger {
 // typing import (Any, Iterable, Mapping, Optional) (erased)
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/public_ranking/snapshot.py:26:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.public_ranking.snapshot"))
+}
 
 pub const NAMESPACE: &str = "public_ranking";
 
@@ -108,6 +116,4 @@ pub const SERVER_PERIODS: (&str, &str, &str) = ("today", "week", "month");
 
 // UNIMPLEMENTED: function `write_snapshot` has unannotated parameter(s): bot (core/support/public_ranking/snapshot.py:412:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.public_ranking.snapshot");
-}
+fn main() {}

@@ -830,6 +830,21 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // UNIMPLEMENTED: import `typing` has runtime use (Protocol) and is not erased (tools/economy_reset.py:33:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 pub const RESET_BALANCE: i64 = 10000;
 
 pub const RESET_POOL: i64 = 100000;
@@ -897,8 +912,7 @@ pub fn __py_main(
             build_users_io()
         }
     };
-    let mut data =
-        (data_dir).is_some() || args.data_dir || __truediv((ROOT as f64), ("data" as f64));
+    let mut data = (data_dir).is_some() || args.data_dir || __data_ROOT().join("data");
     if args.restore.is_some() {
         let mut summary = restore_backup(io, data, args.restore);
         _print_summary("復元後の状態".to_string(), summary);
@@ -941,19 +955,10 @@ pub fn __py_main(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         __xlate_raise("SystemExit", format!("{}", __py_main((), (), ())));

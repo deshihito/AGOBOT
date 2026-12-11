@@ -2,9 +2,9 @@
  "source": "tools/export_action_guides.py",
  "from": "python",
  "to": "rust",
- "total": 77,
- "full": 58,
- "partial": 8,
+ "total": 76,
+ "full": 56,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tools/export_action_guides.py:22:0",
@@ -103,6 +103,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tools/export_action_guides.py:28:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tools/export_action_guides.py:29:4",

@@ -2,9 +2,9 @@
  "source": "tests/test_hidden_channel_safety.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 28,
- "partial": 7,
+ "total": 50,
+ "full": 26,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_hidden_channel_safety.py:11:0",
@@ -121,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hidden_channel_safety.py:16:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_hidden_channel_safety.py:17:4",

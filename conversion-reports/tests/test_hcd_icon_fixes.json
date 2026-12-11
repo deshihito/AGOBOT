@@ -2,9 +2,9 @@
  "source": "tests/test_hcd_icon_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 47,
- "full": 38,
- "partial": 6,
+ "total": 46,
+ "full": 36,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_hcd_icon_fixes.py:12:0",
@@ -37,6 +37,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hcd_icon_fixes.py:15:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_hcd_icon_fixes.py:16:4",

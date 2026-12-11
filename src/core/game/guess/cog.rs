@@ -146,6 +146,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -165,6 +168,11 @@ impl __XlateLogger {
 // project import `core.game.hub` resolved via crate::
 
 pub use crate::core::game::hub::game_v2::text_panel;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.guess")))
+}
 
 pub const WIN_MULTIPLIER: f64 = 2.8;
 
@@ -217,19 +225,4 @@ pub fn max_bet(balance: i64) -> i64 {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/guess/cog.py:187:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.guess"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

@@ -290,6 +290,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -491,6 +494,11 @@ pub use crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_SECONDS;
 pub use crate::core::vc::globalvc::common::STALE_VC_GRACE_SECONDS;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): theme_day, theme_for (core/vc/globalvc/rooms.py:30:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct RoomConfig {
@@ -715,10 +723,10 @@ pub fn ensure_official_rooms() -> Vec<String> {
     }
     if !(created).is_empty() {
         _persist_rooms();
-        logger.info(
-            "グローバルVC: 公式の常設ルームを作成しました: %s",
-            created.join(", "),
-        );
+        __data_logger().info(&format!(
+            "グローバルVC: 公式の常設ルームを作成しました: {}",
+            created.join(", ")
+        ));
     }
     created
 }
@@ -764,7 +772,10 @@ pub fn _persist_rooms() {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug("グローバルVC: ルーム定義の保存に失敗しました");
+                                __data_logger().debug(&format!(
+                                    "{}",
+                                    "グローバルVC: ルーム定義の保存に失敗しました"
+                                ));
                                 None
                             },
                         ));
@@ -830,10 +841,10 @@ pub fn _clear_join(guild_id: i64) {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug(
-                                    "グローバルVC: 参加状態の削除に失敗しました guild=%s",
-                                    guild_id,
-                                );
+                                __data_logger().debug(&format!(
+                                    "グローバルVC: 参加状態の削除に失敗しました guild={}",
+                                    guild_id
+                                ));
                                 None
                             },
                         ));
@@ -888,10 +899,10 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
             if since.is_none() {
                 vc._gvc_down_since = now;
             } else if now - since >= STALE_VC_GRACE_SECONDS {
-                logger.info(
-                    "グローバルVC: 切断されたままの接続を一覧から外します (room=%s)",
-                    name,
-                );
+                __data_logger().info(&format!(
+                    "グローバルVC: 切断されたままの接続を一覧から外します (room={})",
+                    name
+                ));
                 _remove_vc_from_rooms(vc);
                 {
                     __xlate_install_exc_hook();
@@ -915,7 +926,10 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
                                 if __xlate_exc_matches(&__exc, "Exception") {
                                     let __h_res_11 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                            logger.debug("stop_listening 失敗 (無視)");
+                                            __data_logger().debug(&format!(
+                                                "{}",
+                                                "stop_listening 失敗 (無視)"
+                                            ));
                                             None
                                         }),
                                     );
@@ -1032,7 +1046,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
         // UNIMPLEMENTED: annotated assignment `GLOBAL_ROOMS` has an unsupported type annotation (core/vc/globalvc/rooms.py:56:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

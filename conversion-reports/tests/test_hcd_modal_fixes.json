@@ -2,9 +2,9 @@
  "source": "tests/test_hcd_modal_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 27,
- "full": 14,
- "partial": 7,
+ "total": 26,
+ "full": 12,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_hcd_modal_fixes.py:13:0",
@@ -61,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:16:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_hcd_modal_fixes.py:17:4",

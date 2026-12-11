@@ -155,6 +155,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug, Default)]
 struct __XlateStringIO {
@@ -694,6 +697,11 @@ pub use crate::core::vc::rec::common::SAMPLE_WIDTH;
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/rec/deliver.py:29:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_rec")))
+}
+
 pub fn _pcm_to_wav(pcm: Vec<u8>) -> Vec<u8> {
     let mut buf = __XlateBytesIO::new(Vec::new());
     // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/rec/deliver.py:36:4)
@@ -746,7 +754,7 @@ impl DeliverMixin {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/rec/deliver.py:148:8)
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/rec/deliver.py:163:8)
         if proc.returncode != 0 || !(stdout) {
-            logger.warning("[REC] ffmpeg 変換失敗 (rc=%s): %s", proc.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+            __data_logger().warning(&format!("[REC] ffmpeg 変換失敗 (rc={}): {}", proc.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
             return None;
         }
         self._ffmpeg_available = true;
@@ -763,19 +771,4 @@ impl DeliverMixin {
     }
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_rec"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

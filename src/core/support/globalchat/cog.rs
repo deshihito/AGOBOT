@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/globalchat/cog.py:1:0)
@@ -63,10 +66,13 @@ impl __XlateLogger {
 pub use crate::core::support::emojis::CROCK;
 pub use crate::core::support::emojis::FAILED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.globalchat")))
+}
+
 // UNIMPLEMENTED: class GlobalChatCog: inheritance from commands.Cog is not supported in v1 (core/support/globalchat/cog.py:12:0)
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/globalchat/cog.py:155:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.globalchat"));
-}
+fn main() {}

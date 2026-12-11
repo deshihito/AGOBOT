@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -78,6 +81,11 @@ pub use crate::core::support::emojis::RIGHT;
 
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel, safe_delete, paginate_labels (core/game/chess/cog.py:16:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.chess.cog"))
+}
+
 pub const GAME_ID: &str = "chess";
 
 // UNIMPLEMENTED: function `record_win` has unannotated parameter(s): g, winner_side (core/game/chess/cog.py:24:0)
@@ -95,6 +103,11 @@ pub const PAGE_NEXT_VALUE: &str = "__next_page__";
 pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 
 pub const BACK_RANK: &str = "RNBQKBNR";
+
+pub fn __data_DIRECTIONS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "B": ((1, 1), (1, -1), (-1, 1), (-1, -1)), "R": ((1, 0), (-1, 0), (0, 1), (0, -1)), "Q": ((1, 1), (1, -1), (-1, 1), (-1, -1), (1, 0), (-1, 0), (0, 1), (0, -1)) }))
+}
 
 // UNIMPLEMENTED: function `page_options` has unannotated parameter(s): page_labels, page, total_pages (core/game/chess/cog.py:79:0)
 
@@ -165,7 +178,6 @@ pub const PIECE_VALUES: &[(&str, i64)] = &[
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/chess/cog.py:730:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.chess.cog");
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut ASSET = asset_path(vec!["chess".to_string(), "IMG_4904.png".to_string()]);
     let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
@@ -192,6 +204,5 @@ pub fn main() {
             .map(|__c| __c.to_string())
             .collect::<Vec<_>>(),
     ];
-    let mut DIRECTIONS = serde_json::json!({ "B": ((1, 1), (1, -1), (-1, 1), (-1, -1)), "R": ((1, 0), (-1, 0), (0, 1), (0, -1)), "Q": ((1, 1), (1, -1), (-1, 1), (-1, -1), (1, 0), (-1, 0), (0, 1), (0, -1)) });
     let mut ChessMoveView = ChessMovePanel;
 }

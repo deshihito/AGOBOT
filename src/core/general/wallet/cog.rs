@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
@@ -183,6 +186,11 @@ pub const COIN_ACCENT: (i64, i64, i64) = (217, 164, 32);
 
 pub const ASSET_ACCENT: (i64, i64, i64) = (13, 148, 136);
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.wallet.cog"))
+}
+
 pub const COIN_SETTER_USER_ID: i64 = 1320705325686587408;
 
 pub const NEW_USER_BALANCE: i64 = 10000;
@@ -206,7 +214,6 @@ pub const COIN_COLOR: i64 = 15844367;
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/wallet/cog.py:466:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.wallet.cog");
     let mut INSUFFICIENT = object();
     let mut COIN_PATH = std::path::PathBuf::from(
         &std::path::Path::new(

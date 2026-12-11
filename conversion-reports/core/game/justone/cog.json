@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 28,
- "full": 17,
- "partial": 3,
+ "full": 16,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/game/justone/cog.py:12:0",
@@ -73,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/justone/cog.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

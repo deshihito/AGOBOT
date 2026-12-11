@@ -2,9 +2,9 @@
  "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total": 445,
- "full": 342,
- "partial": 43,
+ "total": 444,
+ "full": 338,
+ "partial": 46,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:16:0",
@@ -417,6 +417,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_all_commands.py:29:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_all_commands.py:73:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -427,6 +433,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:86:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BUILTIN_PREFIX` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_all_commands.py:86:17",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_all_commands.py:102:4",
@@ -543,6 +561,12 @@
    "reason": "return type of `_failed_process` inferred as `_FailedProcess`"
   },
   {
+   "src": "tests/test_all_commands.py:30:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
    "src": "tests/test_all_commands.py:31:4",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -589,12 +613,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_all_commands.py:86:17",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

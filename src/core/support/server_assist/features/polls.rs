@@ -150,6 +150,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
@@ -231,6 +234,11 @@ pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/polls.py:15:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.polls"))
+}
+
 pub const KEY: &str = "polls";
 
 pub const MAX_OPTIONS: i64 = 10;
@@ -246,6 +254,11 @@ pub const REFRESH_COOLDOWN: f64 = 2.0;
 pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
         std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__cache() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -266,7 +279,7 @@ pub fn __data__last_refresh() -> &'static HashMap<i64, f64> {
 
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
-    let mut _cache = ();
+    *__global__cache().lock().unwrap() = None;
     _locks.clear();
     __data__last_create().clear();
     __data__last_vote().clear();
@@ -340,15 +353,13 @@ pub fn _bar(count: i64, maximum: i64) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.server_assist.features.polls");
         let mut FEATURE = Feature::new(
             KEY,
             "投票",
             "質問と選択肢から投票を作り、結果をその場で集計します。",
             70,
-            __name__,
+            "core.support.server_assist.features.polls".to_string(),
         );
-        // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/polls.py:36:0)
         // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/polls.py:37:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

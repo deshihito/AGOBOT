@@ -272,6 +272,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __out: Vec<String> = Vec::new();
@@ -1072,6 +1075,11 @@ pub use crate::core::support::server_assist::Feature;
 pub use crate::core::support::server_assist::ui::notice_line;
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistFeatureView, AssistToggleButton (core/support/server_assist/features/luna_ai.py:53:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.luna_ai"))
+}
+
 pub const KEY: &str = "luna_ai";
 
 pub const CUSTOM_NAME_MAX_CHARS: i64 = 32;
@@ -1320,6 +1328,11 @@ pub fn _sarashina_key_order() -> Vec<(i64, String)> {
 
 // UNIMPLEMENTED: function `validate_custom` has unannotated parameter(s): name, persona, icon_url (core/support/server_assist/features/luna_ai.py:518:0)
 
+pub fn __data__PERSONA_ID_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^[A-Za-z0-9_-]{1,64}$"))
+}
+
 pub const PERSONA_KEY_DEFAULT: &str = "default";
 
 pub const PERSONA_KEY_LEGACY: &str = "custom-legacy";
@@ -1390,9 +1403,9 @@ pub fn integration_due(
 pub fn _log_db_error(action: String, exc: BaseException) {
     // project import `core.support` resolved via crate::
     if crate::core::support::api_client::is_connection_error(exc) {
-        logger.warning("Luna AI: DB API に接続できません（%s）", action);
+        __data_logger().warning(&format!("Luna AI: DB API に接続できません（{}）", action));
     } else {
-        logger.exception("Luna AI: DB 操作に失敗しました（%s）", action);
+        __data_logger().exception(&format!("Luna AI: DB 操作に失敗しました（{}）", action));
     }
 }
 
@@ -1467,6 +1480,11 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
 }
 
 pub const COMMAND_SYSTEM_TEXT: &str = "AGO BOT の入口は /general /vc /game /support /help の5コマンドです。各コマンドはパネルを開き、ジャンルを選んでから機能を選ぶ方式です。パネル機能は /quick で機能名から検索して直接実行することもできます。/help ではコマンドや機能の詳しい説明（ガイド）を読めます。";
+
+pub fn __global__rag_corpus() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
 
 // UNIMPLEMENTED: function build_rag_corpus: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/luna_ai.py:1036:0)
 
@@ -1563,7 +1581,27 @@ pub async fn _fetch_web_search_text(prompt_text: String) -> String {
 
 pub const _ZWSP: &str = "​";
 
+pub fn __data__EVERYONE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&format!("(?i){}", "@(everyone|here)")))
+}
+
+pub fn __data__MENTION_ID_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"<(@[!&]?|#)(\\d+)>"))
+}
+
 // UNIMPLEMENTED: function `sanitize_output` has unannotated parameter(s): text (core/support/server_assist/features/luna_ai.py:1240:0)
+
+pub fn __data__NAME_CONTROL_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[\\x00-\\x1f\\x7f]"))
+}
+
+pub fn __data__NAME_BRACKET_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[\\[\\]{}()<>（）【】「」『』〈〉《》:：]"))
+}
 
 // UNIMPLEMENTED: function `sanitize_speaker_name` has unannotated parameter(s): name (core/support/server_assist/features/luna_ai.py:1258:0)
 
@@ -1770,7 +1808,10 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
     let mut data: Option<Vec<u8>> = ();
     // UNIMPLEMENTED: except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/luna_ai.py:1860:4)
     if data.is_none() {
-        logger.warning("Luna AI: カスタムアイコンを取得できませんでした: %s", url);
+        __data_logger().warning(&format!(
+            "Luna AI: カスタムアイコンを取得できませんでした: {}",
+            url
+        ));
     }
     __data__custom_icon_cache().insert(url, data);
     data
@@ -1799,8 +1840,7 @@ pub const PROBABILITY_OPTIONS: (i64, i64, i64, i64, i64, i64, i64) = (0, 10, 25,
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.server_assist.features.luna_ai");
-        logger.set_level(20i64);
+        __data_logger().set_level(20i64);
         let mut SARASHINA_THINKING_MODELS =
             std::collections::HashSet::from(["sarashina3.2-mini-thinking".to_string()])
                 .iter()
@@ -1813,16 +1853,9 @@ pub fn main() {
             "Luna AI",
             "指定チャンネルの会話に応答する常駐AIです。",
             148,
-            __name__,
+            "core.support.server_assist.features.luna_ai".to_string(),
         );
         let mut INTEGRATION_SYSTEM_PROMPT = format!("あなたは会話の記憶管理者です。既存の記憶ドキュメントと新しい会話ターンを統合し、更新後の記憶ドキュメント全体を Markdown で出力してください。\n- 会話に出た人物・話題・決定・約束・ネタ・未解決の話など、意味のある情報は落とさない\n- 落としてよいのは冗長な表現だけ\n- 全体は{}字以内。超えそうなら古い雑談の粒度を落として圧縮する\n- 出力は記憶ドキュメント本文のみ。前置きや説明は書かない", MEMORY_MAX_CHARS);
-        let mut _PERSONA_ID_RE = __XlatePattern::new(&"^[A-Za-z0-9_-]{1,64}$");
-        // UNIMPLEMENTED: annotated assignment `_rag_corpus` has an unsupported type annotation (core/support/server_assist/features/luna_ai.py:1033:0)
-        let mut _EVERYONE_RE = __XlatePattern::new(&format!("(?i){}", "@(everyone|here)"));
-        let mut _MENTION_ID_RE = __XlatePattern::new(&"<(@[!&]?|#)(\\d+)>");
-        let mut _NAME_CONTROL_RE = __XlatePattern::new(&"[\\x00-\\x1f\\x7f]");
-        let mut _NAME_BRACKET_RE =
-            __XlatePattern::new(&"[\\[\\]{}()<>（）【】「」『』〈〉《》:：]");
         // UNIMPLEMENTED: annotated assignment `_runtimes` has an unsupported type annotation (core/support/server_assist/features/luna_ai.py:1353:0)
         // UNIMPLEMENTED: annotated assignment `_webhook_cache` has an unsupported type annotation (core/support/server_assist/features/luna_ai.py:1811:0)
     })) {

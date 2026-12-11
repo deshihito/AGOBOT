@@ -72,11 +72,19 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
 
 // project import `core.game.hub` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.jinrou.jinrou_snapshot"))
+}
 
 pub const GAME_ID: &str = "jinrou";
 
@@ -104,6 +112,4 @@ pub const _INT_KEY_DICTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
 
 // UNIMPLEMENTED: function `apply_state` has unannotated parameter(s): game, state, resolve_member (core/game/jinrou/jinrou_snapshot.py:127:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.jinrou.jinrou_snapshot");
-}
+fn main() {}

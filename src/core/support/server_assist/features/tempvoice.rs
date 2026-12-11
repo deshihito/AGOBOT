@@ -66,6 +66,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -90,6 +93,11 @@ pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/tempvoice.py:14:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.tempvoice"))
+}
+
 pub const KEY: &str = "tempvoice";
 
 pub const DEFAULT_TEMPLATE: &str = "{user}のVC";
@@ -97,6 +105,11 @@ pub const DEFAULT_TEMPLATE: &str = "{user}のVC";
 pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
         std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__cache() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -130,7 +143,7 @@ pub fn _claim_channel_edit(channel_id: i64) -> bool {
 
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
-    let mut _cache = ();
+    *__global__cache().lock().unwrap() = None;
 }
 
 pub fn _entry_store() -> KVStore {
@@ -187,13 +200,11 @@ pub fn _entry_store() -> KVStore {
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/tempvoice.py:506:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.features.tempvoice");
     let mut FEATURE = Feature::new(
         KEY,
         "一時VC",
         "参加すると専用のボイスチャンネルを自動作成し、名前変更やロックができます。",
         50,
-        __name__,
+        "core.support.server_assist.features.tempvoice".to_string(),
     );
-    // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/tempvoice.py:30:0)
 }

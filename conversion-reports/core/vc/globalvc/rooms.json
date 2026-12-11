@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total": 333,
- "full": 267,
- "partial": 21,
+ "total": 330,
+ "full": 266,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/vc/globalvc/rooms.py:2:0",
@@ -91,12 +91,6 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/vc/globalvc/rooms.py:144:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `info` has no rule"
-  },
-  {
    "src": "core/vc/globalvc/rooms.py:148:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -113,18 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/rooms.py:175:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/globalvc/rooms.py:175:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
   },
   {
    "src": "core/vc/globalvc/rooms.py:180:4",
@@ -149,18 +131,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/rooms.py:212:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/globalvc/rooms.py:212:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
   },
   {
    "src": "core/vc/globalvc/rooms.py:215:0",
@@ -193,28 +163,10 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/globalvc/rooms.py:269:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `info` has no rule"
-  },
-  {
    "src": "core/vc/globalvc/rooms.py:272:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stop_listening` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/rooms.py:274:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/globalvc/rooms.py:274:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
   },
   {
    "src": "core/vc/globalvc/rooms.py:277:0",
@@ -327,6 +279,12 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/vc/globalvc/rooms.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/vc/globalvc/rooms.py:53:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -363,6 +321,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/vc/globalvc/rooms.py:144:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "core/vc/globalvc/rooms.py:172:84",
    "node": "Call",
    "rule": "py-dict-method",
@@ -375,10 +339,22 @@
    "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
+   "src": "core/vc/globalvc/rooms.py:175:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/vc/globalvc/rooms.py:185:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:212:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/vc/globalvc/rooms.py:256:4",
@@ -391,6 +367,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:269:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:274:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/vc/globalvc/rooms.py:307:4",

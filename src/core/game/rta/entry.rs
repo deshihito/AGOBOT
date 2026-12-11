@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -125,10 +128,13 @@ pub use crate::core::game::rta::types::_Reminder;
 pub use crate::core::game::rta::worker::WorkerMixin;
 // UNIMPLEMENTED: project import `core.game.rta.worker` has unresolved symbol(s): logger (core/game/rta/entry.py:25:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 // UNIMPLEMENTED: class BumpRta: inheritance from SettingsMixin, ReminderMixin, WorkerMixin, EventsMixin, commands.Cog is not supported in v1 (core/game/rta/entry.py:30:0)
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/rta/entry.py:71:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-}
+fn main() {}

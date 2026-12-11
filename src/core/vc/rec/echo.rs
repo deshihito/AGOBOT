@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -107,6 +110,11 @@ pub use crate::core::support::emojis::PAUSE;
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/rec/echo.py:28:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_rec")))
+}
+
 pub struct EchoMixin {}
 impl EchoMixin {
     // UNIMPLEMENTED: return type of `_echo_impl` cannot be determined uniquely from its return statements (core/vc/rec/echo.py:34:4)
@@ -114,6 +122,4 @@ impl EchoMixin {
     // UNIMPLEMENTED: return type of `_echo_cleanup` cannot be determined uniquely from its return statements (core/vc/rec/echo.py:103:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_rec"));
-}
+fn main() {}

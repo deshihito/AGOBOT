@@ -157,6 +157,21 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // project import `core.vc` resolved via crate::
 
+pub fn __data_REPO_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: function _clean_env: return type annotation has no Rust equivalent in v1 (tests/test_store_data_paths.py:63:0)
 
 // UNIMPLEMENTED: class DefaultPathRegressionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_store_data_paths.py:67:0)
@@ -207,15 +222,6 @@ pub fn main() {
                 .to_string_lossy()
                 .into_owned();
         };
-        let mut REPO_ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
         let mut STORES = vec![
             (items, "items.json", "ITEMS_DATA_PATH"),
             (market, "market.json", "MARKET_DATA_PATH"),

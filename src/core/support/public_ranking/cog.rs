@@ -52,6 +52,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -66,12 +69,15 @@ pub use crate::core::support::api_client::is_connection_error;
 
 // project import `core.support.public_ranking` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.public_ranking.cog"))
+}
+
 pub const INITIAL_DELAY_SECONDS: i64 = 120;
 
 // UNIMPLEMENTED: class PublicRankingCog: inheritance from commands.Cog is not supported in v1 (core/support/public_ranking/cog.py:23:0)
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/public_ranking/cog.py:80:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.public_ranking.cog");
-}
+fn main() {}

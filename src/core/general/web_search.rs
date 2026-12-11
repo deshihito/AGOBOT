@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -906,6 +908,11 @@ pub const MAX_REDIRECTS: i64 = 5;
 
 pub const MAX_BODY_BYTES: i64 = 2000000;
 
+pub fn __data_ALLOWED_PORTS() -> &'static HashSet<()> {
+    static DATA: std::sync::OnceLock<HashSet<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::from([(), 80, 443]))
+}
+
 #[derive(Clone, Debug)]
 pub struct WebSearchError {
     pub message: String,
@@ -938,7 +945,7 @@ pub fn _is_public_url(url: String) -> bool {
         return false;
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (port) escape into enclosing scope (core/general/web_search.py:45:4)
-    if !ALLOWED_PORTS.contains(&port) {
+    if !__data_ALLOWED_PORTS().contains(&port) {
         return false;
     }
     let mut hostname = parsed.hostname.lower().rstrip(".");
@@ -1154,7 +1161,6 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut TIMEOUT = aiohttp.ClientTimeout();
         let mut BODY_CHUNK_SIZE = 64 * 1024;
-        let mut ALLOWED_PORTS = std::collections::HashSet::from([(), 80, 443]);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

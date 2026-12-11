@@ -256,6 +256,11 @@ pub const SECTION: &str = "message_shortcuts";
 
 pub const MAX_SHORTCUTS: i64 = 10;
 
+pub fn __data__TRIGGER_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^\\S{1,80}$"))
+}
+
 // UNIMPLEMENTED: function `_all` has unannotated parameter(s): store (core/general/shortcut_settings.py:15:0)
 
 // UNIMPLEMENTED: function `for_user` has unannotated parameter(s): store (core/general/shortcut_settings.py:21:0)
@@ -279,7 +284,7 @@ pub fn validate_trigger(trigger: String) -> String {
     .map(|__s| __s.to_string())
     .collect::<Vec<String>>()
     .join(" ");
-    if !(_TRIGGER_RE.fullmatch(trigger)) {
+    if !((__data__TRIGGER_RE().fullmatch(&trigger)).is_some()) {
         __xlate_raise(
             "ValueError",
             format!(
@@ -299,19 +304,4 @@ pub fn validate_trigger(trigger: String) -> String {
 
 // UNIMPLEMENTED: function `matching` has unannotated parameter(s): store (core/general/shortcut_settings.py:122:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _TRIGGER_RE = __XlatePattern::new(&"^\\S{1,80}$");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

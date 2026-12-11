@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 14,
- "full": 7,
- "partial": 1,
+ "full": 6,
+ "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_mendou.py:2:0",
@@ -49,6 +49,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_mendou.py:8:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `DECK_SIZE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

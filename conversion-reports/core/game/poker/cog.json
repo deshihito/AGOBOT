@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 124,
- "full": 81,
- "partial": 12,
+ "full": 79,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/poker/cog.py:35:0",
@@ -241,6 +241,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:45:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/poker/cog.py:279:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_DEFAULT_CHIPS_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/poker/cog.py:283:16",

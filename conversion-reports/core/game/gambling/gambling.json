@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 200,
- "full": 179,
- "partial": 11,
+ "full": 178,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/gambling/gambling.py:42:0",
@@ -109,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:56:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/gambling/gambling.py:291:16",

@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -68,6 +71,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView (core/support/server_assist/features/autorole.py:11:0)
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/autorole.py:12:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.autorole"))
+}
 
 pub const KEY: &str = "autorole";
 
@@ -98,12 +106,11 @@ pub const MAX_ROLES: i64 = 10;
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/autorole.py:234:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.features.autorole");
     let mut FEATURE = Feature::new(
         KEY,
         "自動ロール",
         "メンバーが参加したときに、指定したロールを自動で付与します。",
         20,
-        __name__,
+        "core.support.server_assist.features.autorole".to_string(),
     );
 }

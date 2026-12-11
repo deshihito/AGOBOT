@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 316,
- "full": 280,
- "partial": 5,
+ "full": 279,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/general/meme.py:5:0",
@@ -194,6 +194,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/meme.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MEME_MAX_IMAGE_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
   {
    "src": "core/general/meme.py:28:4",
    "node": "For",

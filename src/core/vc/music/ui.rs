@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/ui.py:1:0)
@@ -129,6 +132,11 @@ pub use crate::core::support::emojis::VOL;
 
 // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/ui.py:35:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 // UNIMPLEMENTED: function `_require_same_vc` has unannotated parameter(s): interaction (core/vc/music/ui.py:40:0)
 
 // UNIMPLEMENTED: class SearchModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/music/ui.py:64:0)
@@ -149,6 +157,4 @@ pub use crate::core::support::emojis::VOL;
 
 // UNIMPLEMENTED: class PlaylistLibraryView: inheritance from discord.ui.View is not supported in v1 (core/vc/music/ui.py:524:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-}
+fn main() {}

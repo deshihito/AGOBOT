@@ -412,6 +412,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __out: Vec<String> = Vec::new();
@@ -563,6 +566,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.customreplies"))
+}
+
 pub const KEY: &str = "customreplies";
 
 pub const MAX_REPLIES: i64 = 25;
@@ -670,13 +678,12 @@ pub fn choose_response(response: String) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.server_assist.features.customreplies");
         let mut FEATURE = Feature::new(
             KEY,
             "カスタム返信",
             "言葉に反応して、Botが返信・リアクション・ロール付与をします。",
             140,
-            __name__,
+            "core.support.server_assist.features.customreplies".to_string(),
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

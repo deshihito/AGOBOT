@@ -2,9 +2,9 @@
  "source": "tests/test_hcd_copy_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 33,
- "full": 18,
- "partial": 6,
+ "total": 32,
+ "full": 16,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_hcd_copy_fixes.py:17:0",
@@ -73,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:20:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_hcd_copy_fixes.py:21:4",

@@ -62,6 +62,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -71,6 +74,11 @@ impl __XlateLogger {
 // typing import (Any) (erased)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/member_access.py:23:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.member_access"))
+}
 
 pub const MAX_MESSAGES: i64 = 500;
 
@@ -84,6 +92,4 @@ pub const MAX_RATELIMIT_TIMEOUT_SECONDS: f64 = 30.0;
 
 // UNIMPLEMENTED: function `get_or_fetch_member` has unannotated parameter(s): guild (core/member_access.py:79:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.member_access");
-}
+fn main() {}

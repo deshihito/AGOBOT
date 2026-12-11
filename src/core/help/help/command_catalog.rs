@@ -54,6 +54,11 @@ pub const KINDS: (&str, &str) = ("slash", "prefix");
 
 pub const PREFIX: &str = "!";
 
+pub fn __data_OTHER_CATEGORY() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "id": "other", "label": "その他", "description": "まだカテゴリが決まっていないコマンドです。", "guide": () }))
+}
+
 pub const PERMISSION_LABELS: &[(&str, &str)] = &[
     ("administrator", "管理者"),
     ("manage_guild", "サーバー管理"),
@@ -206,6 +211,4 @@ pub const OPTION_FIELDS: (&str, &str, &str, &str) = ("name", "type", "required",
 
 // UNIMPLEMENTED: function `validate_catalog` has unannotated parameter(s): catalog (core/help/help/command_catalog.py:357:0)
 
-pub fn main() {
-    let mut OTHER_CATEGORY = serde_json::json!({ "id": "other", "label": "その他", "description": "まだカテゴリが決まっていないコマンドです。", "guide": () });
-}
+fn main() {}

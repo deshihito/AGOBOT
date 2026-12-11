@@ -251,6 +251,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -414,6 +417,11 @@ impl __XlatePattern {
 
 // typing import (Any, Callable) (erased)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.circulation.worldbox_discord"))
+}
+
 pub const DIRECTORY_NAMESPACE: &str = "worldbox_discord_directory";
 
 pub const NATIONS_NAMESPACE: &str = "worldbox_nations";
@@ -428,11 +436,47 @@ pub const MAX_CHANNELS: i64 = 100;
 
 pub const BOARD_LIMIT: i64 = 50;
 
+pub fn __data_BOARD_TTL_MS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 24 * 60 * 60 * 1000)
+}
+
 pub const TEXT_MAX: i64 = 120;
 
 pub const NAME_MAX: i64 = 24;
 
 pub const LINK_CACHE_SECONDS: f64 = 60.0;
+
+pub fn __data__CHANNEL_ID_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^\\d{17,20}$"))
+}
+
+pub fn __data__RELAY_FORMAT_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlatePattern::new(&format!(
+            "(?s){}",
+            "^\\*\\*.+\\*\\*（WORLD BOX ユニオン）: "
+        ))
+    })
+}
+
+pub fn __data__MENTION_PATTERNS() -> &'static Vec<__XlatePattern> {
+    static DATA: std::sync::OnceLock<Vec<__XlatePattern>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlatePattern::new(&"<@!?\\d+>"),
+            __XlatePattern::new(&"<@&\\d+>"),
+            __XlatePattern::new(&"<#\\d+>"),
+        ]
+    })
+}
+
+pub fn __data__CONTROL_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[\\x00-\\x1f\\x7f]"))
+}
 
 pub fn _now_ms() -> i64 {
     (std::time::SystemTime::now()
@@ -455,14 +499,15 @@ pub fn _now_ms() -> i64 {
 // UNIMPLEMENTED: function `resolve_receive_channel_id` has unannotated parameter(s): directory (core/general/circulation/worldbox_discord.py:132:0)
 
 pub fn is_relay_text(text: String) -> bool {
-    _RELAY_FORMAT_RE.r#match({
+    (__data__RELAY_FORMAT_RE().match_(&{
         let __v = (text).clone();
         if !__v.is_empty() {
             __v
         } else {
             ""
         }
-    })
+    }))
+    .is_some()
 }
 
 pub fn sanitize_relay_text(text: String) -> String {
@@ -473,13 +518,13 @@ pub fn sanitize_relay_text(text: String) -> String {
         return "".to_string();
     }
     let mut cleaned = text;
-    for pattern in _MENTION_PATTERNS {
-        cleaned = pattern.sub("", cleaned);
+    for pattern in __data__MENTION_PATTERNS() {
+        cleaned = pattern.sub(&"", &cleaned);
     }
     cleaned = cleaned
         .replace(&"@everyone", &"everyone")
         .replace(&"@here", &"here");
-    cleaned = _CONTROL_RE.sub(" ", cleaned);
+    cleaned = __data__CONTROL_RE().sub(&" ", &cleaned);
     cleaned = __XlatePattern::new(&"\\s+")
         .sub(&" ", &cleaned)
         .trim()
@@ -495,31 +540,4 @@ pub fn sanitize_relay_text(text: String) -> String {
 
 // UNIMPLEMENTED: class WorldBoxDiscordWorker: field `_directory_kv` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_discord.py:216:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.circulation.worldbox_discord");
-        let mut BOARD_TTL_MS = 24 * 60 * 60 * 1000;
-        let mut _CHANNEL_ID_RE = __XlatePattern::new(&"^\\d{17,20}$");
-        let mut _RELAY_FORMAT_RE = __XlatePattern::new(&format!(
-            "(?s){}",
-            "^\\*\\*.+\\*\\*（WORLD BOX ユニオン）: "
-        ));
-        let mut _MENTION_PATTERNS = vec![
-            __XlatePattern::new(&"<@!?\\d+>"),
-            __XlatePattern::new(&"<@&\\d+>"),
-            __XlatePattern::new(&"<#\\d+>"),
-        ];
-        let mut _CONTROL_RE = __XlatePattern::new(&"[\\x00-\\x1f\\x7f]");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

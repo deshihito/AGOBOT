@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 69,
- "full": 25,
- "partial": 12,
+ "full": 24,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/music/sources.py:1:0",
@@ -271,6 +271,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/sources.py:37:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

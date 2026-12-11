@@ -54,6 +54,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -63,6 +66,11 @@ impl __XlateLogger {
 // import logging (mapped)
 
 // typing import (Any, Optional) (erased)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.legacy"))
+}
 
 // UNIMPLEMENTED: function `is_interaction` has unannotated parameter(s): source (core/support/legacy.py:18:0)
 
@@ -74,6 +82,4 @@ pub const TRANSIENT_LOG_DELETE_AFTER_SECONDS: i64 = 15;
 
 // UNIMPLEMENTED: class Responder: field `source` has no usable type annotation (from the __init__ parameter) (core/support/legacy.py:45:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.legacy");
-}
+fn main() {}

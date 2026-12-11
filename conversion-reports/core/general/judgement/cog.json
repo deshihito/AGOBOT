@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 95,
- "full": 82,
- "partial": 3,
+ "full": 81,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/general/judgement/cog.py:4:0",
@@ -85,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/judgement/cog.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

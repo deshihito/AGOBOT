@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_shiritori_resident.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 22,
- "partial": 7,
+ "total": 38,
+ "full": 20,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_server_assist_shiritori_resident.py:8:0",
@@ -85,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_shiritori_resident.py:12:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_server_assist_shiritori_resident.py:13:4",

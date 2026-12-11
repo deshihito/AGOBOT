@@ -62,6 +62,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -97,6 +100,11 @@ pub use crate::core::support::messages::COIN_UPDATE_FAILED_UNCHANGED;
 
 // project import `cogs` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.role_shop.cog"))
+}
+
 pub const SHOP_COLOR: i64 = 10181046;
 
 pub const SHOP_ACCENT: (i64, i64, i64) = (155, 89, 182);
@@ -123,6 +131,4 @@ pub const SHOP_FILENAME: &str = "role_shop.png";
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/role_shop/cog.py:590:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.role_shop.cog");
-}
+fn main() {}

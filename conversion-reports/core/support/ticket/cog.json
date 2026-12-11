@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 79,
- "full": 44,
- "partial": 6,
+ "full": 42,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/ticket/cog.py:11:0",
@@ -213,10 +213,22 @@
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "core/support/ticket/cog.py:26:23",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "core/support/ticket/cog.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/ticket/cog.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TICKET_DELETE_OPTIONS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/ticket/cog.py:26:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TICKET_DELETE_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

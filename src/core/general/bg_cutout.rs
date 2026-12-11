@@ -883,9 +883,19 @@ fn __xlate_uuid4() -> String {
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/bg_cutout.py:28:0)
 
+pub fn __data_BG_CUTOUT_TTL_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 60 * 60)
+}
+
 pub const BG_CUTOUT_COOLDOWN_SECONDS: f64 = 10.0;
 
 pub const BG_CUTOUT_POLL_SECONDS: f64 = 30.0;
+
+pub fn __data_BG_CUTOUT_RESULT_TTL_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| (__data_BG_CUTOUT_TTL_SECONDS() as f64) + 300.0)
+}
 
 pub const BG_CUTOUT_RESULTS_NAMESPACE: &str = "bgcut_results";
 
@@ -895,6 +905,11 @@ pub const BG_CUTOUT_PURPOSES: &[(&str, &str)] = &[
     ("emoji", "絵文字用（256KB以下・最大128×128）"),
     ("sticker", "スタンプ用（512KB以下・320×320）"),
 ];
+
+pub fn __global__kv_factory() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
 
 // UNIMPLEMENTED: return type of `_get_results_kv` cannot be determined uniquely from its return statements (core/general/bg_cutout.py:49:0)
 
@@ -971,7 +986,7 @@ pub fn create_bgcut_token(
     } else {
         now
     } as i64);
-    let mut expires_at = issued + BG_CUTOUT_TTL_SECONDS;
+    let mut expires_at = issued + __data_BG_CUTOUT_TTL_SECONDS();
     let mut payload = serde_json::to_string(&serde_json::json!({ "u": (user_id as i64), "p": purpose, "g": (guild_id as i64), "c": (channel_id as i64), "j": ({ let __v = (job_id).clone(); if __v.is_some() { __v } else { String::from_utf8(__xlate_b64encode(&__xlate_random_bytes(12 as usize), true)).unwrap().trim_end_matches('=').to_string() } }), "exp": expires_at })).unwrap();
     let mut signing_input = format!(
         "{}.{}",
@@ -1068,8 +1083,6 @@ impl BgCutoutMixin {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut BG_CUTOUT_TTL_SECONDS = 60 * 60;
-        let mut BG_CUTOUT_RESULT_TTL_SECONDS = (BG_CUTOUT_TTL_SECONDS as f64) + 300.0;
         let mut BG_CUTOUT_PUBLIC_BASE = {
             let __v = (std::env::var(&"BGCUT_PUBLIC_BASE_URL").ok()).clone();
             if __v.is_some() {
@@ -1079,7 +1092,6 @@ pub fn main() {
             }
         }
         .rstrip("/");
-        let mut _kv_factory = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

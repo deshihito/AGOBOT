@@ -630,6 +630,11 @@ pub use crate::code_harness::harness::config::HarnessConfig;
 pub use crate::code_harness::harness::deepai::DeepAIError;
 // UNIMPLEMENTED: project import `deepai` has unresolved symbol(s): DeepAIClient (code-harness/harness/ui.py:17:0)
 
+pub fn __data__RUNS_LOCK() -> &'static std::sync::Arc<__XlateLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLock::new())
+}
+
 pub fn _start_run(
     cfg: HarnessConfig,
     project: &PathBuf,
@@ -784,7 +789,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         // UNIMPLEMENTED: annotated assignment `_RUNS` has an unsupported type annotation (code-harness/harness/ui.py:19:0)
-        let mut _RUNS_LOCK = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

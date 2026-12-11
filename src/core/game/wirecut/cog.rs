@@ -154,6 +154,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -179,6 +182,11 @@ pub use crate::core::game::wirecut::wirecut::MAX_MISS;
 // UNIMPLEMENTED: project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame (core/game/wirecut/cog.py:24:0)
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2 (core/game/wirecut/cog.py:25:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.wirecut.cog"))
+}
 
 pub const GAME_ID: &str = "wirecut";
 
@@ -290,19 +298,4 @@ pub fn status_text(game: WireCutGame) -> String {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/wirecut/cog.py:339:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.wirecut.cog");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

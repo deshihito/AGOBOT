@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 31,
- "full": 21,
- "partial": 4,
+ "full": 20,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/general/imakita/cog.py:13:0",
@@ -67,6 +67,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/imakita/cog.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

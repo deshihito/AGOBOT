@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -86,10 +89,13 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, as_panel_v2, edit_panel_v2 (core/game/rta/views.py:20:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 // UNIMPLEMENTED: class BumpRtaRoleView: inheritance from discord.ui.View is not supported in v1 (core/game/rta/views.py:25:0)
 
 // UNIMPLEMENTED: class RtaBoardView: inheritance from discord.ui.View is not supported in v1 (core/game/rta/views.py:69:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-}
+fn main() {}

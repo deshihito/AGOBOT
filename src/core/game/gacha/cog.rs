@@ -57,6 +57,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -85,6 +88,11 @@ pub use crate::core::support::messages::COIN_UPDATE_FAILED_UNCHANGED;
 
 // project import `cogs` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.gacha")))
+}
+
 pub const GACHA_COLOR: i64 = 15105570;
 
 // UNIMPLEMENTED: function summary_embed: return type annotation has no Rust equivalent in v1 (core/game/gacha/cog.py:35:0)
@@ -99,6 +107,4 @@ pub const GACHA_COLOR: i64 = 15105570;
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/gacha/cog.py:343:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.gacha"));
-}
+fn main() {}

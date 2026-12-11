@@ -55,6 +55,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -816,6 +819,11 @@ pub use crate::core::help::help::command_catalog::permission_label;
 
 pub use crate::core::support::emojis::FAILED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.errorhandler")))
+}
+
 pub fn new_error_id() -> String {
     todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
 }
@@ -970,6 +978,4 @@ pub fn unexpected_message(error_id: String) -> String {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/errorhandler/cog.py:234:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.errorhandler"));
-}
+fn main() {}

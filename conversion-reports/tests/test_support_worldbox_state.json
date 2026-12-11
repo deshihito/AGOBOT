@@ -2,9 +2,9 @@
  "source": "tests/test_support_worldbox_state.py",
  "from": "python",
  "to": "rust",
- "total": 188,
- "full": 153,
- "partial": 13,
+ "total": 185,
+ "full": 152,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_support_worldbox_state.py:5:0",
@@ -29,18 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `ast.parse` has no rule"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:23:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:23:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
   },
   {
    "src": "tests/test_support_worldbox_state.py:25:11",
@@ -97,40 +85,10 @@
    "reason": "method `build_state_lines` has no rule"
   },
   {
-   "src": "tests/test_support_worldbox_state.py:93:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `glob` has no rule"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:94:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:94:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
    "src": "tests/test_support_worldbox_state.py:94:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:96:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:96:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
   },
   {
    "src": "tests/test_support_worldbox_state.py:95:4",
@@ -151,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_support_worldbox_state.py:10:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_support_worldbox_state.py:24:4",
@@ -181,6 +145,12 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_support_worldbox_state.py:93:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
   },
   {
    "src": "tests/test_support_worldbox_state.py:93:4",

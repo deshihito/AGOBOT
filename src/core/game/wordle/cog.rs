@@ -159,6 +159,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -610,6 +613,11 @@ pub use crate::core::game::hub::game_v2::text_panel;
 
 // project import `core.game.hub` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.wordle.cog"))
+}
+
 pub const GAME_ID: &str = "wordle";
 
 pub const COLOR: i64 = 16777215;
@@ -669,7 +677,6 @@ pub fn daily_answer(key: String) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.wordle.cog");
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
         let mut DATA_DIR = asset_path(vec!["wordle".to_string()]);
         let (mut GREEN, mut YELLOW, mut GRAY) = (G_, Y_, B_);

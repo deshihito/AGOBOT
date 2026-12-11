@@ -17,8 +17,6 @@
 //! - 手札の値は gambling.py の値モデル（1〜10、A は 1）そのまま。
 //!   スートは値と位置から決まる演出専用の飾りで、判定には無関係。
 
-use std::collections::HashMap;
-
 use std::collections::HashSet;
 
 fn __truediv(a: f64, b: f64) -> f64 {
@@ -730,6 +728,11 @@ pub const _OUTCOME_TEXT: &[(&str, &str)] = &[
     ("bust", "バースト"),
 ];
 
+pub fn __data__OUTCOME_INK() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "win": WIN_INK, "lose": LOSE_INK, "push": PUSH_INK, "bust": LOSE_INK }))
+}
+
 pub fn card_rank_label(value: i64) -> String {
     value = (value as i64);
     if value == 1 {
@@ -976,12 +979,6 @@ pub fn main() {
             .into_iter()
             .copied()
             .collect::<std::collections::HashSet<_>>();
-        let mut _OUTCOME_INK = HashMap::from([
-            ("win".to_string(), WIN_INK),
-            ("lose".to_string(), LOSE_INK),
-            ("push".to_string(), PUSH_INK),
-            ("bust".to_string(), LOSE_INK),
-        ]);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

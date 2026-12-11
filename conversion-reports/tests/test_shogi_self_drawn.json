@@ -2,9 +2,9 @@
  "source": "tests/test_shogi_self_drawn.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 25,
- "partial": 9,
+ "total": 40,
+ "full": 23,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_shogi_self_drawn.py:11:0",
@@ -67,6 +67,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:15:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_shogi_self_drawn.py:16:4",

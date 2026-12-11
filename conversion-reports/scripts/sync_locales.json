@@ -2,9 +2,9 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 462,
- "full": 365,
- "partial": 44,
+ "total": 461,
+ "full": 361,
+ "partial": 49,
  "unsupported": [
   {
    "src": "scripts/sync_locales.py:9:0",
@@ -23,12 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `replace` has unannotated parameter(s): match"
-  },
-  {
-   "src": "scripts/sync_locales.py:33:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
   },
   {
    "src": "scripts/sync_locales.py:43:11",
@@ -107,12 +101,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function git: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "scripts/sync_locales.py:92:65",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve` has no rule"
   },
   {
    "src": "scripts/sync_locales.py:92:38",
@@ -369,6 +357,24 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "scripts/sync_locales.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "scripts/sync_locales.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TOKEN_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "scripts/sync_locales.py:24:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "scripts/sync_locales.py:28:29",
    "node": "DictLit",
    "rule": "py-dict",
@@ -453,16 +459,16 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "scripts/sync_locales.py:19:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
    "src": "scripts/sync_locales.py:20:4",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "scripts/sync_locales.py:24:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

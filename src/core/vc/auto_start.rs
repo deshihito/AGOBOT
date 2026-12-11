@@ -175,6 +175,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -196,6 +199,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/auto_start.py:29:0)
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/auto_start.py:30:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.vc.auto_start"))
+}
 
 pub const VC_AUTO_START_SECTION: &str = "vc_auto_start";
 
@@ -290,6 +298,11 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
 
 // UNIMPLEMENTED: function `_start_global` has unannotated parameter(s): bot, ctx, settings (core/vc/auto_start.py:194:0)
 
+pub fn __data__STARTERS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "tts": _start_tts, "transcribe": _start_transcribe, "music_panel": _start_music_panel }))
+}
+
 // UNIMPLEMENTED: function `_run_one` has unannotated parameter(s): bot, guild, text_channel, user, settings (core/vc/auto_start.py:215:0)
 
 // UNIMPLEMENTED: function `on_fresh_session` has unannotated parameter(s): bot, session, user, text_channel (core/vc/auto_start.py:236:0)
@@ -312,7 +325,6 @@ pub const __all__: &[&str] = &[
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.vc.auto_start");
         let mut FEATURE_LABELS = __data_AUTO_START_FEATURES()
             .iter()
             .filter_map(|__comp_item| {
@@ -328,7 +340,6 @@ pub fn main() {
             })
             .collect::<std::collections::HashMap<_, _>>();
         // UNIMPLEMENTED: annotated assignment `_RESTORING` has an unsupported type annotation (core/vc/auto_start.py:47:0)
-        let mut _STARTERS = serde_json::json!({ "tts": _start_tts, "transcribe": _start_transcribe, "music_panel": _start_music_panel });
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

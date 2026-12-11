@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 67,
- "full": 40,
- "partial": 8,
+ "full": 38,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/embedbuilder.py:9:0",
@@ -141,6 +141,24 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/server_assist/features/embedbuilder.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/embedbuilder.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `COLOR_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/embedbuilder.py:19:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "core/support/server_assist/features/embedbuilder.py:23:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -163,12 +181,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/server_assist/features/embedbuilder.py:19:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

@@ -50,6 +50,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -71,6 +74,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/stickyroles.py:13:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.stickyroles"))
+}
 
 pub const KEY: &str = "stickyroles";
 
@@ -124,12 +132,11 @@ pub fn _key(guild_id: i64, user_id: i64) -> String {
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/stickyroles.py:142:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.features.stickyroles");
     let mut FEATURE = Feature::new(
         KEY,
         "ロール復元",
         "退出したメンバーのロールを保存し、再参加時に戻します。",
         130,
-        __name__,
+        "core.support.server_assist.features.stickyroles".to_string(),
     );
 }

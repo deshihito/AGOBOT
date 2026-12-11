@@ -2,9 +2,9 @@
  "source": "core/vc/common.py",
  "from": "python",
  "to": "rust",
- "total": 500,
- "full": 428,
- "partial": 15,
+ "total": 499,
+ "full": 468,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/vc/common.py:14:0",
@@ -91,258 +91,6 @@
    "reason": "module function `os.cpu_count` has no rule"
   },
   {
-   "src": "core/vc/common.py:44:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:44:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:58:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:58:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:59:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:59:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:60:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:60:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:63:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:63:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:64:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:64:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:65:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:65:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:66:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:66:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:69:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:69:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:70:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:70:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:71:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:71:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:72:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:72:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:73:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:73:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:74:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:74:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:77:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:77:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:78:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:78:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:79:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:79:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:82:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:82:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:83:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:83:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:86:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:86:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:87:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/common.py:87:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
    "src": "core/vc/common.py:184:75",
    "node": "Starred",
    "rule": "py-starred",
@@ -415,6 +163,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/common.py:44:4",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/vc/common.py:101:25",

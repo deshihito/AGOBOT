@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 30,
- "full": 20,
- "partial": 7,
+ "full": 19,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/earthquake/store.py:38:0",
@@ -55,6 +55,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/earthquake/store.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/earthquake/store.py:35:16",

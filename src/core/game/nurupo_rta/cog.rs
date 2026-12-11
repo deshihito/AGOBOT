@@ -59,6 +59,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -95,6 +98,11 @@ pub use crate::core::leaderboard_image::BoardRow;
 pub const NURUPO_BOARD_FILENAME: &str = "nurupo_leaderboard.png";
 
 pub const NURUPO_ACCENT: (i64, i64, i64) = (14, 165, 233);
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.nurupo_rta.cog"))
+}
 
 pub const SECTION: &str = "nurupo_rta";
 
@@ -138,6 +146,4 @@ pub const RECORDS_CAP: i64 = 1000;
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/nurupo_rta/cog.py:488:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.nurupo_rta.cog");
-}
+fn main() {}

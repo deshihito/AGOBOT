@@ -71,6 +71,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -91,11 +94,23 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/game/hub/autoplay.py:36:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.hub.autoplay"))
+}
+
 pub const DEFAULT_D1_ENDPOINT: &str = "http://127.0.0.1:8082/v1/systemone";
 
 pub const DEFAULT_TIMEOUT: f64 = 5.0;
 
 pub const QUESTION_KEY: &str = "action";
+
+pub fn __data_QUESTION_TYPE() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::var(&"D1_AUTOPLAY_QUESTION_TYPE").unwrap_or_else(|_| "text".to_string())
+    })
+}
 
 pub const SOURCE_D1: &str = "d1";
 
@@ -166,8 +181,4 @@ pub fn idle_notice(player_name: String, action_text: String) -> String {
 
 // UNIMPLEMENTED: function `take_idle_turn` has unannotated parameter(s): channel, state, legal_actions, describe, fallback, game (core/game/hub/autoplay.py:175:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.hub.autoplay");
-    let mut QUESTION_TYPE =
-        std::env::var(&"D1_AUTOPLAY_QUESTION_TYPE").unwrap_or_else(|_| "text".to_string());
-}
+fn main() {}

@@ -57,6 +57,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -361,6 +364,11 @@ pub use crate::core::support::messages::PURCHASE_FAILED_RETRY;
 
 // project import `cogs` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.items.cog"))
+}
+
 pub const ITEMS_COLOR: i64 = 15105570;
 
 pub const ITEMS_ACCENT: (i64, i64, i64) = (230, 126, 34);
@@ -434,6 +442,5 @@ pub fn _shop_rows() -> (Vec<PanelRow>, Vec<PanelRow>) {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/items/cog.py:557:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.items.cog");
     let mut _item_name = crate::core::general::economy_helpers::item_name;
 }

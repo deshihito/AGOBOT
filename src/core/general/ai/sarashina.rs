@@ -177,6 +177,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -192,6 +195,11 @@ impl __XlateLogger {
 // typing import (Any) (erased)
 
 // UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/ai/sarashina.py:20:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.ai.sarashina"))
+}
 
 pub const DEFAULT_BASE_URL: &str = "https://api.sarashina.ai/v1";
 
@@ -339,16 +347,16 @@ pub fn _note_key_429(
 ) {
     _mark_key_cooldown(key, retry_after);
     if pos + 1 < ((order).len() as i64) {
-        logger.warning(
-            "Sarashina APIキー #%d が HTTP 429 のため、キー #%d へ切り替えます",
+        __data_logger().warning(&format!(
+            "Sarashina APIキー #{} が HTTP 429 のため、キー #{} へ切り替えます",
             index,
-            (__xlate_index(&order, pos + 1 as i64)).0,
-        );
+            (__xlate_index(&order, pos + 1 as i64)).0
+        ));
     } else {
-        logger.warning(
-            "Sarashina APIキーがすべて HTTP 429 を返しました（最後はキー #%d）",
-            index,
-        );
+        __data_logger().warning(&format!(
+            "Sarashina APIキーがすべて HTTP 429 を返しました（最後はキー #{}）",
+            index
+        ));
     }
 }
 
@@ -367,10 +375,10 @@ pub async fn transcribe_audio(audio: Vec<u8>, filename: String) -> String {
         {
             return result["text"].strip();
         }
-        logger.warning(
-            "Sarashina 音声認識の応答に text がありません。応答の型: %s",
-            r#type(result).__name__,
-        );
+        __data_logger().warning(&format!(
+            "Sarashina 音声認識の応答に text がありません。応答の型: {}",
+            r#type(result).__name__
+        ));
         __xlate_raise(
             "RuntimeError",
             format!(
@@ -413,7 +421,6 @@ pub async fn synthesize_speech(text: String, voice: String, speed: f64) -> Vec<u
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.ai.sarashina");
         let mut TRANSCRIPTION_MODEL = {
             let __v = (std::env::var(&"SARASHINA_ASR_MODEL")
                 .unwrap_or_else(|_| "sarashina3.2-asr".to_string())

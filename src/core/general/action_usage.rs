@@ -60,6 +60,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -73,6 +76,11 @@ impl __XlateLogger {
 // typing import (Any, Iterable) (erased)
 
 // project import `core.general` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.action_usage"))
+}
 
 pub const SECTION: &str = "action_usage";
 
@@ -95,6 +103,5 @@ pub const MAX_RECENT: i64 = 10;
 // UNIMPLEMENTED: function `record_safely_in_background` has unannotated parameter(s): store (core/general/action_usage.py:141:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.action_usage");
     // UNIMPLEMENTED: annotated assignment `_background_tasks` has an unsupported type annotation (core/general/action_usage.py:138:0)
 }

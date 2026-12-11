@@ -140,6 +140,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -197,6 +200,11 @@ pub use crate::core::vc::karaoke::common::VOSK_SAMPLE_RATE;
 
 pub use crate::core::vc::karaoke::dsp::resample_48k_to_16k;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_karaoke")))
+}
+
 // UNIMPLEMENTED: class KaraokeSink: inheritance from voice_recv.AudioSink is not supported in v1 (core/vc/karaoke/sink.py:36:0)
 
 pub fn main() {
@@ -252,7 +260,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_karaoke"));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

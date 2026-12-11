@@ -52,6 +52,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -80,6 +83,11 @@ impl __XlateLogger {
 
 pub use crate::core::game::hub::game_v2::GAME_MSG_ONLY_CURRENT_PLAYER;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel (core/game/connect4/cog.py:21:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.connect4.cog"))
+}
 
 pub const GAME_ID: &str = "connect4";
 
@@ -110,7 +118,6 @@ pub fn board_panel(title: String, body: String) -> GamePanelView {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/connect4/cog.py:339:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.connect4.cog");
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let (mut WIDTH, mut HEIGHT) = (CELL * COLS + 20, CELL * ROWS + 50);
     let mut MoveView = MovePanel;

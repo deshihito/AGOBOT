@@ -2,9 +2,9 @@
  "source": "tests/test_guess_clear.py",
  "from": "python",
  "to": "rust",
- "total": 38,
- "full": 20,
- "partial": 6,
+ "total": 37,
+ "full": 18,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_guess_clear.py:8:0",
@@ -97,6 +97,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guess_clear.py:13:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_guess_clear.py:14:4",

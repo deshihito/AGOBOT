@@ -2,9 +2,9 @@
  "source": "tools/coin_distribution.py",
  "from": "python",
  "to": "rust",
- "total": 293,
- "full": 226,
- "partial": 30,
+ "total": 292,
+ "full": 223,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tools/coin_distribution.py:22:0",
@@ -255,6 +255,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tools/coin_distribution.py:29:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tools/coin_distribution.py:100:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -283,6 +289,12 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "tools/coin_distribution.py:30:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tools/coin_distribution.py:31:4",

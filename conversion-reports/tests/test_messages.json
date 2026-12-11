@@ -2,9 +2,9 @@
  "source": "tests/test_messages.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 21,
- "partial": 6,
+ "total": 30,
+ "full": 19,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_messages.py:11:0",
@@ -49,6 +49,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_messages.py:16:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_messages.py:17:4",

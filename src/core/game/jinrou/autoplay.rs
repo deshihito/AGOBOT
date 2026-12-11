@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
@@ -90,6 +93,11 @@ pub use crate::core::game::jinrou::common::uranai_color;
 
 // project import `core.game.jinrou` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
+}
+
 pub struct AutoplayMixin {}
 impl AutoplayMixin {
     fn __classvar_AUTOPLAY_NIGHT_ROLES() -> (String, String, String, String) {
@@ -113,6 +121,4 @@ impl AutoplayMixin {
     // UNIMPLEMENTED: function `_autoplay_votes` has unannotated parameter(s): game (core/game/jinrou/autoplay.py:128:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
-}
+fn main() {}

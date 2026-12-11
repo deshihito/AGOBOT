@@ -140,6 +140,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (main.py:2:0)
@@ -202,6 +205,11 @@ pub const VC_FEATURE_COG_NAMES: &[(&str, &str)] = &[
 // UNIMPLEMENTED: decorator `@commands.is_owner()` is unsupported by default (main.py:242:0)
 // UNIMPLEMENTED: function `sync` has unannotated parameter(s): ctx (main.py:242:0)
 
+pub fn __global_logger() -> &'static std::sync::Mutex<__XlateLogger> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<__XlateLogger>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(__XlateLogger::new("root")))
+}
+
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -218,9 +226,12 @@ pub fn main() {
         log_buffer.setFormatter(
             logging.Formatter("[%(levelname)s] %(asctime)s | %(message)s", "%H:%M:%S"),
         );
-        let mut logger = __XlateLogger::new("root");
-        logger.set_level(30i64);
-        logger.addHandler(log_buffer);
+        __global_logger().lock().unwrap().clone().set_level(30i64);
+        __global_logger()
+            .lock()
+            .unwrap()
+            .clone()
+            .addHandler(log_buffer);
         __XlateLogger::new("main").set_level(20i64);
         bot.log_buffer = log_buffer;
         configure_coder(bot);

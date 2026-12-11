@@ -2,9 +2,9 @@
  "source": "tests/test_levelup_card.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 15,
- "partial": 7,
+ "total": 29,
+ "full": 13,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_levelup_card.py:7:0",
@@ -73,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_levelup_card.py:10:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_levelup_card.py:11:4",

@@ -70,6 +70,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -80,6 +83,11 @@ impl __XlateLogger {
 
 pub use crate::core::support::command_control::RATE_MAX_COUNT;
 // UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): RATE_MAX_WINDOW_SECONDS, RateCounter (core/support/bot_control.py:31:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.bot_control"))
+}
 
 pub const BOT_CONTROL_SECTION: &str = "bot_control";
 
@@ -96,6 +104,5 @@ pub const BOT_CONTROL_SECTION: &str = "bot_control";
 // UNIMPLEMENTED: function `enforce_message` has unannotated parameter(s): message, store (core/support/bot_control.py:117:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.bot_control");
     let mut _counter = RateCounter();
 }

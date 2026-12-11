@@ -168,6 +168,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -655,11 +658,23 @@ fn __xlate_chr(__n: i64) -> String {
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/bot_status/snapshot.py:19:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.bot_status.snapshot"))
+}
+
 pub const NAMESPACE: &str = "bot_status";
 
 pub const SNAPSHOT_KEY: &str = "snapshot";
 
 pub const HISTORY_KEY: &str = "history";
+
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
 
 pub const HISTORY_DAYS: i64 = 30;
 
@@ -871,9 +886,6 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.bot_status.snapshot");
-        let mut JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut SAMPLES_PER_DAY = 24 * 12;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

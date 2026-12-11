@@ -156,6 +156,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -171,6 +174,11 @@ impl __XlateLogger {
 // typing import (Any, Optional) (erased)
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/guild_settings.py:25:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.guild_settings"))
+}
 
 pub const NAMESPACE: &str = "guild_settings";
 
@@ -222,11 +230,21 @@ pub fn autoplay_enabled(guild_id: Option<i64>) -> bool {
 
 pub const WEATHER_SECTION: &str = "weather";
 
+pub fn __data_WEATHER_DEFAULTS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "default_area": (), "post_enabled": false, "post_channel_id": (), "post_time": (), "posted_date": () }))
+}
+
 // UNIMPLEMENTED: function weather_settings: return type annotation has no Rust equivalent in v1 (core/support/guild_settings.py:190:0)
 
 // UNIMPLEMENTED: function `weather_post_due` has unannotated parameter(s): now (core/support/guild_settings.py:207:0)
 
 pub const NEWS_SECTION: &str = "news";
+
+pub fn __data_NEWS_DEFAULTS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "enabled": false, "channel_id": (), "feeds": vec!["top".to_string()], "seen": vec![], "custom_feeds": vec![], "custom_seen": vec![], "custom_seeded": vec![] }))
+}
 
 pub const NEWS_SEEN_LIMIT: i64 = 60;
 
@@ -234,21 +252,4 @@ pub const MAX_CUSTOM_FEEDS: i64 = 3;
 
 // UNIMPLEMENTED: function news_settings: return type annotation has no Rust equivalent in v1 (core/support/guild_settings.py:246:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.guild_settings");
-        // UNIMPLEMENTED: annotated assignment `WEATHER_DEFAULTS` has an unsupported type annotation (core/support/guild_settings.py:181:0)
-        // UNIMPLEMENTED: annotated assignment `NEWS_DEFAULTS` has an unsupported type annotation (core/support/guild_settings.py:233:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

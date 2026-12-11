@@ -2,9 +2,9 @@
  "source": "tests/test_weather.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 27,
- "partial": 10,
+ "total": 51,
+ "full": 26,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_weather.py:11:0",
@@ -35,18 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_weather.py:29:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_weather.py:29:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
   },
   {
    "src": "tests/test_weather.py:33:0",
@@ -133,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_weather.py:23:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FIXTURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_weather.py:28:0",

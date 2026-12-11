@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 53,
- "full": 32,
- "partial": 9,
+ "total": 52,
+ "full": 28,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_jinrou_guide.py:5:0",
@@ -105,22 +105,40 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "tests/test_jinrou_guide.py:10:0",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
+   "src": "tests/test_jinrou_guide.py:9:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "tests/test_jinrou_guide.py:12:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
+   "src": "tests/test_jinrou_guide.py:26:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SLUG` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_jinrou_guide.py:26:7",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:10:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:11:21",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:12:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

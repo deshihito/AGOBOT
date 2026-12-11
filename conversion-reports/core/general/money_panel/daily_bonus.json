@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 63,
- "full": 44,
- "partial": 13,
+ "full": 42,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/money_panel/daily_bonus.py:13:0",
@@ -87,6 +87,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/money_panel/daily_bonus.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/money_panel/daily_bonus.py:60:15",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -97,6 +103,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:149:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_SHARED_LOCK` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 86,
- "full": 52,
- "partial": 9,
+ "full": 51,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_items_expansion.py:16:0",
@@ -193,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_items_expansion.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `NEW_EFFECT_ITEMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_items_expansion.py:21:0",

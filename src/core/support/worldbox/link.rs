@@ -309,6 +309,11 @@ pub const NATIONS_NS: &str = "worldbox_nations";
 
 pub const LINK_MODES: (&str, &str, &str) = ("global", "channel", "none");
 
+pub fn __data__CHANNEL_ID_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^\\d{17,20}$"))
+}
+
 // UNIMPLEMENTED: function `_as_dict` has unannotated parameter(s): raw (core/support/worldbox/link.py:33:0)
 
 // UNIMPLEMENTED: function `is_channel_id` has unannotated parameter(s): value (core/support/worldbox/link.py:45:0)
@@ -400,19 +405,4 @@ pub fn build_link_status_fields(
     fields
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _CHANNEL_ID_RE = __XlatePattern::new(&"^\\d{17,20}$");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

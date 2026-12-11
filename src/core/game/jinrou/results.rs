@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
@@ -96,6 +99,11 @@ pub use crate::core::game::jinrou::common::reibai_color;
 
 // UNIMPLEMENTED: project import `core.game.jinrou.views` has unresolved symbol(s): ChairmanVoteView, PublicVoteView, ReplayView (core/game/jinrou/results.py:23:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
+}
+
 pub struct ResultsMixin {}
 impl ResultsMixin {
     // UNIMPLEMENTED: function `_send_exile_summary` has unannotated parameter(s): game, lines (core/game/jinrou/results.py:29:4)
@@ -110,6 +118,4 @@ impl ResultsMixin {
     // UNIMPLEMENTED: function `run_chairman_vote_phase` has unannotated parameter(s): game (core/game/jinrou/results.py:255:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
-}
+fn main() {}

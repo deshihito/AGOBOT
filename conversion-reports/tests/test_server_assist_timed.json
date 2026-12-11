@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_timed.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 17,
- "partial": 9,
+ "total": 34,
+ "full": 15,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_server_assist_timed.py:8:0",
@@ -91,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_timed.py:13:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_server_assist_timed.py:14:4",

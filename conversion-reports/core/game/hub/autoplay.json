@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 54,
- "full": 35,
- "partial": 8,
+ "full": 33,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/hub/autoplay.py:36:0",
@@ -109,6 +109,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `QUESTION_TYPE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

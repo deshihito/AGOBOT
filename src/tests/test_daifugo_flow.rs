@@ -168,6 +168,11 @@ impl __XlatePattern {
 
 // project import `core.game.hub` resolved via crate::
 
+pub fn __data_EMOJI() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[🀀-🿿☀-➿⬀-⯿⏩-⏺]"))
+}
+
 // UNIMPLEMENTED: function `game` has unannotated parameter(s): hands, turn (tests/test_daifugo_flow.py:17:0)
 
 // UNIMPLEMENTED: class LogicTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_daifugo_flow.py:26:0)
@@ -175,6 +180,5 @@ impl __XlatePattern {
 // UNIMPLEMENTED: class DaifugoFlowTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_daifugo_flow.py:109:0)
 
 pub fn main() {
-    let mut EMOJI = __XlatePattern::new(&"[🀀-🿿☀-➿⬀-⯿⏩-⏺]");
     unittest.main();
 }

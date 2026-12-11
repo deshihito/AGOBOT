@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 201,
- "full": 170,
- "partial": 18,
+ "full": 167,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/game/clan/clan.py:23:0",
@@ -77,12 +77,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "core/game/clan/clan.py:590:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exception` has no rule"
   }
  ],
  "partial_notes": [
@@ -135,6 +129,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/clan/clan.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/clan/clan.py:64:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -159,6 +159,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/game/clan/clan.py:205:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_DEFAULT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/clan/clan.py:209:16",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -169,6 +175,18 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/game/clan/clan.py:571:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_shared_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/clan/clan.py:590:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -46,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
@@ -93,8 +98,35 @@ pub const ELO_BASE_K: i64 = 32;
 
 pub const ELO_WOLF_WIN_K: i64 = 48;
 
+pub fn __data_BLACK_ROLES_URANAI() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "人狼".to_string(),
+            "入狼".to_string(),
+            "ワンころ".to_string(),
+            "メンヘラ".to_string(),
+            "ヤンデレ".to_string(),
+        ])
+    })
+}
+
+pub fn __data_BLACK_ROLES_REIBAI() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "人狼".to_string(),
+            "デカ狼".to_string(),
+            "入狼".to_string(),
+            "ワンころ".to_string(),
+            "メンヘラ".to_string(),
+            "ヤンデレ".to_string(),
+        ])
+    })
+}
+
 pub fn uranai_color(role: String) -> String {
-    if BLACK_ROLES_URANAI.contains(&role) {
+    if __data_BLACK_ROLES_URANAI().contains(&role) {
         "黒"
     } else {
         "白"
@@ -103,7 +135,7 @@ pub fn uranai_color(role: String) -> String {
 }
 
 pub fn reibai_color(role: String) -> String {
-    if BLACK_ROLES_REIBAI.contains(&role) {
+    if __data_BLACK_ROLES_REIBAI().contains(&role) {
         "黒"
     } else {
         "白"
@@ -123,21 +155,6 @@ pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
     crate::core::game::hub::party_ranking::register("jinrou".to_string());
     let mut db_api = config.db_api;
-    let mut BLACK_ROLES_URANAI = std::collections::HashSet::from([
-        "人狼".to_string(),
-        "入狼".to_string(),
-        "ワンころ".to_string(),
-        "メンヘラ".to_string(),
-        "ヤンデレ".to_string(),
-    ]);
-    let mut BLACK_ROLES_REIBAI = std::collections::HashSet::from([
-        "人狼".to_string(),
-        "デカ狼".to_string(),
-        "入狼".to_string(),
-        "ワンころ".to_string(),
-        "メンヘラ".to_string(),
-        "ヤンデレ".to_string(),
-    ]);
     let mut URA_YAKUSHOKU = serde_json::json!({ "入狼": ("end", "一般通過あごむに"), "もくもく": ("death_or_end", "一般通過あごむに"), "ビー玉ブレイカー": ("end", "一般通過あごむに"), "タフむに": ("death_or_end", "一般通過あごむに"), "アホ": ("end", ()) });
     jinrou_guide.register_roles(HELP_ROLES);
 }

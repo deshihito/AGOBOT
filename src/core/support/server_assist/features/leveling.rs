@@ -144,6 +144,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -315,6 +318,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/leveling.py:13:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.leveling"))
+}
+
 pub const KEY: &str = "leveling";
 
 pub const MAX_REWARDS: i64 = 10;
@@ -426,13 +434,12 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.server_assist.features.leveling");
         let mut FEATURE = Feature::new(
             KEY,
             "レベル報酬",
             "既存EXPのレベルに応じて、ロールを自動付与します。",
             40,
-            __name__,
+            "core.support.server_assist.features.leveling".to_string(),
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

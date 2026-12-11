@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 394,
- "full": 307,
- "partial": 30,
+ "full": 303,
+ "partial": 36,
  "unsupported": [
   {
    "src": "activity_media_worker.py:15:0",
@@ -65,12 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get_data` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:92:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
   },
   {
    "src": "activity_media_worker.py:96:4",
@@ -179,12 +173,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "activity_media_worker.py:171:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `error` has no rule"
   },
   {
    "src": "activity_media_worker.py:172:23",
@@ -423,6 +411,48 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "activity_media_worker.py:28:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SECRET` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `CACHE_TTL_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `VIDEO_ID` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:36:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "activity_media_worker.py:37:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ASSET` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:37:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "activity_media_worker.py:42:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -489,22 +519,16 @@
    "reason": "compare_digest modelled as equality (timing differs)"
   },
   {
+   "src": "activity_media_worker.py:171:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "activity_media_worker.py:276:12",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "activity_media_worker.py:36:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "activity_media_worker.py:37:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

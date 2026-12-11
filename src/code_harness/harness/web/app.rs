@@ -315,6 +315,26 @@ pub use crate::code_harness::harness::web::pages::app_html;
 
 // UNIMPLEMENTED: project import `store` has unresolved symbol(s): Store (code-harness/harness/web/app.py:44:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            2 as i64,
+        )
+    })
+}
+
+pub fn __data_SECRET_PATTERNS() -> &'static Vec<__XlatePattern> {
+    static DATA: std::sync::OnceLock<Vec<__XlatePattern>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| vec![__XlatePattern::new(&format!("(?i){}", "(api[_-]?key|secret|password|access[_-]?token)\\s*[:=]\\s*['\\\"][A-Za-z0-9_\\-]{16,}['\\\"]")), __XlatePattern::new(&"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"), __XlatePattern::new(&"\\bgh[pousr]_[A-Za-z0-9]{30,}\\b"), __XlatePattern::new(&"\\bsk-[A-Za-z0-9]{20,}\\b")])
+}
+
 // UNIMPLEMENTED: function `project_repos` has unannotated parameter(s): project (code-harness/harness/web/app.py:55:0)
 
 // UNIMPLEMENTED: function `project_json` has unannotated parameter(s): project (code-harness/harness/web/app.py:68:0)
@@ -490,28 +510,4 @@ pub fn serve(port: i64) {
 
 // UNIMPLEMENTED: function `_create_project_impl` has unannotated parameter(s): user, body (code-harness/harness/web/app.py:817:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            2 as i64,
-        );
-        let mut SECRET_PATTERNS = vec![__XlatePattern::new(&format!("(?i){}", "(api[_-]?key|secret|password|access[_-]?token)\\s*[:=]\\s*['\\\"][A-Za-z0-9_\\-]{16,}['\\\"]")), __XlatePattern::new(&"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"), __XlatePattern::new(&"\\bgh[pousr]_[A-Za-z0-9]{30,}\\b"), __XlatePattern::new(&"\\bsk-[A-Za-z0-9]{20,}\\b")];
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

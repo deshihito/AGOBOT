@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -113,6 +116,11 @@ pub use crate::core::vc::common::VOICE_GENRES;
 
 // UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): TTSSayModal, TTSSettingsModal (core/vc/hub.py:28:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_voice")))
+}
+
 // UNIMPLEMENTED: class VoiceHub: inheritance from commands.Cog is not supported in v1 (core/vc/hub.py:33:0)
 
 // UNIMPLEMENTED: class VoiceGenreSelect: inheritance from discord.ui.Select is not supported in v1 (core/vc/hub.py:396:0)
@@ -129,6 +137,4 @@ pub use crate::core::vc::common::VOICE_GENRES;
 
 // UNIMPLEMENTED: class MusicSearchModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/hub.py:569:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voice"));
-}
+fn main() {}

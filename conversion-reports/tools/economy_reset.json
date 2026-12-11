@@ -2,9 +2,9 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 223,
- "full": 176,
- "partial": 15,
+ "total": 222,
+ "full": 173,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tools/economy_reset.py:28:0",
@@ -225,6 +225,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tools/economy_reset.py:35:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tools/economy_reset.py:300:27",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
@@ -235,6 +241,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+  },
+  {
+   "src": "tools/economy_reset.py:36:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tools/economy_reset.py:37:4",

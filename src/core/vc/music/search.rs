@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/search.py:1:0)
@@ -124,6 +127,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): build_music_panel_layout (core/vc/music/search.py:37:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub struct SearchMixin {}
 impl SearchMixin {
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/music/search.py:43:4)
@@ -131,6 +139,4 @@ impl SearchMixin {
     // UNIMPLEMENTED: return type of `_panel_impl` cannot be determined uniquely from its return statements (core/vc/music/search.py:170:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-}
+fn main() {}

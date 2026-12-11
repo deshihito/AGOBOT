@@ -54,6 +54,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -76,6 +79,11 @@ pub use crate::core::game::hub::game_v2::text_panel;
 pub use crate::core::general::gauge::gauge::SCALE;
 pub use crate::core::general::gauge::gauge::TARGET_SCORE;
 // UNIMPLEMENTED: project import `core.general.gauge.gauge` has unresolved symbol(s): GaugeGame (core/general/gauge/cog.py:20:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.gauge.cog"))
+}
 
 pub const GAME_ID: &str = "gauge";
 
@@ -108,6 +116,5 @@ pub fn gauge_panel(title: String, body: String, png: Vec<u8>, filename: String) 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/gauge/cog.py:269:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.gauge.cog");
     crate::core::game::hub::party_ranking::register("gauge".to_string());
 }

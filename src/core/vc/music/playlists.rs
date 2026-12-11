@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/playlists.py:1:0)
@@ -124,6 +127,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/playlists.py:37:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub struct PlaylistsMixin {}
 impl PlaylistsMixin {
     pub async fn _playlist_library_impl(&self, r: Responder) {
@@ -140,6 +148,4 @@ impl PlaylistsMixin {
     // UNIMPLEMENTED: function `_play_server_playlist` has unannotated parameter(s): file (core/vc/music/playlists.py:231:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-}
+fn main() {}

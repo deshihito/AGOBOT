@@ -270,6 +270,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -927,11 +930,43 @@ fn __xlate_uuid4() -> String {
 
 // UNIMPLEMENTED: import `flask` has no Rust mapping (activity_media_worker.py:24:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("activity_media_worker"))
+}
+
+pub fn __data_SECRET() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET").unwrap_or_else(|_| "".to_string())
+    })
+}
+
+pub fn __data_CACHE_TTL_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_parse_int(
+            &std::env::var(&"ACTIVITY_MEDIA_CACHE_TTL_SECONDS")
+                .unwrap_or_else(|_| format!("{}", 15 * 60).to_string()),
+        )
+    })
+}
+
 pub const SIGNATURE_TTL_SECONDS: i64 = 60;
 
 pub const ERROR_COOLDOWN_SECONDS: i64 = 20;
 
 pub const MANIFEST_WAIT_SECONDS: i64 = 25;
+
+pub fn __data_VIDEO_ID() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^[A-Za-z0-9_-]{11}$"))
+}
+
+pub fn __data_ASSET() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^(?:index\\.m3u8|seg-\\d{6}\\.ts)$"))
+}
 
 pub fn __data__status() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
@@ -976,7 +1011,7 @@ pub fn _authorized() -> bool {
     if request.method != "POST" || request.path != "/v1/hls" {
         return false;
     }
-    if !(SECRET) {
+    if !(!(__data_SECRET()).is_empty()) {
         return false;
     }
     let mut timestamp = request.headers.get("X-AGO-Media-Timestamp", "");
@@ -1052,7 +1087,11 @@ pub fn _authorized() -> bool {
     let mut expected = __XlateHash {
         algo: "sha256".to_string(),
         data: Vec::new(),
-        precomputed: Some(__xlate_hmac_digest("sha256", &SECRET.encode(), &signed)),
+        precomputed: Some(__xlate_hmac_digest(
+            "sha256",
+            &__data_SECRET().as_bytes().to_vec(),
+            &signed,
+        )),
     }
     .hexdigest();
     if !(signature == expected) {
@@ -1191,11 +1230,10 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                                     Some(400 as i64),
                                     None,
                                 );
-                                logger.error(
-                                    "Activity HLS worker failed for %s: %s",
-                                    video_id,
-                                    detail,
-                                );
+                                __data_logger().error(&format!(
+                                    "Activity HLS worker failed for {}: {}",
+                                    video_id, detail
+                                ));
                                 if process && process.poll().is_none() {
                                     process.terminate();
                                 }
@@ -1256,7 +1294,8 @@ pub fn _cleanup_worker() {
                     let __try_res_8 =
                         std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                             if directory.is_dir()
-                                && now - directory.stat().st_mtime > CACHE_TTL_SECONDS
+                                && now - directory.stat().st_mtime
+                                    > (__data_CACHE_TTL_SECONDS() as f64)
                             {
                                 shutil.rmtree(directory);
                             }
@@ -1307,11 +1346,8 @@ pub fn _cleanup_worker() {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut app = Flask(__name__);
+        let mut app = Flask("activity_media_worker".to_string());
         // UNIMPLEMENTED: assignment target is unsupported (activity_media_worker.py:27:0)
-        let mut logger = __XlateLogger::new("activity_media_worker");
-        let mut SECRET =
-            std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET").unwrap_or_else(|_| "".to_string());
         let mut CACHE_DIR = std::path::PathBuf::from(
             std::env::var(&"ACTIVITY_MEDIA_CACHE_DIR").unwrap_or_else(|_| {
                 std::env::temp_dir()
@@ -1321,12 +1357,6 @@ pub fn main() {
             }),
         )
         .join("agobot-activity-hls");
-        let mut CACHE_TTL_SECONDS = __xlate_parse_int(
-            &std::env::var(&"ACTIVITY_MEDIA_CACHE_TTL_SECONDS")
-                .unwrap_or_else(|_| format!("{}", 15 * 60).to_string()),
-        );
-        let mut VIDEO_ID = __XlatePattern::new(&"^[A-Za-z0-9_-]{11}$");
-        let mut ASSET = __XlatePattern::new(&"^(?:index\\.m3u8|seg-\\d{6}\\.ts)$");
         let mut _state_lock = threading.RLock();
         // UNIMPLEMENTED: annotated assignment `_video_locks` has an unsupported type annotation (activity_media_worker.py:40:0)
         // UNIMPLEMENTED: annotated assignment `_processes` has an unsupported type annotation (activity_media_worker.py:41:0)

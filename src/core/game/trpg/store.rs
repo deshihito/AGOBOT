@@ -147,6 +147,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 struct __XlateLock {
     state: std::sync::Mutex<bool>,
@@ -196,6 +199,11 @@ impl __XlateLock {
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.trpg.store"))
+}
+
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"TRPG_CHARACTERS_PATH").ok() || _DEFAULT_PATH)
 }
@@ -208,6 +216,11 @@ pub fn __global__store() -> &'static std::sync::Mutex<Option<CharacterStore>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLock::new())
+}
+
 pub fn get_store() -> CharacterStore {
     // UNIMPLEMENTED: `with` context manager is unsupported (core/game/trpg/store.py:84:4)
 }
@@ -217,10 +230,8 @@ pub fn get_store() -> CharacterStore {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.trpg.store");
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("trpg_characters.json".to_string());
-        let mut _store_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

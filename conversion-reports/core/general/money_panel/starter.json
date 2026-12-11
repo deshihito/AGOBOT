@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 49,
- "full": 33,
- "partial": 11,
+ "full": 31,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/money_panel/starter.py:16:0",
@@ -79,6 +79,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/money_panel/starter.py:29:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/money_panel/starter.py:62:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_DEFAULT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/money_panel/starter.py:66:16",

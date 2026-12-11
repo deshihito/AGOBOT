@@ -21,13 +21,15 @@
    "reason": "Python `random` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "core/game/minesweeper/minesweeper.py:19:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "core/game/minesweeper/minesweeper.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `DIFFICULTIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

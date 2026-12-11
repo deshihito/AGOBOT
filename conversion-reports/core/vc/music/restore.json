@@ -2,9 +2,9 @@
  "source": "core/vc/music/restore.py",
  "from": "python",
  "to": "rust",
- "total": 138,
- "full": 81,
- "partial": 15,
+ "total": 134,
+ "full": 80,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/vc/music/restore.py:1:0",
@@ -145,18 +145,6 @@
    "reason": "method `maybe_flush` has no rule"
   },
   {
-   "src": "core/vc/music/restore.py:59:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/restore.py:59:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
-  },
-  {
    "src": "core/vc/music/restore.py:62:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -175,18 +163,6 @@
    "reason": "method `maybe_flush` has no rule"
   },
   {
-   "src": "core/vc/music/restore.py:140:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/restore.py:140:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
-  },
-  {
    "src": "core/vc/music/restore.py:146:12",
    "node": "MethodCall",
    "rule": null,
@@ -197,18 +173,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `maybe_flush` has no rule"
-  },
-  {
-   "src": "core/vc/music/restore.py:149:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/restore.py:149:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
   },
   {
    "src": "core/vc/music/restore.py:159:8",
@@ -233,18 +197,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "core/vc/music/restore.py:179:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/restore.py:179:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
   },
   {
    "src": "core/vc/music/restore.py:182:4",
@@ -339,16 +291,46 @@
    "reason": "Python `re` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/vc/music/restore.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/vc/music/restore.py:54:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/vc/music/restore.py:59:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/vc/music/restore.py:140:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/music/restore.py:149:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "core/vc/music/restore.py:164:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/music/restore.py:179:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

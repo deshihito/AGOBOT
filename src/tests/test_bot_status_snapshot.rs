@@ -626,6 +626,16 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: project import `core.support.bot_status.snapshot` has unresolved symbol(s): build_history, build_snapshot, collect_snapshot (tests/test_bot_status_snapshot.py:18:0)
 
+pub fn __data_NOW() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 8, 12, 0, 0, 0, Some(datetime.timezone.utc)))
+}
+
+pub fn __data_STARTED() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 5, 9, 30, 0, 0, Some(datetime.timezone.utc)))
+}
+
 // UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_bot_status_snapshot.py:25:0)
 
 // UNIMPLEMENTED: class FakeBot: field `guilds` has no usable type annotation (from the __init__ parameter) (tests/test_bot_status_snapshot.py:32:0)
@@ -648,15 +658,12 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !sys.path.contains(&ROOT) {
+        if !Vec::<String>::new().contains(&ROOT) {
             {
                 let _ = 0;
                 let _ = ROOT;
             };
         }
-        let mut NOW = __XlateDatetime::new(2026, 11, 8, 12, 0, 0, 0, Some(datetime.timezone.utc));
-        let mut STARTED =
-            __XlateDatetime::new(2026, 11, 5, 9, 30, 0, 0, Some(datetime.timezone.utc));
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

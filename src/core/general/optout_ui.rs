@@ -56,6 +56,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -70,6 +73,11 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/general/optout_ui.py:20:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.general")))
+}
+
 pub const MIQ_KEY: &str = "miq";
 
 // UNIMPLEMENTED: class _OptOutToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/general/optout_ui.py:32:0)
@@ -77,7 +85,6 @@ pub const MIQ_KEY: &str = "miq";
 // UNIMPLEMENTED: class OptOutSettingsView: inheritance from discord.ui.View is not supported in v1 (core/general/optout_ui.py:51:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.general"));
     let mut TOGGLES = (
         (
             crate::core::general::optout::FEATURE_COMMENTGACHA,

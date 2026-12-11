@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 361,
- "full": 294,
- "partial": 19,
+ "full": 308,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/vc/music/common.py:1:0",
@@ -121,12 +121,6 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/vc/music/common.py:77:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `match` has no rule"
-  },
-  {
    "src": "core/vc/music/common.py:79:11",
    "node": "MethodCall",
    "rule": null,
@@ -137,12 +131,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:92:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `match` has no rule"
   },
   {
    "src": "core/vc/music/common.py:126:0",
@@ -185,114 +173,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/music/common.py:95:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/common.py:95:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:96:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/common.py:96:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:97:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/common.py:97:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:100:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/common.py:100:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:101:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/common.py:101:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:102:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/common.py:102:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:103:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/common.py:103:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:106:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/common.py:106:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:107:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/common.py:107:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Choice` has no rule"
   }
  ],
  "partial_notes": [
@@ -369,6 +249,48 @@
    "reason": "Python `re` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/vc/music/common.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/common.py:68:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SOUNDCLOUD_URL_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/common.py:68:20",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/vc/music/common.py:83:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `NICOVIDEO_URL_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/common.py:83:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/vc/music/common.py:115:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SAFE_CUSTOM_AUDIO_FILTERS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/common.py:115:28",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/vc/music/common.py:164:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -379,24 +301,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/vc/music/common.py:68:20",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/vc/music/common.py:83:19",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/vc/music/common.py:115:28",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/vc/music/common.py:201:26",

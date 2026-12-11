@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 253,
- "full": 219,
- "partial": 18,
+ "full": 218,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/general/ai/ai_provider_router.py:6:0",
@@ -139,6 +139,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:15:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:39:0",

@@ -2,9 +2,9 @@
  "source": "core/vc/music/measured.py",
  "from": "python",
  "to": "rust",
- "total": 203,
- "full": 193,
- "partial": 8,
+ "total": 217,
+ "full": 203,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/vc/music/measured.py:16:0",
@@ -13,10 +13,10 @@
    "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "core/vc/music/measured.py:26:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `load_speakers` cannot be determined uniquely from its return statements"
+   "src": "core/vc/music/measured.py:31:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope"
   }
  ],
  "partial_notes": [
@@ -37,6 +37,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/measured.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/measured.py:23:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/vc/music/measured.py:26:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `load_speakers` inferred as `()`"
   },
   {
    "src": "core/vc/music/measured.py:77:11",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 25,
- "full": 6,
- "partial": 3,
+ "full": 5,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/vc/saito.py:5:0",
@@ -121,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/saito.py:15:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

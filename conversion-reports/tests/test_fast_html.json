@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 114,
- "full": 78,
- "partial": 13,
+ "full": 76,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tests/test_fast_html.py:16:0",
@@ -187,6 +187,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_fast_html.py:34:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `CDN_URL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_fast_html.py:39:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MEDIA_URL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_fast_html.py:47:11",

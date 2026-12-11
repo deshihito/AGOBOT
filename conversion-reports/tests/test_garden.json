@@ -2,9 +2,9 @@
  "source": "tests/test_garden.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 31,
- "partial": 8,
+ "total": 50,
+ "full": 28,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_garden.py:13:0",
@@ -105,10 +105,22 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_garden.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `DAY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_garden.py:241:4",
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_garden.py:17:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_garden.py:18:4",

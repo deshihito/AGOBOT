@@ -55,6 +55,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -84,6 +87,11 @@ pub use crate::core::game::trpg::store::get_store;
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/trpg/cog.py:25:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.trpg.cog"))
+}
+
 pub const GAME_ID: &str = "trpg";
 
 pub const GAME_NAME: &str = "AI TRPG";
@@ -104,6 +112,4 @@ pub const GAME_NAME: &str = "AI TRPG";
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/trpg/cog.py:581:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.trpg.cog");
-}
+fn main() {}

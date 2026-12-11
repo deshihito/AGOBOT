@@ -2,9 +2,9 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 15,
- "partial": 9,
+ "total": 43,
+ "full": 13,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_omikuji.py:17:0",
@@ -157,6 +157,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_omikuji.py:21:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_omikuji.py:22:4",

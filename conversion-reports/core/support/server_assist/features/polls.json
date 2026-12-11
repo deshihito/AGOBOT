@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 127,
- "full": 82,
- "partial": 13,
+ "full": 80,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/polls.py:9:0",
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "core/support/server_assist/features/polls.py:44:4",
-   "node": "Global",
-   "rule": "py-global",
-   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/polls.py:47:4",
@@ -187,12 +181,6 @@
    "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "core/support/server_assist/features/polls.py:36:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_cache` has an unsupported type annotation"
-  },
-  {
    "src": "core/support/server_assist/features/polls.py:37:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -219,7 +207,19 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/server_assist/features/polls.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/polls.py:35:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:36:0",
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"

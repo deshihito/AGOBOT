@@ -206,6 +206,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -227,6 +230,11 @@ impl __XlateLogger {
 pub use crate::core::support::emojis::FAILED;
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/voice_session.py:33:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.vc.voice_session"))
+}
 
 pub const AUTO_LEAVE_SECONDS: i64 = 180;
 
@@ -487,7 +495,6 @@ impl std::fmt::Display for VoiceBusy {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.vc.voice_session");
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;

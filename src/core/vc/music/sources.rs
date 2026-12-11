@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/sources.py:1:0)
@@ -119,6 +122,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/sources.py:35:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub struct SourcesMixin {}
 impl SourcesMixin {
     // UNIMPLEMENTED: function `get_yt_info` has unannotated parameter(s): url_or_search (core/vc/music/sources.py:41:4)
@@ -140,6 +148,4 @@ impl SourcesMixin {
     // UNIMPLEMENTED: function `start_soundcloud_playlist_load` has unannotated parameter(s): interaction (core/vc/music/sources.py:298:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-}
+fn main() {}

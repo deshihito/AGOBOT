@@ -51,6 +51,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -75,6 +78,11 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.localization.localization` has unresolved symbol(s): guild_locale (core/general/imakita/cog.py:18:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.imakita")))
+}
+
 pub const TRIGGER_PHRASE: &str = "今北産業";
 
 pub const MODEL: &str = "openai/gpt-oss-20b";
@@ -94,6 +102,4 @@ pub const FAILURE_MESSAGE: &str =
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/imakita/cog.py:149:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.imakita"));
-}
+fn main() {}

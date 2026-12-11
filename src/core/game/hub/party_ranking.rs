@@ -153,6 +153,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -581,6 +584,11 @@ impl std::fmt::Display for __XlateDatetime {
 
 // import datetime (mapped)
 
+pub fn __data_log() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.hub.party_ranking"))
+}
+
 pub const DISABLED_RETRY_SECONDS: f64 = 300.0;
 
 pub fn current_month() -> String {
@@ -669,20 +677,23 @@ pub fn is_ranked(game: String) -> bool {
     REGISTERED_GAMES.contains(&game)
 }
 
+pub fn __global__shared() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn shared() -> PartyRanking {
-    if _shared.is_none() {
-        let mut _shared = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    if __global__shared().lock().unwrap().clone().is_none() {
+        *__global__shared().lock().unwrap() = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
-    _shared
+    __global__shared().lock().unwrap().clone()
 }
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut log = __XlateLogger::new("core.game.hub.party_ranking");
         let mut _MISSING = object();
         // UNIMPLEMENTED: annotated assignment `REGISTERED_GAMES` has an unsupported type annotation (core/game/hub/party_ranking.py:168:0)
-        let mut _shared = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

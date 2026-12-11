@@ -59,6 +59,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -222,13 +225,28 @@ impl __XlatePattern {
 
 // typing import (Any, Awaitable, Callable) (erased)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.circulation.worldbox_chat"))
+}
+
 pub const NAMESPACE: &str = "worldbox_chat_outbox";
 
 pub const POLL_SECONDS: f64 = 15.0;
 
 pub const MAX_BATCH: i64 = 20;
 
+pub fn __data_ENTRY_MAX_AGE_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 24 * 60 * 60)
+}
+
 pub const CLAIM_STALE_SECONDS: f64 = 90.0;
+
+pub fn __data__CHANNEL_ID_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^\\d{17,20}$"))
+}
 
 pub const TEXT_MAX_CHAT: i64 = 120;
 
@@ -259,8 +277,4 @@ pub fn _now_ms() -> i64 {
 
 // UNIMPLEMENTED: class WorldBoxChatWorker: field `_kv` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_chat.py:138:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.circulation.worldbox_chat");
-    let mut ENTRY_MAX_AGE_SECONDS = 24 * 60 * 60;
-    let mut _CHANNEL_ID_RE = __XlatePattern::new(&"^\\d{17,20}$");
-}
+fn main() {}

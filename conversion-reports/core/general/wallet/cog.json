@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 57,
- "full": 34,
- "partial": 10,
+ "full": 33,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/general/wallet/cog.py:1:0",
@@ -109,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/wallet/cog.py:23:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

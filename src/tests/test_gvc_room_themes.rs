@@ -553,6 +553,16 @@ pub use crate::core::vc::globalvc::manage::ManageMixin;
 
 pub use crate::core::vc::globalvc::rooms::RoomConfig;
 
+pub fn __data_DAY1() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 8, 12, 0, 0, 0, Some(JST)))
+}
+
+pub fn __data_DAY2() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 9, 12, 0, 0, 0, Some(JST)))
+}
+
 // UNIMPLEMENTED: class ThemeForTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_themes.py:35:0)
 
 // UNIMPLEMENTED: class RoomPersistenceTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_themes.py:55:0)
@@ -585,7 +595,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
@@ -612,8 +622,6 @@ pub fn main() {
             };
         }
         let mut JST = themes.JST;
-        let mut DAY1 = __XlateDatetime::new(2026, 11, 8, 12, 0, 0, 0, Some(JST));
-        let mut DAY2 = __XlateDatetime::new(2026, 11, 9, 12, 0, 0, 0, Some(JST));
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

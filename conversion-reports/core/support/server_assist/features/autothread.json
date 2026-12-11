@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/autothread.py",
  "from": "python",
  "to": "rust",
- "total": 80,
- "full": 57,
- "partial": 3,
+ "total": 81,
+ "full": 56,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/autothread.py:9:0",
@@ -115,12 +115,6 @@
    "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "core/support/server_assist/features/autothread.py:30:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_seen` has an unsupported type annotation"
-  },
-  {
    "src": "core/support/server_assist/features/autothread.py:31:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -145,6 +139,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_seen` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:30:34",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "collections.OrderedDict lowered to Vec<(K, V)>"
   }
  ],
  "llm_filled": 0,

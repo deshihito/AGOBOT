@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 101,
- "full": 81,
- "partial": 11,
+ "full": 79,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/command_control.py:73:0",
@@ -91,6 +91,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/command_control.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/command_control.py:70:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `RATE_MAX_WINDOW_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/command_control.py:42:18",

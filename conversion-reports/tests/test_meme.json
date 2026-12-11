@@ -2,9 +2,9 @@
  "source": "tests/test_meme.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 14,
- "partial": 7,
+ "total": 30,
+ "full": 12,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_meme.py:11:0",
@@ -85,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_meme.py:14:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_meme.py:15:4",

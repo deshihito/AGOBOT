@@ -1146,6 +1146,13 @@ pub fn __data_THEME_POOL() -> &'static Vec<String> {
     })
 }
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
+
 pub fn pool_for(lang: Option<String>) -> Vec<String> {
     THEME_POOLS.get(
         {
@@ -1493,8 +1500,6 @@ pub fn main() {
                 ),
             ),
         ]);
-        let mut JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

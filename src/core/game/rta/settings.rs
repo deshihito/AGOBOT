@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -93,6 +96,11 @@ impl __XlateLogger {
 pub use crate::core::leaderboard_image::BoardRow;
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png (core/game/rta/settings.py:23:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 pub const RTA_BOARD_ACCENT: (i64, i64, i64) = (37, 99, 235);
 
 pub struct SettingsMixin {}
@@ -120,9 +128,7 @@ impl SettingsMixin {
     // UNIMPLEMENTED: function `_rta_me_embed` has unannotated parameter(s): guild_id, user_id, user_name (core/game/rta/settings.py:151:4)
     // UNIMPLEMENTED: function `build_rta_board` has unannotated parameter(s): guild_id, user_id, user_name (core/game/rta/settings.py:197:4)
     // UNIMPLEMENTED: function `leaderboard` has unannotated parameter(s): interaction (core/game/rta/settings.py:244:4)
-    // UNIMPLEMENTED: function `bumprta_command` has unannotated parameter(s): interaction, action (core/game/rta/settings.py:274:4)
+    // UNIMPLEMENTED: function `bumprta_command` has unannotated parameter(s): interaction (core/game/rta/settings.py:274:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-}
+fn main() {}

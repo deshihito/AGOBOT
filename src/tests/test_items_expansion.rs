@@ -561,6 +561,11 @@ impl std::fmt::Display for __XlateDatetime {
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): WorkshopCog (tests/test_items_expansion.py:34:0)
 
+pub fn __data_NEW_EFFECT_ITEMS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "mining_drink": (crate::core::general::items::items::MINING_BOOST_EFFECT, 1), "craft_catalyst": (crate::core::general::items::items::CRAFT_CATALYST_EFFECT, 2), "steal_charm": (crate::core::general::items::items::STEAL_GUARD_EFFECT, 24), "confiscation_guard": (crate::core::general::items::items::CONFISCATION_GUARD_EFFECT, 24), "workshop_oil": (crate::core::general::items::items::WORKSHOP_HASTE_EFFECT, 4), "trade_vip": (crate::core::general::items::items::TRADE_VIP_EFFECT, 24) }))
+}
+
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_items_expansion.py:48:0)
 
 // UNIMPLEMENTED: class _GamblingRandom: inheritance from random.Random is not supported in v1 (tests/test_items_expansion.py:61:0)
@@ -612,7 +617,6 @@ pub fn main() {
                 .into_owned();
         };
         let mut T0 = __XlateDatetime::new(2026, 1, 1, 9, 0, 0, 0, Some(items.JST));
-        let mut NEW_EFFECT_ITEMS = serde_json::json!({ "mining_drink": (crate::core::general::items::items::MINING_BOOST_EFFECT, 1), "craft_catalyst": (crate::core::general::items::items::CRAFT_CATALYST_EFFECT, 2), "steal_charm": (crate::core::general::items::items::STEAL_GUARD_EFFECT, 24), "confiscation_guard": (crate::core::general::items::items::CONFISCATION_GUARD_EFFECT, 24), "workshop_oil": (crate::core::general::items::items::WORKSHOP_HASTE_EFFECT, 4), "trade_vip": (crate::core::general::items::items::TRADE_VIP_EFFECT, 24) });
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

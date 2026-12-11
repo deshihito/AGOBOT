@@ -3,14 +3,10 @@
 //! 予報のパースは気象庁の実レスポンスを保存したフィクスチャで検証し、
 //! 実APIには依存しない。取得は差し替え可能な fetcher 経由。
 
+use std::path::PathBuf;
+
 use serde_json::Value;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -550,13 +546,24 @@ impl std::fmt::Display for __XlateDatetime {
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_weather.py:21:0)
 
+pub fn __data_FIXTURES() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("fixtures")
+    })
+}
+
 pub fn load_fixture(code: String) -> Value {
     serde_json::from_str::<serde_json::Value>(
-        &__truediv(
-            (FIXTURES as f64),
-            (format!("weather_forecast_{}.json", code) as f64),
+        &std::fs::read_to_string(
+            &__data_FIXTURES().join(&format!("weather_forecast_{}.json", code)),
         )
-        .read_text(),
+        .unwrap(),
     )
     .unwrap()
 }
@@ -578,12 +585,6 @@ pub fn load_fixture(code: String) -> Value {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FIXTURES = std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf()
-            .join("fixtures");
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut FETCHED = __XlateDatetime::new(2026, 11, 10, 12, 5, 0, 0, Some(JST));

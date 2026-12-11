@@ -54,6 +54,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -80,6 +83,11 @@ pub use crate::core::game::nyokki::nyokki::MIN_PLAYERS;
 pub use crate::core::game::nyokki::nyokki::WINDOW_SECONDS;
 // UNIMPLEMENTED: project import `core.game.nyokki.nyokki` has unresolved symbol(s): NyokkiSession, parse_declaration (core/game/nyokki/cog.py:26:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.nyokki.cog"))
+}
+
 pub const GAME_ID: &str = "nyokki";
 
 pub const RECRUIT_SECONDS: i64 = 60;
@@ -87,6 +95,11 @@ pub const RECRUIT_SECONDS: i64 = 60;
 pub const POLL_SECONDS: f64 = 0.25;
 
 pub const ROUND_NOTICE_SECONDS: i64 = 4;
+
+pub fn __data_CPU_ID_BASE() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| -1000)
+}
 
 pub const CHANT: &str = "たけのこ、たけのこ、ニョッキッキ！";
 
@@ -102,7 +115,4 @@ pub const REACTION_WRONG: &str = "❌";
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/nyokki/cog.py:364:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.nyokki.cog");
-    let mut CPU_ID_BASE = -1000;
-}
+fn main() {}

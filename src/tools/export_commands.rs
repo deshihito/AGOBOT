@@ -142,6 +142,21 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tools/export_commands.py:24:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 pub const DUMMY_ENV: &[(&str, &str)] = &[
     ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
     ("BOT_API_KEY", "dummy-key"),
@@ -228,19 +243,10 @@ pub fn offline_environment() {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         __xlate_raise("SystemExit", format!("{}", __py_main(())));

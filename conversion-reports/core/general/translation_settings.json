@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 69,
- "full": 56,
- "partial": 0,
+ "full": 55,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/general/translation_settings.py:8:0",
@@ -85,7 +85,14 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/translation_settings.py:12:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SOURCE_LOCALES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

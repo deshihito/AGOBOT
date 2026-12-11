@@ -57,6 +57,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
@@ -557,7 +560,22 @@ fn __xlate_uuid4() -> String {
 
 // UNIMPLEMENTED: project import `core.general.attachment_wait` has unresolved symbol(s): AttachmentWaitCancelView, edit_original_response_quietly, wait_for_attachment (core/general/fast_html.py:26:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.general")))
+}
+
 pub const FAST_HTML_WAIT_TIMEOUT: f64 = 120.0;
+
+pub fn __data_FAST_HTML_TTL_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 60 * 60)
+}
+
+pub fn __data_FAST_HTML_MAX_BYTES() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 5 * 1024 * 1024)
+}
 
 pub const FAST_HTML_EXTS: (&str, &str) = (".html", ".htm");
 
@@ -628,7 +646,7 @@ pub fn create_fast_html_token(cdn_url: String, now: Option<f64>) -> Option<(Stri
     } else {
         now
     } as i64);
-    let mut expires_at = issued + FAST_HTML_TTL_SECONDS;
+    let mut expires_at = issued + __data_FAST_HTML_TTL_SECONDS();
     let mut payload =
         serde_json::to_string(&serde_json::json!({ "u": cdn_url, "exp": expires_at })).unwrap();
     let mut signing_input = format!(
@@ -663,9 +681,6 @@ impl FastHtmlMixin {
 }
 
 pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.general"));
-    let mut FAST_HTML_TTL_SECONDS = 60 * 60;
-    let mut FAST_HTML_MAX_BYTES = 5 * 1024 * 1024;
     let mut FAST_HTML_PUBLIC_BASE = {
         let __v = (std::env::var(&"FASTHTML_PUBLIC_BASE_URL").ok()).clone();
         if __v.is_some() {

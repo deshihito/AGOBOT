@@ -2,9 +2,9 @@
  "source": "tests/test_action_guides_export.py",
  "from": "python",
  "to": "rust",
- "total": 37,
- "full": 27,
- "partial": 6,
+ "total": 36,
+ "full": 25,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_action_guides_export.py:12:0",
@@ -49,6 +49,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_action_guides_export.py:16:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_action_guides_export.py:17:4",

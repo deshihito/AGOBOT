@@ -2,9 +2,9 @@
  "source": "tests/test_wordwolf_sessions.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 32,
- "partial": 12,
+ "total": 46,
+ "full": 28,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_wordwolf_sessions.py:11:0",
@@ -57,10 +57,22 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_wordwolf_sessions.py:15:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
    "src": "tests/test_wordwolf_sessions.py:16:4",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:17:47",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_wordwolf_sessions.py:18:4",

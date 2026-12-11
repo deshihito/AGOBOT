@@ -54,6 +54,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/wordwolf/cog.py:10:0)
@@ -72,6 +75,11 @@ pub use crate::core::game::hub::game_v2::text_panel;
 // import logging (mapped)
 
 // import random (mapped)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.wordwolf.cog"))
+}
 
 pub const RECRUIT_SECONDS: i64 = 60;
 
@@ -93,7 +101,6 @@ pub const LIST_NAMES: &[(&str, &str)] = &[
 
 pub fn main() {
     crate::core::game::hub::party_ranking::register("wordwolf".to_string());
-    let mut logger = __XlateLogger::new("core.game.wordwolf.cog");
     let mut _RNG = random.SystemRandom();
     let mut CheckWordView = CheckWordPanel;
 }

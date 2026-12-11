@@ -2,9 +2,9 @@
  "source": "tests/test_game_records.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 33,
- "partial": 12,
+ "total": 50,
+ "full": 29,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_game_records.py:10:0",
@@ -75,10 +75,22 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_game_records.py:14:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
    "src": "tests/test_game_records.py:15:4",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_game_records.py:16:47",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_game_records.py:17:4",

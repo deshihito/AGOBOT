@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 91,
- "full": 49,
- "partial": 12,
+ "full": 50,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/music/spatial.py:1:0",
@@ -133,18 +133,6 @@
    "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
-   "src": "core/vc/music/spatial.py:38:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.hrtf` has unresolved symbol(s): load_hrtf_tables"
-  },
-  {
-   "src": "core/vc/music/spatial.py:39:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.measured` has unresolved symbol(s): load_speakers"
-  },
-  {
    "src": "core/vc/music/spatial.py:40:0",
    "node": "Import",
    "rule": "project-import",
@@ -259,6 +247,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:42:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

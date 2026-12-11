@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 40,
- "full": 27,
- "partial": 5,
+ "full": 23,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_v2_embed_guard.py:17:0",
@@ -63,10 +63,34 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_v2_embed_guard.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `REPO_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:22:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TARGET_DIRS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:23:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `V2_VIEW_FUNCS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_v2_embed_guard.py:23:16",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SEND_EDIT_ATTRS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_v2_embed_guard.py:27:18",

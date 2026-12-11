@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import io (mapped)
@@ -79,6 +82,11 @@ pub use crate::core::game::hub::game_v2::GAME_MSG_NOT_YOUR_TURN;
 // import logging (mapped)
 
 // import random (mapped)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.doubt")))
+}
 
 // UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/game/doubt/cog.py:23:0)
 
@@ -114,5 +122,4 @@ pub const _RANK_LABELS: &[(i64, &str)] = &[(1, "A"), (11, "J"), (12, "Q"), (13, 
 
 pub fn main() {
     crate::core::game::hub::party_ranking::register("doubt".to_string());
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.doubt"));
 }

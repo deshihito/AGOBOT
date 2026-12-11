@@ -158,6 +158,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
@@ -652,6 +655,11 @@ fn __xlate_uuid4() -> String {
 
 // UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/ai/ai_deepai_code.py:26:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.ai.ai_deepai_code"))
+}
+
 pub const BASE_URL: &str = "https://api.deepai.org";
 
 pub const PREFIX: &str = "deepaicode::";
@@ -928,7 +936,6 @@ pub async fn _ensure_free_model(bare: String) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.ai.ai_deepai_code");
         let mut TIMEOUT = aiohttp.ClientTimeout();
         let mut _INSTANCE_ID = __xlate_random_bytes(16 as usize)
             .iter()

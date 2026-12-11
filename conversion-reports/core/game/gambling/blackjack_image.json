@@ -267,6 +267,12 @@
    "reason": "Python `io` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/gambling/blackjack_image.py:68:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_OUTCOME_INK` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/gambling/blackjack_image.py:238:11",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -307,12 +313,6 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:68:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

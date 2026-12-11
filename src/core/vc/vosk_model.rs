@@ -50,6 +50,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -62,10 +65,14 @@ pub use crate::core::support::emojis::FAILED;
 
 // import os (mapped)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.vc.vosk_model"))
+}
+
 // UNIMPLEMENTED: function `ensure_model` has unannotated parameter(s): holder, model_cls (core/vc/vosk_model.py:21:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.vc.vosk_model");
     let mut MODEL_MISSING_MESSAGE = FAILED + " 音声認識モデルが入っていません。Bot のフォルダに Vosk の日本語モデル（`model` フォルダ）を置いてから、もう一度試してください。";
     let mut VOSK_MISSING_MESSAGE = FAILED + " 音声認識ライブラリ（vosk）が入っていません。";
     let mut MODEL_LOAD_FAILED_MESSAGE = FAILED

@@ -710,6 +710,11 @@ pub const MIQ_LINE_MAX_MESSAGES: i64 = 4;
 
 pub const MIQ_LINE_MAX_IMAGES: i64 = 2;
 
+pub fn __data_MIQ_FORMATS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "random": ("ランダム", DICE), "quote": ("引用 (従来)", "🖼️"), "manga": ("漫画風", "💥"), "music": ("音楽再生風", MUSIC), "line": ("LINE風", "💬"), "news": ("ニュース速報風", "📺"), "xpost": ("X投稿風", "🐦"), "rpg": ("RPG風", GAME), "blueprint": ("設計図風", "📐"), "pixel": ("レトロゲーム風", "👾"), "card": ("トレカ風", "🎴"), "neon": ("ネオン風", "🌃"), "dark": ("ダーク風", "🎬"), "pop": ("ポップ風", "💛"), "pastel": ("パステル風", "🌸"), "ticket": ("チケット風", AGO_TICKET), "note": ("ノート風", "📓"), "pair": ("ペアハート風", "💞"), "versus": ("VS対決風", "⚔️"), "luxury": ("ゴールド縦書き風", "👑"), "tate": ("和風縦書き風", "🎋"), "novel": ("小説風", BOOK), "glass": ("グラスカード風", "💠") }))
+}
+
 pub const MIQ_RANDOM_POOL: (
     &str,
     &str,
@@ -760,6 +765,16 @@ pub fn _miq_repo_root() -> PathBuf {
 
 pub fn _miq_af(name: String) -> String {
     format!("{}", __truediv((_MIQ_ASSET_FONTS as f64), (name as f64)))
+}
+
+pub fn __data__MIQ_REPO_FONT() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        format!(
+            "{}",
+            __truediv((_MIQ_REPO_ROOT as f64), ("font.ttf" as f64))
+        )
+    })
 }
 
 pub const MIQ_THEMES: &[(&str, (&str, &str, (i64, i64, i64), (i64, i64, i64)))] = &[
@@ -988,8 +1003,15 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         _seen_keys.add(key);
     }
     if !(!(found).is_empty()) {
-        let mut repo = _MIQ_REPO_FONT;
-        if repo && std::path::Path::new(&repo).exists() {
+        let mut repo = __data__MIQ_REPO_FONT();
+        if {
+            let __v = (repo).clone();
+            if !__v.is_empty() {
+                std::path::Path::new(&repo).exists()
+            } else {
+                __v
+            }
+        } {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_9: Option<Vec<(String, String, Option<String>)>> = None;
@@ -1072,11 +1094,21 @@ pub const _MIQ_SYMBOL_PATHS: (&str, &str, &str, &str) = (
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
 );
 
+pub fn __global__MIQ_EMOJI_PATH_CACHE() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn _miq_emoji_font_path() -> Option<String> {
-    if _MIQ_EMOJI_PATH_CACHE.is_some() {
-        return Some(_MIQ_EMOJI_PATH_CACHE);
+    if __global__MIQ_EMOJI_PATH_CACHE()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_some()
+    {
+        return Some(__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone());
     }
-    let mut _MIQ_EMOJI_PATH_CACHE = "";
+    *__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap() = "";
     let mut root = _MIQ_REPO_ROOT;
     for cand in _MIQ_EMOJI_PATHS.into_iter() {
         let mut p = if !(cand.startswith("/")) {
@@ -1089,8 +1121,8 @@ pub fn _miq_emoji_font_path() -> Option<String> {
         }
     }
     Some({
-        let __v = (_MIQ_EMOJI_PATH_CACHE).clone();
-        if !__v.is_empty() {
+        let __v = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()).clone();
+        if __v {
             __v
         } else {
             ()
@@ -1276,8 +1308,13 @@ pub fn _miq_display_text(text: Option<String>) -> String {
     out.join("").trim().to_string()
 }
 
+pub fn __data__MIQ_CUSTOM_EMOJI() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"<a?:\\w+:\\d+>"))
+}
+
 pub fn _miq_clean_text(text: Option<String>) -> String {
-    text = _MIQ_CUSTOM_EMOJI.sub("", {
+    text = __data__MIQ_CUSTOM_EMOJI().sub(&"", &{
         let __v = (text).clone();
         if __v.is_some() {
             __v
@@ -1335,11 +1372,11 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
         }
     }
     let mut out: Vec<String> = vec![];
-    for ch in text.into_iter() {
+    for ch in text.chars().map(|__c| __c.to_string()) {
         let mut o = __xlate_ord(&ch);
-        if ch == "\n" {
+        if ch.as_str() == "\n" {
             out.push(ch);
-        } else if ch == "\t" || o < 32 {
+        } else if ch.as_str() == "\t" || o < 32 {
             out.push(" ".to_string());
         } else if (8203, 65279).contains(&o) {
             continue;
@@ -1407,11 +1444,48 @@ pub fn render_miq_png(
 
 // UNIMPLEMENTED: function `_miq_save_png` has unannotated parameter(s): img (core/general/miq/miq.py:931:0)
 
+pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"<(a?):(\\w+):(\\d+)>"))
+}
+
 // UNIMPLEMENTED: function `_miq_sticker_renderable` has unannotated parameter(s): sticker (core/general/miq/miq.py:940:0)
 
 // UNIMPLEMENTED: function `_miq_is_image_attachment` has unannotated parameter(s): att (core/general/miq/miq.py:947:0)
 
 // UNIMPLEMENTED: function `_miq_line_message_has_media` has unannotated parameter(s): message (core/general/miq/miq.py:955:0)
+
+pub fn __data__MIQ_STRAY_FILE() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            2 as i64,
+        )
+        .join("data")
+        .join("miq.json")
+    })
+}
+
+pub fn __data_MIQ_DEFAULT_PREFS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "grayscale": true, "color_text": false, "flip": false, "bold": false, "full": false, "gif": false, "font": (), "theme": "bw", "format": "random", "refuse": false }))
+}
+
+pub fn __global__MIQ_DATA() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__MIQ_LOCK() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
 
 // UNIMPLEMENTED: function _miq_lock: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:994:0)
 
@@ -1485,13 +1559,8 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let (mut MIQ_W, mut MIQ_H) = (1200, 630);
         let (mut MIQ_NEW_W, mut MIQ_NEW_H) = (1200, 675);
-        let mut MIQ_FORMATS = serde_json::json!({ "random": ("ランダム", DICE), "quote": ("引用 (従来)", "🖼️"), "manga": ("漫画風", "💥"), "music": ("音楽再生風", MUSIC), "line": ("LINE風", "💬"), "news": ("ニュース速報風", "📺"), "xpost": ("X投稿風", "🐦"), "rpg": ("RPG風", GAME), "blueprint": ("設計図風", "📐"), "pixel": ("レトロゲーム風", "👾"), "card": ("トレカ風", "🎴"), "neon": ("ネオン風", "🌃"), "dark": ("ダーク風", "🎬"), "pop": ("ポップ風", "💛"), "pastel": ("パステル風", "🌸"), "ticket": ("チケット風", AGO_TICKET), "note": ("ノート風", "📓"), "pair": ("ペアハート風", "💞"), "versus": ("VS対決風", "⚔️"), "luxury": ("ゴールド縦書き風", "👑"), "tate": ("和風縦書き風", "🎋"), "novel": ("小説風", BOOK), "glass": ("グラスカード風", "💠") });
         let mut _MIQ_REPO_ROOT = _miq_repo_root();
         let mut _MIQ_ASSET_FONTS = _MIQ_REPO_ROOT.join("assets").join("fonts");
-        let mut _MIQ_REPO_FONT = _MIQ_REPO_ROOT
-            .join("font.ttf")
-            .to_string_lossy()
-            .into_owned();
         let mut _MIQ_FONT_DEFS = (
             (
                 "mplus",
@@ -1593,20 +1662,17 @@ pub fn main() {
                             ""
                         }
                     },
-                    _MIQ_REPO_FONT,
+                    __data__MIQ_REPO_FONT(),
                 ),
             ),
         );
         // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_CMAP_CACHE` has an unsupported type annotation (core/general/miq/miq.py:290:0)
         // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_OBJ_CACHE` has an unsupported type annotation (core/general/miq/miq.py:291:0)
-        let mut _MIQ_EMOJI_PATH_CACHE = ();
-        let mut _MIQ_CUSTOM_EMOJI = __XlatePattern::new(&"<a?:\\w+:\\d+>");
         let mut _MIQ_NO_LINE_START =
             "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；"
                 .chars()
                 .map(|__c| __c.to_string())
                 .collect::<std::collections::HashSet<_>>();
-        let mut _MIQ_CUSTOM_EMOJI_TOKEN = __XlatePattern::new(&"<(a?):(\\w+):(\\d+)>");
         let mut MIQ_FILE = std::path::PathBuf::from({
             let __v = (std::env::var(&"MIQ_DATA_PATH").ok()).clone();
             if __v.is_some() {
@@ -1615,20 +1681,6 @@ pub fn main() {
                 _MIQ_REPO_ROOT.join("data").join("miq.json")
             }
         });
-        let mut _MIQ_STRAY_FILE = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            2 as i64,
-        )
-        .join("data")
-        .join("miq.json");
-        // UNIMPLEMENTED: annotated assignment `MIQ_DEFAULT_PREFS` has an unsupported type annotation (core/general/miq/miq.py:977:0)
-        // UNIMPLEMENTED: annotated assignment `_MIQ_DATA` has an unsupported type annotation (core/general/miq/miq.py:990:0)
-        // UNIMPLEMENTED: annotated assignment `_MIQ_LOCK` has an unsupported type annotation (core/general/miq/miq.py:991:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

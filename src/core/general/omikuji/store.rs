@@ -159,6 +159,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -602,6 +605,11 @@ impl std::fmt::Display for __XlateDatetime {
 pub use crate::core::general::omikuji::fortunes::Fortune;
 // UNIMPLEMENTED: project import `fortunes` has unresolved symbol(s): draw_fortune, seeded_rng (core/general/omikuji/store.py:32:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.omikuji.store"))
+}
+
 pub fn is_unlimited_user(user_id: i64) -> bool {
     UNLIMITED_USER_IDS.contains(&user_id)
 }
@@ -624,7 +632,6 @@ pub fn jst_day(now: Option<__XlateDatetime>) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.omikuji.store");
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _DEFAULT_PATH =

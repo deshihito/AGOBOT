@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 104,
- "full": 87,
- "partial": 12,
+ "full": 84,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/circulation/steal.py:26:0",
@@ -85,6 +85,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/steal.py:40:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/circulation/steal.py:67:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TARGET_COOLDOWN_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/circulation/steal.py:125:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_DEFAULT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/circulation/steal.py:129:16",

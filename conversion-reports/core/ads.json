@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 172,
- "full": 146,
- "partial": 12,
+ "full": 144,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/ads.py:34:0",
@@ -35,12 +35,6 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/ads.py:174:4",
-   "node": "Global",
-   "rule": "py-global",
-   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/ads.py:180:49",
@@ -77,18 +71,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `itertools.count` has no rule"
-  },
-  {
-   "src": "core/ads.py:83:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_partner_refresh_task` has an unsupported type annotation"
-  },
-  {
-   "src": "core/ads.py:86:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_kv_factory` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -117,6 +99,12 @@
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/ads.py:40:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/ads.py:81:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -124,6 +112,18 @@
   },
   {
    "src": "core/ads.py:82:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/ads.py:83:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/ads.py:86:0",
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"

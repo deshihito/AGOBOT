@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_v2.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 32,
- "partial": 7,
+ "total": 53,
+ "full": 30,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_jinrou_v2.py:11:0",
@@ -121,6 +121,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:17:21",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_jinrou_v2.py:18:8",

@@ -2,9 +2,9 @@
  "source": "tests/test_bot_control.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 40,
- "partial": 12,
+ "total": 64,
+ "full": 38,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_bot_control.py:13:0",
@@ -121,6 +121,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_all` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_bot_control.py:17:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_bot_control.py:18:4",

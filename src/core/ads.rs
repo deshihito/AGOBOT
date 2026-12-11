@@ -205,6 +205,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -220,6 +223,11 @@ impl __XlateLogger {
 // import dataclasses (mapped)
 
 // typing import (Any, Callable, Mapping, Optional) (erased)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.ads"))
+}
 
 pub const FIELD_NAME: &str = "連携";
 
@@ -276,6 +284,16 @@ pub fn __global__partner_loaded_at() -> &'static std::sync::Mutex<Option<f64>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __global__partner_refresh_task() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__kv_factory() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 // UNIMPLEMENTED: function _get_kv: return type annotation has no Rust equivalent in v1 (core/ads.py:89:0)
 
 // UNIMPLEMENTED: function `set_kv_factory` has unannotated parameter(s): factory (core/ads.py:98:0)
@@ -317,11 +335,22 @@ pub fn _schedule_refresh() {
     {
         return;
     }
-    if _partner_refresh_task.is_some() && !(_partner_refresh_task.done()) {
+    if __global__partner_refresh_task()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_some()
+        && !(__global__partner_refresh_task()
+            .lock()
+            .unwrap()
+            .clone()
+            .done())
+    {
         return;
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/ads.py:182:4)
-    let mut _partner_refresh_task = r#loop.create_task(refresh_partner_ads(false));
+    *__global__partner_refresh_task().lock().unwrap() =
+        r#loop.create_task(refresh_partner_ads(false));
 }
 
 pub fn _pick_house() -> Option<Creative> {
@@ -377,7 +406,6 @@ pub fn next_ad_field() -> Option<(String, String)> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.ads");
         let mut CREATIVES: Vec<Creative> = vec![
             Creative::new(
                 "サーバー連携 募集中".to_string(),
@@ -393,8 +421,6 @@ pub fn main() {
         let mut _slot_counter = itertools.count();
         let mut _house_counter = itertools.count();
         let mut _partner_counter = itertools.count();
-        // UNIMPLEMENTED: annotated assignment `_partner_refresh_task` has an unsupported type annotation (core/ads.py:83:0)
-        // UNIMPLEMENTED: annotated assignment `_kv_factory` has an unsupported type annotation (core/ads.py:86:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -70,6 +70,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -243,6 +246,11 @@ impl __XlatePattern {
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.commentgacha")))
+}
+
 pub const TRIGGER_PHRASE: &str = "コメントガチャ";
 
 pub const WEBHOOK_NAME: &str = "AGOBOT-CommentGacha";
@@ -257,6 +265,21 @@ pub const DRAW_ATTEMPTS: i64 = 3;
 
 // UNIMPLEMENTED: function `draw_random_message` has unannotated parameter(s): channel, exclude_id (core/general/commentgacha/cog.py:93:0)
 
+pub fn __data__USER_MENTION_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"<@!?(\\d+)>"))
+}
+
+pub fn __data__ROLE_MENTION_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"<@&(\\d+)>"))
+}
+
+pub fn __data__TRAILING_CHANNEL_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"#([^\\s#]+)\\s*$"))
+}
+
 pub const _ZERO_WIDTH: &str = "​";
 
 // UNIMPLEMENTED: function `_neutralize_mentions` has unannotated parameter(s): source (core/general/commentgacha/cog.py:146:0)
@@ -268,10 +291,6 @@ pub const _ZERO_WIDTH: &str = "​";
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/commentgacha/cog.py:334:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.commentgacha"));
     let mut COOLDOWN_SECONDS =
         crate::core::general::commentgacha::settings::DEFAULT_COOLDOWN_SECONDS;
-    let mut _USER_MENTION_RE = __XlatePattern::new(&"<@!?(\\d+)>");
-    let mut _ROLE_MENTION_RE = __XlatePattern::new(&"<@&(\\d+)>");
-    let mut _TRAILING_CHANNEL_RE = __XlatePattern::new(&"#([^\\s#]+)\\s*$");
 }

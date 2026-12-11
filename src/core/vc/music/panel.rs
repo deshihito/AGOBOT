@@ -121,6 +121,111 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateChoice {
+    name: String,
+    value: serde_json::Value,
+}
+impl __XlateChoice {
+    fn new(name: String, value: serde_json::Value) -> Self {
+        Self { name, value }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        serde_json::json!({ "name": self.name, "value": self.value })
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -168,6 +273,9 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
     }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
@@ -572,6 +680,11 @@ pub use crate::core::support::emojis::VOL;
 
 // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): build_music_panel_layout (core/vc/music/panel.py:37:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub struct PanelMixin {}
 impl PanelMixin {
     // UNIMPLEMENTED: function `_delete_superseded_panel` has unannotated parameter(s): message (core/vc/music/panel.py:43:4)
@@ -680,7 +793,29 @@ impl PanelMixin {
     }
     // UNIMPLEMENTED: function `apply_immediate_setting` has unannotated parameter(s): ctx_or_interaction (core/vc/music/panel.py:133:4)
     // UNIMPLEMENTED: function `_eq_impl` has unannotated parameter(s): interaction (core/vc/music/panel.py:173:4)
-    // UNIMPLEMENTED: function _eq_choices: return type annotation has no Rust equivalent in v1 (core/vc/music/panel.py:194:4)
+    pub fn _eq_choices(current: String) -> Vec<__XlateChoice> {
+        let mut choices = EQ_SETTINGS
+            .keys()
+            .into_iter()
+            .map(|key| __XlateChoice::new(format!("プリセット: {}", key), serde_json::json!(key)))
+            .collect::<Vec<_>>();
+        __xlate_slice_vec(
+            &choices
+                .iter()
+                .filter(|choice| {
+                    (**choice)
+                        .name
+                        .to_lowercase()
+                        .contains(&current.to_lowercase())
+                        || (**choice).value.lower().contains(&current.to_lowercase())
+                })
+                .map(|choice| *choice)
+                .collect::<Vec<_>>(),
+            None,
+            Some(25 as i64),
+            None,
+        )
+    }
     // UNIMPLEMENTED: return type of `_volume_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:206:4)
     // UNIMPLEMENTED: return type of `_speed_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:217:4)
     // UNIMPLEMENTED: return type of `_spatial_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:229:4)
@@ -692,19 +827,4 @@ impl PanelMixin {
     // UNIMPLEMENTED: function `_queue_impl` has unannotated parameter(s): interaction (core/vc/music/panel.py:293:4)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

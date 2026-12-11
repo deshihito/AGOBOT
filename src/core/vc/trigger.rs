@@ -182,6 +182,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -237,6 +240,21 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 
 // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): * (core/vc/trigger.py:26:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_voice")))
+}
+
+pub fn __data_VOICE_TRIGGER_DIR() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::path::PathBuf::from(
+            std::env::var(&"VOICE_TRIGGER_DIR")
+                .unwrap_or_else(|_| "data/voice_triggers".to_string()),
+        )
+    })
+}
+
 pub const VOICE_TRIGGER_MAX_SECONDS: f64 = 5.0;
 
 pub const VOICE_TRIGGER_MAX_PER_GUILD: i64 = 10;
@@ -244,6 +262,11 @@ pub const VOICE_TRIGGER_MAX_PER_GUILD: i64 = 10;
 pub const VOICE_TRIGGER_SAMPLE_RATE: i64 = 24000;
 
 pub const VOICE_TRIGGER_BANDWIDTH: f64 = 6.0;
+
+pub fn __global__ENCODEC_MODEL() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
 
 #[derive(Clone, Debug)]
 pub struct VoiceTriggerError {
@@ -260,7 +283,21 @@ impl std::fmt::Display for VoiceTriggerError {
     }
 }
 
-// UNIMPLEMENTED: return type of `_get_encodec_model` cannot be determined uniquely from its return statements (core/vc/trigger.py:53:0)
+pub fn _get_encodec_model() {
+    if __global__ENCODEC_MODEL().lock().unwrap().clone().is_none() {
+        if !(VOICE_TRIGGER_AVAILABLE) {
+            __xlate_raise(
+                "VoiceTriggerError|Exception|Exception",
+                format!("{}", "EnCodec が利用できません。"),
+            );
+        }
+        let mut model = encodec.EncodecModel.encodec_model_24khz();
+        model.set_target_bandwidth(VOICE_TRIGGER_BANDWIDTH);
+        model.eval();
+        *__global__ENCODEC_MODEL().lock().unwrap() = model;
+    }
+    __global__ENCODEC_MODEL().lock().unwrap().clone()
+}
 
 pub fn _trim_to_wav(src_path: String, dst_path: String, max_seconds: f64) {
     let mut cmd = vec![
@@ -342,24 +379,4 @@ pub const _AUDIO_EXTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
 
 // UNIMPLEMENTED: class VoiceTriggerManageView: inheritance from discord.ui.LayoutView is not supported in v1 (core/vc/trigger.py:440:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voice"));
-        let mut VOICE_TRIGGER_DIR = std::path::PathBuf::from(
-            std::env::var(&"VOICE_TRIGGER_DIR")
-                .unwrap_or_else(|_| "data/voice_triggers".to_string()),
-        );
-        let mut _ENCODEC_MODEL = ();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

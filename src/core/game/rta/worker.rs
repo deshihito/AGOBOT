@@ -156,6 +156,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -620,6 +623,11 @@ pub use crate::core::game::rta::common::RECONCILE_SECONDS;
 
 pub use crate::core::game::rta::types::_Reminder;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 pub struct WorkerMixin {}
 impl WorkerMixin {
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=RECONCILE_SECONDS)` is unsupported by default (core/game/rta/worker.py:29:4)
@@ -729,26 +737,11 @@ impl WorkerMixin {
         self._next_clock_log = m + 300.0;
         let mut snap = self.clock.snapshot();
         // UNIMPLEMENTED: function `fmt` has unannotated parameter(s): value (core/game/rta/worker.py:133:8)
-        logger.info("Clock: source=%s local-minus-Discord=%s local-minus-NTP=%s gateway_samples=%s send_lead=%.3fs", snap["source"], fmt(snap["local_minus_discord"]), fmt(snap["ntp_local_minus_true"]), snap["samples"], self._send_lead());
+        __data_logger().info("Clock: source=%s local-minus-Discord=%s local-minus-NTP=%s gateway_samples=%s send_lead=%.3fs", snap["source"], fmt(snap["local_minus_discord"]), fmt(snap["ntp_local_minus_true"]), snap["samples"], self._send_lead());
         if snap["local_minus_discord"].is_some() && (snap["local_minus_discord"]).abs() > 1.0 {
-            logger.warning("The host clock is off by %+.3fs relative to Discord. Reminders are unaffected (they use Discord's clock) but fix the host's time sync.", snap["local_minus_discord"]);
+            __data_logger().warning("The host clock is off by %+.3fs relative to Discord. Reminders are unaffected (they use Discord's clock) but fix the host's time sync.", snap["local_minus_discord"]);
         }
     }
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

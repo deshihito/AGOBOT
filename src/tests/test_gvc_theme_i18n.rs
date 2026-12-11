@@ -551,6 +551,11 @@ pub use crate::core::vc::globalvc::lang::LOCALE_LABELS;
 
 pub use crate::core::vc::globalvc::rooms::RoomConfig;
 
+pub fn __data_DAY() -> &'static __XlateDate {
+    static DATA: std::sync::OnceLock<__XlateDate> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateDate::new(2026, 11, 8))
+}
+
 // UNIMPLEMENTED: class ThemePoolsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_theme_i18n.py:32:0)
 
 // UNIMPLEMENTED: class ThemeForLangTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_theme_i18n.py:47:0)
@@ -569,7 +574,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
@@ -595,7 +600,6 @@ pub fn main() {
                 }
             };
         }
-        let mut DAY = __XlateDate::new(2026, 11, 8);
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

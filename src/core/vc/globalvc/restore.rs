@@ -140,6 +140,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -195,6 +198,11 @@ pub use crate::core::vc::globalvc::rooms::_load_rooms;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): _restore_text_links (core/vc/globalvc/restore.py:30:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
+}
+
 pub struct RestoreMixin {}
 impl RestoreMixin {
     pub async fn restore_after_restart(&self) {
@@ -230,7 +238,10 @@ impl RestoreMixin {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
-                                    logger.debug("グローバルVC: 復旧後の保存に失敗しました");
+                                    __data_logger().debug(&format!(
+                                        "{}",
+                                        "グローバルVC: 復旧後の保存に失敗しました"
+                                    ));
                                     None
                                 },
                             ));
@@ -313,7 +324,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

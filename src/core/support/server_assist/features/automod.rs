@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -223,6 +226,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.automod"))
+}
+
 pub const KEY: &str = "automod";
 
 pub const SPAM_WINDOW_SECONDS: f64 = 10.0;
@@ -240,6 +248,21 @@ pub const CROSS_MIN_TEXT_LENGTH: i64 = 5;
 pub const CROSS_COUNT_CHOICES: (i64, i64, i64) = (0, 3, 5);
 
 pub const RAID_USER_CHOICES: (i64, i64, i64, i64) = (0, 3, 5, 10);
+
+pub fn __data_INVITE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlatePattern::new(&format!(
+            "(?i){}",
+            "(?:discord(?:app)?\\.(?:gg|com/invite)/[A-Za-z0-9-]+)"
+        ))
+    })
+}
+
+pub fn __data_LINK_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&format!("(?i){}", "(?:https?://|www\\.)\\S+")))
+}
 
 // UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/automod.py:52:0)
 
@@ -278,13 +301,7 @@ pub const TIMEOUT_CHOICES: (i64, i64, i64, i64, i64) = (0, 1, 5, 10, 60);
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/automod.py:482:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.features.automod");
-    let mut FEATURE = Feature::new(KEY, "AutoMod", "招待リンク・外部リンク・メンションスパム・大文字スパム・連投・チャンネル横断のコピペ荒らしを自動削除します。", 70, __name__);
+    let mut FEATURE = Feature::new(KEY, "AutoMod", "招待リンク・外部リンク・メンションスパム・大文字スパム・連投・チャンネル横断のコピペ荒らしを自動削除します。", 70, "core.support.server_assist.features.automod".to_string());
     // UNIMPLEMENTED: annotated assignment `_spam_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:36:0)
     // UNIMPLEMENTED: annotated assignment `_cross_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:46:0)
-    let mut INVITE_RE = __XlatePattern::new(&format!(
-        "(?i){}",
-        "(?:discord(?:app)?\\.(?:gg|com/invite)/[A-Za-z0-9-]+)"
-    ));
-    let mut LINK_RE = __XlatePattern::new(&format!("(?i){}", "(?:https?://|www\\.)\\S+"));
 }

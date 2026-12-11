@@ -166,6 +166,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug, Default)]
 struct __XlateStringIO {
@@ -336,6 +339,11 @@ impl __XlateBytesIO {
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name (core/vc/match_image.py:16:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_saito")))
+}
+
 pub const _BG: (i64, i64, i64) = (248, 249, 252);
 
 pub const _INK: (i64, i64, i64) = (32, 34, 42);
@@ -451,7 +459,6 @@ pub fn render_match_card(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_saito"));
         let mut _FONTS_DIR = __truediv(
             (__truediv((FONT_PATH.parent as f64), ("assets" as f64)) as f64),
             ("fonts" as f64),

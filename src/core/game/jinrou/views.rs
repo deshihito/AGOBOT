@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
@@ -107,6 +110,11 @@ pub use crate::core::game::hub::game_v2::LOBBY_MSG_HOST_CANNOT_LEAVE;
 pub use crate::core::game::hub::game_v2::LOBBY_MSG_NOT_HOST;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, refresh_panel (core/game/jinrou/views.py:23:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
+}
+
 pub const MIN_PLAYERS: i64 = 5;
 
 // UNIMPLEMENTED: function `_ephemeral_text` has unannotated parameter(s): interaction (core/game/jinrou/views.py:41:0)
@@ -135,6 +143,4 @@ pub const MIN_PLAYERS: i64 = 5;
 
 // UNIMPLEMENTED: class ChairmanVoteView: inheritance from GamePanelView is not supported in v1 (core/game/jinrou/views.py:745:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
-}
+fn main() {}

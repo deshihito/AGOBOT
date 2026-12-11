@@ -233,6 +233,11 @@ pub const MEME_MAX_EDGE: i64 = 1200;
 
 pub const MEME_MAX_TEXT: i64 = 100;
 
+pub fn __data_MEME_MAX_IMAGE_BYTES() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 8 * 1024 * 1024)
+}
+
 pub const MEME_WAIT_TIMEOUT: f64 = 120.0;
 
 pub const MEME_IMAGE_EXTS: (&str, &str, &str, &str, &str, &str) =
@@ -452,19 +457,4 @@ impl MemeMixin {
     // UNIMPLEMENTED: function `meme_context` has unannotated parameter(s): interaction, message (core/general/meme.py:306:4)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut MEME_MAX_IMAGE_BYTES = 8 * 1024 * 1024;
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

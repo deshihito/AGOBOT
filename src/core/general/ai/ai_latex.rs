@@ -13,6 +13,8 @@
 //! コードブロック・インラインコードの中身は一切変換しない。
 //! 依存: matplotlib（無い場合は画像化せずコードブロック表示にフォールバック）。
 
+use std::collections::HashSet;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -269,6 +271,9 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
     }
 }
 #[derive(Clone, Debug, Default)]
@@ -618,6 +623,11 @@ impl __XlatePattern {
 
 // import dataclasses (mapped)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.ai.ai_latex"))
+}
+
 pub const MAX_IMAGES: i64 = 8;
 
 pub const MAX_FORMULA_CHARS: i64 = 1500;
@@ -724,6 +734,21 @@ impl LatexResult {
     }
 }
 
+pub fn __data__CODE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&format!("(?s){}", "(```.*?```|`[^`\\n]+`)")))
+}
+
+pub fn __data__MATH_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&format!("(?s){}", "\\$\\$(?P<d1>.+?)\\$\\$|\\\\\\[(?P<d2>.+?)\\\\\\]|\\\\begin\\{(?P<env>align\\*?|aligned\\*?|equation\\*?|gather\\*?|eqnarray\\*?)\\}(?P<d3>.+?)\\\\end\\{(?P=env)\\}|\\\\\\((?P<i1>.+?)\\\\\\)|(?<![\\\\$])\\$(?![\\s$])(?P<i2>[^$\\n]+?)(?<![\\s\\\\])\\$(?![\\d$])")))
+}
+
+pub fn __data__WIDE_CHAR_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[\\u3000-\\u9fff\\uff00-\\uffef\\uac00-\\ud7af]"))
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct _Formula {
     pub src: String,
@@ -759,9 +784,24 @@ impl _Formula {
     }
 }
 
+pub fn __data__PREPARE_SUBS() -> &'static Vec<(__XlatePattern, String)> {
+    static DATA: std::sync::OnceLock<Vec<(__XlatePattern, String)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| vec![(__XlatePattern::new(&"\\\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle|limits|nolimits|nonumber|notag)(?![a-zA-Z])"), "".to_string()), (__XlatePattern::new(&"\\\\(?:label|tag)\\{[^{}]*\\}"), "".to_string()), (__XlatePattern::new(&"\\\\(?:big|Big|bigg|Bigg)[lrm]?(?![a-zA-Z])"), "".to_string()), (__XlatePattern::new(&"\\\\(?:dfrac|tfrac)(?![a-zA-Z])"), "\\\\frac".to_string()), (__XlatePattern::new(&"\\\\implies(?![a-zA-Z])"), "\\\\Rightarrow".to_string()), (__XlatePattern::new(&"\\\\impliedby(?![a-zA-Z])"), "\\\\Leftarrow".to_string()), (__XlatePattern::new(&"\\\\land(?![a-zA-Z])"), "\\\\wedge".to_string()), (__XlatePattern::new(&"\\\\lor(?![a-zA-Z])"), "\\\\vee".to_string()), (__XlatePattern::new(&"\\\\[lr]vert(?![a-zA-Z])"), "|".to_string()), (__XlatePattern::new(&"\\\\coloneqq(?![a-zA-Z])"), ":=".to_string()), (__XlatePattern::new(&"\\\\(?:bm|boldsymbol|textbf)(?![a-zA-Z])"), "\\\\mathbf".to_string()), (__XlatePattern::new(&"\\\\textit(?![a-zA-Z])"), "\\\\mathit".to_string()), (__XlatePattern::new(&"\\\\(?:operatorname\\*?|textrm|mbox)(?![a-zA-Z])"), "\\\\mathrm".to_string()), (__XlatePattern::new(&"\\\\pmod\\{([^{}]*)\\}"), "\\\\ (\\\\mathrm{mod}\\\\ \\1)".to_string()), (__XlatePattern::new(&"\\\\bmod(?![a-zA-Z])"), "\\\\ \\\\mathrm{mod}\\\\ ".to_string()), (__XlatePattern::new(&"\\\\(?:underline|boxed|cancel)\\{([^{}]*)\\}"), "\\1".to_string()), (__XlatePattern::new(&"\\\\(?:underbrace|overbrace)\\{([^{}]*)\\}(?:[_^]\\{[^{}]*\\})?"), "\\1".to_string()), (__XlatePattern::new(&"\\\\xrightarrow\\{[^{}]*\\}"), "\\\\rightarrow".to_string()), (__XlatePattern::new(&"\\\\stackrel\\{[^{}]*\\}\\{([^{}]*)\\}"), "\\1".to_string()), (__XlatePattern::new(&"\\\\square(?![a-zA-Z])"), "\\\\Box".to_string())])
+}
+
+pub fn __data__TEXT_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"\\\\text\\{([^{}]*)\\}"))
+}
+
+pub fn __data__ROW_SPLIT_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"\\\\\\\\(?:\\[[^\\]]*\\])?"))
+}
+
 pub fn _prepare_rows(src: String) -> Vec<String> {
     let mut s = src.trim().to_string();
-    if _WIDE_CHAR_RE.search(s) {
+    if (__data__WIDE_CHAR_RE().search(&s)).is_some() {
         __xlate_raise(
             "LatexRenderError|Exception|Exception",
             format!("{}", "日本語など描画できない文字を含む"),
@@ -773,25 +813,25 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
             format!("{}", "式が長すぎる"),
         );
     }
-    for (pattern, repl) in _PREPARE_SUBS {
+    for (pattern, repl) in __data__PREPARE_SUBS() {
         s = pattern.sub(repl, s);
     }
-    s = _TEXT_RE.sub(
-        |m| {
+    s = __data__TEXT_RE().sub(
+        &|m| {
             format!(
                 "{}{}",
                 format!("{}{}", "\\text{", m.group(1).replace(" ", "\\ ")),
                 "}"
             )
         },
-        s,
+        &s,
     );
     s = __XlatePattern::new(&"\\\\begin\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}|\\\\end\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}").sub(&"", &s);
     s = s.replace(&"&", &" ");
-    let mut rows = _ROW_SPLIT_RE
-        .split(s)
-        .into_iter()
-        .map(|r| r.strip())
+    let mut rows = __data__ROW_SPLIT_RE()
+        .split(&s)
+        .iter()
+        .map(|r| *r.trim().to_string())
         .collect::<Vec<_>>();
     rows = rows
         .into_iter()
@@ -811,6 +851,11 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
         );
     }
     rows
+}
+
+pub fn __data__RENDER_LOCK() -> &'static std::sync::Arc<__XlateLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLock::new())
 }
 
 pub fn _render_png(src: String) -> Vec<u8> {
@@ -1084,6 +1129,45 @@ pub const _SYMBOLS: &[(&str, &str)] = &[
     ("Vert", "‖"),
 ];
 
+pub fn __data__FUNCS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "sin".to_string(),
+            "cos".to_string(),
+            "tan".to_string(),
+            "cot".to_string(),
+            "sec".to_string(),
+            "csc".to_string(),
+            "arcsin".to_string(),
+            "arccos".to_string(),
+            "arctan".to_string(),
+            "sinh".to_string(),
+            "cosh".to_string(),
+            "tanh".to_string(),
+            "log".to_string(),
+            "ln".to_string(),
+            "lg".to_string(),
+            "exp".to_string(),
+            "lim".to_string(),
+            "limsup".to_string(),
+            "liminf".to_string(),
+            "max".to_string(),
+            "min".to_string(),
+            "sup".to_string(),
+            "inf".to_string(),
+            "det".to_string(),
+            "gcd".to_string(),
+            "arg".to_string(),
+            "deg".to_string(),
+            "dim".to_string(),
+            "ker".to_string(),
+            "Pr".to_string(),
+            "mod".to_string(),
+        ])
+    })
+}
+
 pub const _BLACKBOARD: &[(&str, &str)] = &[
     ("R", "ℝ"),
     ("N", "ℕ"),
@@ -1093,6 +1177,36 @@ pub const _BLACKBOARD: &[(&str, &str)] = &[
     ("P", "ℙ"),
     ("H", "ℍ"),
 ];
+
+pub fn __data__WRAP_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"\\\\(?:text|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathscr|mathfrak|operatorname|boldsymbol|bm)\\{([^{}]*)\\}"))
+}
+
+pub fn __data__BB_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"\\\\mathbb\\{([^{}]*)\\}"))
+}
+
+pub fn __data__FRAC_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"\\\\[dt]?frac\\{([^{}]*)\\}\\{([^{}]*)\\}"))
+}
+
+pub fn __data__SQRT_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"\\\\sqrt\\{([^{}]*)\\}"))
+}
+
+pub fn __data__CMD_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"\\\\([a-zA-Z]+|[,;:! |])"))
+}
+
+pub fn __data__SCRIPT_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"([\\^_])(\\{[^{}]*\\}|[^\\s{}])"))
+}
 
 pub fn _paren(text: String) -> String {
     text = text.trim().to_string();
@@ -1147,8 +1261,8 @@ pub fn to_unicode(src: String) -> Option<String> {
         &"\\\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle)[lrm]?(?![a-zA-Z])",
     )
     .sub(&"", &s);
-    s = _BB_RE.sub(
-        |m| {
+    s = __data__BB_RE().sub(
+        &|m| {
             m.group(1)
                 .into_iter()
                 .map(|c| {
@@ -1160,22 +1274,22 @@ pub fn to_unicode(src: String) -> Option<String> {
                 })
                 .join("")
         },
-        s,
+        &s,
     );
     for _ in 0..6 {
         let mut before = s;
-        s = _WRAP_RE.sub("\\1", s);
-        s = _SQRT_RE.sub(|m| format!("{}{}", "√", _paren(m.group(1))), s);
-        s = _FRAC_RE.sub(
-            |m| format!("{}/{}", _paren(m.group(1)), _paren(m.group(2))),
-            s,
+        s = __data__WRAP_RE().sub(&"\\1", &s);
+        s = __data__SQRT_RE().sub(&|m| format!("{}{}", "√", _paren(m.group(1))), &s);
+        s = __data__FRAC_RE().sub(
+            &|m| format!("{}/{}", _paren(m.group(1)), _paren(m.group(2))),
+            &s,
         );
         if s == before {
             break;
         }
     }
-    s = _CMD_RE.sub(_command, s);
-    s = _SCRIPT_RE.sub(|m| _script(m.group(1), m.group(2)), s);
+    s = __data__CMD_RE().sub(&_command, &s);
+    s = __data__SCRIPT_RE().sub(&|m| _script(m.group(1), m.group(2)), &s);
     s = s.replace(&"{", &"").replace(&"}", &"");
     s = s.replace(&"\0L", &"{").replace(&"\0R", &"}");
     if s.contains("\\") {
@@ -1206,18 +1320,23 @@ pub async fn _process(answer: String) -> LatexResult {
         return LatexResult::new(answer, Vec::new());
     }
     // UNIMPLEMENTED: annotated assignment `parts` has an unsupported type annotation (core/general/ai/ai_latex.py:290:4)
-    for segment in _CODE_RE.split(answer) {
-        if !(segment) {
+    for segment in __data__CODE_RE().split(&answer) {
+        if !(!(segment).is_empty()) {
             continue;
         }
-        if _CODE_RE.fullmatch(segment) {
+        if (__data__CODE_RE().fullmatch(&segment)).is_some() {
             parts.push(segment);
             continue;
         }
         let mut pos = 0;
-        for m in _MATH_RE.finditer(segment) {
+        for m in __data__MATH_RE().finditer(segment) {
             if m.start() > pos {
-                parts.push(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+                parts.push(__xlate_slice_str(
+                    &segment,
+                    Some(pos as i64),
+                    Some(m.start() as i64),
+                    None,
+                ));
             }
             let mut body = m.group("d1")
                 || m.group("d2")
@@ -1229,8 +1348,8 @@ pub async fn _process(answer: String) -> LatexResult {
             parts.push(_Formula::new(body.strip(), display, "".to_string()));
             pos = m.end();
         }
-        if pos < ((segment).len() as i64) {
-            parts.push(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+        if pos < ((segment).chars().count() as i64) {
+            parts.push(__xlate_slice_str(&segment, Some(pos as i64), None, None));
         }
     }
     let mut images: Vec<MathImage> = vec![];
@@ -1325,48 +1444,6 @@ pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.ai.ai_latex");
-        let mut _CODE_RE = __XlatePattern::new(&format!("(?s){}", "(```.*?```|`[^`\\n]+`)"));
-        let mut _MATH_RE = __XlatePattern::new(&format!("(?s){}", "\\$\\$(?P<d1>.+?)\\$\\$|\\\\\\[(?P<d2>.+?)\\\\\\]|\\\\begin\\{(?P<env>align\\*?|aligned\\*?|equation\\*?|gather\\*?|eqnarray\\*?)\\}(?P<d3>.+?)\\\\end\\{(?P=env)\\}|\\\\\\((?P<i1>.+?)\\\\\\)|(?<![\\\\$])\\$(?![\\s$])(?P<i2>[^$\\n]+?)(?<![\\s\\\\])\\$(?![\\d$])"));
-        let mut _WIDE_CHAR_RE =
-            __XlatePattern::new(&"[\\u3000-\\u9fff\\uff00-\\uffef\\uac00-\\ud7af]");
-        // UNIMPLEMENTED: annotated assignment `_PREPARE_SUBS` has an unsupported type annotation (core/general/ai/ai_latex.py:86:0)
-        let mut _TEXT_RE = __XlatePattern::new(&"\\\\text\\{([^{}]*)\\}");
-        let mut _ROW_SPLIT_RE = __XlatePattern::new(&"\\\\\\\\(?:\\[[^\\]]*\\])?");
-        let mut _RENDER_LOCK = __XlateLock::new();
-        let mut _FUNCS = std::collections::HashSet::from([
-            "sin".to_string(),
-            "cos".to_string(),
-            "tan".to_string(),
-            "cot".to_string(),
-            "sec".to_string(),
-            "csc".to_string(),
-            "arcsin".to_string(),
-            "arccos".to_string(),
-            "arctan".to_string(),
-            "sinh".to_string(),
-            "cosh".to_string(),
-            "tanh".to_string(),
-            "log".to_string(),
-            "ln".to_string(),
-            "lg".to_string(),
-            "exp".to_string(),
-            "lim".to_string(),
-            "limsup".to_string(),
-            "liminf".to_string(),
-            "max".to_string(),
-            "min".to_string(),
-            "sup".to_string(),
-            "inf".to_string(),
-            "det".to_string(),
-            "gcd".to_string(),
-            "arg".to_string(),
-            "deg".to_string(),
-            "dim".to_string(),
-            "ker".to_string(),
-            "Pr".to_string(),
-            "mod".to_string(),
-        ]);
         let mut _SUP = dict(
             "0123456789+-=()ni"
                 .chars()
@@ -1387,12 +1464,6 @@ pub fn main() {
                 .map(|(__a, __b)| (__a.clone(), __b.clone()))
                 .collect::<Vec<_>>(),
         );
-        let mut _WRAP_RE = __XlatePattern::new(&"\\\\(?:text|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathscr|mathfrak|operatorname|boldsymbol|bm)\\{([^{}]*)\\}");
-        let mut _BB_RE = __XlatePattern::new(&"\\\\mathbb\\{([^{}]*)\\}");
-        let mut _FRAC_RE = __XlatePattern::new(&"\\\\[dt]?frac\\{([^{}]*)\\}\\{([^{}]*)\\}");
-        let mut _SQRT_RE = __XlatePattern::new(&"\\\\sqrt\\{([^{}]*)\\}");
-        let mut _CMD_RE = __XlatePattern::new(&"\\\\([a-zA-Z]+|[,;:! |])");
-        let mut _SCRIPT_RE = __XlatePattern::new(&"([\\^_])(\\{[^{}]*\\}|[^\\s{}])");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -279,6 +279,11 @@ pub use crate::core::game::rta::common::TAKASUMI_BOT_ID;
 
 // UNIMPLEMENTED: project import `core.game.rta.detect` has unresolved symbol(s): detect_event (tests/test_disboard_rta_rich_content.py:29:0)
 
+pub fn __data_MESSAGE_ID() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 1767225600000 - 1420070400000 << 22)
+}
+
 // UNIMPLEMENTED: function `make_message` has unannotated parameter(s): author_id, embeds, components, content (tests/test_disboard_rta_rich_content.py:34:0)
 
 // UNIMPLEMENTED: function `make_embed` has unannotated parameter(s): description, fields (tests/test_disboard_rta_rich_content.py:54:0)
@@ -306,7 +311,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !sys.path.contains(&ROOT) {
+        if !Vec::<String>::new().contains(&ROOT) {
             {
                 let _ = 0;
                 let _ = ROOT;
@@ -334,7 +339,6 @@ pub fn main() {
                 }
             }
         };
-        let mut MESSAGE_ID = 1767225600000 - 1420070400000 << 22;
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

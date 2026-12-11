@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();
@@ -103,6 +105,11 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/terminal/cog.py:5:0)
 
+pub fn __data_ALLOWED_USER_IDS() -> &'static HashSet<i64> {
+    static DATA: std::sync::OnceLock<HashSet<i64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::from([1320705325686587408, 1000302102473613373]))
+}
+
 // UNIMPLEMENTED: function `run_interactive_terminal` has unannotated parameter(s): bot, thread, cmd, is_normal_mode (core/support/terminal/cog.py:13:0)
 
 // UNIMPLEMENTED: class TerminalModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/terminal/cog.py:110:0)
@@ -116,7 +123,5 @@ fn __xlate_expandvars(__p: &str) -> String {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/terminal/cog.py:206:0)
 
 pub fn main() {
-    let mut ALLOWED_USER_IDS =
-        std::collections::HashSet::from([1320705325686587408, 1000302102473613373]);
     let mut TARGET_DIR = __xlate_expanduser(&"~/BOT");
 }

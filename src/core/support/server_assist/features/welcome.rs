@@ -2,6 +2,12 @@
 
 use std::path::PathBuf;
 
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -158,6 +164,9 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
     }
 }
 #[derive(Clone, Debug, Default)]
@@ -396,6 +405,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.welcome"))
+}
+
 pub const KEY: &str = "welcome";
 
 pub const MAX_MESSAGE: i64 = 1500;
@@ -412,6 +426,41 @@ pub const _CARD_SS: i64 = 2;
 
 pub fn _repo_root() -> PathBuf {
     _shared_repo_root()
+}
+
+pub fn __data__FONT_CANDIDATES() -> &'static (String, String, String, String, String, String, String)
+{
+    static DATA: std::sync::OnceLock<(String, String, String, String, String, String, String)> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            format!(
+                "{}",
+                __truediv(
+                    (__truediv(
+                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
+                        ("fonts" as f64)
+                    ) as f64),
+                    ("MPLUSRounded1c-Regular.ttf" as f64)
+                )
+            ),
+            format!(
+                "{}",
+                __truediv(
+                    (__truediv(
+                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
+                        ("fonts" as f64)
+                    ) as f64),
+                    ("HachiMaruPop-Regular.ttf" as f64)
+                )
+            ),
+            format!("{}", __truediv((_REPO_ROOT as f64), ("font.ttf" as f64))),
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc".to_string(),
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc".to_string(),
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf".to_string(),
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf".to_string(),
+        )
+    })
 }
 
 pub const _JP_PROBE: &str = "あア漢字かなカナ、。ーへようこそメンバー人！・";
@@ -531,7 +580,7 @@ pub fn _pick_card_font_path() -> Option<String> {
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/support/server_assist/features/welcome.py:107:4)
     let mut chosen: Option<String> = ();
     let mut fallback: Option<String> = ();
-    for path in _FONT_CANDIDATES {
+    for path in __data__FONT_CANDIDATES().into_iter() {
         if !(path) || !(std::path::PathBuf::from(path).is_file()) {
             continue;
         }
@@ -547,10 +596,10 @@ pub fn _pick_card_font_path() -> Option<String> {
     if chosen.is_none() {
         chosen = fallback;
         if chosen.is_some() {
-            logger.warning(
-                "ウェルカムカード: 日本語を描けるフォントが見つかりませんでした (%s を使用)",
-                chosen,
-            );
+            __data_logger().warning(&format!(
+                "ウェルカムカード: 日本語を描けるフォントが見つかりませんでした ({} を使用)",
+                chosen
+            ));
         }
     }
     let mut _CARD_FONT_PATH = chosen;
@@ -669,7 +718,10 @@ pub fn render_welcome_card(
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_12 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
-                                    logger.debug("ウェルカムカード: アバターの取得に失敗しました");
+                                    __data_logger().debug(&format!(
+                                        "{}",
+                                        "ウェルカムカード: アバターの取得に失敗しました"
+                                    ));
                                     avatar = ();
                                     None
                                 }),
@@ -779,36 +831,16 @@ pub fn render_welcome_card(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.server_assist.features.welcome");
         let mut FEATURE = Feature::new(
             KEY,
             "参加・退出メッセージ",
             "メンバーの参加・退出を、選んだチャンネルへお知らせします。",
             10,
-            __name__,
+            "core.support.server_assist.features.welcome".to_string(),
         );
         // UNIMPLEMENTED: annotated assignment `CARD_THEMES` has an unsupported type annotation (core/support/server_assist/features/welcome.py:36:0)
         let (mut CARD_W, mut CARD_H) = (1000, 360);
         let mut _REPO_ROOT = _repo_root();
-        let mut _FONT_CANDIDATES = (
-            _REPO_ROOT
-                .join("assets")
-                .join("fonts")
-                .join("MPLUSRounded1c-Regular.ttf")
-                .to_string_lossy()
-                .into_owned(),
-            _REPO_ROOT
-                .join("assets")
-                .join("fonts")
-                .join("HachiMaruPop-Regular.ttf")
-                .to_string_lossy()
-                .into_owned(),
-            _REPO_ROOT.join("font.ttf").to_string_lossy().into_owned(),
-            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
-            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        );
         // UNIMPLEMENTED: annotated assignment `_CARD_FONT_PATH` has an unsupported type annotation (core/support/server_assist/features/welcome.py:95:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

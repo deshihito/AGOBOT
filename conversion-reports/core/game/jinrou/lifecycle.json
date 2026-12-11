@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 37,
- "full": 14,
- "partial": 6,
+ "full": 13,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/jinrou/lifecycle.py:7:0",
@@ -145,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

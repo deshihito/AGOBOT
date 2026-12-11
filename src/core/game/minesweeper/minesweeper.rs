@@ -9,22 +9,17 @@
 //! （wide/expert）として追加している。COLS/ROWS は従来サイズの定数として
 //! 互換のために残す。
 
-use std::collections::HashMap;
-
 // import random (mapped)
 
 pub const COLS: i64 = 5;
 
 pub const ROWS: i64 = 4;
 
+pub fn __data_DIFFICULTIES() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "easy": ("かんたん", 4, ROWS, COLS), "normal": ("ふつう", 6, ROWS, COLS), "hard": ("むずかしい", 8, ROWS, COLS), "wide": ("ひろびろ", 10, 9, 9), "expert": ("エキスパート", 35, 12, 16) }))
+}
+
 // UNIMPLEMENTED: class MinesweeperBoard: field `rng` has no usable type annotation (from the __init__ parameter) (core/game/minesweeper/minesweeper.py:28:0)
 
-pub fn main() {
-    let mut DIFFICULTIES = HashMap::from([
-        ("easy".to_string(), ("かんたん", 4, ROWS, COLS)),
-        ("normal".to_string(), ("ふつう", 6, ROWS, COLS)),
-        ("hard".to_string(), ("むずかしい", 8, ROWS, COLS)),
-        ("wide".to_string(), ("ひろびろ", 10, 9, 9)),
-        ("expert".to_string(), ("エキスパート", 35, 12, 16)),
-    ]);
-}
+fn main() {}

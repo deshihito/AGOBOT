@@ -53,6 +53,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -83,6 +86,11 @@ pub use crate::core::game::yotsuba::yotsuba::ROTATION_LABELS;
 pub use crate::core::game::yotsuba::yotsuba::WORDS;
 // UNIMPLEMENTED: project import `core.game.yotsuba.yotsuba` has unresolved symbol(s): YotsubaGame, placed_words (core/game/yotsuba/cog.py:20:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.yotsuba.cog"))
+}
+
 pub const GAME_ID: &str = "yotsuba";
 
 pub const RECRUIT_SECONDS: i64 = 60;
@@ -107,6 +115,4 @@ pub fn player_label(game: YotsubaGame, user_id: i64) -> String {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/yotsuba/cog.py:277:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.yotsuba.cog");
-}
+fn main() {}

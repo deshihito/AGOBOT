@@ -122,21 +122,11 @@ pub const SAMPLE_RATE: i64 = 16000;
 
 pub const FRAME_MS: i64 = 20;
 
+pub fn __data_FRAME_BYTES() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __floordiv(SAMPLE_RATE * FRAME_MS, 1000) * 2)
+}
+
 // UNIMPLEMENTED: class SpeechDetector: field `_vad` has no usable type annotation (from the __init__ parameter) (core/vc/transcription/speech_vad.py:13:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FRAME_BYTES = __floordiv(SAMPLE_RATE * FRAME_MS, 1000) * 2;
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

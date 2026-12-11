@@ -2,16 +2,10 @@
  "source": "core/general/ai/ai_latex.py",
  "from": "python",
  "to": "rust",
- "total": 1070,
- "full": 965,
- "partial": 34,
+ "total": 1148,
+ "full": 1013,
+ "partial": 80,
  "unsupported": [
-  {
-   "src": "core/general/ai/ai_latex.py:114:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
-  },
   {
    "src": "core/general/ai/ai_latex.py:119:12",
    "node": "MethodCall",
@@ -29,30 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:121:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:124:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:124:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:124:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/general/ai/ai_latex.py:140:8",
@@ -91,28 +61,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/general/ai/ai_latex.py:258:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:261:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
-  },
-  {
    "src": "core/general/ai/ai_latex.py:262:50",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:262:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
   },
   {
    "src": "core/general/ai/ai_latex.py:263:45",
@@ -127,18 +79,6 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/general/ai/ai_latex.py:263:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:266:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
-  },
-  {
    "src": "core/general/ai/ai_latex.py:267:41",
    "node": "MethodCall",
    "rule": null,
@@ -151,12 +91,6 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/general/ai/ai_latex.py:267:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
-  },
-  {
    "src": "core/general/ai/ai_latex.py:279:4",
    "node": "Try",
    "rule": "py-try-await",
@@ -167,18 +101,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `parts` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:291:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:294:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fullmatch` has no rule"
   },
   {
    "src": "core/general/ai/ai_latex.py:298:17",
@@ -197,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `start` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:300:29",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/ai/ai_latex.py:301:19",
@@ -263,12 +179,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `end` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:306:25",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/ai/ai_latex.py:310:15",
@@ -415,12 +325,6 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/general/ai/ai_latex.py:86:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_PREPARE_SUBS` has an unsupported type annotation"
-  },
-  {
    "src": "core/general/ai/ai_latex.py:211:7",
    "node": "Call",
    "rule": null,
@@ -471,6 +375,198 @@
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/ai/ai_latex.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:66:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_CODE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:66:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:67:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MATH_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:67:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:75:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_WIDE_CHAR_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:75:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:86:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_PREPARE_SUBS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:87:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:88:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:89:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:90:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:91:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:92:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:93:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:94:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:95:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:96:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:97:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:98:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:99:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:100:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:101:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:102:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:103:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:104:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:105:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:106:5",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:108:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_TEXT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:108:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:109:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_ROW_SPLIT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:109:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "core/general/ai/ai_latex.py:118:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -487,6 +583,96 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:134:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_RENDER_LOCK` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:205:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_FUNCS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:205:9",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:214:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_WRAP_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:214:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:215:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_BB_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:215:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:216:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_FRAC_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:216:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:217:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_SQRT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:217:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:218:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_CMD_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:218:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:219:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_SCRIPT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:219:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
    "src": "core/general/ai/ai_latex.py:224:19",
@@ -529,78 +715,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:66:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:67:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:75:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:108:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:109:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:205:9",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:214:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:215:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:216:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:217:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:218:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:219:13",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

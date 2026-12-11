@@ -60,6 +60,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -67,6 +70,11 @@ impl __XlateLogger {
 // import logging (mapped)
 
 // typing import (Any) (erased)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.commentgacha")))
+}
 
 pub const SECTION: &str = "commentgacha";
 
@@ -98,6 +106,5 @@ pub const MAX_BLOCKED_CHANNELS: i64 = 25;
 // UNIMPLEMENTED: function fetch_settings: return type annotation has no Rust equivalent in v1 (core/general/commentgacha/settings.py:84:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.commentgacha"));
     // UNIMPLEMENTED: annotated assignment `DEFAULTS` has an unsupported type annotation (core/general/commentgacha/settings.py:38:0)
 }

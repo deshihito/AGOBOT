@@ -2,9 +2,9 @@
  "source": "tests/test_cog_loading.py",
  "from": "python",
  "to": "rust",
- "total": 61,
- "full": 42,
- "partial": 13,
+ "total": 60,
+ "full": 40,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_cog_loading.py:7:0",
@@ -67,6 +67,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_cog_modules` inferred as `Vec<String>`"
+  },
+  {
+   "src": "tests/test_cog_loading.py:13:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_cog_loading.py:14:4",

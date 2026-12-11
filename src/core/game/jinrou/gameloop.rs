@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
@@ -105,6 +108,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/jinrou/gameloop.py:26:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
+}
+
 pub struct GameLoopMixin {}
 impl GameLoopMixin {
     // UNIMPLEMENTED: function `_start_game_loop` has unannotated parameter(s): channel (core/game/jinrou/gameloop.py:32:4)
@@ -127,6 +135,4 @@ pub const _BOUNDARY_LABELS: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: function `_restore_jinrou_session` has unannotated parameter(s): cog, channel_id, entry (core/game/jinrou/gameloop.py:541:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
-}
+fn main() {}

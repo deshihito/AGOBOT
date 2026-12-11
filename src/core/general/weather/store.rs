@@ -53,6 +53,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -71,10 +74,14 @@ impl __XlateLogger {
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.weather.store"))
+}
+
 // UNIMPLEMENTED: class WeatherUserStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/general/weather/store.py:25:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.weather.store");
     let mut _DEFAULT_PATH =
         crate::core::support::data_paths::data_path("weather_users.json".to_string());
 }

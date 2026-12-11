@@ -96,6 +96,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -111,6 +114,11 @@ impl __XlateLogger {
 // import uuid (mapped)
 
 // typing import (Any, Awaitable, Callable, Optional) (erased)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.circulation.worldbox_economy"))
+}
 
 pub const NAMESPACE: &str = "worldbox_economy";
 
@@ -190,7 +198,6 @@ pub fn next_poll_delay(handled: i64, previous: f64) -> f64 {
 // UNIMPLEMENTED: class AdaptiveEconomyLoop: field `_before` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:876:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.circulation.worldbox_economy");
     let mut EARN_REASONS = std::collections::HashSet::from([
         "harvest".to_string(),
         "guild_shop_sale".to_string(),

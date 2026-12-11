@@ -2,9 +2,9 @@
  "source": "tests/test_vc_hub_panel_fallback.py",
  "from": "python",
  "to": "rust",
- "total": 55,
- "full": 35,
- "partial": 9,
+ "total": 54,
+ "full": 33,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_vc_hub_panel_fallback.py:9:0",
@@ -91,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:15:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:16:4",

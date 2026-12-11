@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 137,
- "full": 106,
- "partial": 8,
+ "full": 104,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/vc/auto_start.py:22:0",
@@ -165,6 +165,12 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/vc/auto_start.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/vc/auto_start.py:37:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -181,6 +187,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/auto_start.py:208:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_STARTERS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/auto_start.py:43:17",

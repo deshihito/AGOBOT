@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 115,
- "full": 62,
- "partial": 19,
+ "full": 57,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:12:0",
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:45:4",
-   "node": "Global",
-   "rule": "py-global",
-   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/events.py:48:4",
@@ -199,12 +193,6 @@
    "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "core/support/server_assist/features/events.py:37:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_cache` has an unsupported type annotation"
-  },
-  {
    "src": "core/support/server_assist/features/events.py:38:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -249,7 +237,19 @@
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/server_assist/features/events.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/events.py:36:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:37:0",
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
@@ -291,16 +291,34 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "core/support/server_assist/features/events.py:89:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_FULL_DATE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/events.py:89:16",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "core/support/server_assist/features/events.py:90:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_SHORT_DATE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/events.py:90:17",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:91:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_JP_DATE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_assist/features/events.py:91:14",

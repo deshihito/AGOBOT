@@ -1,7 +1,5 @@
 //! /game の将棋（2人対戦、セレクト・座標入力、手駒・二歩対応）。
 
-use std::collections::HashMap;
-
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -50,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -89,6 +90,11 @@ pub use crate::core::game::shogi::shogi_engine::Piece;
 pub use crate::core::game::shogi::shogi_engine::ShogiGame;
 // UNIMPLEMENTED: project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color, PieceType (core/game/shogi/cog.py:19:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.shogi.cog"))
+}
+
 pub const GAME_ID: &str = "shogi";
 
 // UNIMPLEMENTED: function `record_win` has unannotated parameter(s): s, winner (core/game/shogi/cog.py:27:0)
@@ -103,11 +109,31 @@ pub const SQUARE_SIZE: i64 = 68;
 
 pub const MARGIN: i64 = 140;
 
+pub fn __data_BOARD_SIZE() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 9 * SQUARE_SIZE)
+}
+
+pub fn __data_IMG_W() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __data_BOARD_SIZE() + 2 * MARGIN)
+}
+
+pub fn __data_IMG_H() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __data_BOARD_SIZE() + 2 * MARGIN)
+}
+
 pub const PAGE_NEXT_VALUE: &str = "__next_page__";
 
 pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 
 // UNIMPLEMENTED: function `make_labels` has unannotated parameter(s): positions (core/game/shogi/cog.py:59:0)
+
+pub fn __data_SHOGI_VALUES() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ PieceType.PAWN: 100, PieceType.LANCE: 300, PieceType.KNIGHT: 350, PieceType.SILVER: 500, PieceType.GOLD: 600, PieceType.BISHOP: 800, PieceType.ROOK: 1000, PieceType.KING: 20000 }))
+}
 
 // UNIMPLEMENTED: function `_is_forced_promotion` has unannotated parameter(s): piece, to_rank (core/game/shogi/cog.py:82:0)
 
@@ -117,6 +143,11 @@ pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 
 // UNIMPLEMENTED: function `choose_ai_move` has unannotated parameter(s): game, difficulty (core/game/shogi/cog.py:130:0)
 
+pub fn __global__SHOGI_BG_CACHE() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 // UNIMPLEMENTED: function _shogi_background: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:160:0)
 
 // UNIMPLEMENTED: return type of `_piece_font` cannot be determined uniquely from its return statements (core/game/shogi/cog.py:195:0)
@@ -124,6 +155,16 @@ pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 // UNIMPLEMENTED: function _draw_piece_base: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:208:0)
 
 // UNIMPLEMENTED: function _draw_piece: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:229:0)
+
+pub fn __data__PIECE_TEXT() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ PieceType.ROOK: "飛", PieceType.BISHOP: "角", PieceType.GOLD: "金", PieceType.SILVER: "銀", PieceType.KNIGHT: "桂", PieceType.LANCE: "香", PieceType.PAWN: "歩" }))
+}
+
+pub fn __data__PIECE_TEXT_PROMOTED() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ PieceType.ROOK: "龍", PieceType.BISHOP: "馬", PieceType.SILVER: "成銀", PieceType.KNIGHT: "成桂", PieceType.LANCE: "成香", PieceType.PAWN: "と金" }))
+}
 
 // UNIMPLEMENTED: class ShogiRenderer: field `font_label` has no usable type annotation (from the __init__ parameter) (core/game/shogi/cog.py:258:0)
 
@@ -154,46 +195,14 @@ pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/shogi/cog.py:918:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.shogi.cog");
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut ASSET_DIR = asset_path(vec!["shogi".to_string()]);
-    let mut BOARD_SIZE = 9 * SQUARE_SIZE;
-    let mut IMG_W = BOARD_SIZE + 2 * MARGIN;
-    let mut IMG_H = BOARD_SIZE + 2 * MARGIN;
     let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         .chars()
         .map(|__c| __c.to_string())
         .collect::<Vec<_>>();
-    let mut SHOGI_VALUES = HashMap::from([
-        (PieceType.PAWN, 100),
-        (PieceType.LANCE, 300),
-        (PieceType.KNIGHT, 350),
-        (PieceType.SILVER, 500),
-        (PieceType.GOLD, 600),
-        (PieceType.BISHOP, 800),
-        (PieceType.ROOK, 1000),
-        (PieceType.KING, 20000),
-    ]);
-    let mut _SHOGI_BG_CACHE = ();
     let (mut _PIECE_BASE_W, mut _PIECE_BASE_H) = (248, 288);
     // UNIMPLEMENTED: annotated assignment `_PIECE_FONT_CACHE` has an unsupported type annotation (core/game/shogi/cog.py:192:0)
-    let mut _PIECE_TEXT = HashMap::from([
-        (PieceType.ROOK, "飛"),
-        (PieceType.BISHOP, "角"),
-        (PieceType.GOLD, "金"),
-        (PieceType.SILVER, "銀"),
-        (PieceType.KNIGHT, "桂"),
-        (PieceType.LANCE, "香"),
-        (PieceType.PAWN, "歩"),
-    ]);
-    let mut _PIECE_TEXT_PROMOTED = HashMap::from([
-        (PieceType.ROOK, "龍"),
-        (PieceType.BISHOP, "馬"),
-        (PieceType.SILVER, "成銀"),
-        (PieceType.KNIGHT, "成桂"),
-        (PieceType.LANCE, "成香"),
-        (PieceType.PAWN, "と金"),
-    ]);
     let mut ShogiMoveView = ShogiMovePanel;
     let mut ShogiPromoteView = ShogiPromotePanel;
 }

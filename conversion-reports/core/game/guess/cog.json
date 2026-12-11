@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 104,
- "full": 94,
- "partial": 5,
+ "full": 93,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/guess/cog.py:6:0",
@@ -61,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/guess/cog.py:13:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

@@ -221,6 +221,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_repr_str(__s: &str) -> String {
     let __quote = if __s.contains('\'') && !__s.contains('"') {
@@ -268,6 +271,11 @@ fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
 // import logging (mapped)
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (cogs/game.py:84:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.game")))
+}
 
 pub fn __data_FAILED_FEATURES() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
@@ -1061,26 +1069,11 @@ pub fn __getattr__(name: String) -> Value {
             "{}",
             format!(
                 "module {} has no attribute {}",
-                format!("{:?}", __name__),
+                __xlate_repr_str(&"cogs.game".to_string()),
                 __xlate_repr_str(&name)
             )
         ),
     );
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.game"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

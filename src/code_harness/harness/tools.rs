@@ -9,6 +9,8 @@
 //! - run_command runs with credentials scrubbed from the environment.
 //! - web_fetch refuses private/loopback addresses (SSRF guard).
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 fn __pymod(a: i64, b: i64) -> i64 {
@@ -856,6 +858,49 @@ fn __xlate_uuid4() -> String {
 
 // import pathlib (mapped)
 
+pub fn __data_DENY_BASENAME_PATTERNS() -> &'static Vec<__XlatePattern> {
+    static DATA: std::sync::OnceLock<Vec<__XlatePattern>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlatePattern::new(&format!("(?i){}", "^\\.env($|\\.)")),
+            __XlatePattern::new(&format!("(?i){}", ".*\\.(pem|key|p12|pfx)$")),
+            __XlatePattern::new(&format!("(?i){}", "^id_(rsa|dsa|ecdsa|ed25519)$")),
+            __XlatePattern::new(&format!("(?i){}", ".*credentials.*")),
+            __XlatePattern::new(&format!("(?i){}", ".*secret.*")),
+        ]
+    })
+}
+
+pub fn __data_SCRUB_ENV_KEYS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "GH_TOKEN".to_string(),
+            "GITHUB_TOKEN".to_string(),
+            "DEEPAI_API_KEY".to_string(),
+            "DEEPAI_CODE_API_KEY".to_string(),
+            "AWS_ACCESS_KEY_ID".to_string(),
+            "AWS_SECRET_ACCESS_KEY".to_string(),
+            "OPENAI_API_KEY".to_string(),
+            "ANTHROPIC_API_KEY".to_string(),
+        ])
+    })
+}
+
+pub fn __data_SKIP_DIRS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            ".git".to_string(),
+            "node_modules".to_string(),
+            ".ago-harness".to_string(),
+            "__pycache__".to_string(),
+            ".venv".to_string(),
+            "venv".to_string(),
+        ])
+    })
+}
+
 pub const MAX_READ_CHARS: i64 = 20000;
 
 pub const MAX_OUTPUT_CHARS: i64 = 8000;
@@ -864,7 +909,9 @@ pub const MAX_LIST_ENTRIES: i64 = 400;
 
 pub fn is_denied(path: &PathBuf) -> bool {
     let mut name = path.name;
-    DENY_BASENAME_PATTERNS.into_iter().any(|p| *p.search(name))
+    __data_DENY_BASENAME_PATTERNS()
+        .iter()
+        .any(|p| (*p.search(&name)).is_some())
 }
 
 pub fn _truncate(text: String, limit: i64) -> String {
@@ -1029,31 +1076,6 @@ pub fn _html_to_text(page: String) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut DENY_BASENAME_PATTERNS = vec![
-            __XlatePattern::new(&format!("(?i){}", "^\\.env($|\\.)")),
-            __XlatePattern::new(&format!("(?i){}", ".*\\.(pem|key|p12|pfx)$")),
-            __XlatePattern::new(&format!("(?i){}", "^id_(rsa|dsa|ecdsa|ed25519)$")),
-            __XlatePattern::new(&format!("(?i){}", ".*credentials.*")),
-            __XlatePattern::new(&format!("(?i){}", ".*secret.*")),
-        ];
-        let mut SCRUB_ENV_KEYS = std::collections::HashSet::from([
-            "GH_TOKEN".to_string(),
-            "GITHUB_TOKEN".to_string(),
-            "DEEPAI_API_KEY".to_string(),
-            "DEEPAI_CODE_API_KEY".to_string(),
-            "AWS_ACCESS_KEY_ID".to_string(),
-            "AWS_SECRET_ACCESS_KEY".to_string(),
-            "OPENAI_API_KEY".to_string(),
-            "ANTHROPIC_API_KEY".to_string(),
-        ]);
-        let mut SKIP_DIRS = std::collections::HashSet::from([
-            ".git".to_string(),
-            "node_modules".to_string(),
-            ".ago-harness".to_string(),
-            "__pycache__".to_string(),
-            ".venv".to_string(),
-            "venv".to_string(),
-        ]);
         // UNIMPLEMENTED: annotated assignment `TOOL_SCHEMAS` has an unsupported type annotation (code-harness/harness/tools.py:461:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

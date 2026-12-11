@@ -881,7 +881,37 @@ pub const WEEKDAY_LABELS: &[&str] = &["月", "火", "水", "木", "金", "土", 
 
 pub const _EMOJI_FONT_SIZE: i64 = 109;
 
-// UNIMPLEMENTED: return type of `_emoji_font` cannot be determined uniquely from its return statements (core/support/server_analytics/render.py:46:0)
+pub fn __global__emoji_font_cache() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn _emoji_font() {
+    if __global__emoji_font_cache()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_none()
+    {
+        *__global__emoji_font_cache().lock().unwrap() = false;
+        // project import `core.support` resolved via crate::
+        let mut path = crate::core::support::data_paths::repo_root()
+            .join("assets")
+            .join("fonts")
+            .join("NotoColorEmoji.ttf");
+        if path.is_file() {
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_emoji_font_cache) escape into enclosing scope (core/support/server_analytics/render.py:55:12)
+        }
+    }
+    {
+        let __v = (__global__emoji_font_cache().lock().unwrap().clone()).clone();
+        if __v {
+            __v
+        } else {
+            ()
+        }
+    }
+}
 
 // UNIMPLEMENTED: function `_draw_emoji_key` has unannotated parameter(s): img, draw (core/support/server_analytics/render.py:63:0)
 
@@ -1251,7 +1281,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ACCENT = DEFAULT_ACCENT;
-        let mut _emoji_font_cache = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

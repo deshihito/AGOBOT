@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 200,
- "full": 160,
- "partial": 9,
+ "total": 199,
+ "full": 156,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/jinrou/ai_fill.py:93:0",
@@ -185,12 +185,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `ai_votes` has unannotated parameter(s): game"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:256:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_semaphore` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -231,10 +225,34 @@
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/jinrou/ai_fill.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:47:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `AI_ID_BASE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/jinrou/ai_fill.py:85:4",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `__repr__` inferred as `String`"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:256:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:257:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:277:10",

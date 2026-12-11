@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 116,
- "full": 72,
- "partial": 7,
+ "full": 71,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/api_client.py:10:0",
@@ -265,6 +265,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/api_client.py:204:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/api_client.py:205:0",

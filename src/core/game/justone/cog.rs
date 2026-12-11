@@ -52,6 +52,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -75,6 +78,11 @@ pub use crate::core::game::justone::justone::ROUNDS_DEFAULT;
 pub use crate::core::game::justone::justone::WORDS;
 // UNIMPLEMENTED: project import `core.game.justone.justone` has unresolved symbol(s): JustOneSession (core/game/justone/cog.py:17:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.justone.cog"))
+}
+
 pub const GAME_ID: &str = "justone";
 
 pub const RECRUIT_SECONDS: i64 = 60;
@@ -95,6 +103,4 @@ pub const MAX_PLAYERS: i64 = 8;
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/justone/cog.py:239:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.justone.cog");
-}
+fn main() {}

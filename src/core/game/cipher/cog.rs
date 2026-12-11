@@ -53,6 +53,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -75,6 +78,11 @@ pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
 pub use crate::core::game::hub::game_v2::text_panel;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/cipher/cog.py:18:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.cipher.cog"))
+}
 
 pub const GAME_ID: &str = "cipher";
 
@@ -123,6 +131,5 @@ pub fn history_text(game: CipherGame) -> String {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/cipher/cog.py:290:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.cipher.cog");
     crate::core::game::hub::party_ranking::register("cipher".to_string());
 }

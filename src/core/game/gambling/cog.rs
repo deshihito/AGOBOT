@@ -265,6 +265,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -580,6 +583,11 @@ pub use crate::core::support::messages::REFUND_FAILED_CONTACT;
 
 // project import `cogs` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.gambling.cog"))
+}
+
 pub const GAMBLING_COLOR: i64 = 10181046;
 
 pub const GAMBLING_ID: &str = "GAMBLING";
@@ -776,7 +784,6 @@ pub fn _double_status_text(cog: GamblingCog, user_id: i64) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.gambling.cog");
         let mut GAMBLING_RULES = serde_json::json!({ "slot": format!("7リールスロット。1回 **{} AGO** 固定で、回数（{}〜{}）分のベットを先払いして回します。\n同じ数字が揃うほど配当が伸び、7が3つ以上揃うと確変に入ります。連敗が続くと天井もあります。", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), crate::core::game::gambling::gambling::SLOT_MIN_SPINS, crate::core::game::gambling::gambling::SLOT_MAX_SPINS), "double": "ベットして、GOで倍率を伸ばすか、CASHOUTで確定するか選ぶゲーム。GO成功で倍率が伸び、失敗するとベットは失われます。成功率は内部状態で変動します。", "blackjack": format!("ディーラーとの対戦。ベットは {} AGO から。21に近い方が勝ち、超えるとバーストで負けです。ディーラーは17未満で引き続けます。", crate::core::game::gambling::gambling::BLACKJACK_MIN_BET), "dice": format!("1〜範囲（{}〜{}）の数字を1つ予想してベットし、出目が一致すれば賞金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DICE_MIN_MAX, crate::core::game::gambling::gambling::DICE_MAX_MAX, crate::core::game::gambling::gambling::DICE_MIN_BET), "bj_duel": format!("プレイヤー同士のブラックジャック対決。対決を作って同じ額をベットした相手が参加すると始まります。両者がヒット／スタンドを選び、バーストしたら負け、21に近い方が勝ちです。同点は引き分けで双方にベットが戻ります。対戦中の中断（タイムアウトを含む）は中断した側の敗北になります。募集の取り消しは返金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DUEL_MIN_BET) });
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

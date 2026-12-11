@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 66,
- "full": 56,
- "partial": 5,
+ "full": 52,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/general/ai/ai_input.py:6:0",
@@ -57,10 +57,34 @@
    "reason": "Python `zipfile` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/ai/ai_input.py:11:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MAX_ATTACHMENT_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_input.py:12:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MAX_TOTAL_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/ai_input.py:15:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `IMAGE_TYPES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/ai/ai_input.py:15:14",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_input.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TEXT_EXTENSIONS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/ai/ai_input.py:16:18",

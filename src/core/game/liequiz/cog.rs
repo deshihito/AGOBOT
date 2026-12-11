@@ -52,6 +52,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -77,6 +80,11 @@ pub use crate::core::game::liequiz::liequiz::QUESTIONS;
 pub use crate::core::game::liequiz::liequiz::ROUNDS_DEFAULT;
 // UNIMPLEMENTED: project import `core.game.liequiz.liequiz` has unresolved symbol(s): LieQuizSession (core/game/liequiz/cog.py:18:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.liequiz.cog"))
+}
+
 pub const GAME_ID: &str = "liequiz";
 
 pub const RECRUIT_SECONDS: i64 = 60;
@@ -96,6 +104,5 @@ pub const MAX_PLAYERS: i64 = 8;
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/liequiz/cog.py:199:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.liequiz.cog");
     crate::core::game::hub::party_ranking::register("liequiz".to_string());
 }

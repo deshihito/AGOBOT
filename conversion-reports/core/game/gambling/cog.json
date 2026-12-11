@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 306,
- "full": 255,
- "partial": 9,
+ "full": 254,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/gambling/cog.py:36:0",
@@ -283,6 +283,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/cog.py:58:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/gambling/cog.py:148:4",

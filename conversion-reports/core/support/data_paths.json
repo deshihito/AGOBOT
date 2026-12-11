@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 51,
- "full": 40,
- "partial": 5,
+ "full": 39,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/data_paths.py:51:0",
@@ -23,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
-  },
-  {
-   "src": "core/support/data_paths.py:83:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
   },
   {
    "src": "core/support/data_paths.py:91:0",
@@ -61,6 +55,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/data_paths.py:35:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/data_paths.py:83:4",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/data_paths.py:70:27",

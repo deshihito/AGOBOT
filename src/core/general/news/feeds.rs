@@ -247,6 +247,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -685,6 +688,11 @@ impl std::fmt::Display for __XlateDatetime {
 
 // UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/news/feeds.py:23:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.news")))
+}
+
 pub const API_URL: &str = "https://api.gdeltproject.org/api/v2/doc/doc";
 
 pub const SITE_URL: &str = "https://www.gdeltproject.org/";
@@ -1033,7 +1041,6 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.news"));
         let mut FETCH_TIMEOUT = aiohttp.ClientTimeout();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

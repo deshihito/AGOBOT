@@ -164,9 +164,14 @@ pub const MAX_SIDES_DIGITS: i64 = 1000;
 
 pub const MAX_DICE_COUNT: i64 = 100;
 
+pub fn __data__DICE_PATTERN() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^([0-9]+)(id|d)(any|[0-9]+)(?:\\s+(int8))?$"))
+}
+
 pub fn parse_dice_message(content: String) -> Option<(i64, String, Option<i64>, bool)> {
-    let mut r#match = _DICE_PATTERN.fullmatch(
-        {
+    let mut r#match = __data__DICE_PATTERN().fullmatch(
+        &{
             let __v = (content).clone();
             if !__v.is_empty() {
                 __v
@@ -176,10 +181,11 @@ pub fn parse_dice_message(content: String) -> Option<(i64, String, Option<i64>, 
         }
         .strip(),
     );
-    if !(r#match) {
+    if !((r#match).is_some()) {
         return None;
     }
-    let (mut count_text, mut operator, mut sides_text, mut int8_text) = r#match.groups();
+    let (mut count_text, mut operator, mut sides_text, mut int8_text) =
+        r#match.as_ref().unwrap().groups();
     let mut int8 = int8_text == "int8";
     let mut count = (count_text as i64);
     if count < 1 || count > MAX_DICE_COUNT {
@@ -203,5 +209,4 @@ pub fn parse_dice_message(content: String) -> Option<(i64, String, Option<i64>, 
 
 pub fn main() {
     let mut MAX_SIDES = todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)");
-    let mut _DICE_PATTERN = __XlatePattern::new(&"^([0-9]+)(id|d)(any|[0-9]+)(?:\\s+(int8))?$");
 }

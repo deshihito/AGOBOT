@@ -140,6 +140,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -208,6 +211,11 @@ pub use crate::core::vc::transcription::common::TRANSCRIPTION_SAMPLE_RATE;
 
 pub use crate::core::vc::transcription::dsp::resample_48k_to_16k;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_transcription")))
+}
+
 // UNIMPLEMENTED: class TranscriptionSink: inheritance from voice_recv.AudioSink is not supported in v1 (core/vc/transcription/sink.py:38:0)
 
 pub fn main() {
@@ -262,7 +270,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_transcription"));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -54,6 +54,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -333,6 +336,11 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 pub use crate::core::support::messages::feature_not_loaded;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.economy_helpers"))
+}
+
 pub async fn record_transaction_history(
     sender_id: String,
     receiver_id: String,
@@ -358,6 +366,4 @@ pub fn fmt_tokens(amount: f64) -> String {
     format!("{}", __xlate_pyformat_f64(amount, ",.2f"))
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.economy_helpers");
-}
+fn main() {}

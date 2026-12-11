@@ -58,6 +58,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -90,6 +93,11 @@ pub use crate::core::support::worldbox::link::NATIONS_NS;
 pub use crate::core::support::worldbox::link::UNION_SETTINGS_NS;
 // UNIMPLEMENTED: project import `core.support.worldbox.link` has unresolved symbol(s): parse_nation_guild_ids, parse_union_events, parse_union_link (core/support/worldbox/link_panel.py:31:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.support")))
+}
+
 pub const WORLDBOX_LINK_BOT_PERMISSIONS: (&str, &str) = ("view_channel", "send_messages");
 
 pub const _PERMISSION_LABELS: &[(&str, &str)] = &[
@@ -116,6 +124,4 @@ impl WorldBoxLinkSupportMixin {
     // UNIMPLEMENTED: function `show_worldbox_link_settings` has unannotated parameter(s): interaction (core/support/worldbox/link_panel.py:246:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.support"));
-}
+fn main() {}

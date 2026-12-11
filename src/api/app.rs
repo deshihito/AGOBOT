@@ -148,6 +148,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -179,6 +182,16 @@ impl __XlateLogger {
 // UNIMPLEMENTED: import `psycopg.types.json` has no Rust mapping (api/app.py:17:0)
 
 // UNIMPLEMENTED: import `psycopg_pool` has no Rust mapping (api/app.py:18:0)
+
+pub fn __data_log() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("api.app"))
+}
+
+pub fn __data_RPC_ARGUMENTS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "transfer_coins": std::collections::HashSet::from(["p_sender_id".to_string(), "p_receiver_id".to_string(), "p_amount".to_string(), "p_new_user_balance".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "record_bump_rta_best": std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string(), "p_completed_at".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "record_bump_rta_worst": std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string(), "p_completed_at".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_ranking": std::collections::HashSet::from(["p_event_type".to_string(), "p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_slowest_ranking": std::collections::HashSet::from(["p_event_type".to_string(), "p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_combined_ranking": std::collections::HashSet::from(["p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_combined_slowest_ranking": std::collections::HashSet::from(["p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_record_ranks": std::collections::HashSet::from(["p_guild_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "party_game_record_win": std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_game".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_seed": std::collections::HashSet::from(["p_pool".to_string(), "p_treasury".to_string(), "p_total_recycled".to_string(), "p_total_paid".to_string(), "p_total_released".to_string(), "p_total_boosted".to_string(), "p_lottery_boost_pending".to_string(), "p_total_house_paid".to_string(), "p_last_release_date".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_pay_house": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_refund_house": std::collections::HashSet::from(["p_pool_part".to_string(), "p_treasury_part".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_add_loss": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_pay": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_refund": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>() }))
+}
 
 pub const MAX_LIMIT: i64 = 10000;
 
@@ -327,7 +340,7 @@ pub fn healthz(request: Request) -> Value {
                         let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
                                 let exc: String = __exc.msg.clone();
-                                log.warning("health check failed: %s", exc);
+                                __data_log().warning(&format!("health check failed: {}", exc));
                                 __xlate_raise("HTTPException", String::new());
                                 None
                             },
@@ -377,7 +390,6 @@ pub fn rpc(request: Request, body: RPCRequest, authorization: Option<String>) ->
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut log = __XlateLogger::new("api.app");
         let mut TABLES = std::collections::HashSet::from([
             "bot_kv".to_string(),
             "users".to_string(),
@@ -404,7 +416,6 @@ pub fn main() {
         .iter()
         .cloned()
         .collect::<std::collections::HashSet<_>>();
-        let mut RPC_ARGUMENTS = serde_json::json!({ "transfer_coins": std::collections::HashSet::from(["p_sender_id".to_string(), "p_receiver_id".to_string(), "p_amount".to_string(), "p_new_user_balance".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "record_bump_rta_best": std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string(), "p_completed_at".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "record_bump_rta_worst": std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string(), "p_completed_at".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_ranking": std::collections::HashSet::from(["p_event_type".to_string(), "p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_slowest_ranking": std::collections::HashSet::from(["p_event_type".to_string(), "p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_combined_ranking": std::collections::HashSet::from(["p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_global_combined_slowest_ranking": std::collections::HashSet::from(["p_limit".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "get_bump_rta_record_ranks": std::collections::HashSet::from(["p_guild_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "party_game_record_win": std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_game".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_seed": std::collections::HashSet::from(["p_pool".to_string(), "p_treasury".to_string(), "p_total_recycled".to_string(), "p_total_paid".to_string(), "p_total_released".to_string(), "p_total_boosted".to_string(), "p_lottery_boost_pending".to_string(), "p_total_house_paid".to_string(), "p_last_release_date".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_pay_house": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_refund_house": std::collections::HashSet::from(["p_pool_part".to_string(), "p_treasury_part".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_add_loss": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_pay": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>(), "economy_pool_refund": std::collections::HashSet::from(["p_amount".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>() });
         let mut RPC_SCALAR_RESULTS = std::collections::HashSet::from([
             "transfer_coins".to_string(),
             "party_game_record_win".to_string(),

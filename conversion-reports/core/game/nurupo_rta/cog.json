@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 56,
- "full": 29,
- "partial": 5,
+ "full": 28,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/nurupo_rta/cog.py:21:0",
@@ -169,6 +169,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

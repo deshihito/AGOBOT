@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 30,
- "full": 8,
- "partial": 3,
+ "full": 7,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/vc/voicechanger/session.py:5:0",
@@ -139,6 +139,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/voicechanger/session.py:22:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

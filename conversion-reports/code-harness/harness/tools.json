@@ -2,9 +2,9 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 181,
- "full": 138,
- "partial": 16,
+ "total": 180,
+ "full": 134,
+ "partial": 20,
  "unsupported": [
   {
    "src": "code-harness/harness/tools.py:14:0",
@@ -41,12 +41,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `html.parser` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/harness/tools.py:44:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
   },
   {
    "src": "code-harness/harness/tools.py:57:0",
@@ -201,16 +195,10 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "code-harness/harness/tools.py:387:12",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `base64` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "code-harness/harness/tools.py:388:18",
-   "node": "Call",
-   "rule": "py-stdlib-base64",
-   "reason": "invalid base64 input is not rejected like CPython"
+   "src": "code-harness/harness/tools.py:26:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `DENY_BASENAME_PATTERNS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "code-harness/harness/tools.py:27:4",
@@ -243,16 +231,40 @@
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "code-harness/harness/tools.py:33:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SCRUB_ENV_KEYS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "code-harness/harness/tools.py:33:17",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "code-harness/harness/tools.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SKIP_DIRS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "code-harness/harness/tools.py:36:12",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/tools.py:387:12",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/tools.py:388:18",
+   "node": "Call",
+   "rule": "py-stdlib-base64",
+   "reason": "invalid base64 input is not rejected like CPython"
   }
  ],
  "llm_filled": 0,

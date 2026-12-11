@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 24,
- "full": 15,
- "partial": 3,
+ "full": 14,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/game/ito/cog.py:13:0",
@@ -61,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/ito/cog.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

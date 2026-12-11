@@ -247,6 +247,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -259,6 +262,11 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/status_updater/cog.py:23:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "discord.status_updater")))
+}
+
 pub fn _ensure_log_output() {
     if __XlateLogger::new("root").handlers || __XlateLogger::new(&format!("{}", "discord")).handlers
     {
@@ -266,17 +274,27 @@ pub fn _ensure_log_output() {
     }
     let mut handler = logging.StreamHandler();
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"));
-    logger.addHandler(handler);
-    logger.setLevel(20i64);
+    __data_logger().addHandler(handler);
+    __data_logger().set_level(20i64);
 }
 
 pub const STATUS_MODE: &str = "playing";
 
 pub const STATUS_SOURCE: &str = "total";
 
+pub fn __data_TARGET_GUILD_ID() -> &'static () {
+    static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| ())
+}
+
 pub const UPDATE_MINUTES: i64 = 10;
 
 pub const TEXT_TEMPLATE: &str = "メンバー数: {count}人";
+
+pub fn __data__ACTIVITY_TYPES() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "watching": discord.ActivityType.watching, "listening": discord.ActivityType.listening, "competing": discord.ActivityType.competing }))
+}
 
 pub fn truncate_text(text: String, limit: i64) -> String {
     text = format!("{}", {
@@ -305,10 +323,7 @@ pub fn truncate_text(text: String, limit: i64) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "discord.status_updater"));
-        let mut TARGET_GUILD_ID = ();
         let mut UPDATE_MINUTES = (5.0).max((UPDATE_MINUTES as f64));
-        let mut _ACTIVITY_TYPES = serde_json::json!({ "watching": discord.ActivityType.watching, "listening": discord.ActivityType.listening, "competing": discord.ActivityType.competing });
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

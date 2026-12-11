@@ -5,8 +5,6 @@
 //! 読み込みに失敗した場合は None を返し、呼び出し側が簡易モデルへ
 //! フォールバックする（このモジュールは numpy 以外に依存しない）。
 
-use std::collections::HashMap;
-
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -55,6 +53,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -67,12 +68,44 @@ pub use crate::core::paths::shared_asset_path;
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/hrtf.py:14:0)
 
-// UNIMPLEMENTED: return type of `load_hrtf_tables` cannot be determined uniquely from its return statements (core/vc/music/hrtf.py:25:0)
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
+pub fn __data__ELEVATION_TO_Y() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ -30: -4.0, 0: 0.0, 30: 4.0 }))
+}
+
+pub fn __global__cache() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn load_hrtf_tables() {
+    if __global__cache().lock().unwrap().clone().is_some() {
+        return {
+            let __v = (__global__cache().lock().unwrap().clone()).clone();
+            if __v {
+                __v
+            } else {
+                ()
+            }
+        };
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_cache) escape into enclosing scope (core/vc/music/hrtf.py:34:4)
+    {
+        let __v = (__global__cache().lock().unwrap().clone()).clone();
+        if __v {
+            __v
+        } else {
+            ()
+        }
+    }
+}
 
 pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
     let mut _HRTF_PATH =
         shared_asset_path(vec!["hrtf".to_string(), "kemar_hrir_48k.npz".to_string()]);
-    let mut _ELEVATION_TO_Y = HashMap::from([(-30, -4.0), (0, 0.0), (30, 4.0)]);
-    let mut _cache = ();
 }

@@ -2,9 +2,9 @@
  "source": "tests/test_voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 81,
- "full": 42,
- "partial": 12,
+ "total": 80,
+ "full": 39,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_voice_session.py:16:0",
@@ -201,10 +201,22 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_voice_session.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_voice_session.py:130:4",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_paused` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_voice_session.py:21:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_voice_session.py:22:4",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 353,
- "full": 341,
- "partial": 4,
+ "full": 340,
+ "partial": 5,
  "unsupported": [
   {
    "src": "cogs/general.py:57:0",
@@ -61,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "cogs/general.py:62:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "cogs/general.py:66:0",

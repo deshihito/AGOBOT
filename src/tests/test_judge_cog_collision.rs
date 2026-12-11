@@ -148,7 +148,7 @@ pub fn main() {
     .parent()
     .map(|__s| __s.to_string_lossy().into_owned())
     .unwrap_or_default();
-    if !sys.path.contains(&ROOT) {
+    if !Vec::<String>::new().contains(&ROOT) {
         {
             let _ = 0;
             let _ = ROOT;

@@ -82,7 +82,7 @@
    "src": "core/vc/voice_entry.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, _get_encodec_model, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView"
+   "reason": "project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView"
   },
   {
    "src": "core/vc/voice_entry.py:33:0",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 60,
- "full": 26,
- "partial": 8,
+ "full": 25,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/rta/settings.py:5:0",
@@ -160,7 +160,7 @@
    "src": "core/game/rta/settings.py:274:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `bumprta_command` has unannotated parameter(s): interaction, action"
+   "reason": "function `bumprta_command` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [
@@ -211,6 +211,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/settings.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

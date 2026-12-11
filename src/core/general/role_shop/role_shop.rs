@@ -63,6 +63,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -88,6 +91,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/general/role_shop/role_shop.py:29:0)
 
 pub use crate::core::store_flush::DirtyFlushMixin;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.role_shop.role_shop"))
+}
 
 pub const SECTION: &str = "role_shop";
 
@@ -132,25 +140,29 @@ impl std::fmt::Display for RoleShopError {
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/role_shop/role_shop.py:122:0)
 
+pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("data")
+            .join("role_shop.json")
+    })
+}
+
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"ROLE_SHOP_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"ROLE_SHOP_DATA_PATH").ok() || __data__DEFAULT_PATH())
 }
 
 // UNIMPLEMENTED: class RoleShopStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/role_shop/role_shop.py:153:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.role_shop.role_shop");
-    let mut _DEFAULT_PATH = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .join("data")
-        .join("role_shop.json");
-}
+fn main() {}

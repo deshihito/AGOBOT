@@ -257,6 +257,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
@@ -337,6 +340,11 @@ pub use crate::core::support::messages::recruit_join_prompt;
 
 pub use crate::core::support::emojis::CROCK;
 pub use crate::core::support::emojis::FAILED;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.shiritori.cog"))
+}
 
 pub const COLOR: i64 = 16777215;
 
@@ -478,7 +486,6 @@ pub fn topic_verdict(ok_votes: i64, ng_votes: i64) -> bool {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.shiritori.cog");
         let mut SMALL = str.maketrans("ぁぃぅぇぉっゃゅょゎゕゖ", "あいうえおつやゆよわかけ");
         let mut VOWELS = serde_json::json!({});
         for (_vowel, _row) in (

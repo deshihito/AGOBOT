@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -221,6 +224,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.autoreact"))
+}
+
 pub const KEY: &str = "autoreact";
 
 pub const MAX_EMOJIS: i64 = 10;
@@ -229,8 +237,18 @@ pub const SEEN_LIMIT: i64 = 1000;
 
 pub const MAX_TASKS: i64 = 100;
 
+pub fn __data__SPLIT() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[,、\\n]+"))
+}
+
+pub fn __data__seen() -> &'static OrderedDict {
+    static DATA: std::sync::OnceLock<OrderedDict> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| Vec::new())
+}
+
 pub fn reset_state() {
-    _seen.clear();
+    __data__seen().clear();
 }
 
 // UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/autoreact.py:41:0)
@@ -238,12 +256,12 @@ pub fn reset_state() {
 // UNIMPLEMENTED: function `parse_emojis` has unannotated parameter(s): value (core/support/server_assist/features/autoreact.py:56:0)
 
 pub fn _remember(message_id: i64) -> bool {
-    if _seen.contains(&message_id) {
+    if __data__seen().contains(&message_id) {
         return false;
     }
     // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/autoreact.py:68:4)
-    while ((_seen).len() as i64) > SEEN_LIMIT {
-        _seen.popitem();
+    while ((__data__seen()).len() as i64) > SEEN_LIMIT {
+        __data__seen().popitem();
     }
     true
 }
@@ -269,15 +287,12 @@ pub async fn drain() {
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/autoreact.py:208:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.features.autoreact");
-    let mut _SPLIT = __XlatePattern::new(&"[,、\\n]+");
     let mut FEATURE = Feature::new(
         KEY,
         "自動リアクション",
         "指定チャンネルのメッセージに自動でリアクションを付けます。",
         110,
-        __name__,
+        "core.support.server_assist.features.autoreact".to_string(),
     );
-    // UNIMPLEMENTED: annotated assignment `_seen` has an unsupported type annotation (core/support/server_assist/features/autoreact.py:33:0)
     // UNIMPLEMENTED: annotated assignment `_tasks` has an unsupported type annotation (core/support/server_assist/features/autoreact.py:34:0)
 }

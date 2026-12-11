@@ -2,9 +2,9 @@
  "source": "tests/test_memory_footprint.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 19,
- "partial": 8,
+ "total": 40,
+ "full": 17,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_memory_footprint.py:17:0",
@@ -115,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:21:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_memory_footprint.py:22:4",

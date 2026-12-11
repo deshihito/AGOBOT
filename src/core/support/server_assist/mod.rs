@@ -56,6 +56,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -73,6 +76,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: project import `core.channel_safety` has unresolved symbol(s): is_hidden_channel (core/support/server_assist/__init__.py:15:0)
 
 // project import `core.support` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist"))
+}
 
 pub const SECTION_PREFIX: &str = "assist_";
 
@@ -206,6 +214,4 @@ pub fn find_feature(key: String) -> Option<Feature> {
     None
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist");
-}
+fn main() {}

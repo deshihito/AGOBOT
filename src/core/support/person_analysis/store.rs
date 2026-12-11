@@ -155,6 +155,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -599,6 +602,11 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.person_analysis.store"))
+}
+
 pub const FLUSH_EVERY_EVENTS: i64 = 100;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
@@ -661,7 +669,8 @@ pub fn flush_safely() {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug("person analysis: flush failed");
+                                __data_logger()
+                                    .debug(&format!("{}", "person analysis: flush failed"));
                                 None
                             },
                         ));
@@ -693,7 +702,6 @@ pub fn flush_safely() {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.person_analysis.store");
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _DEFAULT_PATH =

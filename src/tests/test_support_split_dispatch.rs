@@ -1,5 +1,7 @@
 //! 機能数再編（support 55→81）の dispatch・preset・互換の固定テスト。
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 #[derive(Debug, Clone)]
@@ -180,6 +182,67 @@ impl std::fmt::Display for __XlateNamespace {
 
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES, SupportCog (tests/test_support_split_dispatch.py:13:0)
 
+pub fn __data_NEW_VALUES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "bumprta_bump".to_string(),
+            "bumprta_up".to_string(),
+            "bumprta_vote".to_string(),
+            "bumprta_takasumi".to_string(),
+            "bumprta_dicoall".to_string(),
+            "bumprta_dcafe".to_string(),
+            "bumprta_sharkbot".to_string(),
+            "bumprta_settings".to_string(),
+            "sns_youtube".to_string(),
+            "sns_x".to_string(),
+            "sns_github".to_string(),
+            "sns_rss".to_string(),
+            "sns_youtube_live".to_string(),
+            "bot_fixer_bots".to_string(),
+            "bot_fixer_rates".to_string(),
+            "muted_settings".to_string(),
+            "ticket_types".to_string(),
+            "ticket_transcript".to_string(),
+            "ticket_assign".to_string(),
+            "auth_questions".to_string(),
+            "assist_reminder".to_string(),
+            "assist_goodbye".to_string(),
+            "globalchat_mod".to_string(),
+            "tempvoice_panel".to_string(),
+            "assist_embed_templates".to_string(),
+            "assist_warning_escalation".to_string(),
+            "assist_application_review".to_string(),
+            "assist_events_link".to_string(),
+            "levelup_card_theme".to_string(),
+            "binjou_custom".to_string(),
+            "quest_manual".to_string(),
+            "news_notify".to_string(),
+            "sokunuke_settings".to_string(),
+            "worldbox_link".to_string(),
+            "commentgacha".to_string(),
+        ])
+    })
+}
+
+pub fn __data_REMOVED_VALUES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "bumprta_status".to_string(),
+            "bumprta_on".to_string(),
+            "bumprta_off".to_string(),
+            "bumprta_role".to_string(),
+            "sns_notify".to_string(),
+            "sokunuke_status".to_string(),
+            "sokunuke_on".to_string(),
+            "sokunuke_off".to_string(),
+            "sokunuke_vc_on".to_string(),
+            "sokunuke_vc_off".to_string(),
+        ])
+    })
+}
+
 pub fn make_interaction() -> __XlateNamespace {
     __XlateNamespace::new(vec![
         (
@@ -250,61 +313,12 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        let mut NEW_VALUES = std::collections::HashSet::from([
-            "bumprta_bump".to_string(),
-            "bumprta_up".to_string(),
-            "bumprta_vote".to_string(),
-            "bumprta_takasumi".to_string(),
-            "bumprta_dicoall".to_string(),
-            "bumprta_dcafe".to_string(),
-            "bumprta_sharkbot".to_string(),
-            "bumprta_settings".to_string(),
-            "sns_youtube".to_string(),
-            "sns_x".to_string(),
-            "sns_github".to_string(),
-            "sns_rss".to_string(),
-            "sns_youtube_live".to_string(),
-            "bot_fixer_bots".to_string(),
-            "bot_fixer_rates".to_string(),
-            "muted_settings".to_string(),
-            "ticket_types".to_string(),
-            "ticket_transcript".to_string(),
-            "ticket_assign".to_string(),
-            "auth_questions".to_string(),
-            "assist_reminder".to_string(),
-            "assist_goodbye".to_string(),
-            "globalchat_mod".to_string(),
-            "tempvoice_panel".to_string(),
-            "assist_embed_templates".to_string(),
-            "assist_warning_escalation".to_string(),
-            "assist_application_review".to_string(),
-            "assist_events_link".to_string(),
-            "levelup_card_theme".to_string(),
-            "binjou_custom".to_string(),
-            "quest_manual".to_string(),
-            "news_notify".to_string(),
-            "sokunuke_settings".to_string(),
-            "worldbox_link".to_string(),
-            "commentgacha".to_string(),
-        ]);
-        let mut REMOVED_VALUES = std::collections::HashSet::from([
-            "bumprta_status".to_string(),
-            "bumprta_on".to_string(),
-            "bumprta_off".to_string(),
-            "bumprta_role".to_string(),
-            "sns_notify".to_string(),
-            "sokunuke_status".to_string(),
-            "sokunuke_on".to_string(),
-            "sokunuke_off".to_string(),
-            "sokunuke_vc_on".to_string(),
-            "sokunuke_vc_off".to_string(),
-        ]);
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

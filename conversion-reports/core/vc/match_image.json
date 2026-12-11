@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 320,
- "full": 279,
- "partial": 4,
+ "full": 278,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/vc/match_image.py:13:0",
@@ -247,6 +247,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/match_image.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/match_image.py:117:4",

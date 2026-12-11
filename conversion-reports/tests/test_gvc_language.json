@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_language.py",
  "from": "python",
  "to": "rust",
- "total": 55,
- "full": 31,
- "partial": 11,
+ "total": 54,
+ "full": 29,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_gvc_language.py:15:0",
@@ -115,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_language.py:19:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_gvc_language.py:20:4",

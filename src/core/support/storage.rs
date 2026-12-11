@@ -68,6 +68,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -89,6 +92,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: import `weakref` has no Rust mapping (core/support/storage.py:27:0)
 
 // typing import (Any, Callable) (erased)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.storage"))
+}
 
 pub const TABLE: &str = "bot_kv";
 
@@ -147,7 +155,6 @@ pub async fn flush_all(timeout: f64) -> bool {
 }
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.storage");
     let mut _MISSING = object();
     // UNIMPLEMENTED: annotated assignment `_file_locks` has an unsupported type annotation (core/support/storage.py:42:0)
     // UNIMPLEMENTED: annotated assignment `_instances` has an unsupported type annotation (core/support/storage.py:43:0)

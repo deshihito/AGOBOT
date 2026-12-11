@@ -96,6 +96,12 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -143,6 +149,9 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -743,21 +752,41 @@ pub use crate::core::support::server_assist::ui::notice_line;
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.timed"))
+}
+
 pub const KEY: &str = "timed";
 
 pub const MAX_SCHEDULES: i64 = 10;
 
 pub const MAX_REMINDERS: i64 = 25;
 
+pub fn __data_TIME_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^([01]?\\d|2[0-3]):([0-5]\\d)$"))
+}
+
+pub fn __data_RELATIVE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^(\\d+)\\s*(秒|s|分|m|時間|h|日|d)?$"))
+}
+
 pub const REMINDER_MIN_SECONDS: i64 = 30;
+
+pub fn __data_REMINDER_MAX_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 30 * 24 * 3600)
+}
 
 pub const REMINDER_STALE_DAYS: i64 = 7;
 
 pub const CATCHUP_MINUTES: i64 = 2;
 
 pub fn parse_time(value: String) -> Option<(i64, i64)> {
-    let mut r#match = TIME_RE.fullmatch(
-        {
+    let mut r#match = __data_TIME_RE().fullmatch(
+        &{
             let __v = (value).clone();
             if !__v.is_empty() {
                 __v
@@ -767,17 +796,20 @@ pub fn parse_time(value: String) -> Option<(i64, i64)> {
         }
         .strip(),
     );
-    if !(r#match) {
+    if !((r#match).is_some()) {
         return None;
     }
-    Some(((r#match.group(1) as i64), (r#match.group(2) as i64)))
+    Some((
+        __xlate_parse_int(&r#match.as_ref().unwrap().group(1)),
+        __xlate_parse_int(&r#match.as_ref().unwrap().group(2)),
+    ))
 }
 
 // UNIMPLEMENTED: function `_normalize` has unannotated parameter(s): raw (core/support/server_assist/features/timed.py:53:0)
 
 pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
-    let mut r#match = RELATIVE_RE.fullmatch(
-        {
+    let mut r#match = __data_RELATIVE_RE().fullmatch(
+        &{
             let __v = (value).clone();
             if !__v.is_empty() {
                 __v
@@ -787,11 +819,18 @@ pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
         }
         .strip(),
     );
-    if !(r#match) {
+    if !((r#match).is_some()) {
         return None;
     }
-    let mut amount = (r#match.group(1) as i64);
-    let mut unit = r#match.group(2) || !("分").is_empty();
+    let mut amount = __xlate_parse_int(&r#match.as_ref().unwrap().group(1));
+    let mut unit = {
+        let __v = (r#match.as_ref().unwrap().group(2)).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "分"
+        }
+    };
     let mut seconds = amount
         * HashMap::from([
             ("秒".to_string(), 1),
@@ -808,7 +847,7 @@ pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
         .clone();
     if !({
         let __cmp_0 = seconds;
-        (REMINDER_MIN_SECONDS <= __cmp_0) && (__cmp_0 <= REMINDER_MAX_SECONDS)
+        (REMINDER_MIN_SECONDS <= __cmp_0) && (__cmp_0 <= __data_REMINDER_MAX_SECONDS())
     }) {
         return None;
     }
@@ -864,17 +903,13 @@ pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.server_assist.features.timed");
-        let mut TIME_RE = __XlatePattern::new(&"^([01]?\\d|2[0-3]):([0-5]\\d)$");
-        let mut RELATIVE_RE = __XlatePattern::new(&"^(\\d+)\\s*(秒|s|分|m|時間|h|日|d)?$");
-        let mut REMINDER_MAX_SECONDS = 30 * 24 * 3600;
         // UNIMPLEMENTED: except handler for unmodeled exception `ZoneInfoNotFoundError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/timed.py:32:0)
         let mut FEATURE = Feature::new(
             KEY,
             "タイマー告知",
             "毎日決まった時刻の告知と、「10分後」などの一回限りのリマインダーを投稿します。",
             100,
-            __name__,
+            "core.support.server_assist.features.timed".to_string(),
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

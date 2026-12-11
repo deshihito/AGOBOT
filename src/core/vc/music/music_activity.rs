@@ -158,12 +158,15 @@ impl __XlatePattern {
 
 // UNIMPLEMENTED: import `urllib.parse` has no Rust mapping (core/vc/music/music_activity.py:7:0)
 
+pub fn __data__VIDEO_ID() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^[A-Za-z0-9_-]{11}$"))
+}
+
 // UNIMPLEMENTED: function `extract_youtube_video_id` has unannotated parameter(s): url (core/vc/music/music_activity.py:12:0)
 
 // UNIMPLEMENTED: function `_finite_number` has unannotated parameter(s): value (core/vc/music/music_activity.py:43:0)
 
 // UNIMPLEMENTED: function `build_music_activity_snapshot` has unannotated parameter(s): state (core/vc/music/music_activity.py:51:0)
 
-pub fn main() {
-    let mut _VIDEO_ID = __XlatePattern::new(&"^[A-Za-z0-9_-]{11}$");
-}
+fn main() {}

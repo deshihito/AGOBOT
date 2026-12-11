@@ -61,6 +61,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -348,6 +351,11 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.hub.game_records"))
+}
+
 pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
@@ -439,7 +447,6 @@ pub fn shared() -> GameRecordsStore {
 // UNIMPLEMENTED: function `record_guess_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:758:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.hub.game_records");
     let mut _DEFAULT_PATH =
         crate::core::support::data_paths::data_path("game_records.json".to_string());
     let mut _STRAY_PATH = data_paths.stray_path(

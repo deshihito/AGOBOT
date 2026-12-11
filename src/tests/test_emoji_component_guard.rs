@@ -12,6 +12,8 @@
 //! 対象は修正済みモジュール群。入力書式の例示 placeholder や Embed の
 //! title は描画・用途が異なるため対象外 (監査で個別に disposition 済み)。
 
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -170,6 +172,25 @@ impl __XlatePattern {
 
 // import pathlib (mapped)
 
+pub fn __data_REPO_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+    })
+}
+
+pub fn __data__SINGLE_BRACE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"(?<!\\{)\\{([A-Za-z_][A-Za-z0-9_]*)\\}(?!\\})"))
+}
+
 // UNIMPLEMENTED: function `_emoji_names` has unannotated parameter(s): tree (tests/test_emoji_component_guard.py:33:0)
 
 // UNIMPLEMENTED: function `_value_uses_emoji` has unannotated parameter(s): node, emoji_names (tests/test_emoji_component_guard.py:52:0)
@@ -185,20 +206,11 @@ impl __XlatePattern {
 // UNIMPLEMENTED: class SpatialControlViewEmojiTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_emoji_component_guard.py:139:0)
 
 pub fn main() {
-    let mut REPO_ROOT = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf();
     let mut TARGET_FILES = vec![
         todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        REPO_ROOT.join("core/support/binjou.py"),
-        REPO_ROOT.join("core/game/chess/cog.py"),
-        REPO_ROOT.join("core/game/shogi/cog.py"),
+        __data_REPO_ROOT().join("core/support/binjou.py"),
+        __data_REPO_ROOT().join("core/game/chess/cog.py"),
+        __data_REPO_ROOT().join("core/game/shogi/cog.py"),
     ];
-    let mut _SINGLE_BRACE = __XlatePattern::new(&"(?<!\\{)\\{([A-Za-z_][A-Za-z0-9_]*)\\}(?!\\})");
     unittest.main();
 }

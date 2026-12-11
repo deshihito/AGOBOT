@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/sink.py:1:0)
@@ -119,14 +122,25 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/sink.py:35:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub const RECORDING_ENABLED: bool = false;
+
+pub fn __data_BYTES_PER_SECOND() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 48000 * 2 * 2)
+}
+
+pub fn __data_FRAME_SIZE() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 960 * 2 * 2)
+}
 
 pub const MAX_GAP_SECONDS: f64 = 5.0;
 
 // UNIMPLEMENTED: class AudioSink: inheritance from voice_recv.AudioSink is not supported in v1 (core/vc/music/sink.py:47:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-    let mut BYTES_PER_SECOND = 48000 * 2 * 2;
-    let mut FRAME_SIZE = 960 * 2 * 2;
-}
+fn main() {}

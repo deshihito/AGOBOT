@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 86,
- "full": 64,
- "partial": 12,
+ "full": 63,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/lottery.py:28:0",
@@ -115,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/lottery.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/lottery.py:64:0",

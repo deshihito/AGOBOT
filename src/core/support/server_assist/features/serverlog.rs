@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -69,6 +72,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 // UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/serverlog.py:12:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.serverlog"))
+}
 
 pub const KEY: &str = "serverlog";
 
@@ -97,12 +105,11 @@ pub const KEY: &str = "serverlog";
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/serverlog.py:182:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.features.serverlog");
     let mut FEATURE = Feature::new(
         KEY,
         "サーバーログ",
         "参加・退出、メッセージ削除、ロール/チャンネルの作成削除を記録します。",
         80,
-        __name__,
+        "core.support.server_assist.features.serverlog".to_string(),
     );
 }

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 292,
- "full": 198,
- "partial": 52,
+ "full": 196,
+ "partial": 55,
  "unsupported": [
   {
    "src": "api/app.py:9:0",
@@ -217,12 +217,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "api/app.py:357:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
-  },
-  {
    "src": "api/app.py:363:0",
    "node": "Decorator",
    "rule": "py-decorator",
@@ -291,82 +285,16 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "api/app.py:100:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "api/app.py:102:65",
-   "node": "Call",
-   "rule": "py-stdlib-hmac",
-   "reason": "compare_digest modelled as equality (timing differs)"
-  },
-  {
-   "src": "api/app.py:111:0",
+   "src": "api/app.py:20:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
-   "reason": "module-level data `_columns_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "api/app.py:111:58",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "api/app.py:112:0",
+   "src": "api/app.py:36:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
-   "reason": "module-level data `_primary_key_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "api/app.py:112:57",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "api/app.py:311:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "api/app.py:312:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "api/app.py:351:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `healthz` inferred as `Value`"
-  },
-  {
-   "src": "api/app.py:363:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `query` inferred as `Value`"
-  },
-  {
-   "src": "api/app.py:379:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `rpc` inferred as `Value`"
-  },
-  {
-   "src": "api/app.py:24:9",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "api/app.py:24:19",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   "reason": "module-level data `RPC_ARGUMENTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "api/app.py:37:22",
@@ -544,6 +472,90 @@
   },
   {
    "src": "api/app.py:55:37",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:100:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "api/app.py:102:65",
+   "node": "Call",
+   "rule": "py-stdlib-hmac",
+   "reason": "compare_digest modelled as equality (timing differs)"
+  },
+  {
+   "src": "api/app.py:111:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_columns_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "api/app.py:111:58",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "api/app.py:112:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_primary_key_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "api/app.py:112:57",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "api/app.py:311:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "api/app.py:312:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "api/app.py:351:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `healthz` inferred as `Value`"
+  },
+  {
+   "src": "api/app.py:357:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "api/app.py:363:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `query` inferred as `Value`"
+  },
+  {
+   "src": "api/app.py:379:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `rpc` inferred as `Value`"
+  },
+  {
+   "src": "api/app.py:24:9",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:24:19",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"

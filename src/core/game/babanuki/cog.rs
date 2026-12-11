@@ -245,6 +245,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -271,6 +274,11 @@ pub use crate::core::support::messages::recruit_join_prompt;
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/babanuki/cog.py:26:0)
 
 // project import `core.game.hub` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.babanuki.cog"))
+}
 
 pub const GAME_ID: &str = "babanuki";
 
@@ -347,7 +355,6 @@ pub fn rank(card: String) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.babanuki.cog");
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

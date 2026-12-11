@@ -65,6 +65,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -362,6 +365,11 @@ pub use crate::core::general::news::feeds::NewsItem;
 pub use crate::core::general::news::feeds::SITE_URL;
 // UNIMPLEMENTED: project import `feeds` has unresolved symbol(s): TOPICS (core/general/news/cog.py:38:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.news")))
+}
+
 pub const POLL_MINUTES: i64 = 15;
 
 pub const MAX_POSTS_PER_POLL: i64 = 5;
@@ -420,6 +428,4 @@ pub fn format_custom_post(items: Vec<NewsItem>, feed_name: String) -> String {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/news/cog.py:516:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.news"));
-}
+fn main() {}

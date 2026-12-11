@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
@@ -97,6 +100,11 @@ pub use crate::core::game::jinrou::common::AHO_FAKE_CANDIDATES;
 
 // UNIMPLEMENTED: project import `core.game.jinrou.views` has unresolved symbol(s): GlobalChannelProxy, GlobalJoinView, SetupView (core/game/jinrou/lifecycle.py:25:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
+}
+
 pub struct LifecycleMixin {}
 impl LifecycleMixin {
     // UNIMPLEMENTED: function `get_game` has unannotated parameter(s): channel_id (core/game/jinrou/lifecycle.py:31:4)
@@ -110,6 +118,4 @@ impl LifecycleMixin {
     // UNIMPLEMENTED: function `open_setup` has unannotated parameter(s): interaction (core/game/jinrou/lifecycle.py:356:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
-}
+fn main() {}

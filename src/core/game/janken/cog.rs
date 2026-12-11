@@ -61,6 +61,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -95,6 +98,11 @@ pub use crate::core::support::messages::recruit_join_prompt;
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/janken/cog.py:31:0)
 
 // project import `core.game.hub` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.janken.cog"))
+}
 
 pub const GAME_ID: &str = "janken";
 
@@ -150,7 +158,6 @@ pub fn escrow_path() -> PathBuf {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/janken/cog.py:446:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.janken.cog");
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut HandView = HandPanel;
 }

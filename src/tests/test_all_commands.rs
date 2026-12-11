@@ -13,6 +13,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -146,6 +148,21 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_all_commands.py:27:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_all_commands.py:40:0)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_all_commands.py:41:0)
@@ -189,6 +206,11 @@ pub const SILENT_BY_DESIGN: &[(&str, &str)] = &[
         "許可されたユーザー以外には反応しない（!all_stats と同じ流儀）",
     ),
 ];
+
+pub fn __data_BUILTIN_PREFIX() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::from(["help".to_string()]))
+}
 
 pub struct FakeResponse {}
 impl FakeResponse {
@@ -399,19 +421,10 @@ pub async fn _failed_process(args: Vec<Value>, kwargs: HashMap<String, Value>) -
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
             {
                 let _ = 0;
-                let _ = ROOT.to_string_lossy().into_owned();
+                let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
         for (_name, _value) in serde_json::json!({ "BOT_API_BASE_URL": "http://127.0.0.1:8787", "BOT_API_KEY": "dummy-key", "GROQ_API_KEY": "dummy-key", "GEMINI_API_KEY": "dummy-key", "USAGE_STATS_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_usage_stats.json").to_string_lossy().into_owned(), "VOICE_RESTORE_DATA_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_voice_restore.json").to_string_lossy().into_owned() }).as_object().unwrap().iter() {
@@ -419,7 +432,6 @@ pub fn main() {
         }
         let mut SLASH_ARGUMENTS = serde_json::json!({ "general": serde_json::json!({  }), "vc": serde_json::json!({  }), "support": serde_json::json!({  }), "game": serde_json::json!({  }), "help": serde_json::json!({  }), "quick": HashMap::from([("action".to_string(), "存在しない機能")]) });
         let mut PREFIX_ARGUMENTS = serde_json::json!({ "all_stats": serde_json::json!({  }), "mood": serde_json::json!({  }), "doubt": serde_json::json!({  }), "terminal": serde_json::json!({  }), "guild": serde_json::json!({  }), "d1ping": serde_json::json!({  }), "check_api": serde_json::json!({  }), "ggrks": HashMap::from([("keyword".to_string(), "discord")]), "coin": HashMap::from([("amount".to_string(), 1)]), "ffversion": serde_json::json!({  }), "ai": serde_json::json!({  }), "gvcperm": HashMap::from([("room_name".to_string(), "room")]), "logs": serde_json::json!({  }), "usage_stats": serde_json::json!({  }), "wbstate": HashMap::from([("user_id".to_string(), "123456789012345678")]) });
-        let mut BUILTIN_PREFIX = std::collections::HashSet::from(["help".to_string()]);
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

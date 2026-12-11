@@ -2,9 +2,9 @@
  "source": "tests/test_command_control.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 36,
- "partial": 12,
+ "total": 64,
+ "full": 34,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_command_control.py:11:0",
@@ -145,6 +145,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_all` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_command_control.py:15:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_command_control.py:16:4",

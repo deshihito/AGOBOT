@@ -4,6 +4,16 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -475,6 +485,11 @@ pub const MODEL_CHOICES: (&[(&str, &str)], &[(&str, &str)], &[(&str, &str)]) = (
     ],
 );
 
+pub fn __data_MODEL_IDS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ "omnirush::gpt-6-astra": (), "omnirush::gpt-6.1-sol": "gpt-6.1-sol", "omnirush::gpt-6-sol": "gpt-6-sol" }))
+}
+
 pub const REASONING_EFFORTS: &[&str] = &["minimal", "low", "medium", "high", "xhigh", "max"];
 
 pub const _SYSTEM_INSTRUCTION: &str = "あなたはDiscord上の質問に答える日本語アシスタントです。簡潔かつ正確に回答してください。これは通常のチャットです。ファイルを読んだり変更したりせず、コマンドやツールを実行せず、質問文に直接回答してください。";
@@ -618,7 +633,7 @@ pub fn model_choices() -> Vec<HashMap<String, String>> {
 }
 
 pub fn supports_reasoning_efforts(model_id: String) -> Vec<String> {
-    if MODEL_IDS.contains(&model_id) {
+    if __data_MODEL_IDS().get(&model_id).is_some() {
         REASONING_EFFORTS.copy()
     } else {
         vec![]
@@ -648,7 +663,7 @@ pub fn cli_timeout_seconds() -> i64 {
 }
 
 pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<String>) -> String {
-    if !MODEL_IDS.contains(&model_id) {
+    if !__data_MODEL_IDS().get(&model_id).is_some() {
         __xlate_raise(
             "OmniRushError|RuntimeError|Exception",
             format!("{}", "選択されたOmniRushモデルは許可リストにありません。"),
@@ -680,13 +695,16 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
             ),
         );
     }
-    let mut cli_model = MODEL_IDS[model_id];
+    let mut cli_model = __data_MODEL_IDS()
+        .get(model_id.as_str())
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", model_id.as_str())))
+        .clone();
     let mut args = vec![
         executable,
         "--permissions".to_string(),
         "careful".to_string(),
     ];
-    if cli_model {
+    if __truthy(&cli_model) {
         args.extend(vec!["--model".to_string(), cli_model]);
     }
     if REASONING_EFFORTS.contains(&reasoning_effort) {
@@ -794,7 +812,6 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut MODEL_IDS = serde_json::json!({ "omnirush::gpt-6-astra": (), "omnirush::gpt-6.1-sol": "gpt-6.1-sol", "omnirush::gpt-6-sol": "gpt-6-sol" });
         let mut MODEL_NAMES = MODEL_CHOICES
             .into_iter()
             .map(|item| (item["id"], item["name"].split(" · ", 1)[1 as usize]))

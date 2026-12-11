@@ -182,6 +182,21 @@ impl std::fmt::Display for __XlateNamespace {
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_ai_auto_selection.py:8:0)
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 // UNIMPLEMENTED: function `load_cog` has unannotated parameter(s): name (tests/test_ai_auto_selection.py:14:0)
 
 pub struct Typing {}
@@ -217,27 +232,4 @@ pub fn make_ctx() -> __XlateNamespace {
 
 // UNIMPLEMENTED: class AiAutoSelectionTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_ai_auto_selection.py:38:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

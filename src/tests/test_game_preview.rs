@@ -4,6 +4,8 @@
 //! ゲーム内パネルの注意行が、フラグの付け外しで切り替わることを確認する。
 //! 通信はしない。
 
+use std::collections::HashSet;
+
 // import random (mapped)
 
 // import types (SimpleNamespace mapped)
@@ -31,6 +33,20 @@ pub use crate::core::game::hub::game_guides::PREVIEW_NOTICE;
 pub use crate::core::game::hub::cog::select_label;
 pub use crate::core::game::hub::cog::GAME_COGS;
 // UNIMPLEMENTED: project import `core.game.hub.cog` has unresolved symbol(s): GameHub, GameSelect, detail_embed, game_select_pages (tests/test_game_preview.py:25:0)
+
+pub fn __data_EXPECTED_PREVIEW() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "wirecut".to_string(),
+            "liardice".to_string(),
+            "ito".to_string(),
+            "hanabi".to_string(),
+            "hoshi".to_string(),
+            "trpg".to_string(),
+        ])
+    })
+}
 
 // UNIMPLEMENTED: function `panel_text` has unannotated parameter(s): view (tests/test_game_preview.py:30:0)
 
@@ -63,13 +79,5 @@ impl _StubCog {
 // UNIMPLEMENTED: class StartNoticeTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_game_preview.py:227:0)
 
 pub fn main() {
-    let mut EXPECTED_PREVIEW = std::collections::HashSet::from([
-        "wirecut".to_string(),
-        "liardice".to_string(),
-        "ito".to_string(),
-        "hanabi".to_string(),
-        "hoshi".to_string(),
-        "trpg".to_string(),
-    ]);
     unittest.main();
 }

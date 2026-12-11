@@ -52,6 +52,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -72,6 +75,11 @@ pub use crate::core::game::hub::game_v2::text_panel;
 pub use crate::core::game::insider::insider::QUESTION_LIMIT;
 // UNIMPLEMENTED: project import `core.game.insider.insider` has unresolved symbol(s): InsiderGame (core/game/insider/cog.py:16:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.insider.cog"))
+}
+
 pub const GAME_ID: &str = "insider";
 
 pub const RECRUIT_SECONDS: i64 = 60;
@@ -89,6 +97,5 @@ pub const MAX_PLAYERS: i64 = 8;
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/insider/cog.py:224:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.insider.cog");
     crate::core::game::hub::party_ranking::register("insider".to_string());
 }

@@ -59,6 +59,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -79,10 +82,13 @@ impl __XlateLogger {
 
 // project import `cogs` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.daily_report.cog"))
+}
+
 // UNIMPLEMENTED: class DailyReportCog: inheritance from commands.Cog is not supported in v1 (core/support/daily_report/cog.py:31:0)
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/daily_report/cog.py:118:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.daily_report.cog");
-}
+fn main() {}

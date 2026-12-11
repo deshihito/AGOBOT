@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 11,
- "full": 5,
- "partial": 2,
+ "full": 4,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/general/attachment_wait.py:13:0",
@@ -43,6 +43,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/attachment_wait.py:15:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

@@ -142,6 +142,11 @@ pub const WIDTH: i64 = 1080;
 
 pub const HEIGHT: i64 = 470;
 
+pub fn __data_CELL() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __floordiv(WIDTH, crate::core::general::garden::garden::POT_COUNT))
+}
+
 pub const GROUND_Y: i64 = 412;
 
 pub const SOIL_Y: i64 = 330;
@@ -229,7 +234,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _FONT_PATH = crate::core::support::data_paths::repo_root().join("font.ttf");
-        let mut CELL = __floordiv(WIDTH, crate::core::general::garden::garden::POT_COUNT);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

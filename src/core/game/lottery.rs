@@ -168,6 +168,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -617,6 +620,11 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 pub use crate::core::general::items::items::ItemError;
 // UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/game/lottery.py:41:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.lottery"))
+}
+
 pub const TICKET_PRICE: i64 = 100;
 
 pub const MAX_TICKETS_PER_USER: i64 = 10;
@@ -662,7 +670,6 @@ pub fn default_path() -> PathBuf {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.lottery");
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("lottery.json".to_string());
         let mut _STRAY_PATH =

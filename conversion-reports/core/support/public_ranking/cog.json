@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 14,
- "full": 9,
- "partial": 2,
+ "full": 8,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/support/public_ranking/cog.py:13:0",
@@ -37,6 +37,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/public_ranking/cog.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

@@ -53,6 +53,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -83,6 +86,11 @@ pub use crate::core::game::hub::game_v2::GAME_MSG_ONLY_CURRENT_PLAYER;
 pub use crate::core::game::gomoku::gomoku::SIZE;
 // UNIMPLEMENTED: project import `core.game.gomoku.gomoku` has unresolved symbol(s): BLACK, EMPTY, WHITE, choose_ai_move, is_full, is_win_at, legal_moves, new_board, winner (core/game/gomoku/cog.py:22:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.gomoku.cog"))
+}
+
 pub const GAME_ID: &str = "gomoku";
 
 pub const COLOR: i64 = 16777215;
@@ -94,6 +102,11 @@ pub const TURN_SECONDS: i64 = 60;
 pub const IMG_SIZE: i64 = 640;
 
 pub const MARGIN: i64 = 40;
+
+pub fn __global__BASE_CACHE() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
 
 // UNIMPLEMENTED: return type of `_wood_base` cannot be determined uniquely from its return statements (core/game/gomoku/cog.py:39:0)
 
@@ -116,8 +129,6 @@ pub fn board_panel(title: String, body: String) -> GamePanelView {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/gomoku/cog.py:408:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.gomoku.cog");
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
-    let mut _BASE_CACHE = ();
     let mut MoveView = MovePanel;
 }

@@ -58,6 +58,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -107,6 +110,11 @@ pub use crate::core::support::messages::MARKET_INVALID_AMOUNT;
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (core/general/market/cog.py:38:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.market.cog"))
+}
+
 pub const CHART_FILENAME: &str = "market_chart.png";
 
 pub const MARKET_COLOR: i64 = 3066993;
@@ -132,7 +140,6 @@ pub const MARKET_COLOR: i64 = 3066993;
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/market/cog.py:494:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.market.cog");
     let mut CHART_PATH = data_path("market_chart.png".to_string());
     let mut CHART_FONT_PATH = font_path("MPLUSRounded1c-Regular.ttf".to_string());
     let mut _fmt_tokens = crate::core::general::economy_helpers::fmt_tokens;

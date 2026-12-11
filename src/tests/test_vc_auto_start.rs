@@ -223,7 +223,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

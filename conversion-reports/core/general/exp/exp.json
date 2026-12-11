@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 148,
- "full": 121,
- "partial": 4,
+ "full": 120,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/general/exp/exp.py:7:0",
@@ -131,21 +131,28 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_iter_voice_user_channels` has unannotated parameter(s): guild"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/general/exp/exp.py:77:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_EXP_STRAY_FILE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/exp/exp.py:79:0",
    "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_EXP_DATA` has an unsupported type annotation"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/general/exp/exp.py:80:0",
    "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_EXP_LOCK` has an unsupported type annotation"
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
- "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

@@ -113,6 +113,19 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateChoice {
+    name: String,
+    value: serde_json::Value,
+}
+impl __XlateChoice {
+    fn new(name: String, value: serde_json::Value) -> Self {
+        Self { name, value }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        serde_json::json!({ "name": self.name, "value": self.value })
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -160,6 +173,9 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -712,27 +728,30 @@ pub fn main() {
         let mut STALE_SECONDS = 6 * 3600;
         let mut PERMANENT_HTTP_STATUS = std::collections::HashSet::from([400, 401, 403, 404]);
         let mut ACTION_CHOICES = vec![
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
+            __XlateChoice::new("状態".to_string(), serde_json::json!("status")),
+            __XlateChoice::new("通知オン".to_string(), serde_json::json!("on")),
+            __XlateChoice::new("通知オフ".to_string(), serde_json::json!("off")),
+            __XlateChoice::new(
+                "メンションロール設定".to_string(),
+                serde_json::json!("role"),
+            ),
         ];
         let mut EVENT_TYPE_CHOICES = vec![
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
+            __XlateChoice::new("bump".to_string(), serde_json::json!("bump")),
+            __XlateChoice::new("up".to_string(), serde_json::json!("up")),
+            __XlateChoice::new("vote".to_string(), serde_json::json!("vote")),
+            __XlateChoice::new("takasumi".to_string(), serde_json::json!("takasumi")),
+            __XlateChoice::new("dicoall".to_string(), serde_json::json!("dicoall")),
+            __XlateChoice::new("dcafe".to_string(), serde_json::json!("dcafe")),
+            __XlateChoice::new("sharkbot".to_string(), serde_json::json!("sharkbot")),
+            __XlateChoice::new("dsio".to_string(), serde_json::json!("dsio")),
+            __XlateChoice::new("discom".to_string(), serde_json::json!("discom")),
         ];
         let mut RTA_SERVICE_TYPES = SERVICE_LABELS.into_iter().collect::<Vec<_>>();
         let mut LEADERBOARD_SCOPE_CHOICES = vec![
-            app_commands.Choice(),
-            app_commands.Choice(),
-            app_commands.Choice(),
+            __XlateChoice::new("自分のベスト".to_string(), serde_json::json!("me")),
+            __XlateChoice::new("このサーバー".to_string(), serde_json::json!("local")),
+            __XlateChoice::new("全サーバー".to_string(), serde_json::json!("global")),
         ];
         let mut ALLOWED_CHANNEL_TYPES = std::collections::HashSet::from([
             discord.ChannelType.text,

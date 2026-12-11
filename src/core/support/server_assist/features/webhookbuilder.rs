@@ -236,6 +236,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -409,6 +412,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.webhookbuilder"))
+}
+
 pub const KEY: &str = "webhook";
 
 pub const WEBHOOK_NAME: &str = "AGOBOT-Webhook";
@@ -484,14 +492,13 @@ pub fn valid_avatar_url(value: Option<String>) -> Option<String> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.server_assist.features.webhookbuilder");
         // UNIMPLEMENTED: annotated assignment `_webhook_cache` has an unsupported type annotation (core/support/server_assist/features/webhookbuilder.py:24:0)
         let mut FEATURE = Feature::new(
             KEY,
             "Webhookビルダー",
             "Webhookを使って、名前とアイコンを変えたメッセージを投稿します。",
             95,
-            __name__,
+            "core.support.server_assist.features.webhookbuilder".to_string(),
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

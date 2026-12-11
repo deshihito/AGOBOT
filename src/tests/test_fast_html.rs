@@ -616,6 +616,16 @@ pub use crate::core::general::fast_html::fast_html_public_url;
 pub use crate::core::general::fast_html::FastHtmlMixin;
 // UNIMPLEMENTED: project import `core.general.fast_html` has unresolved symbol(s): FAST_HTML_MAX_BYTES, FAST_HTML_TTL_SECONDS, FastHtmlResultView, _fast_html_attachment, fast_html_attachment_error, fast_html_cdn_url_ok (tests/test_fast_html.py:22:0)
 
+pub fn __data_CDN_URL() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| format!("{}{}", "https://cdn.discordapp.com/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd1234ef56&is=67345abc1234ef56&hm=", "a" * 64))
+}
+
+pub fn __data_MEDIA_URL() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| format!("{}{}", "https://media.discordapp.net/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd&is=67345abc&hm=", "b" * 64))
+}
+
 pub fn _b64url_decode(text: String) -> Vec<u8> {
     __xlate_b64decode(
         &format!(
@@ -707,8 +717,6 @@ pub fn main() {
                 }
             }
         };
-        let mut CDN_URL = format!("{}{}", "https://cdn.discordapp.com/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd1234ef56&is=67345abc1234ef56&hm=", "a" * 64);
-        let mut MEDIA_URL = format!("{}{}", "https://media.discordapp.net/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd&is=67345abc&hm=", "b" * 64);
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

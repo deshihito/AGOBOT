@@ -86,6 +86,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -113,6 +116,11 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 // project import `core.support` resolved via crate::
 
 pub use crate::core::general::items::items::ItemError;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.gambling.gambling"))
+}
 
 pub const SLOT_BET: i64 = 1000;
 
@@ -244,7 +252,6 @@ pub fn default_path() -> PathBuf {
 // UNIMPLEMENTED: class GamblingStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/gambling/gambling.py:294:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.gambling.gambling");
     let mut _DEFAULT_PATH =
         crate::core::support::data_paths::data_path("gambling.json".to_string());
     let mut _STRAY_PATH = data_paths.stray_path(

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 74,
- "full": 60,
- "partial": 4,
+ "full": 59,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/game/hoshi/cog.py:13:0",
@@ -85,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/hoshi/cog.py:34:4",

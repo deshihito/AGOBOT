@@ -181,6 +181,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -654,11 +657,21 @@ pub fn _fossil_age(dt: __XlateDatetime, now: __XlateDatetime) -> String {
     format!("{}日前", __floordiv(seconds, 86400))
 }
 
+pub fn __data_log() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.seizon.cog"))
+}
+
 pub const PAGE_SIZE: i64 = 1000;
 
 pub const FOOTER: &str = "fujo status";
 
 pub const USER_COLUMNS: &str = "user_id, streak_count, last_streak_date, is_frozen, last_pester_level, panic_days, panic_message, panic_channel_id, last_panic_at";
+
+pub fn __global__ACTIVITY_INSERT_SEM() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
 
 pub const _ACTIVITY_INSERT_MAX_ATTEMPTS: i64 = 3;
 
@@ -767,11 +780,9 @@ pub fn hours_until_crash(altitude: f64) -> Option<f64> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut log = __XlateLogger::new("core.game.seizon.cog");
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut RECORD_INTERVAL = __XlateTimedelta::from_parts(0, 0, 0, 0, 5, 0, 0);
-        // UNIMPLEMENTED: annotated assignment `_ACTIVITY_INSERT_SEM` has an unsupported type annotation (core/game/seizon/cog.py:74:0)
         let mut _TRANSIENT_EXCEPTION_NAMES: HashSet<String> = std::collections::HashSet::from([
             "ConnectionTerminated".to_string(),
             "ProtocolError".to_string(),

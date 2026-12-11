@@ -1,5 +1,105 @@
 //! !ai  のチャットモデルを呼び出す機能。バグが多すぎてつかれたんだよー(ちいかわ)
 
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -47,6 +147,9 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
     }
 }
 #[derive(Clone, Debug)]
@@ -219,6 +322,11 @@ impl __XlatePattern {
 
 // project import `core.general.ai` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.ai.cog"))
+}
+
 pub fn _resolve_preferred(saved: Option<String>) -> String {
     let mut preferred = {
         let __v = (saved).clone();
@@ -248,7 +356,39 @@ pub const HISTORY_AUTO_MAX: i64 = 50;
 
 pub const HISTORY_JUDGE_PROMPT: &str = "あなたはDiscord Botの前処理です。ユーザーの依頼に答えるために、このチャンネルの直近の会話履歴が必要かだけを判定してください。\n必要な例: 「さっきの」「これ」「上の」「この会話」「要約して」「続き」「他の人の発言への返答」など、依頼文だけでは内容が特定できない場合。\n不要な例: 一般知識の質問、依頼文だけで完結する翻訳・計算・文章作成など。\n出力は次の形式のJSONのみ（説明文やコードフェンスは付けない）: {\"history\": true, \"count\": 5〜50の整数} または {\"history\": false}";
 
+pub fn __data__HISTORY_TRUE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlatePattern::new(&format!(
+            "(?i){}",
+            "\"history\"\\s*:\\s*(?:\"true\"|true|1)(?![\\w.])"
+        ))
+    })
+}
+
+pub fn __data__HISTORY_COUNT_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"\"count\"\\s*:\\s*\"?(\\d{1,3})"))
+}
+
 pub const HISTORY_JUDGE_TIMEOUT: i64 = 30;
+
+pub fn __data__HISTORY_HINT_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"さっき|先ほど|この会話|このチャンネル|会話履歴|チャット履歴|続き|要約|まとめ|振り返|これまでの|今までの|他の人の発言"))
+}
+
+pub fn __data__JUDGE_NEGATIVE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlatePattern::new(&"不要|必要ありません|必要ない|必要ではあり?ません|いりません")
+    })
+}
+
+pub fn __data__JUDGE_POSITIVE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"必要"))
+}
 
 // UNIMPLEMENTED: function _first_json_object: return type annotation has no Rust equivalent in v1 (core/general/ai/cog.py:78:0)
 
@@ -269,16 +409,16 @@ pub fn _parse_history_decision(text: String) -> i64 {
             return 0;
         }
         let mut count_value = data.get("count", HISTORY_AUTO_DEFAULT);
-    } else if _HISTORY_TRUE_RE.search(raw) {
-        let mut count_match = _HISTORY_COUNT_RE.search(raw);
-        let mut count_value = if count_match {
-            (count_match.group(1) as i64)
+    } else if (__data__HISTORY_TRUE_RE().search(&raw)).is_some() {
+        let mut count_match = __data__HISTORY_COUNT_RE().search(&raw);
+        let mut count_value = if (count_match).is_some() {
+            __xlate_parse_int(&count_match.as_ref().unwrap().group(1))
         } else {
             HISTORY_AUTO_DEFAULT
         };
-    } else if _JUDGE_NEGATIVE_RE.search(raw) {
+    } else if (__data__JUDGE_NEGATIVE_RE().search(&raw)).is_some() {
         return 0;
-    } else if _JUDGE_POSITIVE_RE.search(raw) {
+    } else if (__data__JUDGE_POSITIVE_RE().search(&raw)).is_some() {
         let mut count_value = HISTORY_AUTO_DEFAULT;
     } else {
         return 0;
@@ -297,15 +437,4 @@ pub fn _parse_history_decision(text: String) -> i64 {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/ai/cog.py:580:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.ai.cog");
-    let mut _HISTORY_TRUE_RE = __XlatePattern::new(&format!(
-        "(?i){}",
-        "\"history\"\\s*:\\s*(?:\"true\"|true|1)(?![\\w.])"
-    ));
-    let mut _HISTORY_COUNT_RE = __XlatePattern::new(&"\"count\"\\s*:\\s*\"?(\\d{1,3})");
-    let mut _HISTORY_HINT_RE = __XlatePattern::new(&"さっき|先ほど|この会話|このチャンネル|会話履歴|チャット履歴|続き|要約|まとめ|振り返|これまでの|今までの|他の人の発言");
-    let mut _JUDGE_NEGATIVE_RE =
-        __XlatePattern::new(&"不要|必要ありません|必要ない|必要ではあり?ません|いりません");
-    let mut _JUDGE_POSITIVE_RE = __XlatePattern::new(&"必要");
-}
+fn main() {}

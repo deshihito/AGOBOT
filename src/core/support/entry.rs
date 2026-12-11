@@ -52,6 +52,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -142,6 +145,11 @@ pub use crate::core::support::sns::_sns_text;
 pub use crate::core::support::sns::_SNS_NS;
 // UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): _GH_OWNER_RE, _GH_REPO_RE, _X_USER_RE, _YT_ID_RE (core/support/entry.py:61:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.support")))
+}
+
 pub const ASSIST_PRESET_ACTIONS: &[(&str, (&str, &str, &str))] = &[("assist_reminder", ("timed", "reminders", "一回限りリマインダーは、下の「リマインダーを追加」から登録できます。")), ("assist_goodbye", ("welcome", "goodbye", "退出メッセージの設定です（送信先・文面・オン/オフ）。参加側は「参加・退出メッセージ」から変更できます。")), ("assist_embed_templates", ("embed", "templates", "埋め込みテンプレートの管理です（保存・読み込み・削除）。")), ("assist_warning_escalation", ("warnings", "escalation", "警告エスカレーション（警告が一定件数たまったときの自動処分）の設定です。")), ("assist_application_review", ("applications", "review", "応募審査まわりの設定です（レビュー先チャンネルなど）。審査自体は、レビュー先に届いた応募メッセージのボタンから行います。")), ("assist_events_link", ("events", "scheduled", "公式イベント連携（Discordのスケジュールイベントへの同期）の設定です。"))];
 
 pub const BUMPRTA_SERVICE_ACTIONS: &[(&str, (&str, &str))] = &[
@@ -169,6 +177,4 @@ pub const SNS_PLATFORM_ACTIONS: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/entry.py:740:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.support"));
-}
+fn main() {}

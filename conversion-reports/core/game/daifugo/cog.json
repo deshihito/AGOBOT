@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 154,
- "full": 130,
- "partial": 4,
+ "full": 128,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/daifugo/cog.py:21:0",
@@ -151,6 +151,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/daifugo/cog.py:28:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/daifugo/cog.py:39:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BOT_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

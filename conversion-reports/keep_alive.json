@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 465,
- "full": 361,
- "partial": 31,
+ "full": 359,
+ "partial": 35,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
@@ -235,12 +235,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "keep_alive.py:326:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `error` has no rule"
-  },
-  {
    "src": "keep_alive.py:327:35",
    "node": "MethodCall",
    "rule": null,
@@ -415,12 +409,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "keep_alive.py:31:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_bot` has an unsupported type annotation"
-  },
-  {
    "src": "keep_alive.py:32:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -531,6 +519,18 @@
    "reason": "Python `threading` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "keep_alive.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "keep_alive.py:31:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
    "src": "keep_alive.py:34:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -579,6 +579,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "keep_alive.py:51:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_HLS_CACHE_TTL_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "keep_alive.py:128:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -595,6 +601,12 @@
    "node": "Call",
    "rule": "py-stdlib-secrets",
    "reason": "compare_digest modelled as equality (timing differs)"
+  },
+  {
+   "src": "keep_alive.py:326:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "keep_alive.py:550:12",

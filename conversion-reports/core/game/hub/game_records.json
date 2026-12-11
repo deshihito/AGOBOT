@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 90,
- "full": 44,
- "partial": 13,
+ "full": 43,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/hub/game_records.py:16:0",
@@ -241,6 +241,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_records.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/hub/game_records.py:39:16",

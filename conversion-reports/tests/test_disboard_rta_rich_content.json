@@ -2,9 +2,9 @@
  "source": "tests/test_disboard_rta_rich_content.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 30,
- "partial": 11,
+ "total": 48,
+ "full": 27,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_rich_content.py:12:0",
@@ -75,6 +75,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_disboard_rta_rich_content.py:31:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MESSAGE_ID` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_disboard_rta_rich_content.py:67:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -85,6 +91,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:16:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_disboard_rta_rich_content.py:17:4",

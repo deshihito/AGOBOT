@@ -146,6 +146,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -165,6 +168,11 @@ pub use crate::core::game::hub::game_v2::text_panel;
 
 pub use crate::core::game::liardice::liardice::is_legal_raise;
 // UNIMPLEMENTED: project import `core.game.liardice.liardice` has unresolved symbol(s): LiarDiceGame (core/game/liardice/cog.py:16:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.liardice.cog"))
+}
 
 pub const GAME_ID: &str = "liardice";
 
@@ -233,7 +241,6 @@ pub fn status_text(game: LiarDiceGame) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.liardice.cog");
         crate::core::game::hub::party_ranking::register("liardice".to_string());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

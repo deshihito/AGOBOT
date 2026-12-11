@@ -2,9 +2,9 @@
  "source": "tests/test_panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 18,
- "partial": 5,
+ "total": 29,
+ "full": 16,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_panel_warps.py:10:0",
@@ -61,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_panel_warps.py:14:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_panel_warps.py:15:4",

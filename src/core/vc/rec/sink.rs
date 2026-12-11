@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -106,10 +109,13 @@ pub use crate::core::vc::rec::common::OPUS_SILENCE;
 pub use crate::core::vc::rec::common::STATUS_UPDATE_INTERVAL;
 // UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): BYTES_PER_SECOND, FRAME_SIZE, RESYNC_THRESHOLD_BYTES (core/vc/rec/sink.py:27:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_rec")))
+}
+
 // UNIMPLEMENTED: class RecordingSink: inheritance from voice_recv.AudioSink is not supported in v1 (core/vc/rec/sink.py:32:0)
 
 // UNIMPLEMENTED: class _EchoAudioSource: inheritance from discord.AudioSource is not supported in v1 (core/vc/rec/sink.py:331:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_rec"));
-}
+fn main() {}

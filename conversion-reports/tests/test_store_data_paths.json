@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 113,
- "full": 82,
- "partial": 11,
+ "full": 81,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_store_data_paths.py:26:0",
@@ -157,6 +157,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `REPO_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_store_data_paths.py:30:0",

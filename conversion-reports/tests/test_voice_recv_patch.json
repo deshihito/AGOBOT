@@ -2,9 +2,9 @@
  "source": "tests/test_voice_recv_patch.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 34,
- "partial": 9,
+ "total": 50,
+ "full": 32,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_voice_recv_patch.py:14:0",
@@ -73,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_voice_recv_patch.py:21:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_voice_recv_patch.py:22:4",

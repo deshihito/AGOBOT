@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 85,
- "full": 60,
- "partial": 8,
+ "full": 58,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/money_panel/cog.py:32:0",
@@ -147,10 +147,22 @@
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/money_panel/cog.py:58:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/money_panel/cog.py:67:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `CATEGORIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:172:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_BANNER_EMOJI_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/money_panel/cog.py:172:19",

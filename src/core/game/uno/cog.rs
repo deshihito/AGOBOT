@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/uno/cog.py:1:0)
@@ -73,6 +76,11 @@ pub use crate::core::game::hub::game_v2::GAME_MSG_NOT_YOUR_TURN;
 // import asyncio (mapped)
 
 // import logging (mapped)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.uno")))
+}
 
 pub const SELECT_LIMIT: i64 = 25;
 
@@ -102,5 +110,4 @@ pub const COLORS: &[&str] = &["赤", "青", "黄", "緑"];
 
 pub fn main() {
     crate::core::game::hub::party_ranking::register("uno".to_string());
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.uno"));
 }

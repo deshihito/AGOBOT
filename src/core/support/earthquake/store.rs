@@ -59,6 +59,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -79,6 +82,11 @@ impl __XlateLogger {
 
 // project import `core.support.earthquake` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.earthquake.store"))
+}
+
 pub const EARTHQUAKE_SECTION: &str = "earthquake";
 
 pub const DEFAULT_MIN_SCALE: i64 = 30;
@@ -94,7 +102,6 @@ pub fn default_path() -> PathBuf {
 // UNIMPLEMENTED: class PostedEvents: field `_path` has no usable type annotation (from the __init__ parameter) (core/support/earthquake/store.py:66:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.earthquake.store");
     let mut _DEFAULT_PATH =
         crate::core::support::data_paths::data_path("earthquake_feed.json".to_string());
 }

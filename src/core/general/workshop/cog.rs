@@ -59,6 +59,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -368,6 +371,11 @@ pub use crate::core::support::messages::REFUND_FAILED_CONTACT;
 
 // project import `cogs` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.workshop")))
+}
+
 pub const WORKSHOP_COLOR: i64 = 9807270;
 
 pub const WORKSHOP_ACCENT: (i64, i64, i64) = (96, 125, 139);
@@ -463,6 +471,5 @@ pub fn craft_panel_png(cog: WorkshopCog, user_id: i64) -> Vec<u8> {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/workshop/cog.py:678:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.workshop"));
     let mut _item_name = crate::core::general::economy_helpers::item_name;
 }

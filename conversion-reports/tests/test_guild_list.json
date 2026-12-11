@@ -2,9 +2,9 @@
  "source": "tests/test_guild_list.py",
  "from": "python",
  "to": "rust",
- "total": 32,
- "full": 18,
- "partial": 7,
+ "total": 31,
+ "full": 16,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_guild_list.py:5:0",
@@ -73,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guild_list.py:9:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_guild_list.py:10:4",

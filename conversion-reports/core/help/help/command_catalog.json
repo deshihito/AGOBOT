@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 172,
- "full": 148,
- "partial": 3,
+ "full": 147,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/help/help/command_catalog.py:27:0",
@@ -139,6 +139,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/help/help/command_catalog.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `OTHER_CATEGORY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/help/help/command_catalog.py:118:4",

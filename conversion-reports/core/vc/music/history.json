@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 128,
- "full": 106,
- "partial": 11,
+ "full": 104,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/music/history.py:17:0",
@@ -117,6 +117,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/vc/music/history.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/vc/music/history.py:47:16",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -127,6 +133,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/vc/music/history.py:279:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_store_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

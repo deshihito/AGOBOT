@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/lang.py",
  "from": "python",
  "to": "rust",
- "total": 100,
- "full": 93,
- "partial": 1,
+ "total": 99,
+ "full": 92,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/vc/globalvc/lang.py:32:0",
@@ -17,18 +17,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `guild_locale` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/lang.py:45:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/globalvc/lang.py:45:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
   },
   {
    "src": "core/vc/globalvc/lang.py:51:4",
@@ -49,6 +37,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/lang.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/globalvc/lang.py:45:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

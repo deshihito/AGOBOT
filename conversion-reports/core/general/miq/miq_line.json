@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq_line.py",
  "from": "python",
  "to": "rust",
- "total": 153,
- "full": 104,
- "partial": 3,
+ "total": 114,
+ "full": 70,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/general/miq/miq_line.py:5:0",
@@ -67,64 +67,10 @@
    "reason": "function `_miq_line_avatar_image` has unannotated parameter(s): entry"
   },
   {
-   "src": "core/general/miq/miq_line.py:206:4",
-   "node": "Global",
-   "rule": "py-global",
-   "reason": "global variable has no statically known type/initial value"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:213:12",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:215:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `truetype` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:216:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:217:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:217:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:217:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:218:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getbbox` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:221:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:221:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
+   "src": "core/general/miq/miq_line.py:212:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_MIQ_UNICODE_EMOJI_SUPPORTED) escape into enclosing scope"
   },
   {
    "src": "core/general/miq/miq_line.py:225:0",
@@ -275,15 +221,33 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_miq_versus_file_for` has unannotated parameter(s): target, prefs"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:62:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_MIQ_AGO_CACHE` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/miq/miq_line.py:62:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:197:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:839:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MIQ_CUSTOM_EMOJI_TOKEN` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:839:26",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
   {
    "src": "core/general/miq/miq_line.py:54:21",
    "node": "Call",
@@ -295,12 +259,6 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:839:26",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "tests/test_sns_fxtwitter.py",
  "from": "python",
  "to": "rust",
- "total": 379,
- "full": 342,
- "partial": 22,
+ "total": 378,
+ "full": 340,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_sns_fxtwitter.py:7:0",
@@ -115,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sns_fxtwitter.py:10:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:11:4",

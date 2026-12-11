@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 159,
- "full": 141,
- "partial": 12,
+ "full": 139,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/general/workshop/workshop.py:23:0",
@@ -91,6 +91,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/workshop.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/workshop/workshop.py:202:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_DEFAULT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/workshop/workshop.py:206:16",

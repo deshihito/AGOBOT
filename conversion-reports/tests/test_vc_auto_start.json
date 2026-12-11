@@ -2,9 +2,9 @@
  "source": "tests/test_vc_auto_start.py",
  "from": "python",
  "to": "rust",
- "total": 84,
- "full": 48,
- "partial": 13,
+ "total": 83,
+ "full": 46,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_vc_auto_start.py:12:0",
@@ -187,6 +187,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_all` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:16:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_vc_auto_start.py:17:4",

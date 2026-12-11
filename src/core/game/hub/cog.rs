@@ -4,6 +4,8 @@
 //! 募集は各ゲームの cog の ``start_recruit(interaction)`` をそのまま呼ぶので、個別のコマンド
 //! （!doubt）と同じ流れになる。案内文は core/game/hub/game_guides.py。
 
+use std::collections::HashSet;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -52,6 +54,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -93,6 +98,11 @@ pub use crate::core::game::hub::game_guides::PREVIEW_NOTICE;
 
 pub use crate::core::leaderboard_image::BoardRow;
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png (core/game/hub/cog.py:33:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.hub.cog"))
+}
 
 pub const HUB_COLOR: i64 = 16777215;
 
@@ -148,6 +158,13 @@ pub const GAME_COGS: &[(&str, &str)] = &[
     ("nyokki", "Nyokki"),
     ("trpg", "TrpgCog"),
 ];
+
+pub fn __data_RANKED_GAMES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from(["ngword".to_string(), "shiritori".to_string()])
+    })
+}
 
 pub const WORDWOLF_LISTS: &[(&str, &str)] = &[
     ("standard", "標準"),
@@ -235,6 +252,11 @@ pub const JINROU_MODES: ((&str, &str), &[&str]) = (
     &["global", "グローバルモード（他サーバーと合流）"],
 );
 
+pub fn __data_ENDABLE_GAMES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::from(["jinrou".to_string(), "uno".to_string()]))
+}
+
 // UNIMPLEMENTED: class JinrouModeSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/hub/cog.py:552:0)
 
 // UNIMPLEMENTED: class ChessModeSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/hub/cog.py:565:0)
@@ -256,11 +278,6 @@ pub const JANKEN_WAGER_CHOICES: (i64, i64, i64, i64, i64) = (0, 10, 50, 100, 500
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/hub/cog.py:861:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.hub.cog");
-    let mut RANKED_GAMES =
-        std::collections::HashSet::from(["ngword".to_string(), "shiritori".to_string()]);
     let mut GAME_GENRE_BY_GAME =
         todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
-    let mut ENDABLE_GAMES =
-        std::collections::HashSet::from(["jinrou".to_string(), "uno".to_string()]);
 }

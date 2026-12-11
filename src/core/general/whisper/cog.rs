@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/whisper/cog.py:1:0)
@@ -53,6 +56,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/whisper/cog.py:2:0)
 
 // import logging (mapped)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.whisper.cog"))
+}
 
 // UNIMPLEMENTED: function whisper_panel_embed: return type annotation has no Rust equivalent in v1 (core/general/whisper/cog.py:8:0)
 
@@ -64,6 +72,4 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/whisper/cog.py:88:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.whisper.cog");
-}
+fn main() {}

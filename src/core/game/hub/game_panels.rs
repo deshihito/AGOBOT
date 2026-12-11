@@ -48,11 +48,19 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
 
 // import logging (mapped)
+
+pub fn __data_log() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.hub.game_panels"))
+}
 
 // UNIMPLEMENTED: function `_delete` has unannotated parameter(s): message (core/game/hub/game_panels.py:10:0)
 
@@ -65,6 +73,5 @@ impl __XlateLogger {
 // UNIMPLEMENTED: function `clear` has unannotated parameter(s): channel (core/game/hub/game_panels.py:56:0)
 
 pub fn main() {
-    let mut log = __XlateLogger::new("core.game.hub.game_panels");
     // UNIMPLEMENTED: annotated assignment `_active` has an unsupported type annotation (core/game/hub/game_panels.py:7:0)
 }

@@ -140,6 +140,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -605,6 +608,11 @@ pub use crate::core::game::rta::common::TAKASUMI_BOT_ID;
 
 // UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): _collect_embed_text, _collect_message_text, _event_time, _has_rich_content, _parse_dt (core/game/rta/detect.py:19:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 // UNIMPLEMENTED: function `_next_time_from_text` has unannotated parameter(s): text, event_at (core/game/rta/detect.py:27:0)
 
 // UNIMPLEMENTED: function `_sabacha_next_time` has unannotated parameter(s): embeds, event_at (core/game/rta/detect.py:59:0)
@@ -616,7 +624,6 @@ pub use crate::core::game::rta::common::TAKASUMI_BOT_ID;
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
         let mut _JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
     })) {

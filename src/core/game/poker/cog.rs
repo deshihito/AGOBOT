@@ -73,6 +73,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -111,6 +114,11 @@ pub use crate::core::game::hub::game_v2::text_panel;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView (core/game/poker/cog.py:43:0)
 
 // project import `core.game.hub` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.poker.cog"))
+}
 
 pub const COLOR: i64 = 16777215;
 
@@ -172,8 +180,32 @@ pub const _SUIT_TO_LETTER: &[(&str, &str)] = &[("♠", "S"), ("♥", "H"), ("♦
 
 // UNIMPLEMENTED: function `settle_hand` has unannotated parameter(s): stacks, contributions, folded, scores (core/game/poker/cog.py:265:0)
 
+pub fn __data__DEFAULT_CHIPS_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("data")
+            .join("poker_chips.json")
+    })
+}
+
 pub fn chips_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"POKER_CHIPS_PATH").ok() || _DEFAULT_CHIPS_PATH)
+    std::path::PathBuf::from(
+        std::env::var(&"POKER_CHIPS_PATH").ok() || __data__DEFAULT_CHIPS_PATH(),
+    )
 }
 
 // UNIMPLEMENTED: class ChipCustodyStore: field `path` has no usable type annotation (from the __init__ parameter) (core/game/poker/cog.py:286:0)
@@ -203,25 +235,8 @@ pub fn chips_path() -> PathBuf {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/poker/cog.py:890:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.poker.cog");
     let mut _SHUFFLE_RNG = random.SystemRandom();
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
-    let mut _DEFAULT_CHIPS_PATH = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .join("data")
-        .join("poker_chips.json");
     let mut BuyInView = BuyInPanel;
     let mut BettingView = BettingPanel;
     let mut DrawView = DrawPanel;

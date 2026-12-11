@@ -52,6 +52,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -78,6 +81,11 @@ pub use crate::core::game::onenight::onenight::SEER;
 pub use crate::core::game::onenight::onenight::VILLAGER;
 pub use crate::core::game::onenight::onenight::WOLF;
 // UNIMPLEMENTED: project import `core.game.onenight.onenight` has unresolved symbol(s): ROLE_INFO, OneNightSession (core/game/onenight/cog.py:17:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.onenight.cog"))
+}
 
 pub const GAME_ID: &str = "onenight";
 
@@ -110,7 +118,6 @@ pub const VOTE_SECONDS: i64 = 60;
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/onenight/cog.py:265:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.onenight.cog");
     crate::core::game::hub::party_ranking::register("onenight".to_string());
     let mut NightView = NightPanel;
     let mut SkipView = SkipPanel;

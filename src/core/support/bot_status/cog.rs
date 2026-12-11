@@ -147,6 +147,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -160,6 +163,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/bot_status/cog.py:15:0)
 
 // project import `core.support.bot_status` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.bot_status.cog"))
+}
 
 pub const INITIAL_DELAY_SECONDS: i64 = 60;
 
@@ -222,19 +230,4 @@ pub fn trim_released_heap() -> bool {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/bot_status/cog.py:81:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.bot_status.cog");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

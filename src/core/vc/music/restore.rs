@@ -140,6 +140,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/restore.py:1:0)
@@ -215,6 +218,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 pub use crate::core::vc::music::common::SNAPSHOT_INTERVAL_SECONDS;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub struct RestoreMixin {}
 impl RestoreMixin {
     pub async fn cog_load(&self) {
@@ -249,7 +257,10 @@ impl RestoreMixin {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
-                                    logger.debug("音楽スナップショットの定期保存に失敗しました");
+                                    __data_logger().debug(&format!(
+                                        "{}",
+                                        "音楽スナップショットの定期保存に失敗しました"
+                                    ));
                                     None
                                 },
                             ));
@@ -307,10 +318,10 @@ impl RestoreMixin {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
-                                    logger.debug(
-                                        "guild %s: 音楽スナップショットの保存に失敗しました",
-                                        guild_id,
-                                    );
+                                    __data_logger().debug(&format!(
+                                        "guild {}: 音楽スナップショットの保存に失敗しました",
+                                        guild_id
+                                    ));
                                     None
                                 },
                             ));
@@ -363,10 +374,10 @@ impl RestoreMixin {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_11 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    logger.debug(
-                                        "guild %s: 音楽スナップショットの削除に失敗しました",
-                                        guild_id,
-                                    );
+                                    __data_logger().debug(&format!(
+                                        "guild {}: 音楽スナップショットの削除に失敗しました",
+                                        guild_id
+                                    ));
                                     None
                                 }),
                             );
@@ -425,7 +436,8 @@ impl RestoreMixin {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_15 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    logger.debug("音楽復旧後の保存に失敗しました");
+                                    __data_logger()
+                                        .debug(&format!("{}", "音楽復旧後の保存に失敗しました"));
                                     None
                                 }),
                             );
@@ -457,19 +469,4 @@ impl RestoreMixin {
     // UNIMPLEMENTED: function `_restore_current_track` has unannotated parameter(s): state, current (core/vc/music/restore.py:262:4)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

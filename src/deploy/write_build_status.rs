@@ -688,6 +688,16 @@ impl __XlatePattern {
 
 // import datetime (mapped)
 
+pub fn __data_PR_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"#(\\d+)"))
+}
+
+pub fn __data_MERGE_SUBJECT_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^Merge pull request #\\d+ from \\S+\\s*$"))
+}
+
 pub fn _git(repo: String, args: Vec<String>) -> String {
     let mut result = subprocess.run(vec![
         "git".to_string(),
@@ -816,8 +826,6 @@ pub fn __py_main() -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut PR_RE = __XlatePattern::new(&"#(\\d+)");
-        let mut MERGE_SUBJECT_RE = __XlatePattern::new(&"^Merge pull request #\\d+ from \\S+\\s*$");
         std::process::exit(__py_main() as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

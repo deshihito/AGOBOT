@@ -61,6 +61,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -88,6 +91,11 @@ pub use crate::core::support::guild_settings::get_store;
 
 pub use crate::core::vc::voice_session::VoiceBusy;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/radio.py:28:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.vc.radio"))
+}
 
 pub const FEATURE: &str = "radio";
 
@@ -199,7 +207,6 @@ impl RadioState {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/vc/radio.py:447:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.vc.radio");
     let mut STATIONS: Vec<Station> = (
         Station::new(
             "groovesalad".to_string(),

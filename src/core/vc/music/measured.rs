@@ -163,6 +163,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -177,9 +180,39 @@ pub use crate::core::paths::shared_asset_path;
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/measured.py:16:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub const _SPEAKER_KEYS: (&str, &str, &str, &str) = ("studio", "theater", "pa", "small");
 
-// UNIMPLEMENTED: return type of `load_speakers` cannot be determined uniquely from its return statements (core/vc/music/measured.py:26:0)
+pub fn __global__speaker_cache() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn load_speakers() {
+    if __global__speaker_cache().lock().unwrap().clone().is_some() {
+        return {
+            let __v = (__global__speaker_cache().lock().unwrap().clone()).clone();
+            if __v {
+                __v
+            } else {
+                ()
+            }
+        };
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope (core/vc/music/measured.py:31:4)
+    {
+        let __v = (__global__speaker_cache().lock().unwrap().clone()).clone();
+        if __v {
+            __v
+        } else {
+            ()
+        }
+    }
+}
 
 pub fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {
     let mut T = 293.15;
@@ -234,9 +267,7 @@ pub fn air_absorption_gain(distance_m: f64, freq_hz: f64) -> f64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
         let mut _ASSETS = shared_asset_path(vec!["spatial".to_string()]);
-        let mut _speaker_cache = ();
         let mut _BAND_ALPHA = _BAND_CENTER_HZ
             .into_iter()
             .map(|f| _iso9613_alpha_db_per_m(f))

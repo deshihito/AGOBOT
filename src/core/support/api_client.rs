@@ -228,6 +228,11 @@ impl _Query {
 
 // UNIMPLEMENTED: class APIClient: field `base_url` has no usable type annotation (from the __init__ parameter) (core/support/api_client.py:157:0)
 
+pub fn __data__lock() -> &'static std::sync::Arc<__XlateLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLock::new())
+}
+
 pub fn __global__client() -> &'static std::sync::Mutex<Option<APIClient>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<APIClient>>> =
         std::sync::OnceLock::new();
@@ -255,19 +260,4 @@ pub fn _reset_for_tests() {
     // UNIMPLEMENTED: `with` context manager is unsupported (core/support/api_client.py:230:4)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _lock = __XlateLock::new();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

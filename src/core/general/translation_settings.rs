@@ -14,6 +14,13 @@ pub use crate::core::support::guild_settings::get_store as get_guild_store;
 
 pub const TRANSLATION_NAMESPACE: &str = "translation_preferences";
 
+pub fn __data_SOURCE_LOCALES() -> &'static (String) {
+    static DATA: std::sync::OnceLock<(String)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        ("auto",) + crate::core::support::localization::localization::SUPPORTED_LOCALES
+    })
+}
+
 pub async fn ensure_loaded() {
     (_store.load_all()).await;
 }
@@ -47,8 +54,6 @@ pub async fn translate_message(
 }
 
 pub fn main() {
-    let mut SOURCE_LOCALES =
-        ("auto",) + crate::core::support::localization::localization::SUPPORTED_LOCALES;
     let mut SOURCE_LOCALE_LABELS =
         todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
     let mut SOURCE_LOCALE_FLAGS =

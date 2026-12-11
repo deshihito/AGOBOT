@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/zeta/chat_ui.py:1:0)
@@ -84,6 +87,11 @@ pub use crate::core::game::zeta::common::_clip;
 
 // UNIMPLEMENTED: project import `core.game.zeta.custom_ui` has unresolved symbol(s): ZetaInfoView (core/game/zeta/chat_ui.py:18:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.zetamodoki")))
+}
+
 // UNIMPLEMENTED: class ResponseModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/zeta/chat_ui.py:23:0)
 
 // UNIMPLEMENTED: class ChatButtonView: inheritance from discord.ui.View is not supported in v1 (core/game/zeta/chat_ui.py:52:0)
@@ -98,6 +106,4 @@ pub use crate::core::game::zeta::common::_clip;
 
 // UNIMPLEMENTED: class CharacterSelectView: inheritance from discord.ui.View is not supported in v1 (core/game/zeta/chat_ui.py:359:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.zetamodoki"));
-}
+fn main() {}

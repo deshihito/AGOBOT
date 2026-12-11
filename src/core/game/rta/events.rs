@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -89,6 +92,11 @@ pub use crate::core::game::rta::common::DISOKU_BOT_ID;
 
 // UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): _has_rich_content, _parse_dt, _rank_line, _snowflake_ts (core/game/rta/events.py:21:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 pub struct EventsMixin {}
 impl EventsMixin {
     pub const _combined_write_disabled: bool = false;
@@ -102,6 +110,4 @@ impl EventsMixin {
     // UNIMPLEMENTED: function `_record_rta_event` has unannotated parameter(s): message, kind, user_id, event_at (core/game/rta/events.py:226:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-}
+fn main() {}

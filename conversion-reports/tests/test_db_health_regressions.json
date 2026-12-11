@@ -2,9 +2,9 @@
  "source": "tests/test_db_health_regressions.py",
  "from": "python",
  "to": "rust",
- "total": 43,
- "full": 19,
- "partial": 10,
+ "total": 42,
+ "full": 16,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_db_health_regressions.py:12:0",
@@ -133,6 +133,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_db_health_regressions.py:22:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_db_health_regressions.py:23:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_db_health_regressions.py:24:4",

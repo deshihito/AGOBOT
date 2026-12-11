@@ -140,6 +140,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -159,6 +162,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: import `pydantic` has no Rust mapping (core/general/judgement/cog.py:9:0)
 
 // UNIMPLEMENTED: project import `core.channel_safety` has unresolved symbol(s): is_hidden_channel (core/general/judgement/cog.py:22:0)
+
+pub fn __data_log() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.judgement.cog"))
+}
 
 pub const LEVELS: (&str, &str, &str, &str, &str) =
     ("very_low", "low", "medium", "high", "very_high");
@@ -296,7 +304,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut log = __XlateLogger::new("core.general.judgement.cog");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

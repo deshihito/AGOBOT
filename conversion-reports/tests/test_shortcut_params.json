@@ -2,9 +2,9 @@
  "source": "tests/test_shortcut_params.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 27,
- "partial": 7,
+ "total": 47,
+ "full": 25,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_shortcut_params.py:10:0",
@@ -115,6 +115,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:18:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_shortcut_params.py:19:4",

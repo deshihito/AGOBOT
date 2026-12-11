@@ -2,8 +2,6 @@
 //! Shogi Game Engine
 //! Supports basic rules including drops, promotion, nifu (two pawns), and simple check detection.
 
-use std::collections::HashMap;
-
 // import dataclasses (mapped)
 
 // typing import (List, Optional, Tuple, Dict) (erased)
@@ -15,6 +13,11 @@ use std::collections::HashMap;
 // UNIMPLEMENTED: class Color: inheritance from enum.Enum is not supported in v1 (core/game/shogi/shogi_engine.py:10:0)
 
 // UNIMPLEMENTED: class PieceType: inheritance from enum.Enum is not supported in v1 (core/game/shogi/shogi_engine.py:14:0)
+
+pub fn __data_PROMOTED() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ PieceType::PAWN: "と", PieceType::LANCE: "成香", PieceType::KNIGHT: "成桂", PieceType::SILVER: "成銀", PieceType::BISHOP: "馬", PieceType::ROOK: "龍" }))
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Piece {
@@ -144,13 +147,4 @@ impl ShogiGame {
     // UNIMPLEMENTED: function get_hand_pieces: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:379:4)
 }
 
-pub fn main() {
-    let mut PROMOTED = HashMap::from([
-        (PieceType::PAWN, "と"),
-        (PieceType::LANCE, "成香"),
-        (PieceType::KNIGHT, "成桂"),
-        (PieceType::SILVER, "成銀"),
-        (PieceType::BISHOP, "馬"),
-        (PieceType::ROOK, "龍"),
-    ]);
-}
+fn main() {}

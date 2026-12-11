@@ -606,6 +606,21 @@ fn __xlate_uuid4() -> String {
 
 // project import `core.general.ai` resolved via crate::
 
+pub fn __data_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        )
+    })
+}
+
 pub const RAW_MACHINE_ID: &str = "ABCD-1234 Machine";
 
 pub const MODELS_PAYLOAD: &[(&str, &[&[(&str, &str)]])] = &[(
@@ -663,15 +678,6 @@ impl Typing {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            1 as i64,
-        );
         let mut EXPECTED_FINGERPRINT = __XlateHash::new(
             "sha256",
             &vec![

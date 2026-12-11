@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 157,
- "full": 116,
- "partial": 9,
+ "full": 115,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/vc/rec/deliver.py:9:0",
@@ -163,12 +163,6 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/vc/rec/deliver.py:170:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
-  },
-  {
    "src": "core/vc/rec/deliver.py:185:15",
    "node": "JoinedStr",
    "rule": "py-fstring",
@@ -253,6 +247,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:31:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:170:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

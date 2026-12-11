@@ -58,6 +58,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -73,6 +76,11 @@ impl __XlateLogger {
 pub use crate::core::support::guild_settings::get_store;
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, wrap_panel_view (core/support/localization/cog.py:8:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.localization.cog"))
+}
 
 // UNIMPLEMENTED: return type of `_get_store` cannot be determined uniquely from its return statements (core/support/localization/cog.py:13:0)
 
@@ -124,6 +132,4 @@ pub fn install_discord_localization() {
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/localization/cog.py:153:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.localization.cog");
-}
+fn main() {}

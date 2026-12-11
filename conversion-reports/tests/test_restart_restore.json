@@ -2,9 +2,9 @@
  "source": "tests/test_restart_restore.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 33,
- "partial": 15,
+ "total": 66,
+ "full": 31,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_restart_restore.py:17:0",
@@ -175,6 +175,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_connected` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_restart_restore.py:22:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_restart_restore.py:23:4",

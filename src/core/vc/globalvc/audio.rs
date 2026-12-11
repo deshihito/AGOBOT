@@ -240,6 +240,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -299,11 +302,21 @@ pub use crate::core::vc::globalvc::common::TRACK_IDLE_SECONDS;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): GLOBAL_MUSIC_SOURCE_NAMES (core/vc/globalvc/audio.py:31:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
+}
+
 // UNIMPLEMENTED: class GlobalAudioSink: inheritance from voice_recv.AudioSink is not supported in v1 (core/vc/globalvc/audio.py:39:0)
+
+pub fn __data__SILENCE() -> &'static Vec<u8> {
+    static DATA: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| vec![0u8] * FRAME_BYTE_SIZE)
+}
 
 pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
     if !(!(frames).is_empty()) {
-        return _SILENCE;
+        return __data__SILENCE();
     }
     if ((frames).len() as i64) == 1 {
         return __xlate_index(&frames, 0 as i64);
@@ -322,7 +335,15 @@ pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
     for frame in frames {
         let mut samples = array.array("h");
         samples.frombytes(frame);
-        if sys.byteorder == "big" {
+        if (if cfg!(target_endian = "big") {
+            "big"
+        } else {
+            "little"
+        })
+        .to_string()
+        .as_str()
+            == "big"
+        {
             samples.byteswap();
         }
         arrays.push(samples);
@@ -335,7 +356,15 @@ pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
         .into_iter()
         .map(|group| std::cmp::max(-32768, std::cmp::min(32767, group.into_iter().sum::<i64>()))),
     );
-    if sys.byteorder == "big" {
+    if (if cfg!(target_endian = "big") {
+        "big"
+    } else {
+        "little"
+    })
+    .to_string()
+    .as_str()
+        == "big"
+    {
         mixed.byteswap();
     }
     mixed.tobytes()
@@ -434,9 +463,7 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
         patch_voice_recv_client();
-        let mut _SILENCE = vec![0u8] * FRAME_BYTE_SIZE;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

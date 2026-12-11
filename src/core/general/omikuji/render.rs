@@ -291,6 +291,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug, Default)]
 struct __XlateStringIO {
@@ -518,6 +521,11 @@ fn __xlate_chr(__n: i64) -> String {
 
 pub use crate::core::general::omikuji::fortunes::Fortune;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.omikuji.render"))
+}
+
 pub const CANVAS_W: i64 = 920;
 
 pub const CANVAS_H: i64 = 1980;
@@ -701,7 +709,6 @@ pub fn render_omikuji_image(fortune: Fortune) -> (Vec<u8>, String) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.omikuji.render");
         // UNIMPLEMENTED: annotated assignment `_THEMES` has an unsupported type annotation (core/general/omikuji/render.py:62:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

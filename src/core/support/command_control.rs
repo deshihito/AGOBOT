@@ -175,6 +175,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -190,6 +193,11 @@ impl __XlateLogger {
 // import dataclasses (mapped)
 
 // typing import (Any, Optional) (erased)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.command_control"))
+}
 
 pub const COMMAND_CONTROL_SECTION: &str = "command_control";
 
@@ -210,6 +218,11 @@ pub const MODE_ALLOW: &str = "allow";
 pub const RESTRICTED_MESSAGE: &str = "このサーバーでは管理者がこの機能の利用を制限しています。";
 
 pub const RATE_MAX_COUNT: i64 = 1000;
+
+pub fn __data_RATE_MAX_WINDOW_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 7 * 24 * 60 * 60)
+}
 
 // UNIMPLEMENTED: function `normalize_settings` has unannotated parameter(s): raw (core/support/command_control.py:73:0)
 
@@ -272,7 +285,6 @@ pub fn format_retry_after(seconds: f64) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.command_control");
         let mut SELF_ACTION_IDS = std::collections::HashSet::from([
             SELF_ACTION_ID.to_string(),
             "support:bot_fixer_bots".to_string(),
@@ -291,7 +303,6 @@ pub fn main() {
             (MODE_DENY.to_string(), "禁止リスト"),
             (MODE_ALLOW.to_string(), "許可リストのみ"),
         ]);
-        let mut RATE_MAX_WINDOW_SECONDS = 7 * 24 * 60 * 60;
         let mut _DEFAULT_COUNTER = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

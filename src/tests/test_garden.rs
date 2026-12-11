@@ -129,6 +129,11 @@ pub const T0: i64 = 1700000000;
 
 pub const HOUR: i64 = 3600;
 
+pub fn __data_DAY() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 24 * HOUR)
+}
+
 // UNIMPLEMENTED: class GrowthStageTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_garden.py:28:0)
 
 // UNIMPLEMENTED: class WaterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_garden.py:48:0)
@@ -167,13 +172,12 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        let mut DAY = 24 * HOUR;
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

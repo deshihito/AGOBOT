@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -74,10 +77,13 @@ pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 pub use crate::core::support::server_assist::discover_features;
 // UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): has_manage_permission (core/support/server_assist/cog.py:15:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.cog"))
+}
+
 // UNIMPLEMENTED: class ServerAssistCog: inheritance from commands.Cog is not supported in v1 (core/support/server_assist/cog.py:20:0)
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/server_assist/cog.py:280:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.cog");
-}
+fn main() {}

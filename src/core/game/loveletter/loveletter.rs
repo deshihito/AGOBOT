@@ -16,6 +16,8 @@
 //! 規定数は人数で変わる（2人: 3、3人: 2、4人: 2）。最大6ラウンドで打ち切り、
 //! その場合はトークン数→最終ラウンド勝者の順で決める。
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -142,6 +144,16 @@ pub const TARGET_TOKENS: &[(i64, i64)] = &[(2, 3), (3, 2), (4, 2)];
 
 pub const MAX_ROUNDS: i64 = 6;
 
+pub fn __data_NEEDS_TARGET() -> &'static HashSet<i64> {
+    static DATA: std::sync::OnceLock<HashSet<i64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::from([1, 2, 3, 5, 6]))
+}
+
+pub fn __data_SELF_TARGET_OK() -> &'static HashSet<i64> {
+    static DATA: std::sync::OnceLock<HashSet<i64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::from([5]))
+}
+
 pub fn card_name(rank: i64) -> String {
     __xlate_str_index(
         &CARD_INFO
@@ -157,20 +169,4 @@ pub fn card_name(rank: i64) -> String {
 
 // UNIMPLEMENTED: class LoveLetterGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/loveletter/loveletter.py:50:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut NEEDS_TARGET = std::collections::HashSet::from([1, 2, 3, 5, 6]);
-        let mut SELF_TARGET_OK = std::collections::HashSet::from([5]);
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

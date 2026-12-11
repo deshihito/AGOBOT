@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 42,
- "full": 12,
- "partial": 8,
+ "full": 11,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/globalvc/entry.py:2:0",
@@ -187,6 +187,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/entry.py:39:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

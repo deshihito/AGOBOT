@@ -2,9 +2,9 @@
  "source": "tests/test_errorhandler.py",
  "from": "python",
  "to": "rust",
- "total": 40,
- "full": 19,
- "partial": 8,
+ "total": 39,
+ "full": 16,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_errorhandler.py:7:0",
@@ -115,6 +115,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_errorhandler.py:11:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_errorhandler.py:12:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_errorhandler.py:13:4",

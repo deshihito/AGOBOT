@@ -270,6 +270,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_bytes_hex(__b: &[u8]) -> String {
     __b.iter().map(|__c| format!("{:02x}", __c)).collect()
@@ -332,6 +335,11 @@ fn __xlate_bytes_pad(__b: &[u8], __width: i64, __fill: &[u8], __mode: &str) -> V
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/voice_media.py:13:0)
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/voice_media.py:14:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.vc.voice_media"))
+}
 
 pub const FRAME_BYTES: i64 = 3840;
 
@@ -396,19 +404,4 @@ pub fn _mix_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
 
 // UNIMPLEMENTED: function `remove_receive_sink` has unannotated parameter(s): vc (core/vc/voice_media.py:242:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.vc.voice_media");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

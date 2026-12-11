@@ -1,7 +1,5 @@
 //! /support から利用するチケットパネルとチケットルーム管理。
 
-use std::collections::HashMap;
-
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -50,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -80,11 +81,26 @@ pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/ticket/cog.py:18:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.ticket.cog"))
+}
+
 pub const TICKET_SECTION: &str = "ticket";
 
 pub const TICKET_MODE_THREAD: &str = "thread";
 
 pub const TICKET_MODE_CHANNEL: &str = "channel";
+
+pub fn __data_TICKET_DELETE_OPTIONS() -> &'static (i64, i64, i64, i64, i64) {
+    static DATA: std::sync::OnceLock<(i64, i64, i64, i64, i64)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| (0, 3600, 86400, 3 * 86400, 7 * 86400))
+}
+
+pub fn __data_TICKET_DELETE_LABELS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ 0: "無効", 3600: "1時間", 86400: "1日", 3 * 86400: "3日", 7 * 86400: "7日" }))
+}
 
 pub const MAX_TICKET_TYPES: i64 = 5;
 
@@ -138,14 +154,4 @@ pub const TRANSCRIPT_LIMIT: i64 = 200;
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/ticket/cog.py:906:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.ticket.cog");
-    let mut TICKET_DELETE_OPTIONS = (0, 3600, 86400, 3 * 86400, 7 * 86400);
-    let mut TICKET_DELETE_LABELS = HashMap::from([
-        (0, "無効"),
-        (3600, "1時間"),
-        (86400, "1日"),
-        (3 * 86400, "3日"),
-        (7 * 86400, "7日"),
-    ]);
-}
+fn main() {}

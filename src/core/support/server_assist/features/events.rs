@@ -144,6 +144,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -741,6 +744,11 @@ pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/events.py:18:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.events"))
+}
+
 pub const KEY: &str = "events";
 
 pub const CREATE_COOLDOWN: f64 = 60.0;
@@ -754,6 +762,11 @@ pub const CHOICES: (&str, &str, &str) = ("yes", "no", "maybe");
 pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
         std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__cache() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -774,7 +787,7 @@ pub fn __data__last_refresh() -> &'static HashMap<i64, f64> {
 
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
-    let mut _cache = ();
+    *__global__cache().lock().unwrap() = None;
     _locks.clear();
     __data__last_create().clear();
     __data__last_rsvp().clear();
@@ -795,6 +808,23 @@ pub fn _store() -> KVStore {
 // UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:74:0)
 
 // UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:78:0)
+
+pub fn __data__FULL_DATE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlatePattern::new(&"(\\d{4})[/-](\\d{1,2})[/-](\\d{1,2})[ T](\\d{1,2}):(\\d{2})")
+    })
+}
+
+pub fn __data__SHORT_DATE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"(\\d{1,2})/(\\d{1,2})[ T](\\d{1,2}):(\\d{2})"))
+}
+
+pub fn __data__JP_DATE_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"(\\d{1,2})月(\\d{1,2})日\\s*(\\d{1,2}):(\\d{2})"))
+}
 
 // UNIMPLEMENTED: function `parse_start_time` has unannotated parameter(s): when_text (core/support/server_assist/features/events.py:94:0)
 
@@ -839,25 +869,17 @@ pub fn _store() -> KVStore {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.server_assist.features.events");
         let mut FEATURE = Feature::new(
             KEY,
             "イベント",
             "日時と場所を添えて、参加・不参加・未定を受け付けます。",
             120,
-            __name__,
+            "core.support.server_assist.features.events".to_string(),
         );
-        // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/events.py:37:0)
         // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/events.py:38:0)
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut SCHEDULED_DEFAULT_DURATION = __XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0);
-        let mut _FULL_DATE_RE =
-            __XlatePattern::new(&"(\\d{4})[/-](\\d{1,2})[/-](\\d{1,2})[ T](\\d{1,2}):(\\d{2})");
-        let mut _SHORT_DATE_RE =
-            __XlatePattern::new(&"(\\d{1,2})/(\\d{1,2})[ T](\\d{1,2}):(\\d{2})");
-        let mut _JP_DATE_RE =
-            __XlatePattern::new(&"(\\d{1,2})月(\\d{1,2})日\\s*(\\d{1,2}):(\\d{2})");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1107,
- "full": 981,
- "partial": 31,
+ "total": 1127,
+ "full": 994,
+ "partial": 43,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:8:0",
@@ -131,12 +131,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `_miq_load_font` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/general/miq/miq.py:296:4",
-   "node": "Global",
-   "rule": "py-global",
-   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/general/miq/miq.py:302:36",
@@ -299,12 +293,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_miq_draw_name_units` has unannotated parameter(s): layer, draw, primary_path, fill, anchor, stroke_width"
-  },
-  {
-   "src": "core/general/miq/miq.py:708:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sub` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:710:15",
@@ -557,27 +545,21 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `_MIQ_FONT_OBJ_CACHE` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/miq/miq.py:977:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `MIQ_DEFAULT_PREFS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/miq/miq.py:990:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_MIQ_DATA` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/miq/miq.py:991:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_MIQ_LOCK` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/miq/miq.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MIQ_FORMATS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/miq/miq.py:94:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MIQ_REPO_FONT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
   {
    "src": "core/general/miq/miq.py:150:0",
    "node": "AnnAssign",
@@ -621,6 +603,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/miq/miq.py:292:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
    "src": "core/general/miq/miq.py:301:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -633,16 +621,10 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "core/general/miq/miq.py:714:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/miq/miq.py:1140:29",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "src": "core/general/miq/miq.py:696:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MIQ_CUSTOM_EMOJI` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/miq/miq.py:696:20",
@@ -651,16 +633,58 @@
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
-   "src": "core/general/miq/miq.py:730:21",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
+   "src": "core/general/miq/miq.py:714:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:937:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MIQ_CUSTOM_EMOJI_TOKEN` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/miq/miq.py:937:26",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/miq/miq.py:974:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MIQ_STRAY_FILE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/miq/miq.py:977:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MIQ_DEFAULT_PREFS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/miq/miq.py:990:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/miq/miq.py:991:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/miq/miq.py:1140:29",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/miq/miq.py:730:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

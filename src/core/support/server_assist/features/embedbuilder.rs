@@ -50,6 +50,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -221,7 +224,17 @@ pub use crate::core::support::server_assist::ui::notice_line;
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.embedbuilder"))
+}
+
 pub const KEY: &str = "embed";
+
+pub fn __data_COLOR_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^#?([0-9a-fA-F]{6})$"))
+}
 
 pub const CREATE_COOLDOWN: f64 = 3.0;
 
@@ -275,14 +288,12 @@ pub fn _is_http_url(value: String) -> bool {
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/embedbuilder.py:423:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.features.embedbuilder");
-    let mut COLOR_RE = __XlatePattern::new(&"^#?([0-9a-fA-F]{6})$");
     let mut FEATURE = Feature::new(
         KEY,
         "埋め込みビルダー",
         "タイトル・本文・色・フッター・画像・フィールドを指定してEmbedを投稿します。",
         90,
-        __name__,
+        "core.support.server_assist.features.embedbuilder".to_string(),
     );
     // UNIMPLEMENTED: annotated assignment `_last_spec` has an unsupported type annotation (core/support/server_assist/features/embedbuilder.py:38:0)
 }

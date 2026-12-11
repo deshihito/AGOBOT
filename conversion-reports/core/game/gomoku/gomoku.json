@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 42,
- "full": 32,
- "partial": 0,
+ "full": 31,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/game/gomoku/gomoku.py:15:0",
@@ -67,7 +67,14 @@
    "reason": "function `choose_ai_move` has unannotated parameter(s): board"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/gomoku/gomoku.py:12:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `DIRECTIONS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -167,6 +167,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -197,6 +200,11 @@ pub use crate::core::general::items::items::ItemError;
 // UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, JST, ItemStore (core/general/workshop/workshop.py:35:0)
 
 pub use crate::core::store_flush::DirtyFlushMixin;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.workshop.workshop"))
+}
 
 pub const COMMISSION_HOURS: f64 = 2.0;
 
@@ -260,18 +268,10 @@ pub fn streak_bonus_rate(streak_days: i64) -> f64 {
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/workshop/workshop.py:148:0)
 
-pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"WORKSHOP_DATA_PATH").ok() || _DEFAULT_PATH)
-}
-
-// UNIMPLEMENTED: class WorkshopStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/workshop/workshop.py:209:0)
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.workshop.workshop");
-        // UNIMPLEMENTED: annotated assignment `MACHINE_TIERS` has an unsupported type annotation (core/general/workshop/workshop.py:52:0)
-        let mut _DEFAULT_PATH = std::env::current_exe()
+pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
             .unwrap()
             .parent()
             .unwrap_or(std::path::Path::new(""))
@@ -283,7 +283,20 @@ pub fn main() {
             .unwrap_or(std::path::Path::new(""))
             .to_path_buf()
             .join("data")
-            .join("workshop.json");
+            .join("workshop.json")
+    })
+}
+
+pub fn default_path() -> PathBuf {
+    std::path::PathBuf::from(std::env::var(&"WORKSHOP_DATA_PATH").ok() || __data__DEFAULT_PATH())
+}
+
+// UNIMPLEMENTED: class WorkshopStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/workshop/workshop.py:209:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        // UNIMPLEMENTED: annotated assignment `MACHINE_TIERS` has an unsupported type annotation (core/general/workshop/workshop.py:52:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

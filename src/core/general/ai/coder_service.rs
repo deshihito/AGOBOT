@@ -258,6 +258,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __out: Vec<String> = Vec::new();
@@ -546,6 +549,35 @@ impl __XlatePattern {
 
 // import pathlib (mapped)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.ai.coder_service"))
+}
+
+pub fn __data_REPO_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            3 as i64,
+        )
+    })
+}
+
+pub fn __data_HARNESS_ENTRY() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __data_REPO_ROOT()
+            .join("code-harness")
+            .join("ago_harness.py")
+    })
+}
+
 pub const TASK_PREAMBLE: &str = "あなたはAGO Coderです。次の質問に、日本語で簡潔に回答してください。このリポジトリを実際に読み取り調査した内容に基づいて答えてください。plan モードのため、ファイルの編集は行わず、調査結果と回答だけを最終テキストとして出力してください。\n\n質問: ";
 
 #[derive(Clone, Debug, PartialEq)]
@@ -755,12 +787,14 @@ pub fn _extract_result(stdout: String) -> (String, String) {
 
 pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String {
     let mut command = vec![
-        sys.executable,
-        format!("{}", HARNESS_ENTRY),
+        std::env::current_exe()
+            .map(|__p| __p.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+        __data_HARNESS_ENTRY().to_string_lossy().into_owned(),
         "run".to_string(),
         task,
         "--dir".to_string(),
-        format!("{}", REPO_ROOT),
+        __data_REPO_ROOT().to_string_lossy().into_owned(),
         "--mode".to_string(),
         "plan".to_string(),
         "--profile".to_string(),
@@ -775,7 +809,7 @@ pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String
         let mut detail = stderr_bytes.decode("utf-8").strip()
             || final_text
             || !(format!("exit code {}", process.returncode)).is_empty();
-        logger.warning("AGO Coder harness failed: status=%s returncode=%s detail=%s", status || !("-").is_empty(), process.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+        __data_logger().warning(&format!("AGO Coder harness failed: status={} returncode={} detail={}", status || !("-").is_empty(), process.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
         __xlate_raise(
             "RuntimeError",
             format!("{}", "AGO CODE harness did not complete"),
@@ -804,17 +838,6 @@ pub async fn reply(prompt: String, user_id: i64) -> CoderReply {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.ai.coder_service");
-        let mut REPO_ROOT = __xlate_index(
-            &std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
-            3 as i64,
-        );
-        let mut HARNESS_ENTRY = REPO_ROOT.join("code-harness").join("ago_harness.py");
         let mut _run_semaphore = todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/connection.py:1:0)
@@ -124,6 +127,11 @@ pub use crate::core::support::emojis::VOL;
 
 // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/connection.py:36:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub struct ConnectionMixin {}
 impl ConnectionMixin {
     // UNIMPLEMENTED: return type of `_join_impl` cannot be determined uniquely from its return statements (core/vc/music/connection.py:42:4)
@@ -166,6 +174,4 @@ impl ConnectionMixin {
     }
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-}
+fn main() {}

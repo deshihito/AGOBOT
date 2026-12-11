@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 96,
- "full": 77,
- "partial": 4,
+ "full": 76,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/vc/radio.py:21:0",
@@ -115,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/radio.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/radio.py:66:36",

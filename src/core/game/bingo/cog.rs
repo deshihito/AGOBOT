@@ -59,6 +59,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -83,6 +86,11 @@ pub use crate::core::game::bingo::bingo::format_card;
 pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::text_panel;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete, board_image_panel (core/game/bingo/cog.py:26:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.bingo.cog"))
+}
 
 pub const GAME_ID: &str = "bingo";
 
@@ -121,7 +129,6 @@ pub fn board_png(session: BingoSession) -> Vec<u8> {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/bingo/cog.py:198:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.bingo.cog");
     crate::core::game::hub::party_ranking::register("bingo".to_string());
     let mut CardCheckView = CardCheckPanel;
 }

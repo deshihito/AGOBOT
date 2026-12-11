@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 242,
- "full": 220,
- "partial": 6,
+ "full": 219,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/shiritori/cog.py:22:0",
@@ -121,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:33:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/shiritori/cog.py:77:4",

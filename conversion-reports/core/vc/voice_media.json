@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 100,
- "full": 76,
- "partial": 5,
+ "full": 75,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/vc/voice_media.py:9:0",
@@ -133,6 +133,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/voice_media.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/voice_media.py:21:13",

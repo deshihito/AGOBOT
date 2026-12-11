@@ -144,6 +144,11 @@ pub const REVIEW_PROTOCOL: &str = "Structured review protocol:\n- The harness al
 pub const _OLD_REVIEWER_EXTRA: &str =
     "Review only. Do not edit files. Point out defects with file and line references.";
 
+pub fn __data_REVIEWER_EXTRA() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| format!("{}{}", "Review only. Do not edit files.\n", REVIEW_PROTOCOL))
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct AgentProfile {
     pub name: String,
@@ -326,7 +331,7 @@ impl HarnessConfig {
                     "search_code".to_string(),
                     "run_command".to_string(),
                 ],
-                REVIEWER_EXTRA,
+                __data_REVIEWER_EXTRA(),
             ),
         ];
         cfg
@@ -371,20 +376,4 @@ pub fn save_config(cfg: HarnessConfig, explicit: Option<String>) -> PathBuf {
     path
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut REVIEWER_EXTRA =
-            format!("{}{}", "Review only. Do not edit files.\n", REVIEW_PROTOCOL);
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_timed_reminders.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 24,
- "partial": 9,
+ "total": 40,
+ "full": 22,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_server_assist_timed_reminders.py:8:0",
@@ -85,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_timed_reminders.py:13:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_server_assist_timed_reminders.py:14:4",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 37,
- "full": 20,
- "partial": 6,
+ "full": 18,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_emoji_component_guard.py:15:0",
@@ -91,6 +91,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_emoji_component_guard.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `REPO_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_emoji_component_guard.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_SINGLE_BRACE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_emoji_component_guard.py:30:16",

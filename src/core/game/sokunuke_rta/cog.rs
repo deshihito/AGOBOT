@@ -168,6 +168,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -625,6 +628,11 @@ pub const SOKUNUKE_BOARD_FILENAME: &str = "sokunuke_leaderboard.png";
 
 pub const SOKUNUKE_ACCENT: (i64, i64, i64) = (234, 88, 12);
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.sokunuke_rta.cog"))
+}
+
 pub const SECTION: &str = "sokunuke_rta";
 
 // UNIMPLEMENTED: function `_settings` has unannotated parameter(s): store (core/game/sokunuke_rta/cog.py:32:0)
@@ -668,7 +676,6 @@ pub fn _duration(seconds: f64) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.sokunuke_rta.cog");
         let mut LIMIT = __XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

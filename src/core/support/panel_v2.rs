@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -61,6 +64,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: import `traceback` has no Rust mapping (core/support/panel_v2.py:7:0)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/panel_v2.py:9:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.panel_v2"))
+}
 
 pub const __all__: &[&str] = &[
     "embed_text",
@@ -114,6 +122,4 @@ impl _Completed {
 
 // UNIMPLEMENTED: function `edit_panel_with_files` has unannotated parameter(s): interaction, view, button (core/support/panel_v2.py:423:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.panel_v2");
-}
+fn main() {}

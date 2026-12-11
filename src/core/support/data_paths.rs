@@ -174,6 +174,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -187,6 +190,11 @@ impl __XlateLogger {
 // typing import (Any) (erased)
 
 pub use crate::core::paths::repo_root as _shared_repo_root;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.data_paths"))
+}
 
 pub fn repo_root() -> PathBuf {
     _shared_repo_root()
@@ -211,7 +219,7 @@ pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
         return;
     }
     _warned_strays.add(key);
-    logger.warning("data_paths: 旧保存先 %s にデータが残っていますが、正規保存先 %s が存在するため無視します (stray は正規ファイルが無い場合の初回移行にだけ使います)。旧ファイルは退避・削除できます", stray, canonical);
+    __data_logger().warning(&format!("data_paths: 旧保存先 {} にデータが残っていますが、正規保存先 {} が存在するため無視します (stray は正規ファイルが無い場合の初回移行にだけ使います)。旧ファイルは退避・削除できます", stray, canonical));
 }
 
 // UNIMPLEMENTED: function `fill_merge` has unannotated parameter(s): canonical, stray (core/support/data_paths.py:91:0)
@@ -221,7 +229,6 @@ pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.data_paths");
         let mut _REPO_ROOT = repo_root();
         let mut _warned_strays: HashSet<String> = std::collections::HashSet::new();
     })) {

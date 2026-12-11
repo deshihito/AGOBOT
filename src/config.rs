@@ -523,6 +523,13 @@ pub const PREFIX: &str = "!";
 
 // UNIMPLEMENTED: function _parse_bot_admin_ids: return type annotation has no Rust equivalent in v1 (config.py:27:0)
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
+
 // UNIMPLEMENTED: return type of `get_now` cannot be determined uniquely from its return statements (config.py:47:0)
 
 pub fn main() {
@@ -558,8 +565,6 @@ pub fn main() {
         };
         let mut LIBRETRANSLATE_API_KEY =
             std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string());
-        let mut JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

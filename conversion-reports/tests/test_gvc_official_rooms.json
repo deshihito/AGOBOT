@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_official_rooms.py",
  "from": "python",
  "to": "rust",
- "total": 42,
- "full": 29,
- "partial": 10,
+ "total": 41,
+ "full": 27,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_gvc_official_rooms.py:13:0",
@@ -49,6 +49,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_official_rooms.py:17:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_gvc_official_rooms.py:18:4",

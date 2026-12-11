@@ -48,6 +48,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -72,6 +75,11 @@ pub use crate::core::support::server_assist::ui::notice_line;
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.features.autothread"))
+}
+
 pub const KEY: &str = "autothread";
 
 pub const ARCHIVE_CHOICES: &[(i64, &str)] = &[
@@ -87,21 +95,26 @@ pub const SEEN_LIMIT: i64 = 1000;
 
 pub const MAX_PENDING_TASKS: i64 = 100;
 
+pub fn __data__seen() -> &'static OrderedDict {
+    static DATA: std::sync::OnceLock<OrderedDict> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| Vec::new())
+}
+
 // UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/autothread.py:42:0)
 
 // UNIMPLEMENTED: function `_thread_name` has unannotated parameter(s): message (core/support/server_assist/features/autothread.py:57:0)
 
 pub fn reset_state() {
-    _seen.clear();
+    __data__seen().clear();
 }
 
 pub fn _remember(message_id: i64) -> bool {
-    if _seen.contains(&message_id) {
+    if __data__seen().contains(&message_id) {
         return false;
     }
     // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/autothread.py:70:4)
-    while ((_seen).len() as i64) > SEEN_LIMIT {
-        _seen.popitem();
+    while ((__data__seen()).len() as i64) > SEEN_LIMIT {
+        __data__seen().popitem();
     }
     true
 }
@@ -125,14 +138,12 @@ pub async fn drain() {
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/autothread.py:201:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.server_assist.features.autothread");
-    // UNIMPLEMENTED: annotated assignment `_seen` has an unsupported type annotation (core/support/server_assist/features/autothread.py:30:0)
     // UNIMPLEMENTED: annotated assignment `_tasks` has an unsupported type annotation (core/support/server_assist/features/autothread.py:31:0)
     let mut FEATURE = Feature::new(
         KEY,
         "自動スレッド",
         "指定したチャンネルの各メッセージにスレッドを作ります。",
         80,
-        __name__,
+        "core.support.server_assist.features.autothread".to_string(),
     );
 }

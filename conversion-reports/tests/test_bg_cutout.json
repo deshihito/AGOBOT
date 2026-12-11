@@ -2,9 +2,9 @@
  "source": "tests/test_bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 50,
- "full": 23,
- "partial": 10,
+ "total": 49,
+ "full": 21,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_bg_cutout.py:17:0",
@@ -151,6 +151,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bg_cutout.py:22:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_bg_cutout.py:23:4",

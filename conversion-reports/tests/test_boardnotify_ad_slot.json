@@ -2,9 +2,9 @@
  "source": "tests/test_boardnotify_ad_slot.py",
  "from": "python",
  "to": "rust",
- "total": 68,
- "full": 41,
- "partial": 11,
+ "total": 67,
+ "full": 39,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_boardnotify_ad_slot.py:12:0",
@@ -133,6 +133,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:22:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:23:4",

@@ -78,6 +78,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -91,6 +94,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: import `discord.ui.modal` has no Rust mapping (core/support/auto_defer.py:40:0)
 
 // UNIMPLEMENTED: import `discord.ui.view` has no Rust mapping (core/support/auto_defer.py:41:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.auto_defer"))
+}
 
 pub const __all__: &[&str] = &[
     "AUTO_DEFER_DELAY_SECONDS",
@@ -125,7 +133,7 @@ pub fn install_auto_defer() -> bool {
     BaseView._scheduled_task = _scheduled_task_with_auto_defer;
     Modal._scheduled_task = _modal_scheduled_task_with_auto_defer;
     let mut _installed = true;
-    logger.info(
+    __data_logger().info(
         "auto_defer: ウォッチドッグを有効化しました (delay=%.2fs)",
         AUTO_DEFER_DELAY_SECONDS,
     );
@@ -133,7 +141,6 @@ pub fn install_auto_defer() -> bool {
 }
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.auto_defer");
     let mut _original_scheduled_task = BaseView._scheduled_task;
     let mut _original_modal_scheduled_task = Modal._scheduled_task;
 }

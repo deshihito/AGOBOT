@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/saito.py:5:0)
@@ -64,6 +67,11 @@ impl __XlateLogger {
 
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::LOUPE;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_saito")))
+}
 
 // UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/saito.py:18:0)
 
@@ -95,6 +103,4 @@ pub const MEMBERS_BOARD_MAX: i64 = 60;
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/vc/saito.py:424:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_saito"));
-}
+fn main() {}

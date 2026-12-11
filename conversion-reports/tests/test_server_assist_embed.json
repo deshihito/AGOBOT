@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_embed.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 17,
- "partial": 8,
+ "total": 35,
+ "full": 15,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_server_assist_embed.py:8:0",
@@ -97,6 +97,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_embed.py:12:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_server_assist_embed.py:13:4",

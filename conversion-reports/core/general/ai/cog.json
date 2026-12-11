@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 136,
- "full": 106,
- "partial": 11,
+ "full": 101,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/general/ai/cog.py:12:0",
@@ -53,36 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/cog.py:149:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
-  },
-  {
-   "src": "core/general/ai/cog.py:150:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
-  },
-  {
-   "src": "core/general/ai/cog.py:151:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/general/ai/cog.py:152:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
-  },
-  {
-   "src": "core/general/ai/cog.py:154:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
   },
   {
    "src": "core/general/ai/cog.py:159:4",
@@ -159,10 +129,28 @@
    "reason": "Python `re` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/ai/cog.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/cog.py:60:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_HISTORY_TRUE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/ai/cog.py:60:19",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/cog.py:61:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_HISTORY_COUNT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/ai/cog.py:61:20",
@@ -171,16 +159,34 @@
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "core/general/ai/cog.py:69:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_HISTORY_HINT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/ai/cog.py:69:19",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "core/general/ai/cog.py:74:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_JUDGE_NEGATIVE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/ai/cog.py:74:21",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/cog.py:75:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_JUDGE_POSITIVE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/ai/cog.py:75:21",

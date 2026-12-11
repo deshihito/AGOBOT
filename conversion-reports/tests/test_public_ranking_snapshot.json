@@ -2,9 +2,9 @@
  "source": "tests/test_public_ranking_snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 42,
- "full": 24,
- "partial": 8,
+ "total": 41,
+ "full": 21,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_public_ranking_snapshot.py:11:0",
@@ -91,6 +91,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:19:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `NOW` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:14:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_public_ranking_snapshot.py:15:4",

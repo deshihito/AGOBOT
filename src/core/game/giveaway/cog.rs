@@ -55,6 +55,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -82,6 +85,11 @@ pub use crate::core::support::emojis::TICKET;
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT, coin_embed (core/game/giveaway/cog.py:24:0)
 
+pub fn __data_log() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.giveaway.cog"))
+}
+
 pub const NAMESPACE: &str = "giveaway";
 
 pub const JOIN_PREFIX: &str = "giveaway:join:";
@@ -91,6 +99,11 @@ pub const MANAGE_PREFIX: &str = "giveaway:manage:";
 pub const MAX_WINNERS: i64 = 20;
 
 pub const MAX_COST: i64 = 100000;
+
+pub fn __data_KEEP_FINISHED_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 7 * 24 * 3600)
+}
 
 // UNIMPLEMENTED: function `draw` has unannotated parameter(s): rng (core/game/giveaway/cog.py:39:0)
 
@@ -105,8 +118,6 @@ pub const MAX_COST: i64 = 100000;
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/giveaway/cog.py:423:0)
 
 pub fn main() {
-    let mut log = __XlateLogger::new("core.game.giveaway.cog");
     let mut MAX_MINUTES = 60 * 24 * 14;
-    let mut KEEP_FINISHED_SECONDS = 7 * 24 * 3600;
     let (mut RUNNING, mut ENDED, mut CANCELLED) = ("running", "ended", "cancelled");
 }

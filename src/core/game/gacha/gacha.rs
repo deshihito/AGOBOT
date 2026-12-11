@@ -70,6 +70,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -95,6 +98,11 @@ impl __XlateLogger {
 pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.gacha.gacha"))
+}
 
 pub const SINGLE_PRICE: i64 = 500;
 
@@ -153,14 +161,32 @@ pub fn party_power_of(party_ids: Vec<String>) -> i64 {
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/gacha/gacha.py:222:0)
 
+pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("data")
+            .join("gacha.json")
+    })
+}
+
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"GACHA_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"GACHA_DATA_PATH").ok() || __data__DEFAULT_PATH())
 }
 
 // UNIMPLEMENTED: class GachaStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/gacha/gacha.py:260:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.game.gacha.gacha");
     let mut _EMOJI_BY_ID = serde_json::json!({ "villager": crate::core::support::emojis::AGOMUNI, "seer": crate::core::support::emojis::URANAI, "medium": crate::core::support::emojis::REIBAI, "great-medium": crate::core::support::emojis::REIBAI, "knight": crate::core::support::emojis::KISHI, "nyurou": crate::core::support::emojis::NYUROU, "baker": crate::core::support::emojis::PANYA, "maasai": crate::core::support::emojis::MASAI, "werewolf": crate::core::support::emojis::JINROU, "big-wolf": crate::core::support::emojis::JINROU, "madman": crate::core::support::emojis::KYOJIN, "fanatic": crate::core::support::emojis::KYOJIN, "hage": crate::core::support::emojis::HAGE, "menhera": crate::core::support::emojis::MENHERA, "yandere": crate::core::support::emojis::MENHERA, "agomuni-cannon": crate::core::support::emojis::AGOMUNIMUNI });
     // UNIMPLEMENTED: annotated assignment `CHARACTERS` has an unsupported type annotation (core/game/gacha/gacha.py:134:0)
     let mut CHARACTER_BY_ID = CHARACTERS
@@ -168,17 +194,4 @@ pub fn main() {
         .map(|c| (c["id"], c))
         .collect::<std::collections::HashMap<_, _>>();
     // UNIMPLEMENTED: annotated assignment `_BY_RARITY` has an unsupported type annotation (core/game/gacha/gacha.py:146:0)
-    let mut _DEFAULT_PATH = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .join("data")
-        .join("gacha.json");
 }

@@ -188,6 +188,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 struct __XlateLock {
     state: std::sync::Mutex<bool>,
@@ -245,6 +248,11 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.hub.game_restore"))
+}
+
 pub const GAME_IDS: (
     &str,
     &str,
@@ -293,6 +301,11 @@ pub fn __global__store() -> &'static std::sync::Mutex<Option<GameRestoreStore>> 
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLock::new())
+}
+
 pub fn get_store() -> GameRestoreStore {
     // UNIMPLEMENTED: `with` context manager is unsupported (core/game/hub/game_restore.py:203:4)
 }
@@ -327,7 +340,7 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
-                                logger.warning("game_restore: %s (channel %s) のスナップショット削除に失敗しました", game_id, channel_id);
+                                __data_logger().warning(&format!("game_restore: {} (channel {}) のスナップショット削除に失敗しました", game_id, channel_id));
                                 return Some(false);
                                 None
                             },
@@ -383,8 +396,10 @@ pub fn flush_store() -> bool {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
-                                logger
-                                    .warning("game_restore: スナップショットの保存に失敗しました");
+                                __data_logger().warning(&format!(
+                                    "{}",
+                                    "game_restore: スナップショットの保存に失敗しました"
+                                ));
                                 return Some(false);
                                 None
                             },
@@ -422,7 +437,6 @@ pub fn flush_store() -> bool {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.hub.game_restore");
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("game_restore.json".to_string());
         let mut _STRAY_PATH = data_paths.stray_path(
@@ -437,7 +451,6 @@ pub fn main() {
                 .join("game_restore.py"),
             "game_restore.json",
         );
-        let mut _store_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -536,6 +536,24 @@ pub const BULK_MIN: i64 = 20;
 
 pub const MIN_LINE_LEN: i64 = 12;
 
+pub fn __data_EXEMPT_PATTERNS() -> &'static Vec<__XlatePattern> {
+    static DATA: std::sync::OnceLock<Vec<__XlatePattern>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __XlatePattern::new(&"(^|/)package-lock\\.json$"),
+            __XlatePattern::new(&"\\.lock$"),
+            __XlatePattern::new(&"^web/data/.*\\.json$"),
+            __XlatePattern::new(&"^\\.github/"),
+            __XlatePattern::new(&"^tools/pr_overwrite_guard\\.py$"),
+        ]
+    })
+}
+
+pub fn __data_TRIVIAL() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^[\\s\\{\\}\\(\\)\\[\\];,<>/]+$"))
+}
+
 pub fn git(args: Vec<String>) -> String {
     let mut proc = subprocess.run(vec![
         "git".to_string(),
@@ -558,7 +576,9 @@ pub fn git(args: Vec<String>) -> String {
 }
 
 pub fn is_exempt(path: String) -> bool {
-    EXEMPT_PATTERNS.into_iter().any(|p| *p.search(path))
+    __data_EXEMPT_PATTERNS()
+        .iter()
+        .any(|p| (*p.search(&path)).is_some())
 }
 
 pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
@@ -711,7 +731,14 @@ pub fn __py_main() -> i64 {
         let mut subjects: HashMap<String, String> = HashMap::new();
         for (lineno, content) in deleted {
             let mut stripped = content.strip();
-            if ((stripped).len() as i64) < MIN_LINE_LEN || TRIVIAL.r#match(stripped) {
+            if {
+                let __v = (((stripped).len() as i64) < MIN_LINE_LEN).clone();
+                if __v {
+                    __v
+                } else {
+                    __data_TRIVIAL().match_(&stripped)
+                }
+            } {
                 continue;
             }
             if head_lines.get(stripped, 0) > 0 {
@@ -851,14 +878,6 @@ pub fn __py_main() -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut EXEMPT_PATTERNS = vec![
-            __XlatePattern::new(&"(^|/)package-lock\\.json$"),
-            __XlatePattern::new(&"\\.lock$"),
-            __XlatePattern::new(&"^web/data/.*\\.json$"),
-            __XlatePattern::new(&"^\\.github/"),
-            __XlatePattern::new(&"^tools/pr_overwrite_guard\\.py$"),
-        ];
-        let mut TRIVIAL = __XlatePattern::new(&"^[\\s\\{\\}\\(\\)\\[\\];,<>/]+$");
         std::process::exit(__py_main() as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 195,
- "full": 153,
- "partial": 14,
+ "full": 151,
+ "partial": 16,
  "unsupported": [
   {
    "src": "deploy/write_build_status.py:19:0",
@@ -213,6 +213,30 @@
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "deploy/write_build_status.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `PR_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "deploy/write_build_status.py:27:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "deploy/write_build_status.py:28:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MERGE_SUBJECT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "deploy/write_build_status.py:28:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "deploy/write_build_status.py:102:10",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
@@ -223,18 +247,6 @@
    "node": "With",
    "rule": "py-with-open",
    "reason": "with open(..., 'w') lowered to std::fs file handle"
-  },
-  {
-   "src": "deploy/write_build_status.py:27:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "deploy/write_build_status.py:28:19",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

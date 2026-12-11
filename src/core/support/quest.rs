@@ -552,9 +552,19 @@ pub const QUEST_POLL_SECONDS: i64 = 900;
 
 pub const QUEST_USER_AGENT: &str = "SupportBot-QuestNotifier/1.0";
 
+pub fn __data__ORBS_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&format!("(?i){}", "\\borbs?\\b")))
+}
+
 pub const QUEST_FEED_URL: &str = "https://api.discordquest.com/api/quests";
 
 pub const QUEST_REGIONS_URL: &str = "https://api.discordquest.com/api/regions";
+
+pub fn __data__QUEST_LANG_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,4})?"))
+}
 
 pub const QUEST_LANG_SECTIONS: (&str, &str, &str, &str) =
     ("language", "localization", "locale", "lang");
@@ -575,7 +585,7 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
     .to_string()
     .to_lowercase()
     .replace(&"_", &"-");
-    if !(_QUEST_LANG_RE.fullmatch(code)) {
+    if !((__data__QUEST_LANG_RE().fullmatch(&code)).is_some()) {
         return std::collections::HashSet::new();
     }
     QUEST_LANGUAGE_COUNTRIES.get(code)
@@ -780,10 +790,11 @@ impl QuestItem {
         }
     }
     pub fn is_orbs(&self) -> bool {
-        _ORBS_RE.search(format!(
+        (__data__ORBS_RE().search(&format!(
             "{} {} {}",
             self.reward_type, self.reward, self.title
-        ))
+        )))
+        .is_some()
     }
 }
 
@@ -896,7 +907,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut QUEST_MAX_BODY = 16 * 1024 * 1024;
-        let mut _ORBS_RE = __XlatePattern::new(&format!("(?i){}", "\\borbs?\\b"));
         let mut QUEST_LANGUAGE_COUNTRIES: HashMap<String, HashSet<String>> = HashMap::from([
             ("ja".to_string(), "JP"),
             ("ko".to_string(), "KR"),
@@ -952,7 +962,6 @@ pub fn main() {
             ))
         })
         .collect::<std::collections::HashMap<_, _>>();
-        let mut _QUEST_LANG_RE = __XlatePattern::new(&"[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,4})?");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

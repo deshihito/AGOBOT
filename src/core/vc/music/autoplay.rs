@@ -152,6 +152,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -374,14 +377,26 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // project import `core.vc.music` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
+
 pub const MAX_CONSECUTIVE_AUTO: i64 = 10;
 
 pub const RELATED_FETCH_TIMEOUT_SECONDS: f64 = 25.0;
 
 pub const RELATED_LIMIT: i64 = 25;
 
+pub fn __data__YT_ID_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlatePattern::new(&"(?:watch\\?v=|youtu\\.be/|/shorts/)([A-Za-z0-9_-]{6,})")
+    })
+}
+
 pub fn youtube_video_id(url: Option<String>) -> Option<String> {
-    let mut r#match = _YT_ID_RE.search({
+    let mut r#match = __data__YT_ID_RE().search(&{
         let __v = (url).clone();
         if __v.is_some() {
             __v
@@ -389,7 +404,11 @@ pub fn youtube_video_id(url: Option<String>) -> Option<String> {
             ""
         }
     });
-    Some(if r#match { r#match.group(1) } else { () })
+    Some(if (r#match).is_some() {
+        r#match.as_ref().unwrap().group(1)
+    } else {
+        ()
+    })
 }
 
 pub struct AutoplayMixin {}
@@ -423,7 +442,10 @@ impl AutoplayMixin {
                             if __xlate_exc_matches(&__exc, "Exception") {
                                 let __h_res_3 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                        logger.debug("再生履歴の結果記録に失敗しました");
+                                        __data_logger().debug(&format!(
+                                            "{}",
+                                            "再生履歴の結果記録に失敗しました"
+                                        ));
                                         None
                                     }),
                                 );
@@ -582,21 +604,4 @@ impl AutoplayMixin {
     // UNIMPLEMENTED: function _extract_flat_entries: return type annotation has no Rust equivalent in v1 (core/vc/music/autoplay.py:363:4)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-        let mut _YT_ID_RE =
-            __XlatePattern::new(&"(?:watch\\?v=|youtu\\.be/|/shorts/)([A-Za-z0-9_-]{6,})");
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

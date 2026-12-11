@@ -2,9 +2,9 @@
  "source": "core/game/hub/game_restore.py",
  "from": "python",
  "to": "rust",
- "total": 107,
- "full": 79,
- "partial": 13,
+ "total": 105,
+ "full": 77,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/hub/game_restore.py:50:0",
@@ -49,34 +49,10 @@
    "reason": "method `maybe_flush` has no rule"
   },
   {
-   "src": "core/game/hub/game_restore.py:250:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/game_restore.py:250:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
-  },
-  {
    "src": "core/game/hub/game_restore.py:255:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function session_entries: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/hub/game_restore.py:279:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/game_restore.py:279:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
   },
   {
    "src": "core/game/hub/game_restore.py:283:0",
@@ -141,6 +117,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/hub/game_restore.py:63:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/hub/game_restore.py:81:16",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -151,6 +133,24 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/game/hub/game_restore.py:198:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_store_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/hub/game_restore.py:250:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/hub/game_restore.py:279:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

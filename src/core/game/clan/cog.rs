@@ -58,6 +58,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -87,6 +90,11 @@ pub use crate::core::support::messages::REFUND_FAILED_CONTACT;
 
 // project import `cogs` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.clan")))
+}
+
 pub const CLAN_COLOR: i64 = 3447003;
 
 // UNIMPLEMENTED: function clan_embed: return type annotation has no Rust equivalent in v1 (core/game/clan/cog.py:40:0)
@@ -109,6 +117,4 @@ pub const CLAN_COLOR: i64 = 3447003;
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/clan/cog.py:573:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.clan"));
-}
+fn main() {}

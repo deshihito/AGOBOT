@@ -54,6 +54,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -81,6 +84,11 @@ pub use crate::core::general::exp::exp_board::PAGE_SIZE;
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes (core/general/exp/exp_ui.py:26:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.exp.exp_ui"))
+}
+
 pub const BOARD_FILENAME: &str = "exp_board.png";
 
 pub const CARD_FILENAME: &str = "exp_card.png";
@@ -91,6 +99,4 @@ pub const CARD_FILENAME: &str = "exp_card.png";
 
 // UNIMPLEMENTED: class ActivityBoardView: inheritance from discord.ui.View is not supported in v1 (core/general/exp/exp_ui.py:303:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.exp.exp_ui");
-}
+fn main() {}

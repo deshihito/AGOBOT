@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 250,
- "full": 236,
- "partial": 8,
+ "full": 234,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/jinrou/common.py:9:0",
@@ -81,10 +81,22 @@
    "reason": "Python `math` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/jinrou/common.py:45:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BLACK_ROLES_URANAI` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/jinrou/common.py:45:21",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/jinrou/common.py:46:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BLACK_ROLES_REIBAI` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/jinrou/common.py:46:21",

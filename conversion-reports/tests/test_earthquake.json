@@ -2,9 +2,9 @@
  "source": "tests/test_earthquake.py",
  "from": "python",
  "to": "rust",
- "total": 121,
- "full": 93,
- "partial": 11,
+ "total": 120,
+ "full": 91,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_earthquake.py:12:0",
@@ -157,6 +157,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_earthquake.py:18:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_earthquake.py:19:4",

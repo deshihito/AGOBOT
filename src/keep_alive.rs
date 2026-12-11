@@ -260,6 +260,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 struct __XlateLock {
     state: std::sync::Mutex<bool>,
@@ -960,6 +963,16 @@ fn __xlate_uuid4() -> String {
 
 // project import `core.general.ai` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("keep_alive"))
+}
+
+pub fn __global__bot() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn __data__used_nonces() -> &'static HashMap<String, f64> {
     static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
@@ -989,6 +1002,11 @@ pub const _MAX_REQUESTS_PER_WINDOW: i64 = 8;
 pub const _ACTIVITY_MAX_REQUESTS_PER_WINDOW: i64 = 45;
 
 pub const _SIGNATURE_TTL_SECONDS: i64 = 60;
+
+pub fn __data__HLS_CACHE_TTL_SECONDS() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| 15 * 60)
+}
 
 pub const _HLS_ERROR_COOLDOWN_SECONDS: i64 = 20;
 
@@ -1238,7 +1256,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                                     Some(400 as i64),
                                     None,
                                 );
-                                logger.error("[ActivityVideo] HLS background task failed video_id=%s error=%s", video_id, detail);
+                                __data_logger().error(&format!("[ActivityVideo] HLS background task failed video_id={} error={}", video_id, detail));
                                 if process.is_some() && process.poll().is_none() {
                                     process.terminate();
                                 }
@@ -1303,7 +1321,9 @@ pub fn _hls_cleanup_worker() {
                         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
                         let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                if now - d.stat().st_mtime > _HLS_CACHE_TTL_SECONDS {
+                                if now - d.stat().st_mtime
+                                    > (__data__HLS_CACHE_TTL_SECONDS() as f64)
+                                {
                                     shutil.rmtree(d);
                                 }
                                 None
@@ -1366,8 +1386,6 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut app = Flask("");
         // UNIMPLEMENTED: assignment target is unsupported (keep_alive.py:28:0)
-        let mut logger = __XlateLogger::new("keep_alive");
-        // UNIMPLEMENTED: annotated assignment `_bot` has an unsupported type annotation (keep_alive.py:31:0)
         // UNIMPLEMENTED: annotated assignment `_recent_requests` has an unsupported type annotation (keep_alive.py:32:0)
         // UNIMPLEMENTED: annotated assignment `_activity_requests` has an unsupported type annotation (keep_alive.py:33:0)
         let mut _nonce_lock = __XlateLock::new();
@@ -1375,7 +1393,6 @@ pub fn main() {
         let mut _video_lock = __XlateLock::new();
         let mut _video_locks: HashMap<String, Lock> = defaultdict(Lock);
         // UNIMPLEMENTED: annotated assignment `_hls_processes` has an unsupported type annotation (keep_alive.py:41:0)
-        let mut _HLS_CACHE_TTL_SECONDS = 15 * 60;
         let mut _HLS_CACHE_DIR = std::path::PathBuf::from(
             std::env::var(&"ACTIVITY_VIDEO_CACHE_DIR").unwrap_or_else(|_| {
                 std::env::temp_dir()

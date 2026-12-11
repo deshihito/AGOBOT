@@ -52,6 +52,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -114,6 +117,7 @@ pub use crate::core::vc::common::VOICE_GENRES;
 
 pub use crate::core::vc::trigger::_encodec_compress;
 pub use crate::core::vc::trigger::_encodec_decompress;
+pub use crate::core::vc::trigger::_get_encodec_model;
 pub use crate::core::vc::trigger::_trim_to_wav;
 pub use crate::core::vc::trigger::VoiceTriggerError;
 pub use crate::core::vc::trigger::_AUDIO_EXTS;
@@ -121,7 +125,7 @@ pub use crate::core::vc::trigger::VOICE_TRIGGER_BANDWIDTH;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_MAX_PER_GUILD;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_MAX_SECONDS;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_SAMPLE_RATE;
-// UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, _get_encodec_model, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView (core/vc/voice_entry.py:32:0)
+// UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView (core/vc/voice_entry.py:32:0)
 
 pub use crate::core::vc::tts::_tempo_filters;
 pub use crate::core::vc::tts::build_tts_filters;

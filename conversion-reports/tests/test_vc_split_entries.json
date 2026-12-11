@@ -2,9 +2,9 @@
  "source": "tests/test_vc_split_entries.py",
  "from": "python",
  "to": "rust",
- "total": 63,
- "full": 34,
- "partial": 8,
+ "total": 62,
+ "full": 32,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_vc_split_entries.py:16:0",
@@ -163,6 +163,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_vc_split_entries.py:21:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_vc_split_entries.py:22:4",

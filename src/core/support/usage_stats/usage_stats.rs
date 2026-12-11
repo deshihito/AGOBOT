@@ -260,6 +260,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -702,6 +705,11 @@ impl std::fmt::Display for __XlateDatetime {
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.usage_stats.usage_stats"))
+}
+
 pub const DAILY_KEEP_DAYS: i64 = 7;
 
 pub const HOURLY_KEEP_HOURS: i64 = 48;
@@ -790,7 +798,10 @@ pub fn record_command_safely(name: String) {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug("usage stats: command record failed: %s", name);
+                                __data_logger().debug(&format!(
+                                    "usage stats: command record failed: {}",
+                                    name
+                                ));
                                 None
                             },
                         ));
@@ -842,7 +853,10 @@ pub fn record_action_safely(action_id: String) {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug("usage stats: action record failed: %s", action_id);
+                                __data_logger().debug(&format!(
+                                    "usage stats: action record failed: {}",
+                                    action_id
+                                ));
                                 None
                             },
                         ));
@@ -894,7 +908,7 @@ pub fn flush_safely() {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug("usage stats: flush failed");
+                                __data_logger().debug(&format!("{}", "usage stats: flush failed"));
                                 None
                             },
                         ));
@@ -946,7 +960,7 @@ pub fn reset_safely() {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug("usage stats: reset failed");
+                                __data_logger().debug(&format!("{}", "usage stats: reset failed"));
                                 None
                             },
                         ));
@@ -978,7 +992,6 @@ pub fn reset_safely() {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.usage_stats.usage_stats");
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _DEFAULT_PATH =

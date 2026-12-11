@@ -172,6 +172,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -181,6 +184,11 @@ impl __XlateLogger {
 // import sys (mapped)
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/voice_recv_patch.py:28:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.vc.voice_recv_patch"))
+}
 
 // UNIMPLEMENTED: function `_media_type_classes` has unannotated parameter(s): session (core/vc/voice_recv_patch.py:41:0)
 
@@ -208,7 +216,6 @@ pub fn patch_voice_recv_client() {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.vc.voice_recv_patch");
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;

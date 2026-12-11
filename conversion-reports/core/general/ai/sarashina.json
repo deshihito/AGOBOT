@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 339,
- "full": 302,
- "partial": 15,
+ "full": 301,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/general/ai/sarashina.py:17:0",
@@ -47,18 +47,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `min` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/ai/sarashina.py:124:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
-  },
-  {
-   "src": "core/general/ai/sarashina.py:128:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
   },
   {
    "src": "core/general/ai/sarashina.py:131:0",
@@ -115,12 +103,6 @@
    "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/ai/sarashina.py:186:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
-  },
-  {
    "src": "core/general/ai/sarashina.py:198:14",
    "node": "Call",
    "rule": null,
@@ -159,6 +141,12 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/ai/sarashina.py:22:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/ai/sarashina.py:30:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -189,10 +177,28 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/general/ai/sarashina.py:124:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:128:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "core/general/ai/sarashina.py:170:18",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:186:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

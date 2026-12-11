@@ -8,6 +8,8 @@
 //! - ParamSpec / ActionSpec の整合性検証が効くこと
 //! を確かめる。
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 #[derive(Debug, Clone)]
@@ -125,6 +127,25 @@ pub use crate::core::general::action_registry::ActionRegistry;
 pub use crate::core::general::action_registry::ActionSpec;
 pub use crate::core::general::action_registry::ParamSpec;
 
+pub fn __data_MISSING_SUPPORT_VALUES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "sticky".to_string(),
+            "giveaway".to_string(),
+            "auth_panel".to_string(),
+            "role_panel".to_string(),
+            "language".to_string(),
+            "auto_react".to_string(),
+            "sns_youtube".to_string(),
+            "quest_notify".to_string(),
+            "levelup_notify".to_string(),
+            "voice_trigger".to_string(),
+            "sokunuke_settings".to_string(),
+        ])
+    })
+}
+
 // UNIMPLEMENTED: class RegistryConsistencyTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_registry.py:35:0)
 
 // UNIMPLEMENTED: class ShortcutRootsGenerationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_registry.py:96:0)
@@ -149,25 +170,12 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        let mut MISSING_SUPPORT_VALUES = std::collections::HashSet::from([
-            "sticky".to_string(),
-            "giveaway".to_string(),
-            "auth_panel".to_string(),
-            "role_panel".to_string(),
-            "language".to_string(),
-            "auto_react".to_string(),
-            "sns_youtube".to_string(),
-            "quest_notify".to_string(),
-            "levelup_notify".to_string(),
-            "voice_trigger".to_string(),
-            "sokunuke_settings".to_string(),
-        ]);
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

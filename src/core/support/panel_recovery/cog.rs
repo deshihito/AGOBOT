@@ -80,6 +80,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -93,6 +96,11 @@ impl __XlateLogger {
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/panel_recovery/cog.py:40:0)
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (core/support/panel_recovery/cog.py:42:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.panel_recovery.cog"))
+}
 
 // UNIMPLEMENTED: return type of `_recovery_wait_seconds` cannot be determined uniquely from its return statements (core/support/panel_recovery/cog.py:47:0)
 
@@ -120,7 +128,6 @@ pub const ALREADY_ACKNOWLEDGED_CODE: i64 = 40060;
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/panel_recovery/cog.py:232:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.panel_recovery.cog");
     let mut KNOWN_ROOTS = std::collections::HashSet::from([
         "general".to_string(),
         "vc".to_string(),

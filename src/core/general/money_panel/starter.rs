@@ -60,6 +60,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -86,6 +89,11 @@ impl __XlateLogger {
 
 pub use crate::core::store_flush::DirtyFlushMixin;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.money_panel.starter"))
+}
+
 pub const STARTER_COINS: i64 = 3000;
 
 pub const STARTER_SCRAPS: i64 = 3;
@@ -102,25 +110,29 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/money_panel/starter.py:50:0)
 
+pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("data")
+            .join("starter.json")
+    })
+}
+
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"STARTER_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"STARTER_DATA_PATH").ok() || __data__DEFAULT_PATH())
 }
 
 // UNIMPLEMENTED: class StarterStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/money_panel/starter.py:69:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.money_panel.starter");
-    let mut _DEFAULT_PATH = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .join("data")
-        .join("starter.json");
-}
+fn main() {}

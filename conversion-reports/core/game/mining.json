@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 68,
- "full": 52,
- "partial": 10,
+ "full": 51,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/mining.py:31:0",
@@ -91,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/mining.py:46:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/mining.py:138:16",

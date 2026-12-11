@@ -189,6 +189,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -635,6 +638,11 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.items.items"))
+}
+
 pub const COIN_NAME: &str = "AGO";
 
 pub const FEE_DISCOUNT_EFFECT: &str = "fee_discount";
@@ -709,17 +717,36 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
+pub fn __data_ITEM_DEFS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| { let mut __m = serde_json::Map::new(); __m.insert("scrap".to_string(), serde_json::json!({ "name": "スクラップ", "desc": "最下位の素材。合成の材料。", "price": 50, "duration_hours": (), "kind": "material", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("metal_piece".to_string(), serde_json::json!({ "name": "金属片", "desc": "合成の材料になる金属素材。", "price": 400, "duration_hours": (), "kind": "material", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("circuit_piece".to_string(), serde_json::json!({ "name": "回路片", "desc": "合成の材料になる電子部品。", "price": 1200, "duration_hours": (), "kind": "material", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("reinforced_alloy".to_string(), serde_json::json!({ "name": "強化合金", "desc": "上位素材。合成でのみ作れる。", "price": 5000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": true })); __m.insert("mystery_crystal".to_string(), serde_json::json!({ "name": "謎の結晶", "desc": "レア素材。宝箱や合成で手に入る。", "price": 20000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": true })); __m.insert("alloy_plate".to_string(), serde_json::json!({ "name": "合金プレート", "desc": "中間素材。合成で作る。", "price": 2500, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("circuit_board".to_string(), serde_json::json!({ "name": "電子基板", "desc": "中間素材。合成で作る。", "price": 3500, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("precision_parts".to_string(), serde_json::json!({ "name": "精密部品", "desc": "上位素材。合成で作る。", "price": 6000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("reinforced_frame".to_string(), serde_json::json!({ "name": "強化フレーム", "desc": "上位素材。合成で作る。", "price": 9000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("ago_core".to_string(), serde_json::json!({ "name": "アゴコア", "desc": "合成チェーンの最終素材。売却額が高い。", "price": 100000, "duration_hours": (), "kind": "collectible", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("gold_scrap".to_string(), serde_json::json!({ "name": "金のスクラップ", "desc": "換金用コレクション。", "price": 10000, "duration_hours": (), "kind": "collectible", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("silver_scrap".to_string(), serde_json::json!({ "name": "銀のスクラップ", "desc": "換金用コレクション。", "price": 2000, "duration_hours": (), "kind": "collectible", "purchasable": false, "effect": (), "box_drop": true })); __m.insert("platinum_scrap".to_string(), serde_json::json!({ "name": "プラチナスクラップ", "desc": "換金用コレクション。滅多に出ない。", "price": 50000, "duration_hours": (), "kind": "collectible", "purchasable": false, "effect": (), "box_drop": true })); __m.insert("computing_unit".to_string(), serde_json::json!({ "name": "演算ユニット", "desc": "上位素材。合成で作る。", "price": 12000, "duration_hours": (), "kind": "material", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("enhanced_ago_core".to_string(), serde_json::json!({ "name": "強化アゴコア", "desc": "アゴコアの上位。売却額が最も高い。", "price": 300000, "duration_hours": (), "kind": "collectible", "purchasable": false, "effect": (), "box_drop": false })); __m.insert("mining_drink".to_string(), serde_json::json!({ "name": "採掘ドリンク", "desc": "使うと1時間、採掘で追加でもう1回掘れる。", "price": 500, "duration_hours": 1, "kind": "consumable", "purchasable": true, "effect": MINING_BOOST_EFFECT, "box_drop": true })); __m.insert("craft_catalyst".to_string(), serde_json::json!({ "name": "合成触媒", "desc": "使うと2時間、合成でレアな結果が出やすくなる。", "price": 1500, "duration_hours": 2, "kind": "consumable", "purchasable": true, "effect": CRAFT_CATALYST_EFFECT, "box_drop": true })); __m.insert("steal_charm".to_string(), serde_json::json!({ "name": "防犯チャーム", "desc": "使うと24時間、自分への盗みが自動で失敗する。", "price": 2000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": STEAL_GUARD_EFFECT, "box_drop": false })); __m.insert("confiscation_guard".to_string(), serde_json::json!({ "name": "没収ガード", "desc": "使うと24時間、スロットの全額没収を1回だけ防ぐ。", "price": 5000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": CONFISCATION_GUARD_EFFECT, "box_drop": false })); __m.insert("workshop_oil".to_string(), serde_json::json!({ "name": "加速オイル", "desc": "使うと4時間、工房の生産が速く貯まる。", "price": 2000, "duration_hours": 4, "kind": "consumable", "purchasable": true, "effect": WORKSHOP_HASTE_EFFECT, "box_drop": true })); __m.insert("trade_vip".to_string(), serde_json::json!({ "name": "優待パス", "desc": "使うと24時間、市場の取引上限が広がる。", "price": 4000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": TRADE_VIP_EFFECT, "box_drop": false })); __m.insert("fee_pass".to_string(), serde_json::json!({ "name": "手数料パス", "desc": "使うと24時間、市場の売買手数料が半額になる。", "price": 3000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": FEE_DISCOUNT_EFFECT, "box_drop": true })); __m.insert("mud_hat".to_string(), serde_json::json!({ "name": "泥帽", "desc": "持って盗むと成功時に大きく上乗せして奪える。失敗すると逮捕される。盗み1回で消滅。", "price": 8000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("dai_mud_hat".to_string(), serde_json::json!({ "name": "大泥帽", "desc": "泥帽の上位。成功時の上乗せと成功率がさらに上がる。失敗時の逮捕も長い。盗み1回で消滅。", "price": 80000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": false })); __m.insert("baton".to_string(), serde_json::json!({ "name": "警棒", "desc": "持っていると、盗みに来た相手を撃退して逮捕できることがある。発動で消滅。", "price": 5000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": true })); __m.insert("dai_baton".to_string(), serde_json::json!({ "name": "大警棒", "desc": "警棒の上位。盗みに来た相手を必ず撃退し、長く逮捕する。発動で消滅。", "price": 100000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": false })); __m.insert("master_thief".to_string(), serde_json::json!({ "name": "大怪盗", "desc": "使うと12時間、盗みの成功率と奪える額が上がる。", "price": 50000, "duration_hours": 12, "kind": "consumable", "purchasable": true, "effect": THIEF_EFFECT, "box_drop": false })); __m.insert("oharai_bou".to_string(), serde_json::json!({ "name": "お祓い棒", "desc": "使うと1時間、スロットで不穏な数字が出にくくなる。", "price": 2000, "duration_hours": 1, "kind": "consumable", "purchasable": true, "effect": SIX_SUPPRESS_EFFECT, "box_drop": true })); __m.insert("devil_reward".to_string(), serde_json::json!({ "name": "悪魔的な報酬", "desc": "持っていると、全額没収のときに一度だけ思いがけない見返りがあるかもしれない。", "price": 5000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": false })); __m.insert("anti_cavein".to_string(), serde_json::json!({ "name": "落盤対策", "desc": "使うと1時間、採掘で空振りしなくなる。", "price": 1500, "duration_hours": 1, "kind": "consumable", "purchasable": true, "effect": MINING_NO_FAIL_EFFECT, "box_drop": true })); __m.insert("direct_dig".to_string(), serde_json::json!({ "name": "直下掘り", "desc": "次の採掘1回だけ真下へ一気に掘る。大きく当たるか、大きく外すか。", "price": 2000, "duration_hours": 24, "kind": "consumable", "purchasable": true, "effect": DIRECT_DIG_EFFECT, "box_drop": false })); __m.insert("prison_miner".to_string(), serde_json::json!({ "name": "プリズンマイナー", "desc": "逮捕中でも採掘だけはできる不思議な許可証。採掘1回ごとに1枚使う。", "price": 3000, "duration_hours": (), "kind": "consumable", "purchasable": true, "effect": (), "box_drop": false })); __m.insert("treasure_box".to_string(), serde_json::json!({ "name": "宝箱", "desc": "開けるとコインや素材が出る。", "price": BOX_PRICE, "duration_hours": (), "kind": "box", "purchasable": true, "effect": (), "box_drop": false })); serde_json::Value::Object(__m) })
+}
+
 pub fn box_expected_value() -> f64 {
     let mut total = 0.0;
     for row in BOX_DROPS {
         if row["kind"] == "coins" {
             total += __truediv((row["chance"] * (row["min"] + row["max"]) as f64), 2.0);
         } else {
-            let mut item = ITEM_DEFS[row["item"]];
-            let mut value = if item["sell_price"].is_some() {
-                item["sell_price"]
+            let mut item = __data_ITEM_DEFS()
+                .get(row["item"] as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone();
+            let mut value = if item
+                .get("sell_price")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price")))
+                .clone()
+                .is_some()
+            {
+                item.get("sell_price")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price")))
+                    .clone()
             } else {
-                item["price"]
+                item.get("price")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+                    .clone()
             };
             total += __truediv((row["chance"] * (row["min"] + row["max"]) as f64), 2.0) * value;
         }
@@ -739,12 +766,18 @@ pub fn resolve_item_id(text: String) -> Option<String> {
         }
     }
     .strip();
-    if ITEM_DEFS.contains(&text) {
+    if __data_ITEM_DEFS().get(&text).is_some() {
         return Some(text);
     }
-    for (item_id, definition) in ITEM_DEFS.iter() {
-        if definition["name"] == text {
-            return Some(item_id);
+    for (item_id, definition) in __data_ITEM_DEFS().as_object().unwrap().iter() {
+        if definition
+            .get("name")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+            .clone()
+            .as_str()
+            == Some(text.as_str())
+        {
+            return Some(item_id.to_string());
         }
     }
     None
@@ -793,12 +826,16 @@ pub fn _timed_effect_handler(verb: String) -> EffectHandler {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.items.items");
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
-        // UNIMPLEMENTED: annotated assignment `ITEM_DEFS` has an unsupported type annotation (core/general/items/items.py:139:0)
-        for _definition in ITEM_DEFS.values() {
-            // UNIMPLEMENTED: assignment target is unsupported (core/general/items/items.py:476:4)
+        for _definition in __data_ITEM_DEFS().as_object().unwrap().values() {
+            _definition["sell_price"] = serde_json::json!(__floordiv(
+                (_definition
+                    .get("price")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+                    .clone() as i64),
+                2
+            ));
         }
         // UNIMPLEMENTED: statement Delete is not supported in v1 (core/general/items/items.py:477:0)
         let mut BOX_NEVER_DROP = std::collections::HashSet::from(["treasure_box".to_string()])

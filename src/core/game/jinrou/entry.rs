@@ -152,6 +152,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
@@ -226,6 +229,11 @@ pub use crate::core::leaderboard_image::BoardRow;
 
 pub const JINROU_ACCENT: (i64, i64, i64) = (185, 28, 28);
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
+}
+
 pub async fn get_player_rating(player_id: i64) -> f64 {
     {
         __xlate_install_exc_hook();
@@ -260,7 +268,8 @@ pub async fn get_player_rating(player_id: i64) -> f64 {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<f64> {
                                 let e: String = __exc.msg.clone();
-                                logger.exception("人狼のレート取得に失敗しました");
+                                __data_logger()
+                                    .exception(&format!("{}", "人狼のレート取得に失敗しました"));
                                 return Some(ELO_STARTING_RATING);
                                 None
                             },
@@ -356,7 +365,8 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 let e: String = __exc.msg.clone();
-                                logger.exception("人狼のレート更新に失敗しました");
+                                __data_logger()
+                                    .exception(&format!("{}", "人狼のレート更新に失敗しました"));
                                 None
                             },
                         ));
@@ -391,19 +401,4 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/jinrou/entry.py:180:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

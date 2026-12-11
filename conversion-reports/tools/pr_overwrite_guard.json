@@ -2,9 +2,9 @@
  "source": "tools/pr_overwrite_guard.py",
  "from": "python",
  "to": "rust",
- "total": 602,
- "full": 535,
- "partial": 28,
+ "total": 601,
+ "full": 532,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tools/pr_overwrite_guard.py:39:0",
@@ -35,12 +35,6 @@
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:73:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `search` has no rule"
   },
   {
    "src": "tools/pr_overwrite_guard.py:105:4",
@@ -199,12 +193,6 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:198:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `match` has no rule"
-  },
-  {
    "src": "tools/pr_overwrite_guard.py:200:15",
    "node": "MethodCall",
    "rule": null,
@@ -265,6 +253,54 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:51:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `EXEMPT_PATTERNS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:52:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:53:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:54:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:55:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:56:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:59:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TRIVIAL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:59:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
    "src": "tools/pr_overwrite_guard.py:80:4",
@@ -343,42 +379,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:52:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:53:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:54:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:55:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:56:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:59:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

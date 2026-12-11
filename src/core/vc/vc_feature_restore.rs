@@ -154,6 +154,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -165,6 +168,11 @@ impl __XlateLogger {
 // import types (SimpleNamespace mapped)
 
 // typing import (Any) (erased)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.vc.vc_feature_restore"))
+}
 
 pub const SECTION: &str = "vc_features";
 
@@ -204,11 +212,10 @@ pub fn clear_feature(feature: String, guild_id: i64) {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug(
-                                    "guild %s: %s の再開用スナップショットの削除に失敗しました",
-                                    guild_id,
-                                    feature,
-                                );
+                                __data_logger().debug(&format!(
+                                    "guild {}: {} の再開用スナップショットの削除に失敗しました",
+                                    guild_id, feature
+                                ));
                                 None
                             },
                         ));
@@ -265,7 +272,10 @@ pub fn flush_store() {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug("再開用スナップショットの保存に失敗しました");
+                                __data_logger().debug(&format!(
+                                    "{}",
+                                    "再開用スナップショットの保存に失敗しました"
+                                ));
                                 None
                             },
                         ));
@@ -352,7 +362,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut logger = __XlateLogger::new("core.vc.vc_feature_restore");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

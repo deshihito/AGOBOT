@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 110,
- "full": 70,
- "partial": 9,
+ "full": 68,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/tempvoice.py:8:0",
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:55:4",
-   "node": "Global",
-   "rule": "py-global",
-   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:63:19",
@@ -185,12 +179,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:30:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_cache` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -207,7 +195,19 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/server_assist/features/tempvoice.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/support/server_assist/features/tempvoice.py:29:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:30:0",
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"

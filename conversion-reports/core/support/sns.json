@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 848,
- "full": 702,
- "partial": 21,
+ "full": 698,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/support/sns.py:5:0",
@@ -53,18 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `removesuffix` has no rule"
-  },
-  {
-   "src": "core/support/sns.py:80:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fullmatch` has no rule"
-  },
-  {
-   "src": "core/support/sns.py:80:48",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fullmatch` has no rule"
   },
   {
    "src": "core/support/sns.py:85:0",
@@ -529,12 +517,6 @@
    "reason": "method `match` has no rule"
   },
   {
-   "src": "core/support/sns.py:349:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fullmatch` has no rule"
-  },
-  {
    "src": "core/support/sns.py:356:11",
    "node": "Call",
    "rule": null,
@@ -759,6 +741,54 @@
  ],
  "partial_notes": [
   {
+   "src": "core/support/sns.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_YT_ID_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/sns.py:43:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/sns.py:44:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_X_USER_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/sns.py:44:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/sns.py:45:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_GH_OWNER_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/sns.py:45:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/sns.py:46:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_GH_REPO_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/sns.py:46:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "core/support/sns.py:80:87",
    "node": "SetLit",
    "rule": "py-set",
@@ -823,30 +853,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/sns.py:43:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/support/sns.py:44:13",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/support/sns.py:45:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/support/sns.py:46:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

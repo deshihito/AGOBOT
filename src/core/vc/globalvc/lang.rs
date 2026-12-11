@@ -151,11 +151,19 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
 
 // import logging (mapped)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
+}
 
 pub const GVC_SETTINGS_SECTION: &str = "gvc";
 
@@ -207,7 +215,10 @@ pub fn server_locale(guild_id: i64) -> String {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
-                                logger.debug("グローバルVC: サーバー言語の取得に失敗しました");
+                                __data_logger().debug(&format!(
+                                    "{}",
+                                    "グローバルVC: サーバー言語の取得に失敗しました"
+                                ));
                                 return Some("ja".to_string());
                                 None
                             },
@@ -273,19 +284,4 @@ pub fn room_visible(room_language: String, filter_lang: Option<String>) -> bool 
     room_language == filter_lang
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

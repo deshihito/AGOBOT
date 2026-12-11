@@ -190,11 +190,13 @@ pub const CPU_DECLARE_CHANCE: f64 = 0.8;
 
 pub const CPU_WRONG_CHANCE: f64 = 0.1;
 
+pub fn __data__DECLARATION_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"^(\\d{1,2})\\s*(?:ニョッキ|にょっき)[!。.…ー~]*$"))
+}
+
 // UNIMPLEMENTED: function `parse_declaration` has unannotated parameter(s): text (core/game/nyokki/nyokki.py:42:0)
 
 // UNIMPLEMENTED: class NyokkiSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/nyokki/nyokki.py:58:0)
 
-pub fn main() {
-    let mut _DECLARATION_RE =
-        __XlatePattern::new(&"^(\\d{1,2})\\s*(?:ニョッキ|にょっき)[!。.…ー~]*$");
-}
+fn main() {}

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 36,
- "full": 11,
- "partial": 7,
+ "full": 10,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/vc/transcription/sink.py:3:0",
@@ -157,6 +157,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/sink.py:35:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

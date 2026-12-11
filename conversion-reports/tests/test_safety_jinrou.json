@@ -2,9 +2,9 @@
  "source": "tests/test_safety_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 55,
- "full": 31,
- "partial": 8,
+ "total": 54,
+ "full": 29,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_safety_jinrou.py:14:0",
@@ -133,6 +133,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:20:21",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_safety_jinrou.py:21:8",

@@ -2,9 +2,9 @@
  "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total": 72,
- "full": 35,
- "partial": 16,
+ "total": 71,
+ "full": 33,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:13:0",
@@ -193,6 +193,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:19:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:20:4",

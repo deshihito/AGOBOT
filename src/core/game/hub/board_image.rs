@@ -315,6 +315,11 @@ pub const FG: (i64, i64, i64) = (245, 245, 245);
 
 pub const _CACHE_MAX: i64 = 32;
 
+pub fn __data__render_cache() -> &'static OrderedDict {
+    static DATA: std::sync::OnceLock<OrderedDict> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| Vec::new())
+}
+
 // UNIMPLEMENTED: function `render_cached` has unannotated parameter(s): key, producer (core/game/hub/board_image.py:55:0)
 
 // UNIMPLEMENTED: function `_centered` has unannotated parameter(s): draw, cx, cy, text, font, fill (core/game/hub/board_image.py:67:0)
@@ -676,6 +681,11 @@ pub const HANA_TAN_PLAIN: (i64, i64, i64) = (238, 228, 196);
 
 // UNIMPLEMENTED: function `_motif_paulownia` has unannotated parameter(s): d, c, x, y, w, h, f (core/game/hub/board_image.py:1249:0)
 
+pub fn __data__HANA_MOTIFS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::json!({ 1: _motif_pine, 2: _motif_plum, 3: _motif_cherry, 4: _motif_wisteria, 5: _motif_iris, 6: _motif_peony, 7: _motif_hagi, 8: _motif_susuki, 9: _motif_chrysanth, 10: _motif_maple, 11: _motif_rain, 12: _motif_paulownia }))
+}
+
 // UNIMPLEMENTED: function `_paint_hanafuda` has unannotated parameter(s): canvas, x, y, w, h, card_id (core/game/hub/board_image.py:1302:0)
 
 pub fn hanafuda_size(card_w: i64) -> (i64, i64) {
@@ -758,8 +768,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut FONT_PATH = DEFAULT_FONT_PATH;
-        // UNIMPLEMENTED: annotated assignment `_render_cache` has an unsupported type annotation (core/game/hub/board_image.py:52:0)
-        let mut _HANA_MOTIFS = serde_json::json!({ 1: _motif_pine, 2: _motif_plum, 3: _motif_cherry, 4: _motif_wisteria, 5: _motif_iris, 6: _motif_peony, 7: _motif_hagi, 8: _motif_susuki, 9: _motif_chrysanth, 10: _motif_maple, 11: _motif_rain, 12: _motif_paulownia });
         let (mut MENDOU_TILE_W, mut MENDOU_TILE_H) = (104, 64);
         let (mut LOVELETTER_W, mut LOVELETTER_H) = (132, 184);
     })) {

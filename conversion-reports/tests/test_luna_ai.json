@@ -2,9 +2,9 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 111,
- "full": 51,
- "partial": 15,
+ "total": 110,
+ "full": 49,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_luna_ai.py:9:0",
@@ -337,6 +337,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `__aexit__` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:14:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_luna_ai.py:15:4",

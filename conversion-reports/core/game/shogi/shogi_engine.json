@@ -207,6 +207,12 @@
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/shogi/shogi_engine.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `PROMOTED` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/game/shogi/shogi_engine.py:72:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -223,15 +229,11 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "core/game/shogi/shogi_engine.py:24:11",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -245,7 +245,7 @@ pub fn main() {
             1 as i64,
         );
         for p in (ROOT, ROOT.join("tests")).into_iter() {
-            if !sys.path.contains(&format!("{}", p)) {
+            if !Vec::<String>::new().contains(&format!("{}", p)) {
                 {
                     let _ = 0;
                     let _ = format!("{}", p);

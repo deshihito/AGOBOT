@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 113,
- "full": 100,
- "partial": 2,
+ "full": 99,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/game/hub/game_v2.py:18:0",
@@ -85,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:29:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

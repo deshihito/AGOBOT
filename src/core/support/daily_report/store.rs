@@ -62,6 +62,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -90,6 +93,11 @@ pub use crate::core::game::hub::prison::format_remaining;
 
 pub use crate::core::store_flush::DirtyFlushMixin;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.daily_report.store"))
+}
+
 pub const SEND_HOUR_JST: i64 = 21;
 
 pub const FLUSH_EVERY_EVENTS: i64 = 20;
@@ -100,27 +108,33 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/support/daily_report/store.py:46:0)
 
+pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("data")
+            .join("daily_report.json")
+    })
+}
+
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"DAILY_REPORT_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(
+        std::env::var(&"DAILY_REPORT_DATA_PATH").ok() || __data__DEFAULT_PATH(),
+    )
 }
 
 // UNIMPLEMENTED: class DailyReportStore: inheritance from DirtyFlushMixin is not supported in v1 (core/support/daily_report/store.py:70:0)
 
 // UNIMPLEMENTED: function `build_report_lines` has unannotated parameter(s): status (core/support/daily_report/store.py:152:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new("core.support.daily_report.store");
-    let mut _DEFAULT_PATH = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .join("data")
-        .join("daily_report.json");
-}
+fn main() {}

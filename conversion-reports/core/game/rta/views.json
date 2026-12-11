@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 24,
- "full": 3,
- "partial": 8,
+ "full": 2,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/rta/views.py:5:0",
@@ -133,6 +133,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/views.py:22:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

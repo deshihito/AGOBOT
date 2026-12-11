@@ -160,6 +160,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
@@ -753,6 +756,11 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.support.server_analytics.store"))
+}
+
 pub const FLUSH_EVERY_EVENTS: i64 = 100;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
@@ -764,6 +772,16 @@ pub const WINDOW_DAYS: i64 = 14;
 pub const SERVER_ANALYTICS_SECTION: &str = "server_analytics";
 
 pub const RANKING_OPTOUT_KEY: &str = "ranking_optout";
+
+pub fn __data__CUSTOM_EMOJI_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"<a?:([A-Za-z0-9_]+):\\d+>"))
+}
+
+pub fn __data__UNICODE_EMOJI_RE() -> &'static __XlatePattern {
+    static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlatePattern::new(&"[🌀-🗿😀-🙏🚀-🛿🜀-🝿🞀-🟿🠀-🣿🤀-🧿🨀-🫿☀-⛿✀-➿🇦-🇿]"))
+}
 
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"SERVER_ANALYTICS_PATH").ok() || _DEFAULT_PATH)
@@ -781,12 +799,12 @@ pub fn extract_emojis(content: Option<String>) -> Vec<String> {
     if !((content).is_some()) {
         return vec![];
     }
-    let mut keys = _CUSTOM_EMOJI_RE
-        .findall(content)
-        .into_iter()
-        .map(|name| format!(":{}:", name))
+    let mut keys = __data__CUSTOM_EMOJI_RE()
+        .findall(&content)
+        .iter()
+        .map(|name| format!(":{}:", *name))
         .collect::<Vec<_>>();
-    keys.extend(_UNICODE_EMOJI_RE.findall(content));
+    keys.extend(__data__UNICODE_EMOJI_RE().findall(&content));
     keys
 }
 
@@ -842,7 +860,8 @@ pub fn flush_safely() {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.debug("server analytics: flush failed");
+                                __data_logger()
+                                    .debug(&format!("{}", "server analytics: flush failed"));
                                 None
                             },
                         ));
@@ -874,14 +893,10 @@ pub fn flush_safely() {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.support.server_analytics.store");
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("server_analytics.json".to_string());
-        let mut _CUSTOM_EMOJI_RE = __XlatePattern::new(&"<a?:([A-Za-z0-9_]+):\\d+>");
-        let mut _UNICODE_EMOJI_RE =
-            __XlatePattern::new(&"[🌀-🗿😀-🙏🚀-🛿🜀-🝿🞀-🟿🠀-🣿🤀-🧿🨀-🫿☀-⛿✀-➿🇦-🇿]");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

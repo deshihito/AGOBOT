@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 18,
- "full": 14,
- "partial": 0,
+ "full": 13,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/vc/transcription/speech_vad.py:4:0",
@@ -31,7 +31,14 @@
    "reason": "field `_vad` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/transcription/speech_vad.py:10:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FRAME_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

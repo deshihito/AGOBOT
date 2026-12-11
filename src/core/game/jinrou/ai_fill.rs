@@ -172,6 +172,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_repr_str(__s: &str) -> String {
     let __quote = if __s.contains('\'') && !__s.contains('"') {
@@ -230,6 +233,11 @@ fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
 
 pub use crate::core::game::jinrou::common::uranai_color;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
+}
+
 pub const TARGET_PLAYERS: i64 = 7;
 
 pub const MIN_HUMANS: i64 = 2;
@@ -251,6 +259,11 @@ pub const MEMO_MAX_CHARS: i64 = 80;
 pub const GLOBAL_CALL_LIMIT: i64 = 8;
 
 pub const _PREFERRED_MODEL_HINT: &str = "claude-haiku";
+
+pub fn __data_AI_ID_BASE() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| -(__pypow_i64(10 as i64, 18 as u32)))
+}
 
 pub const NIGHT_ROLES: (&str, &str, &str) = ("人狼", "占い師", "騎士");
 
@@ -353,6 +366,16 @@ pub const _SCENE_INSTRUCTIONS: &[(&str, &str)] = &[("discussion", "昼の議論�
 
 // UNIMPLEMENTED: function `build_messages` has unannotated parameter(s): game, player_id (core/game/jinrou/ai_fill.py:235:0)
 
+pub fn __global__semaphore() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__semaphore_loop() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 // UNIMPLEMENTED: function _global_semaphore: return type annotation has no Rust equivalent in v1 (core/game/jinrou/ai_fill.py:260:0)
 
 pub async fn _pick_model() -> Option<String> {
@@ -413,22 +436,4 @@ pub const _SPEECH_TEMPLATES: &[&str] = &[
 
 // UNIMPLEMENTED: function `ai_votes` has unannotated parameter(s): game (core/game/jinrou/ai_fill.py:585:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
-        let mut AI_ID_BASE = -(__pypow_i64(10 as i64, 18 as u32));
-        // UNIMPLEMENTED: annotated assignment `_semaphore` has an unsupported type annotation (core/game/jinrou/ai_fill.py:256:0)
-        let mut _semaphore_loop = ();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

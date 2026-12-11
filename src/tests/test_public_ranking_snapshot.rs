@@ -626,6 +626,11 @@ fn __xlate_expandvars(__p: &str) -> String {
 pub use crate::core::support::public_ranking::snapshot::TOP_N;
 // UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot (tests/test_public_ranking_snapshot.py:17:0)
 
+pub fn __data_NOW() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 7, 12, 0, 0, 0, Some(datetime.timezone.utc)))
+}
+
 // UNIMPLEMENTED: function `exp_row` has unannotated parameter(s): user_id, value, level (tests/test_public_ranking_snapshot.py:22:0)
 
 // UNIMPLEMENTED: class BuildSnapshotTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_public_ranking_snapshot.py:26:0)
@@ -652,13 +657,12 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !sys.path.contains(&ROOT) {
+        if !Vec::<String>::new().contains(&ROOT) {
             {
                 let _ = 0;
                 let _ = ROOT;
             };
         }
-        let mut NOW = __XlateDatetime::new(2026, 11, 7, 12, 0, 0, 0, Some(datetime.timezone.utc));
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

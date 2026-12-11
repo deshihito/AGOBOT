@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 73,
- "full": 41,
- "partial": 6,
+ "full": 40,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/othello/cog.py:7:0",
@@ -193,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/othello/cog.py:16:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/othello/cog.py:28:14",

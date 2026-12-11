@@ -169,6 +169,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 struct __XlateLock {
     state: std::sync::Mutex<bool>,
@@ -224,6 +227,11 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.vc.voice_restore"))
+}
+
 pub const SECTIONS: (&str, &str, &str, &str, &str, &str) = (
     "sessions",
     "music",
@@ -251,6 +259,11 @@ pub fn __global__store() -> &'static std::sync::Mutex<Option<VoiceRestoreStore>>
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLock::new())
+}
+
 pub fn get_store() -> VoiceRestoreStore {
     // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/voice_restore.py:189:4)
 }
@@ -260,12 +273,10 @@ pub fn get_store() -> VoiceRestoreStore {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.vc.voice_restore");
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("voice_restore.json".to_string());
         let mut _STRAY_PATH =
             data_paths.stray_path(std::path::PathBuf::from(file!()), "voice_restore.json");
-        let mut _store_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

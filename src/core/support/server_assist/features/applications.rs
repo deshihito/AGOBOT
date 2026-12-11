@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
@@ -58,6 +60,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -90,9 +95,25 @@ pub const KEY: &str = "applications";
 
 pub const APPLY_COOLDOWN: f64 = 30.0;
 
+pub fn __data_DECIDED() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "accepted".to_string(),
+            "denied".to_string(),
+            "on_hold".to_string(),
+        ])
+    })
+}
+
 pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
         std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__cache() -> &'static std::sync::Mutex<()> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -103,7 +124,7 @@ pub fn __data__last_apply() -> &'static HashMap<(i64, i64), f64> {
 
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
-    let mut _cache = ();
+    *__global__cache().lock().unwrap() = None;
     _review_locks.clear();
     _dm_locks.clear();
     _apply_locks.clear();
@@ -170,19 +191,13 @@ pub fn _status_label(status: String) -> String {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.applications");
-    let mut DECIDED = std::collections::HashSet::from([
-        "accepted".to_string(),
-        "denied".to_string(),
-        "on_hold".to_string(),
-    ]);
     let mut FEATURE = Feature::new(
         KEY,
         "応募フォーム",
         "スタッフ応募を受け付け、レビュー担当が承認・不承認を選べます。",
         150,
-        __name__,
+        "core.support.server_assist.features.applications".to_string(),
     );
-    // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/applications.py:33:0)
     // UNIMPLEMENTED: annotated assignment `_review_locks` has an unsupported type annotation (core/support/server_assist/features/applications.py:34:0)
     // UNIMPLEMENTED: annotated assignment `_dm_locks` has an unsupported type annotation (core/support/server_assist/features/applications.py:35:0)
     // UNIMPLEMENTED: annotated assignment `_apply_locks` has an unsupported type annotation (core/support/server_assist/features/applications.py:36:0)

@@ -8,6 +8,12 @@
 
 pub const SIZE: i64 = 15;
 
+pub fn __data_DIRECTIONS() -> &'static ((i64, i64), (i64, i64), (i64, i64), (i64, i64)) {
+    static DATA: std::sync::OnceLock<((i64, i64), (i64, i64), (i64, i64), (i64, i64))> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| ((0, 1), (1, 0), (1, 1), (1, -1)))
+}
+
 // UNIMPLEMENTED: return type of `new_board` cannot be determined uniquely from its return statements (core/game/gomoku/gomoku.py:15:0)
 
 pub fn opponent(player: String) -> String {
@@ -38,5 +44,4 @@ pub fn opponent(player: String) -> String {
 
 pub fn main() {
     let (mut EMPTY, mut BLACK, mut WHITE) = (".", "●", "○");
-    let mut DIRECTIONS = ((0, 1), (1, 0), (1, 1), (1, -1));
 }

@@ -169,6 +169,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 struct __XlateLock {
     state: std::sync::Mutex<bool>,
@@ -706,6 +709,11 @@ fn __xlate_uuid4() -> String {
 
 pub use crate::core::store_flush::DirtyFlushMixin;
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.clan.clan"))
+}
+
 pub const CREATE_COST: i64 = 10000;
 
 pub const RENAME_COST: i64 = 1000;
@@ -819,8 +827,27 @@ pub fn normalize_name(name: String) -> String {
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/clan/clan.py:143:0)
 
+pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("data")
+            .join("clans.json")
+    })
+}
+
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"CLAN_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"CLAN_DATA_PATH").ok() || __data__DEFAULT_PATH())
 }
 
 // UNIMPLEMENTED: class ClanStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/clan/clan.py:212:0)
@@ -829,6 +856,11 @@ pub fn __global__shared_store() -> &'static std::sync::Mutex<Option<ClanStore>> 
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<ClanStore>>> =
         std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __data__shared_lock() -> &'static std::sync::Arc<__XlateLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLock::new())
 }
 
 pub fn shared_store() -> ClanStore {
@@ -863,7 +895,10 @@ pub fn award_points(user_id: String, points: i64, activity: Option<String>) {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
-                                logger.exception("clan: 貢献ポイントの加算に失敗 user=%s", user_id);
+                                __data_logger().exception(&format!(
+                                    "clan: 貢献ポイントの加算に失敗 user={}",
+                                    user_id
+                                ));
                                 None
                             },
                         ));
@@ -892,33 +927,4 @@ pub fn award_points(user_id: String, points: i64, activity: Option<String>) {
     }
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.clan.clan");
-        let mut _DEFAULT_PATH = std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf()
-            .join("data")
-            .join("clans.json");
-        let mut _shared_lock = __XlateLock::new();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

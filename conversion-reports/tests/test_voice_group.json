@@ -2,9 +2,9 @@
  "source": "tests/test_voice_group.py",
  "from": "python",
  "to": "rust",
- "total": 62,
- "full": 36,
- "partial": 10,
+ "total": 61,
+ "full": 34,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_voice_group.py:20:0",
@@ -127,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_voice_group.py:29:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
   },
   {
    "src": "tests/test_voice_group.py:30:4",

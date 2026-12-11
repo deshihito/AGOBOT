@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import logging (mapped)
@@ -62,6 +65,11 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/muted/cog.py:9:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.muted")))
+}
+
 pub const NAMESPACE: &str = "muted";
 
 // UNIMPLEMENTED: function `parse_guild` has unannotated parameter(s): value (core/support/muted/cog.py:16:0)
@@ -70,6 +78,4 @@ pub const NAMESPACE: &str = "muted";
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/muted/cog.py:320:0)
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.muted"));
-}
+fn main() {}

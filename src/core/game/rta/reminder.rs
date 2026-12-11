@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -91,6 +94,11 @@ pub use crate::core::game::rta::common::SEND_MARGIN;
 pub use crate::core::game::rta::types::_Reminder;
 // UNIMPLEMENTED: project import `core.game.rta.types` has unresolved symbol(s): _GONE (core/game/rta/reminder.py:20:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
+}
+
 pub struct ReminderMixin {}
 impl ReminderMixin {
     // UNIMPLEMENTED: return type of `_send_lead` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:26:4)
@@ -112,6 +120,4 @@ impl ReminderMixin {
     // UNIMPLEMENTED: function `_fire` has unannotated parameter(s): rem, channel, embed, reference, role_id (core/game/rta/reminder.py:241:4)
 }
 
-pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-}
+fn main() {}

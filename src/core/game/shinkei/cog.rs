@@ -149,6 +149,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -165,6 +168,11 @@ pub use crate::core::game::hub::game_v2::text_panel;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete (core/game/shinkei/cog.py:17:0)
 
 pub use crate::core::support::emojis::strip_leading_clock;
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.game.shinkei.cog"))
+}
 
 pub use crate::core::support::messages::recruit_join_prompt;
 
@@ -224,7 +232,6 @@ pub fn row_of(index: i64) -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.game.shinkei.cog");
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
         let mut SYMBOLS = "ABCDEFGHIJKL"
             .chars()

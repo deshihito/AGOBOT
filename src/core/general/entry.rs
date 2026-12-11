@@ -56,6 +56,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -133,6 +136,11 @@ pub use crate::core::support::messages::WORKSHOP_NOT_LOADED;
 
 pub use crate::core::general::libretranslate::LibreTranslateError;
 // UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient (core/general/entry.py:45:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.general")))
+}
 
 // UNIMPLEMENTED: project import `core.general.common` has unresolved symbol(s): * (core/general/entry.py:49:0)
 
@@ -238,7 +246,6 @@ pub use crate::core::general::shortcuts::ShortcutsMixin;
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/entry.py:821:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.general"));
     let mut SHORTCUT_ROOTS = action_registry.build_shortcut_roots();
     let mut RTA_BOARD_PRESETS = serde_json::json!({ "bump_leaderboard": serde_json::json!({  }), "up_leaderboard": serde_json::json!({  }), "bump_global_leaderboard": HashMap::from([("scope".to_string(), "global")]), "up_global_leaderboard": HashMap::from([("scope".to_string(), "global")]), "bump_slowest": HashMap::from([("slowest".to_string(), true)]), "up_slowest": HashMap::from([("slowest".to_string(), true)]), "bump_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }), "up_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }) });
 }

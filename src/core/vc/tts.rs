@@ -289,6 +289,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -814,7 +817,17 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 
 // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): * (core/vc/tts.py:27:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_voice")))
+}
+
 pub const TTS_API_BASE: &str = "https://api.tts.quest/v3/voicevox";
+
+pub fn __data_TTS_API_KEY() -> &'static Option<String> {
+    static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::env::var(&"TTSQUEST_API_KEY").ok())
+}
 
 pub const TTS_DEFAULT_SPEAKER: i64 = 3;
 
@@ -824,9 +837,24 @@ pub const TTS_CHUNK_CHARS: i64 = 100;
 
 pub const TTS_QUEUE_MAX: i64 = 10;
 
+pub fn __data_TTS_PITCH_RANGE() -> &'static (f64, f64) {
+    static DATA: std::sync::OnceLock<(f64, f64)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| (-12.0, 12.0))
+}
+
 pub const TTS_SPEED_RANGE: (f64, f64) = (0.5, 2.0);
 
 pub const TTS_IGNORE_PREFIXES: (&str, &str, &str) = ("/", ";", "；");
+
+pub fn __data_TTS_SETTINGS_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::path::PathBuf::from(
+            std::env::var(&"TTS_SETTINGS_PATH")
+                .unwrap_or_else(|_| "data/tts_settings.json".to_string()),
+        )
+    })
+}
 
 pub const TTS_ENGINE_VOICEVOX: &str = "voicevox";
 
@@ -1000,13 +1028,6 @@ pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voice"));
-        let mut TTS_API_KEY = std::env::var(&"TTSQUEST_API_KEY").ok();
-        let mut TTS_PITCH_RANGE = (-12.0, 12.0);
-        let mut TTS_SETTINGS_PATH = std::path::PathBuf::from(
-            std::env::var(&"TTS_SETTINGS_PATH")
-                .unwrap_or_else(|_| "data/tts_settings.json".to_string()),
-        );
         let mut TTS_ENGINES = (TTS_ENGINE_VOICEVOX, TTS_ENGINE_SARASHINA);
         let mut TTS_SARASHINA_DEFAULT_VOICE = sarashina_ai.DEFAULT_VOICE;
     })) {

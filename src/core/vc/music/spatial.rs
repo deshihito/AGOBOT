@@ -46,6 +46,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/spatial.py:1:0)
@@ -126,12 +129,17 @@ pub use crate::core::support::emojis::VOL;
 
 // UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/spatial.py:36:0)
 
-// UNIMPLEMENTED: project import `core.vc.music.hrtf` has unresolved symbol(s): load_hrtf_tables (core/vc/music/spatial.py:38:0)
+pub use crate::core::vc::music::hrtf::load_hrtf_tables;
 
 pub use crate::core::vc::music::measured::air_absorption_gain;
-// UNIMPLEMENTED: project import `core.vc.music.measured` has unresolved symbol(s): load_speakers (core/vc/music/spatial.py:39:0)
+pub use crate::core::vc::music::measured::load_speakers;
 
 // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/spatial.py:40:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
+}
 
 // UNIMPLEMENTED: return type of `_wfs_tap_table` cannot be determined uniquely from its return statements (core/vc/music/spatial.py:46:0)
 
@@ -146,7 +154,6 @@ pub const _FDN_OUT_GAIN: f64 = 0.34;
 // UNIMPLEMENTED: class SpatialControlView: inheritance from discord.ui.View is not supported in v1 (core/vc/music/spatial.py:682:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
     let mut _FDN_MATRIX = 0.5
         * np.array(vec![
             vec![1, 1, 1, 1],

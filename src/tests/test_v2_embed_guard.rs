@@ -13,11 +13,65 @@
 //! 送信側が離れていて静的には断定できないため、フローの回帰テスト
 //! (tests/test_translation_panel_v2.py) で固定する。
 
+use std::collections::HashSet;
+
+use std::path::PathBuf;
+
 // UNIMPLEMENTED: import `ast` has no Rust mapping (tests/test_v2_embed_guard.py:17:0)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_v2_embed_guard.py:18:0)
 
 // import pathlib (mapped)
+
+pub fn __data_REPO_ROOT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+    })
+}
+
+pub fn __data_TARGET_DIRS() -> &'static Vec<PathBuf> {
+    static DATA: std::sync::OnceLock<Vec<PathBuf>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            __data_REPO_ROOT().join("core"),
+            __data_REPO_ROOT().join("cogs"),
+        ]
+    })
+}
+
+pub fn __data_V2_VIEW_FUNCS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "as_panel_v2".to_string(),
+            "as_embed_v2".to_string(),
+            "wrap_panel_view".to_string(),
+            "PanelLayoutView".to_string(),
+            "EmbedLayoutView".to_string(),
+        ])
+    })
+}
+
+pub fn __data_SEND_EDIT_ATTRS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "send".to_string(),
+            "send_message".to_string(),
+            "edit".to_string(),
+            "edit_message".to_string(),
+            "edit_original_response".to_string(),
+        ])
+    })
+}
 
 // UNIMPLEMENTED: function `_is_none` has unannotated parameter(s): expr (tests/test_v2_embed_guard.py:32:0)
 
@@ -30,28 +84,5 @@
 // UNIMPLEMENTED: class V2EmbedGuardTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_v2_embed_guard.py:71:0)
 
 pub fn main() {
-    let mut REPO_ROOT = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf();
-    let mut TARGET_DIRS = vec![REPO_ROOT.join("core"), REPO_ROOT.join("cogs")];
-    let mut V2_VIEW_FUNCS = std::collections::HashSet::from([
-        "as_panel_v2".to_string(),
-        "as_embed_v2".to_string(),
-        "wrap_panel_view".to_string(),
-        "PanelLayoutView".to_string(),
-        "EmbedLayoutView".to_string(),
-    ]);
-    let mut SEND_EDIT_ATTRS = std::collections::HashSet::from([
-        "send".to_string(),
-        "send_message".to_string(),
-        "edit".to_string(),
-        "edit_message".to_string(),
-        "edit_original_response".to_string(),
-    ]);
     unittest.main();
 }

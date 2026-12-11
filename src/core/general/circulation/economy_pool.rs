@@ -176,6 +176,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 struct __XlateLock {
     state: std::sync::Mutex<bool>,
@@ -235,6 +238,11 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/general/circulation/economy_pool.py:50:0)
 
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new("core.general.circulation.economy_pool"))
+}
+
 pub const POOL_SHARE: f64 = 0.7;
 
 pub const TREASURY_RELEASE_RATE: f64 = 0.2;
@@ -276,6 +284,11 @@ pub fn __global__shared_store() -> &'static std::sync::Mutex<Option<EconomyPoolS
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __data__shared_lock() -> &'static std::sync::Arc<__XlateLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLock::new())
+}
+
 pub fn shared_store() -> EconomyPoolStore {
     if __global__shared_store().lock().unwrap().clone().is_none() {
         // UNIMPLEMENTED: `with` context manager is unsupported (core/general/circulation/economy_pool.py:601:8)
@@ -286,7 +299,6 @@ pub fn shared_store() -> EconomyPoolStore {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new("core.general.circulation.economy_pool");
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("economy_pool.json".to_string());
         let mut _STRAY_PATH = data_paths.stray_path(
@@ -301,7 +313,6 @@ pub fn main() {
                 .join("economy_pool.py"),
             "economy_pool.json",
         );
-        let mut _shared_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

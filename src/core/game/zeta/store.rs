@@ -142,6 +142,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/zeta/store.py:1:0)
@@ -178,6 +181,11 @@ pub use crate::core::game::zeta::common::BotPersona;
 pub use crate::core::game::zeta::common::DEFAULT_ICON_URL;
 pub use crate::core::game::zeta::common::MAX_CUSTOM_PER_USER;
 // UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): CUSTOM_FILE, STRAY_CUSTOM_FILE (core/game/zeta/store.py:17:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.zetamodoki")))
+}
 
 pub struct CustomSituationStore {
     pub path: PathBuf,
@@ -229,19 +237,4 @@ impl CustomSituationStore {
     // UNIMPLEMENTED: return type of `delete` cannot be determined uniquely from its return statements (core/game/zeta/store.py:135:4)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.zetamodoki"));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

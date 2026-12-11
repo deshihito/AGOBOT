@@ -187,6 +187,9 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_repr_str(__s: &str) -> String {
     let __quote = if __s.contains('\'') && !__s.contains('"') {
@@ -234,6 +237,11 @@ fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
 // import logging (mapped)
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (cogs/support.py:48:0)
+
+pub fn __data_logger() -> &'static __XlateLogger {
+    static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.support")))
+}
 
 pub fn __data_FAILED_FEATURES() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
@@ -400,7 +408,7 @@ pub fn __getattr__(name: String) -> Value {
             "{}",
             format!(
                 "module {} has no attribute {}",
-                format!("{:?}", __name__),
+                __xlate_repr_str(&"cogs.support".to_string()),
                 __xlate_repr_str(&name)
             )
         ),
@@ -410,7 +418,6 @@ pub fn __getattr__(name: String) -> Value {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut logger = __XlateLogger::new(&format!("{}", "cogs.support"));
         let mut _ALLSTATS_NAMES = std::collections::HashSet::from([
             "FIELD_VALUE_LIMIT".to_string(),
             "_limit_field_value".to_string(),
