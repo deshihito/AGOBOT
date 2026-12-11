@@ -662,7 +662,7 @@ pub fn next_draw_time(after: __XlateDatetime) -> __XlateDatetime {
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/lottery.py:139:0)
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"LOTTERY_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from((std::env::var(&"LOTTERY_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class LotteryStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/lottery.py:159:0)

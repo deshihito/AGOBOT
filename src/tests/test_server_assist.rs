@@ -126,9 +126,9 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_server_assist.py:26:0)
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist.py:29:0)
+// UNIMPLEMENTED: class FakeChannel: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist.py:29:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist.py:40:0)
+// UNIMPLEMENTED: class FakeGuild: field `channel` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist.py:40:0)
 
 // UNIMPLEMENTED: class FakeMember: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist.py:53:0)
 

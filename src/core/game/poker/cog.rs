@@ -203,9 +203,14 @@ pub fn __data__DEFAULT_CHIPS_PATH() -> &'static PathBuf {
 }
 
 pub fn chips_path() -> PathBuf {
-    std::path::PathBuf::from(
-        std::env::var(&"POKER_CHIPS_PATH").ok() || __data__DEFAULT_CHIPS_PATH(),
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"POKER_CHIPS_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            __data__DEFAULT_CHIPS_PATH()
+        }
+    })
 }
 
 // UNIMPLEMENTED: class ChipCustodyStore: field `path` has no usable type annotation (from the __init__ parameter) (core/game/poker/cog.py:286:0)

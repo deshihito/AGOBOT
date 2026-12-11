@@ -2,9 +2,9 @@
  "source": "core/general/circulation/cog.py",
  "from": "python",
  "to": "rust",
- "total": 87,
- "full": 55,
- "partial": 7,
+ "total": 304,
+ "full": 266,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/circulation/cog.py:33:0",
@@ -55,10 +55,22 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, edit_panel_with_files, wrap_panel_view"
   },
   {
-   "src": "core/general/circulation/cog.py:96:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _mining_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/circulation/cog.py:98:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `status` has no rule"
+  },
+  {
+   "src": "core/general/circulation/cog.py:99:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pool_balance` has no rule"
+  },
+  {
+   "src": "core/general/circulation/cog.py:111:38",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/circulation/cog.py:117:0",
@@ -85,10 +97,22 @@
    "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/circulation/cog.py:189:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _lottery_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/circulation/cog.py:201:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `removeprefix` has no rule"
+  },
+  {
+   "src": "core/general/circulation/cog.py:212:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/general/circulation/cog.py:213:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
   },
   {
    "src": "core/general/circulation/cog.py:222:0",
@@ -103,16 +127,10 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/general/circulation/cog.py:339:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _steal_rules_embed: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/circulation/cog.py:344:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _steal_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/circulation/cog.py:345:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `actor_status` has no rule"
   },
   {
    "src": "core/general/circulation/cog.py:358:0",
@@ -199,6 +217,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/circulation/cog.py:202:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/cog.py:204:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/cog.py:208:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

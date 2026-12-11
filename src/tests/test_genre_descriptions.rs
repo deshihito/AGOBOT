@@ -15,7 +15,7 @@
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): embed_text (tests/test_genre_descriptions.py:14:0)
+pub use crate::core::support::panel_v2::embed_text;
 
 // UNIMPLEMENTED: class PanelEmbedTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_genre_descriptions.py:17:0)
 

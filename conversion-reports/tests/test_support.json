@@ -2,9 +2,9 @@
  "source": "tests/test_support.py",
  "from": "python",
  "to": "rust",
- "total": 16,
- "full": 2,
- "partial": 2,
+ "total": 32,
+ "full": 16,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_support.py:2:0",
@@ -25,10 +25,16 @@
    "reason": "project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AUTO_REACT_SECTION, AutoReactSettingsView, BINJOU_SECTION, EmojiBinjouView, MESSAGE_LOG_SECTION, MODERATION_LOG_SECTION, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, THINKING_SECTION, VC_LOG_SECTION, get_activity_log_settings, get_binjou_settings, get_vc_log_settings"
   },
   {
-   "src": "tests/test_support.py:14:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_support.py:19:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__eq__` has unannotated parameter(s): other"
+  },
+  {
+   "src": "tests/test_support.py:21:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__ge__` has unannotated parameter(s): other"
   },
   {
    "src": "tests/test_support.py:28:0",
@@ -91,6 +97,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_support.py:23:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_default` inferred as `bool`"
   }
  ],
  "llm_filled": 0,

@@ -356,7 +356,7 @@ pub fn config_path(explicit: Option<String>) -> PathBuf {
         return std::path::PathBuf::from(explicit);
     }
     let mut env = std::env::var(&"AGO_HARNESS_CONFIG").ok();
-    if env {
+    if (env).is_some() {
         return std::path::PathBuf::from(env);
     }
     __truediv((Path.cwd() as f64), ("ago-harness.config.json" as f64))

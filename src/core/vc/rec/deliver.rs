@@ -695,7 +695,7 @@ pub use crate::core::vc::rec::common::SAMPLE_WIDTH;
 
 // UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink (core/vc/rec/deliver.py:28:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/rec/deliver.py:29:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

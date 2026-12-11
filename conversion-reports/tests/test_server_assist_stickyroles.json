@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_stickyroles.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 15,
- "partial": 9,
+ "total": 51,
+ "full": 31,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_server_assist_stickyroles.py:8:0",
@@ -37,10 +37,10 @@
    "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "tests/test_server_assist_stickyroles.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_stickyroles.py:35:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__ge__` has unannotated parameter(s): other"
   },
   {
    "src": "tests/test_server_assist_stickyroles.py:39:0",
@@ -91,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_stickyroles.py:32:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_default` inferred as `bool`"
   },
   {
    "src": "tests/test_server_assist_stickyroles.py:12:15",

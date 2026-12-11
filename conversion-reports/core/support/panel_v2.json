@@ -2,9 +2,9 @@
  "source": "core/support/panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 42,
- "full": 21,
- "partial": 3,
+ "total": 159,
+ "full": 134,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/panel_v2.py:5:0",
@@ -25,16 +25,28 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "core/support/panel_v2.py:29:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `embed_text` has unannotated parameter(s): embed"
+   "src": "core/support/panel_v2.py:46:54",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:46:7",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:47:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/panel_v2.py:61:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `embed_media_gallery` has unannotated parameter(s): embed"
+   "reason": "function embed_media_gallery: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/panel_v2.py:84:0",
@@ -59,12 +71,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
-  },
-  {
-   "src": "core/support/panel_v2.py:331:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `as_embed_v2` has unannotated parameter(s): embed"
   },
   {
    "src": "core/support/panel_v2.py:335:0",
@@ -133,6 +139,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/panel_v2.py:42:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/panel_v2.py:50:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/panel_v2.py:53:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

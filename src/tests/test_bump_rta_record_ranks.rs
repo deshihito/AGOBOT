@@ -610,7 +610,7 @@ impl FakeRpcCall {
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:83:4)
 }
 
-// UNIMPLEMENTED: class FakeDb: field `combined_ranks` has no usable type annotation (from the __init__ parameter) (tests/test_bump_rta_record_ranks.py:87:0)
+// UNIMPLEMENTED: class FakeDb: field `rpc_calls` has no usable type annotation (from the __init__ parameter) (tests/test_bump_rta_record_ranks.py:87:0)
 
 // UNIMPLEMENTED: function `make_cog` has unannotated parameter(s): db (tests/test_bump_rta_record_ranks.py:229:0)
 

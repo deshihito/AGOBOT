@@ -52,13 +52,13 @@
    "src": "tests/test_server_assist.py:29:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist.py:40:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist.py:53:0",

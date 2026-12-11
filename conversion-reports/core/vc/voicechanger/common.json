@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 52,
- "full": 37,
+ "full": 38,
  "partial": 3,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `functools` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/voicechanger/common.py:41:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   },
   {
    "src": "core/vc/voicechanger/common.py:42:5",

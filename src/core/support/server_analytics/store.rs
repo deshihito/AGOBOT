@@ -784,7 +784,9 @@ pub fn __data__UNICODE_EMOJI_RE() -> &'static __XlatePattern {
 }
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"SERVER_ANALYTICS_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(
+        (std::env::var(&"SERVER_ANALYTICS_PATH").ok()).is_some() || _DEFAULT_PATH,
+    )
 }
 
 // UNIMPLEMENTED: function `server_analytics_setting` has unannotated parameter(s): store, guild_id (core/support/server_analytics/store.py:81:0)

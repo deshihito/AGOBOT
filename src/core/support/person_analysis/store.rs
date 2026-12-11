@@ -614,7 +614,9 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
 pub const PERSON_ANALYSIS_SECTION: &str = "person_analysis";
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"PERSON_ANALYSIS_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(
+        (std::env::var(&"PERSON_ANALYSIS_PATH").ok()).is_some() || _DEFAULT_PATH,
+    )
 }
 
 // UNIMPLEMENTED: function `person_analysis_enabled` has unannotated parameter(s): store, guild_id (core/support/person_analysis/store.py:46:0)

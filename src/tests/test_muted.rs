@@ -552,7 +552,7 @@ pub use crate::tests::fake_kv_supabase::missing_table_error;
 
 // UNIMPLEMENTED: class FakeMember: field `roles` has no usable type annotation (from the __init__ parameter) (tests/test_muted.py:26:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_muted.py:43:0)
+// UNIMPLEMENTED: class FakeGuild: field `roles` has no usable type annotation (from the __init__ parameter) (tests/test_muted.py:43:0)
 
 // UNIMPLEMENTED: class FakeBot: field `guilds` has no usable type annotation (from the __init__ parameter) (tests/test_muted.py:59:0)
 

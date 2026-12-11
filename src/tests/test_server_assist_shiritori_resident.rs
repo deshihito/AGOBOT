@@ -123,9 +123,9 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class ApplyWordTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_server_assist_shiritori_resident.py:22:0)
 
-// UNIMPLEMENTED: class FakeAuthor: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_shiritori_resident.py:81:0)
+// UNIMPLEMENTED: class FakeAuthor: field `webhook_id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_shiritori_resident.py:81:0)
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_shiritori_resident.py:88:0)
+// UNIMPLEMENTED: class FakeChannel: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_shiritori_resident.py:88:0)
 
 pub struct FakeGuild {
     pub id: i64,

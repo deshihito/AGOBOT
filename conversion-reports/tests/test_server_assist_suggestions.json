@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_suggestions.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 15,
- "partial": 9,
+ "total": 45,
+ "full": 25,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_server_assist_suggestions.py:8:0",
@@ -37,22 +37,16 @@
    "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "tests/test_server_assist_suggestions.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "tests/test_server_assist_suggestions.py:32:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `edit` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_suggestions.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `message` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_suggestions.py:50:0",
@@ -97,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_suggestions.py:29:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_suggestions.py:12:15",

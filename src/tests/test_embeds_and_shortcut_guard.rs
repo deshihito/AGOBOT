@@ -8,7 +8,7 @@
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:7:0)
+pub use crate::core::support::embeds::we as shared_we;
 
 // UNIMPLEMENTED: class SharedEmbedFactoryTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_embeds_and_shortcut_guard.py:10:0)
 

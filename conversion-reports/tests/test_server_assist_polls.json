@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_polls.py",
  "from": "python",
  "to": "rust",
- "total": 37,
- "full": 15,
- "partial": 10,
+ "total": 48,
+ "full": 26,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_server_assist_polls.py:8:0",
@@ -37,22 +37,16 @@
    "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "tests/test_server_assist_polls.py:25:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "tests/test_server_assist_polls.py:33:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `edit` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_polls.py:39:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `message` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_polls.py:51:0",
@@ -109,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_polls.py:30:33",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_polls.py:13:15",

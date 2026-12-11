@@ -273,7 +273,9 @@ pub const _INT_KEYS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/circulation/economy_pool.py:94:0)
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"ECONOMY_POOL_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(
+        (std::env::var(&"ECONOMY_POOL_DATA_PATH").ok()).is_some() || _DEFAULT_PATH,
+    )
 }
 
 // UNIMPLEMENTED: class EconomyPoolStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/circulation/economy_pool.py:118:0)

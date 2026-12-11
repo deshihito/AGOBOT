@@ -227,7 +227,7 @@ impl FakeContent {
 
 // UNIMPLEMENTED: class ChunkedContent: field `_chunks` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:32:0)
 
-// UNIMPLEMENTED: class FakeResponse: field `status` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:42:0)
+// UNIMPLEMENTED: class FakeResponse: field `headers` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:42:0)
 
 // UNIMPLEMENTED: class FakeSession: field `_responses` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:65:0)
 

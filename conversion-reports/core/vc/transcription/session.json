@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 43,
- "full": 11,
+ "full": 12,
  "partial": 8,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.transcription.sink` has unresolved symbol(s): TranscriptionSink"
-  },
-  {
-   "src": "core/vc/transcription/session.py:34:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
    "src": "core/vc/transcription/session.py:40:4",

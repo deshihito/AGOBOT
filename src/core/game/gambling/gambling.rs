@@ -246,7 +246,7 @@ pub fn _reel_weights(kakuhen: bool, six_suppressed: bool, six_multiplier: f64) -
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/gambling/gambling.py:261:0)
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"GAMBLING_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from((std::env::var(&"GAMBLING_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class GamblingStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/gambling/gambling.py:294:0)

@@ -112,7 +112,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // project import `core.general.ai` resolved via crate::
 
-// UNIMPLEMENTED: class FakeResponse: field `status` has no usable type annotation (from the __init__ parameter) (tests/test_sarashina_ai.py:19:0)
+// UNIMPLEMENTED: class FakeResponse: field `headers` has no usable type annotation (from the __init__ parameter) (tests/test_sarashina_ai.py:19:0)
 
 // UNIMPLEMENTED: class FakeSession: field `http` has no usable type annotation (from the __init__ parameter) (tests/test_sarashina_ai.py:46:0)
 

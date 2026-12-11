@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 55,
- "full": 31,
+ "full": 32,
  "partial": 6,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/doubt/cog.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   },
   {
    "src": "core/game/doubt/cog.py:29:0",

@@ -34,7 +34,7 @@
    "src": "tests/test_party_ranking.py:17:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `missing` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_party_ranking.py:68:0",

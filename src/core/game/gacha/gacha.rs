@@ -181,7 +181,14 @@ pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
 }
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"GACHA_DATA_PATH").ok() || __data__DEFAULT_PATH())
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"GACHA_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            __data__DEFAULT_PATH()
+        }
+    })
 }
 
 // UNIMPLEMENTED: class GachaStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/gacha/gacha.py:260:0)

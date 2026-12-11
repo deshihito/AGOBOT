@@ -2,8 +2,8 @@
  "source": "tests/test_vc_auto_start.py",
  "from": "python",
  "to": "rust",
- "total": 83,
- "full": 46,
+ "total": 91,
+ "full": 54,
  "partial": 14,
  "unsupported": [
   {
@@ -52,13 +52,13 @@
    "src": "tests/test_vc_auto_start.py:111:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `voice` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_auto_start.py:119:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_auto_start.py:127:0",
@@ -70,13 +70,13 @@
    "src": "tests/test_vc_auto_start.py:143:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_auto_start.py:164:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `voice_client` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_auto_start.py:175:0",
@@ -85,10 +85,10 @@
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_vc_auto_start.py:184:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `fail` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_vc_auto_start.py:190:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_start_impl` has unannotated parameter(s): r, channel"
   },
   {
    "src": "tests/test_vc_auto_start.py:202:4",

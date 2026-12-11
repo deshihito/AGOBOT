@@ -233,7 +233,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn _default_path() -> PathBuf {
     let mut r#override = std::env::var(&"DAILY_BONUS_DATA_PATH").ok();
-    if r#override {
+    if (r#override).is_some() {
         return std::path::PathBuf::from(r#override);
     }
     std::env::current_exe()

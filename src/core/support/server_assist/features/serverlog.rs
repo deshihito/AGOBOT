@@ -82,7 +82,7 @@ pub const KEY: &str = "serverlog";
 
 // UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/serverlog.py:28:0)
 
-// UNIMPLEMENTED: function `_send` has unannotated parameter(s): guild, current, embed (core/support/server_assist/features/serverlog.py:41:0)
+// UNIMPLEMENTED: function `_send` has unannotated parameter(s): guild, current (core/support/server_assist/features/serverlog.py:41:0)
 
 // UNIMPLEMENTED: function `_member_embed` has unannotated parameter(s): member (core/support/server_assist/features/serverlog.py:53:0)
 

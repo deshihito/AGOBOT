@@ -46,7 +46,7 @@
    "src": "core/support/server_assist/features/serverlog.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_send` has unannotated parameter(s): guild, current, embed"
+   "reason": "function `_send` has unannotated parameter(s): guild, current"
   },
   {
    "src": "core/support/server_assist/features/serverlog.py:53:0",

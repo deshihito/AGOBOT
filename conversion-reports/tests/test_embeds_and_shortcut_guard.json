@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 12,
- "full": 4,
+ "full": 5,
  "partial": 1,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest.mock` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   },
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:10:0",

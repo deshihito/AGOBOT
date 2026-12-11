@@ -194,11 +194,11 @@ impl __XlateLogger {
 
 // typing import (Any, Optional) (erased)
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/auto_start.py:28:0)
+pub use crate::core::support::embeds::we;
 
 // UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/auto_start.py:29:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/auto_start.py:30:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

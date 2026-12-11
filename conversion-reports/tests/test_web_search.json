@@ -40,7 +40,7 @@
    "src": "tests/test_web_search.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `status` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `headers` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_web_search.py:65:0",

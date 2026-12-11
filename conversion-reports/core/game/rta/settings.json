@@ -70,7 +70,7 @@
    "src": "core/game/rta/settings.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, wrap_panel_view"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view"
   },
   {
    "src": "core/game/rta/settings.py:21:0",

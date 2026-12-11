@@ -601,7 +601,8 @@ fn __xlate_chr(__n: i64) -> String {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/panel.py:1:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, edit_message_v2, wrap_panel_view (core/vc/music/panel.py:2:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, wrap_panel_view (core/vc/music/panel.py:2:0)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/panel.py:3:0)
 

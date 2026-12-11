@@ -300,7 +300,7 @@ pub use crate::core::vc::rec::common::NOTE_NAMES_SHARP;
 
 // UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink (core/vc/rec/pitch.py:28:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/rec/pitch.py:29:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 pub fn midi_to_freq(midi_num: i64) -> f64 {
     440.0 * __pypow_f64(2.0, __truediv((midi_num - 69 as f64), 12.0))

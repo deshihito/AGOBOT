@@ -181,7 +181,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/globalvc/ui.py:18:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): embed_text (core/vc/globalvc/ui.py:19:0)
+pub use crate::core::support::panel_v2::embed_text;
 
 pub use crate::core::vc::voice_session::VoiceBusy;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/globalvc/ui.py:20:0)

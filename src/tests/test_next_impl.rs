@@ -603,7 +603,16 @@ impl std::fmt::Display for __XlateDatetime {
 
 // UNIMPLEMENTED: class DailyBonusTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_next_impl.py:445:0)
 
-// UNIMPLEMENTED: class _GachaStubRng: field `rarity` has no usable type annotation (from the __init__ parameter) (tests/test_next_impl.py:503:0)
+pub struct _GachaStubRng {
+    pub rarity: String,
+}
+impl _GachaStubRng {
+    pub fn new(rarity: String) -> Self {
+        Self { rarity }
+    }
+    // UNIMPLEMENTED: function `choices` has unannotated parameter(s): population, weights, cum_weights, k (tests/test_next_impl.py:509:4)
+    // UNIMPLEMENTED: function `choice` has unannotated parameter(s): seq (tests/test_next_impl.py:512:4)
+}
 
 // UNIMPLEMENTED: class PityTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_next_impl.py:516:0)
 

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 35,
- "full": 21,
+ "full": 22,
  "partial": 3,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.common` has unresolved symbol(s): can_manage_guild"
-  },
-  {
-   "src": "core/support/worldbox/link_panel.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   },
   {
    "src": "core/support/worldbox/link_panel.py:24:0",

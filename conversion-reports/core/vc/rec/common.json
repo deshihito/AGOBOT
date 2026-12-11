@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 88,
- "full": 67,
+ "full": 68,
  "partial": 9,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
-  },
-  {
-   "src": "core/vc/rec/common.py:68:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   }
  ],
  "partial_notes": [

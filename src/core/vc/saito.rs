@@ -53,7 +53,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/saito.py:5:0)
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/saito.py:6:0)
+pub use crate::core::support::embeds::we;
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/saito.py:7:0)
 
@@ -78,7 +78,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 pub use crate::core::vc::voice_session::VoiceBusy;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/saito.py:19:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/saito.py:20:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 pub use crate::core::vc::voice_media::FRAME_BYTES;
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_mixer_tap, add_receive_sink, remove_audio_source, remove_mixer_tap, remove_receive_sink (core/vc/saito.py:21:0)

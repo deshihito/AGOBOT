@@ -135,7 +135,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 pub const WEBHOOK_URL: &str = "https://discord.com/api/webhooks/999/token-abc";
 
-// UNIMPLEMENTED: class FakeWebhook: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_textlink_persistence.py:33:0)
+// UNIMPLEMENTED: class FakeWebhook: field `url` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_textlink_persistence.py:33:0)
 
 // UNIMPLEMENTED: function `fake_channel` has unannotated parameter(s): channel_id, guild_id (tests/test_gvc_textlink_persistence.py:43:0)
 

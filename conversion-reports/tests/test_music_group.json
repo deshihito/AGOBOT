@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 90,
- "full": 58,
+ "full": 59,
  "partial": 12,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
-  },
-  {
-   "src": "tests/test_music_group.py:42:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): embed_text"
   },
   {
    "src": "tests/test_music_group.py:44:0",

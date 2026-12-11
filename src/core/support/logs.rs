@@ -23,7 +23,7 @@ impl LogSupportMixin {
     // UNIMPLEMENTED: function `show_activity_log_settings` has unannotated parameter(s): interaction (core/support/logs.py:218:4)
     // UNIMPLEMENTED: function `_activity_target` has unannotated parameter(s): guild (core/support/logs.py:239:4)
     // UNIMPLEMENTED: function `_moderation_action_enabled` has unannotated parameter(s): guild (core/support/logs.py:270:4)
-    // UNIMPLEMENTED: function `_send_activity` has unannotated parameter(s): guild, embed (core/support/logs.py:277:4)
+    // UNIMPLEMENTED: function `_send_activity` has unannotated parameter(s): guild (core/support/logs.py:277:4)
     // UNIMPLEMENTED: function `_clip` has unannotated parameter(s): value, limit (core/support/logs.py:289:4)
     // UNIMPLEMENTED: function `message_edit_embed` has unannotated parameter(s): before, after (core/support/logs.py:294:4)
     // UNIMPLEMENTED: function `_recent_audit_entry` has unannotated parameter(s): guild, action (core/support/logs.py:324:4)

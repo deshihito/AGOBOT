@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_embed.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 15,
- "partial": 9,
+ "total": 49,
+ "full": 30,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_server_assist_embed.py:8:0",
@@ -37,22 +37,10 @@
    "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "tests/test_server_assist_embed.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_server_assist_embed.py:32:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "tests/test_server_assist_embed.py:37:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_embed.py:48:0",
@@ -97,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_embed.py:29:33",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_embed.py:12:15",

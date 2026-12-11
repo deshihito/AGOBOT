@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 39,
- "full": 13,
+ "full": 14,
  "partial": 8,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
-  },
-  {
-   "src": "core/vc/globalvc/ui.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): embed_text"
   },
   {
    "src": "core/vc/globalvc/ui.py:20:0",

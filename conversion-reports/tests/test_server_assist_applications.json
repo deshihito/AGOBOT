@@ -40,19 +40,19 @@
    "src": "tests/test_server_assist_applications.py:25:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_applications.py:36:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `edit` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_applications.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `message` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_applications.py:54:0",

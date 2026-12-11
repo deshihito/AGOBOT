@@ -55,7 +55,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/vc/music/search.py:2:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, as_embed_v2, wrap_panel_view (core/vc/music/search.py:3:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, wrap_panel_view (core/vc/music/search.py:3:0)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/search.py:4:0)
 

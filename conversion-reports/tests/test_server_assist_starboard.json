@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_starboard.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 15,
- "partial": 11,
+ "total": 51,
+ "full": 27,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_server_assist_starboard.py:9:0",
@@ -37,22 +37,16 @@
    "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:26:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "tests/test_server_assist_starboard.py:35:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `emoji` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `_users` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_starboard.py:46:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `author` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_starboard.py:60:0",
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:32:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_starboard.py:14:15",

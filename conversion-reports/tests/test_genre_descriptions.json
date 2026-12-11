@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 13,
- "full": 4,
+ "full": 5,
  "partial": 0,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES, SupportPanelView"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): embed_text"
   },
   {
    "src": "tests/test_genre_descriptions.py:17:0",

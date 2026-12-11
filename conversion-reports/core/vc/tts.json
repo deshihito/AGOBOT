@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 301,
- "full": 262,
+ "full": 263,
  "partial": 20,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/vc/tts.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
-  },
-  {
    "src": "core/vc/tts.py:22:0",
    "node": "Import",
    "rule": "project-import",
@@ -64,7 +58,7 @@
    "src": "core/vc/tts.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, as_embed_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
   },
   {
    "src": "core/vc/tts.py:27:0",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 39,
- "full": 11,
+ "full": 12,
  "partial": 8,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.karaoke.sink` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, ensure_model, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, FAILED, MUSIC, logger, KaraokeSink"
-  },
-  {
-   "src": "core/vc/karaoke/entry.py:33:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
    "src": "core/vc/karaoke/entry.py:38:0",

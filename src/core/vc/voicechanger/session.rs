@@ -94,7 +94,7 @@ pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
 
 // UNIMPLEMENTED: project import `core.vc.voicechanger.sink` has unresolved symbol(s): VoiceChangerSink (core/vc/voicechanger/session.py:19:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/voicechanger/session.py:20:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

@@ -204,7 +204,17 @@ impl FakeLoadingMessage {
     }
 }
 
-// UNIMPLEMENTED: class FakeLoadingChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_luna_ai.py:904:0)
+pub struct FakeLoadingChannel {
+    pub id: i64,
+}
+impl FakeLoadingChannel {
+    pub fn new(channel_id: i64) -> Self {
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_luna_ai.py:907:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_luna_ai.py:908:8)
+        Self { id: channel_id }
+    }
+    // UNIMPLEMENTED: function `send` has unannotated parameter(s): content (tests/test_luna_ai.py:910:4)
+}
 
 // UNIMPLEMENTED: class LoadingPlaceholderTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_luna_ai.py:917:0)
 

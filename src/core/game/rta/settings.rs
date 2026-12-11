@@ -87,7 +87,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): _white_embed (core/game/rta/settings.py:19:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, wrap_panel_view (core/game/rta/settings.py:20:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view (core/game/rta/settings.py:20:0)
 
 // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): resolve_display_names (core/game/rta/settings.py:21:0)
 

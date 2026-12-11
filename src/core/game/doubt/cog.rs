@@ -88,7 +88,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.doubt")))
 }
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/game/doubt/cog.py:23:0)
+pub use crate::core::support::embeds::we;
 
 pub const SUIT_ORDER: &[(&str, i64)] = &[("S", 0), ("H", 1), ("D", 2), ("C", 3), ("JK", 4)];
 

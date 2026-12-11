@@ -205,7 +205,9 @@ pub fn __data_logger() -> &'static __XlateLogger {
 }
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"TRPG_CHARACTERS_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(
+        (std::env::var(&"TRPG_CHARACTERS_PATH").ok()).is_some() || _DEFAULT_PATH,
+    )
 }
 
 // UNIMPLEMENTED: class CharacterStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/game/trpg/store.py:27:0)

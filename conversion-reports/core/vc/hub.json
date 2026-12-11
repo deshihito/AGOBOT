@@ -58,7 +58,7 @@
    "src": "core/vc/hub.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, as_embed_v2, track_panel_message"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, track_panel_message"
   },
   {
    "src": "core/vc/hub.py:25:0",

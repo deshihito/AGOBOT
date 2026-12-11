@@ -225,7 +225,7 @@ pub use crate::core::vc::globalvc::lang::LOCALE_LABELS;
 pub use crate::core::leaderboard_image::BoardRow;
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fetch_avatar_bytes, render_leaderboard_png (core/vc/globalvc/manage.py:40:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/globalvc/manage.py:41:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

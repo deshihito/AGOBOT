@@ -210,7 +210,7 @@ pub use crate::core::vc::karaoke::session::SessionMixin;
 
 // UNIMPLEMENTED: project import `core.vc.karaoke.sink` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, ensure_model, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, FAILED, MUSIC, logger, KaraokeSink (core/vc/karaoke/entry.py:32:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/karaoke/entry.py:33:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

@@ -123,6 +123,12 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -346,12 +352,10 @@ pub fn _env_int(name: String, default: i64) -> i64 {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                return Some(
-                    ({
-                        let __d = default.to_string();
-                        std::env::var(&name).unwrap_or(__d)
-                    } as i64),
-                );
+                return Some(__xlate_parse_int(&{
+                    let __d = default.to_string();
+                    std::env::var(&name).unwrap_or(__d)
+                }));
                 None
             }));
         match __try_res_0 {
@@ -440,18 +444,18 @@ pub fn serve(port: i64) {
     );
     println!(
         "Discord login: {} / GitHub: {} / dev login: {} / fake model: {}",
-        if std::env::var(&"DISCORD_CLIENT_ID").ok() {
+        if (std::env::var(&"DISCORD_CLIENT_ID").ok()).is_some() {
             "configured"
         } else {
             "NOT configured"
         },
-        if std::env::var(&"GITHUB_CLIENT_ID").ok() {
+        if (std::env::var(&"GITHUB_CLIENT_ID").ok()).is_some() {
             "configured"
         } else {
             "NOT configured"
         },
         if app.dev_login { "ON" } else { "off" },
-        if std::env::var(&"AGO_HARNESS_FAKE_MODEL").ok() {
+        if (std::env::var(&"AGO_HARNESS_FAKE_MODEL").ok()).is_some() {
             "ON"
         } else {
             "off"

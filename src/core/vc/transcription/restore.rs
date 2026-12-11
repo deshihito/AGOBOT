@@ -205,7 +205,7 @@ pub use crate::core::support::emojis::PAUSE;
 
 // UNIMPLEMENTED: project import `core.vc.transcription.sink` has unresolved symbol(s): TranscriptionSink (core/vc/transcription/restore.py:33:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/transcription/restore.py:34:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

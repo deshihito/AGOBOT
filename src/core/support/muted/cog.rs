@@ -61,7 +61,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.channel_safety` has unresolved symbol(s): is_hidden_channel (core/support/muted/cog.py:7:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, wrap_panel_view (core/support/muted/cog.py:8:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view (core/support/muted/cog.py:8:0)
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/muted/cog.py:9:0)
 

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 292,
- "full": 196,
+ "full": 198,
  "partial": 55,
  "unsupported": [
   {
@@ -143,18 +143,6 @@
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@asynccontextmanager` is unsupported by default"
-  },
-  {
-   "src": "api/app.py:311:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "api/app.py:312:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "api/app.py:315:11",

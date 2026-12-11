@@ -31,7 +31,7 @@
 
 // UNIMPLEMENTED: class _FakeChannel: field `voice_states` has no usable type annotation (from the __init__ parameter) (tests/test_exp_save.py:34:0)
 
-// UNIMPLEMENTED: class _FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_exp_save.py:39:0)
+// UNIMPLEMENTED: class _FakeGuild: field `voice_channels` has no usable type annotation (from the __init__ parameter) (tests/test_exp_save.py:39:0)
 
 // UNIMPLEMENTED: function `_make_cog` has unannotated parameter(s): guilds (tests/test_exp_save.py:49:0)
 

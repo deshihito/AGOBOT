@@ -125,13 +125,36 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_server_assist_warnings.py:22:0)
 
-// UNIMPLEMENTED: class FakeRole: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings.py:25:0)
+pub struct FakeRole {
+    pub id: i64,
+    pub name: String,
+    pub managed: bool,
+}
+impl FakeRole {
+    pub fn new(role_id: i64, name: String) -> Self {
+        Self {
+            id: role_id,
+            name,
+            managed: false,
+        }
+    }
+    pub fn is_default(&self) -> bool {
+        false
+    }
+}
 
-// UNIMPLEMENTED: class FakeUser: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings.py:35:0)
+// UNIMPLEMENTED: class FakeUser: field `roles` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings.py:35:0)
 
-// UNIMPLEMENTED: class FakeMessage: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings.py:48:0)
+pub struct FakeMessage {
+    pub id: i64,
+}
+impl FakeMessage {
+    pub fn new(message_id: i64) -> Self {
+        Self { id: message_id }
+    }
+}
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings.py:53:0)
+// UNIMPLEMENTED: class FakeChannel: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings.py:53:0)
 
 // UNIMPLEMENTED: class FakeGuild: field `panel` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings.py:64:0)
 

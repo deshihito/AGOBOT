@@ -125,7 +125,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class FakeChannel: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_customreplies.py:24:0)
 
-// UNIMPLEMENTED: class FakeMessage: field `content` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_customreplies.py:29:0)
+// UNIMPLEMENTED: class FakeMessage: field `channel` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_customreplies.py:29:0)
 
 // UNIMPLEMENTED: class CustomReplySettingsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_customreplies.py:38:0)
 

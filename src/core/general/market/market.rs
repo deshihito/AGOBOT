@@ -787,7 +787,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"MARKET_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from((std::env::var(&"MARKET_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
 }
 
 pub fn quantize_tokens(amount: f64) -> f64 {

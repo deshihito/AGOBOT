@@ -910,7 +910,7 @@ pub fn encode_full_id(guild_id: i64, channel_id: i64, message_id: i64) -> String
 
 // UNIMPLEMENTED: return type of `decode_full_id` cannot be determined uniquely from its return statements (core/vc/music/common.py:281:0)
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/music/common.py:292:0)
+pub use crate::core::support::embeds::we;
 
 pub fn main() {
     __xlate_install_exc_hook();

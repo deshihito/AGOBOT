@@ -70,7 +70,7 @@
    "src": "tests/test_command_control.py:181:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `guild_id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_command_control.py:188:0",

@@ -73,7 +73,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): can_manage_guild (core/support/worldbox/link_panel.py:21:0)
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/support/worldbox/link_panel.py:22:0)
+pub use crate::core::support::embeds::we;
 
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::SUCCESS;

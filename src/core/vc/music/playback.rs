@@ -239,7 +239,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/playback.py:1:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, as_embed_v2 (core/vc/music/playback.py:2:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2 (core/vc/music/playback.py:2:0)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/playback.py:3:0)
 

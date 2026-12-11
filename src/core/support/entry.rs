@@ -73,7 +73,8 @@ impl __XlateLogger {
 
 // project import `core.support.usage_stats` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, as_panel_v2, edit_panel_v2, track_panel_from_interaction (core/support/entry.py:19:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, track_panel_from_interaction (core/support/entry.py:19:0)
 
 // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): * (core/support/entry.py:20:0)
 

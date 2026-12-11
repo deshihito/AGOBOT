@@ -2,9 +2,9 @@
  "source": "core/game/clan/cog.py",
  "from": "python",
  "to": "rust",
- "total": 28,
- "full": 11,
- "partial": 3,
+ "total": 288,
+ "full": 253,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/clan/cog.py:19:0",
@@ -31,10 +31,100 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, wrap_panel_view"
   },
   {
-   "src": "core/game/clan/cog.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function clan_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/clan/cog.py:42:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clan_of` has no rule"
+  },
+  {
+   "src": "core/game/clan/cog.py:45:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `list_clans` has no rule"
+  },
+  {
+   "src": "core/game/clan/cog.py:52:21",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:52:21",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:50:12",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:56:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `members` has no rule"
+  },
+  {
+   "src": "core/game/clan/cog.py:66:41",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:70:12",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:73:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pending_level_up` has no rule"
+  },
+  {
+   "src": "core/game/clan/cog.py:80:19",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:80:19",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:80:19",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:87:18",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:90:34",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:93:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `cached_display_name` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/clan/cog.py:95:12",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/clan/cog.py:102:0",
@@ -109,6 +199,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/clan/cog.py:49:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/clan/cog.py:57:10",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/game/clan/cog.py:90:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

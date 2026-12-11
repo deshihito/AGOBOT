@@ -2,8 +2,8 @@
  "source": "core/vc/music/playlists.py",
  "from": "python",
  "to": "rust",
- "total": 64,
- "full": 22,
+ "total": 67,
+ "full": 27,
  "partial": 13,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "core/vc/music/playlists.py:3:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, as_embed_v2, as_panel_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, as_panel_v2"
   },
   {
    "src": "core/vc/music/playlists.py:4:0",
@@ -125,18 +125,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/vc/music/playlists.py:48:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/playlists.py:48:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.Embed` has no rule"
   },
   {
    "src": "core/vc/music/playlists.py:53:15",

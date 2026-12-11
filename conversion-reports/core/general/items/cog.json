@@ -2,9 +2,9 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 139,
- "full": 111,
- "partial": 8,
+ "total": 210,
+ "full": 175,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/items/cog.py:21:0",
@@ -91,10 +91,40 @@
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "core/general/items/cog.py:240:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _item_pick_options: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/items/cog.py:248:22",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/items/cog.py:250:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `inventory` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:251:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:252:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:253:21",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/items/cog.py:255:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_item_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/items/cog.py:259:0",
@@ -172,6 +202,18 @@
   },
   {
    "src": "core/general/items/cog.py:107:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/cog.py:244:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/cog.py:251:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

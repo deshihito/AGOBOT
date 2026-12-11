@@ -246,7 +246,9 @@ pub const FLUSH_EVERY_EVENTS: i64 = 5;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"VOICE_RESTORE_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(
+        (std::env::var(&"VOICE_RESTORE_DATA_PATH").ok()).is_some() || _DEFAULT_PATH,
+    )
 }
 
 // UNIMPLEMENTED: function _empty_data: return type annotation has no Rust equivalent in v1 (core/vc/voice_restore.py:60:0)

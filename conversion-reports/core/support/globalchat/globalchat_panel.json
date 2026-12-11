@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 34,
- "full": 20,
+ "full": 21,
  "partial": 1,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_panel.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   },
   {
    "src": "core/support/globalchat/globalchat_panel.py:19:0",

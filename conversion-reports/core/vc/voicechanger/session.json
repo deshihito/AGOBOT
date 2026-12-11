@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 30,
- "full": 7,
+ "full": 8,
  "partial": 4,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voicechanger.sink` has unresolved symbol(s): VoiceChangerSink"
-  },
-  {
-   "src": "core/vc/voicechanger/session.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
    "src": "core/vc/voicechanger/session.py:26:4",

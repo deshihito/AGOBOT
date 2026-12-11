@@ -34,7 +34,7 @@
    "src": "tests/test_fast_html.py:64:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `filename` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `url` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_fast_html.py:76:0",

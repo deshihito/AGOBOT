@@ -123,7 +123,28 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_server_assist_stickyroles.py:21:0)
 
-// UNIMPLEMENTED: class FakeRole: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_stickyroles.py:24:0)
+pub struct FakeRole {
+    pub id: i64,
+    pub mention: String,
+    pub position: i64,
+    pub managed: bool,
+    pub _default: bool,
+}
+impl FakeRole {
+    pub fn new(role_id: i64, position: i64, managed: bool, default: bool) -> Self {
+        Self {
+            id: role_id,
+            mention: format!("<@&{}>", role_id),
+            position,
+            managed,
+            _default: default,
+        }
+    }
+    pub fn is_default(&self) -> bool {
+        self._default
+    }
+    // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_assist_stickyroles.py:35:4)
+}
 
 // UNIMPLEMENTED: class FakeMember: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_stickyroles.py:39:0)
 

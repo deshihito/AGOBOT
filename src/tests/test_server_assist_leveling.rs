@@ -125,7 +125,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class FakeRole: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:24:0)
 
-// UNIMPLEMENTED: class FakeMember: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:36:0)
+// UNIMPLEMENTED: class FakeMember: field `roles` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:36:0)
 
 // UNIMPLEMENTED: class FakeGuild: field `role` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:46:0)
 

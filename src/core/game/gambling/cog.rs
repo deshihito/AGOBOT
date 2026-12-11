@@ -217,6 +217,326 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateColor {
+    value: i64,
+}
+impl __XlateColor {
+    fn new(value: i64) -> Self {
+        Self { value }
+    }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
+        Self {
+            value: (r << 16) + (g << 8) + b,
+        }
+    }
+    fn teal() -> Self {
+        Self::new(0x1abc9c)
+    }
+    fn dark_teal() -> Self {
+        Self::new(0x11806a)
+    }
+    fn green() -> Self {
+        Self::new(0x2ecc71)
+    }
+    fn dark_green() -> Self {
+        Self::new(0x1f8b4c)
+    }
+    fn blue() -> Self {
+        Self::new(0x3498db)
+    }
+    fn dark_blue() -> Self {
+        Self::new(0x206694)
+    }
+    fn purple() -> Self {
+        Self::new(0x9b59b6)
+    }
+    fn dark_purple() -> Self {
+        Self::new(0x71368a)
+    }
+    fn magenta() -> Self {
+        Self::new(0xe91e63)
+    }
+    fn dark_magenta() -> Self {
+        Self::new(0xad1457)
+    }
+    fn gold() -> Self {
+        Self::new(0xf1c40f)
+    }
+    fn dark_gold() -> Self {
+        Self::new(0xc27c0e)
+    }
+    fn orange() -> Self {
+        Self::new(0xe67e22)
+    }
+    fn dark_orange() -> Self {
+        Self::new(0xa84300)
+    }
+    fn red() -> Self {
+        Self::new(0xe74c3c)
+    }
+    fn dark_red() -> Self {
+        Self::new(0x992d22)
+    }
+    fn lighter_grey() -> Self {
+        Self::new(0x95a5a6)
+    }
+    fn dark_grey() -> Self {
+        Self::new(0x607d8b)
+    }
+    fn light_grey() -> Self {
+        Self::new(0x979c9f)
+    }
+    fn darker_grey() -> Self {
+        Self::new(0x546e7a)
+    }
+    fn og_blurple() -> Self {
+        Self::new(0x7289da)
+    }
+    fn blurple() -> Self {
+        Self::new(0x5865f2)
+    }
+    fn greyple() -> Self {
+        Self::new(0x99aab5)
+    }
+    fn dark_theme() -> Self {
+        Self::new(0x1a1a1e)
+    }
+    fn fuchsia() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn yellow() -> Self {
+        Self::new(0xfee75c)
+    }
+    fn brand_green() -> Self {
+        Self::new(0x57f287)
+    }
+    fn brand_red() -> Self {
+        Self::new(0xed4245)
+    }
+    fn pink() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn default() -> Self {
+        Self::new(0)
+    }
+    fn random() -> Self {
+        Self::new(0)
+    }
+}
+impl std::fmt::Display for __XlateColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "#{:06x}", self.value)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateEmbed {
+    title: Option<String>,
+    description: Option<String>,
+    url: Option<String>,
+    color: Option<i64>,
+    timestamp: Option<String>,
+    footer: Option<serde_json::Value>,
+    image: Option<serde_json::Value>,
+    thumbnail: Option<serde_json::Value>,
+    author: Option<serde_json::Value>,
+    fields: Vec<serde_json::Value>,
+}
+impl __XlateEmbed {
+    fn new(
+        title: Option<String>,
+        description: Option<String>,
+        url: Option<String>,
+        color: Option<i64>,
+        timestamp: Option<String>,
+    ) -> Self {
+        Self {
+            title,
+            description,
+            url,
+            color,
+            timestamp,
+            footer: None,
+            image: None,
+            thumbnail: None,
+            author: None,
+            fields: Vec::new(),
+        }
+    }
+    fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
+        self.fields
+            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.clone()
+    }
+    fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index).max(0) as usize
+        } else {
+            (index as usize).min(self.fields.len())
+        };
+        self.fields.insert(
+            i,
+            serde_json::json!({ "inline": inline, "name": name, "value": value }),
+        );
+        self.clone()
+    }
+    fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
+        self.clone()
+    }
+    fn remove_field(&mut self, index: i64) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        if i < self.fields.len() {
+            self.fields.remove(i);
+        }
+        self.clone()
+    }
+    fn clear_fields(&mut self) -> Self {
+        self.fields.clear();
+        self.clone()
+    }
+    fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        if let Some(t) = text {
+            m.insert("text".to_string(), serde_json::Value::String(t));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.footer = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn set_image(&mut self, url: String) -> Self {
+        self.image = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_thumbnail(&mut self, url: String) -> Self {
+        self.thumbnail = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        m.insert("name".to_string(), serde_json::Value::String(name));
+        if let Some(u) = url {
+            m.insert("url".to_string(), serde_json::Value::String(u));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.author = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        if let Some(v) = &self.footer {
+            m.insert("footer".to_string(), v.clone());
+        }
+        if let Some(v) = &self.image {
+            m.insert("image".to_string(), v.clone());
+        }
+        if let Some(v) = &self.thumbnail {
+            m.insert("thumbnail".to_string(), v.clone());
+        }
+        if let Some(v) = &self.author {
+            m.insert("author".to_string(), v.clone());
+        }
+        if !self.fields.is_empty() {
+            m.insert(
+                "fields".to_string(),
+                serde_json::Value::Array(self.fields.clone()),
+            );
+        }
+        m.insert("flags".to_string(), serde_json::json!(0));
+        if let Some(c) = self.color {
+            m.insert("color".to_string(), serde_json::json!(c));
+        }
+        if let Some(t) = &self.timestamp {
+            m.insert(
+                "timestamp".to_string(),
+                serde_json::Value::String(t.clone()),
+            );
+        }
+        m.insert(
+            "type".to_string(),
+            serde_json::Value::String("rich".to_string()),
+        );
+        if let Some(d) = &self.description {
+            if !d.is_empty() {
+                m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(d.clone()),
+                );
+            }
+        }
+        if let Some(u) = &self.url {
+            if !u.is_empty() {
+                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
+            }
+        }
+        if let Some(t) = &self.title {
+            if !t.is_empty() {
+                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
+            }
+        }
+        serde_json::Value::Object(m)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateSelectOption {
+    label: String,
+    value: String,
+    description: Option<String>,
+    emoji: Option<serde_json::Value>,
+    default: bool,
+}
+impl __XlateSelectOption {
+    fn new(
+        label: String,
+        value: String,
+        description: Option<String>,
+        emoji: Option<serde_json::Value>,
+        default: bool,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            description,
+            emoji,
+            default,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        m.insert(
+            "label".to_string(),
+            serde_json::Value::String(self.label.clone()),
+        );
+        m.insert(
+            "value".to_string(),
+            serde_json::Value::String(self.value.clone()),
+        );
+        m.insert("default".to_string(), serde_json::json!(self.default));
+        if let Some(d) = &self.description {
+            m.insert(
+                "description".to_string(),
+                serde_json::Value::String(d.clone()),
+            );
+        }
+        if let Some(e) = &self.emoji {
+            m.insert("emoji".to_string(), e.clone());
+        }
+        serde_json::Value::Object(m)
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -607,7 +927,15 @@ pub const _SLOT_EVENT_LINES: &[(&str, &str)] = &[
 
 pub const _SLOT_RISK_LINE: &str = "⚠️ 6が5つ以上揃うと所持コイン全額没収";
 
-// UNIMPLEMENTED: function _rules_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:118:0)
+pub fn _rules_embed(game: String, title: String) -> __XlateEmbed {
+    __XlateEmbed::new(
+        Some(format!("{}のルール", title)),
+        Some(format!("{}", GAMBLING_RULES[game])),
+        None,
+        Some(GAMBLING_COLOR),
+        None,
+    )
+}
 
 pub const SLOT_BULK_SPINS: i64 = 10;
 
@@ -648,7 +976,9 @@ impl _SessionPanel {
         static DATA: std::sync::OnceLock<Option<i64>> = std::sync::OnceLock::new();
         DATA.get_or_init(|| ()).clone()
     }
-    // UNIMPLEMENTED: function _build_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:156:4)
+    pub fn _build_embed(&self, balance: Option<i64>) -> __XlateEmbed {
+        __xlate_raise("NotImplementedError", String::new());
+    }
     // UNIMPLEMENTED: function panel_files: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:159:4)
     pub async fn _prepare_files(&self) {
         ()
@@ -656,7 +986,9 @@ impl _SessionPanel {
     pub fn _sync_buttons(&self) {
         __xlate_raise("NotImplementedError", String::new());
     }
-    // UNIMPLEMENTED: function embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:173:4)
+    pub fn embed(&self) -> __XlateEmbed {
+        self._build_embed(_SessionPanel::__classvar__last_balance())
+    }
     pub async fn refresh_message(&self) {
         if _SessionPanel::__classvar_message().is_none() {
             return;
@@ -684,7 +1016,65 @@ impl _SessionPanel {
     }
 }
 
-// UNIMPLEMENTED: function _slot_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:233:0)
+pub fn _slot_embed(
+    cog: GamblingCog,
+    user_id: i64,
+    result: Option<String>,
+    balance: Option<i64>,
+    session_pnl: Option<i64>,
+) -> __XlateEmbed {
+    let mut store = cog.store;
+    let mut state = store.user_state(format!("{}", user_id));
+    let mut session = store.session(format!("{}", user_id));
+    if session.is_some() && session["kind"] != "slot" {
+        session = ();
+    }
+    let mut color = GAMBLING_COLOR;
+    if (result).is_some() {
+        if result.contains(&"所持コイン全額没収") {
+            color = 15158332;
+        } else if result.contains(&"超JACKPOT") {
+            color = 15844367;
+        }
+    }
+    let mut embed = __XlateEmbed::new(Some("スロット".to_string()), None, None, Some(color), None);
+    embed.set_footer(Some(_SLOT_RISK_LINE.to_string()), None);
+    if (result).is_some() {
+        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+    }
+    if session.is_some() {
+        embed.add_field(
+            "セッション".to_string(),
+            format!(
+                "消化 **{}** 回／残り **{} / {}** 回",
+                session["total"] - session["remaining"],
+                session["remaining"],
+                session["total"]
+            ),
+            true,
+        );
+    }
+    if session_pnl.is_some() {
+        embed.add_field("セッション収支".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `+,` on a value whose type is not statically known is unsupported")), true);
+    }
+    let mut state_lines: Vec<String> = Vec::new();
+    if state["kakuhen"] > 0 {
+        state_lines.push(format!("⚡ 確変残り **{}** 回", state["kakuhen"]));
+    }
+    if state["internal_mode"] != "NORMAL" {
+        state_lines.push(format!("モード: **{}**", state["internal_mode"]));
+    }
+    state_lines.push(format!(
+        "連勝 {}／連敗 {}",
+        state["win_streak"], state["lose_streak"]
+    ));
+    state_lines.push(format!("6カウンタ: {}", state["six_counter"]));
+    embed.add_field("内部状態".to_string(), state_lines.join("\n"), false);
+    if balance.is_some() {
+        embed.add_field("残高".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+    }
+    embed
+}
 
 // UNIMPLEMENTED: class SlotStartModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:274:0)
 
@@ -755,23 +1145,181 @@ pub fn _double_status_text(cog: GamblingCog, user_id: i64) -> String {
     text
 }
 
-// UNIMPLEMENTED: function _double_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:418:0)
+pub fn _double_embed(
+    cog: GamblingCog,
+    user_id: i64,
+    result: Option<String>,
+    balance: Option<i64>,
+) -> __XlateEmbed {
+    let mut embed = __XlateEmbed::new(
+        Some("ダブルアップ".to_string()),
+        None,
+        None,
+        Some(GAMBLING_COLOR),
+        None,
+    );
+    if (result).is_some() {
+        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+    }
+    embed.add_field("状態".to_string(), _double_status_text(cog, user_id), false);
+    let mut state = cog.store.user_state(format!("{}", user_id));
+    embed.add_field(
+        "内部状態".to_string(),
+        format!(
+            "モード: **{}**\n連勝 {}／連敗 {}",
+            state["internal_mode"], state["win_streak"], state["lose_streak"]
+        ),
+        false,
+    );
+    if balance.is_some() {
+        embed.add_field("残高".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+    }
+    embed
+}
 
 // UNIMPLEMENTED: class BetModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:435:0)
 
 // UNIMPLEMENTED: class DoubleView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:465:0)
 
-// UNIMPLEMENTED: function _blackjack_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:524:0)
+pub fn _blackjack_embed(
+    cog: GamblingCog,
+    user_id: i64,
+    result: Option<String>,
+    balance: Option<i64>,
+    board: bool,
+) -> __XlateEmbed {
+    let mut embed = __XlateEmbed::new(
+        Some("ブラックジャック".to_string()),
+        None,
+        None,
+        Some(GAMBLING_COLOR),
+        None,
+    );
+    if (result).is_some() {
+        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+    }
+    let mut session = cog.store.session(format!("{}", user_id));
+    if session.is_some() && session["kind"] == "blackjack" {
+        if board {
+            embed.set_image(format!(
+                "attachment://{}",
+                crate::core::game::gambling::blackjack_image::FILENAME
+            ));
+        } else {
+            let mut total = crate::core::game::gambling::gambling::calc_total(session["player"]);
+            embed.add_field(
+                "あなたの手札".to_string(),
+                format!("{}（{}）", session["player"], total),
+                true,
+            );
+            embed.add_field(
+                "ディーラー".to_string(),
+                format!("{} ?", session["dealer"][0 as usize]),
+                true,
+            );
+            embed.add_field("ベット".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+        }
+    } else if board {
+        embed.set_image(format!(
+            "attachment://{}",
+            crate::core::game::gambling::blackjack_image::FILENAME
+        ));
+    }
+    if balance.is_some() {
+        embed.add_field("残高".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+    }
+    embed
+}
 
 // UNIMPLEMENTED: class BlackjackView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:553:0)
 
-// UNIMPLEMENTED: function _dice_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:710:0)
+pub fn _dice_embed(
+    cog: GamblingCog,
+    user_id: i64,
+    result: Option<String>,
+    balance: Option<i64>,
+) -> __XlateEmbed {
+    let mut embed = __XlateEmbed::new(
+        Some("ダイスベット".to_string()),
+        None,
+        None,
+        Some(GAMBLING_COLOR),
+        None,
+    );
+    if (result).is_some() {
+        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+    }
+    if balance.is_some() {
+        embed.add_field("残高".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+    }
+    embed
+}
 
 // UNIMPLEMENTED: class DiceModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:720:0)
 
 // UNIMPLEMENTED: class DiceView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:753:0)
 
-// UNIMPLEMENTED: function _duel_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:792:0)
+pub fn _duel_embed(
+    cog: GamblingCog,
+    user_id: i64,
+    result: Option<String>,
+    balance: Option<i64>,
+) -> __XlateEmbed {
+    let mut store = cog.store;
+    let mut embed = __XlateEmbed::new(
+        Some("ブラックジャック対決".to_string()),
+        None,
+        None,
+        Some(GAMBLING_COLOR),
+        None,
+    );
+    let mut own = store.duel_of(format!("{}", user_id));
+    let mut lines: Vec<String> = vec![];
+    if own.is_none() {
+        let mut opens = store.open_duels();
+        if opens {
+            lines.push("**募集中の対決**".to_string());
+            for duel in opens {
+                lines.push(format!("・<@{}> — ベット **{} AGO**", duel["creator"], todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
+            }
+            lines.push("参加ボタンから同じ額をベットして対決できます。".to_string());
+        } else {
+            lines.push("募集中の対決はありません。".to_string());
+        }
+        lines.push("「対決を作る」から自分で募集もできます。".to_string());
+    } else if own["state"] == "waiting" {
+        lines.push(format!("対決を募集中です（ベット **{} AGO**）。相手が参加すると始まります。", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
+    } else {
+        for uid in (own["creator"], own["challenger"]) {
+            if uid.is_none() {
+                continue;
+            }
+            let mut hand = own["hands"].get(uid, vec![]);
+            let mut total = own["totals"].get(uid, 0);
+            let mut stood = if own["stood"].contains(&uid) {
+                "（スタンド）"
+            } else {
+                ""
+            };
+            lines.push(format!(
+                "<@{}>: {} = **{}**{}",
+                uid,
+                map(str, hand).join(" "),
+                total,
+                stood
+            ));
+        }
+        lines.push("21に近い方が勝ちです。バーストすると負けです。".to_string());
+    }
+    embed.description = lines.join("\n");
+    if (result).is_some() {
+        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+    }
+    if balance.is_some() {
+        embed.set_footer(Some(format!("コイン残高: {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))), None);
+    }
+    embed
+}
 
 // UNIMPLEMENTED: class DuelBetModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:831:0)
 

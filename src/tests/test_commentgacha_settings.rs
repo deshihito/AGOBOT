@@ -292,7 +292,7 @@ impl std::fmt::Display for __XlateNamespace {
 
 // UNIMPLEMENTED: class FakeWebhook: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:137:0)
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:142:0)
+// UNIMPLEMENTED: class FakeChannel: field `_messages` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:142:0)
 
 // UNIMPLEMENTED: function `hist_message` has unannotated parameter(s): msg_id, content, author (tests/test_commentgacha_settings.py:177:0)
 
@@ -314,7 +314,7 @@ pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
     ])
 }
 
-// UNIMPLEMENTED: class FakeMessage: field `content` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:191:0)
+// UNIMPLEMENTED: class FakeMessage: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:191:0)
 
 // UNIMPLEMENTED: return type of `settings_dict` cannot be determined uniquely from its return statements (tests/test_commentgacha_settings.py:201:0)
 

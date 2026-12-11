@@ -218,7 +218,7 @@ pub fn _unauthorized(authorization: Option<String>) {
             ""
         }
     };
-    if !(expected) || !(provided.startswith("Bearer ")) || !((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == expected)) {
+    if !(!(expected).is_empty()) || !(provided.startswith("Bearer ")) || !((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == expected)) {
         __xlate_raise("HTTPException", String::new());
     }
 }
@@ -259,13 +259,15 @@ pub async fn lifespan(app: FastAPI) {
         let __d = "".to_string();
         std::env::var(&"DATABASE_URL").unwrap_or(__d)
     }
-    .strip();
+    .trim()
+    .to_string();
     let mut api_key = {
         let __d = "".to_string();
         std::env::var(&"BOT_API_KEY").unwrap_or(__d)
     }
-    .strip();
-    if !(dsn) || !(api_key) {
+    .trim()
+    .to_string();
+    if !(!(dsn).is_empty()) || !(!(api_key).is_empty()) {
         __xlate_raise(
             "RuntimeError",
             format!("{}", "DATABASE_URL and BOT_API_KEY must be configured"),

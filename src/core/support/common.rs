@@ -216,7 +216,8 @@ impl __XlateLogger {
 
 // project import `core.support.usage_stats` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, as_panel_v2, edit_panel_v2 (core/support/common.py:35:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/common.py:35:0)
 
 pub use crate::core::support::messages::CALLBACK_ERROR;
 

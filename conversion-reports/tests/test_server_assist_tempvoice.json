@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 15,
+ "total": 42,
+ "full": 22,
  "partial": 9,
  "unsupported": [
   {
@@ -37,16 +37,10 @@
    "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "tests/test_server_assist_tempvoice.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "tests/test_server_assist_tempvoice.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `edit` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_tempvoice.py:37:0",

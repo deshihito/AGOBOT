@@ -46,7 +46,7 @@
    "src": "tests/test_exp_save.py:39:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `voice_channels` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_exp_save.py:49:0",

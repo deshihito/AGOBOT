@@ -66,7 +66,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/globalchat/globalchat_panel.py:15:0)
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/support/globalchat/globalchat_panel.py:17:0)
+pub use crate::core::support::embeds::we;
 
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::SUCCESS;

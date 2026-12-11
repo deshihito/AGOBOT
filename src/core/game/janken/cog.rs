@@ -137,10 +137,14 @@ pub const BEATS: &[(&str, &str)] = &[
 // UNIMPLEMENTED: function `auto_hand` has unannotated parameter(s): rng (core/game/janken/cog.py:62:0)
 
 pub fn escrow_path() -> PathBuf {
-    std::path::PathBuf::from(
-        std::env::var(&"JANKEN_ESCROW_PATH").ok()
-            || crate::core::support::data_paths::data_path("janken_escrow.json".to_string()),
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"JANKEN_ESCROW_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            crate::core::support::data_paths::data_path("janken_escrow.json".to_string())
+        }
+    })
 }
 
 // UNIMPLEMENTED: class EscrowLedger: field `path` has no usable type annotation (from the __init__ parameter) (core/game/janken/cog.py:74:0)

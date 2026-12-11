@@ -147,7 +147,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (tests/test_music_group.py:41:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): embed_text (tests/test_music_group.py:42:0)
+pub use crate::core::support::panel_v2::embed_text;
 
 // project import `core.vc` resolved via crate::
 

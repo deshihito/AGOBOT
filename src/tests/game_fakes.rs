@@ -144,7 +144,7 @@ impl FakeRole {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): role_id, name (tests/game_fakes.py:95:4)
 }
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/game_fakes.py:99:0)
+// UNIMPLEMENTED: class FakeGuild: field `roles` has no usable type annotation (from the __init__ parameter) (tests/game_fakes.py:99:0)
 
 // UNIMPLEMENTED: class FakeMember: field `id` has no usable type annotation (from the __init__ parameter) (tests/game_fakes.py:123:0)
 

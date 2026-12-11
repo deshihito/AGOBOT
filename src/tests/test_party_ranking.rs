@@ -14,7 +14,7 @@
 
 // UNIMPLEMENTED: class _Res: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_party_ranking.py:12:0)
 
-// UNIMPLEMENTED: class FakeRPCClient: field `missing` has no usable type annotation (from the __init__ parameter) (tests/test_party_ranking.py:17:0)
+// UNIMPLEMENTED: class FakeRPCClient: field `calls` has no usable type annotation (from the __init__ parameter) (tests/test_party_ranking.py:17:0)
 
 // UNIMPLEMENTED: class PartyRankingTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_party_ranking.py:68:0)
 

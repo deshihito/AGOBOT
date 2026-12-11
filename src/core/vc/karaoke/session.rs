@@ -200,7 +200,7 @@ pub use crate::core::vc::karaoke::dsp::clean_text;
 
 // UNIMPLEMENTED: project import `core.vc.karaoke.sink` has unresolved symbol(s): KaraokeSink (core/vc/karaoke/session.py:32:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/karaoke/session.py:33:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

@@ -40,13 +40,13 @@
    "src": "tests/test_server_assist_shiritori_resident.py:81:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `webhook_id` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_shiritori_resident.py:88:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_shiritori_resident.py:99:0",

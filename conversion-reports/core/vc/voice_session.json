@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 167,
- "full": 142,
+ "full": 144,
  "partial": 11,
  "unsupported": [
   {
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "py-import-typing",
    "reason": "import `typing` has runtime use (Any, Callable) and is not erased"
-  },
-  {
-   "src": "core/vc/voice_session.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
-  },
-  {
-   "src": "core/vc/voice_session.py:33:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
    "src": "core/vc/voice_session.py:85:0",

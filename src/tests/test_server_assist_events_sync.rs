@@ -635,7 +635,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_server_assist_events_sync.py:21:0)
 
-// UNIMPLEMENTED: class FakeScheduledEvent: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_events_sync.py:27:0)
+// UNIMPLEMENTED: class FakeScheduledEvent: field `delete` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_events_sync.py:27:0)
 
 // UNIMPLEMENTED: class FakeGuild: field `scheduled` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_events_sync.py:34:0)
 

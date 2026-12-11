@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 57,
- "full": 18,
+ "full": 19,
  "partial": 9,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fetch_avatar_bytes, render_leaderboard_png"
-  },
-  {
-   "src": "core/vc/globalvc/manage.py:41:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
    "src": "core/vc/globalvc/manage.py:47:4",

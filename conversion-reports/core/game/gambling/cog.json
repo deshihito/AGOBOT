@@ -2,9 +2,9 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 306,
- "full": 254,
- "partial": 10,
+ "total": 804,
+ "full": 740,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/gambling/cog.py:36:0",
@@ -49,12 +49,6 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_message_v2, edit_panel_v2, wrap_panel_view"
   },
   {
-   "src": "core/game/gambling/cog.py:118:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _rules_embed: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/game/gambling/cog.py:134:4",
    "node": "Try",
    "rule": "py-try-await",
@@ -73,22 +67,10 @@
    "reason": "class variable `user_id` without a value is unsupported"
   },
   {
-   "src": "core/game/gambling/cog.py:156:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _build_embed: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/game/gambling/cog.py:159:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function panel_files: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/gambling/cog.py:173:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/gambling/cog.py:185:20",
@@ -127,10 +109,28 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/game/gambling/cog.py:233:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _slot_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/gambling/cog.py:237:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `user_state` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:238:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `session` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:260:48",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `+,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/gambling/cog.py:270:45",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:274:0",
@@ -175,10 +175,16 @@
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/game/gambling/cog.py:418:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _double_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/gambling/cog.py:424:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `user_state` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:431:45",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:435:0",
@@ -193,10 +199,22 @@
    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/gambling/cog.py:524:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _blackjack_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/gambling/cog.py:530:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `session` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:544:40",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/gambling/cog.py:549:45",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:553:0",
@@ -205,10 +223,10 @@
    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/gambling/cog.py:710:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _dice_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/gambling/cog.py:716:45",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:720:0",
@@ -223,10 +241,52 @@
    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/gambling/cog.py:792:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _duel_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/gambling/cog.py:796:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `duel_of` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:799:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open_duels` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:804:20",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/gambling/cog.py:811:12",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/gambling/cog.py:817:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:818:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:821:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `map` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/gambling/cog.py:827:30",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:831:0",
@@ -316,6 +376,18 @@
   },
   {
    "src": "core/game/gambling/cog.py:218:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/cog.py:802:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/cog.py:814:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

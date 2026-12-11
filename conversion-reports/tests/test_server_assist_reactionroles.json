@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_reactionroles.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 14,
+ "total": 49,
+ "full": 27,
  "partial": 9,
  "unsupported": [
   {
@@ -43,28 +43,28 @@
    "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "tests/test_server_assist_reactionroles.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_reactionroles.py:32:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__ge__` has unannotated parameter(s): other"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:36:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `roles` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:45:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `reactions` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:52:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `message` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:63:0",

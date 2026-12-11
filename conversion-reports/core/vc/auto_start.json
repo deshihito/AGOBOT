@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 137,
- "full": 104,
+ "full": 106,
  "partial": 10,
  "unsupported": [
   {
@@ -19,22 +19,10 @@
    "reason": "import `contextvars` has no Rust mapping"
   },
   {
-   "src": "core/vc/auto_start.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
-  },
-  {
    "src": "core/vc/auto_start.py:29:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
-  },
-  {
-   "src": "core/vc/auto_start.py:30:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
    "src": "core/vc/auto_start.py:53:0",

@@ -2,8 +2,8 @@
  "source": "core/game/hub/cog.py",
  "from": "python",
  "to": "rust",
- "total": 236,
- "full": 191,
+ "total": 324,
+ "full": 281,
  "partial": 8,
  "unsupported": [
   {
@@ -67,22 +67,10 @@
    "reason": "function `_send_preview_notice` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/game/hub/cog.py:154:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function hub_embed: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/hub/cog.py:163:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function detail_embed: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/hub/cog.py:173:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function rules_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/hub/cog.py:175:77",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/game/hub/cog.py:188:0",

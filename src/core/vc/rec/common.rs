@@ -124,7 +124,7 @@ pub const STATUS_UPDATE_INTERVAL: f64 = 5.0;
 
 pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/rec/common.py:68:0)
+pub use crate::core::support::embeds::we;
 
 pub const NOTE_NAMES_SHARP: &[&str] = &[
     "C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B",

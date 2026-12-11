@@ -16,7 +16,7 @@
    "src": "core/vc/music/panel.py:2:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, edit_message_v2, wrap_panel_view"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, wrap_panel_view"
   },
   {
    "src": "core/vc/music/panel.py:3:0",

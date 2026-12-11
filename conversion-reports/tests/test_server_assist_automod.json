@@ -40,13 +40,13 @@
    "src": "tests/test_server_assist_automod.py:24:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `timeout` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_automod.py:35:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_automod.py:46:0",

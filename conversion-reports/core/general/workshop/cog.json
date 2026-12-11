@@ -2,9 +2,9 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 155,
- "full": 125,
- "partial": 8,
+ "total": 306,
+ "full": 271,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/general/workshop/cog.py:23:0",
@@ -97,16 +97,22 @@
    "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/workshop/cog.py:164:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _workshop_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/workshop/cog.py:174:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/workshop/cog.py:197:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _craft_embed: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/workshop/cog.py:187:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `removeprefix` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:189:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/workshop/cog.py:219:0",
@@ -184,6 +190,30 @@
   },
   {
    "src": "core/general/workshop/cog.py:148:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:173:18",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:176:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:191:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:206:12",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

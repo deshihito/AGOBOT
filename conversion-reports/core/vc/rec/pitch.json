@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 203,
- "full": 160,
+ "full": 161,
  "partial": 12,
  "unsupported": [
   {
@@ -83,12 +83,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink"
-  },
-  {
-   "src": "core/vc/rec/pitch.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
    "src": "core/vc/rec/pitch.py:41:35",

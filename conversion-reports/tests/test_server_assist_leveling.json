@@ -46,7 +46,7 @@
    "src": "tests/test_server_assist_leveling.py:36:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `roles` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_leveling.py:46:0",

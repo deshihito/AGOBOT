@@ -76,7 +76,7 @@
    "src": "tests/test_radio.py:134:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `voice_client` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_radio.py:150:0",

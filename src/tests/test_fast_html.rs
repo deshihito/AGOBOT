@@ -661,7 +661,7 @@ pub fn _verify_token(token: String, key: Vec<u8>) -> Value {
     serde_json::from_str::<serde_json::Value>(&_b64url_decode(payload_b64)).unwrap()
 }
 
-// UNIMPLEMENTED: class _Att: field `filename` has no usable type annotation (from the __init__ parameter) (tests/test_fast_html.py:64:0)
+// UNIMPLEMENTED: class _Att: field `url` has no usable type annotation (from the __init__ parameter) (tests/test_fast_html.py:64:0)
 
 // UNIMPLEMENTED: class _Msg: field `attachments` has no usable type annotation (from the __init__ parameter) (tests/test_fast_html.py:76:0)
 

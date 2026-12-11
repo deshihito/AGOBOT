@@ -2,8 +2,8 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 110,
- "full": 49,
+ "total": 116,
+ "full": 53,
  "partial": 16,
  "unsupported": [
   {
@@ -199,10 +199,22 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_luna_ai.py:904:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_luna_ai.py:907:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_luna_ai.py:908:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_luna_ai.py:910:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `send` has unannotated parameter(s): content"
   },
   {
    "src": "tests/test_luna_ai.py:917:0",

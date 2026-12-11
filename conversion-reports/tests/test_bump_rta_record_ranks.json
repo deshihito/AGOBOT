@@ -58,7 +58,7 @@
    "src": "tests/test_bump_rta_record_ranks.py:87:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `combined_ranks` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `rpc_calls` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:229:0",

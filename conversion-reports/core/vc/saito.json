@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 25,
- "full": 5,
+ "full": 7,
  "partial": 4,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/saito.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   },
   {
    "src": "core/vc/saito.py:7:0",
@@ -41,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager"
-  },
-  {
-   "src": "core/vc/saito.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
    "src": "core/vc/saito.py:21:0",

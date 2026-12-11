@@ -128,9 +128,14 @@ pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
 }
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(
-        std::env::var(&"DAILY_REPORT_DATA_PATH").ok() || __data__DEFAULT_PATH(),
-    )
+    std::path::PathBuf::from({
+        let __v = (std::env::var(&"DAILY_REPORT_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            __data__DEFAULT_PATH()
+        }
+    })
 }
 
 // UNIMPLEMENTED: class DailyReportStore: inheritance from DirtyFlushMixin is not supported in v1 (core/support/daily_report/store.py:70:0)

@@ -719,7 +719,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 100;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"USAGE_STATS_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from((std::env::var(&"USAGE_STATS_PATH").ok()).is_some() || _DEFAULT_PATH)
 }
 
 pub fn _today_key(now: __XlateDatetime) -> String {

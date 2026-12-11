@@ -64,7 +64,7 @@
    "src": "tests/game_fakes.py:99:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `roles` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/game_fakes.py:123:0",

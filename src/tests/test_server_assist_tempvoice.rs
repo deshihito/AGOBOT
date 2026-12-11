@@ -123,9 +123,20 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_server_assist_tempvoice.py:21:0)
 
-// UNIMPLEMENTED: class FakeRole: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_tempvoice.py:24:0)
+pub struct FakeRole {
+    pub id: i64,
+    pub mention: String,
+}
+impl FakeRole {
+    pub fn new(role_id: i64) -> Self {
+        Self {
+            id: role_id,
+            mention: format!("<@&{}>", role_id),
+        }
+    }
+}
 
-// UNIMPLEMENTED: class FakeMessage: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_tempvoice.py:30:0)
+// UNIMPLEMENTED: class FakeMessage: field `edit` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_tempvoice.py:30:0)
 
 // UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_tempvoice.py:37:0)
 

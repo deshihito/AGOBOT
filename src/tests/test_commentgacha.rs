@@ -280,7 +280,7 @@ impl std::fmt::Display for __XlateNamespace {
 
 // UNIMPLEMENTED: class FakeWebhook: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha.py:29:0)
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha.py:34:0)
+// UNIMPLEMENTED: class FakeChannel: field `_messages` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha.py:34:0)
 
 // UNIMPLEMENTED: function `hist_message` has unannotated parameter(s): msg_id, content, author, webhook_id, attachments, mentions, role_mentions (tests/test_commentgacha.py:73:0)
 
@@ -310,7 +310,7 @@ pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
     ])
 }
 
-// UNIMPLEMENTED: class FakeMessage: field `content` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha.py:96:0)
+// UNIMPLEMENTED: class FakeMessage: field `author` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha.py:96:0)
 
 // UNIMPLEMENTED: class CommentGachaCogTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_commentgacha.py:111:0)
 

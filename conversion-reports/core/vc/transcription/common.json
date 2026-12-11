@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 102,
- "full": 76,
+ "full": 77,
  "partial": 8,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `functools` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/transcription/common.py:85:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   },
   {
    "src": "core/vc/transcription/common.py:31:4",

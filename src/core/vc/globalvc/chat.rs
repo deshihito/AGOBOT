@@ -191,11 +191,11 @@ pub use crate::core::support::messages::room_not_found;
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/chat.py:22:0)
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/globalvc/chat.py:23:0)
+pub use crate::core::support::embeds::we;
 
 pub use crate::core::support::emojis::FAILED;
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/globalvc/chat.py:25:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): * (core/vc/globalvc/chat.py:31:0)
 

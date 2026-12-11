@@ -52,7 +52,7 @@ pub fn make_catalog() -> Value {
 
 // UNIMPLEMENTED: class CustomIdTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_panel_recovery.py:47:0)
 
-// UNIMPLEMENTED: class FakeResponse: field `_done` has no usable type annotation (from the __init__ parameter) (tests/test_panel_recovery.py:157:0)
+// UNIMPLEMENTED: class FakeResponse: field `calls` has no usable type annotation (from the __init__ parameter) (tests/test_panel_recovery.py:157:0)
 
 // UNIMPLEMENTED: class FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_panel_recovery.py:170:0)
 

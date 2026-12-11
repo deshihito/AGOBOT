@@ -16,7 +16,7 @@
    "src": "core/vc/music/playback.py:2:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, as_embed_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
    "src": "core/vc/music/playback.py:3:0",

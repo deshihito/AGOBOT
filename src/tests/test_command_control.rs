@@ -165,7 +165,7 @@ impl FakeKV {
 
 // UNIMPLEMENTED: class FakeResponse: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_command_control.py:170:0)
 
-// UNIMPLEMENTED: class FakeInteraction: field `guild_id` has no usable type annotation (from the __init__ parameter) (tests/test_command_control.py:181:0)
+// UNIMPLEMENTED: class FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_command_control.py:181:0)
 
 // UNIMPLEMENTED: class GuardTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_command_control.py:188:0)
 

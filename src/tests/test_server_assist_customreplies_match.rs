@@ -282,7 +282,7 @@ impl std::fmt::Display for __XlateNamespace {
 
 // UNIMPLEMENTED: class NormalizeMatchTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_server_assist_customreplies_match.py:60:0)
 
-// UNIMPLEMENTED: class FakeAuthor: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_customreplies_match.py:77:0)
+// UNIMPLEMENTED: class FakeAuthor: field `roles` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_customreplies_match.py:77:0)
 
 pub struct FakeGuild {
     pub id: i64,

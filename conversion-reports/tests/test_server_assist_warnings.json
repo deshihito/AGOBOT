@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_warnings.py",
  "from": "python",
  "to": "rust",
- "total": 37,
- "full": 15,
- "partial": 10,
+ "total": 50,
+ "full": 29,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_server_assist_warnings.py:8:0",
@@ -37,28 +37,16 @@
    "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "tests/test_server_assist_warnings.py:25:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "tests/test_server_assist_warnings.py:35:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:48:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `roles` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_warnings.py:53:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_warnings.py:64:0",
@@ -109,6 +97,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_warnings.py:31:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_default` inferred as `bool`"
   },
   {
    "src": "tests/test_server_assist_warnings.py:13:15",

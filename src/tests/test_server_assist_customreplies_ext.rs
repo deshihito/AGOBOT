@@ -123,7 +123,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: class FakeRole: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_customreplies_ext.py:23:0)
 
-// UNIMPLEMENTED: class FakeAuthor: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_customreplies_ext.py:32:0)
+// UNIMPLEMENTED: class FakeAuthor: field `roles` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_customreplies_ext.py:32:0)
 
 // UNIMPLEMENTED: class FakeGuild: field `role` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_customreplies_ext.py:49:0)
 

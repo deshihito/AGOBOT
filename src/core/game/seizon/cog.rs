@@ -627,7 +627,8 @@ impl std::fmt::Display for __XlateDatetime {
 pub use crate::core::support::api_client::is_connection_error;
 pub use crate::core::support::api_client::API_NOT_CONFIGURED_MESSAGE;
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, wrap_panel_view (core/game/seizon/cog.py:32:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view (core/game/seizon/cog.py:32:0)
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/seizon/cog.py:33:0)
 

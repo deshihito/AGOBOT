@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/warnings.py",
  "from": "python",
  "to": "rust",
- "total": 101,
- "full": 58,
+ "total": 152,
+ "full": 111,
  "partial": 15,
  "unsupported": [
   {
@@ -89,18 +89,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `can_warn` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:157:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_panel_embed: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:168:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_log_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:182:0",

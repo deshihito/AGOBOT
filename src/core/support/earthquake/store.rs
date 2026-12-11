@@ -92,7 +92,9 @@ pub const EARTHQUAKE_SECTION: &str = "earthquake";
 pub const DEFAULT_MIN_SCALE: i64 = 30;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"EARTHQUAKE_FEED_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(
+        (std::env::var(&"EARTHQUAKE_FEED_PATH").ok()).is_some() || _DEFAULT_PATH,
+    )
 }
 
 // UNIMPLEMENTED: function `_support_int` has unannotated parameter(s): value (core/support/earthquake/store.py:38:0)

@@ -131,8 +131,9 @@ pub fn local_dsn() -> String {
         let __d = "".to_string();
         std::env::var(&"DATABASE_URL").unwrap_or(__d)
     }
-    .strip();
-    if !(dsn) {
+    .trim()
+    .to_string();
+    if !(!(dsn).is_empty()) {
         // UNIMPLEMENTED: import `dotenv` has no Rust mapping (tools/import_bot_kv_json.py:73:8)
         let mut env_file = std::path::PathBuf::from({
             let __d = "/etc/bot-postgres-api.env".to_string();
@@ -145,7 +146,7 @@ pub fn local_dsn() -> String {
         .trim()
         .to_string();
     }
-    if !(dsn) {
+    if !(!(dsn).is_empty()) {
         __xlate_raise("SystemExit", format!("{}", "Set DATABASE_URL to the local PostgreSQL botdb connection; the value is never printed"));
     }
     let mut info = conninfo_to_dict(dsn);

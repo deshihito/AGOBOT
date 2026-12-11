@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 42,
- "full": 13,
+ "full": 14,
  "partial": 8,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.karaoke.sink` has unresolved symbol(s): KaraokeSink"
-  },
-  {
-   "src": "core/vc/karaoke/session.py:33:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
    "src": "core/vc/karaoke/session.py:39:4",

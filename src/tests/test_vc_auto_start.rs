@@ -158,19 +158,33 @@ impl FakeKV {
 
 // UNIMPLEMENTED: class PlanTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_vc_auto_start.py:78:0)
 
-// UNIMPLEMENTED: class FakeMember: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:111:0)
+// UNIMPLEMENTED: class FakeMember: field `voice` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:111:0)
 
-// UNIMPLEMENTED: class FakeVoiceChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:119:0)
+// UNIMPLEMENTED: class FakeVoiceChannel: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:119:0)
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_vc_auto_start.py:127:0)
 
-// UNIMPLEMENTED: class FakeTextChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:143:0)
+// UNIMPLEMENTED: class FakeTextChannel: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:143:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:164:0)
+// UNIMPLEMENTED: class FakeGuild: field `voice_client` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:164:0)
 
 // UNIMPLEMENTED: class FakeSession: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:175:0)
 
-// UNIMPLEMENTED: class FakeTTSCog: field `fail` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:184:0)
+pub struct FakeTTSCog {
+    pub read_channels: Value,
+    pub calls: i64,
+    pub fail: bool,
+}
+impl FakeTTSCog {
+    pub fn new(fail: bool) -> Self {
+        Self {
+            read_channels: serde_json::json!({}),
+            calls: 0,
+            fail,
+        }
+    }
+    // UNIMPLEMENTED: function `_start_impl` has unannotated parameter(s): r, channel (tests/test_vc_auto_start.py:190:4)
+}
 
 pub struct FakeTranscriptionCog {
     pub sessions: Value,

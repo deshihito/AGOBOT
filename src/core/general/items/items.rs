@@ -799,7 +799,7 @@ impl std::fmt::Display for ItemError {
 }
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"ITEMS_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from((std::env::var(&"ITEMS_DATA_PATH").ok()).is_some() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/items/items.py:557:0)

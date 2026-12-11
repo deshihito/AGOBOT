@@ -102,7 +102,7 @@ pub const DEFAULT_FADE_MS: f64 = 5.0;
 
 // UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/voicechanger/common.py:40:0)
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/voicechanger/common.py:41:0)
+pub use crate::core::support::embeds::we as _shared_we;
 
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger"));

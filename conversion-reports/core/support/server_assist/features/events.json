@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 115,
- "full": 57,
+ "total": 120,
+ "full": 63,
  "partial": 26,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_status_label` has unannotated parameter(s): entry"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:176:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_panel_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/server_assist/features/events.py:187:0",

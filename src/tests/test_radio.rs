@@ -43,7 +43,7 @@ pub use crate::core::vc::voice_session::VoiceSession;
 
 // UNIMPLEMENTED: class FakeVoiceClient: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_radio.py:105:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_radio.py:134:0)
+// UNIMPLEMENTED: class FakeGuild: field `voice_client` has no usable type annotation (from the __init__ parameter) (tests/test_radio.py:134:0)
 
 pub struct FakeUser {}
 impl FakeUser {

@@ -249,7 +249,7 @@ pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];
 
 // UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/transcription/common.py:84:0)
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/transcription/common.py:85:0)
+pub use crate::core::support::embeds::we as _shared_we;
 
 pub fn main() {
     __xlate_install_exc_hook();

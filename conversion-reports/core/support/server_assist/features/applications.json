@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/applications.py",
  "from": "python",
  "to": "rust",
- "total": 101,
- "full": 54,
+ "total": 106,
+ "full": 60,
  "partial": 16,
  "unsupported": [
   {
@@ -95,12 +95,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function settings: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:103:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_panel_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/server_assist/features/applications.py:113:0",

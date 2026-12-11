@@ -209,7 +209,7 @@ pub const NEW_MUSIC: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: class _FakeResponse: field `modal` has no usable type annotation (from the __init__ parameter) (tests/test_vc_split_entries.py:85:0)
 
-// UNIMPLEMENTED: class _FakeInteraction: field `guild_id` has no usable type annotation (from the __init__ parameter) (tests/test_vc_split_entries.py:105:0)
+// UNIMPLEMENTED: class _FakeInteraction: field `response` has no usable type annotation (from the __init__ parameter) (tests/test_vc_split_entries.py:105:0)
 
 // UNIMPLEMENTED: function `_hub` has unannotated parameter(s): cogs (tests/test_vc_split_entries.py:115:0)
 

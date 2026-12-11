@@ -234,7 +234,9 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 pub const HISTORY_TOP_PER_USER: i64 = 25;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from(std::env::var(&"MUSIC_HISTORY_DATA_PATH").ok() || _DEFAULT_PATH)
+    std::path::PathBuf::from(
+        (std::env::var(&"MUSIC_HISTORY_DATA_PATH").ok()).is_some() || _DEFAULT_PATH,
+    )
 }
 
 pub fn track_key(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {

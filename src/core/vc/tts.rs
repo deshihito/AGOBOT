@@ -793,7 +793,7 @@ fn __xlate_chr(__n: i64) -> String {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/tts.py:16:0)
 
-// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/tts.py:17:0)
+pub use crate::core::support::embeds::we;
 
 pub use crate::core::support::emojis::FAILED;
 
@@ -813,7 +813,8 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/tts.py:24:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, as_embed_v2 (core/vc/tts.py:25:0)
+pub use crate::core::support::panel_v2::as_embed_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/vc/tts.py:25:0)
 
 // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): * (core/vc/tts.py:27:0)
 
