@@ -909,6 +909,9 @@ pub fn test_handle_message_concurrent_posts_do_not_lose_entries() {
             })
             .clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     } == vec![
         "1通目".to_string(),

@@ -189,6 +189,9 @@ pub fn dice_text(dice: Vec<i64>) -> String {
     {
         let mut __v = dice.clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     }
     .iter()

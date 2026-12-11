@@ -27,6 +27,16 @@ pub const FEATURE_COMMENTGACHA: &str = "commentgacha";
 
 pub const FEATURE_IMAKITA: &str = "imakita";
 
+pub fn __data_FEATURES() -> &'static (String, String) {
+    static DATA: std::sync::OnceLock<(String, String)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            FEATURE_COMMENTGACHA.to_string(),
+            FEATURE_IMAKITA.to_string(),
+        )
+    })
+}
+
 pub async fn ensure_loaded() {
     (_store.load_all()).await;
 }
@@ -42,7 +52,6 @@ pub async fn ensure_loaded() {
 // UNIMPLEMENTED: function `set_store_for_tests` has unannotated parameter(s): store (core/general/optout.py:80:0)
 
 pub fn main() {
-    let mut FEATURES = (FEATURE_COMMENTGACHA, FEATURE_IMAKITA);
     let mut FEATURE_LABELS = HashMap::from([
         (
             FEATURE_COMMENTGACHA.to_string(),

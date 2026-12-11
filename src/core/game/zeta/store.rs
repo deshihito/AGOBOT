@@ -222,7 +222,7 @@ impl CustomSituationStore {
             ".tmp"
         ));
         // UNIMPLEMENTED: `with` context manager is unsupported (core/game/zeta/store.py:71:8)
-        os.replace(tmp, self.path);
+        std::fs::rename(&tmp, &self.path).unwrap();
     }
     pub async fn _save(&self) -> bool {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/zeta/store.py:78:8)

@@ -2,7 +2,7 @@
 
 変換元：deshihito/BOT main `efb87c4`（Python 922 本。
 前回変換元 `0b5528a` との差分は web の tsx 3 件のみで、Python は同一）
-エンジン：deshihito/code-xlate main `fe992a9`（PR #22 マージ済み）、
+エンジン：deshihito/code-xlate main `1e97570`（PR #23 マージ済み）、
 Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 変換時間：5.8 秒（922 本）
 
@@ -12,15 +12,15 @@ Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 |---|---|---|
 | Python ファイル | 922 | 922 |
 | 変換成功 | 922（失敗 0） | 922（失敗 0） |
-| 総ノード数 | 82,694 | 76,737 |
-| 変換済みノード | 70,624（85.40%） | 57,646（75.12%） |
-| うち full | 64,570 | 51,489 |
-| うち partial | 6,054 | 6,157 |
-| 未対応ノード | 12,070（14.60%） | 19,091（24.88%） |
+| 総ノード数 | 82,740 | 76,737 |
+| 変換済みノード | 70,686（85.43%） | 57,646（75.12%） |
+| うち full | 64,622 | 51,489 |
+| うち partial | 6,064 | 6,157 |
+| 未対応ノード | 12,054（14.57%） | 19,091（24.88%） |
 | LLM が埋めた箇所 | 0 | 0 |
 
 総ノード数の減少はエンジン側の会計統一（code-xlate PR #11）によるもので、
-PR #21 時点は 85.05% / 未対応 12,087 / cargo 4,548。PR #22 で discord Embed/Color/SelectOption・フィールド型推論を追加（総ノード +1,859 は Embed 注釈関数と Fake 系クラス本体の計上開始による）。
+PR #22 時点は 85.40% / 未対応 12,070 / cargo 4,576。PR #23 で const dict メソッド・sorted kwargs・内包表記グローバルを追加。
 
 ### 未対応ノードの上位カテゴリ（ノード種別）
 
@@ -29,8 +29,8 @@ PR #21 時点は 85.05% / 未対応 12,087 / cargo 4,548。PR #22 で discord Em
 | Import | 3,342 |
 | Function | 2,513 |
 | Class | 2,382 |
-| MethodCall | 1,683 |
-| Call | 1,515 |
+| MethodCall | 1,680 |
+| Call | 1,502 |
 | AnnAssign | 121 |
 | Try | 123 |
 | Slice | 71 |
@@ -43,7 +43,7 @@ PR #21 時点は 85.05% / 未対応 12,087 / cargo 4,548。PR #22 で discord Em
 
 | 件数 | 理由 |
 |---|---|
-| 551 | keyword arguments are not supported |
+| 540 | keyword arguments are not supported |
 | 712 | inheritance from unittest.TestCase is not supported in v1 |
 | 389 | import `discord` has no Rust mapping |
 | 354 | import `unittest` has no Rust mapping |
@@ -68,7 +68,7 @@ PR #21 時点は 85.05% / 未対応 12,087 / cargo 4,548。PR #22 で discord Em
 
 ## 3. ビルド到達点（cargo check）
 
-- 結果：失敗。エラー 4,576 件（2026-12-06版 8,853 件、-48%）。
+- 結果：失敗。エラー 4,574 件（2026-12-06版 8,853 件、-48%）。
 - エラーのあるファイル 640 本、エラー 0 は 289 本（前回 198 本）。
 - `cargo test` はビルドが通らないため実行段階に未到達。
 - 依存はエンジン生成の `Cargo.toml` 通り：regex / serde_json / zip。
@@ -77,11 +77,11 @@ PR #21 時点は 85.05% / 未対応 12,087 / cargo 4,548。PR #22 で discord Em
 
 | コード | 件数 | 内容 |
 |---|---|---|
-| E0425 | 2,484 | 未解決の名前（未対応 import・未変換項目の参照） |
+| E0425 | 2,475 | 未解決の名前（未対応 import・未変換項目の参照） |
 | E0308 | 1,013 | 型不一致 |
-| E0599 | 331 | メソッドなし |
+| E0599 | 338 | メソッドなし |
 | E0609 | 141 | フィールドなし |
-| E0277 | 244 | トレイト未実装 |
+| E0277 | 241 | トレイト未実装 |
 | E0606 | 65 | 代入先が不正 |
 | その他 | 151 | E0433 / E0369 / E0434 / E0061 等 |
 

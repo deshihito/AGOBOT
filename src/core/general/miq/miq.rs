@@ -921,7 +921,15 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
     let mut discovered: Vec<(String, String, String)> = vec![];
     for entry in {
         let mut __v = _MIQ_ASSET_FONTS.iterdir().clone();
-        __v.sort();
+        let __kf = |p| p.name.lower();
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
         __v
     } {
         if !(entry.is_file()) || !(".ttf", ".otf", ".ttc").contains(&entry.suffix.lower()) {
@@ -1495,7 +1503,7 @@ pub fn _miq_write_file(payload: String) {
     MIQ_FILE.parent.mkdir();
     let mut tmp = MIQ_FILE.with_name(MIQ_FILE.name + ".tmp");
     // UNIMPLEMENTED: `with` context manager is unsupported (core/general/miq/miq.py:1030:4)
-    os.replace(tmp, MIQ_FILE);
+    std::fs::rename(&tmp, &MIQ_FILE).unwrap();
 }
 
 // UNIMPLEMENTED: function _miq_root: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:1037:0)

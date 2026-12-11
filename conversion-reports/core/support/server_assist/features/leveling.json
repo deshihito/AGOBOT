@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/leveling.py",
  "from": "python",
  "to": "rust",
- "total": 125,
- "full": 101,
+ "total": 129,
+ "full": 106,
  "partial": 8,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/leveling.py:117:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_assist/features/leveling.py:120:0",

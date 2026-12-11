@@ -687,6 +687,11 @@ pub const CARD_H: i64 = 164;
 
 pub const _CARD_GAP: i64 = 14;
 
+pub fn __data__HAND_MAX_W() -> &'static i64 {
+    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| BOARD_W - 80)
+}
+
 pub const FELT_TOP: (i64, i64, i64) = (15, 23, 52);
 
 pub const FELT_BOTTOM: (i64, i64, i64) = (7, 55, 62);
@@ -802,8 +807,8 @@ pub fn _hand_xs(count: i64) -> Vec<i64> {
     }
     let mut step = CARD_W + _CARD_GAP;
     let mut total_w = CARD_W + step * (count - 1);
-    if total_w > _HAND_MAX_W {
-        step = __floordiv(_HAND_MAX_W - CARD_W, count - 1);
+    if total_w > __data__HAND_MAX_W() {
+        step = __floordiv(__data__HAND_MAX_W() - CARD_W, count - 1);
         total_w = CARD_W + step * (count - 1);
     }
     let mut start = __floordiv(BOARD_W - total_w, 2);
@@ -974,7 +979,6 @@ pub fn render_blackjack_png(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _HAND_MAX_W = BOARD_W - 80;
         let mut _RED_SUITS = ("heart", "diamond")
             .into_iter()
             .copied()

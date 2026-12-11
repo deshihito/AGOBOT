@@ -846,6 +846,9 @@ pub fn craft_panel_rows(cog: WorkshopCog, user_id: i64) -> Vec<PanelRow> {
     {
         let mut __v = inventory.items().clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     }
     .into_iter()

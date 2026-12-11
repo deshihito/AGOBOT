@@ -1058,7 +1058,10 @@ pub const _LAZY_FEATURE_MODULES: &[(&str, &str)] = &[
 ];
 
 pub fn __getattr__(name: String) -> Value {
-    let mut _module_path = _LAZY_FEATURE_MODULES.get(name);
+    let mut _module_path = _LAZY_FEATURE_MODULES
+        .iter()
+        .find(|(__k, _)| *__k == name)
+        .map(|(_, __v)| *__v);
     if _module_path.is_some() {
         let mut _module = importlib.import_module(_module_path);
         return getattr(_module, name);

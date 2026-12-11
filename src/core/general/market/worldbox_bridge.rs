@@ -772,6 +772,17 @@ pub const KIND_SELL: &str = "sell";
 
 pub const KIND_CONVERT: &str = "convert";
 
+pub fn __data__KINDS() -> &'static (String, String, String) {
+    static DATA: std::sync::OnceLock<(String, String, String)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            KIND_BUY.to_string(),
+            KIND_SELL.to_string(),
+            KIND_CONVERT.to_string(),
+        )
+    })
+}
+
 pub fn _now_ms() -> i64 {
     (std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -791,7 +802,6 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut JST =
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
-        let mut _KINDS = (KIND_BUY, KIND_SELL, KIND_CONVERT);
         let mut BuyFn = Callable[(vec![int, int], Awaitable[dict[(str, Any)]])];
         let mut SellFn = Callable[(vec![int, float], Awaitable[dict[(str, Any)]])];
         let mut ConvertFn = Callable[(vec![int, int], Awaitable[dict[(str, Any)]])];

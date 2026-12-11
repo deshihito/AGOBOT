@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/__init__.py",
  "from": "python",
  "to": "rust",
- "total": 97,
- "full": 71,
+ "total": 104,
+ "full": 80,
  "partial": 8,
  "unsupported": [
   {
@@ -85,12 +85,6 @@
    "reason": "variable(s) assigned inside `try`/`except` (_features, package) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/__init__.py:159:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "core/support/server_assist/__init__.py:159:23",
    "node": "Call",
    "rule": null,
@@ -107,12 +101,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:174:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [

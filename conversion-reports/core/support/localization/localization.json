@@ -2,8 +2,8 @@
  "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total": 309,
- "full": 278,
+ "total": 314,
+ "full": 286,
  "partial": 7,
  "unsupported": [
   {
@@ -97,18 +97,6 @@
    "reason": "function `localize_object` has unannotated parameter(s): value"
   },
   {
-   "src": "core/support/localization/localization.py:25:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/localization/localization.py:25:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "core/support/localization/localization.py:71:4",
    "node": "Try",
    "rule": "py-try-var-escape",
@@ -137,12 +125,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (_ENGLISH_CATALOG) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/localization/localization.py:83:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/localization/localization.py:84:44",

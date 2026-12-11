@@ -861,6 +861,16 @@ pub const TTS_ENGINE_VOICEVOX: &str = "voicevox";
 
 pub const TTS_ENGINE_SARASHINA: &str = "sarashina";
 
+pub fn __data_TTS_ENGINES() -> &'static (String, String) {
+    static DATA: std::sync::OnceLock<(String, String)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            TTS_ENGINE_VOICEVOX.to_string(),
+            TTS_ENGINE_SARASHINA.to_string(),
+        )
+    })
+}
+
 #[derive(Clone, Debug)]
 pub struct TTSError {
     pub message: String,
@@ -1029,7 +1039,6 @@ pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut TTS_ENGINES = (TTS_ENGINE_VOICEVOX, TTS_ENGINE_SARASHINA);
         let mut TTS_SARASHINA_DEFAULT_VOICE = sarashina_ai.DEFAULT_VOICE;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

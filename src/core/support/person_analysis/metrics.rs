@@ -217,6 +217,9 @@ pub fn pagerank(
     let mut nodes = {
         let mut __v = nodes_of(edges).clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     };
     let mut n = ((nodes).len() as i64);
@@ -337,6 +340,9 @@ pub fn betweenness(
                     .unwrap_or(serde_json::json!({}))
                     .clone();
                 __v.sort();
+                if false {
+                    __v.reverse();
+                }
                 __v
             })
         })
@@ -348,6 +354,9 @@ pub fn betweenness(
     for s in {
         let mut __v = nodes.clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     }
     .iter()
@@ -447,6 +456,9 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
     for start in {
         let mut __v = undirected.clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     }
     .into_iter()

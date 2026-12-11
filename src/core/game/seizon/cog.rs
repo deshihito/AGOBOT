@@ -747,6 +747,34 @@ pub const ALTITUDE_DEFAULT_BOOST: f64 = 60.0;
 
 pub const ALTITUDE_CRASH_FLOOR: f64 = 1.0;
 
+pub fn __data_ALTITUDE_BANDS() -> &'static (
+    (f64, String, i64),
+    (f64, String, i64),
+    (f64, String, i64),
+    (f64, String, i64),
+    (f64, String, i64),
+    (f64, String, i64),
+) {
+    static DATA: std::sync::OnceLock<(
+        (f64, String, i64),
+        (f64, String, i64),
+        (f64, String, i64),
+        (f64, String, i64),
+        (f64, String, i64),
+        (f64, String, i64),
+    )> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            (3000.0, "成層圏".to_string(), 3447003),
+            (1000.0, "巡航高度".to_string(), 3066993),
+            (300.0, "低空飛行".to_string(), 15844367),
+            (50.0, "降下中".to_string(), 15105570),
+            (ALTITUDE_CRASH_FLOOR, "墜落寸前".to_string(), 15158332),
+            (0.0, "墜落".to_string(), 3426654),
+        )
+    })
+}
+
 // UNIMPLEMENTED: function `altitude_boost` has unannotated parameter(s): signal_type (core/game/seizon/cog.py:200:0)
 
 // UNIMPLEMENTED: function `_record_dt` has unannotated parameter(s): record (core/game/seizon/cog.py:209:0)
@@ -754,14 +782,14 @@ pub const ALTITUDE_CRASH_FLOOR: f64 = 1.0;
 // UNIMPLEMENTED: function `compute_altitude` has unannotated parameter(s): records (core/game/seizon/cog.py:218:0)
 
 pub fn altitude_band(altitude: f64) -> (String, i64) {
-    for (floor, label, color) in ALTITUDE_BANDS {
+    for (floor, label, color) in __data_ALTITUDE_BANDS().into_iter() {
         if altitude >= floor {
             return (label, color);
         }
     }
     (
-        ALTITUDE_BANDS[-1 as usize][1 as usize],
-        ALTITUDE_BANDS[-1 as usize][2 as usize],
+        __data_ALTITUDE_BANDS()[-1 as usize][1 as usize],
+        __data_ALTITUDE_BANDS()[-1 as usize][2 as usize],
     )
 }
 
@@ -805,14 +833,6 @@ pub fn main() {
         .iter()
         .cloned()
         .collect::<std::collections::HashSet<_>>();
-        let mut ALTITUDE_BANDS = (
-            (3000.0, "成層圏", 3447003),
-            (1000.0, "巡航高度", 3066993),
-            (300.0, "低空飛行", 15844367),
-            (50.0, "降下中", 15105570),
-            (ALTITUDE_CRASH_FLOOR, "墜落寸前", 15158332),
-            (0.0, "墜落", 3426654),
-        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "fe992a9ed8ea6ca936b6479689b2c45f7a5fa196",
+ "engine_commit": "1e97570613bc9d39b672bcccb3bb1064bd50f716",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 82694,
- "full": 64570,
- "partial": 6054,
- "converted_nodes": 70624,
- "unsupported": 12070,
- "node_coverage_percent": 85.4,
+ "total_nodes": 82740,
+ "full": 64622,
+ "partial": 6064,
+ "converted_nodes": 70686,
+ "unsupported": 12054,
+ "node_coverage_percent": 85.43,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
@@ -34,11 +34,11 @@
   ],
   [
    "MethodCall",
-   1683
+   1680
   ],
   [
    "Call",
-   1515
+   1502
   ],
   [
    "Try",
@@ -136,7 +136,7 @@
   ],
   [
    "keyword arguments are not supported",
-   551
+   540
   ],
   [
    "import `discord` has no Rust mapping",
@@ -338,8 +338,8 @@
    "file": "core/general/miq/miq.py",
    "total": 1127,
    "full": 994,
-   "partial": 43,
-   "unsupported": 90
+   "partial": 44,
+   "unsupported": 89
   },
   {
    "file": "core/support/quest.py",
@@ -392,10 +392,10 @@
   },
   {
    "file": "tests/test_all_commands.py",
-   "total": 444,
-   "full": 338,
+   "total": 456,
+   "full": 349,
    "partial": 46,
-   "unsupported": 60
+   "unsupported": 61
   },
   {
    "file": "activity_media_worker.py",
@@ -491,8 +491,8 @@
   {
    "file": "core/game/gambling/blackjack_image.py",
    "total": 644,
-   "full": 593,
-   "partial": 9,
+   "full": 592,
+   "partial": 10,
    "unsupported": 42
   },
   {

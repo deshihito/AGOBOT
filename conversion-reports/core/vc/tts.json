@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 301,
- "full": 263,
- "partial": 20,
+ "full": 262,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/vc/tts.py:7:0",
@@ -199,6 +199,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `TTS_SETTINGS_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/tts.py:68:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `TTS_ENGINES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/tts.py:94:14",

@@ -266,7 +266,7 @@ pub fn _write_exp_file(payload: String) {
     EXP_FILE.parent.mkdir();
     let mut tmp = EXP_FILE.with_name(EXP_FILE.name + ".tmp");
     // UNIMPLEMENTED: `with` context manager is unsupported (core/general/exp/exp.py:148:4)
-    os.replace(tmp, EXP_FILE);
+    std::fs::rename(&tmp, &EXP_FILE).unwrap();
 }
 
 // UNIMPLEMENTED: function _exp_root: return type annotation has no Rust equivalent in v1 (core/general/exp/exp.py:155:0)

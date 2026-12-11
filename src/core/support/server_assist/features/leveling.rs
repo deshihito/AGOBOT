@@ -416,7 +416,15 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
             .collect::<Vec<_>>()
             .clone();
-        __v.sort();
+        let __kf = |item| (item[0 as usize] as i64);
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
         __v
     })
 }

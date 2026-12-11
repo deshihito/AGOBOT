@@ -744,7 +744,15 @@ pub fn top_items(counts: HashMap<String, i64>, limit: i64) -> Vec<(String, i64)>
                 .map(|(__k, __v)| (__k.clone(), __v.clone()))
                 .collect::<Vec<_>>()
                 .clone();
-            __v.sort();
+            let __kf = |kv| (-kv[1 as usize], kv[0 as usize]);
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if false {
+                __v.reverse();
+            }
             __v
         },
         None,

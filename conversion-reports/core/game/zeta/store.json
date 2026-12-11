@@ -2,9 +2,9 @@
  "source": "core/game/zeta/store.py",
  "from": "python",
  "to": "rust",
- "total": 61,
- "full": 31,
- "partial": 10,
+ "total": 58,
+ "full": 28,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/zeta/store.py:1:0",
@@ -71,12 +71,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "core/game/zeta/store.py:75:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `os.replace` has no rule"
   },
   {
    "src": "core/game/zeta/store.py:78:8",

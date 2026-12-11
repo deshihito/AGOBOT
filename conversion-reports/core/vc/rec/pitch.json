@@ -2,8 +2,8 @@
  "source": "core/vc/rec/pitch.py",
  "from": "python",
  "to": "rust",
- "total": 203,
- "full": 161,
+ "total": 207,
+ "full": 166,
  "partial": 12,
  "unsupported": [
   {
@@ -161,12 +161,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `find_peaks` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/rec/pitch.py:65:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/vc/rec/pitch.py:65:19",

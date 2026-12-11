@@ -2,8 +2,8 @@
  "source": "code-harness/harness/prepass.py",
  "from": "python",
  "to": "rust",
- "total": 410,
- "full": 361,
+ "total": 420,
+ "full": 373,
  "partial": 24,
  "unsupported": [
   {
@@ -107,18 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:97:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:100:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "code-harness/harness/prepass.py:104:23",

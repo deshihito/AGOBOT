@@ -2,8 +2,8 @@
  "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total": 444,
- "full": 338,
+ "total": 456,
+ "full": 349,
  "partial": 46,
  "unsupported": [
   {
@@ -259,10 +259,16 @@
    "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_all_commands.py:194:22",
-   "node": "Call",
+   "src": "tests/test_all_commands.py:194:53",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "keyword arguments are not supported"
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:194:76",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_all_commands.py:196:22",

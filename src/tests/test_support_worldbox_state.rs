@@ -450,6 +450,9 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
     if !(namespaces == {
         let mut __v = namespaces.clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     }) {
         __xlate_raise("AssertionError", String::new());
@@ -485,6 +488,9 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
                 .collect::<std::collections::HashSet<_>>()
                 .clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     };
     if !(!(missing)) {

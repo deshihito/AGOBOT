@@ -325,6 +325,9 @@ pub fn _cog_modules() -> Vec<String> {
         })
         .clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     }
 }

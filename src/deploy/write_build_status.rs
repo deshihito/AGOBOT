@@ -819,7 +819,7 @@ pub fn __py_main() -> i64 {
         use std::io::Write;
         write!(fh, "{}", "\n").unwrap();
     };
-    os.replace(tmp, args.path);
+    std::fs::rename(&tmp, &args.path).unwrap();
     0
 }
 

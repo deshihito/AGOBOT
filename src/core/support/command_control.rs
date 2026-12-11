@@ -215,6 +215,17 @@ pub const MODE_DENY: &str = "deny";
 
 pub const MODE_ALLOW: &str = "allow";
 
+pub fn __data_MODES() -> &'static (String, String, String) {
+    static DATA: std::sync::OnceLock<(String, String, String)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            MODE_OFF.to_string(),
+            MODE_DENY.to_string(),
+            MODE_ALLOW.to_string(),
+        )
+    })
+}
+
 pub const RESTRICTED_MESSAGE: &str = "このサーバーでは管理者がこの機能の利用を制限しています。";
 
 pub const RATE_MAX_COUNT: i64 = 1000;
@@ -297,7 +308,6 @@ pub fn main() {
             (IMAKITA_ACTION_ID.to_string(), "今北産業"),
             (COMMENTGACHA_ACTION_ID.to_string(), "コメントガチャ"),
         ]);
-        let mut MODES = (MODE_OFF, MODE_DENY, MODE_ALLOW);
         let mut MODE_LABELS = HashMap::from([
             (MODE_OFF.to_string(), "制限なし"),
             (MODE_DENY.to_string(), "禁止リスト"),

@@ -540,6 +540,9 @@ pub fn _walk_files(root: &PathBuf) -> Vec<String> {
         for name in {
             let mut __v = filenames.clone();
             __v.sort();
+            if false {
+                __v.reverse();
+            }
             __v
         } {
             out.push(format!(
@@ -568,6 +571,9 @@ pub fn _child_repos(root: &PathBuf) -> Vec<PathBuf> {
                         .map(|p| p)
                         .clone();
                     __v.sort();
+                    if false {
+                        __v.reverse();
+                    }
                     __v
                 });
                 None
@@ -681,7 +687,15 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
                     .map(|(__k, __v)| (__k.clone(), __v.clone()))
                     .collect::<Vec<_>>()
                     .clone();
-                __v.sort();
+                let __kf = |kv| -kv[1 as usize][1 as usize];
+                __v.sort_by(|__a, __b| {
+                    __kf(__a)
+                        .partial_cmp(&__kf(__b))
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                });
+                if false {
+                    __v.reverse();
+                }
                 __v
             },
             None,
@@ -698,7 +712,15 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
                 .map(|(__k, __v)| (__k.clone(), __v.clone()))
                 .collect::<Vec<_>>()
                 .clone();
-            __v.sort();
+            let __kf = |kv| -kv[1 as usize];
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if false {
+                __v.reverse();
+            }
             __v
         },
         None,

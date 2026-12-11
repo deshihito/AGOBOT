@@ -29,6 +29,9 @@ pub fn main() {
             .collect::<std::collections::HashSet<_>>()
             .clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     };
 }

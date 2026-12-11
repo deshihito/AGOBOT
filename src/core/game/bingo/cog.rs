@@ -112,6 +112,9 @@ pub fn board_png(session: BingoSession) -> Vec<u8> {
         {
             let mut __v = session.drawn.clone();
             __v.sort();
+            if false {
+                __v.reverse();
+            }
             __v
         }
         .into_iter()

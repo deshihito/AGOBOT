@@ -2,9 +2,9 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 195,
- "full": 151,
- "partial": 16,
+ "total": 192,
+ "full": 148,
+ "partial": 17,
  "unsupported": [
   {
    "src": "deploy/write_build_status.py:19:0",
@@ -167,12 +167,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `json.dump` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:133:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `os.replace` has no rule"
   }
  ],
  "partial_notes": [

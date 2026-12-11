@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_rating.py",
  "from": "python",
  "to": "rust",
- "total": 134,
- "full": 96,
+ "total": 138,
+ "full": 101,
  "partial": 16,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_rating.py:52:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_jinrou_rating.py:53:60",

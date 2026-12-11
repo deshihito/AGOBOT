@@ -2,8 +2,8 @@
  "source": "core/support/usage_stats/usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 137,
- "full": 107,
+ "total": 145,
+ "full": 116,
  "partial": 20,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:216:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:226:0",

@@ -218,7 +218,15 @@ impl FakeQuery {
             let (mut col, mut desc) = self.order_desc;
             r#match = {
                 let mut __v = r#match.clone();
-                __v.sort();
+                let __kf = |r| r[col];
+                __v.sort_by(|__a, __b| {
+                    __kf(__a)
+                        .partial_cmp(&__kf(__b))
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                });
+                if desc {
+                    __v.reverse();
+                }
                 __v
             };
         }

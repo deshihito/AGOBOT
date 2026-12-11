@@ -959,6 +959,9 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
         for (item_id, count) in {
             let mut __v = inventory.items().clone();
             __v.sort();
+            if false {
+                __v.reverse();
+            }
             __v
         } {
             let mut definition =

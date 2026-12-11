@@ -183,7 +183,15 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
     let mut found: Vec<Feature> = vec![];
     for info in {
         let mut __v = pkgutil.iter_modules(package.__path__).clone();
-        __v.sort();
+        let __kf = |item| item.name;
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
         __v
     } {
         if info.name.startswith("_") {
@@ -194,7 +202,15 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
     }
     *__global__features().lock().unwrap() = Some({
         let mut __v = found.clone();
-        __v.sort();
+        let __kf = |item| (item.order, item.label);
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
         __v
     });
     __global__features()

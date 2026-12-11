@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 34,
- "full": 25,
- "partial": 1,
+ "full": 24,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/general/optout.py:21:0",
@@ -56,6 +56,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/optout.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
   {
    "src": "core/general/optout.py:28:17",
    "node": "DictLit",

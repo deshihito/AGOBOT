@@ -164,7 +164,7 @@ pub fn translate_text(value: String, locale: String) -> String {
 
 pub fn main() {
     let mut FLAG_TO_LOCALE = LOCALE_FLAGS
-        .items()
+        .to_vec()
         .into_iter()
         .filter_map(|__comp_item| {
             let (locale, flag) = __comp_item.clone();
@@ -207,7 +207,15 @@ pub fn main() {
                 }
             })
             .clone();
-        __v.sort();
+        let __kf = |pair| ((pair[0 as usize]).len() as i64);
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if true {
+            __v.reverse();
+        }
         __v
     };
 }

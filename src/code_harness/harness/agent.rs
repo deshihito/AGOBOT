@@ -567,6 +567,9 @@ pub fn child_repos(root: &PathBuf) -> Vec<PathBuf> {
             .map(|p| p)
             .clone();
         __v.sort();
+        if false {
+            __v.reverse();
+        }
         __v
     }
 }
