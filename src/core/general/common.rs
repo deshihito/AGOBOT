@@ -111,7 +111,8 @@ pub use crate::core::support::messages::ITEMS_NOT_LOADED;
 pub use crate::core::support::messages::MARKET_NOT_LOADED;
 pub use crate::core::support::messages::WORKSHOP_NOT_LOADED;
 
-// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError (core/general/common.py:32:0)
+pub use crate::core::general::libretranslate::LibreTranslateError;
+// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient (core/general/common.py:32:0)
 
 pub const CHAT_EXP_BASE: i64 = 50;
 

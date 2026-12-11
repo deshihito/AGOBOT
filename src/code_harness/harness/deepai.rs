@@ -84,7 +84,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -93,7 +93,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -616,9 +616,35 @@ pub const LANE_CANDIDATES: (&str, &str, &str, &str, &str, &str, &str) =
 
 pub const FALLBACK_MAX_TOKENS: i64 = 16384;
 
-// UNIMPLEMENTED: class DeepAIError: inheritance from RuntimeError is not supported in v1 (code-harness/harness/deepai.py:38:0)
+#[derive(Clone, Debug)]
+pub struct DeepAIError {
+    pub message: String,
+}
+impl DeepAIError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for DeepAIError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class NotFreeModelError: inheritance from DeepAIError is not supported in v1 (code-harness/harness/deepai.py:42:0)
+#[derive(Clone, Debug)]
+pub struct NotFreeModelError {
+    pub message: String,
+}
+impl NotFreeModelError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for NotFreeModelError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: class _NoRedirect: inheritance from urllib.request.HTTPRedirectHandler is not supported in v1 (code-harness/harness/deepai.py:46:0)
 
@@ -654,7 +680,7 @@ impl FakeDeepAIClient {
     pub fn ensure_free(&self, model: String) {
         if model.as_str() != "fake-1" && !(!(model).is_empty()) {
             __xlate_raise(
-                "NotFreeModelError",
+                "NotFreeModelError|DeepAIError|RuntimeError|Exception",
                 format!("{}", "fake client only serves fake-1"),
             );
         }

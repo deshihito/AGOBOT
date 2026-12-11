@@ -2,9 +2,9 @@
  "source": "cogs/general.py",
  "from": "python",
  "to": "rust",
- "total": 334,
- "full": 325,
- "partial": 3,
+ "total": 353,
+ "full": 341,
+ "partial": 4,
  "unsupported": [
   {
    "src": "cogs/general.py:57:0",
@@ -37,10 +37,22 @@
    "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "cogs/general.py:274:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `__getattr__` cannot be determined uniquely from its return statements"
+   "src": "cogs/general.py:275:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "cogs/general.py:277:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `importlib.import_module` has no rule"
+  },
+  {
+   "src": "cogs/general.py:278:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -61,6 +73,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "cogs/general.py:274:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__getattr__` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

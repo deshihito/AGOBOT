@@ -83,7 +83,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -92,7 +92,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -805,7 +805,8 @@ pub use crate::core::support::legacy::TRANSIENT_LOG_DELETE_AFTER_SECONDS;
 
 pub use crate::core::vc::voice_session::feature_label;
 pub use crate::core::vc::voice_session::stop_hint;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/tts.py:23:0)
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/tts.py:23:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/tts.py:24:0)
 
@@ -831,7 +832,20 @@ pub const TTS_ENGINE_VOICEVOX: &str = "voicevox";
 
 pub const TTS_ENGINE_SARASHINA: &str = "sarashina";
 
-// UNIMPLEMENTED: class TTSError: inheritance from Exception is not supported in v1 (core/vc/tts.py:74:0)
+#[derive(Clone, Debug)]
+pub struct TTSError {
+    pub message: String,
+}
+impl TTSError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for TTSError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct TTSSettings {

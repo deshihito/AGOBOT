@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 70,
- "full": 49,
+ "full": 51,
  "partial": 8,
  "unsupported": [
   {
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `urllib.request` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:42:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from DeepAIError is not supported in v1"
   },
   {
    "src": "code-harness/harness/deepai.py:46:0",

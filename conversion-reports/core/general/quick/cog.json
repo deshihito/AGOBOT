@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 27,
- "full": 9,
+ "full": 10,
  "partial": 1,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.prompt_view` has unresolved symbol(s): OwnerPromptView"
-  },
-  {
-   "src": "core/general/quick/cog.py:34:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
    "src": "core/general/quick/cog.py:42:0",

@@ -68,7 +68,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -77,7 +77,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -771,7 +771,7 @@ pub fn parse_github_repo(raw: String) -> String {
         let mut parts = text.split("/");
         if ((parts).len() as i64) != 2 {
             __xlate_raise(
-                "SnsError",
+                "SnsError|Exception|Exception",
                 format!(
                     "{}",
                     "リポジトリを owner/repo の形式か、GitHubのリポジトリURLで入力してください。"
@@ -786,7 +786,7 @@ pub fn parse_github_repo(raw: String) -> String {
         || std::collections::HashSet::from([".".to_string(), "..".to_string()]).contains(&repo)
     {
         __xlate_raise(
-            "SnsError",
+            "SnsError|Exception|Exception",
             format!(
                 "{}",
                 "リポジトリ名の形式が正しくありません（例: deshihito/BOT）。"
@@ -821,7 +821,20 @@ pub fn _sns_github_token() -> String {
     .strip()
 }
 
-// UNIMPLEMENTED: class SnsError: inheritance from Exception is not supported in v1 (core/support/sns.py:155:0)
+#[derive(Clone, Debug)]
+pub struct SnsError {
+    pub message: String,
+}
+impl SnsError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for SnsError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct SnsMedia {
@@ -1060,12 +1073,15 @@ pub fn normalize_rss_url(raw: String) -> String {
     }
     .strip();
     if ((text).len() as i64) > 500 {
-        __xlate_raise("SnsError", format!("{}", "URLが長すぎます。"));
+        __xlate_raise(
+            "SnsError|Exception|Exception",
+            format!("{}", "URLが長すぎます。"),
+        );
     }
     let mut parsed = urlparse(text);
     if !("http", "https").contains(&parsed.scheme) || !(parsed.hostname) {
         __xlate_raise(
-            "SnsError",
+            "SnsError|Exception|Exception",
             format!("{}", "フィードのURL (http/https) を入力してください。"),
         );
     }
@@ -1138,7 +1154,7 @@ pub fn parse_x_username(raw: String) -> String {
     };
     if !(_X_USER_RE.fullmatch(name)) {
         __xlate_raise(
-            "SnsError",
+            "SnsError|Exception|Exception",
             format!(
                 "{}",
                 "Xのユーザー名（@名前）またはプロフィールURLを入力してください。"
@@ -1241,7 +1257,7 @@ impl SnsSupportMixin {
     ) -> String {
         if self._sns.is_none() {
             __xlate_raise(
-                "SnsError",
+                "SnsError|Exception|Exception",
                 format!(
                     "{}",
                     "通知機能の準備ができていません。少し待ってからやり直してください。"
@@ -1276,7 +1292,10 @@ impl SnsSupportMixin {
             .iter()
             .any(|(__k, _)| *__k == kind.as_str())
         {
-            __xlate_raise("SnsError", format!("{}", "通知の種類が正しくありません。"));
+            __xlate_raise(
+                "SnsError|Exception|Exception",
+                format!("{}", "通知の種類が正しくありません。"),
+            );
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1267:8)
         let mut state = if options[kind] { "オン" } else { "オフ" };

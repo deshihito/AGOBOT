@@ -68,7 +68,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -77,7 +77,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -228,7 +228,8 @@ pub use crate::core::support::emojis::FAILED;
 
 pub use crate::core::vc::voice_session::feature_label;
 pub use crate::core::vc::voice_session::stop_hint;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/trigger.py:22:0)
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/trigger.py:22:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/trigger.py:23:0)
 
@@ -244,7 +245,20 @@ pub const VOICE_TRIGGER_SAMPLE_RATE: i64 = 24000;
 
 pub const VOICE_TRIGGER_BANDWIDTH: f64 = 6.0;
 
-// UNIMPLEMENTED: class VoiceTriggerError: inheritance from Exception is not supported in v1 (core/vc/trigger.py:49:0)
+#[derive(Clone, Debug)]
+pub struct VoiceTriggerError {
+    pub message: String,
+}
+impl VoiceTriggerError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for VoiceTriggerError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: return type of `_get_encodec_model` cannot be determined uniquely from its return statements (core/vc/trigger.py:53:0)
 
@@ -267,7 +281,7 @@ pub fn _trim_to_wav(src_path: String, dst_path: String, max_seconds: f64) {
     let mut result = subprocess.run(cmd);
     if result.returncode != 0 {
         __xlate_raise(
-            "VoiceTriggerError",
+            "VoiceTriggerError|Exception|Exception",
             format!(
                 "{}",
                 "音声の変換に失敗しました。対応形式か確認してください。"
@@ -279,7 +293,7 @@ pub fn _trim_to_wav(src_path: String, dst_path: String, max_seconds: f64) {
 pub fn _encodec_compress(wav_path: String, ecdc_path: String) {
     if !(VOICE_TRIGGER_AVAILABLE) {
         __xlate_raise(
-            "VoiceTriggerError",
+            "VoiceTriggerError|Exception|Exception",
             format!("{}", "EnCodec が利用できません。"),
         );
     }
@@ -287,7 +301,7 @@ pub fn _encodec_compress(wav_path: String, ecdc_path: String) {
     let (mut data, mut sr) = sf.read(wav_path);
     if sr != VOICE_TRIGGER_SAMPLE_RATE {
         __xlate_raise(
-            "VoiceTriggerError",
+            "VoiceTriggerError|Exception|Exception",
             format!("{}", "サンプルレートが不正です。"),
         );
     }
@@ -299,7 +313,7 @@ pub fn _encodec_compress(wav_path: String, ecdc_path: String) {
 pub fn _encodec_decompress(ecdc_path: String, wav_path: String) {
     if !(VOICE_TRIGGER_AVAILABLE) {
         __xlate_raise(
-            "VoiceTriggerError",
+            "VoiceTriggerError|Exception|Exception",
             format!("{}", "EnCodec が利用できません。"),
         );
     }

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 30,
- "full": 7,
+ "full": 9,
  "partial": 2,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): FujoSurvival, _is_gateway_html_error, _is_transient_error, _parse_ts, altitude_band, altitude_boost, compute_altitude, hours_until_crash"
-  },
-  {
-   "src": "tests/test_seizon.py:18:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
-  },
-  {
-   "src": "tests/test_seizon.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "tests/test_seizon.py:28:0",

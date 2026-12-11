@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 608,
- "full": 543,
+ "full": 544,
  "partial": 42,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:136:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `min` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/person_analysis/metrics.py:157:19",

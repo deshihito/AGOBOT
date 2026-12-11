@@ -2,43 +2,45 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "87602681e6f1be4babdba4bc37c8dbfcec58db6c",
+ "engine_commit": "a9e97e43d3c44fd6688efcf626c7b0c9c93c8c26",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 80120,
- "full": 62365,
- "partial": 5124,
- "converted_nodes": 67489,
- "unsupported": 12631,
- "node_coverage_percent": 84.23,
+ "total_nodes": 80229,
+ "full": 62525,
+ "partial": 5133,
+ "converted_nodes": 67658,
+ "unsupported": 12571,
+ "node_coverage_percent": 84.33,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
   "zip = { version = \"2\", default-features = false, features = [\"deflate\"] }"
  ],
- "rustfmt_ok": 929,
- "rustfmt_fail": 0,
- "rustfmt_failures": [],
+ "rustfmt_ok": 928,
+ "rustfmt_fail": 1,
+ "rustfmt_failures": [
+  "src/core/game/codenames/mod.rs"
+ ],
  "unsupported_by_node": [
   [
    "Import",
-   3388
+   3378
   ],
   [
    "Function",
-   2543
+   2540
   ],
   [
    "Class",
-   2445
+   2402
   ],
   [
    "MethodCall",
-   1886
+   1889
   ],
   [
    "Call",
-   1685
+   1678
   ],
   [
    "AnnAssign",
@@ -46,7 +48,7 @@
   ],
   [
    "Try",
-   120
+   119
   ],
   [
    "Slice",
@@ -70,7 +72,7 @@
   ],
   [
    "With",
-   43
+   44
   ],
   [
    "Starred",
@@ -132,7 +134,7 @@
  "unsupported_by_reason": [
   [
    "keyword arguments are not supported",
-   720
+   718
   ],
   [
    "inheritance from unittest.TestCase is not supported in v1",
@@ -168,7 +170,7 @@
   ],
   [
    "method `get` has no rule",
-   133
+   135
   ],
   [
    "method `Choice` has no rule",
@@ -219,12 +221,12 @@
    70
   ],
   [
-   "isinstance target/class is not statically known",
+   "project import `core.support.legacy` has unresolved symbol(s): Responder",
    68
   ],
   [
-   "project import `core.support.legacy` has unresolved symbol(s): Responder",
-   68
+   "isinstance target/class is not statically known",
+   67
   ],
   [
    "import `PIL` has no Rust mapping",
@@ -259,12 +261,16 @@
    48
   ],
   [
-   "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager",
+   "`with` context manager is unsupported",
    44
   ],
   [
-   "`with` context manager is unsupported",
-   43
+   "project import `core.vc.voice_session` has unresolved symbol(s): get_manager",
+   44
+  ],
+  [
+   "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase",
+   42
   ],
   [
    "method `convert` has no rule",
@@ -272,10 +278,6 @@
   ],
   [
    "import `game_fakes` has no Rust mapping",
-   40
-  ],
-  [
-   "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase",
    40
   ],
   [
@@ -287,8 +289,8 @@
    37
   ],
   [
-   "import `aiohttp` has no Rust mapping",
-   35
+   "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)",
+   36
   ]
  ],
  "worst_files": [
@@ -316,16 +318,16 @@
   {
    "file": "core/support/sns.py",
    "total": 849,
-   "full": 701,
+   "full": 702,
    "partial": 21,
-   "unsupported": 127
+   "unsupported": 126
   },
   {
    "file": "core/support/server_assist/features/luna_ai.py",
    "total": 856,
-   "full": 694,
+   "full": 696,
    "partial": 44,
-   "unsupported": 118
+   "unsupported": 116
   },
   {
    "file": "core/general/exp/levelup.py",
@@ -336,10 +338,10 @@
   },
   {
    "file": "core/game/hub/board_image.py",
-   "total": 1046,
-   "full": 942,
+   "total": 1047,
+   "full": 944,
    "partial": 7,
-   "unsupported": 97
+   "unsupported": 96
   },
   {
    "file": "core/general/miq/miq.py",
@@ -351,21 +353,21 @@
   {
    "file": "core/support/quest.py",
    "total": 674,
-   "full": 570,
+   "full": 572,
    "partial": 17,
-   "unsupported": 87
+   "unsupported": 85
   },
   {
    "file": "core/vc/music/autoplay.py",
-   "total": 382,
-   "full": 286,
-   "partial": 16,
-   "unsupported": 80
+   "total": 384,
+   "full": 288,
+   "partial": 18,
+   "unsupported": 78
   },
   {
    "file": "code-harness/harness/cli.py",
-   "total": 192,
-   "full": 112,
+   "total": 193,
+   "full": 113,
    "partial": 3,
    "unsupported": 77
   },
@@ -379,23 +381,23 @@
   {
    "file": "keep_alive.py",
    "total": 465,
-   "full": 360,
+   "full": 361,
    "partial": 31,
-   "unsupported": 74
+   "unsupported": 73
   },
   {
    "file": "core/general/ai/ai_latex.py",
-   "total": 1056,
-   "full": 951,
+   "total": 1070,
+   "full": 965,
    "partial": 34,
    "unsupported": 71
   },
   {
    "file": "core/general/web_search.py",
    "total": 457,
-   "full": 377,
+   "full": 378,
    "partial": 13,
-   "unsupported": 67
+   "unsupported": 66
   },
   {
    "file": "tests/test_worldbox_chat.py",
@@ -406,24 +408,24 @@
   },
   {
    "file": "core/general/ai/ai_context.py",
-   "total": 572,
-   "full": 491,
+   "total": 573,
+   "full": 494,
    "partial": 19,
-   "unsupported": 62
+   "unsupported": 60
   },
   {
    "file": "tests/test_all_commands.py",
    "total": 445,
    "full": 342,
-   "partial": 42,
-   "unsupported": 61
+   "partial": 43,
+   "unsupported": 60
   },
   {
    "file": "activity_media_worker.py",
    "total": 394,
-   "full": 306,
+   "full": 307,
    "partial": 30,
-   "unsupported": 58
+   "unsupported": 57
   },
   {
    "file": "core/vc/common.py",
@@ -431,6 +433,13 @@
    "full": 428,
    "partial": 15,
    "unsupported": 57
+  },
+  {
+   "file": "core/support/server_analytics/render.py",
+   "total": 646,
+   "full": 573,
+   "partial": 20,
+   "unsupported": 53
   },
   {
    "file": "core/vc/music/state.py",
@@ -451,13 +460,6 @@
    "total": 306,
    "full": 243,
    "partial": 11,
-   "unsupported": 52
-  },
-  {
-   "file": "core/support/server_analytics/render.py",
-   "total": 637,
-   "full": 565,
-   "partial": 20,
    "unsupported": 52
   },
   {
@@ -497,8 +499,8 @@
   },
   {
    "file": "core/vc/globalvc/rooms.py",
-   "total": 332,
-   "full": 266,
+   "total": 333,
+   "full": 267,
    "partial": 21,
    "unsupported": 45
   }

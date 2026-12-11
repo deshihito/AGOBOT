@@ -15,6 +15,11 @@
 //!     await store.set("123", {"a": 1})
 //!     await store.delete("123")
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -108,8 +113,8 @@ pub const PENDING_SECTION: &str = "__pending__";
 pub fn is_missing_table(error: Exception) -> bool {
     let mut text = format!(
         "{} {} {}",
-        getattr(error, "code", ""),
-        getattr(error, "message", ""),
+        __str_of(&getattr(error, "code", "")),
+        __str_of(&getattr(error, "message", "")),
         error
     );
     (

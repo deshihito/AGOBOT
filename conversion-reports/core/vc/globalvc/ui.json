@@ -52,7 +52,7 @@
    "src": "core/vc/globalvc/ui.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
    "src": "core/vc/globalvc/ui.py:22:0",

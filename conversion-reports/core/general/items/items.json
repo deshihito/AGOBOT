@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 313,
- "full": 276,
+ "full": 277,
  "partial": 19,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/items/items.py:543:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/general/items/items.py:557:0",

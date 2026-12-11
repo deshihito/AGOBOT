@@ -16,7 +16,7 @@
    "src": "scripts/sync_locales.py:22:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError"
+   "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient"
   },
   {
    "src": "scripts/sync_locales.py:29:4",

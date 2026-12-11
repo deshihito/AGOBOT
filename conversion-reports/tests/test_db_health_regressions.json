@@ -34,7 +34,7 @@
    "src": "tests/test_db_health_regressions.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): APIError, FakeKVSupabase"
+   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
    "src": "tests/test_db_health_regressions.py:32:0",

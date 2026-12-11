@@ -22,7 +22,7 @@
    "src": "code-harness/harness/ui.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `deepai` has unresolved symbol(s): DeepAIClient, DeepAIError"
+   "reason": "project import `deepai` has unresolved symbol(s): DeepAIClient"
   },
   {
    "src": "code-harness/harness/ui.py:25:13",

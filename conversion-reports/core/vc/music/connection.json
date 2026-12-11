@@ -2,9 +2,9 @@
  "source": "core/vc/music/connection.py",
  "from": "python",
  "to": "rust",
- "total": 116,
- "full": 73,
- "partial": 12,
+ "total": 117,
+ "full": 74,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/music/connection.py:1:0",
@@ -100,7 +100,7 @@
    "src": "core/vc/music/connection.py:30:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager"
   },
   {
    "src": "core/vc/music/connection.py:31:0",
@@ -176,12 +176,6 @@
   },
   {
    "src": "core/vc/music/connection.py:152:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/music/connection.py:153:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"

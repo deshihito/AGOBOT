@@ -1,5 +1,15 @@
 use std::collections::HashMap;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -68,7 +78,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -77,7 +87,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -347,7 +357,8 @@ impl __XlatePattern {
 
 // project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager (core/vc/music/autoplay.py:29:0)
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/music/autoplay.py:29:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/autoplay.py:30:0)
 
@@ -479,13 +490,22 @@ impl AutoplayMixin {
             return false;
         }
         let mut channel = getattr(vc, "channel", ());
-        let mut members = getattr(channel, "members", ())
-            || !(vec![])
-                .is_empty()
-                .into_iter()
-                .filter(|m| !(getattr(m, "bot", false)))
-                .map(|m| m)
-                .collect::<Vec<_>>();
+        let mut members = {
+            let __v = (channel
+                .get("members")
+                .cloned()
+                .unwrap_or(serde_json::json!(())))
+            .clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                vec![]
+            }
+        }
+        .into_iter()
+        .filter(|m| !(__truthy(&getattr(m, "bot", false))))
+        .map(|m| m)
+        .collect::<Vec<_>>();
         if !(members) {
             return false;
         }
@@ -504,12 +524,21 @@ impl AutoplayMixin {
         let mut member_names = members
             .into_iter()
             .map(|m| {
-                (
-                    m.id,
-                    getattr(m, "display_name", ())
-                        || getattr(m, "name", "")
-                        || !("メンバー").is_empty(),
-                )
+                (m.id, {
+                    let __v = (getattr(m, "display_name", ())).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        {
+                            let __v = (getattr(m, "name", "")).clone();
+                            if __truthy(&__v) {
+                                __v
+                            } else {
+                                "メンバー"
+                            }
+                        }
+                    }
+                })
             })
             .collect::<std::collections::HashMap<_, _>>();
         for _attempt in 0..3 {

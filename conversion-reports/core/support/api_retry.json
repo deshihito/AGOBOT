@@ -2,8 +2,8 @@
  "source": "core/support/api_retry.py",
  "from": "python",
  "to": "rust",
- "total": 26,
- "full": 18,
+ "total": 27,
+ "full": 19,
  "partial": 3,
  "unsupported": [
   {

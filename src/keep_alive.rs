@@ -78,7 +78,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -87,7 +87,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -1094,7 +1094,20 @@ pub fn _within_activity_rate_limit(user_id: String, guild_id: String, channel_id
 
 // UNIMPLEMENTED: function _fetch_activity_music_snapshot: return type annotation has no Rust equivalent in v1 (keep_alive.py:198:0)
 
-// UNIMPLEMENTED: class _HlsFailed: inheritance from RuntimeError is not supported in v1 (keep_alive.py:229:0)
+#[derive(Clone, Debug)]
+pub struct _HlsFailed {
+    pub message: String,
+}
+impl _HlsFailed {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for _HlsFailed {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: function `_pick_video_source` has unannotated parameter(s): info (keep_alive.py:233:0)
 

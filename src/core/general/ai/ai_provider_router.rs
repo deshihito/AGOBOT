@@ -72,7 +72,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -81,7 +81,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -431,9 +431,35 @@ impl Answer {
     }
 }
 
-// UNIMPLEMENTED: class ProviderHTTPError: inheritance from RuntimeError is not supported in v1 (core/general/ai/ai_provider_router.py:57:0)
+#[derive(Clone, Debug)]
+pub struct ProviderHTTPError {
+    pub message: String,
+}
+impl ProviderHTTPError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for ProviderHTTPError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class ModelNotAllowedError: inheritance from RuntimeError is not supported in v1 (core/general/ai/ai_provider_router.py:63:0)
+#[derive(Clone, Debug)]
+pub struct ModelNotAllowedError {
+    pub message: String,
+}
+impl ModelNotAllowedError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for ModelNotAllowedError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 pub fn logical_model() -> String {
     std::env::var(&"AI_ROUTED_MODEL")
@@ -554,7 +580,7 @@ pub async fn _ensure_numes_free_model(model: String) {
         .collect::<std::collections::HashSet<_>>()
         .contains(&model)
     {
-        __xlate_raise("ModelNotAllowedError", format!("{}", format!("モデル `{}` は AGO では使えません。Numes は free ティア（価格が 0 のモデル）だけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", model)));
+        __xlate_raise("ModelNotAllowedError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。Numes は free ティア（価格が 0 のモデル）だけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", model)));
     }
 }
 

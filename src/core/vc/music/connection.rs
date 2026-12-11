@@ -106,7 +106,8 @@ impl __XlateLogger {
 
 // project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager (core/vc/music/connection.py:30:0)
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager (core/vc/music/connection.py:30:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/connection.py:31:0)
 
@@ -153,7 +154,10 @@ impl ConnectionMixin {
             return None;
         }
         let mut voice = getattr(r.user, "voice", ());
-        let mut channel = getattr(voice, "channel", ());
+        let mut channel = voice
+            .get("channel")
+            .cloned()
+            .unwrap_or(serde_json::json!(()));
         if channel.is_none() {
             return Some("先にボイスチャンネルに参加してください。".to_string());
         }

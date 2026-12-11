@@ -84,7 +84,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -93,7 +93,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -687,13 +687,65 @@ pub const LANE_CANDIDATES: (&str, &str, &str, &str, &str, &str, &str) =
 pub const _SYSTEM_FALLBACK: &str =
     "あなたはDiscord上の親切なアシスタントです。日本語で簡潔かつ正確に回答してください。";
 
-// UNIMPLEMENTED: class DeepAICodeError: inheritance from RuntimeError is not supported in v1 (core/general/ai/ai_deepai_code.py:59:0)
+#[derive(Clone, Debug)]
+pub struct DeepAICodeError {
+    pub message: String,
+}
+impl DeepAICodeError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for DeepAICodeError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class DeepAICodeAuthError: inheritance from DeepAICodeError is not supported in v1 (core/general/ai/ai_deepai_code.py:63:0)
+#[derive(Clone, Debug)]
+pub struct DeepAICodeAuthError {
+    pub message: String,
+}
+impl DeepAICodeAuthError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for DeepAICodeAuthError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class DeepAICodeModelNotAllowedError: inheritance from DeepAICodeError is not supported in v1 (core/general/ai/ai_deepai_code.py:67:0)
+#[derive(Clone, Debug)]
+pub struct DeepAICodeModelNotAllowedError {
+    pub message: String,
+}
+impl DeepAICodeModelNotAllowedError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for DeepAICodeModelNotAllowedError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class DeepAICodeBusy: inheritance from DeepAICodeError is not supported in v1 (core/general/ai/ai_deepai_code.py:71:0)
+#[derive(Clone, Debug)]
+pub struct DeepAICodeBusy {
+    pub message: String,
+}
+impl DeepAICodeBusy {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for DeepAICodeBusy {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 pub fn api_key() -> String {
     {
@@ -793,7 +845,7 @@ pub async fn model_choices() -> Vec<HashMap<String, String>> {
     if !(!(api_key()).is_empty()) {
         return vec![];
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `DeepAICodeError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/ai/ai_deepai_code.py:296:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_deepai_code.py:296:4)
     models
         .into_iter()
         .map(|model| {
@@ -848,7 +900,7 @@ pub fn supports_reasoning_efforts(model_id: String) -> Vec<String> {
 pub async fn _ensure_free_model(bare: String) {
     let mut models = _models_cache || (fetch_models()).await;
     if !(models) {
-        __xlate_raise("DeepAICodeError", format!("{}", "DeepAI Codeのモデル一覧を確認できないため、実行できませんでした。しばらくしてから再試行してください。"));
+        __xlate_raise("DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI Codeのモデル一覧を確認できないため、実行できませんでした。しばらくしてから再試行してください。"));
     }
     let mut r#match = models
         .into_iter()
@@ -858,7 +910,7 @@ pub async fn _ensure_free_model(bare: String) {
         .next()
         .unwrap_or(());
     if r#match.is_none() || !(r#match.get("free")) {
-        __xlate_raise("DeepAICodeModelNotAllowedError", format!("{}", format!("モデル `{}` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", bare)));
+        __xlate_raise("DeepAICodeModelNotAllowedError|DeepAICodeError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", bare)));
     }
 }
 

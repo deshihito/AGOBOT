@@ -97,7 +97,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -106,7 +106,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -132,7 +132,8 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemError, ItemStore (core/general/workshop/craft.py:37:0)
+pub use crate::core::general::items::items::ItemError;
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemStore (core/general/workshop/craft.py:37:0)
 
 pub fn recipe_key(item_a: String, item_b: String) -> (String, String) {
     if item_a <= item_b {

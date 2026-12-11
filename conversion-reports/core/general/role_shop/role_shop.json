@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 58,
- "full": 37,
+ "full": 38,
  "partial": 11,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:54:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/general/role_shop/role_shop.py:62:0",

@@ -8,7 +8,20 @@
 
 // UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/libretranslate.py:7:0)
 
-// UNIMPLEMENTED: class LibreTranslateError: inheritance from RuntimeError is not supported in v1 (core/general/libretranslate.py:10:0)
+#[derive(Clone, Debug)]
+pub struct LibreTranslateError {
+    pub message: String,
+}
+impl LibreTranslateError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for LibreTranslateError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: class LibreTranslateClient: field `base_url` has no usable type annotation (from the __init__ parameter) (core/general/libretranslate.py:14:0)
 

@@ -72,7 +72,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -81,7 +81,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -859,9 +859,35 @@ pub const SYSTEM_HINT: &str = "【参照リンク】【チャット履歴】【�
 
 pub const _TRAILING: &str = ".,;:!?、。，．！？]}";
 
-// UNIMPLEMENTED: class ContextError: inheritance from ValueError is not supported in v1 (core/general/ai/ai_context.py:59:0)
+#[derive(Clone, Debug)]
+pub struct ContextError {
+    pub message: String,
+}
+impl ContextError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for ContextError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class LinkFetchError: inheritance from Exception is not supported in v1 (core/general/ai/ai_context.py:63:0)
+#[derive(Clone, Debug)]
+pub struct LinkFetchError {
+    pub message: String,
+}
+impl LinkFetchError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for LinkFetchError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ContextOptions {
@@ -1086,31 +1112,34 @@ pub fn _check_url(url: String) {
         .contains(&parts.scheme)
     {
         __xlate_raise(
-            "LinkFetchError",
+            "LinkFetchError|Exception|Exception",
             format!("{}", "http/https以外のリンクは読み込めません。"),
         );
     }
     let mut host = parts.hostname;
     if !(host) {
-        __xlate_raise("LinkFetchError", format!("{}", "URLが不正です。"));
+        __xlate_raise(
+            "LinkFetchError|Exception|Exception",
+            format!("{}", "URLが不正です。"),
+        );
     }
     if parts.username || parts.password {
         __xlate_raise(
-            "LinkFetchError",
+            "LinkFetchError|Exception|Exception",
             format!("{}", "認証情報つきURLは読み込めません。"),
         );
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (port) escape into enclosing scope (core/general/ai/ai_context.py:171:4)
     if !ALLOWED_PORTS.contains(&port) {
         __xlate_raise(
-            "LinkFetchError",
+            "LinkFetchError|Exception|Exception",
             format!("{}", "80/443以外のポートは読み込めません。"),
         );
     }
     let mut lowered = host.lower();
     if lowered == "localhost" || lowered.endswith((".local", ".internal", ".localhost")) {
         __xlate_raise(
-            "LinkFetchError",
+            "LinkFetchError|Exception|Exception",
             format!("{}", "ローカルアドレスのリンクは読み込めません。"),
         );
     }
@@ -1165,7 +1194,7 @@ pub fn _check_url(url: String) {
     }
     if !(_is_public_ip(host)) {
         __xlate_raise(
-            "LinkFetchError",
+            "LinkFetchError|Exception|Exception",
             format!("{}", "非公開アドレスのリンクは読み込めません。"),
         );
     }
@@ -1214,7 +1243,7 @@ pub fn _html_to_text(html: String) -> (String, String) {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<(String, String)> {
                                 let exc: String = __exc.msg.clone();
-                                __xlate_raise("LinkFetchError", format!("{}", "beautifulsoup4 が未インストールです（pip install beautifulsoup4）。"));
+                                __xlate_raise("LinkFetchError|Exception|Exception", format!("{}", "beautifulsoup4 が未インストールです（pip install beautifulsoup4）。"));
                                 None
                             },
                         ));
@@ -1345,7 +1374,7 @@ pub fn _pdf_text(data: Vec<u8>) -> String {
                             || -> Option<String> {
                                 let exc: String = __exc.msg.clone();
                                 __xlate_raise(
-                                    "LinkFetchError",
+                                    "LinkFetchError|Exception|Exception",
                                     format!("{}", "PDFからテキストを読み取れませんでした。"),
                                 );
                                 None

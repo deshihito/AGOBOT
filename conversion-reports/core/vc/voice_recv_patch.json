@@ -2,8 +2,8 @@
  "source": "core/vc/voice_recv_patch.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 35,
+ "total": 50,
+ "full": 36,
  "partial": 2,
  "unsupported": [
   {

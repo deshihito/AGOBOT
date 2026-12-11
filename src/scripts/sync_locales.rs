@@ -81,7 +81,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -90,7 +90,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -303,7 +303,8 @@ impl __XlatePattern {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError (scripts/sync_locales.py:22:0)
+pub use crate::core::general::libretranslate::LibreTranslateError;
+// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient (scripts/sync_locales.py:22:0)
 
 pub fn protect(text: String) -> (String, HashMap<String, String>) {
     let mut tokens: HashMap<String, String> = HashMap::new();

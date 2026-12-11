@@ -81,7 +81,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -90,7 +90,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -906,7 +906,20 @@ pub const MAX_REDIRECTS: i64 = 5;
 
 pub const MAX_BODY_BYTES: i64 = 2000000;
 
-// UNIMPLEMENTED: class WebSearchError: inheritance from RuntimeError is not supported in v1 (core/general/web_search.py:27:0)
+#[derive(Clone, Debug)]
+pub struct WebSearchError {
+    pub message: String,
+}
+impl WebSearchError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for WebSearchError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 pub fn _is_public_ip(address: String) -> bool {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (ip) escape into enclosing scope (core/general/web_search.py:32:4)
@@ -1030,7 +1043,10 @@ pub async fn search(query: String, max_results: i64) -> Vec<HashMap<String, Stri
         None,
     );
     if !(!(query).is_empty()) {
-        __xlate_raise("WebSearchError", format!("{}", "検索語が空です。"));
+        __xlate_raise(
+            "WebSearchError|RuntimeError|Exception",
+            format!("{}", "検索語が空です。"),
+        );
     }
     max_results = std::cmp::max(1, std::cmp::min(max_results, 5));
     let mut url = format!("https://html.duckduckgo.com/html/?q={}", quote_plus(query));

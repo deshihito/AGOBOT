@@ -1,5 +1,15 @@
 //! CLI entry point for AGO CODE HARNESS.
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -68,7 +78,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -77,7 +87,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -110,7 +120,8 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 pub use crate::code_harness::harness::config::load_config;
 pub use crate::code_harness::harness::config::save_config;
 
-// UNIMPLEMENTED: project import `deepai` has unresolved symbol(s): DeepAIClient, DeepAIError (code-harness/harness/cli.py:11:0)
+pub use crate::code_harness::harness::deepai::DeepAIError;
+// UNIMPLEMENTED: project import `deepai` has unresolved symbol(s): DeepAIClient (code-harness/harness/cli.py:11:0)
 
 // UNIMPLEMENTED: function `_cmd_models` has unannotated parameter(s): args (code-harness/harness/cli.py:14:0)
 
@@ -159,7 +170,7 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
     p_web.add_argument("--port");
     p_web.set_defaults();
     let mut args = parser.parse_args(argv);
-    if getattr(args, "config_sub", ()) {
+    if __truthy(&getattr(args, "config_sub", ())) {
         args.config = args.config_sub;
     }
     args.func(args)

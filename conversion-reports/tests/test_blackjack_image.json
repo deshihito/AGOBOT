@@ -2,9 +2,9 @@
  "source": "tests/test_blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 17,
- "partial": 7,
+ "total": 52,
+ "full": 30,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_blackjack_image.py:13:0",
@@ -41,12 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:74:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_blackjack_image.py:78:4",
@@ -121,6 +115,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_render` inferred as `Vec<u8>`"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:74:13",
+   "node": "Call",
+   "rule": "py-builtin-dict",
+   "reason": "dict(**kwargs) modelled as serde_json::Value object"
   },
   {
    "src": "tests/test_blackjack_image.py:16:0",

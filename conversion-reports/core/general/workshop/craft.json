@@ -10,7 +10,7 @@
    "src": "core/general/workshop/craft.py:37:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemError, ItemStore"
+   "reason": "project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemStore"
   },
   {
    "src": "core/general/workshop/craft.py:150:0",

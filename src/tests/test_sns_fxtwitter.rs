@@ -114,9 +114,10 @@ fn __xlate_expandvars(__p: &str) -> String {
 pub use crate::core::support::sns::_sns_fx_base;
 pub use crate::core::support::sns::sns_epoch;
 pub use crate::core::support::sns::sns_metrics_text;
+pub use crate::core::support::sns::SnsError;
 pub use crate::core::support::sns::SnsItem;
 pub use crate::core::support::sns::SnsMedia;
-// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): SnsError, SnsFetcher, SnsNotifyMessage, parse_fx_profile, parse_fx_statuses (tests/test_sns_fxtwitter.py:15:0)
+// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): SnsFetcher, SnsNotifyMessage, parse_fx_profile, parse_fx_statuses (tests/test_sns_fxtwitter.py:15:0)
 
 pub const OWNER: &[(&str, &str)] = &[("screen_name", "jack"), ("name", "jack"), ("id", "12")];
 

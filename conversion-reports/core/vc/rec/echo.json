@@ -64,7 +64,7 @@
    "src": "core/vc/rec/echo.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
    "src": "core/vc/rec/echo.py:23:0",

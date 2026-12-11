@@ -64,7 +64,7 @@
    "src": "core/general/entry.py:45:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError"
+   "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient"
   },
   {
    "src": "core/general/entry.py:49:0",

@@ -94,7 +94,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -103,7 +103,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -614,7 +614,8 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST, ItemError (core/game/lottery.py:41:0)
+pub use crate::core::general::items::items::ItemError;
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/game/lottery.py:41:0)
 
 pub const TICKET_PRICE: i64 = 100;
 

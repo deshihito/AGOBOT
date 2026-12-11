@@ -78,7 +78,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -87,7 +87,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -536,7 +536,7 @@ impl __XlatePattern {
 
 pub use crate::core::support::sns::parse_rss_feed;
 pub use crate::core::support::sns::sns_epoch;
-// UNIMPLEMENTED: project import `sns` has unresolved symbol(s): SnsError (core/support/quest.py:7:0)
+pub use crate::core::support::sns::SnsError;
 
 pub use crate::core::support::emojis::FAILED;
 
@@ -633,7 +633,7 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
     };
     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
         __xlate_raise(
-            "QuestError",
+            "QuestError|Exception|Exception",
             format!("{}", "リージョン情報の形式を認識できませんでした。"),
         );
     }
@@ -686,7 +686,20 @@ pub fn _quest_feed_url() -> String {
 
 // UNIMPLEMENTED: function `_quest_http_url` has unannotated parameter(s): value (core/support/quest.py:114:0)
 
-// UNIMPLEMENTED: class QuestError: inheritance from Exception is not supported in v1 (core/support/quest.py:120:0)
+#[derive(Clone, Debug)]
+pub struct QuestError {
+    pub message: String,
+}
+impl QuestError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for QuestError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct QuestItem {
@@ -785,7 +798,7 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
             // UNIMPLEMENTED: `for ... else` is unsupported (core/support/quest.py:198:12)
         }
         if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
-            __xlate_raise("QuestError", format!("{}", "JSONは配列、または {\"quests\": [...]} の形式にしてください。"));
+            __xlate_raise("QuestError|Exception|Exception", format!("{}", "JSONは配列、または {\"quests\": [...]} の形式にしてください。"));
         }
         let mut items: Vec<QuestItem> = vec![];
         for row in rows {
@@ -808,7 +821,7 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
         if rows && !(!(items).is_empty()) {
             let mut sample = rows.into_iter().filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|r| r).into_iter().next().unwrap_or(());
             let mut keys = if sample { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join(", ") } else { "?" };
-            __xlate_raise("QuestError", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
+            __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
         }
         return items;
     }
@@ -863,7 +876,7 @@ impl QuestSupportMixin {
             return;
         }
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        // UNIMPLEMENTED: except handler for unmodeled exception `QuestError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:837:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/quest.py:837:8)
         for (guild, settings) in targets {
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/quest.py:844:12)
         }

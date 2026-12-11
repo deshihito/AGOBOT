@@ -16,7 +16,7 @@
    "src": "core/general/circulation/steal.py:37:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST, ItemError"
+   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
   },
   {
    "src": "core/general/circulation/steal.py:96:0",

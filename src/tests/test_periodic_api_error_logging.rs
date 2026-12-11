@@ -73,7 +73,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -82,7 +82,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -178,7 +178,7 @@ pub use crate::core::game::rta::worker::WorkerMixin;
 // project import `core.support` resolved via crate::
 
 pub use crate::core::support::api_client::is_connection_error;
-// UNIMPLEMENTED: project import `core.support.api_client` has unresolved symbol(s): APIError (tests/test_periodic_api_error_logging.py:17:0)
+pub use crate::core::support::api_client::APIError;
 
 // UNIMPLEMENTED: project import `core.support.public_ranking.cog` has unresolved symbol(s): PublicRankingCog (tests/test_periodic_api_error_logging.py:18:0)
 
@@ -208,8 +208,9 @@ pub fn _make_fujo(error: BaseException) -> FujoSurvival {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut CONN_ERROR = APIError("自前DB APIに接続できません");
-        let mut OTHER_API_ERROR = APIError("DB API request failed");
+        let mut CONN_ERROR =
+            APIError::new("自前DB APIに接続できません", "API_CONNECTION_ERROR", ());
+        let mut OTHER_API_ERROR = APIError::new("DB API request failed", "TABLE_NOT_FOUND", 404);
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

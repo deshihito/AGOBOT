@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 856,
- "full": 694,
+ "full": 696,
  "partial": 44,
  "unsupported": [
   {
@@ -43,12 +43,6 @@
    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistFeatureView, AssistToggleButton"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:201:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:215:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -59,12 +53,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_kiosapi_chat_stream` has unannotated parameter(s): messages"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:274:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:297:14",

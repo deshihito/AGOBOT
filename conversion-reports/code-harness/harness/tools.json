@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 181,
- "full": 137,
+ "full": 138,
  "partial": 16,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `search` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:53:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
    "src": "code-harness/harness/tools.py:57:0",

@@ -72,7 +72,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -81,7 +81,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -133,7 +133,7 @@ pub use crate::tests::test_all_commands::USER_ID;
 
 // project import `config` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.api_client` has unresolved symbol(s): APIError (tests/test_pay_gvc.py:25:0)
+pub use crate::core::support::api_client::APIError;
 
 // UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (tests/test_pay_gvc.py:26:0)
 

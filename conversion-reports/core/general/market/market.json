@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 161,
- "full": 139,
+ "full": 140,
  "partial": 15,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/general/market/market.py:136:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/general/market/market.py:140:0",

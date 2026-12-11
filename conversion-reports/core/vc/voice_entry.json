@@ -52,7 +52,7 @@
    "src": "core/vc/voice_entry.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
    "src": "core/vc/voice_entry.py:28:0",
@@ -82,13 +82,13 @@
    "src": "core/vc/voice_entry.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, VoiceTriggerError, _get_encodec_model, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView"
+   "reason": "project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, _get_encodec_model, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView"
   },
   {
    "src": "core/vc/voice_entry.py:33:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.tts` has unresolved symbol(s): logger, logger, TTS_API_KEY, TTS_PITCH_RANGE, TTS_SETTINGS_PATH, TTSError, clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal"
+   "reason": "project import `core.vc.tts` has unresolved symbol(s): logger, logger, TTS_API_KEY, TTS_PITCH_RANGE, TTS_SETTINGS_PATH, clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal"
   },
   {
    "src": "core/vc/voice_entry.py:38:0",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 200,
- "full": 178,
+ "full": 179,
  "partial": 11,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/game/gambling/gambling.py:54:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): ItemError"
   },
   {
    "src": "core/game/gambling/gambling.py:152:8",

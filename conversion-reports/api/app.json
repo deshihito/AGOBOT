@@ -2,8 +2,8 @@
  "source": "api/app.py",
  "from": "python",
  "to": "rust",
- "total": 289,
- "full": 195,
+ "total": 292,
+ "full": 198,
  "partial": 52,
  "unsupported": [
   {

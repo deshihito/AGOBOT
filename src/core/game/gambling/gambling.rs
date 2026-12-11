@@ -112,7 +112,7 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ItemError (core/game/gambling/gambling.py:54:0)
+pub use crate::core::general::items::items::ItemError;
 
 pub const SLOT_BET: i64 = 1000;
 

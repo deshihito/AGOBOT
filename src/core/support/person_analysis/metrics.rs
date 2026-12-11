@@ -89,7 +89,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -98,7 +98,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -479,7 +479,23 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
         }
         groups.push(group);
     }
-    groups.sort_by_cached_key(|g| (-((*g).len() as i64), min(*g)));
+    groups.sort_by_cached_key(|g| {
+        (
+            -((*g).len() as i64),
+            *g.iter()
+                .cloned()
+                .reduce(|__a: i64, __b: i64| {
+                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "min() arg is an empty sequence".to_string())
+                }),
+        )
+    });
     let mut result: HashMap<i64, (String, i64)> = HashMap::new();
     for (index, group) in groups
         .iter()

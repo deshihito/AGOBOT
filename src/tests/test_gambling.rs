@@ -35,7 +35,7 @@ use serde_json::Value;
 
 // project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ItemError (tests/test_gambling.py:26:0)
+pub use crate::core::general::items::items::ItemError;
 
 // project import `cogs` resolved via crate::
 

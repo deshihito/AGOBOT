@@ -2,9 +2,9 @@
  "source": "core/vc/music/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 382,
- "full": 286,
- "partial": 16,
+ "total": 384,
+ "full": 288,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/vc/music/autoplay.py:1:0",
@@ -94,7 +94,7 @@
    "src": "core/vc/music/autoplay.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, get_manager"
   },
   {
    "src": "core/vc/music/autoplay.py:30:0",
@@ -337,18 +337,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/music/autoplay.py:209:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:209:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/vc/music/autoplay.py:210:26",
    "node": "Call",
    "rule": null,
@@ -379,13 +367,13 @@
    "reason": "method `all_tracks` has no rule"
   },
   {
-   "src": "core/vc/music/autoplay.py:223:19",
+   "src": "core/vc/music/autoplay.py:223:55",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/music/autoplay.py:223:55",
+   "src": "core/vc/music/autoplay.py:223:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"

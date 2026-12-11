@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 57,
- "full": 33,
+ "full": 34,
  "partial": 10,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/wallet/cog.py:9:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.api_client` has unresolved symbol(s): APIError"
   },
   {
    "src": "core/general/wallet/cog.py:10:0",

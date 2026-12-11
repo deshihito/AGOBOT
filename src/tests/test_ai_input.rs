@@ -4,7 +4,8 @@
 
 // import zipfile (mapped)
 
-// UNIMPLEMENTED: project import `core.general.ai.ai_input` has unresolved symbol(s): AttachmentInputError, build_user_content, has_image_attachment (tests/test_ai_input.py:5:0)
+pub use crate::core::general::ai::ai_input::AttachmentInputError;
+// UNIMPLEMENTED: project import `core.general.ai.ai_input` has unresolved symbol(s): build_user_content, has_image_attachment (tests/test_ai_input.py:5:0)
 
 // UNIMPLEMENTED: project import `core.general.ai.ai_provider_router` has unresolved symbol(s): supports_images (tests/test_ai_input.py:6:0)
 

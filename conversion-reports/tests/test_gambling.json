@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 66,
- "full": 31,
+ "full": 32,
  "partial": 10,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_gambling.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.items` has unresolved symbol(s): ItemError"
   },
   {
    "src": "tests/test_gambling.py:28:0",

@@ -78,7 +78,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -87,7 +87,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -137,7 +137,8 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_db_health_regressions.py:28:0)
 
-// UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): APIError, FakeKVSupabase (tests/test_db_health_regressions.py:29:0)
+pub use crate::tests::fake_kv_supabase::APIError;
+// UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_db_health_regressions.py:29:0)
 
 // UNIMPLEMENTED: class KVStoreLoopBlockingTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_db_health_regressions.py:32:0)
 

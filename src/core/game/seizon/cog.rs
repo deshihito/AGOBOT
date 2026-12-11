@@ -107,7 +107,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -116,7 +116,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -677,16 +677,14 @@ pub fn _is_gateway_html_error(exc: Exception) -> bool {
         return true;
     }
     let mut details = getattr(exc, "details", ());
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-        && details.lower().contains(&"<html")
-    {
+    if (details.is_string()) && details.lower().contains(&"<html") {
         return true;
     }
     false
 }
 
 pub fn _is_transient_error(exc: Exception) -> bool {
-    if getattr(exc, "code", ()) == "API_UNAVAILABLE" {
+    if getattr(exc, "code", ()).as_str() == Some("API_UNAVAILABLE") {
         return true;
     }
     if _is_gateway_html_error(exc) {

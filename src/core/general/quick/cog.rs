@@ -81,7 +81,20 @@ impl __XlateLogger {
 
 pub const AUTOCOMPLETE_LIMIT: i64 = 25;
 
-// UNIMPLEMENTED: class QuickError: inheritance from RuntimeError is not supported in v1 (core/general/quick/cog.py:34:0)
+#[derive(Clone, Debug)]
+pub struct QuickError {
+    pub message: String,
+}
+impl QuickError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for QuickError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: function `palette_actions` has unannotated parameter(s): registry (core/general/quick/cog.py:42:0)
 

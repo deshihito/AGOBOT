@@ -105,7 +105,20 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-// UNIMPLEMENTED: class RoleShopError: inheritance from Exception is not supported in v1 (core/general/role_shop/role_shop.py:54:0)
+#[derive(Clone, Debug)]
+pub struct RoleShopError {
+    pub message: String,
+}
+impl RoleShopError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for RoleShopError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: function `products` has unannotated parameter(s): section (core/general/role_shop/role_shop.py:62:0)
 

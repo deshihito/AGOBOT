@@ -66,7 +66,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -75,7 +75,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -180,7 +180,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/globalvc/manage.py:19:0)
 
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/globalvc/manage.py:20:0)
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/globalvc/manage.py:20:0)
 
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
@@ -195,7 +196,7 @@ pub use crate::core::support::emojis::FAILED;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): * (core/vc/globalvc/manage.py:32:0)
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): _JoinRefused (core/vc/globalvc/manage.py:33:0)
+pub use crate::core::vc::globalvc::audio::_JoinRefused;
 
 pub use crate::core::vc::globalvc::rooms::_persist_rooms;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;

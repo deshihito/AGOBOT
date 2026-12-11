@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 402,
- "full": 361,
+ "full": 362,
  "partial": 6,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:144:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/seizon/analysis.py:150:8",

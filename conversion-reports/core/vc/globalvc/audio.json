@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 160,
- "full": 107,
+ "full": 108,
  "partial": 11,
  "unsupported": [
   {
@@ -46,7 +46,7 @@
    "src": "core/vc/globalvc/audio.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
    "src": "core/vc/globalvc/audio.py:21:0",
@@ -227,12 +227,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_request_playback` has unannotated parameter(s): vc"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:264:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/vc/globalvc/audio.py:272:0",

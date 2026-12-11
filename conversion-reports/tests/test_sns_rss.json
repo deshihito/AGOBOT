@@ -16,7 +16,7 @@
    "src": "tests/test_sns_rss.py:12:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.sns` has unresolved symbol(s): SnsError, get_sns_settings"
+   "reason": "project import `core.support.sns` has unresolved symbol(s): get_sns_settings"
   },
   {
    "src": "tests/test_sns_rss.py:54:0",

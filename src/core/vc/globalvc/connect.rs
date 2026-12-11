@@ -66,7 +66,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -75,7 +75,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -178,7 +178,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/globalvc/connect.py:18:0)
 
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/globalvc/connect.py:19:0)
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/globalvc/connect.py:19:0)
 
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
@@ -189,8 +190,9 @@ pub use crate::core::support::messages::room_not_found;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): * (core/vc/globalvc/connect.py:28:0)
 
+pub use crate::core::vc::globalvc::audio::_JoinRefused;
 pub use crate::core::vc::globalvc::audio::_start_room_playback;
-// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, GlobalAudioSource, _JoinRefused (core/vc/globalvc/connect.py:29:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, GlobalAudioSource (core/vc/globalvc/connect.py:29:0)
 
 pub use crate::core::vc::globalvc::rooms::_clear_join;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;

@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total": 332,
- "full": 266,
+ "total": 333,
+ "full": 267,
  "partial": 21,
  "unsupported": [
   {
@@ -46,7 +46,7 @@
    "src": "core/vc/globalvc/rooms.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
    "src": "core/vc/globalvc/rooms.py:21:0",

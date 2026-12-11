@@ -34,7 +34,7 @@
    "src": "core/general/weather/cog.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `forecast` has unresolved symbol(s): WeatherFetchError, fetch_forecast"
+   "reason": "project import `forecast` has unresolved symbol(s): fetch_forecast"
   },
   {
    "src": "core/general/weather/cog.py:33:0",

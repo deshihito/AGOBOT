@@ -2,8 +2,8 @@
  "source": "core/support/server_analytics/render.py",
  "from": "python",
  "to": "rust",
- "total": 637,
- "full": 565,
+ "total": 646,
+ "full": 573,
  "partial": 20,
  "unsupported": [
   {
@@ -185,6 +185,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:358:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_analytics/render.py:358:11",

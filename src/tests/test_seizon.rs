@@ -15,9 +15,35 @@
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): FujoSurvival, _is_gateway_html_error, _is_transient_error, _parse_ts, altitude_band, altitude_boost, compute_altitude, hours_until_crash (tests/test_seizon.py:13:0)
 
-// UNIMPLEMENTED: class _HtmlError: inheritance from Exception is not supported in v1 (tests/test_seizon.py:18:0)
+#[derive(Clone, Debug)]
+pub struct _HtmlError {
+    pub message: String,
+}
+impl _HtmlError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for _HtmlError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class _ApiUnavailableError: inheritance from Exception is not supported in v1 (tests/test_seizon.py:24:0)
+#[derive(Clone, Debug)]
+pub struct _ApiUnavailableError {
+    pub message: String,
+}
+impl _ApiUnavailableError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for _ApiUnavailableError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: function `_named_exception` has unannotated parameter(s): name, message (tests/test_seizon.py:28:0)
 

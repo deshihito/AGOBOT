@@ -87,7 +87,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -96,7 +96,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -790,7 +790,20 @@ pub fn _new_invite_code(clan_id: String) -> String {
     )
 }
 
-// UNIMPLEMENTED: class ClanError: inheritance from Exception is not supported in v1 (core/game/clan/clan.py:118:0)
+#[derive(Clone, Debug)]
+pub struct ClanError {
+    pub message: String,
+}
+impl ClanError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for ClanError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 pub fn normalize_name(name: String) -> String {
     let mut normalized = unicodedata

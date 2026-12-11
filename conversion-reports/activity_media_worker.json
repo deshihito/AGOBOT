@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 394,
- "full": 306,
+ "full": 307,
  "partial": 30,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `flask` has no Rust mapping"
-  },
-  {
-   "src": "activity_media_worker.py:48:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
    "src": "activity_media_worker.py:52:0",

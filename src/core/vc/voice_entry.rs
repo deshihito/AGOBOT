@@ -96,7 +96,8 @@ impl __XlateLogger {
 
 pub use crate::core::vc::voice_session::feature_label;
 pub use crate::core::vc::voice_session::stop_hint;
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/voice_entry.py:27:0)
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/voice_entry.py:27:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/voice_entry.py:28:0)
 
@@ -114,16 +115,18 @@ pub use crate::core::vc::common::VOICE_GENRES;
 pub use crate::core::vc::trigger::_encodec_compress;
 pub use crate::core::vc::trigger::_encodec_decompress;
 pub use crate::core::vc::trigger::_trim_to_wav;
+pub use crate::core::vc::trigger::VoiceTriggerError;
 pub use crate::core::vc::trigger::_AUDIO_EXTS;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_BANDWIDTH;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_MAX_PER_GUILD;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_MAX_SECONDS;
 pub use crate::core::vc::trigger::VOICE_TRIGGER_SAMPLE_RATE;
-// UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, VoiceTriggerError, _get_encodec_model, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView (core/vc/voice_entry.py:32:0)
+// UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, _get_encodec_model, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView (core/vc/voice_entry.py:32:0)
 
 pub use crate::core::vc::tts::_tempo_filters;
 pub use crate::core::vc::tts::build_tts_filters;
 pub use crate::core::vc::tts::split_tts_text;
+pub use crate::core::vc::tts::TTSError;
 pub use crate::core::vc::tts::TTSSettings;
 pub use crate::core::vc::tts::TTS_API_BASE;
 pub use crate::core::vc::tts::TTS_CHUNK_CHARS;
@@ -132,7 +135,7 @@ pub use crate::core::vc::tts::TTS_IGNORE_PREFIXES;
 pub use crate::core::vc::tts::TTS_MAX_CHARS;
 pub use crate::core::vc::tts::TTS_QUEUE_MAX;
 pub use crate::core::vc::tts::TTS_SPEED_RANGE;
-// UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): logger, logger, TTS_API_KEY, TTS_PITCH_RANGE, TTS_SETTINGS_PATH, TTSError, clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal (core/vc/voice_entry.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): logger, logger, TTS_API_KEY, TTS_PITCH_RANGE, TTS_SETTINGS_PATH, clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal (core/vc/voice_entry.py:33:0)
 
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/vc/voice_entry.py:38:0)
 

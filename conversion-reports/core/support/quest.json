@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 674,
- "full": 570,
+ "full": 572,
  "partial": 17,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `common` has unresolved symbol(s): _support_int"
-  },
-  {
-   "src": "core/support/quest.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `sns` has unresolved symbol(s): SnsError"
   },
   {
    "src": "core/support/quest.py:49:11",
@@ -155,12 +149,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_quest_http_url` has unannotated parameter(s): value"
-  },
-  {
-   "src": "core/support/quest.py:120:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/support/quest.py:137:20",
@@ -471,8 +459,8 @@
   {
    "src": "core/support/quest.py:837:8",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `QuestError` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/quest.py:844:12",

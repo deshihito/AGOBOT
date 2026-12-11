@@ -22,7 +22,7 @@
    "src": "tests/test_sns_fxtwitter.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.sns` has unresolved symbol(s): SnsError, SnsFetcher, SnsNotifyMessage, parse_fx_profile, parse_fx_statuses"
+   "reason": "project import `core.support.sns` has unresolved symbol(s): SnsFetcher, SnsNotifyMessage, parse_fx_profile, parse_fx_statuses"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:32:0",

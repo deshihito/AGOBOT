@@ -2,8 +2,8 @@
  "source": "tests/test_periodic_api_error_logging.py",
  "from": "python",
  "to": "rust",
- "total": 50,
- "full": 27,
+ "total": 52,
+ "full": 34,
  "partial": 3,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.seizon.cog` has unresolved symbol(s): FujoSurvival"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.api_client` has unresolved symbol(s): APIError"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:18:0",
@@ -95,30 +89,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:20:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:20:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `APIError` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:21:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:21:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `APIError` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:158:4",

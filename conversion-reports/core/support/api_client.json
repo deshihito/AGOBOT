@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 117,
- "full": 73,
+ "full": 74,
  "partial": 6,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "AnnAssign",
    "rule": "py-dataclass-field",
    "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/api_client.py:29:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
    "src": "core/support/api_client.py:52:11",

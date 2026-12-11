@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 167,
- "full": 142,
+ "full": 143,
  "partial": 10,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "AnnAssign",
    "rule": "py-dataclass-field",
    "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/vc/voice_session.py:137:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/vc/voice_session.py:145:0",

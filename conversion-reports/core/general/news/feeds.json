@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 469,
- "full": 410,
+ "full": 411,
  "partial": 15,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/general/news/feeds.py:54:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/general/news/feeds.py:86:24",

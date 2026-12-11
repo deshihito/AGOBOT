@@ -160,7 +160,20 @@ pub fn _now_ms() -> i64 {
 
 // UNIMPLEMENTED: function `select_pending` has unannotated parameter(s): records (core/general/circulation/worldbox_economy.py:220:0)
 
-// UNIMPLEMENTED: class _OpFailed: inheritance from Exception is not supported in v1 (core/general/circulation/worldbox_economy.py:253:0)
+#[derive(Clone, Debug)]
+pub struct _OpFailed {
+    pub message: String,
+}
+impl _OpFailed {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for _OpFailed {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: class WorldBoxEconomyWorker: field `_kv` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:261:0)
 

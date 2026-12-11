@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_context.py",
  "from": "python",
  "to": "rust",
- "total": 572,
- "full": 491,
+ "total": 573,
+ "full": 494,
  "partial": 19,
  "unsupported": [
   {
@@ -35,18 +35,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `aiohttp.abc` has no Rust mapping"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:59:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from ValueError is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:63:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/general/ai/ai_context.py:94:19",

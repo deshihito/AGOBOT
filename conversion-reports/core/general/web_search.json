@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 457,
- "full": 377,
+ "full": 378,
  "partial": 13,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `bs4` has no Rust mapping"
-  },
-  {
-   "src": "core/general/web_search.py:27:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
    "src": "core/general/web_search.py:32:4",

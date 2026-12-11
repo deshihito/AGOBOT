@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 445,
  "full": 342,
- "partial": 42,
+ "partial": 43,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:16:0",
@@ -233,12 +233,6 @@
    "node": "DictLit",
    "rule": "py-dict-unpack",
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tests/test_all_commands.py:181:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_all_commands.py:186:16",

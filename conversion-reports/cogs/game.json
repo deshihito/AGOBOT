@@ -2,9 +2,9 @@
  "source": "cogs/game.py",
  "from": "python",
  "to": "rust",
- "total": 1432,
- "full": 1425,
- "partial": 3,
+ "total": 1451,
+ "full": 1441,
+ "partial": 4,
  "unsupported": [
   {
    "src": "cogs/game.py:81:0",
@@ -25,10 +25,22 @@
    "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "cogs/game.py:825:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `__getattr__` cannot be determined uniquely from its return statements"
+   "src": "cogs/game.py:826:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "cogs/game.py:828:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `importlib.import_module` has no rule"
+  },
+  {
+   "src": "cogs/game.py:829:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -49,6 +61,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "cogs/game.py:825:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__getattr__` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

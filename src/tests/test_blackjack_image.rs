@@ -33,7 +33,21 @@ pub use crate::core::game::gambling::gambling::calc_total;
 // UNIMPLEMENTED: class DeltaFormatTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_blackjack_image.py:66:0)
 
 pub fn _render(overrides: HashMap<String, Value>) -> Vec<u8> {
-    let mut kwargs = dict();
+    let mut kwargs = serde_json::Value::Object(
+        vec![
+            ("player_hand".to_string(), serde_json::json!(vec![7, 10])),
+            ("dealer_hand".to_string(), serde_json::json!(vec![5, 9])),
+            ("dealer_hidden".to_string(), serde_json::json!(true)),
+            ("bet".to_string(), serde_json::json!(700)),
+            ("player_name".to_string(), serde_json::json!("テスト")),
+            ("user_id".to_string(), serde_json::json!(123)),
+            ("avatar_bytes".to_string(), serde_json::json!(())),
+            ("outcome".to_string(), serde_json::json!(())),
+            ("delta".to_string(), serde_json::json!(())),
+        ]
+        .into_iter()
+        .collect(),
+    );
     kwargs.update(overrides);
     todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
 }

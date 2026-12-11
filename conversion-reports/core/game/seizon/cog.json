@@ -2,8 +2,8 @@
  "source": "core/game/seizon/cog.py",
  "from": "python",
  "to": "rust",
- "total": 329,
- "full": 296,
+ "total": 332,
+ "full": 300,
  "partial": 11,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/seizon/cog.py:124:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/game/seizon/cog.py:124:47",

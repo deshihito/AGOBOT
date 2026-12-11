@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 202,
- "full": 171,
+ "full": 172,
  "partial": 16,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
-  {
-   "src": "core/game/clan/clan.py:118:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/game/clan/clan.py:124:17",

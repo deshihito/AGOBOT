@@ -2,8 +2,8 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 304,
- "full": 253,
+ "total": 306,
+ "full": 255,
  "partial": 9,
  "unsupported": [
   {

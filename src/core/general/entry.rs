@@ -131,7 +131,8 @@ pub use crate::core::support::messages::MARKET_NOT_LOADED;
 pub use crate::core::support::messages::MONEY_PANEL_NOT_LOADED;
 pub use crate::core::support::messages::WORKSHOP_NOT_LOADED;
 
-// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError (core/general/entry.py:45:0)
+pub use crate::core::general::libretranslate::LibreTranslateError;
+// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient (core/general/entry.py:45:0)
 
 // UNIMPLEMENTED: project import `core.general.common` has unresolved symbol(s): * (core/general/entry.py:49:0)
 

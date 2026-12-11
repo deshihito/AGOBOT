@@ -66,7 +66,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -75,7 +75,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -178,7 +178,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/globalvc/entry.py:18:0)
 
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/globalvc/entry.py:19:0)
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/globalvc/entry.py:19:0)
 
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
@@ -186,9 +187,10 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/entry.py:22:0)
 
+pub use crate::core::vc::globalvc::audio::_JoinRefused;
 pub use crate::core::vc::globalvc::audio::_start_room_playback;
 pub use crate::core::vc::globalvc::audio::mix_pcm_frames;
-// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): logger, GlobalAudioSink, _SILENCE, _Track, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback, _JoinRefused (core/vc/globalvc/entry.py:27:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): logger, GlobalAudioSink, _SILENCE, _Track, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback (core/vc/globalvc/entry.py:27:0)
 
 pub use crate::core::vc::globalvc::chat::ChatMixin;
 // UNIMPLEMENTED: project import `core.vc.globalvc.chat` has unresolved symbol(s): logger (core/vc/globalvc/entry.py:28:0)

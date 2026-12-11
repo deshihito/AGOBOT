@@ -2,8 +2,8 @@
  "source": "core/game/hub/board_image.py",
  "from": "python",
  "to": "rust",
- "total": 1046,
- "full": 942,
+ "total": 1047,
+ "full": 944,
  "partial": 7,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:76:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/hub/board_image.py:80:10",

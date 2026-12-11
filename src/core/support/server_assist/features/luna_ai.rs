@@ -106,7 +106,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -115,7 +115,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -1188,7 +1188,20 @@ pub fn provider_name() -> String {
     DEFAULT_PROVIDER.to_string()
 }
 
-// UNIMPLEMENTED: class KiosAPIHTTPError: inheritance from RuntimeError is not supported in v1 (core/support/server_assist/features/luna_ai.py:201:0)
+#[derive(Clone, Debug)]
+pub struct KiosAPIHTTPError {
+    pub message: String,
+}
+impl KiosAPIHTTPError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for KiosAPIHTTPError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 pub fn _kiosapi_config() -> (String, String) {
     let mut key = {
@@ -1222,7 +1235,20 @@ pub fn _kiosapi_config() -> (String, String) {
 
 // UNIMPLEMENTED: function `_kiosapi_chat_stream` has unannotated parameter(s): messages (core/support/server_assist/features/luna_ai.py:247:0)
 
-// UNIMPLEMENTED: class SarashinaHTTPError: inheritance from RuntimeError is not supported in v1 (core/support/server_assist/features/luna_ai.py:274:0)
+#[derive(Clone, Debug)]
+pub struct SarashinaHTTPError {
+    pub message: String,
+}
+impl SarashinaHTTPError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for SarashinaHTTPError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 pub fn _sarashina_api_keys() -> Vec<String> {
     let mut candidates: Vec<Option<String>> = vec![std::env::var(&"SARASHINA_API_KEY").ok()];

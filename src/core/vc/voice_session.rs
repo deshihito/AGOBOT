@@ -92,7 +92,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -101,7 +101,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -465,7 +465,20 @@ impl VoiceSession {
     }
 }
 
-// UNIMPLEMENTED: class VoiceBusy: inheritance from Exception is not supported in v1 (core/vc/voice_session.py:137:0)
+#[derive(Clone, Debug)]
+pub struct VoiceBusy {
+    pub message: String,
+}
+impl VoiceBusy {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for VoiceBusy {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: class VoiceSessionManager: field `bot` has no usable type annotation (from the __init__ parameter) (core/vc/voice_session.py:145:0)
 

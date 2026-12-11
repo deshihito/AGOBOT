@@ -89,7 +89,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -98,7 +98,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -1063,7 +1063,20 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
     );
     draw.text((margin_left, 58), sub);
     let mut max_avg = if !(profile.averages).is_empty() {
-        max(profile.averages)
+        profile
+            .averages
+            .iter()
+            .cloned()
+            .reduce(|__a: f64, __b: f64| {
+                if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+            .unwrap_or_else(|| {
+                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+            })
     } else {
         0.0
     };

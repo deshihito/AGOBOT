@@ -2,7 +2,20 @@
 
 // import threading (mapped)
 
-// UNIMPLEMENTED: class APIError: inheritance from Exception is not supported in v1 (tests/fake_kv_supabase.py:6:0)
+#[derive(Clone, Debug)]
+pub struct APIError {
+    pub message: String,
+}
+impl APIError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for APIError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: class _Result: field `data` has no usable type annotation (from the __init__ parameter) (tests/fake_kv_supabase.py:12:0)
 

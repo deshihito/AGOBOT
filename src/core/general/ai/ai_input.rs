@@ -24,7 +24,20 @@ pub const DOCX_MIME: &str =
 pub const IMAGE_UNSUPPORTED_MESSAGE: &str =
     "選択中のモデルは画像入力に対応していません。画像対応モデルを選んでください。";
 
-// UNIMPLEMENTED: class AttachmentInputError: inheritance from ValueError is not supported in v1 (core/general/ai/ai_input.py:28:0)
+#[derive(Clone, Debug)]
+pub struct AttachmentInputError {
+    pub message: String,
+}
+impl AttachmentInputError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for AttachmentInputError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 // UNIMPLEMENTED: function `attachment_mime` has unannotated parameter(s): attachment (core/general/ai/ai_input.py:32:0)
 

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 136,
- "full": 92,
+ "full": 93,
  "partial": 22,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `http.server` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:41:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `deepai` has unresolved symbol(s): DeepAIError"
   },
   {
    "src": "code-harness/harness/web/app.py:42:0",

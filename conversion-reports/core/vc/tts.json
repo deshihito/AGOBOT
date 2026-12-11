@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 301,
- "full": 265,
+ "full": 266,
  "partial": 16,
  "unsupported": [
   {
@@ -52,7 +52,7 @@
    "src": "core/vc/tts.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
    "src": "core/vc/tts.py:24:0",
@@ -71,12 +71,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.common` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/vc/tts.py:74:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/vc/tts.py:80:4",

@@ -20,6 +20,16 @@
 //! 各 cog は import 時に ``patch_voice_recv_client()`` を呼ぶ（従来どおり）。
 //! この関数自体が冪等なので、何度呼ばれてもパッチはプロセス内で1回だけ適用される。
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -88,7 +98,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -97,7 +107,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -182,7 +192,7 @@ pub const _DAVE_SILENCE_FRAME: &[u8] = vec![248u8, 255u8, 254u8];
 
 pub fn patch_voice_recv_client() {
     let mut vc_cls = voice_recv.VoiceRecvClient;
-    if getattr(vc_cls, "_dave_patch_applied", false) {
+    if __truthy(&getattr(vc_cls, "_dave_patch_applied", false)) {
         return;
     }
     vc_cls._dave_patch_applied = true;

@@ -2,8 +2,8 @@
  "source": "core/support/storage.py",
  "from": "python",
  "to": "rust",
- "total": 96,
- "full": 77,
+ "total": 98,
+ "full": 79,
  "partial": 8,
  "unsupported": [
   {

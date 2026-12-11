@@ -72,7 +72,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed (core/vc/voicechanger/entry.py:12:0)
 
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/voicechanger/entry.py:13:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/voicechanger/entry.py:13:0)
 
 // project import `core.support.emojis` resolved via crate::
 

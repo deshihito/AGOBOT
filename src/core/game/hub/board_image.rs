@@ -110,7 +110,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -119,7 +119,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -324,7 +324,20 @@ pub fn render_tiles(
     tile: i64,
     title: Option<String>,
 ) -> Vec<u8> {
-    let mut cols = max(rows.iter().cloned().map(|r| ((r).len() as i64)));
+    let mut cols = rows
+        .iter()
+        .cloned()
+        .map(|r| ((r).len() as i64))
+        .iter()
+        .cloned()
+        .reduce(|__a: i64, __b: i64| {
+            if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .unwrap_or_else(|| 0);
     let mut title_h = if (title).is_some() { 34 } else { 0 };
     let mut width = PAD * 2 + cols * tile + std::cmp::max(0, cols - 1) * GAP;
     let mut height = PAD * 2

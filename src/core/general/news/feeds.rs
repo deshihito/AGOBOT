@@ -81,7 +81,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -90,7 +90,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -695,7 +695,20 @@ pub fn __data_TOPICS() -> &'static HashMap<String, (String, String)> {
     DATA.get_or_init(|| HashMap::from([("top".to_string(), ("日本のニュース".to_string(), "sourcecountry:JA sourcelang:japanese".to_string())), ("politics".to_string(), ("政治".to_string(), "(politics OR government OR election OR parliament OR diplomacy) sourcelang:japanese".to_string())), ("business".to_string(), ("経済".to_string(), "(economy OR market OR stocks OR trade OR inflation) sourcelang:japanese".to_string())), ("world".to_string(), ("国際".to_string(), "(summit OR \"foreign minister\" OR ukraine OR \"middle east\" OR nato OR \"un security council\") sourcelang:japanese".to_string())), ("sports".to_string(), ("スポーツ".to_string(), "(baseball OR soccer OR olympics OR \"world cup\" OR tennis) sourcelang:japanese".to_string())), ("disaster".to_string(), ("防災".to_string(), "(earthquake OR typhoon OR tsunami OR flood OR evacuation) sourcecountry:JA sourcelang:japanese".to_string()))]))
 }
 
-// UNIMPLEMENTED: class RateLimited: inheritance from Exception is not supported in v1 (core/general/news/feeds.py:54:0)
+#[derive(Clone, Debug)]
+pub struct RateLimited {
+    pub message: String,
+}
+impl RateLimited {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for RateLimited {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 pub const USER_AGENT: &str = "AGOBOT news notifier (+https://agobot.app)";
 

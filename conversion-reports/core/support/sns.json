@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 849,
- "full": 701,
+ "full": 702,
  "partial": 21,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/sns.py:155:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Exception is not supported in v1"
   },
   {
    "src": "core/support/sns.py:181:4",

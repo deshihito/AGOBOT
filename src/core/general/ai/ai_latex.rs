@@ -96,7 +96,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -105,7 +105,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -638,7 +638,20 @@ pub const BG_COLOR: &str = "#ffffff";
 
 pub const SYSTEM_HINT: &str = "数式はLaTeX記法で書いてください。独立した数式は $$...$$、文中の数式は $...$ を使います。数式の中に日本語は入れず、\\frac, \\sqrt, \\sum, \\int, 上付き・下付き、ギリシャ文字などの基本的なコマンドだけを使い、\\begin{pmatrix} や \\begin{cases} などの環境は避けてください。複数行になる式は行ごとに別々の $$...$$ に分けてください。ドル記号そのものは \\$ と書いてください。";
 
-// UNIMPLEMENTED: class LatexRenderError: inheritance from Exception is not supported in v1 (core/general/ai/ai_latex.py:46:0)
+#[derive(Clone, Debug)]
+pub struct LatexRenderError {
+    pub message: String,
+}
+impl LatexRenderError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for LatexRenderError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct MathImage {
@@ -750,12 +763,15 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
     let mut s = src.trim().to_string();
     if _WIDE_CHAR_RE.search(s) {
         __xlate_raise(
-            "LatexRenderError",
+            "LatexRenderError|Exception|Exception",
             format!("{}", "日本語など描画できない文字を含む"),
         );
     }
     if ((s).chars().count() as i64) > MAX_FORMULA_CHARS {
-        __xlate_raise("LatexRenderError", format!("{}", "式が長すぎる"));
+        __xlate_raise(
+            "LatexRenderError|Exception|Exception",
+            format!("{}", "式が長すぎる"),
+        );
     }
     for (pattern, repl) in _PREPARE_SUBS {
         s = pattern.sub(repl, s);
@@ -783,10 +799,16 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
         .map(|r| r)
         .collect::<Vec<_>>();
     if !(rows) {
-        __xlate_raise("LatexRenderError", format!("{}", "空の式"));
+        __xlate_raise(
+            "LatexRenderError|Exception|Exception",
+            format!("{}", "空の式"),
+        );
     }
     if ((rows).len() as i64) > MAX_FORMULA_ROWS {
-        __xlate_raise("LatexRenderError", format!("{}", "行数が多すぎる"));
+        __xlate_raise(
+            "LatexRenderError|Exception|Exception",
+            format!("{}", "行数が多すぎる"),
+        );
     }
     rows
 }
@@ -819,7 +841,7 @@ pub fn _render_png(src: String) -> Vec<u8> {
                             || -> Option<Vec<u8>> {
                                 let exc: String = __exc.msg.clone();
                                 __xlate_raise(
-                                    "LatexRenderError",
+                                    "LatexRenderError|Exception|Exception",
                                     format!("{}", "matplotlibが未インストール"),
                                 );
                                 None
@@ -848,7 +870,74 @@ pub fn _render_png(src: String) -> Vec<u8> {
             return __v;
         }
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `LatexRenderError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/ai/ai_latex.py:146:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Vec<u8>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
+                // UNIMPLEMENTED: `with` context manager is unsupported (core/general/ai/ai_latex.py:147:8)
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "LatexRenderError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<u8>> {
+                                __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<u8>> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise(
+                                    "LatexRenderError|Exception|Exception",
+                                    format!("{}", format!("mathtextで描画できない: {}", exc)),
+                                );
+                                None
+                            },
+                        ));
+                        match __h_res_8 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 

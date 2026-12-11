@@ -78,7 +78,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         return true;
     }
     expected.split('|').any(|target| {
-        if target == "BaseException" {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
         let target = target.strip_prefix("subprocess.").unwrap_or(target);
@@ -87,7 +87,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         } else {
             target
         };
-        let mut cur: &str = exc.kind.as_str();
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
             let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
                 "OSError"
@@ -479,13 +479,65 @@ pub const REASONING_EFFORTS: &[&str] = &["minimal", "low", "medium", "high", "xh
 
 pub const _SYSTEM_INSTRUCTION: &str = "あなたはDiscord上の質問に答える日本語アシスタントです。簡潔かつ正確に回答してください。これは通常のチャットです。ファイルを読んだり変更したりせず、コマンドやツールを実行せず、質問文に直接回答してください。";
 
-// UNIMPLEMENTED: class OmniRushError: inheritance from RuntimeError is not supported in v1 (core/general/ai/ai_omnirush.py:37:0)
+#[derive(Clone, Debug)]
+pub struct OmniRushError {
+    pub message: String,
+}
+impl OmniRushError {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for OmniRushError {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class OmniRushUnavailable: inheritance from OmniRushError is not supported in v1 (core/general/ai/ai_omnirush.py:41:0)
+#[derive(Clone, Debug)]
+pub struct OmniRushUnavailable {
+    pub message: String,
+}
+impl OmniRushUnavailable {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for OmniRushUnavailable {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class OmniRushLoginRequired: inheritance from OmniRushError is not supported in v1 (core/general/ai/ai_omnirush.py:45:0)
+#[derive(Clone, Debug)]
+pub struct OmniRushLoginRequired {
+    pub message: String,
+}
+impl OmniRushLoginRequired {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for OmniRushLoginRequired {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
-// UNIMPLEMENTED: class OmniRushBusy: inheritance from OmniRushError is not supported in v1 (core/general/ai/ai_omnirush.py:49:0)
+#[derive(Clone, Debug)]
+pub struct OmniRushBusy {
+    pub message: String,
+}
+impl OmniRushBusy {
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+}
+impl std::fmt::Display for OmniRushBusy {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
 
 pub fn cli_path() -> Option<String> {
     let mut configured = std::env::var(&"OMNIRUSH_CLI_PATH")
@@ -598,27 +650,30 @@ pub fn cli_timeout_seconds() -> i64 {
 pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<String>) -> String {
     if !MODEL_IDS.contains(&model_id) {
         __xlate_raise(
-            "OmniRushError",
+            "OmniRushError|RuntimeError|Exception",
             format!("{}", "選択されたOmniRushモデルは許可リストにありません。"),
         );
     }
     prompt = prompt.replace(&"\0", &" ");
     if !(!(prompt.trim().to_string()).is_empty()) {
-        __xlate_raise("OmniRushError", format!("{}", "質問内容が空です。"));
+        __xlate_raise(
+            "OmniRushError|RuntimeError|Exception",
+            format!("{}", "質問内容が空です。"),
+        );
     }
     if ((prompt).chars().count() as i64) > MAX_PROMPT_CHARS {
         __xlate_raise(
-            "OmniRushError",
+            "OmniRushError|RuntimeError|Exception",
             format!("{}", "OmniRushへ送る質問は32,000文字までです。"),
         );
     }
     let mut executable = cli_path();
     if !((executable).is_some()) {
-        __xlate_raise("OmniRushUnavailable", format!("{}", "OmniRush CLIが見つかりません。Bot実行ユーザーのPATH、または OMNIRUSH_CLI_PATH=/home/luna/.npm-global/bin/omnirush を確認してください。"));
+        __xlate_raise("OmniRushUnavailable|OmniRushError|RuntimeError|Exception", format!("{}", "OmniRush CLIが見つかりません。Bot実行ユーザーのPATH、または OMNIRUSH_CLI_PATH=/home/luna/.npm-global/bin/omnirush を確認してください。"));
     }
     if _request_lock.locked() {
         __xlate_raise(
-            "OmniRushBusy",
+            "OmniRushBusy|OmniRushError|RuntimeError|Exception",
             format!(
                 "{}",
                 "OmniRushの別リクエストを処理中です。少し待ってから再試行してください。"
@@ -691,7 +746,7 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
             .into_iter()
             .any(|token| error_text.contains(&*token))
         {
-            __xlate_raise("OmniRushLoginRequired", format!("{}", format!("OmniRush CLIのログインが必要です。CLI出力: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
+            __xlate_raise("OmniRushLoginRequired|OmniRushError|RuntimeError|Exception", format!("{}", format!("OmniRush CLIのログインが必要です。CLI出力: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
         }
         if (
             "unknown model",
@@ -702,14 +757,14 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
             .into_iter()
             .any(|token| error_text.contains(&*token))
         {
-            __xlate_raise("OmniRushError", format!("{}", format!("選択したOmniRushモデルを利用できません。モデル一覧を開き直してください。詳細: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
+            __xlate_raise("OmniRushError|RuntimeError|Exception", format!("{}", format!("選択したOmniRushモデルを利用できません。モデル一覧を開き直してください。詳細: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
         }
         let mut detail = stderr_text || stdout_text || !("stderr/stdout が空です").is_empty();
         detail = __XlatePattern::new(&"\\x1b\\[[0-?]*[ -/]*[@-~]").sub(&"", &detail);
         detail = __XlatePattern::new(&"[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]").sub(&"", &detail);
         detail = __xlate_slice_str(&detail, Some(-1800 as i64), None, None);
         __xlate_raise(
-            "OmniRushError",
+            "OmniRushError|RuntimeError|Exception",
             format!(
                 "{}",
                 format!(
@@ -726,7 +781,7 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
             "CLIの標準出力が空です"
         };
         __xlate_raise(
-            "OmniRushError",
+            "OmniRushError|RuntimeError|Exception",
             format!(
                 "{}",
                 format!("OmniRush CLIから空の回答が返りました。\n{}", detail)

@@ -46,7 +46,7 @@
    "src": "core/vc/globalvc/entry.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
    "src": "core/vc/globalvc/entry.py:21:0",
@@ -64,7 +64,7 @@
    "src": "core/vc/globalvc/entry.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.audio` has unresolved symbol(s): logger, GlobalAudioSink, _SILENCE, _Track, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback, _JoinRefused"
+   "reason": "project import `core.vc.globalvc.audio` has unresolved symbol(s): logger, GlobalAudioSink, _SILENCE, _Track, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback"
   },
   {
    "src": "core/vc/globalvc/entry.py:28:0",

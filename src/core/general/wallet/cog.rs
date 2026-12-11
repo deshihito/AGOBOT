@@ -160,7 +160,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // import os (mapped)
 
-// UNIMPLEMENTED: project import `core.support.api_client` has unresolved symbol(s): APIError (core/general/wallet/cog.py:9:0)
+pub use crate::core::support::api_client::APIError;
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/general/wallet/cog.py:10:0)
 

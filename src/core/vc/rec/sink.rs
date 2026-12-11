@@ -88,7 +88,8 @@ impl __XlateLogger {
 
 // project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/rec/sink.py:21:0)
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/rec/sink.py:21:0)
 
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 

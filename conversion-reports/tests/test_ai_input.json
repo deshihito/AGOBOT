@@ -16,7 +16,7 @@
    "src": "tests/test_ai_input.py:5:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.ai.ai_input` has unresolved symbol(s): AttachmentInputError, build_user_content, has_image_attachment"
+   "reason": "project import `core.general.ai.ai_input` has unresolved symbol(s): build_user_content, has_image_attachment"
   },
   {
    "src": "tests/test_ai_input.py:6:0",

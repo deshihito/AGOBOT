@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 109,
- "full": 90,
+ "full": 91,
  "partial": 4,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/general/weather/forecast.py:32:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
    "src": "core/general/weather/forecast.py:70:4",

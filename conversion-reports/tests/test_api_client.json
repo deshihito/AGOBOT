@@ -22,7 +22,7 @@
    "src": "tests/test_api_client.py:5:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.api_client` has unresolved symbol(s): APIClient, APIError"
+   "reason": "project import `core.support.api_client` has unresolved symbol(s): APIClient"
   },
   {
    "src": "tests/test_api_client.py:8:0",

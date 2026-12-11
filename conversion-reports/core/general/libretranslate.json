@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 7,
- "full": 3,
+ "full": 4,
  "partial": 1,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/general/libretranslate.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
    "src": "core/general/libretranslate.py:14:0",

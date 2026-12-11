@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 493,
- "full": 426,
+ "full": 430,
  "partial": 23,
  "unsupported": [
   {
@@ -11,30 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `shutil` has no Rust mapping"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:37:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from RuntimeError is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:41:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from OmniRushError is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:45:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from OmniRushError is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:49:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from OmniRushError is not supported in v1"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:58:40",

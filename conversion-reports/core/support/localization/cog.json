@@ -2,9 +2,9 @@
  "source": "core/support/localization/cog.py",
  "from": "python",
  "to": "rust",
- "total": 89,
- "full": 72,
- "partial": 2,
+ "total": 88,
+ "full": 71,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/support/localization/cog.py:4:0",
@@ -50,12 +50,6 @@
   },
   {
    "src": "core/support/localization/cog.py:40:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/localization/cog.py:41:31",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"

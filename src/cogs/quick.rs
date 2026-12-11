@@ -7,7 +7,8 @@
 //! re-exports its names so existing imports and patch targets on
 //! cogs.quick keep working."
 
+pub use crate::core::general::quick::cog::QuickError;
 pub use crate::core::general::quick::cog::AUTOCOMPLETE_LIMIT;
-// UNIMPLEMENTED: project import `core.general.quick.cog` has unresolved symbol(s): annotations, logging, Any, discord, app_commands, commands, action_registry, logger, QuickError, palette_actions, _matches, filter_palette_actions, autocomplete_choices, _send_ephemeral, dispatch_action, missing_required_params, _convert_param_input, QuickParamModal, QuickParamPromptView, QuickCog, setup (cogs/quick.py:10:0)
+// UNIMPLEMENTED: project import `core.general.quick.cog` has unresolved symbol(s): annotations, logging, Any, discord, app_commands, commands, action_registry, logger, palette_actions, _matches, filter_palette_actions, autocomplete_choices, _send_ephemeral, dispatch_action, missing_required_params, _convert_param_input, QuickParamModal, QuickParamPromptView, QuickCog, setup (cogs/quick.py:10:0)
 
 fn main() {}
