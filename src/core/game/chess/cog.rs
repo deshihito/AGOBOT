@@ -167,7 +167,10 @@ pub fn main() {
     let mut logger = __XlateLogger::new("core.game.chess.cog");
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut ASSET = asset_path("chess", "IMG_4904.png");
-    let mut MOVE_LABELS = tuple("123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
+    let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+        .chars()
+        .map(|__c| __c.to_string())
+        .collect::<Vec<_>>();
     let mut START_BOARD = vec![
         BACK_RANK
             .to_lowercase()

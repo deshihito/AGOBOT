@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/automod.py",
  "from": "python",
  "to": "rust",
- "total": 86,
- "full": 55,
- "partial": 5,
+ "total": 80,
+ "full": 49,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/automod.py:11:0",
@@ -149,18 +149,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `_cross_events` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:48:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:49:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -193,6 +181,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:48:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:49:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

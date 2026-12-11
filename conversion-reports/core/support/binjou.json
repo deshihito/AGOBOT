@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 53,
- "full": 40,
+ "full": 41,
  "partial": 0,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/support/binjou.py:163:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
    "src": "core/support/binjou.py:163:4",

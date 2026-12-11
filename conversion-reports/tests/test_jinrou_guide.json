@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 28,
- "partial": 7,
+ "total": 53,
+ "full": 32,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_jinrou_guide.py:4:0",
@@ -79,12 +79,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_jinrou_guide.py:26:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:171:4",
    "node": "Call",
    "rule": null,
@@ -121,6 +115,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:26:7",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

@@ -364,13 +364,13 @@ pub async fn _ensure_free_model(bare: String) {
     if !(models) {
         __xlate_raise("DeepAICodeError", format!("{}", "DeepAI Codeのモデル一覧を確認できないため、実行できませんでした。しばらくしてから再試行してください。"));
     }
-    let mut r#match = next(
-        models
-            .into_iter()
-            .filter(|model| model["id"] == bare)
-            .map(|model| model),
-        (),
-    );
+    let mut r#match = models
+        .into_iter()
+        .filter(|model| model["id"] == bare)
+        .map(|model| model)
+        .into_iter()
+        .next()
+        .unwrap_or(());
     if r#match.is_none() || !(r#match.get("free")) {
         __xlate_raise("DeepAICodeModelNotAllowedError", format!("{}", format!("モデル `{}` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", bare)));
     }

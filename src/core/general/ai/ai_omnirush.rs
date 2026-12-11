@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -267,7 +269,7 @@ pub fn cli_path() -> Option<String> {
         return Some(found);
     }
     let mut home = Path.home();
-    let mut candidates: Vec<Path> = vec![];
+    let mut candidates: Vec<PathBuf> = vec![];
     let mut npm_prefix = {
         let __v = (std::env::var(&"NPM_CONFIG_PREFIX").ok()).clone();
         if __v.is_some() {
@@ -307,7 +309,7 @@ pub fn cli_path() -> Option<String> {
     candidates.extend(nvm_root.glob("*/bin/omnirush"));
     for candidate in candidates {
         if candidate.is_file() && os.access(candidate, os.X_OK) {
-            return Some(format!("{}", candidate));
+            return Some(candidate.to_string_lossy().into_owned());
         }
     }
     None

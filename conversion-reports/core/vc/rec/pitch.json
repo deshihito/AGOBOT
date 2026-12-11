@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 203,
- "full": 159,
- "partial": 11,
+ "full": 160,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/vc/rec/pitch.py:9:0",
@@ -89,12 +89,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
-  },
-  {
-   "src": "core/vc/rec/pitch.py:41:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `round` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/rec/pitch.py:41:35",
@@ -187,12 +181,6 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/vc/rec/pitch.py:66:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/vc/rec/pitch.py:70:12",
    "node": "MethodCall",
    "rule": null,
@@ -259,6 +247,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/pitch.py:66:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/vc/rec/pitch.py:67:4",

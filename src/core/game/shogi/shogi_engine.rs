@@ -121,10 +121,11 @@ impl ShogiGame {
     // UNIMPLEMENTED: function `make_move` has unannotated parameter(s): from_pos, to_pos (core/game/shogi/shogi_engine.py:279:4)
     // UNIMPLEMENTED: function `is_square_attacked` has unannotated parameter(s): position (core/game/shogi/shogi_engine.py:286:4)
     pub fn is_in_check(&self, color: Color) -> bool {
-        let mut king = next(
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported"),
-            (),
-        );
+        let mut king =
+            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
+                .into_iter()
+                .next()
+                .unwrap_or(());
         king.is_some()
             && self.is_square_attacked(
                 king,

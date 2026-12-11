@@ -8,6 +8,8 @@
 //! - #6 サーバーアシストジャンル説明が部分列挙でないこと
 //! - #8 言語設定に実対応範囲の注記が出ること
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

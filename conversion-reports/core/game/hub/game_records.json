@@ -2,8 +2,8 @@
  "source": "core/game/hub/game_records.py",
  "from": "python",
  "to": "rust",
- "total": 85,
- "full": 40,
+ "total": 91,
+ "full": 47,
  "partial": 10,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/game/hub/game_records.py:44:11",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
   },
   {
    "src": "core/game/hub/game_records.py:47:0",
@@ -64,7 +58,7 @@
    "src": "core/game/hub/game_records.py:170:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_coop` has unannotated parameter(s): raw, fields"
+   "reason": "function `_clean_coop` has unannotated parameter(s): raw"
   },
   {
    "src": "core/game/hub/game_records.py:181:0",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 202,
  "full": 190,
- "partial": 6,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/vc/music/measured.py:14:0",
@@ -25,22 +25,10 @@
    "reason": "return type of `load_speakers` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/vc/music/measured.py:77:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/vc/music/measured.py:20:10",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `shared_asset_path` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/music/measured.py:71:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -61,6 +49,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/measured.py:77:11",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/vc/music/measured.py:71:14",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -101,6 +103,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_slice_indices(
     __len: i64,
@@ -370,6 +380,153 @@ fn __xlate_rand_shuffle<T>(xs: &mut [T]) {
         xs.swap(i, j);
     }
 }
+#[derive(Clone, Debug)]
+struct __XlateMatch {
+    groups: Vec<Option<String>>,
+    start: i64,
+    end: i64,
+}
+impl __XlateMatch {
+    fn group(&self, __i: i64) -> String {
+        self.groups
+            .get(__i as usize)
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+    fn groups(&self) -> Vec<String> {
+        self.groups
+            .iter()
+            .skip(1)
+            .map(|__g| __g.clone().unwrap_or_default())
+            .collect()
+    }
+    fn start(&self) -> i64 {
+        self.start
+    }
+    fn end(&self) -> i64 {
+        self.end
+    }
+    fn span(&self) -> (i64, i64) {
+        (self.start, self.end)
+    }
+}
+#[derive(Clone)]
+struct __XlatePattern {
+    re: regex::Regex,
+}
+impl __XlatePattern {
+    fn new(__pat: &str) -> Self {
+        let __translated = __pat.replace("(?P<", "(?<");
+        Self {
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+        }
+    }
+    fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
+        let __caps = if __full {
+            let __re = regex::Regex::new(&format!("^(?:{})$", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else if __anchored {
+            let __re = regex::Regex::new(&format!("^(?:{})", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else {
+            self.re.captures(__text)?
+        };
+        let __whole = __caps.get(0)?;
+        let __groups: Vec<Option<String>> = (0..__caps.len())
+            .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
+            .collect();
+        Some(__XlateMatch {
+            groups: __groups,
+            start: __text[..__whole.start()].chars().count() as i64,
+            end: __text[..__whole.end()].chars().count() as i64,
+        })
+    }
+    fn search(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, false)
+    }
+    fn match_(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, true, false)
+    }
+    fn fullmatch(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, true)
+    }
+    fn findall(&self, __text: &str) -> Vec<String> {
+        if self.re.captures_len() > 1 {
+            self.re
+                .captures_iter(__text)
+                .map(|__c| {
+                    __c.get(1)
+                        .map(|__m| __m.as_str().to_string())
+                        .unwrap_or_default()
+                })
+                .collect()
+        } else {
+            self.re
+                .find_iter(__text)
+                .map(|__m| __m.as_str().to_string())
+                .collect()
+        }
+    }
+    fn findall_groups(&self, __text: &str) -> Vec<Vec<String>> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| {
+                (1..__c.len())
+                    .map(|__i| {
+                        __c.get(__i)
+                            .map(|__m| __m.as_str().to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+    fn sub(&self, __repl: &str, __text: &str) -> String {
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
+    }
+    fn split(&self, __text: &str) -> Vec<String> {
+        self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -405,14 +562,48 @@ pub const QUEST_LANG_SECTIONS: (&str, &str, &str, &str) =
 pub const QUEST_LANG_KEYS: (&str, &str, &str, &str, &str) =
     ("language", "locale", "lang", "code", "value");
 
-// UNIMPLEMENTED: function quest_language_countries: return type annotation has no Rust equivalent in v1 (core/support/quest.py:46:0)
+pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
+    let mut code = format!("{}", {
+        let __v = (language).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    })
+    .trim()
+    .to_string()
+    .to_lowercase()
+    .replace(&"_", &"-");
+    if !(_QUEST_LANG_RE.fullmatch(code)) {
+        return std::collections::HashSet::new();
+    }
+    QUEST_LANGUAGE_COUNTRIES.get(code)
+        || QUEST_LANGUAGE_COUNTRIES.get(
+            __xlate_index(
+                &code
+                    .split(&"-")
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>(),
+                0 as i64,
+            ),
+            std::collections::HashSet::new(),
+        )
+}
 
 pub struct QuestRegion {}
 impl QuestRegion {
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/quest.py:56:4)
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/quest.py:57:4)
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/quest.py:58:4)
-    // UNIMPLEMENTED: function `available_in` has unannotated parameter(s): countries (core/support/quest.py:60:4)
+    pub fn available_in(&self, countries: HashSet<String>) -> bool {
+        if !(self.include) && !(self.exclude) && !(self.is_global) {
+            return true;
+        }
+        countries
+            .iter()
+            .any(|c| !self.exclude.contains(&*c) && (!(self.include) || self.include.contains(&*c)))
+    }
 }
 
 // UNIMPLEMENTED: function `_quest_country` has unannotated parameter(s): value (core/support/quest.py:70:0)
@@ -559,7 +750,6 @@ impl QuestItem {
             image,
         }
     }
-    // UNIMPLEMENTED: decorator `@property` is unsupported by default (core/support/quest.py:136:4)
     pub fn is_orbs(&self) -> bool {
         _ORBS_RE.search(format!(
             "{} {} {}",
@@ -600,7 +790,7 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
             items.push(QuestItem::new(__xlate_slice_str(&format!("{}", raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("title") || row.get("name") || row.get("quest_name") || !("").is_empty()).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(row.get("url"))).clone(); if __v.is_some() { __v } else { "" } }, __xlate_slice_str(&format!("{}", row.get("reward") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("reward_type") || !("").is_empty()).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&format!("{}", row.get("game") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), if row.get("ends_at") { format!("{}", row["ends_at"]) } else { () }, _quest_http_url(row.get("image"))));
         }
         if rows && !(!(items).is_empty()) {
-            let mut sample = next(rows.into_iter().filter(|r| r.is_object()).map(|r| r), ());
+            let mut sample = rows.into_iter().filter(|r| r.is_object()).map(|r| r).into_iter().next().unwrap_or(());
             let mut keys = if sample { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join(", ") } else { "?" };
             __xlate_raise("QuestError", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
         }
@@ -645,7 +835,6 @@ impl QuestSupportMixin {
     // UNIMPLEMENTED: function `show_quest_notify_settings` has unannotated parameter(s): interaction (core/support/quest.py:716:4)
     // UNIMPLEMENTED: function `show_quest_manual` has unannotated parameter(s): interaction (core/support/quest.py:739:4)
     // UNIMPLEMENTED: function `_quest_channel` has unannotated parameter(s): guild, settings (core/support/quest.py:771:4)
-    // UNIMPLEMENTED: decorator `@staticmethod` is unsupported by default (core/support/quest.py:785:4)
     // UNIMPLEMENTED: function _quest_mentions: return type annotation has no Rust equivalent in v1 (core/support/quest.py:785:4)
     // UNIMPLEMENTED: function `quest_send_manual` has unannotated parameter(s): guild (core/support/quest.py:793:4)
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=QUEST_POLL_SECONDS)` is unsupported by default (core/support/quest.py:814:4)
@@ -678,9 +867,63 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut QUEST_MAX_BODY = 16 * 1024 * 1024;
-        let mut _ORBS_RE = re.compile("\\borbs?\\b", re.I);
-        // UNIMPLEMENTED: annotated assignment `QUEST_LANGUAGE_COUNTRIES` has an unsupported type annotation (core/support/quest.py:27:0)
-        let mut _QUEST_LANG_RE = re.compile("[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,4})?");
+        let mut _ORBS_RE = __XlatePattern::new(&format!("(?i){}", "\\borbs?\\b"));
+        let mut QUEST_LANGUAGE_COUNTRIES: HashMap<String, HashSet<String>> = HashMap::from([
+            ("ja".to_string(), "JP"),
+            ("ko".to_string(), "KR"),
+            ("zh".to_string(), "CN TW HK"),
+            ("zh-cn".to_string(), "CN"),
+            ("zh-tw".to_string(), "TW HK"),
+            ("en".to_string(), "US GB CA AU NZ IE"),
+            ("en-us".to_string(), "US"),
+            ("en-gb".to_string(), "GB"),
+            ("fr".to_string(), "FR BE CH CA"),
+            ("de".to_string(), "DE AT CH"),
+            ("it".to_string(), "IT"),
+            ("nl".to_string(), "NL"),
+            ("es".to_string(), "ES MX AR CL CO"),
+            ("es-es".to_string(), "ES"),
+            ("es-419".to_string(), "MX AR CL CO"),
+            ("pt".to_string(), "BR PT"),
+            ("pt-br".to_string(), "BR"),
+            ("ru".to_string(), "RU"),
+            ("uk".to_string(), "UA"),
+            ("pl".to_string(), "PL"),
+            ("tr".to_string(), "TR"),
+            ("id".to_string(), "ID"),
+            ("th".to_string(), "TH"),
+            ("vi".to_string(), "VN"),
+            ("hi".to_string(), "IN"),
+            ("sv".to_string(), "SE"),
+            ("sv-se".to_string(), "SE"),
+            ("da".to_string(), "DK"),
+            ("fi".to_string(), "FI"),
+            ("no".to_string(), "NO"),
+            ("cs".to_string(), "CZ"),
+            ("hu".to_string(), "HU"),
+            ("el".to_string(), "GR"),
+            ("ro".to_string(), "RO"),
+            ("bg".to_string(), "BG"),
+            ("hr".to_string(), "HR"),
+            ("lt".to_string(), "LT"),
+            ("ar".to_string(), "SA AE EG"),
+        ])
+        .as_object()
+        .unwrap()
+        .iter()
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (k, v) = __comp_item.clone();
+            Some((
+                k,
+                v.split()
+                    .into_iter()
+                    .copied()
+                    .collect::<std::collections::HashSet<_>>(),
+            ))
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+        let mut _QUEST_LANG_RE = __XlatePattern::new(&"[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,4})?");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

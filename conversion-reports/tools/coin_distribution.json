@@ -2,8 +2,8 @@
  "source": "tools/coin_distribution.py",
  "from": "python",
  "to": "rust",
- "total": 246,
- "full": 187,
+ "total": 299,
+ "full": 234,
  "partial": 30,
  "unsupported": [
   {
@@ -115,70 +115,106 @@
    "reason": "method `parse_args` has no rule"
   },
   {
-   "src": "tools/coin_distribution.py:139:10",
+   "src": "tools/coin_distribution.py:139:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:140:10",
+   "src": "tools/coin_distribution.py:140:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:141:10",
+   "src": "tools/coin_distribution.py:141:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.1%` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:142:10",
+   "src": "tools/coin_distribution.py:142:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:143:10",
+   "src": "tools/coin_distribution.py:142:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,.0f` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:145:10",
+   "src": "tools/coin_distribution.py:143:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:148:10",
+   "src": "tools/coin_distribution.py:143:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:150:14",
+   "src": "tools/coin_distribution.py:143:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:153:10",
+   "src": "tools/coin_distribution.py:143:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:155:10",
+   "src": "tools/coin_distribution.py:145:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.1%` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tools/coin_distribution.py:158:10",
+   "src": "tools/coin_distribution.py:148:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/coin_distribution.py:150:8",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/coin_distribution.py:150:8",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/coin_distribution.py:153:4",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/coin_distribution.py:155:4",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/coin_distribution.py:158:4",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/coin_distribution.py:158:4",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [

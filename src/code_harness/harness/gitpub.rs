@@ -12,6 +12,8 @@
 //!
 //! Both return result strings for the model ("OK: ..." / "ERROR: ...").
 
+use std::path::PathBuf;
+
 // from __future__ import annotations (compile-time only)
 
 // import json (mapped)
@@ -37,14 +39,14 @@ pub const DEFAULT_MESSAGE: &str = "AGO CODE HARNESS changes";
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (code-harness/harness/gitpub.py:29:0)
 
-pub fn _is_repo(d: Path) -> bool {
+pub fn _is_repo(d: &PathBuf) -> bool {
     let (mut code, _) = _git(d, "rev-parse", "--git-dir");
     code == 0
 }
 
 // UNIMPLEMENTED: function _resolve_repo: return type annotation has no Rust equivalent in v1 (code-harness/harness/gitpub.py:45:0)
 
-pub fn _current_branch(d: Path) -> String {
+pub fn _current_branch(d: &PathBuf) -> String {
     let (mut code, mut out) = _git(d, "branch", "--show-current");
     if code == 0 {
         out.strip()
@@ -55,7 +57,7 @@ pub fn _current_branch(d: Path) -> String {
 
 pub struct LocalGitBackend {}
 impl LocalGitBackend {
-    pub fn push(&self, root: Path, message: Option<String>, repo: Option<String>) -> String {
+    pub fn push(&self, root: &PathBuf, message: Option<String>, repo: Option<String>) -> String {
         let mut d = _resolve_repo(std::path::PathBuf::from(root), repo);
         if d.is_string() {
             return d;
@@ -102,7 +104,7 @@ impl LocalGitBackend {
     }
     pub fn pull_request(
         &self,
-        root: Path,
+        root: &PathBuf,
         title: Option<String>,
         body: Option<String>,
         repo: Option<String>,
@@ -125,13 +127,14 @@ impl LocalGitBackend {
         if proc.returncode != 0 {
             return format!("ERROR: gh pr create failed: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
         }
-        let mut url = next(
-            out.splitlines()
-                .into_iter()
-                .filter(|ln| ln.strip().startswith("http"))
-                .map(|ln| ln.strip()),
-            "",
-        );
+        let mut url = out
+            .splitlines()
+            .into_iter()
+            .filter(|ln| ln.strip().startswith("http"))
+            .map(|ln| ln.strip())
+            .into_iter()
+            .next()
+            .unwrap_or("");
         format!("OK: pull request created: {}", url || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))
     }
 }

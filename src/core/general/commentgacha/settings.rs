@@ -70,6 +70,11 @@ impl __XlateLogger {
 
 pub const SECTION: &str = "commentgacha";
 
+pub fn __data_COOLDOWN_PRESETS() -> &'static Vec<i64> {
+    static DATA: std::sync::OnceLock<Vec<i64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| (0, 1, 5, 10, 30, 60, 300))
+}
+
 pub const COOLDOWN_LABELS: &[(i64, &str)] = &[
     (0, "なし"),
     (1, "1秒"),
@@ -94,6 +99,5 @@ pub const MAX_BLOCKED_CHANNELS: i64 = 25;
 
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.commentgacha"));
-    // UNIMPLEMENTED: annotated assignment `COOLDOWN_PRESETS` has an unsupported type annotation (core/general/commentgacha/settings.py:25:0)
     // UNIMPLEMENTED: annotated assignment `DEFAULTS` has an unsupported type annotation (core/general/commentgacha/settings.py:38:0)
 }

@@ -13,6 +13,8 @@
 //!
 //! コインの支払いとロールの付け外しは cogs/role_shop.py が担う。
 
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -117,7 +119,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/role_shop/role_shop.py:122:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"ROLE_SHOP_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

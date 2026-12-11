@@ -22,6 +22,10 @@
 //! 値で毎起動巻き戻される事故 (2026-11-14 の経済リセット巻き戻し) を
 //! 起こした。そのため「初回移行のみ」に改めた (PR #525 の MIQ と同じ方式)。
 
+use std::collections::HashSet;
+
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -184,11 +188,11 @@ impl __XlateLogger {
 
 pub use crate::core::paths::repo_root as _shared_repo_root;
 
-pub fn repo_root() -> Path {
+pub fn repo_root() -> PathBuf {
     _shared_repo_root()
 }
 
-pub fn data_path(filename: String) -> Path {
+pub fn data_path(filename: String) -> PathBuf {
     __truediv(
         (__truediv((_REPO_ROOT as f64), ("data" as f64)) as f64),
         (filename as f64),
@@ -199,8 +203,10 @@ pub fn data_path(filename: String) -> Path {
 
 // UNIMPLEMENTED: function read_json: return type annotation has no Rust equivalent in v1 (core/support/data_paths.py:61:0)
 
-pub fn note_stray_ignored(stray: Path, canonical: Option<Path>) {
-    let mut key = format!("{}", std::path::PathBuf::from(stray));
+pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
+    let mut key = std::path::PathBuf::from(stray)
+        .to_string_lossy()
+        .into_owned();
     if _warned_strays.contains(&key) {
         return;
     }
@@ -217,7 +223,7 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.data_paths");
         let mut _REPO_ROOT = repo_root();
-        // UNIMPLEMENTED: annotated assignment `_warned_strays` has an unsupported type annotation (core/support/data_paths.py:70:0)
+        let mut _warned_strays: HashSet<String> = std::collections::HashSet::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

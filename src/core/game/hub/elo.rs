@@ -12,6 +12,8 @@
 //! （既定 data/elo_ratings.json、環境変数 ELO_RATINGS_PATH で変更可）。
 //! 対局は低頻度なので、記録のたびに原子的に書き出す。
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -196,7 +198,7 @@ pub const K_FACTOR: i64 = 32;
 pub const GAMES: (&str, &str, &str, &str, &str) =
     ("othello", "shogi", "chess", "gomoku", "connect4");
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"ELO_RATINGS_PATH").ok() || _DEFAULT_PATH)
 }
 

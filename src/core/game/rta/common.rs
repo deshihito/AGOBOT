@@ -479,7 +479,7 @@ pub fn main() {
             app_commands.Choice(),
             app_commands.Choice(),
         ];
-        let mut RTA_SERVICE_TYPES = tuple(SERVICE_LABELS);
+        let mut RTA_SERVICE_TYPES = SERVICE_LABELS.into_iter().collect::<Vec<_>>();
         let mut LEADERBOARD_SCOPE_CHOICES = vec![
             app_commands.Choice(),
             app_commands.Choice(),

@@ -5,6 +5,8 @@
 //! then applied last: pending values overwrite their key and pending deletes remove
 //! it, matching KVStore's latest intended local state. Values are never printed.
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,

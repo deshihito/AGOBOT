@@ -5,6 +5,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -352,11 +354,11 @@ pub fn guide_fields(role: String) -> Vec<(String, String)> {
         "この役職の説明はまだありません。下のリンクを見てください。",
     ));
     vec![
-        ("陣営", team),
-        ("能力", desc),
-        ("勝利条件", win_condition(role)),
-        ("今夜やること", night_todo(role)),
-        ("くわしく", role_url(role)),
+        ("陣営".to_string(), team),
+        ("能力".to_string(), desc),
+        ("勝利条件".to_string(), win_condition(role)),
+        ("今夜やること".to_string(), night_todo(role)),
+        ("くわしく".to_string(), role_url(role)),
     ]
 }
 
@@ -404,13 +406,16 @@ pub fn phase_text(phase: String, role: Option<String>) -> (String, String) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut WOLF_SIDE = frozenset(std::collections::HashSet::from([
+        let mut WOLF_SIDE = std::collections::HashSet::from([
             "人狼".to_string(),
             "デカ狼".to_string(),
             "狂人".to_string(),
             "狂信者".to_string(),
             "ヤンデレ".to_string(),
-        ]));
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

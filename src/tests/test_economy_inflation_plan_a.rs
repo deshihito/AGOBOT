@@ -41,7 +41,7 @@
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GamblingCog (tests/test_economy_inflation_plan_a.py:33:0)
 
-// UNIMPLEMENTED: project import `core.game.gambling.cog` has unresolved symbol(s): _double_status_text (tests/test_economy_inflation_plan_a.py:34:0)
+pub use crate::core::game::gambling::cog::_double_status_text;
 
 // project import `tools` resolved via crate::
 
@@ -82,17 +82,16 @@
 pub fn main() {
     {
         let _ = 0;
-        let _ = format!(
-            "{}",
-            std::env::current_exe()
-                .unwrap()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-        );
+        let _ = std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .to_string_lossy()
+            .into_owned();
     };
     unittest.main();
 }

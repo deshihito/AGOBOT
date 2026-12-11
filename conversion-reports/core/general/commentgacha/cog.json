@@ -2,9 +2,9 @@
  "source": "core/general/commentgacha/cog.py",
  "from": "python",
  "to": "rust",
- "total": 47,
- "full": 30,
- "partial": 5,
+ "total": 44,
+ "full": 27,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/general/commentgacha/cog.py:34:0",
@@ -59,24 +59,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `setup` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/general/commentgacha/cog.py:140:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/commentgacha/cog.py:141:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/commentgacha/cog.py:142:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -109,6 +91,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:140:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:141:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:142:23",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

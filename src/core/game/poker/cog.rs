@@ -23,6 +23,8 @@
 //!   バイインは参加者本人のボタン操作でのみ行うため、数字当て・
 //!   じゃんけん（賭け金は既定0）と同じく AI_BLOCKED には入れない。
 
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -170,7 +172,7 @@ pub const _SUIT_TO_LETTER: &[(&str, &str)] = &[("♠", "S"), ("♥", "H"), ("♦
 
 // UNIMPLEMENTED: function `settle_hand` has unannotated parameter(s): stacks, contributions, folded, scores (core/game/poker/cog.py:265:0)
 
-pub fn chips_path() -> Path {
+pub fn chips_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"POKER_CHIPS_PATH").ok() || _DEFAULT_CHIPS_PATH)
 }
 

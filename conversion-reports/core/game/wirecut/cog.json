@@ -2,9 +2,9 @@
  "source": "core/game/wirecut/cog.py",
  "from": "python",
  "to": "rust",
- "total": 169,
- "full": 138,
- "partial": 6,
+ "total": 173,
+ "full": 144,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/wirecut/cog.py:18:0",
@@ -43,34 +43,10 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
-   "src": "core/game/wirecut/cog.py:36:57",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:36:57",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/game/wirecut/cog.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function board_slots: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:61:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:61:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/wirecut/cog.py:62:11",
@@ -187,6 +163,18 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:61:11",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:61:30",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   },
   {
    "src": "core/game/wirecut/cog.py:75:4",

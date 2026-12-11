@@ -1,5 +1,7 @@
 //! Tests for the Luna AI server-assist feature (channel-resident persona).
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();
@@ -228,12 +230,13 @@ pub fn main() {
         };
     }
     let mut SARASHINA_ENV_POP = ("SARASHINA_API_KEY",)
-        + tuple(
-            (2..11)
-                .collect::<Vec<i64>>()
-                .into_iter()
-                .map(|i| format!("SARASHINA_API_KEY_{}", i)),
-        )
+        + (2..11)
+            .collect::<Vec<i64>>()
+            .into_iter()
+            .map(|i| format!("SARASHINA_API_KEY_{}", i))
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
         + (
             "SARASHINA_API_KEYS",
             "SARASHINA_BASE_URL",

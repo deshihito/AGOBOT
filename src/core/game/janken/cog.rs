@@ -11,6 +11,8 @@
 //!   預かりは都度 data/janken_escrow.json の台帳にも記録し、精算前に Bot が
 //!   再起動したら起動時に台帳から全額返金する（ポーカーのチップ台帳と同じ考え方）。
 
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -126,7 +128,7 @@ pub const BEATS: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: function `auto_hand` has unannotated parameter(s): rng (core/game/janken/cog.py:62:0)
 
-pub fn escrow_path() -> Path {
+pub fn escrow_path() -> PathBuf {
     std::path::PathBuf::from(
         std::env::var(&"JANKEN_ESCROW_PATH").ok()
             || crate::core::support::data_paths::data_path("janken_escrow.json".to_string()),

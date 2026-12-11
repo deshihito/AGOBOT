@@ -2,9 +2,9 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 67,
- "partial": 6,
+ "total": 140,
+ "full": 109,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/general/workshop/cog.py:23:0",
@@ -45,32 +45,68 @@
   {
    "src": "core/general/workshop/cog.py:71:26",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/workshop/cog.py:86:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `workshop_panel_content` has unannotated parameter(s): cog"
+   "reason": "return type of `workshop_panel_content` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/workshop/cog.py:136:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `workshop_panel_png` has unannotated parameter(s): cog"
+   "src": "core/general/workshop/cog.py:139:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/general/workshop/cog.py:144:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `craft_panel_rows` has unannotated parameter(s): cog"
+   "src": "core/general/workshop/cog.py:139:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/workshop/cog.py:155:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `craft_panel_png` has unannotated parameter(s): cog"
+   "src": "core/general/workshop/cog.py:146:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_item_store` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:147:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `inventory` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:150:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:150:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/workshop/cog.py:149:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_item_name` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:158:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/workshop/cog.py:158:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/workshop/cog.py:164:0",
@@ -148,6 +184,12 @@
   },
   {
    "src": "core/general/workshop/cog.py:83:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:148:11",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

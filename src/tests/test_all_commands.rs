@@ -13,6 +13,111 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+
 // import asyncio (mapped)
 
 // UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_all_commands.py:16:0)
@@ -107,7 +212,6 @@ impl FakeQuery {
     // UNIMPLEMENTED: function `is_` has unannotated parameter(s): c, v (tests/test_all_commands.py:135:4)
     // UNIMPLEMENTED: function `like` has unannotated parameter(s): c, v (tests/test_all_commands.py:136:4)
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:137:4)
-    // UNIMPLEMENTED: decorator `@property` is unsupported by default (tests/test_all_commands.py:140:4)
     pub fn not_(&self) -> FakeQuery {
         self.negate = true;
         self
@@ -139,15 +243,16 @@ impl FakeQuery {
                 let mut existing = ();
                 if self.action == "upsert" {
                     let mut match_keys = keys || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-                    existing = next(
-                        rows.into_iter()
-                            .filter(|r| {
-                                match_keys
-                                    && match_keys.into_iter().all(|k| r.get(*k) == payload.get(*k))
-                            })
-                            .map(|r| r),
-                        (),
-                    );
+                    existing = rows
+                        .into_iter()
+                        .filter(|r| {
+                            match_keys
+                                && match_keys.into_iter().all(|k| r.get(*k) == payload.get(*k))
+                        })
+                        .map(|r| r)
+                        .into_iter()
+                        .next()
+                        .unwrap_or(());
                 }
                 if existing.is_some() {
                     existing.update(payload);
@@ -253,18 +358,39 @@ impl _FailedProcess {
 // UNIMPLEMENTED: class AllCommandsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_all_commands.py:405:0)
 
 pub fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
-    if !sys.path.contains(&format!("{}", ROOT)) {
-        {
-            let _ = 0;
-            let _ = format!("{}", ROOT);
-        };
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut ROOT = __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        );
+        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
+            {
+                let _ = 0;
+                let _ = ROOT.to_string_lossy().into_owned();
+            };
+        }
+        for (_name, _value) in serde_json::json!({ "BOT_API_BASE_URL": "http://127.0.0.1:8787", "BOT_API_KEY": "dummy-key", "GROQ_API_KEY": "dummy-key", "GEMINI_API_KEY": "dummy-key", "USAGE_STATS_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_usage_stats.json").to_string_lossy().into_owned(), "VOICE_RESTORE_DATA_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_voice_restore.json").to_string_lossy().into_owned() }).as_object().unwrap().iter() {
+            { let __k = _name.to_string(); let __d = _value.to_string(); match std::env::var(&__k) { Ok(__v) => __v, Err(_) => { std::env::set_var(&__k, &__d); __d } } };
+        }
+        let mut SLASH_ARGUMENTS = serde_json::json!({ "general": serde_json::json!({  }), "vc": serde_json::json!({  }), "support": serde_json::json!({  }), "game": serde_json::json!({  }), "help": serde_json::json!({  }), "quick": HashMap::from([("action".to_string(), "存在しない機能")]) });
+        let mut PREFIX_ARGUMENTS = serde_json::json!({ "all_stats": serde_json::json!({  }), "mood": serde_json::json!({  }), "doubt": serde_json::json!({  }), "terminal": serde_json::json!({  }), "guild": serde_json::json!({  }), "d1ping": serde_json::json!({  }), "check_api": serde_json::json!({  }), "ggrks": HashMap::from([("keyword".to_string(), "discord")]), "coin": HashMap::from([("amount".to_string(), 1)]), "ffversion": serde_json::json!({  }), "ai": serde_json::json!({  }), "gvcperm": HashMap::from([("room_name".to_string(), "room")]), "logs": serde_json::json!({  }), "usage_stats": serde_json::json!({  }), "wbstate": HashMap::from([("user_id".to_string(), "123456789012345678")]) });
+        let mut BUILTIN_PREFIX = std::collections::HashSet::from(["help".to_string()]);
+        unittest.main();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
     }
-    for (_name, _value) in serde_json::json!({ "BOT_API_BASE_URL": "http://127.0.0.1:8787", "BOT_API_KEY": "dummy-key", "GROQ_API_KEY": "dummy-key", "GEMINI_API_KEY": "dummy-key", "USAGE_STATS_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_usage_stats.json").to_string_lossy().into_owned(), "VOICE_RESTORE_DATA_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_voice_restore.json").to_string_lossy().into_owned() }).as_object().unwrap().iter() {
-        { let __k = _name.to_string(); let __d = _value.to_string(); match std::env::var(&__k) { Ok(__v) => __v, Err(_) => { std::env::set_var(&__k, &__d); __d } } };
-    }
-    let mut SLASH_ARGUMENTS = serde_json::json!({ "general": serde_json::json!({  }), "vc": serde_json::json!({  }), "support": serde_json::json!({  }), "game": serde_json::json!({  }), "help": serde_json::json!({  }), "quick": HashMap::from([("action".to_string(), "存在しない機能")]) });
-    let mut PREFIX_ARGUMENTS = serde_json::json!({ "all_stats": serde_json::json!({  }), "mood": serde_json::json!({  }), "doubt": serde_json::json!({  }), "terminal": serde_json::json!({  }), "guild": serde_json::json!({  }), "d1ping": serde_json::json!({  }), "check_api": serde_json::json!({  }), "ggrks": HashMap::from([("keyword".to_string(), "discord")]), "coin": HashMap::from([("amount".to_string(), 1)]), "ffversion": serde_json::json!({  }), "ai": serde_json::json!({  }), "gvcperm": HashMap::from([("room_name".to_string(), "room")]), "logs": serde_json::json!({  }), "usage_stats": serde_json::json!({  }), "wbstate": HashMap::from([("user_id".to_string(), "123456789012345678")]) });
-    let mut BUILTIN_PREFIX = std::collections::HashSet::from(["help".to_string()]);
-    unittest.main();
 }

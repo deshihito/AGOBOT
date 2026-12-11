@@ -6,12 +6,8 @@
 //! を確かめる。Web 側の解説はこの JSON を正として描画するので、ここが
 //! 「手書きリストが古くなる」再発防止の固定点になる。
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -106,6 +102,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 
 // import json (mapped)
 
@@ -124,20 +128,22 @@ pub use crate::core::general::action_registry::default_registry;
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
-        if !sys.path.contains(&format!("{}", ROOT)) {
+        let mut ROOT = __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        );
+        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
             {
                 let _ = 0;
-                let _ = format!("{}", ROOT);
+                let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        let mut COMMITTED = __truediv(
-            (__truediv(
-                (__truediv((ROOT as f64), ("web" as f64)) as f64),
-                ("data" as f64),
-            ) as f64),
-            ("action-guides.json" as f64),
-        );
+        let mut COMMITTED = ROOT.join("web").join("data").join("action-guides.json");
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

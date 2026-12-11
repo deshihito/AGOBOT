@@ -2,9 +2,9 @@
  "source": "core/vc/music/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 354,
- "full": 260,
- "partial": 15,
+ "total": 353,
+ "full": 259,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/vc/music/autoplay.py:1:0",
@@ -473,12 +473,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function _extract_flat_entries: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:46:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -571,6 +565,12 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:46:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

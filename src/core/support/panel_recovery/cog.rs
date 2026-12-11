@@ -30,6 +30,8 @@
 //! - ViewStore の内部構造が想定と違う等で判定できない場合は「応答する
 //!   見込みあり」に倒して従来どおり待つ (安全側)。
 
+use std::collections::HashSet;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -119,11 +121,14 @@ pub const ALREADY_ACKNOWLEDGED_CODE: i64 = 40060;
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.panel_recovery.cog");
-    let mut KNOWN_ROOTS = frozenset(std::collections::HashSet::from([
+    let mut KNOWN_ROOTS = std::collections::HashSet::from([
         "general".to_string(),
         "vc".to_string(),
         "support".to_string(),
         "game".to_string(),
         "help".to_string(),
-    ]));
+    ])
+    .iter()
+    .cloned()
+    .collect::<std::collections::HashSet<_>>();
 }

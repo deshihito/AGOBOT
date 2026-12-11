@@ -85,17 +85,16 @@
 pub fn main() {
     {
         let _ = 0;
-        let _ = format!(
-            "{}",
-            std::env::current_exe()
-                .unwrap()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-        );
+        let _ = std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .to_string_lossy()
+            .into_owned();
     };
     let mut T0 = datetime(2026, 1, 1, 9, 0);
     let mut NEW_EFFECT_ITEMS = serde_json::json!({ "mining_drink": (crate::core::general::items::items::MINING_BOOST_EFFECT, 1), "craft_catalyst": (crate::core::general::items::items::CRAFT_CATALYST_EFFECT, 2), "steal_charm": (crate::core::general::items::items::STEAL_GUARD_EFFECT, 24), "confiscation_guard": (crate::core::general::items::items::CONFISCATION_GUARD_EFFECT, 24), "workshop_oil": (crate::core::general::items::items::WORKSHOP_HASTE_EFFECT, 4), "trade_vip": (crate::core::general::items::items::TRADE_VIP_EFFECT, 24) });

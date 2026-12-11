@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 316,
- "full": 306,
+ "full": 308,
  "partial": 2,
  "unsupported": [
   {
@@ -41,18 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `cpu_decide` has unannotated parameter(s): player"
-  },
-  {
-   "src": "core/game/koikoi/koikoi.py:43:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/koikoi/koikoi.py:43:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

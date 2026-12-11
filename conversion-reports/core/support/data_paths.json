@@ -2,9 +2,9 @@
  "source": "core/support/data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 50,
- "full": 39,
- "partial": 4,
+ "total": 51,
+ "full": 40,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/support/data_paths.py:51:0",
@@ -41,12 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/support/data_paths.py:70:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_warned_strays` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -67,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/data_paths.py:70:27",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

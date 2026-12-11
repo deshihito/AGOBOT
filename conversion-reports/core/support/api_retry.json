@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 26,
  "full": 18,
- "partial": 2,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/support/api_retry.py:5:0",
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `TypeVar` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/api_retry.py:9:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -49,6 +43,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/api_retry.py:9:18",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/api_retry.py:9:28",

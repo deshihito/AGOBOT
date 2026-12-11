@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 94,
  "full": 64,
- "partial": 4,
+ "partial": 5,
  "unsupported": [
   {
    "src": "cogs/support.py:45:0",
@@ -155,12 +155,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `__getattr__` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "cogs/support.py:371:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -181,6 +175,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "cogs/support.py:371:18",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "cogs/support.py:371:28",

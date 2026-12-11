@@ -4,6 +4,8 @@
 //! 警告そのものに意味がある箇所（UNO のドロー警告、ハニーポットの警告文、
 //! 市場の取引停止の見出し、統計行、設定プレビューの注意書き等）は対象外として残す。
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

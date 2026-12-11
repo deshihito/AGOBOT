@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/embedbuilder.py",
  "from": "python",
  "to": "rust",
- "total": 64,
- "full": 36,
- "partial": 7,
+ "total": 63,
+ "full": 35,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/embedbuilder.py:9:0",
@@ -115,12 +115,6 @@
    "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "core/support/server_assist/features/embedbuilder.py:19:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/embedbuilder.py:26:10",
    "node": "Call",
    "rule": null,
@@ -175,6 +169,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/embedbuilder.py:19:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

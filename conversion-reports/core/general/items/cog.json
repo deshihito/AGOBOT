@@ -2,8 +2,8 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 125,
- "full": 96,
+ "total": 137,
+ "full": 108,
  "partial": 7,
  "unsupported": [
   {
@@ -51,8 +51,8 @@
   {
    "src": "core/general/items/cog.py:110:14",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/items/cog.py:113:31",
@@ -63,8 +63,8 @@
   {
    "src": "core/general/items/cog.py:114:36",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/items/cog.py:116:25",
@@ -75,8 +75,8 @@
   {
    "src": "core/general/items/cog.py:117:36",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/items/cog.py:121:0",
@@ -106,7 +106,7 @@
    "src": "core/general/items/cog.py:240:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_item_pick_options` has unannotated parameter(s): cog"
+   "reason": "function _item_pick_options: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/items/cog.py:259:0",
@@ -118,7 +118,7 @@
    "src": "core/general/items/cog.py:290:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_send_item_pick` has unannotated parameter(s): interaction, cog"
+   "reason": "function `_send_item_pick` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/items/cog.py:300:0",

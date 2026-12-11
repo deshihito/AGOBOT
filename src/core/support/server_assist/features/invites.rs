@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -111,5 +113,5 @@ pub fn _key(guild_id: i64, code: String) -> String {
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.invites");
     let mut FEATURE = Feature::new();
-    // UNIMPLEMENTED: annotated assignment `_primed` has an unsupported type annotation (core/support/server_assist/features/invites.py:28:0)
+    let mut _primed: HashSet<i64> = std::collections::HashSet::new();
 }

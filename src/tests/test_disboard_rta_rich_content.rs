@@ -4,6 +4,8 @@
 //! 検知できること、Bot ID ゲートとフレーズ対の条件は維持されることを確かめる。
 //! Discord には接続しない。
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

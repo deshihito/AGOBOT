@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 614,
- "full": 528,
+ "full": 531,
  "partial": 8,
  "unsupported": [
   {
@@ -43,12 +43,6 @@
    "reason": "variable(s) assigned inside `try`/`except` (cmap) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:90:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/server_assist/features/welcome.py:104:4",
    "node": "Global",
    "rule": null,
@@ -79,12 +73,6 @@
    "reason": "return type of `_card_font` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:152:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/server_assist/features/welcome.py:171:4",
    "node": "Import",
    "rule": "py-import-external",
@@ -95,12 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:178:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `round` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:180:10",

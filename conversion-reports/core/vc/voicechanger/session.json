@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 30,
- "full": 7,
+ "full": 8,
  "partial": 3,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `_changer_impl` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/vc/voicechanger/session.py:60:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
    "src": "core/vc/voicechanger/session.py:60:4",

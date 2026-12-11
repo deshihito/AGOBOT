@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 1372,
  "full": 1360,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/hub/game_guides.py:1814:16",
@@ -41,12 +41,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/game/hub/game_guides.py:1790:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -73,6 +67,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_guides.py:1790:16",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/game/hub/game_guides.py:1790:26",

@@ -34,7 +34,7 @@
    "src": "core/game/clan/cog.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `clan_embed` has unannotated parameter(s): cog"
+   "reason": "function clan_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/clan/cog.py:102:0",

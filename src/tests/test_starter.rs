@@ -45,17 +45,16 @@ impl _ItemStore {
 pub fn main() {
     {
         let _ = 0;
-        let _ = format!(
-            "{}",
-            std::env::current_exe()
-                .unwrap()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-        );
+        let _ = std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .to_string_lossy()
+            .into_owned();
     };
     unittest.main();
 }

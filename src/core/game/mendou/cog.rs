@@ -185,7 +185,11 @@ pub const MIN_PLAYERS: i64 = 2;
 pub const MAX_PLAYERS: i64 = 6;
 
 pub fn labels(game: MendouGame) -> HashMap<i64, String> {
-    enumerate(game.players)
+    game.players
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+        .collect::<Vec<_>>()
         .into_iter()
         .filter_map(|__comp_item| {
             let (i, uid) = __comp_item.clone();
@@ -294,10 +298,14 @@ pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
     }
     let mut key = (
         "mendou-fronts",
-        tuple(rows.iter().cloned().filter_map(|__comp_item| {
-            let (label, kinds) = __comp_item.clone();
-            Some((label, tuple(kinds)))
-        })),
+        rows.iter()
+            .cloned()
+            .filter_map(|__comp_item| {
+                let (label, kinds) = __comp_item.clone();
+                Some((label, kinds.into_iter().collect::<Vec<_>>()))
+            })
+            .into_iter()
+            .collect::<Vec<_>>(),
     );
     Some(render_cached(key, || render_mendou_rows(rows)))
 }
@@ -315,7 +323,7 @@ pub fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {
             }
         })
         .collect::<Vec<_>>();
-    let mut key = ("mendou-hand", tuple(kinds));
+    let mut key = ("mendou-hand", kinds.into_iter().collect::<Vec<_>>());
     render_cached(key, || render_mendou_rows(vec![("あなたの手札", kinds)]))
 }
 

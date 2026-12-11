@@ -2,9 +2,9 @@
  "source": "core/support/worldbox/link.py",
  "from": "python",
  "to": "rust",
- "total": 57,
- "full": 44,
- "partial": 3,
+ "total": 56,
+ "full": 43,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/worldbox/link.py:33:0",
@@ -59,12 +59,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/support/worldbox/link.py:30:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -79,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/worldbox/link.py:30:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

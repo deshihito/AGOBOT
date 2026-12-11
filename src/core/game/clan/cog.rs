@@ -89,7 +89,7 @@ pub use crate::core::support::messages::REFUND_FAILED_CONTACT;
 
 pub const CLAN_COLOR: i64 = 3447003;
 
-// UNIMPLEMENTED: function `clan_embed` has unannotated parameter(s): cog (core/game/clan/cog.py:40:0)
+// UNIMPLEMENTED: function clan_embed: return type annotation has no Rust equivalent in v1 (core/game/clan/cog.py:40:0)
 
 // UNIMPLEMENTED: class ClanView: inheritance from discord.ui.View is not supported in v1 (core/game/clan/cog.py:102:0)
 

@@ -7,6 +7,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 // from __future__ import annotations (compile-time only)
 
 // import os (mapped)

@@ -25,6 +25,8 @@
 //!       "vc_features": {"<guild_id>:<feature>": {...}}  # 録音/カラオケ/文字起こし/ボイチェンの再開用設定
 //!     }
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -235,7 +237,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 5;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"VOICE_RESTORE_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

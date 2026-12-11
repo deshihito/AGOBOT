@@ -177,9 +177,40 @@ pub fn is_connection_error(exc: BaseException) -> bool {
 
 // UNIMPLEMENTED: function `_json_default` has unannotated parameter(s): value (core/support/api_client.py:55:0)
 
-// UNIMPLEMENTED: class _Query: field `client` has no usable type annotation (from the __init__ parameter) (core/support/api_client.py:65:0)
+pub struct _Query {
+    pub client: APIClient,
+}
+impl _Query {
+    pub fn new(client: APIClient, table: String) -> Self {
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/support/api_client.py:68:8)
+        Self { client }
+    }
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:70:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:74:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:78:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:82:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:86:4)
+    // UNIMPLEMENTED: function `_filter` has unannotated parameter(s): value (core/support/api_client.py:90:4)
+    // UNIMPLEMENTED: function `eq` has unannotated parameter(s): value (core/support/api_client.py:94:4)
+    // UNIMPLEMENTED: function `neq` has unannotated parameter(s): value (core/support/api_client.py:97:4)
+    // UNIMPLEMENTED: function `gt` has unannotated parameter(s): value (core/support/api_client.py:100:4)
+    // UNIMPLEMENTED: function `gte` has unannotated parameter(s): value (core/support/api_client.py:103:4)
+    // UNIMPLEMENTED: function `lt` has unannotated parameter(s): value (core/support/api_client.py:106:4)
+    // UNIMPLEMENTED: function `lte` has unannotated parameter(s): value (core/support/api_client.py:109:4)
+    // UNIMPLEMENTED: function like: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:112:4)
+    // UNIMPLEMENTED: function ilike: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:115:4)
+    // UNIMPLEMENTED: function `contains` has unannotated parameter(s): value (core/support/api_client.py:118:4)
+    // UNIMPLEMENTED: function `is_` has unannotated parameter(s): value (core/support/api_client.py:121:4)
+    // UNIMPLEMENTED: function `in_` has unannotated parameter(s): values (core/support/api_client.py:124:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:127:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:131:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:135:4)
+    pub fn execute(&self) -> APIResponse {
+        self.client._execute("/v1/query", self.payload)
+    }
+}
 
-// UNIMPLEMENTED: class _RPC: field `client` has no usable type annotation (from the __init__ parameter) (core/support/api_client.py:147:0)
+// UNIMPLEMENTED: class _RPC: field `params` has no usable type annotation (from the __init__ parameter) (core/support/api_client.py:147:0)
 
 // UNIMPLEMENTED: class APIClient: field `base_url` has no usable type annotation (from the __init__ parameter) (core/support/api_client.py:157:0)
 

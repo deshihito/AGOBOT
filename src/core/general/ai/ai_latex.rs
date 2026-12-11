@@ -456,6 +456,153 @@ impl __XlateLock {
         *self.state.lock().unwrap()
     }
 }
+#[derive(Clone, Debug)]
+struct __XlateMatch {
+    groups: Vec<Option<String>>,
+    start: i64,
+    end: i64,
+}
+impl __XlateMatch {
+    fn group(&self, __i: i64) -> String {
+        self.groups
+            .get(__i as usize)
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+    fn groups(&self) -> Vec<String> {
+        self.groups
+            .iter()
+            .skip(1)
+            .map(|__g| __g.clone().unwrap_or_default())
+            .collect()
+    }
+    fn start(&self) -> i64 {
+        self.start
+    }
+    fn end(&self) -> i64 {
+        self.end
+    }
+    fn span(&self) -> (i64, i64) {
+        (self.start, self.end)
+    }
+}
+#[derive(Clone)]
+struct __XlatePattern {
+    re: regex::Regex,
+}
+impl __XlatePattern {
+    fn new(__pat: &str) -> Self {
+        let __translated = __pat.replace("(?P<", "(?<");
+        Self {
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+        }
+    }
+    fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
+        let __caps = if __full {
+            let __re = regex::Regex::new(&format!("^(?:{})$", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else if __anchored {
+            let __re = regex::Regex::new(&format!("^(?:{})", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else {
+            self.re.captures(__text)?
+        };
+        let __whole = __caps.get(0)?;
+        let __groups: Vec<Option<String>> = (0..__caps.len())
+            .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
+            .collect();
+        Some(__XlateMatch {
+            groups: __groups,
+            start: __text[..__whole.start()].chars().count() as i64,
+            end: __text[..__whole.end()].chars().count() as i64,
+        })
+    }
+    fn search(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, false)
+    }
+    fn match_(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, true, false)
+    }
+    fn fullmatch(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, true)
+    }
+    fn findall(&self, __text: &str) -> Vec<String> {
+        if self.re.captures_len() > 1 {
+            self.re
+                .captures_iter(__text)
+                .map(|__c| {
+                    __c.get(1)
+                        .map(|__m| __m.as_str().to_string())
+                        .unwrap_or_default()
+                })
+                .collect()
+        } else {
+            self.re
+                .find_iter(__text)
+                .map(|__m| __m.as_str().to_string())
+                .collect()
+        }
+    }
+    fn findall_groups(&self, __text: &str) -> Vec<Vec<String>> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| {
+                (1..__c.len())
+                    .map(|__i| {
+                        __c.get(__i)
+                            .map(|__m| __m.as_str().to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+    fn sub(&self, __repl: &str, __text: &str) -> String {
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
+    }
+    fn split(&self, __text: &str) -> Vec<String> {
+        self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -621,7 +768,7 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
         },
         s,
     );
-    s = regex::Regex::new(&"\\\\begin\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}|\\\\end\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}").unwrap().replace_all(&s, "".as_str()).into_owned();
+    s = __XlatePattern::new(&"\\\\begin\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}|\\\\end\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}").sub(&"", &s);
     s = s.replace(&"&", &" ");
     let mut rows = _ROW_SPLIT_RE
         .split(s)
@@ -858,7 +1005,7 @@ pub const _BLACKBOARD: &[(&str, &str)] = &[
 
 pub fn _paren(text: String) -> String {
     text = text.trim().to_string();
-    if re.fullmatch("[\\w.·]+", text) {
+    if (__XlatePattern::new(&"[\\w.·]+").fullmatch(&text)).is_some() {
         text
     } else {
         format!("({})", text)
@@ -904,16 +1051,11 @@ pub fn to_unicode(src: String) -> Option<String> {
         .replace(&"\\$", &"$")
         .replace(&"\\%", &"%")
         .replace(&"\\&", &"&");
-    s = regex::Regex::new(&"\\\\(?:left|right)\\s*\\.")
-        .unwrap()
-        .replace_all(&s, "".as_str())
-        .into_owned();
-    s = regex::Regex::new(
+    s = __XlatePattern::new(&"\\\\(?:left|right)\\s*\\.").sub(&"", &s);
+    s = __XlatePattern::new(
         &"\\\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle)[lrm]?(?![a-zA-Z])",
     )
-    .unwrap()
-    .replace_all(&s, "".as_str())
-    .into_owned();
+    .sub(&"", &s);
     s = _BB_RE.sub(
         |m| {
             m.group(1)
@@ -948,17 +1090,12 @@ pub fn to_unicode(src: String) -> Option<String> {
     if s.contains("\\") {
         return None;
     }
-    s = regex::Regex::new(&"[ \\t]{2,}")
-        .unwrap()
-        .replace_all(&s, " ".as_str())
-        .into_owned()
+    s = __XlatePattern::new(&"[ \\t]{2,}")
+        .sub(&" ", &s)
         .trim()
         .to_string();
     Some(if !(s).is_empty() {
-        regex::Regex::new(&"([*_~|`])")
-            .unwrap()
-            .replace_all(&s, "\\\\\\1".as_str())
-            .into_owned()
+        __XlatePattern::new(&"([*_~|`])").sub(&"\\\\\\1", &s)
     } else {
         ()
     })
@@ -1016,10 +1153,7 @@ pub async fn _process(answer: String) -> LatexResult {
         .into_iter()
         .map(|p| if p.is_string() { p } else { p.text })
         .join("");
-    text = regex::Regex::new(&"\\n{3,}")
-        .unwrap()
-        .replace_all(&text, "\n\n".as_str())
-        .into_owned();
+    text = __XlatePattern::new(&"\\n{3,}").sub(&"\n\n", &text);
     LatexResult::new(text, images)
 }
 
@@ -1050,7 +1184,11 @@ pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
     let mut canvas = Image.new("RGB", (width, height), BG_COLOR);
     let mut draw = ImageDraw.Draw(canvas);
     let mut y = 0;
-    for (i, (row, label)) in zip(rows, labels)
+    for (i, (row, label)) in rows
+        .into_iter()
+        .zip(labels.iter())
+        .map(|(__a, __b)| (__a.clone(), __b.clone()))
+        .collect::<Vec<_>>()
         .into_iter()
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
@@ -1091,12 +1229,13 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.general.ai.ai_latex");
-        let mut _CODE_RE = re.compile("(```.*?```|`[^`\\n]+`)", re.DOTALL);
-        let mut _MATH_RE = re.compile("\\$\\$(?P<d1>.+?)\\$\\$|\\\\\\[(?P<d2>.+?)\\\\\\]|\\\\begin\\{(?P<env>align\\*?|aligned\\*?|equation\\*?|gather\\*?|eqnarray\\*?)\\}(?P<d3>.+?)\\\\end\\{(?P=env)\\}|\\\\\\((?P<i1>.+?)\\\\\\)|(?<![\\\\$])\\$(?![\\s$])(?P<i2>[^$\\n]+?)(?<![\\s\\\\])\\$(?![\\d$])", re.DOTALL);
-        let mut _WIDE_CHAR_RE = re.compile("[\\u3000-\\u9fff\\uff00-\\uffef\\uac00-\\ud7af]");
+        let mut _CODE_RE = __XlatePattern::new(&format!("(?s){}", "(```.*?```|`[^`\\n]+`)"));
+        let mut _MATH_RE = __XlatePattern::new(&format!("(?s){}", "\\$\\$(?P<d1>.+?)\\$\\$|\\\\\\[(?P<d2>.+?)\\\\\\]|\\\\begin\\{(?P<env>align\\*?|aligned\\*?|equation\\*?|gather\\*?|eqnarray\\*?)\\}(?P<d3>.+?)\\\\end\\{(?P=env)\\}|\\\\\\((?P<i1>.+?)\\\\\\)|(?<![\\\\$])\\$(?![\\s$])(?P<i2>[^$\\n]+?)(?<![\\s\\\\])\\$(?![\\d$])"));
+        let mut _WIDE_CHAR_RE =
+            __XlatePattern::new(&"[\\u3000-\\u9fff\\uff00-\\uffef\\uac00-\\ud7af]");
         // UNIMPLEMENTED: annotated assignment `_PREPARE_SUBS` has an unsupported type annotation (core/general/ai/ai_latex.py:86:0)
-        let mut _TEXT_RE = re.compile("\\\\text\\{([^{}]*)\\}");
-        let mut _ROW_SPLIT_RE = re.compile("\\\\\\\\(?:\\[[^\\]]*\\])?");
+        let mut _TEXT_RE = __XlatePattern::new(&"\\\\text\\{([^{}]*)\\}");
+        let mut _ROW_SPLIT_RE = __XlatePattern::new(&"\\\\\\\\(?:\\[[^\\]]*\\])?");
         let mut _RENDER_LOCK = __XlateLock::new();
         let mut _FUNCS = std::collections::HashSet::from([
             "sin".to_string(),
@@ -1131,17 +1270,32 @@ pub fn main() {
             "Pr".to_string(),
             "mod".to_string(),
         ]);
-        let mut _SUP = dict(zip("0123456789+-=()ni", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ"));
-        let mut _SUB = dict(zip(
-            "0123456789+-=()aehijklmnoprstuvx",
-            "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ",
-        ));
-        let mut _WRAP_RE = re.compile("\\\\(?:text|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathscr|mathfrak|operatorname|boldsymbol|bm)\\{([^{}]*)\\}");
-        let mut _BB_RE = re.compile("\\\\mathbb\\{([^{}]*)\\}");
-        let mut _FRAC_RE = re.compile("\\\\[dt]?frac\\{([^{}]*)\\}\\{([^{}]*)\\}");
-        let mut _SQRT_RE = re.compile("\\\\sqrt\\{([^{}]*)\\}");
-        let mut _CMD_RE = re.compile("\\\\([a-zA-Z]+|[,;:! |])");
-        let mut _SCRIPT_RE = re.compile("([\\^_])(\\{[^{}]*\\}|[^\\s{}])");
+        let mut _SUP = dict(
+            "0123456789+-=()ni"
+                .chars()
+                .map(|__c| __c.to_string())
+                .zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ".chars().map(|__c| __c.to_string()))
+                .map(|(__a, __b)| (__a.clone(), __b.clone()))
+                .collect::<Vec<_>>(),
+        );
+        let mut _SUB = dict(
+            "0123456789+-=()aehijklmnoprstuvx"
+                .chars()
+                .map(|__c| __c.to_string())
+                .zip(
+                    "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"
+                        .chars()
+                        .map(|__c| __c.to_string()),
+                )
+                .map(|(__a, __b)| (__a.clone(), __b.clone()))
+                .collect::<Vec<_>>(),
+        );
+        let mut _WRAP_RE = __XlatePattern::new(&"\\\\(?:text|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathscr|mathfrak|operatorname|boldsymbol|bm)\\{([^{}]*)\\}");
+        let mut _BB_RE = __XlatePattern::new(&"\\\\mathbb\\{([^{}]*)\\}");
+        let mut _FRAC_RE = __XlatePattern::new(&"\\\\[dt]?frac\\{([^{}]*)\\}\\{([^{}]*)\\}");
+        let mut _SQRT_RE = __XlatePattern::new(&"\\\\sqrt\\{([^{}]*)\\}");
+        let mut _CMD_RE = __XlatePattern::new(&"\\\\([a-zA-Z]+|[,;:! |])");
+        let mut _SCRIPT_RE = __XlatePattern::new(&"([\\^_])(\\{[^{}]*\\}|[^\\s{}])");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

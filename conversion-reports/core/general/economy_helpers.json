@@ -2,8 +2,8 @@
  "source": "core/general/economy_helpers.py",
  "from": "python",
  "to": "rust",
- "total": 28,
- "full": 22,
+ "total": 29,
+ "full": 24,
  "partial": 2,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/economy_helpers.py:51:11",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
   }
  ],
  "partial_notes": [

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 242,
- "full": 218,
+ "full": 220,
  "partial": 6,
  "unsupported": [
   {
@@ -29,18 +29,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:65:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `chr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:65:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/shiritori/cog.py:70:20",

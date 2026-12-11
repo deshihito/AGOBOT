@@ -2,9 +2,9 @@
  "source": "tools/pr_overwrite_guard.py",
  "from": "python",
  "to": "rust",
- "total": 579,
- "full": 514,
- "partial": 22,
+ "total": 573,
+ "full": 509,
+ "partial": 28,
  "unsupported": [
   {
    "src": "tools/pr_overwrite_guard.py:39:0",
@@ -23,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `search` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:83:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group` has no rule"
   },
   {
    "src": "tools/pr_overwrite_guard.py:105:4",
@@ -227,42 +221,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:52:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:53:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:54:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:55:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:56:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:59:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -297,6 +255,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tools/pr_overwrite_guard.py:82:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "tools/pr_overwrite_guard.py:102:46",
    "node": "DictLit",
    "rule": "py-dict",
@@ -307,6 +271,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:109:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
    "src": "tools/pr_overwrite_guard.py:153:4",
@@ -355,6 +325,42 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:52:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:53:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:54:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:55:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:56:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:59:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

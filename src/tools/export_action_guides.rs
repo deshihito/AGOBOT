@@ -18,6 +18,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -112,6 +114,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -137,9 +147,12 @@ pub fn _genre_meta(root: String) -> HashMap<String, (String, String)> {
         return dict(VOICE_GENRES);
     }
     if root.as_str() == "game" {
-        return HashMap::from([("games".to_string(), ("ゲーム一覧", ""))]);
+        return HashMap::from([(
+            "games".to_string(),
+            ("ゲーム一覧".to_string(), "".to_string()),
+        )]);
     }
-    HashMap::from([("help".to_string(), ("ヘルプ", ""))])
+    HashMap::from([("help".to_string(), ("ヘルプ".to_string(), "".to_string()))])
 }
 
 pub fn _vc_genre_by_value() -> HashMap<String, String> {
@@ -156,11 +169,19 @@ pub fn _vc_genre_by_value() -> HashMap<String, String> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
-        if !sys.path.contains(&format!("{}", ROOT)) {
+        let mut ROOT = __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        );
+        if !sys.path.contains(&ROOT.to_string_lossy().into_owned()) {
             {
                 let _ = 0;
-                let _ = format!("{}", ROOT);
+                let _ = ROOT.to_string_lossy().into_owned();
             };
         }
         __xlate_raise("SystemExit", format!("{}", __py_main(())));

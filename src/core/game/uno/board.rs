@@ -7,6 +7,8 @@
 //! カード文字列の形式は core/game/uno/cog.py の UnoGame と同じ:
 //!     "赤の5" / "青のSkip" / "黄のReverse" / "緑の+2" / "Wild" / "Wild+4"
 
+use std::collections::HashSet;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -116,6 +118,215 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
+    }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
+    fn read(&mut self) -> String {
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -163,7 +374,7 @@ pub const HAND_FILENAME: &str = "uno_hand.png";
 // UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/game/uno/board.py:48:0)
 
 pub fn _s(v: f64) -> i64 {
-    (round(v * (_SS as f64)) as i64)
+    (__xlate_round_f64(v * (_SS as f64), None) as i64 as i64)
 }
 
 pub fn _safe_name(name: String) -> String {
@@ -179,7 +390,7 @@ pub fn _safe_name(name: String) -> String {
     .chars()
     .map(|__c| __c.to_string())
     {
-        let mut o = ord(ch);
+        let mut o = __xlate_ord(&ch);
         if o >= 126976
             || {
                 let __cmp_0 = o;
@@ -247,7 +458,47 @@ pub fn board_height(player_count: i64) -> i64 {
 
 // UNIMPLEMENTED: function `_draw_players` has unannotated parameter(s): d, img, players (core/game/uno/board.py:327:0)
 
-// UNIMPLEMENTED: function `render_hand` has unannotated parameter(s): playable (core/game/uno/board.py:372:0)
+pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec<u8> {
+    playable = (playable).is_some() || std::collections::HashSet::new();
+    let mut per_row = 8;
+    let (mut card_w, mut card_h, mut gap) = (118, 165, 10);
+    let mut pad = 20;
+    let mut title_h = 46;
+    let mut rows = std::cmp::max(1, __floordiv(((cards).len() as i64) + per_row - 1, per_row));
+    let mut width = pad * 2 + per_row * card_w + (per_row - 1) * gap;
+    let mut height = pad * 2 + title_h + rows * card_h + (rows - 1) * gap;
+    let mut img = Image.new(
+        "RGBA",
+        (_s((width as f64)), _s((height as f64))),
+        (
+            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+            255,
+        ),
+    );
+    let mut d = ImageDraw.Draw(img);
+    d.text(
+        (_s((pad as f64)), _s((pad as f64))),
+        format!(
+            "あなたの手札 ({}枚) — 明るいカードが出せます",
+            ((cards).len() as i64)
+        ),
+    );
+    for (i, card) in cards
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        let (mut row, mut col) = __xlate_divmod_i64(i, per_row);
+        let mut x = pad + col * (card_w + gap);
+        let mut y = pad + title_h + row * (card_h + gap);
+        draw_card(img, x, y, card_w, card_h, card);
+    }
+    let mut out = img.resize((width, height), Image.LANCZOS).convert("RGB");
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    out.save(buf);
+    buf.getvalue()
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

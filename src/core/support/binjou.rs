@@ -44,7 +44,6 @@ pub fn binjou_emoji_key(value: String) -> String {
 
 pub struct BinjouSupportMixin {}
 impl BinjouSupportMixin {
-    // UNIMPLEMENTED: decorator `@staticmethod` is unsupported by default (core/support/binjou.py:163:4)
     // UNIMPLEMENTED: function `binjou_embed` has unannotated parameter(s): settings (core/support/binjou.py:163:4)
     // UNIMPLEMENTED: function `_missing` has unannotated parameter(s): interaction (core/support/binjou.py:179:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/support/binjou.py:187:4)

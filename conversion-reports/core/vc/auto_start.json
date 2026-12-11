@@ -2,9 +2,9 @@
  "source": "core/vc/auto_start.py",
  "from": "python",
  "to": "rust",
- "total": 122,
- "full": 91,
- "partial": 7,
+ "total": 137,
+ "full": 106,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/vc/auto_start.py:22:0",
@@ -76,7 +76,7 @@
    "src": "core/vc/auto_start.py:103:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `plan_auto_start` has unannotated parameter(s): settings, active_session_features"
+   "reason": "function `plan_auto_start` has unannotated parameter(s): settings"
   },
   {
    "src": "core/vc/auto_start.py:125:0",
@@ -139,12 +139,6 @@
    "reason": "function `run_auto_start_now` has unannotated parameter(s): bot, session, user, text_channel"
   },
   {
-   "src": "core/vc/auto_start.py:37:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `AUTO_START_FEATURES` has an unsupported type annotation"
-  },
-  {
    "src": "core/vc/auto_start.py:47:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -169,6 +163,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/auto_start.py:37:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `AUTO_START_FEATURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/vc/auto_start.py:67:0",

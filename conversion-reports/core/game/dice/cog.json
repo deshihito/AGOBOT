@@ -2,9 +2,9 @@
  "source": "core/game/dice/cog.py",
  "from": "python",
  "to": "rust",
- "total": 96,
- "full": 84,
- "partial": 2,
+ "total": 95,
+ "full": 83,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/game/dice/cog.py:8:0",
@@ -59,12 +59,6 @@
    "node": "BinOp",
    "rule": "py-pow-dynamic-exp",
    "reason": "`**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)"
-  },
-  {
-   "src": "core/game/dice/cog.py:16:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -79,11 +73,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/dice/cog.py:16:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "regex = \"1\""
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

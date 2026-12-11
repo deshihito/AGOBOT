@@ -43,17 +43,16 @@
 pub fn main() {
     {
         let _ = 0;
-        let _ = format!(
-            "{}",
-            std::env::current_exe()
-                .unwrap()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-        );
+        let _ = std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .to_string_lossy()
+            .into_owned();
     };
     let mut T_2100 = datetime(2026, 11, 6, 21, 0);
     let mut T_2059 = datetime(2026, 11, 6, 20, 59);

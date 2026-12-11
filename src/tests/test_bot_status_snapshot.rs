@@ -3,6 +3,8 @@
 //! 公開境界の要: スナップショットにサーバーID・サーバー名等の ID 類が
 //! 含まれないこと（件数だけを公開する）。
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

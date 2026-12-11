@@ -226,7 +226,10 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.game.shinkei.cog");
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
-        let mut SYMBOLS = tuple("ABCDEFGHIJKL");
+        let mut SYMBOLS = "ABCDEFGHIJKL"
+            .chars()
+            .map(|__c| __c.to_string())
+            .collect::<Vec<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

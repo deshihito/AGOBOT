@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 152,
- "full": 112,
- "partial": 9,
+ "full": 114,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/vc/voice_session.py:27:0",
@@ -157,18 +157,6 @@
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "core/vc/voice_session.py:129:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@property` is unsupported by default"
-  },
-  {
-   "src": "core/vc/voice_session.py:133:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@property` is unsupported by default"
-  },
-  {
    "src": "core/vc/voice_session.py:137:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -185,12 +173,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `get_manager` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/vc/voice_session.py:62:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -241,6 +223,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/voice_session.py:62:18",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/vc/voice_session.py:62:28",

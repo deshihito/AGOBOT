@@ -18,6 +18,8 @@
 //! - 保存は core/support/usage_stats/usage_stats.py と同じ流儀: 専用 JSON（既定 data/market.json、
 //!   環境変数 MARKET_DATA_PATH で変更可）に、メモリ主体＋バッチフラッシュ。
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -527,7 +529,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"MARKET_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

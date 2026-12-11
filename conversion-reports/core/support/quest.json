@@ -2,9 +2,9 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 479,
- "full": 393,
- "partial": 6,
+ "total": 697,
+ "full": 603,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/quest.py:5:0",
@@ -25,10 +25,22 @@
    "reason": "project import `sns` has unresolved symbol(s): SnsError"
   },
   {
-   "src": "core/support/quest.py:46:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function quest_language_countries: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/quest.py:49:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fullmatch` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:51:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:51:49",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/quest.py:56:4",
@@ -47,12 +59,6 @@
    "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/support/quest.py:60:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `available_in` has unannotated parameter(s): countries"
   },
   {
    "src": "core/support/quest.py:70:0",
@@ -125,12 +131,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
-  },
-  {
-   "src": "core/support/quest.py:136:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@property` is unsupported by default"
   },
   {
    "src": "core/support/quest.py:137:20",
@@ -251,12 +251,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/quest.py:237:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/quest.py:238:29",
@@ -386,12 +380,6 @@
   },
   {
    "src": "core/support/quest.py:785:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@staticmethod` is unsupported by default"
-  },
-  {
-   "src": "core/support/quest.py:785:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function _quest_mentions: return type annotation has no Rust equivalent in v1"
@@ -469,25 +457,31 @@
    "reason": "function `_quest_poll_guild` has unannotated parameter(s): guild, store, settings"
   },
   {
-   "src": "core/support/quest.py:19:11",
+   "src": "core/support/quest.py:28:17",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `compile` has no rule"
+   "reason": "method `split` has no rule"
   },
   {
-   "src": "core/support/quest.py:27:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `QUEST_LANGUAGE_COUNTRIES` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/quest.py:41:17",
+   "src": "core/support/quest.py:28:17",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `compile` has no rule"
+   "reason": "method `split` has no rule"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/support/quest.py:50:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/quest.py:51:98",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
   {
    "src": "core/support/quest.py:87:37",
    "node": "DictLit",
@@ -513,6 +507,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/quest.py:237:21",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
    "src": "core/support/quest.py:246:11",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -523,11 +523,48 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/quest.py:19:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/quest.py:29:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/quest.py:29:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/quest.py:28:7",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/quest.py:27:54",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/quest.py:41:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

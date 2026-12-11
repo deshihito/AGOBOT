@@ -10,6 +10,8 @@
 //! restore は対象名前空間の既存キーを消してから書き戻す（完全復元）。
 //! --yes が無い場合は対象と件数だけを表示して終わる（ドライラン）。
 
+use std::path::PathBuf;
+
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -101,17 +103,16 @@ pub const NAMESPACES: &[&str] = &[
 pub fn main() {
     {
         let _ = 0;
-        let _ = format!(
-            "{}",
-            std::env::current_exe()
-                .unwrap()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-        );
+        let _ = std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .to_string_lossy()
+            .into_owned();
     };
     let mut parser = argparse.ArgumentParser();
     let mut sub = parser.add_subparsers();

@@ -41,5 +41,74 @@ impl PanelWarp {
 // UNIMPLEMENTED: function `build_warp_panel` has unannotated parameter(s): bot (core/panel_warps.py:121:0)
 
 pub fn main() {
-    // UNIMPLEMENTED: annotated assignment `PANEL_WARPS` has an unsupported type annotation (core/panel_warps.py:39:0)
+    let mut PANEL_WARPS: Vec<PanelWarp> = (
+        PanelWarp::new(
+            "support",
+            "boardnotify",
+            "general",
+            "boardnotify_rta",
+            "RTAランキングへ移動",
+        ),
+        PanelWarp::new(
+            "general",
+            "boardnotify_rta",
+            "support",
+            "boardnotify",
+            "boardNotifyへ移動",
+        ),
+        PanelWarp::new("support", "notices", "general", "exp", "EXP・レベルへ移動"),
+        PanelWarp::new(
+            "general",
+            "exp",
+            "support",
+            "notices",
+            "レベルアップ通知へ移動",
+        ),
+        PanelWarp::new(
+            "vc",
+            "trigger",
+            "support",
+            "notices",
+            "音声トリガー設定へ移動",
+        ),
+        PanelWarp::new("support", "notices", "vc", "trigger", "音声トリガーへ移動"),
+        PanelWarp::new("vc", (), "support", "notices", "VC自動参加設定へ移動"),
+        PanelWarp::new("support", "notices", "vc", (), "VCパネルへ移動"),
+        PanelWarp::new(
+            "support",
+            "notices",
+            "vc",
+            "gvc_rooms",
+            "グローバルVCへ移動",
+        ),
+        PanelWarp::new(
+            "vc",
+            "gvc_rooms",
+            "support",
+            "notices",
+            "グローバルチャット設定へ移動",
+        ),
+        PanelWarp::new(
+            "general",
+            "money",
+            "general",
+            "boardnotify_rta",
+            "RTAランキングへ移動",
+        ),
+        PanelWarp::new(
+            "general",
+            "boardnotify_rta",
+            "general",
+            "money",
+            "マネーへ移動",
+        ),
+        PanelWarp::new(
+            "game",
+            (),
+            "general",
+            "boardnotify_rta",
+            "RTAランキングへ移動",
+        ),
+        PanelWarp::new("general", "boardnotify_rta", "game", (), "ゲームへ移動"),
+    );
 }

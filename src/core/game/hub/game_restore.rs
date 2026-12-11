@@ -44,6 +44,8 @@
 //!     seizon（大規模 RPG で別途設計対象）、guess / flash / dice
 //!     （セッション自体が無い一発勝負）。
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -277,7 +279,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 5;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"GAME_RESTORE_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

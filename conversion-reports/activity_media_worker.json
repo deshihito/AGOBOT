@@ -2,9 +2,9 @@
  "source": "activity_media_worker.py",
  "from": "python",
  "to": "rust",
- "total": 400,
- "full": 308,
- "partial": 22,
+ "total": 394,
+ "full": 302,
+ "partial": 26,
  "unsupported": [
   {
    "src": "activity_media_worker.py:9:0",
@@ -77,18 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:83:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.fullmatch` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:83:56",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.fullmatch` has no rule"
   },
   {
    "src": "activity_media_worker.py:90:16",
@@ -355,18 +343,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "activity_media_worker.py:36:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:37:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
    "src": "activity_media_worker.py:39:14",
    "node": "Call",
    "rule": null,
@@ -531,10 +507,34 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "activity_media_worker.py:83:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "activity_media_worker.py:83:56",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
    "src": "activity_media_worker.py:276:12",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "activity_media_worker.py:36:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "activity_media_worker.py:37:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

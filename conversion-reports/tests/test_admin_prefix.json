@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 37,
  "full": 22,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_admin_prefix.py:5:0",
@@ -43,12 +43,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_admin_prefix.py:18:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_admin_prefix.py:18:13",
    "node": "Call",
    "rule": null,
@@ -85,9 +79,17 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_admin_prefix.py:18:8",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

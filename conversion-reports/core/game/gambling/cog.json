@@ -2,8 +2,8 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 210,
- "full": 155,
+ "total": 304,
+ "full": 250,
  "partial": 5,
  "unsupported": [
   {
@@ -55,10 +55,10 @@
    "reason": "function _rules_embed: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/gambling/cog.py:133:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fetch_balance` has unannotated parameter(s): cog"
+   "src": "core/game/gambling/cog.py:134:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/game/gambling/cog.py:148:4",
@@ -187,40 +187,34 @@
    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/gambling/cog.py:378:11",
+   "src": "core/game/gambling/cog.py:397:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (available) escape into enclosing scope"
+  },
+  {
+   "src": "core/game/gambling/cog.py:406:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `session` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:411:12",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/game/gambling/cog.py:378:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
+   "src": "core/game/gambling/cog.py:411:12",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/game/gambling/cog.py:379:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `endswith` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:381:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rsplit` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:386:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_double_payable` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/game/gambling/cog.py:405:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_double_status_text` has unannotated parameter(s): cog"
+   "src": "core/game/gambling/cog.py:414:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:418:0",
@@ -303,8 +297,8 @@
   {
    "src": "core/game/gambling/cog.py:87:8",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [

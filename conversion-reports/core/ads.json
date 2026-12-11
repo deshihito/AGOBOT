@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 137,
  "full": 110,
- "partial": 4,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/ads.py:34:0",
@@ -46,7 +46,7 @@
    "src": "core/ads.py:104:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `partner_creatives_from_records` has unannotated parameter(s): records, registry_guild_ids"
+   "reason": "function `partner_creatives_from_records` has unannotated parameter(s): records"
   },
   {
    "src": "core/ads.py:141:0",
@@ -83,24 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `create_task` has no rule"
-  },
-  {
-   "src": "core/ads.py:192:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/ads.py:206:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/ads.py:208:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
   },
   {
    "src": "core/ads.py:64:4",
@@ -169,6 +151,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/ads.py:192:21",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/ads.py:206:15",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/ads.py:208:28",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,

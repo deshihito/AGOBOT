@@ -101,11 +101,13 @@ pub const MAX_PLAYERS: i64 = 99;
 pub fn board_png(session: BingoSession) -> Vec<u8> {
     let mut key = (
         "bingo-board",
-        tuple({
+        {
             let mut __v = session.drawn.clone();
             __v.sort();
             __v
-        }),
+        }
+        .into_iter()
+        .collect::<Vec<_>>(),
     );
     render_cached(key, || render_bingo_board(session.drawn))
 }

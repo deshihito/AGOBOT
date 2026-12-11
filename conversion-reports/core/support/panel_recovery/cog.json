@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 35,
  "full": 21,
- "partial": 3,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/panel_recovery/cog.py:39:0",
@@ -65,12 +65,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `setup` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/support/panel_recovery/cog.py:54:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -85,6 +79,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/panel_recovery/cog.py:54:14",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/panel_recovery/cog.py:54:24",

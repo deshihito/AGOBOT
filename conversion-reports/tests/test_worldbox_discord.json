@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 865,
- "full": 726,
- "partial": 71,
+ "total": 867,
+ "full": 727,
+ "partial": 76,
  "unsupported": [
   {
    "src": "tests/test_worldbox_discord.py:15:0",
@@ -27,8 +27,8 @@
   {
    "src": "tests/test_worldbox_discord.py:64:24",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "tests/test_worldbox_discord.py:65:12",
@@ -41,12 +41,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `build_directory_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:73:95",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_worldbox_discord.py:73:13",
@@ -67,34 +61,16 @@
    "reason": "method `parse_nation_guild_ids` has no rule"
   },
   {
-   "src": "tests/test_worldbox_discord.py:80:46",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:81:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_nation_guild_ids` has no rule"
   },
   {
-   "src": "tests/test_worldbox_discord.py:81:52",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:82:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_nation_guild_ids` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:82:57",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_worldbox_discord.py:91:18",
@@ -453,6 +429,12 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_worldbox_discord.py:64:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_worldbox_discord.py:65:47",
    "node": "SetLit",
    "rule": "py-set",
@@ -477,6 +459,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_worldbox_discord.py:73:95",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_worldbox_discord.py:74:11",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -499,6 +487,24 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:80:46",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:81:52",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:82:57",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_worldbox_discord.py:86:14",

@@ -2,9 +2,9 @@
  "source": "core/general/market/worldbox_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 107,
- "full": 95,
- "partial": 4,
+ "total": 105,
+ "full": 93,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/general/market/worldbox_bridge.py:23:0",
@@ -41,18 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/market/worldbox_bridge.py:37:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/market/worldbox_bridge.py:38:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -79,6 +67,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:37:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:38:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

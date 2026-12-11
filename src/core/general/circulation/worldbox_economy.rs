@@ -46,6 +46,8 @@
 //! kv・wallet・原資ストア・履歴記録は CirculationCog から差し込む
 //! （テストはフェイクで差し替える）。
 
+use std::collections::HashSet;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -172,11 +174,11 @@ pub fn next_poll_delay(handled: i64, previous: f64) -> f64 {
     (POLL_SECONDS).min((POLL_BUSY_SECONDS).max(previous * 2.0))
 }
 
-// UNIMPLEMENTED: class AdaptiveEconomyLoop: field `_worker` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:876:0)
+// UNIMPLEMENTED: class AdaptiveEconomyLoop: field `_before` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:876:0)
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.general.circulation.worldbox_economy");
-    let mut EARN_REASONS = frozenset(std::collections::HashSet::from([
+    let mut EARN_REASONS = std::collections::HashSet::from([
         "harvest".to_string(),
         "guild_shop_sale".to_string(),
         "arena_prize".to_string(),
@@ -193,8 +195,11 @@ pub fn main() {
         "dungeon_clear".to_string(),
         "nation_treasury_withdraw".to_string(),
         "token_sell".to_string(),
-    ]));
-    let mut GAMBLE_REASONS = frozenset(std::collections::HashSet::from([
+    ])
+    .iter()
+    .cloned()
+    .collect::<std::collections::HashSet<_>>();
+    let mut GAMBLE_REASONS = std::collections::HashSet::from([
         "casino_slot".to_string(),
         "casino_roulette".to_string(),
         "casino_dice".to_string(),
@@ -202,16 +207,23 @@ pub fn main() {
         "casino_blackjack".to_string(),
         "casino_double".to_string(),
         "horse_racing".to_string(),
-    ]));
-    let mut OP_KINDS = frozenset(std::collections::HashSet::from([
+    ])
+    .iter()
+    .cloned()
+    .collect::<std::collections::HashSet<_>>();
+    let mut OP_KINDS = std::collections::HashSet::from([
         "spend".to_string(),
         "earn".to_string(),
         "transfer".to_string(),
         "steal".to_string(),
         "gamble".to_string(),
-    ]));
-    let mut RPC_FALLBACK_CODES = frozenset(std::collections::HashSet::from([
-        "RPC_NOT_ALLOWED".to_string(),
-        "42883".to_string(),
-    ]));
+    ])
+    .iter()
+    .cloned()
+    .collect::<std::collections::HashSet<_>>();
+    let mut RPC_FALLBACK_CODES =
+        std::collections::HashSet::from(["RPC_NOT_ALLOWED".to_string(), "42883".to_string()])
+            .iter()
+            .cloned()
+            .collect::<std::collections::HashSet<_>>();
 }

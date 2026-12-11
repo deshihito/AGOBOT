@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 289,
  "full": 195,
- "partial": 32,
+ "partial": 50,
  "unsupported": [
   {
    "src": "api/app.py:4:0",
@@ -259,114 +259,6 @@
    "reason": "except handler for unmodeled exception `HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "api/app.py:24:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:37:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:38:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:39:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:40:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:41:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:42:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:43:52",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:44:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:45:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:46:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:51:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:52:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:53:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:54:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:55:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:57:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:62:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
    "src": "api/app.py:331:6",
    "node": "Call",
    "rule": null,
@@ -465,10 +357,22 @@
    "reason": "return type of `rpc` inferred as `Value`"
   },
   {
+   "src": "api/app.py:24:9",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:24:19",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:37:22",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:37:32",
@@ -477,10 +381,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "api/app.py:38:28",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:38:38",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:39:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:39:39",
@@ -489,10 +405,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "api/app.py:40:35",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:40:45",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:41:43",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:41:53",
@@ -501,10 +429,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "api/app.py:42:44",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:42:54",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:43:52",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:43:62",
@@ -513,10 +453,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "api/app.py:44:33",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:44:43",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:45:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:45:39",
@@ -525,10 +477,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "api/app.py:46:25",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:46:35",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:51:30",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:51:40",
@@ -537,10 +501,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "api/app.py:52:33",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:52:43",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:53:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:53:39",
@@ -549,10 +525,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "api/app.py:54:24",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:54:34",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:55:27",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:55:37",
@@ -561,10 +549,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "api/app.py:57:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "api/app.py:57:31",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:62:19",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "api/app.py:62:29",

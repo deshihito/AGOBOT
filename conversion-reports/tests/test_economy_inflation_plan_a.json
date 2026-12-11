@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 46,
- "full": 16,
+ "full": 17,
  "partial": 9,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): GamblingCog"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:34:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.gambling.cog` has unresolved symbol(s): _double_status_text"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:42:0",

@@ -1,5 +1,7 @@
 //! meme 作成（画像＋上下テキスト）。元 cogs/general.py から分割。
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -175,27 +177,26 @@ impl MemeMixin {
     pub fn _meme_font_for(&self, user_id: i64) -> Option<String> {
         let mut prefs = miq_get_prefs(user_id);
         if prefs.get("font") {
-            let mut path = next(
-                _miq_available_fonts()
-                    .iter()
-                    .cloned()
-                    .filter_map(|__comp_item| {
-                        let (k, _label, p) = __comp_item.clone();
-                        if k == prefs["font"] {
-                            Some(p)
-                        } else {
-                            None
-                        }
-                    }),
-                (),
-            );
+            let mut path = _miq_available_fonts()
+                .iter()
+                .cloned()
+                .filter_map(|__comp_item| {
+                    let (k, _label, p) = __comp_item.clone();
+                    if k == prefs["font"] {
+                        Some(p)
+                    } else {
+                        None
+                    }
+                })
+                .into_iter()
+                .next()
+                .unwrap_or(());
             if path {
                 return Some(path);
             }
         }
         _meme_font_path()
     }
-    // UNIMPLEMENTED: decorator `@staticmethod` is unsupported by default (core/general/meme.py:188:4)
     // UNIMPLEMENTED: function `_meme_size_limit` has unannotated parameter(s): guild (core/general/meme.py:188:4)
     // UNIMPLEMENTED: function _meme_build_file: return type annotation has no Rust equivalent in v1 (core/general/meme.py:193:4)
     // UNIMPLEMENTED: function `_meme_panel_texts_done` has unannotated parameter(s): interaction (core/general/meme.py:214:4)

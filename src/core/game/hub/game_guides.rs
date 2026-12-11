@@ -16,6 +16,8 @@
 //! - ``commands``: このゲームで使うコマンド（/game 以外の個別コマンド）
 //! - ``guide``: ルール説明（Markdown）
 
+use std::collections::HashSet;
+
 pub const DISCORD_DESCRIPTION_LIMIT: i64 = 4096;
 
 pub const GAME_ORDER: &[&str] = &[
@@ -237,12 +239,15 @@ pub fn main() {
     GAME_GUIDES["trpg"] = serde_json::json!(
         serde_json::json!({ "id": "trpg", "name": "AI TRPG", "category": "game", "summary": "AIがゲームマスターを務めるTRPG。キャラクターを作り、自由に行動を宣言して、ダイス判定で物語を進める。", "players": "1〜4人", "min_players": 1, "max_players": 4, "duration": "60〜90分", "commands": vec!["/game".to_string()], "guide": "## 概要\nAIがゲームマスター（GM）を務めるTRPGです。判定はダイス100面（d100）で、技能値以下を出せば成功という技能％型のルールを使います。テーマは現代ミステリ・現代ホラー・ファンタジー冒険から選べます。\n\n## 人数\n1〜4人で遊べます。参加にはテーマごとのキャラクターが必要です。\n\n## 所要時間\n60〜90分が目安です。宣言を考える時間も含めた、ゆったりした進行です。\n\n## 遊び方\n1. `/game` で「AI TRPG」を選び、「募集する」を押します。\n2. ホストがテーマを選び、参加者は「参加する」を押します。キャラクターが無い人は、職業と興味技能を選んでその場で作成します（能力値はダイスで決まります）。\n3. ホストが「開始する」を押すと、専用スレッドが立ち、シナリオの導入とハンドアウトが表示されます。\n4. 行動や発言はスレッドにそのまま書いてください。キャラ外の発言は行頭に `//` を付けます。全員の宣言が揃ったら「GM進行」を押すと、GMがまとめて結果を語ります。\n5. GMから判定を求められた人は「判定を振る」を押して自分でダイスを振ります。出目と成功・失敗は自動で確定し、次のGM進行で結果に応じた描写が返ります。\n6. シナリオの結末に到達するとエピローグが表示されて終了します。キャラクターは保存され、次のセッションにも連れて行けます。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n" })
     );
-    let mut PREVIEW_GAMES = frozenset(std::collections::HashSet::from([
+    let mut PREVIEW_GAMES = std::collections::HashSet::from([
         "wirecut".to_string(),
         "liardice".to_string(),
         "ito".to_string(),
         "hanabi".to_string(),
         "hoshi".to_string(),
         "trpg".to_string(),
-    ]));
+    ])
+    .iter()
+    .cloned()
+    .collect::<std::collections::HashSet<_>>();
 }

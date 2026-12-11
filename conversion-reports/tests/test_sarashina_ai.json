@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 72,
  "full": 47,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_sarashina_ai.py:8:0",
@@ -91,12 +91,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_sarashina_ai.py:13:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_sarashina_ai.py:294:4",
    "node": "Call",
    "rule": null,
@@ -151,6 +145,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:13:12",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   },
   {
    "src": "tests/test_sarashina_ai.py:15:6",

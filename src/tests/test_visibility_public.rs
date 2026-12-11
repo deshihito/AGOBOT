@@ -11,6 +11,8 @@
 //! ゲームが壊れる秘密情報（手札・役職・各自のワード等）、認証・秘密情報、
 //! 他人の個人情報、入力/権限エラー通知、panel_recovery の開き直しだけ。
 
+use std::path::PathBuf;
+
 // import pathlib (mapped)
 
 // UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_visibility_public.py:15:0)

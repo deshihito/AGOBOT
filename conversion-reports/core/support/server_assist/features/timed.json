@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/timed.py",
  "from": "python",
  "to": "rust",
- "total": 97,
- "full": 52,
- "partial": 5,
+ "total": 95,
+ "full": 50,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/timed.py:8:0",
@@ -223,18 +223,6 @@
    "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:26:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/timed.py:27:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/timed.py:32:0",
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
@@ -277,6 +265,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:26:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:27:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

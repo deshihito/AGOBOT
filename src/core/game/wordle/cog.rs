@@ -9,6 +9,8 @@
 //! - 単語リストは Assets/wordle/answers.txt（答え）と allowed.txt（答え以外に推理で使える言葉）。
 //! - 勝利数は core/game/hub/party_ranking.py に記録する。手番の時間切れは無いので、放置対策（autoplay）はつながない。
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -244,7 +246,14 @@ pub fn main() {
         let mut DATA_DIR = asset_path("wordle");
         let (mut GREEN, mut YELLOW, mut GRAY) = (G_, Y_, B_);
         let mut ANSWERS = _load("answers.txt".to_string());
-        let mut VALID = set(ANSWERS) | set(_load("allowed.txt".to_string()));
+        let mut VALID = ANSWERS
+            .into_iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>()
+            | _load("allowed.txt".to_string())
+                .into_iter()
+                .copied()
+                .collect::<std::collections::HashSet<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

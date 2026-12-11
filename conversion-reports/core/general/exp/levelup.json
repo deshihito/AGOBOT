@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 294,
- "full": 264,
+ "full": 266,
  "partial": 8,
  "unsupported": [
   {
@@ -79,12 +79,6 @@
    "reason": "function `_levelup_draw_tracked` has unannotated parameter(s): d, xy, text, font, fill"
   },
   {
-   "src": "core/general/exp/levelup.py:204:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/exp/levelup.py:229:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -95,12 +89,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_levelup_user` has unannotated parameter(s): guild"
-  },
-  {
-   "src": "core/general/exp/levelup.py:512:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
    "src": "core/general/exp/levelup.py:512:4",

@@ -2,9 +2,9 @@
  "source": "core/game/lottery.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 34,
- "partial": 10,
+ "total": 67,
+ "full": 46,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/lottery.py:28:0",
@@ -53,12 +53,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/game/lottery.py:64:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `PRIZE_SHARES` has an unsupported type annotation"
   },
   {
    "src": "core/game/lottery.py:152:14",
@@ -115,6 +109,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/lottery.py:64:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `PRIZE_SHARES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/lottery.py:64:45",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/game/lottery.py:156:16",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 633,
  "full": 549,
- "partial": 4,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/support/server_analytics/render.py:15:0",
@@ -103,70 +103,16 @@
    "reason": "module function `hashlib.sha1` has no rule"
   },
   {
-   "src": "core/support/server_analytics/render.py:144:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `repr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:147:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:148:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:148:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:148:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:149:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:150:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/server_analytics/render.py:150:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
   },
   {
-   "src": "core/support/server_analytics/render.py:151:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/server_analytics/render.py:151:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:152:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_analytics/render.py:152:21",
@@ -293,24 +239,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `hashlib.sha1` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:326:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `repr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:328:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:328:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_analytics/render.py:326:13",
@@ -499,6 +427,66 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:147:42",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:148:8",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:148:29",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:148:51",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:149:8",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:150:8",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:151:8",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:152:8",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:328:25",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:328:31",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   },
   {
    "src": "core/support/server_analytics/render.py:357:28",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 233,
  "full": 221,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/jinrou/jinrou_guide.py:9:0",
@@ -41,12 +41,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/game/jinrou/jinrou_guide.py:26:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -73,6 +67,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/jinrou/jinrou_guide.py:26:12",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/game/jinrou/jinrou_guide.py:26:22",

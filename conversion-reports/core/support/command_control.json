@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 97,
  "full": 74,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/support/command_control.py:73:0",
@@ -73,12 +73,6 @@
    "reason": "function `guard_message` has unannotated parameter(s): message"
   },
   {
-   "src": "core/support/command_control.py:42:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/command_control.py:163:19",
    "node": "Call",
    "rule": "py-call-default",
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/command_control.py:42:18",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/command_control.py:42:28",

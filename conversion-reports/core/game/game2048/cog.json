@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 33,
  "full": 17,
- "partial": 2,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/game/game2048/cog.py:16:0",
@@ -41,18 +41,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/game/game2048/cog.py:29:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/game2048/cog.py:29:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/game2048/cog.py:30:11",
@@ -103,6 +91,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/game2048/cog.py:29:19",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/game2048/cog.py:29:25",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

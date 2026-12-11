@@ -64,7 +64,7 @@
    "src": "core/game/hub/game_v2.py:245:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `refresh_panel` has unannotated parameter(s): interaction, view"
+   "reason": "function `refresh_panel` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/hub/game_v2.py:284:0",

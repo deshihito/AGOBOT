@@ -8,6 +8,8 @@
 //! 役職一覧は ast で読み、勝ち方の文は core/game/jinrou/jinrou_guide.py の win_condition() を使う
 //! （Bot の「？」ボタンと同じ文になる）。discord.py が要るので venv で実行する。
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -223,7 +225,7 @@ pub const TEAMS: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: function load_help_roles: return type annotation has no Rust equivalent in v1 (scripts/export_jinrou_roles.py:31:0)
 
-pub fn load_use_slug(path: Path) -> bool {
+pub fn load_use_slug(path: &PathBuf) -> bool {
     for node in ast.parse(path.read_text()).body {
         if isinstance(node, ast.Assign)
             && node
@@ -292,17 +294,16 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         {
             let _ = 0;
-            let _ = format!(
-                "{}",
-                std::env::current_exe()
-                    .unwrap()
-                    .parent()
-                    .unwrap_or(std::path::Path::new(""))
-                    .to_path_buf()
-                    .parent()
-                    .unwrap_or(std::path::Path::new(""))
-                    .to_path_buf()
-            );
+            let _ = std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .to_string_lossy()
+                .into_owned();
         };
         let mut ROOT = std::env::current_exe()
             .unwrap()

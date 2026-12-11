@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 94,
- "full": 68,
+ "full": 70,
  "partial": 5,
  "unsupported": [
   {
@@ -31,12 +31,6 @@
    "reason": "import `psutil` has no Rust mapping"
   },
   {
-   "src": "core/support/bot_status/snapshot.py:80:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `round` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/bot_status/snapshot.py:80:21",
    "node": "Call",
    "rule": null,
@@ -53,12 +47,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `resource` has no Rust mapping"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:87:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `round` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/bot_status/snapshot.py:87:21",

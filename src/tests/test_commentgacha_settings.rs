@@ -6,6 +6,8 @@
 //! - Cog の判定（無効・発動チャンネル制限・掘り返し元制限・クールダウン）
 //! - パネルの保存が GuildSettings に書かれること
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

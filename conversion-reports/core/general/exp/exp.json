@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 148,
- "full": 120,
+ "full": 121,
  "partial": 4,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `common` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/exp/exp.py:12:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `round` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/exp/exp.py:34:0",

@@ -4,6 +4,8 @@
 //! - ItemAmountModal: アイテム名と数量に placeholder があり、
 //!   「1固定です」の注意が use のときだけ表示されること
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

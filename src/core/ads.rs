@@ -234,7 +234,7 @@ impl Creative {
 
 // UNIMPLEMENTED: function `set_kv_factory` has unannotated parameter(s): factory (core/ads.py:98:0)
 
-// UNIMPLEMENTED: function `partner_creatives_from_records` has unannotated parameter(s): records, registry_guild_ids (core/ads.py:104:0)
+// UNIMPLEMENTED: function `partner_creatives_from_records` has unannotated parameter(s): records (core/ads.py:104:0)
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/ads.py:141:0)
 
@@ -255,16 +255,35 @@ pub fn _pick_house() -> Option<Creative> {
     if !(CREATIVES) {
         return None;
     }
-    Some(CREATIVES[__pymod(next(_house_counter), ((CREATIVES).len() as i64))])
+    Some(
+        CREATIVES[__pymod(
+            _house_counter
+                .into_iter()
+                .next()
+                .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())),
+            ((CREATIVES).len() as i64),
+        )],
+    )
 }
 
 pub fn pick_creative() -> Option<Creative> {
     _schedule_refresh();
     let mut partners = _partner_creatives;
     if partners {
-        let mut slot = next(_slot_counter);
+        let mut slot = _slot_counter
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         if __pymod(slot, HOUSE_SLOT_INTERVAL) != 0 {
-            return Some(partners[__pymod(next(_partner_counter), ((partners).len() as i64))]);
+            return Some(
+                partners[__pymod(
+                    _partner_counter
+                        .into_iter()
+                        .next()
+                        .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())),
+                    ((partners).len() as i64),
+                )],
+            );
         }
     }
     _pick_house()

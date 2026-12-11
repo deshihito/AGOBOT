@@ -15,6 +15,156 @@
 //! core/game/hub/game_records.py に難易度キー別で残る（従来キーは不変、
 //! 大盤面は新キー wide/expert）。
 
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
+
 // import asyncio (mapped)
 
 // import io (mapped)
@@ -52,7 +202,7 @@ pub fn tile_for(cols: i64) -> i64 {
 }
 
 pub fn coord(col: i64, row: i64) -> String {
-    format!("X={}, Y={}", chr(ord("A") + col), row + 1)
+    format!("X={}, Y={}", __xlate_chr(__xlate_ord(&"A") + col), row + 1)
 }
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/minesweeper/cog.py:49:0)

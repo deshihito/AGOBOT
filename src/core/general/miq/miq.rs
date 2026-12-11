@@ -4,6 +4,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -103,6 +105,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
@@ -315,6 +325,208 @@ fn __xlate_expandvars(__p: &str) -> String {
     }
     __out
 }
+#[derive(Clone, Debug)]
+struct __XlateMatch {
+    groups: Vec<Option<String>>,
+    start: i64,
+    end: i64,
+}
+impl __XlateMatch {
+    fn group(&self, __i: i64) -> String {
+        self.groups
+            .get(__i as usize)
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+    fn groups(&self) -> Vec<String> {
+        self.groups
+            .iter()
+            .skip(1)
+            .map(|__g| __g.clone().unwrap_or_default())
+            .collect()
+    }
+    fn start(&self) -> i64 {
+        self.start
+    }
+    fn end(&self) -> i64 {
+        self.end
+    }
+    fn span(&self) -> (i64, i64) {
+        (self.start, self.end)
+    }
+}
+#[derive(Clone)]
+struct __XlatePattern {
+    re: regex::Regex,
+}
+impl __XlatePattern {
+    fn new(__pat: &str) -> Self {
+        let __translated = __pat.replace("(?P<", "(?<");
+        Self {
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+        }
+    }
+    fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
+        let __caps = if __full {
+            let __re = regex::Regex::new(&format!("^(?:{})$", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else if __anchored {
+            let __re = regex::Regex::new(&format!("^(?:{})", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else {
+            self.re.captures(__text)?
+        };
+        let __whole = __caps.get(0)?;
+        let __groups: Vec<Option<String>> = (0..__caps.len())
+            .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
+            .collect();
+        Some(__XlateMatch {
+            groups: __groups,
+            start: __text[..__whole.start()].chars().count() as i64,
+            end: __text[..__whole.end()].chars().count() as i64,
+        })
+    }
+    fn search(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, false)
+    }
+    fn match_(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, true, false)
+    }
+    fn fullmatch(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, true)
+    }
+    fn findall(&self, __text: &str) -> Vec<String> {
+        if self.re.captures_len() > 1 {
+            self.re
+                .captures_iter(__text)
+                .map(|__c| {
+                    __c.get(1)
+                        .map(|__m| __m.as_str().to_string())
+                        .unwrap_or_default()
+                })
+                .collect()
+        } else {
+            self.re
+                .find_iter(__text)
+                .map(|__m| __m.as_str().to_string())
+                .collect()
+        }
+    }
+    fn findall_groups(&self, __text: &str) -> Vec<Vec<String>> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| {
+                (1..__c.len())
+                    .map(|__i| {
+                        __c.get(__i)
+                            .map(|__m| __m.as_str().to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+    fn sub(&self, __repl: &str, __text: &str) -> String {
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
+    }
+    fn split(&self, __text: &str) -> Vec<String> {
+        self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
+}
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -386,7 +598,7 @@ pub const MIQ_RANDOM_POOL: (
 
 // UNIMPLEMENTED: function `miq_resolve_format` has unannotated parameter(s): prefs_or_format (core/general/miq/miq.py:59:0)
 
-pub fn _miq_repo_root() -> Path {
+pub fn _miq_repo_root() -> PathBuf {
     _shared_repo_root()
 }
 
@@ -475,7 +687,7 @@ pub fn _font_covers_japanese(path: String) -> bool {
                     _MIQ_JP_PROBE
                         .chars()
                         .map(|__c| __c.to_string())
-                        .all(|ch| cmap.contains(&ord(*ch))),
+                        .all(|ch| cmap.contains(&__xlate_ord(&*ch))),
                 );
                 None
             }));
@@ -544,10 +756,8 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
         let mut key = {
             let __v = ({
                 let __chars = "_";
-                regex::Regex::new(&"[^a-z0-9]+")
-                    .unwrap()
-                    .replace_all(&entry.stem.lower(), "_".as_str())
-                    .into_owned()
+                __XlatePattern::new(&"[^a-z0-9]+")
+                    .sub(&"_", &entry.stem.lower())
                     .trim_matches(|__c: char| __chars.contains(__c))
                     .to_string()
             })
@@ -728,7 +938,7 @@ pub fn _miq_font_has_char(path: String, ch: String) -> bool {
     if cmap.is_none() {
         return true;
     }
-    cmap.contains(&ord(ch))
+    cmap.contains(&__xlate_ord(&ch))
 }
 
 pub fn _miq_split_units(text: String) -> Vec<String> {
@@ -739,7 +949,7 @@ pub fn _miq_split_units(text: String) -> Vec<String> {
         let mut unit = __xlate_str_index(&text, i as i64);
         i += 1;
         while i < n {
-            let mut o = ord(__xlate_str_index(&text, i as i64));
+            let mut o = __xlate_ord(&__xlate_str_index(&text, i as i64));
             if (65039, 65038).contains(&o) || {
                 let __cmp_12 = o;
                 (127995 <= __cmp_12) && (__cmp_12 <= 127999)
@@ -773,9 +983,9 @@ pub fn _miq_unit_bases(unit: String) -> String {
     unit.chars()
         .map(|__c| __c.to_string())
         .filter(|ch| {
-            !(65039, 65038, 8205, 8419).contains(&ord(ch))
+            !(65039, 65038, 8205, 8419).contains(&__xlate_ord(&ch))
                 && !({
-                    let __cmp_13 = ord(ch);
+                    let __cmp_13 = __xlate_ord(&ch);
                     (127995 <= __cmp_13) && (__cmp_13 <= 127999)
                 })
         })
@@ -791,7 +1001,7 @@ pub fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
     if !(!(bases).is_empty()) {
         return false;
     }
-    let mut o = ord(__xlate_str_index(&bases, 0 as i64));
+    let mut o = __xlate_ord(&__xlate_str_index(&bases, 0 as i64));
     if o < 8192 && !"©®".contains(&__xlate_str_index(&bases, 0 as i64)) {
         return false;
     }
@@ -889,7 +1099,7 @@ pub fn _miq_display_text(text: Option<String>) -> String {
     }
     let mut out: Vec<String> = Vec::new();
     for ch in text.into_iter() {
-        let mut o = ord(ch);
+        let mut o = __xlate_ord(&ch);
         if o < 32 || o == 127 {
             out.push(" ".to_string());
         } else {
@@ -959,7 +1169,7 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
     }
     let mut out: Vec<String> = vec![];
     for ch in text.into_iter() {
-        let mut o = ord(ch);
+        let mut o = __xlate_ord(&ch);
         if ch == "\n" {
             out.push(ch);
         } else if ch == "\t" || o < 32 {
@@ -970,10 +1180,8 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
             out.push(ch);
         }
     }
-    let mut cleaned = regex::Regex::new(&"\\n{3,}")
-        .unwrap()
-        .replace_all(&out.join(""), "\n\n".as_str())
-        .into_owned()
+    let mut cleaned = __XlatePattern::new(&"\\n{3,}")
+        .sub(&"\n\n", &out.join(""))
         .trim()
         .to_string();
     if ((cleaned).chars().count() as i64) > MIQ_MAX_CHARS {
@@ -1086,14 +1294,11 @@ pub fn main() {
         let (mut MIQ_NEW_W, mut MIQ_NEW_H) = (1200, 675);
         let mut MIQ_FORMATS = serde_json::json!({ "random": ("ランダム", DICE), "quote": ("引用 (従来)", "🖼️"), "manga": ("漫画風", "💥"), "music": ("音楽再生風", MUSIC), "line": ("LINE風", "💬"), "news": ("ニュース速報風", "📺"), "xpost": ("X投稿風", "🐦"), "rpg": ("RPG風", GAME), "blueprint": ("設計図風", "📐"), "pixel": ("レトロゲーム風", "👾"), "card": ("トレカ風", "🎴"), "neon": ("ネオン風", "🌃"), "dark": ("ダーク風", "🎬"), "pop": ("ポップ風", "💛"), "pastel": ("パステル風", "🌸"), "ticket": ("チケット風", AGO_TICKET), "note": ("ノート風", "📓"), "pair": ("ペアハート風", "💞"), "versus": ("VS対決風", "⚔️"), "luxury": ("ゴールド縦書き風", "👑"), "tate": ("和風縦書き風", "🎋"), "novel": ("小説風", BOOK), "glass": ("グラスカード風", "💠") });
         let mut _MIQ_REPO_ROOT = _miq_repo_root();
-        let mut _MIQ_ASSET_FONTS = __truediv(
-            (__truediv((_MIQ_REPO_ROOT as f64), ("assets" as f64)) as f64),
-            ("fonts" as f64),
-        );
-        let mut _MIQ_REPO_FONT = format!(
-            "{}",
-            __truediv((_MIQ_REPO_ROOT as f64), ("font.ttf" as f64))
-        );
+        let mut _MIQ_ASSET_FONTS = _MIQ_REPO_ROOT.join("assets").join("fonts");
+        let mut _MIQ_REPO_FONT = _MIQ_REPO_ROOT
+            .join("font.ttf")
+            .to_string_lossy()
+            .into_owned();
         let mut _MIQ_FONT_DEFS = (
             (
                 "mplus",
@@ -1203,29 +1408,32 @@ pub fn main() {
         // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_CMAP_CACHE` has an unsupported type annotation (core/general/miq/miq.py:290:0)
         // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_OBJ_CACHE` has an unsupported type annotation (core/general/miq/miq.py:291:0)
         let mut _MIQ_EMOJI_PATH_CACHE = ();
-        let mut _MIQ_CUSTOM_EMOJI = re.compile("<a?:\\w+:\\d+>");
-        let mut _MIQ_NO_LINE_START = set(
-            "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；",
-        );
-        let mut _MIQ_CUSTOM_EMOJI_TOKEN = re.compile("<(a?):(\\w+):(\\d+)>");
+        let mut _MIQ_CUSTOM_EMOJI = __XlatePattern::new(&"<a?:\\w+:\\d+>");
+        let mut _MIQ_NO_LINE_START =
+            "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；"
+                .chars()
+                .map(|__c| __c.to_string())
+                .collect::<std::collections::HashSet<_>>();
+        let mut _MIQ_CUSTOM_EMOJI_TOKEN = __XlatePattern::new(&"<(a?):(\\w+):(\\d+)>");
         let mut MIQ_FILE = std::path::PathBuf::from({
             let __v = (std::env::var(&"MIQ_DATA_PATH").ok()).clone();
             if __v.is_some() {
                 __v
             } else {
-                __truediv(
-                    (__truediv((_MIQ_REPO_ROOT as f64), ("data" as f64)) as f64),
-                    ("miq.json" as f64),
-                )
+                _MIQ_REPO_ROOT.join("data").join("miq.json")
             }
         });
-        let mut _MIQ_STRAY_FILE = __truediv(
-            (__truediv(
-                (std::env::current_exe().unwrap().parents[2 as usize] as f64),
-                ("data" as f64),
-            ) as f64),
-            ("miq.json" as f64),
-        );
+        let mut _MIQ_STRAY_FILE = __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            2 as i64,
+        )
+        .join("data")
+        .join("miq.json");
         // UNIMPLEMENTED: annotated assignment `MIQ_DEFAULT_PREFS` has an unsupported type annotation (core/general/miq/miq.py:977:0)
         // UNIMPLEMENTED: annotated assignment `_MIQ_DATA` has an unsupported type annotation (core/general/miq/miq.py:990:0)
         // UNIMPLEMENTED: annotated assignment `_MIQ_LOCK` has an unsupported type annotation (core/general/miq/miq.py:991:0)

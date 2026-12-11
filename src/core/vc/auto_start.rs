@@ -199,6 +199,18 @@ impl __XlateLogger {
 
 pub const VC_AUTO_START_SECTION: &str = "vc_auto_start";
 
+pub fn __data_AUTO_START_FEATURES() -> &'static Vec<(String, String, String)> {
+    static DATA: std::sync::OnceLock<Vec<(String, String, String)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            ("tts", "読み上げ", "tts"),
+            ("transcribe", "文字起こし", "transcribe"),
+            ("music_panel", "ミュージックパネル", "music"),
+            ("global", "グローバルVC", "global"),
+        )
+    })
+}
+
 // UNIMPLEMENTED: decorator `@contextlib.contextmanager` is unsupported by default (core/vc/auto_start.py:53:0)
 pub fn restore_suppression() {
     let mut token = _RESTORING.set(true);
@@ -262,7 +274,7 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
 
 // UNIMPLEMENTED: function `get_vc_auto_start_settings` has unannotated parameter(s): store (core/vc/auto_start.py:88:0)
 
-// UNIMPLEMENTED: function `plan_auto_start` has unannotated parameter(s): settings, active_session_features (core/vc/auto_start.py:103:0)
+// UNIMPLEMENTED: function `plan_auto_start` has unannotated parameter(s): settings (core/vc/auto_start.py:103:0)
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/auto_start.py:125:0)
 
@@ -301,16 +313,15 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.vc.auto_start");
-        // UNIMPLEMENTED: annotated assignment `AUTO_START_FEATURES` has an unsupported type annotation (core/vc/auto_start.py:37:0)
-        let mut FEATURE_LABELS = AUTO_START_FEATURES
-            .into_iter()
+        let mut FEATURE_LABELS = __data_AUTO_START_FEATURES()
+            .iter()
             .filter_map(|__comp_item| {
                 let (key, label, _) = __comp_item.clone();
                 Some((key, label))
             })
             .collect::<std::collections::HashMap<_, _>>();
-        let mut SESSION_FEATURE_OF = AUTO_START_FEATURES
-            .into_iter()
+        let mut SESSION_FEATURE_OF = __data_AUTO_START_FEATURES()
+            .iter()
             .filter_map(|__comp_item| {
                 let (key, _, session_feature) = __comp_item.clone();
                 Some((key, session_feature))

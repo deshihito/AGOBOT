@@ -3,6 +3,8 @@
 //! game_restore と同じ流儀: メモリ主体、tmp→replace の原子差し替え、
 //! 壊れたファイルでも起動を止めない。シートはセッションをまたいで残る。
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -194,7 +196,7 @@ impl __XlateLock {
 
 // project import `core.support` resolved via crate::
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"TRPG_CHARACTERS_PATH").ok() || _DEFAULT_PATH)
 }
 

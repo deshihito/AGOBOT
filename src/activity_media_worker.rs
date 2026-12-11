@@ -6,6 +6,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -269,6 +271,153 @@ impl __XlateLogger {
         self.emit(50, msg);
     }
 }
+#[derive(Clone, Debug)]
+struct __XlateMatch {
+    groups: Vec<Option<String>>,
+    start: i64,
+    end: i64,
+}
+impl __XlateMatch {
+    fn group(&self, __i: i64) -> String {
+        self.groups
+            .get(__i as usize)
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+    fn groups(&self) -> Vec<String> {
+        self.groups
+            .iter()
+            .skip(1)
+            .map(|__g| __g.clone().unwrap_or_default())
+            .collect()
+    }
+    fn start(&self) -> i64 {
+        self.start
+    }
+    fn end(&self) -> i64 {
+        self.end
+    }
+    fn span(&self) -> (i64, i64) {
+        (self.start, self.end)
+    }
+}
+#[derive(Clone)]
+struct __XlatePattern {
+    re: regex::Regex,
+}
+impl __XlatePattern {
+    fn new(__pat: &str) -> Self {
+        let __translated = __pat.replace("(?P<", "(?<");
+        Self {
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+        }
+    }
+    fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
+        let __caps = if __full {
+            let __re = regex::Regex::new(&format!("^(?:{})$", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else if __anchored {
+            let __re = regex::Regex::new(&format!("^(?:{})", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else {
+            self.re.captures(__text)?
+        };
+        let __whole = __caps.get(0)?;
+        let __groups: Vec<Option<String>> = (0..__caps.len())
+            .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
+            .collect();
+        Some(__XlateMatch {
+            groups: __groups,
+            start: __text[..__whole.start()].chars().count() as i64,
+            end: __text[..__whole.end()].chars().count() as i64,
+        })
+    }
+    fn search(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, false)
+    }
+    fn match_(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, true, false)
+    }
+    fn fullmatch(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, true)
+    }
+    fn findall(&self, __text: &str) -> Vec<String> {
+        if self.re.captures_len() > 1 {
+            self.re
+                .captures_iter(__text)
+                .map(|__c| {
+                    __c.get(1)
+                        .map(|__m| __m.as_str().to_string())
+                        .unwrap_or_default()
+                })
+                .collect()
+        } else {
+            self.re
+                .find_iter(__text)
+                .map(|__m| __m.as_str().to_string())
+                .collect()
+        }
+    }
+    fn findall_groups(&self, __text: &str) -> Vec<Vec<String>> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| {
+                (1..__c.len())
+                    .map(|__i| {
+                        __c.get(__i)
+                            .map(|__m| __m.as_str().to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+    fn sub(&self, __repl: &str, __text: &str) -> String {
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
+    }
+    fn split(&self, __text: &str) -> Vec<String> {
+        self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -344,7 +493,9 @@ pub fn _authorized() -> bool {
     let mut timestamp = request.headers.get("X-AGO-Media-Timestamp", "");
     let mut nonce = request.headers.get("X-AGO-Media-Nonce", "");
     let mut signature = request.headers.get("X-AGO-Media-Signature", "");
-    if !(re.fullmatch("\\d{10,20}", timestamp)) || !(re.fullmatch("[0-9a-f]{48}", nonce)) {
+    if !((__XlatePattern::new(&"\\d{10,20}").fullmatch(&timestamp)).is_some())
+        || !((__XlatePattern::new(&"[0-9a-f]{48}").fullmatch(&nonce)).is_some())
+    {
         return false;
     }
     {
@@ -420,7 +571,7 @@ pub fn _authorized() -> bool {
     true
 }
 
-pub fn _run_ffmpeg(video_id: String, directory: Path, manifest: Path) {
+pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
     // UNIMPLEMENTED: annotated assignment `process` has an unsupported type annotation (activity_media_worker.py:107:4)
     // UNIMPLEMENTED: annotated assignment `stderr_tail` has an unsupported type annotation (activity_media_worker.py:108:4)
     {
@@ -483,8 +634,10 @@ pub fn _run_ffmpeg(video_id: String, directory: Path, manifest: Path) {
                     "-hls_flags".to_string(),
                     "independent_segments".to_string(),
                     "-hls_segment_filename".to_string(),
-                    format!("{}", __truediv((directory as f64), ("seg-%06d.ts" as f64))),
-                    format!("{}", manifest),
+                    __truediv((directory as f64), ("seg-%06d.ts" as f64))
+                        .to_string_lossy()
+                        .into_owned(),
+                    manifest.to_string_lossy().into_owned(),
                 ];
                 let mut process = subprocess.Popen(command);
                 // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:143:8)
@@ -583,7 +736,7 @@ pub fn _run_ffmpeg(video_id: String, directory: Path, manifest: Path) {
     }
 }
 
-pub fn _prepare(video_id: String) -> Option<Path> {
+pub fn _prepare(video_id: String) -> Option<PathBuf> {
     CACHE_DIR.mkdir();
     let mut directory = __truediv((CACHE_DIR as f64), (video_id as f64));
     let mut manifest = __truediv((directory as f64), ("index.m3u8" as f64));
@@ -680,8 +833,8 @@ pub fn main() {
             &std::env::var(&"ACTIVITY_MEDIA_CACHE_TTL_SECONDS")
                 .unwrap_or_else(|_| format!("{}", 15 * 60).to_string()),
         );
-        let mut VIDEO_ID = re.compile("^[A-Za-z0-9_-]{11}$");
-        let mut ASSET = re.compile("^(?:index\\.m3u8|seg-\\d{6}\\.ts)$");
+        let mut VIDEO_ID = __XlatePattern::new(&"^[A-Za-z0-9_-]{11}$");
+        let mut ASSET = __XlatePattern::new(&"^(?:index\\.m3u8|seg-\\d{6}\\.ts)$");
         let mut _state_lock = threading.RLock();
         // UNIMPLEMENTED: annotated assignment `_video_locks` has an unsupported type annotation (activity_media_worker.py:40:0)
         // UNIMPLEMENTED: annotated assignment `_processes` has an unsupported type annotation (activity_media_worker.py:41:0)

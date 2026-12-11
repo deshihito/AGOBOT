@@ -8,6 +8,8 @@
 //! 保存は data/daily_bonus.json（環境変数 DAILY_BONUS_DATA_PATH で変更可）
 //! にメモリ主体＋バッチフラッシュ＋原子差し替え。
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -221,7 +223,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/money_panel/daily_bonus.py:47:0)
 
-pub fn _default_path() -> Path {
+pub fn _default_path() -> PathBuf {
     let mut r#override = std::env::var(&"DAILY_BONUS_DATA_PATH").ok();
     if r#override {
         return std::path::PathBuf::from(r#override);

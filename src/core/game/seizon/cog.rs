@@ -16,6 +16,8 @@
 //!   検知ログの INSERT は「一時エラー判定 + 指数バックオフ + ジッター + 直列化」で行う
 //!   （``_is_transient_error`` / ``_insert_activity_with_retry``）。
 
+use std::collections::HashSet;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -486,7 +488,27 @@ pub fn main() {
         let mut JST = timezone(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut RECORD_INTERVAL = __XlateTimedelta::from_parts(0, 0, 0, 0, 5, 0, 0);
         // UNIMPLEMENTED: annotated assignment `_ACTIVITY_INSERT_SEM` has an unsupported type annotation (core/game/seizon/cog.py:74:0)
-        // UNIMPLEMENTED: annotated assignment `_TRANSIENT_EXCEPTION_NAMES` has an unsupported type annotation (core/game/seizon/cog.py:82:0)
+        let mut _TRANSIENT_EXCEPTION_NAMES: HashSet<String> = std::collections::HashSet::from([
+            "ConnectionTerminated".to_string(),
+            "ProtocolError".to_string(),
+            "ConnectError".to_string(),
+            "ConnectTimeout".to_string(),
+            "ReadError".to_string(),
+            "ReadTimeout".to_string(),
+            "WriteError".to_string(),
+            "WriteTimeout".to_string(),
+            "PoolTimeout".to_string(),
+            "RemoteProtocolError".to_string(),
+            "LocalProtocolError".to_string(),
+            "ConnectionResetError".to_string(),
+            "ConnectionAbortedError".to_string(),
+            "BrokenPipeError".to_string(),
+            "ConnectionError".to_string(),
+            "TimeoutError".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
         let mut ALTITUDE_BANDS = (
             (3000.0, "成層圏", 3447003),
             (1000.0, "巡航高度", 3066993),

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 212,
  "full": 177,
- "partial": 7,
+ "partial": 8,
  "unsupported": [
   {
    "src": "code-harness/harness/gitpub.py:20:0",
@@ -133,12 +133,6 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "code-harness/harness/gitpub.py:129:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
    "src": "code-harness/harness/gitpub.py:129:41",
    "node": "MethodCall",
    "rule": null,
@@ -205,6 +199,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:129:14",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,

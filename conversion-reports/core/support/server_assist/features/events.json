@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 117,
- "full": 65,
- "partial": 11,
+ "total": 114,
+ "full": 62,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:8:0",
@@ -233,24 +233,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:89:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:90:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:91:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -319,6 +301,24 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:89:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:90:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:91:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

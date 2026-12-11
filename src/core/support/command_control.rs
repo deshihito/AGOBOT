@@ -25,6 +25,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -247,11 +249,14 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.command_control");
-        let mut SELF_ACTION_IDS = frozenset(std::collections::HashSet::from([
+        let mut SELF_ACTION_IDS = std::collections::HashSet::from([
             SELF_ACTION_ID.to_string(),
             "support:bot_fixer_bots".to_string(),
             "support:bot_fixer_rates".to_string(),
-        ]));
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
         let mut MESSAGE_ONLY_ACTION_LABELS = HashMap::from([
             (IMAKITA_ACTION_ID.to_string(), "今北産業"),
             (COMMENTGACHA_ACTION_ID.to_string(), "コメントガチャ"),

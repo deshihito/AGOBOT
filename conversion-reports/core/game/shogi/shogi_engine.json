@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 254,
  "full": 215,
- "partial": 4,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/game/shogi/shogi_engine.py:7:0",
@@ -163,12 +163,6 @@
    "reason": "function `is_square_attacked` has unannotated parameter(s): position"
   },
   {
-   "src": "core/game/shogi/shogi_engine.py:296:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/game/shogi/shogi_engine.py:297:12",
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
@@ -235,6 +229,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:296:15",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   },
   {
    "src": "core/game/shogi/shogi_engine.py:24:11",

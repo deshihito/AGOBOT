@@ -2,8 +2,8 @@
  "source": "core/general/circulation/cog.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 45,
+ "total": 87,
+ "full": 56,
  "partial": 6,
  "unsupported": [
   {
@@ -58,7 +58,7 @@
    "src": "core/general/circulation/cog.py:96:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_mining_embed` has unannotated parameter(s): cog"
+   "reason": "function _mining_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/circulation/cog.py:117:0",
@@ -70,13 +70,19 @@
    "src": "core/general/circulation/cog.py:147:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `lottery_panel_content` has unannotated parameter(s): cog"
+   "reason": "return type of `lottery_panel_content` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/circulation/cog.py:181:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `lottery_panel_png` has unannotated parameter(s): cog"
+   "src": "core/general/circulation/cog.py:184:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/circulation/cog.py:184:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/circulation/cog.py:189:0",
@@ -106,7 +112,7 @@
    "src": "core/general/circulation/cog.py:344:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_steal_embed` has unannotated parameter(s): cog"
+   "reason": "function _steal_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/circulation/cog.py:358:0",
@@ -135,8 +141,20 @@
   {
    "src": "core/general/circulation/cog.py:332:4",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/circulation/cog.py:332:4",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/circulation/cog.py:332:4",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [

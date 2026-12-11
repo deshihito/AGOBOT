@@ -8,6 +8,8 @@
 //! - 画像生成（想定サイズで生成できる・空でない）
 //! - /general へのジャンル/アクション登録
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

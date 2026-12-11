@@ -2,9 +2,9 @@
  "source": "core/game/seizon/cog.py",
  "from": "python",
  "to": "rust",
- "total": 254,
- "full": 220,
- "partial": 8,
+ "total": 272,
+ "full": 237,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/seizon/cog.py:28:0",
@@ -155,12 +155,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `_ACTIVITY_INSERT_SEM` has an unsupported type annotation"
-  },
-  {
-   "src": "core/game/seizon/cog.py:82:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_TRANSIENT_EXCEPTION_NAMES` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -211,6 +205,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/seizon/cog.py:82:45",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/seizon/cog.py:82:55",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

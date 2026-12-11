@@ -216,7 +216,7 @@ pub fn text_panel(title: String, body: String) -> GamePanelView {
 
 // UNIMPLEMENTED: function `original_response_or_none` has unannotated parameter(s): interaction (core/game/hub/game_v2.py:229:0)
 
-// UNIMPLEMENTED: function `refresh_panel` has unannotated parameter(s): interaction, view (core/game/hub/game_v2.py:245:0)
+// UNIMPLEMENTED: function `refresh_panel` has unannotated parameter(s): interaction (core/game/hub/game_v2.py:245:0)
 
 pub const LOBBY_MSG_ALREADY_JOINED: &str = "すでに参加しています。";
 

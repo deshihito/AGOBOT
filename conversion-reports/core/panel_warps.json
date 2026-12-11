@@ -2,8 +2,8 @@
  "source": "core/panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 16,
- "full": 3,
+ "total": 111,
+ "full": 89,
  "partial": 1,
  "unsupported": [
   {
@@ -73,10 +73,64 @@
    "reason": "function `build_warp_panel` has unannotated parameter(s): bot"
   },
   {
-   "src": "core/panel_warps.py:39:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `PANEL_WARPS` has an unsupported type annotation"
+   "src": "core/panel_warps.py:46:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/panel_warps.py:48:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/panel_warps.py:51:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/panel_warps.py:53:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/panel_warps.py:56:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/panel_warps.py:58:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/panel_warps.py:61:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/panel_warps.py:63:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/panel_warps.py:69:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/panel_warps.py:71:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [

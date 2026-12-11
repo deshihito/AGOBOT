@@ -2,9 +2,9 @@
  "source": "core/game/wordle/cog.py",
  "from": "python",
  "to": "rust",
- "total": 82,
- "full": 58,
- "partial": 6,
+ "total": 85,
+ "full": 61,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/wordle/cog.py:19:0",
@@ -101,18 +101,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `asset_path` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/wordle/cog.py:51:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/wordle/cog.py:51:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -151,6 +139,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/wordle/cog.py:51:8",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/wordle/cog.py:51:23",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

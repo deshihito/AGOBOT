@@ -174,17 +174,18 @@ impl SarashinaTestCase {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ENV_NAMES = tuple(
-            vec![
-                "SARASHINA_API_KEY".to_string(),
-                "SARASHINA_API_KEYS".to_string(),
-                "SARASHINA_BASE_URL".to_string(),
-            ] + (2..11)
-                .collect::<Vec<i64>>()
-                .into_iter()
-                .map(|i| format!("SARASHINA_API_KEY_{}", i))
-                .collect::<Vec<_>>(),
-        );
+        let mut ENV_NAMES = vec![
+            "SARASHINA_API_KEY".to_string(),
+            "SARASHINA_API_KEYS".to_string(),
+            "SARASHINA_BASE_URL".to_string(),
+        ] + (2..11)
+            .collect::<Vec<i64>>()
+            .into_iter()
+            .map(|i| format!("SARASHINA_API_KEY_{}", i))
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
         unittest.main();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

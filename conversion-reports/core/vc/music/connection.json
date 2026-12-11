@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 116,
- "full": 72,
+ "full": 73,
  "partial": 12,
  "unsupported": [
   {
@@ -137,12 +137,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `_leave_impl` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/vc/music/connection.py:98:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
    "src": "core/vc/music/connection.py:104:4",

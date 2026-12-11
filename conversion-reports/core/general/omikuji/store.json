@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 36,
  "full": 23,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/general/omikuji/store.py:32:0",
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/omikuji/store.py:43:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -79,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/omikuji/store.py:43:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/omikuji/store.py:43:31",

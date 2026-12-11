@@ -5,6 +5,8 @@
 //! Agents and subagents are configured as profiles: model, limits, allowed
 //! tools and an extra system prompt.
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -209,8 +211,7 @@ impl AgentProfile {
         }
     }
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:43:4)
-    // UNIMPLEMENTED: decorator `@classmethod` is unsupported by default (code-harness/harness/config.py:47:4)
-    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): cls, d (code-harness/harness/config.py:47:4)
+    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): d (code-harness/harness/config.py:47:4)
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -274,10 +275,16 @@ impl HarnessConfig {
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:63:4)
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:65:4)
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:66:4)
-    // UNIMPLEMENTED: decorator `@classmethod` is unsupported by default (code-harness/harness/config.py:69:4)
-    // UNIMPLEMENTED: function `defaults` has unannotated parameter(s): cls (code-harness/harness/config.py:69:4)
-    // UNIMPLEMENTED: decorator `@classmethod` is unsupported by default (code-harness/harness/config.py:88:4)
-    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): cls, d (code-harness/harness/config.py:88:4)
+    pub fn defaults() -> HarnessConfig {
+        let mut cfg = cls();
+        cfg.subagents = vec![
+            AgentProfile::new(),
+            AgentProfile::new(),
+            AgentProfile::new(),
+        ];
+        cfg
+    }
+    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): d (code-harness/harness/config.py:88:4)
     // UNIMPLEMENTED: function to_dict: return type annotation has no Rust equivalent in v1 (code-harness/harness/config.py:111:4)
     pub fn profile(&self, name: String) -> Option<AgentProfile> {
         if name == self.main.name {
@@ -292,7 +299,7 @@ impl HarnessConfig {
     }
 }
 
-pub fn config_path(explicit: Option<String>) -> Path {
+pub fn config_path(explicit: Option<String>) -> PathBuf {
     if (explicit).is_some() {
         return std::path::PathBuf::from(explicit);
     }
@@ -303,17 +310,17 @@ pub fn config_path(explicit: Option<String>) -> Path {
     __truediv((Path.cwd() as f64), ("ago-harness.config.json" as f64))
 }
 
-pub fn load_config(explicit: Option<String>) -> (HarnessConfig, Path) {
+pub fn load_config(explicit: Option<String>) -> (HarnessConfig, PathBuf) {
     let mut path = config_path(explicit);
     if path.exists() {
         // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/config.py:137:8)
     }
-    (HarnessConfig.defaults(), path)
+    (HarnessConfig::defaults(), path)
 }
 
-pub fn save_config(cfg: HarnessConfig, explicit: Option<String>) -> Path {
+pub fn save_config(cfg: HarnessConfig, explicit: Option<String>) -> PathBuf {
     let mut path = config_path(explicit);
-    path.write_text(serde_json::to_string(&cfg.to_dict()).unwrap());
+    std::fs::write(&path, &serde_json::to_string(&cfg.to_dict()).unwrap()).unwrap();
     path
 }
 

@@ -1,5 +1,7 @@
 //! Tests for the resident (always-on) shiritori server-assist feature.
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

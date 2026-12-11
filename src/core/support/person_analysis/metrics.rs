@@ -13,6 +13,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -166,7 +168,16 @@ pub const DAMPING: f64 = 0.85;
 
 pub const BETWEENNESS_MAX_NODES: i64 = 2000;
 
-// UNIMPLEMENTED: function nodes_of: return type annotation has no Rust equivalent in v1 (core/support/person_analysis/metrics.py:24:0)
+pub fn nodes_of(edges: HashMap<i64, HashMap<i64, i64>>) -> HashSet<i64> {
+    let mut nodes: HashSet<i64> = edges
+        .into_iter()
+        .copied()
+        .collect::<std::collections::HashSet<_>>();
+    for outs in edges.values().cloned().collect::<Vec<_>>() {
+        nodes.extend(outs.iter().cloned());
+    }
+    nodes
+}
 
 pub fn out_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
     edges
@@ -196,48 +207,75 @@ pub fn in_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/person_analysis/metrics.py:68:0)
 
 pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (String, i64)> {
-    // UNIMPLEMENTED: annotated assignment `undirected` has an unsupported type annotation (core/support/person_analysis/metrics.py:113:4)
+    let mut undirected: HashMap<i64, HashSet<i64>> = HashMap::new();
     for (src, outs) in edges.iter() {
-        undirected.setdefault(src, set());
+        undirected
+            .entry(src)
+            .or_insert(std::collections::HashSet::new())
+            .clone();
         for dst in outs {
-            undirected.setdefault(dst, set());
-            undirected[src].add(dst);
-            undirected[dst].add(src);
+            undirected
+                .entry(dst)
+                .or_insert(std::collections::HashSet::new())
+                .clone();
+            undirected
+                .get(&src)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", src)))
+                .clone()
+                .add(dst);
+            undirected
+                .get(&dst)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", dst)))
+                .clone()
+                .add(src);
         }
     }
-    // UNIMPLEMENTED: annotated assignment `seen` has an unsupported type annotation (core/support/person_analysis/metrics.py:120:4)
-    // UNIMPLEMENTED: annotated assignment `groups` has an unsupported type annotation (core/support/person_analysis/metrics.py:121:4)
+    let mut seen: HashSet<i64> = std::collections::HashSet::new();
+    let mut groups: Vec<HashSet<i64>> = vec![];
     for start in {
         let mut __v = undirected.clone();
         __v.sort();
         __v
-    } {
+    }
+    .into_iter()
+    {
         if seen.contains(&start) {
             continue;
         }
-        // UNIMPLEMENTED: annotated assignment `group` has an unsupported type annotation (core/support/person_analysis/metrics.py:125:8)
+        let mut group: HashSet<i64> = std::collections::HashSet::new();
         let mut stack = vec![start];
-        seen.add(start);
+        {
+            seen.insert(start);
+        };
         while stack {
             let mut current = stack.pop();
-            group.add(current);
-            for neighbor in undirected[current] {
+            {
+                group.insert(current);
+            };
+            for neighbor in undirected
+                .get(&current)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", current)))
+                .clone()
+            {
                 if !seen.contains(&neighbor) {
-                    seen.add(neighbor);
+                    {
+                        seen.insert(neighbor);
+                    };
                     stack.push(neighbor);
                 }
             }
         }
         groups.push(group);
     }
-    groups.sort();
+    groups.sort_by_cached_key(|g| (-((*g).len() as i64), min(*g)));
     let mut result: HashMap<i64, (String, i64)> = HashMap::new();
     for (index, group) in groups
-        .into_iter()
+        .iter()
+        .cloned()
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
-        for user_id in group {
+        for user_id in group.iter().cloned() {
             result.insert(user_id, (format!("C{}", index), ((group).len() as i64)));
         }
     }
@@ -288,14 +326,18 @@ pub fn top_partners(
 }
 
 pub fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
-    let mut indexed = enumerate({
+    let mut indexed = {
         let __v = (hist).clone();
         if __v.is_some() {
             __v
         } else {
             vec![]
         }
-    })
+    }
+    .into_iter()
+    .enumerate()
+    .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+    .collect::<Vec<_>>()
     .into_iter()
     .filter_map(|__comp_item| {
         let (hour, count) = __comp_item.clone();

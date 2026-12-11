@@ -121,8 +121,7 @@ pub use crate::core::support::emojis::SUCCESS;
 pub struct SourcesMixin {}
 impl SourcesMixin {
     // UNIMPLEMENTED: function `get_yt_info` has unannotated parameter(s): url_or_search (core/vc/music/sources.py:41:4)
-    // UNIMPLEMENTED: decorator `@staticmethod` is unsupported by default (core/vc/music/sources.py:87:4)
-    pub fn _spotify_playlist_id(&self, value: String) -> Option<String> {
+    pub fn _spotify_playlist_id(value: String) -> Option<String> {
         let mut r#match = SPOTIFY_PLAYLIST_RE.search(value.trim().to_string());
         Some(if r#match { r#match.group(1) } else { () })
     }
@@ -132,8 +131,7 @@ impl SourcesMixin {
     // UNIMPLEMENTED: return type of `get_youtube_playlist_entries` cannot be determined uniquely from its return statements (core/vc/music/sources.py:166:4)
     // UNIMPLEMENTED: function `_load_youtube_playlist_in_background` has unannotated parameter(s): interaction, status_message (core/vc/music/sources.py:197:4)
     // UNIMPLEMENTED: function `start_youtube_playlist_load` has unannotated parameter(s): interaction (core/vc/music/sources.py:219:4)
-    // UNIMPLEMENTED: decorator `@staticmethod` is unsupported by default (core/vc/music/sources.py:235:4)
-    pub fn _soundcloud_kind(&self, value: String) -> Option<String> {
+    pub fn _soundcloud_kind(value: String) -> Option<String> {
         Some(soundcloud_url_kind(value))
     }
     // UNIMPLEMENTED: return type of `get_soundcloud_playlist_entries` cannot be determined uniquely from its return statements (core/vc/music/sources.py:240:4)

@@ -131,8 +131,7 @@ impl PlaylistsMixin {
         (r.send()).await;
     }
     // UNIMPLEMENTED: return type of `_serialize_personal_playlist` cannot be determined uniquely from its return statements (core/vc/music/playlists.py:56:4)
-    // UNIMPLEMENTED: decorator `@staticmethod` is unsupported by default (core/vc/music/playlists.py:82:4)
-    pub fn _server_playlist_key(&self, guild_id: i64, name: String) -> String {
+    pub fn _server_playlist_key(guild_id: i64, name: String) -> String {
         format!("{}:{}", guild_id, name)
     }
     // UNIMPLEMENTED: return type of `_server_playlist_ids` cannot be determined uniquely from its return statements (core/vc/music/playlists.py:86:4)

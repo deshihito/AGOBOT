@@ -9,6 +9,8 @@
 //! Spec: {task, profile_name, mode, workspace, config, gateway_url,
 //!        gateway_token, log_path, result_path}
 
+use std::path::PathBuf;
+
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
@@ -155,11 +157,18 @@ pub fn __py_main(spec_path: String) -> i64 {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result_path")))
             .clone(),
     );
-    log_path
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .mkdir();
+    {
+        match std::fs::create_dir_all(
+            &log_path
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf(),
+        ) {
+            Ok(()) => (),
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        }
+    };
     fn _log(line: String) {
         // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/web/worker.py:32:8)
     }
@@ -282,7 +291,17 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         {
             let _ = 0;
-            let _ = format!("{}", std::env::current_exe().unwrap().parents[2 as usize]);
+            let _ = __xlate_index(
+                &std::env::current_exe()
+                    .unwrap()
+                    .ancestors()
+                    .skip(1)
+                    .map(|__p| __p.to_path_buf())
+                    .collect::<Vec<std::path::PathBuf>>(),
+                2 as i64,
+            )
+            .to_string_lossy()
+            .into_owned();
         };
         __xlate_raise(
             "SystemExit",

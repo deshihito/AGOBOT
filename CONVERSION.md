@@ -2,7 +2,7 @@
 
 変換元：deshihito/BOT main `efb87c4`（Python 922 本。
 前回変換元 `0b5528a` との差分は web の tsx 3 件のみで、Python は同一）
-エンジン：deshihito/code-xlate main `045a6fe`（PR #14 マージ済み）、
+エンジン：deshihito/code-xlate main `e94b1e7`（PR #15 マージ済み）、
 Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 変換時間：7.4 秒（922 本）
 
@@ -12,52 +12,52 @@ Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 |---|---|---|
 | Python ファイル | 922 | 922 |
 | 変換成功 | 922（失敗 0） | 922（失敗 0） |
-| 総ノード数 | 63,872 | 76,737 |
-| 変換済みノード | 51,336（80.37%） | 57,646（75.12%） |
-| うち full | 47,044 | 51,489 |
-| うち partial | 4,292 | 6,157 |
-| 未対応ノード | 12,536（19.63%） | 19,091（24.88%） |
+| 総ノード数 | 66,745 | 76,737 |
+| 変換済みノード | 54,498（81.65%） | 57,646（75.12%） |
+| うち full | 49,914 | 51,489 |
+| うち partial | 4,584 | 6,157 |
+| 未対応ノード | 12,247（18.35%） | 19,091（24.88%） |
 | LLM が埋めた箇所 | 0 | 0 |
 
 総ノード数の減少はエンジン側の会計統一（code-xlate PR #11）によるもので、
-PR #13 時点は 79.30% / 未対応 13,216 / cargo 4,701。PR #14 で Slice/Set/DictComp/SetComp/bytes・型付きメソッド・os.path/environ を追加し、BoolOp 値意味論・from-import 記録・kwargs 黙殺等の近似を是正した。総ノード 63,860 → 63,872（+12）はスライス境界等の新規計上と kwargs 重複レコード減少の差分。
+PR #14 時点は 80.37% / 未対応 12,536 / cargo 4,375。PR #15 でデコレータ・f-string書式・Path・reパック・組込み関数を追加。総ノード 63,872 → 66,745（+2,873）は Path/set[T]/前方参照注釈で却下されていた関数・クラスの本体が計上対象に入る分母拡大。
 
 ### 未対応ノードの上位カテゴリ（ノード種別）
 
 | ノード | 件数 |
 |---|---|
-| Import | 3,650 |
+| Import | 3,648 |
 | Function | 2,623 |
-| Class | 2,475 |
-| Call | 1,556 |
-| MethodCall | 1,379 |
+| Class | 2,474 |
+| MethodCall | 1,363 |
+| Call | 1,335 |
 | Stmt | 200 |
-| AnnAssign | 182 |
-| Try | 103 |
-| Decorator | 68 |
+| AnnAssign | 147 |
+| Try | 106 |
 | Slice | 63 |
 | Global | 53 |
-| Assign | 44 |
+| JoinedStr | 46 |
+| Decorator | 44 |
 
 ### 未対応の理由 上位
 
 | 件数 | 理由 |
 |---|---|
-| 712 | `unittest.TestCase` の継承は未対応 |
-| 550 | キーワード引数は未対応 |
-| 389 | `discord` の import に Rust 写像なし |
-| 380 | 可変長引数（*args/**kwargs）は未対応 |
-| 354 | `unittest` の import に Rust 写像なし |
-| 353 | `unittest.IsolatedAsyncioTestCase` の継承は未対応 |
-| 324 | `unittest.main` のルールなし |
-| 266 | `discord.ext` の import に Rust 写像なし |
-| 200 | メソッド以外のクラスレベル文は未対応 |
-| 155 | `unittest.mock` の import に Rust 写像なし |
-| 153 | `types` の import は実行時使用があり消去不可 |
-| 136 | `discord.ui.View` の継承は未対応 |
-| 131 | メソッド `Choice` のルールなし |
-| 125 | フィールド `id` に使える型注釈なし |
-| 120 | メソッド `get` のルールなし |
+| 712 | inheritance from unittest.TestCase is not supported in v1 |
+| 566 | keyword arguments are not supported |
+| 389 | import `discord` has no Rust mapping |
+| 388 | variadic parameters (*args/**kwargs) are not supported in v1 |
+| 354 | import `unittest` has no Rust mapping |
+| 353 | inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 |
+| 324 | module function `unittest.main` has no rule |
+| 266 | import `discord.ext` has no Rust mapping |
+| 200 | class-level statements other than methods are not supported in v1 |
+| 155 | import `unittest.mock` has no Rust mapping |
+| 153 | import `types` has runtime use (types) and is not erased |
+| 136 | inheritance from discord.ui.View is not supported in v1 |
+| 131 | method `Choice` has no rule |
+| 125 | field `id` has no usable type annotation (from the __init__ parameter) |
+| 123 | method `get` has no rule |
 
 ファイル単位の全内訳は `conversion-reports/` と `conversion-summary.json`。
 
@@ -69,8 +69,8 @@ PR #13 時点は 79.30% / 未対応 13,216 / cargo 4,701。PR #14 で Slice/Set/
 
 ## 3. ビルド到達点（cargo check）
 
-- 結果：失敗。エラー 4,375 件（2026-12-06版 8,853 件、-51%）。
-- エラーのあるファイル 629 本、エラー 0 は 300 本（前回 198 本）。
+- 結果：失敗。エラー 3,987 件（2026-12-06版 8,853 件、-55%）。
+- エラーのあるファイル 626 本、エラー 0 は 303 本（前回 198 本）。
 - `cargo test` はビルドが通らないため実行段階に未到達。
 - 依存はエンジン生成の `Cargo.toml` 通り：regex / serde_json / zip。
 
@@ -78,13 +78,13 @@ PR #13 時点は 79.30% / 未対応 13,216 / cargo 4,701。PR #14 で Slice/Set/
 
 | コード | 件数 | 内容 |
 |---|---|---|
-| E0425 | 2,703 | 未解決の名前（未対応 import・未変換項目の参照） |
-| E0308 | 626 | 型不一致 |
-| E0599 | 271 | メソッドなし |
-| E0609 | 279 | フィールドなし |
-| E0277 | 170 | トレイト未実装 |
-| E0606 | 98 | 代入先が不正 |
-| その他 | 228 | E0433 / E0369 / E0658 等 |
+| E0425 | 2,357 | 未解決の名前（未対応 import・未変換項目の参照） |
+| E0308 | 702 | 型不一致 |
+| E0599 | 315 | メソッドなし |
+| E0609 | 205 | フィールドなし |
+| E0277 | 139 | トレイト未実装 |
+| E0606 | 61 | 代入先が不正 |
+| その他 | 208 | E0433 / E0369 / E0658 等 |
 
 ## 4. 前回からの構成差分
 

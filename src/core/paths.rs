@@ -13,6 +13,8 @@
 //!   旧保存先 (stray) の移行読み取りは core/support/data_paths.py が担う。
 //! - 新規コードで ``parents[N]`` によるルート計算を書かない。
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -113,28 +115,42 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 
 // from __future__ import annotations (compile-time only)
 
 // import pathlib (mapped)
 
-pub fn repo_root() -> Path {
+pub fn repo_root() -> PathBuf {
     let mut here = std::env::current_exe().unwrap();
-    for anc in here.parents {
-        if __truediv((anc as f64), ("font.ttf" as f64)).is_file()
-            && __truediv(
-                (__truediv((anc as f64), ("assets" as f64)) as f64),
-                ("fonts" as f64),
-            )
-            .is_dir()
-        {
+    for anc in here
+        .ancestors()
+        .skip(1)
+        .map(|__p| __p.to_path_buf())
+        .collect::<Vec<std::path::PathBuf>>()
+    {
+        if anc.join("font.ttf").is_file() && anc.join("assets").join("fonts").is_dir() {
             return anc;
         }
     }
-    here.parents[1 as usize]
+    __xlate_index(
+        &here
+            .ancestors()
+            .skip(1)
+            .map(|__p| __p.to_path_buf())
+            .collect::<Vec<std::path::PathBuf>>(),
+        1 as i64,
+    )
 }
 
-pub fn data_path(filename: String) -> Path {
+pub fn data_path(filename: String) -> PathBuf {
     __truediv((DATA_DIR as f64), (filename as f64))
 }
 
@@ -142,7 +158,7 @@ pub fn data_path(filename: String) -> Path {
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/paths.py:59:0)
 
-pub fn font_path(filename: String) -> Path {
+pub fn font_path(filename: String) -> PathBuf {
     __truediv((FONTS_DIR as f64), (filename as f64))
 }
 
@@ -150,11 +166,11 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut REPO_ROOT = repo_root();
-        let mut DATA_DIR = __truediv((REPO_ROOT as f64), ("data" as f64));
-        let mut ASSETS_DIR = __truediv((REPO_ROOT as f64), ("Assets" as f64));
-        let mut SHARED_ASSETS_DIR = __truediv((REPO_ROOT as f64), ("assets" as f64));
-        let mut FONTS_DIR = __truediv((SHARED_ASSETS_DIR as f64), ("fonts" as f64));
-        let mut DEFAULT_FONT_PATH = __truediv((REPO_ROOT as f64), ("font.ttf" as f64));
+        let mut DATA_DIR = REPO_ROOT.join("data");
+        let mut ASSETS_DIR = REPO_ROOT.join("Assets");
+        let mut SHARED_ASSETS_DIR = REPO_ROOT.join("assets");
+        let mut FONTS_DIR = SHARED_ASSETS_DIR.join("fonts");
+        let mut DEFAULT_FONT_PATH = REPO_ROOT.join("font.ttf");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

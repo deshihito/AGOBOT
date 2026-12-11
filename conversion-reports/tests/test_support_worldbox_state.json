@@ -2,9 +2,9 @@
  "source": "tests/test_support_worldbox_state.py",
  "from": "python",
  "to": "rust",
- "total": 195,
- "full": 160,
- "partial": 7,
+ "total": 194,
+ "full": 159,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_support_worldbox_state.py:5:0",
@@ -97,24 +97,6 @@
    "reason": "method `build_state_lines` has no rule"
   },
   {
-   "src": "tests/test_support_worldbox_state.py:88:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:91:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:92:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_support_worldbox_state.py:93:13",
    "node": "MethodCall",
    "rule": null,
@@ -131,12 +113,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:94:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findall` has no rule"
   },
   {
    "src": "tests/test_support_worldbox_state.py:94:8",
@@ -157,22 +133,10 @@
    "reason": "method `read_text` has no rule"
   },
   {
-   "src": "tests/test_support_worldbox_state.py:96:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findall` has no rule"
-  },
-  {
    "src": "tests/test_support_worldbox_state.py:95:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:99:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -201,10 +165,34 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_support_worldbox_state.py:88:34",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_support_worldbox_state.py:91:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tests/test_support_worldbox_state.py:92:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_support_worldbox_state.py:93:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_support_worldbox_state.py:99:32",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -3,6 +3,8 @@
 //! 局リストの健全性・設定の正規化・セッション管理の自動退出免除・
 //! パネルの構築・開始/停止の流れを、実ネットワークなし（フェイク）で検証する。
 
+use std::path::PathBuf;
+
 // from __future__ import annotations (compile-time only)
 
 // import os (mapped)

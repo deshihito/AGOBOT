@@ -18,6 +18,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -459,7 +461,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 100;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"USAGE_STATS_PATH").ok() || _DEFAULT_PATH)
 }
 

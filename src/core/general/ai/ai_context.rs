@@ -408,6 +408,153 @@ impl std::fmt::Display for __XlateDate {
         write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
 }
+#[derive(Clone, Debug)]
+struct __XlateMatch {
+    groups: Vec<Option<String>>,
+    start: i64,
+    end: i64,
+}
+impl __XlateMatch {
+    fn group(&self, __i: i64) -> String {
+        self.groups
+            .get(__i as usize)
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+    fn groups(&self) -> Vec<String> {
+        self.groups
+            .iter()
+            .skip(1)
+            .map(|__g| __g.clone().unwrap_or_default())
+            .collect()
+    }
+    fn start(&self) -> i64 {
+        self.start
+    }
+    fn end(&self) -> i64 {
+        self.end
+    }
+    fn span(&self) -> (i64, i64) {
+        (self.start, self.end)
+    }
+}
+#[derive(Clone)]
+struct __XlatePattern {
+    re: regex::Regex,
+}
+impl __XlatePattern {
+    fn new(__pat: &str) -> Self {
+        let __translated = __pat.replace("(?P<", "(?<");
+        Self {
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+        }
+    }
+    fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
+        let __caps = if __full {
+            let __re = regex::Regex::new(&format!("^(?:{})$", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else if __anchored {
+            let __re = regex::Regex::new(&format!("^(?:{})", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else {
+            self.re.captures(__text)?
+        };
+        let __whole = __caps.get(0)?;
+        let __groups: Vec<Option<String>> = (0..__caps.len())
+            .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
+            .collect();
+        Some(__XlateMatch {
+            groups: __groups,
+            start: __text[..__whole.start()].chars().count() as i64,
+            end: __text[..__whole.end()].chars().count() as i64,
+        })
+    }
+    fn search(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, false)
+    }
+    fn match_(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, true, false)
+    }
+    fn fullmatch(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, true)
+    }
+    fn findall(&self, __text: &str) -> Vec<String> {
+        if self.re.captures_len() > 1 {
+            self.re
+                .captures_iter(__text)
+                .map(|__c| {
+                    __c.get(1)
+                        .map(|__m| __m.as_str().to_string())
+                        .unwrap_or_default()
+                })
+                .collect()
+        } else {
+            self.re
+                .find_iter(__text)
+                .map(|__m| __m.as_str().to_string())
+                .collect()
+        }
+    }
+    fn findall_groups(&self, __text: &str) -> Vec<Vec<String>> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| {
+                (1..__c.len())
+                    .map(|__i| {
+                        __c.get(__i)
+                            .map(|__m| __m.as_str().to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+    fn sub(&self, __repl: &str, __text: &str) -> String {
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
+    }
+    fn split(&self, __text: &str) -> Vec<String> {
+        self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -861,18 +1008,10 @@ pub fn _html_to_text(html: String) -> (String, String) {
 
 pub fn _normalize(text: String) -> String {
     text = text.replace(&"\r", &"");
-    text = regex::Regex::new(&"[ \\t\\u3000]+")
-        .unwrap()
-        .replace_all(&text, " ".as_str())
-        .into_owned();
-    text = regex::Regex::new(&" ?\\n ?")
-        .unwrap()
-        .replace_all(&text, "\n".as_str())
-        .into_owned();
-    regex::Regex::new(&"\\n{3,}")
-        .unwrap()
-        .replace_all(&text, "\n\n".as_str())
-        .into_owned()
+    text = __XlatePattern::new(&"[ \\t\\u3000]+").sub(&" ", &text);
+    text = __XlatePattern::new(&" ?\\n ?").sub(&"\n", &text);
+    __XlatePattern::new(&"\\n{3,}")
+        .sub(&"\n\n", &text)
         .trim()
         .to_string()
 }
@@ -888,8 +1027,8 @@ pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
         __xlate_slice_vec(&body, None, Some(2048 as i64), None),
         re.IGNORECASE,
     );
-    if meta {
-        candidates.push(meta.group(1).decode("ascii", "ignore"));
+    if (meta).is_some() {
+        candidates.push(meta.as_ref().unwrap().group(1).decode("ascii", "ignore"));
     }
     candidates += vec![
         "utf-8".to_string(),
@@ -1026,9 +1165,15 @@ pub fn main() {
             "application/rss+xml".to_string(),
             "application/atom+xml".to_string(),
         ]);
-        let mut _URL_RE = re.compile("https?://[^\\s<>\\\"'「」『』【】（）()]+", re.IGNORECASE);
-        let mut _HISTORY_RE = re.compile("(?<!\\S)--history(?:=(\\d{1,3}))?(?!\\S)", re.IGNORECASE);
-        let mut _NOLINK_RE = re.compile("(?<!\\S)--nolink(?!\\S)", re.IGNORECASE);
+        let mut _URL_RE = __XlatePattern::new(&format!(
+            "(?i){}",
+            "https?://[^\\s<>\\\"'「」『』【】（）()]+"
+        ));
+        let mut _HISTORY_RE = __XlatePattern::new(&format!(
+            "(?i){}",
+            "(?<!\\S)--history(?:=(\\d{1,3}))?(?!\\S)"
+        ));
+        let mut _NOLINK_RE = __XlatePattern::new(&format!("(?i){}", "(?<!\\S)--nolink(?!\\S)"));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

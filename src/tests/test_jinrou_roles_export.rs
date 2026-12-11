@@ -23,7 +23,7 @@ pub fn main() {
         .to_path_buf();
     {
         let _ = 0;
-        let _ = format!("{}", ROOT.join("scripts"));
+        let _ = ROOT.join("scripts").to_string_lossy().into_owned();
     };
     unittest.main();
 }

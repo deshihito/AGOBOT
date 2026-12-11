@@ -25,6 +25,8 @@
 //! （既定 data/mining.json、環境変数 MINING_DATA_PATH で変更可）に
 //! メモリ主体＋バッチフラッシュ＋原子差し替え。
 
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -139,7 +141,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/mining.py:100:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"MINING_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

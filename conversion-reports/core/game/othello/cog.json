@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 72,
  "full": 39,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/othello/cog.py:7:0",
@@ -167,12 +167,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `asset_path` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/othello/cog.py:28:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -205,6 +199,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/othello/cog.py:28:14",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

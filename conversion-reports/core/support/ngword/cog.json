@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 127,
- "full": 113,
+ "full": 115,
  "partial": 2,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/support/ngword/cog.py:49:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `chr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/ngword/cog.py:49:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/ngword/cog.py:50:11",
@@ -95,5 +83,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

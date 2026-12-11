@@ -2,9 +2,9 @@
  "source": "core/game/nyokki/nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 26,
- "full": 20,
- "partial": 2,
+ "total": 25,
+ "full": 19,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/game/nyokki/nyokki.py:26:0",
@@ -23,12 +23,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/game/nyokki/nyokki.py:39:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -43,11 +37,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:39:18",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "regex = \"1\""
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

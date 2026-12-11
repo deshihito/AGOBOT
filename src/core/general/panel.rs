@@ -21,6 +21,20 @@ pub use crate::core::support::messages::PAY_TO_SELF;
 
 pub const ACTION_PAGE_SIZE: i64 = 25;
 
+pub fn __data_MONEY_PANEL_ENTRIES() -> &'static Vec<(String, String)> {
+    static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            ("マネーパネル", "money_panel"),
+            ("市場（交換）", "money_panel_market"),
+            ("アイテム", "money_panel_items"),
+            ("合成・工房（生産）", "money_panel_craft"),
+            ("あそぶ", "money_panel_play"),
+            ("その他", "money_panel_more"),
+        )
+    })
+}
+
 pub const _MERGED_ECONOMY_GENRES: (&str, &str) = ("trade_craft", "play");
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/panel.py:158:0)
@@ -37,6 +51,4 @@ pub const _MERGED_ECONOMY_GENRES: (&str, &str) = ("trade_craft", "play");
 
 // UNIMPLEMENTED: project import `shortcuts` has unresolved symbol(s): RegisterShortcutButton, ShortcutCommitButton (core/general/panel.py:341:0)
 
-pub fn main() {
-    // UNIMPLEMENTED: annotated assignment `MONEY_PANEL_ENTRIES` has an unsupported type annotation (core/general/panel.py:145:0)
-}
+fn main() {}

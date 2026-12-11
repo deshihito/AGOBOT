@@ -195,6 +195,21 @@ impl __XlateLogger {
 
 pub const DEFAULT_BASE_URL: &str = "https://api.sarashina.ai/v1";
 
+pub fn __data_VOICES() -> &'static Vec<String> {
+    static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            "aiku", "aika", "aoi", "arisa", "ayumi", "daichi", "haruka", "hiroto", "ichika", "kai",
+            "kazuki", "keita", "kenji", "kenya", "kenta", "kentaro", "kotaro", "kyoka", "mai",
+            "mana", "megu", "mikoto", "mizuki", "nagi", "nanami", "nana", "naoki", "nao",
+            "natsumi", "nonoka", "nozomi", "osamu", "rei", "ren", "riku", "rina", "rinka", "ryuji",
+            "ryota", "saki", "sakura", "satoshi", "sayaka", "shiori", "shota", "shun", "soma",
+            "sotaro", "takumi", "tamaki", "tatsuya", "tsuyoshi", "yuki", "yuto", "yuma", "yuna",
+            "yuya",
+        )
+    })
+}
+
 pub const TTS_MAX_CHARS: i64 = 1000;
 
 pub fn _base_url() -> String {
@@ -360,8 +375,7 @@ pub fn main() {
                 "sarashina3.2-tts"
             }
         };
-        // UNIMPLEMENTED: annotated assignment `VOICES` has an unsupported type annotation (core/general/ai/sarashina.py:30:0)
-        let mut DEFAULT_VOICE = VOICES[0 as usize];
+        let mut DEFAULT_VOICE = __xlate_index(&__data_VOICES(), 0 as i64);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

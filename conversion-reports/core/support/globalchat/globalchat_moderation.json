@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 146,
- "full": 116,
- "partial": 6,
+ "full": 118,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/globalchat/globalchat_moderation.py:10:0",
@@ -25,28 +25,10 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:32:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:34:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `chr` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/globalchat/globalchat_moderation.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `find_ng_word` has unannotated parameter(s): words"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:52:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:53:16",
@@ -175,6 +157,12 @@
    "node": "Call",
    "rule": "py-str-method",
    "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:52:19",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:53:4",

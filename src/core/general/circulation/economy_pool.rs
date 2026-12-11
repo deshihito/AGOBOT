@@ -32,6 +32,8 @@
 //! バッチフラッシュ＋原子差し替え。複数 cog が同じ状態を触るため、
 //! プロセス内で共有する単一インスタンスを shared_store() で返す。
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -262,7 +264,7 @@ pub const _INT_KEYS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/circulation/economy_pool.py:94:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"ECONOMY_POOL_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/worker.py",
  "from": "python",
  "to": "rust",
- "total": 135,
+ "total": 134,
  "full": 102,
- "partial": 16,
+ "partial": 17,
  "unsupported": [
   {
    "src": "code-harness/harness/web/worker.py:20:0",
@@ -23,18 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `harness.deepai` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/harness/web/worker.py:29:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/web/worker.py:29:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
   },
   {
    "src": "code-harness/harness/web/worker.py:32:8",

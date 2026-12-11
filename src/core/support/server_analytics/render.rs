@@ -530,36 +530,45 @@ pub fn _overview_version(data: OverviewImage) -> String {
     let mut ov = data.overview;
     let mut h = hashlib.sha1();
     h.update(
-        repr((
-            data.server_name,
-            data.member_count,
-            data.started_at,
-            ov.total_messages,
-            ov.active_users,
-            ov.voice_seconds,
-            ov.new_members,
-            ov.recorded_days,
-            tuple(ov.daily),
-            tuple(ov.top_users),
-            tuple(ov.top_emojis),
-            tuple(ov.top_reacted),
-            tuple(ov.top_mentioned),
-            tuple({
-                let mut __v = data.top_user_names.items().clone();
-                __v.sort();
-                __v
-            }),
-            tuple({
-                let mut __v = data.top_reacted_names.items().clone();
-                __v.sort();
-                __v
-            }),
-            tuple({
-                let mut __v = data.top_mentioned_names.items().clone();
-                __v.sort();
-                __v
-            }),
-        ))
+        format!(
+            "{:?}",
+            (
+                data.server_name,
+                data.member_count,
+                data.started_at,
+                ov.total_messages,
+                ov.active_users,
+                ov.voice_seconds,
+                ov.new_members,
+                ov.recorded_days,
+                ov.daily.into_iter().collect::<Vec<_>>(),
+                ov.top_users.into_iter().collect::<Vec<_>>(),
+                ov.top_emojis.into_iter().collect::<Vec<_>>(),
+                ov.top_reacted.into_iter().collect::<Vec<_>>(),
+                ov.top_mentioned.into_iter().collect::<Vec<_>>(),
+                {
+                    let mut __v = data.top_user_names.items().clone();
+                    __v.sort();
+                    __v
+                }
+                .into_iter()
+                .collect::<Vec<_>>(),
+                {
+                    let mut __v = data.top_reacted_names.items().clone();
+                    __v.sort();
+                    __v
+                }
+                .into_iter()
+                .collect::<Vec<_>>(),
+                {
+                    let mut __v = data.top_mentioned_names.items().clone();
+                    __v.sort();
+                    __v
+                }
+                .into_iter()
+                .collect::<Vec<_>>()
+            )
+        )
         .encode("utf-8", "ignore"),
     );
     todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
@@ -617,13 +626,20 @@ pub fn render_heatmap_png(data: HeatmapImage) -> Vec<u8> {
 pub fn _heatmap_version(data: HeatmapImage) -> String {
     let mut h = hashlib.sha1();
     h.update(
-        repr((
-            data.server_name,
-            data.started_at,
-            data.period_start,
-            data.period_end,
-            tuple(data.matrix.into_iter().map(|row| tuple(row))),
-        ))
+        format!(
+            "{:?}",
+            (
+                data.server_name,
+                data.started_at,
+                data.period_start,
+                data.period_end,
+                data.matrix
+                    .into_iter()
+                    .map(|row| row.into_iter().collect::<Vec<_>>())
+                    .into_iter()
+                    .collect::<Vec<_>>()
+            )
+        )
         .encode("utf-8", "ignore"),
     );
     todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")

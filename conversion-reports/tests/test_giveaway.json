@@ -2,8 +2,8 @@
  "source": "tests/test_giveaway.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 24,
+ "total": 53,
+ "full": 29,
  "partial": 10,
  "unsupported": [
   {

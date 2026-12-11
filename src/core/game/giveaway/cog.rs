@@ -92,7 +92,7 @@ pub const MAX_WINNERS: i64 = 20;
 
 pub const MAX_COST: i64 = 100000;
 
-// UNIMPLEMENTED: function `draw` has unannotated parameter(s): exclude, rng (core/game/giveaway/cog.py:39:0)
+// UNIMPLEMENTED: function `draw` has unannotated parameter(s): rng (core/game/giveaway/cog.py:39:0)
 
 // UNIMPLEMENTED: function `build_embed` has unannotated parameter(s): g (core/game/giveaway/cog.py:44:0)
 

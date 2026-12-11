@@ -3,6 +3,8 @@
 //! GDELT 応答の解析・新着選別・設定の正規化・ポーリング投稿を、
 //! 実ネットワークなし（フェイク取得）で検証する。
 
+use std::path::PathBuf;
+
 // from __future__ import annotations (compile-time only)
 
 // import os (mapped)

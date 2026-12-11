@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_context.py",
  "from": "python",
  "to": "rust",
- "total": 582,
- "full": 498,
- "partial": 16,
+ "total": 573,
+ "full": 490,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/general/ai/ai_context.py:11:0",
@@ -262,12 +262,6 @@
    "src": "core/general/ai/ai_context.py:224:26",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:224:26",
-   "node": "MethodCall",
-   "rule": null,
    "reason": "method `decode` has no rule"
   },
   {
@@ -395,24 +389,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:53:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:54:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:55:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -493,6 +469,24 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:53:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:54:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:55:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

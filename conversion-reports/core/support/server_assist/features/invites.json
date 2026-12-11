@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/invites.py",
  "from": "python",
  "to": "rust",
- "total": 43,
- "full": 22,
- "partial": 4,
+ "total": 44,
+ "full": 23,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/invites.py:8:0",
@@ -101,12 +101,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_assist/features/invites.py:28:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_primed` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -133,6 +127,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:28:20",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

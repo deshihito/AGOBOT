@@ -2,9 +2,9 @@
  "source": "core/general/omikuji/fortunes.py",
  "from": "python",
  "to": "rust",
- "total": 28,
- "full": 3,
- "partial": 2,
+ "total": 939,
+ "full": 900,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/general/omikuji/fortunes.py:339:4",
@@ -50,15 +50,9 @@
   },
   {
    "src": "core/general/omikuji/fortunes.py:358:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@classmethod` is unsupported by default"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:358:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `from_dict` has unannotated parameter(s): cls, raw"
+   "reason": "function `from_dict` has unannotated parameter(s): raw"
   },
   {
    "src": "core/general/omikuji/fortunes.py:374:0",
@@ -89,60 +83,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function seeded_rng: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:27:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `RANKS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:33:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `RANK_WEIGHTS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:36:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `FORMATS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:40:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `FORMAT_WEIGHTS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:45:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `FORMAT_RANK_WEIGHTS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:53:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `ITEMS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:59:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `WAKA` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:123:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `SUMMARIES` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:187:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `ITEM_FORTUNES` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -157,6 +97,150 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `RANKS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:33:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `RANK_WEIGHTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FORMATS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:40:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FORMAT_WEIGHTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:53:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ITEMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:59:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `WAKA` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:59:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:123:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SUMMARIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:123:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:187:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ITEM_FORTUNES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:187:55",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:188:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:200:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:212:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:224:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:236:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:248:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:260:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:272:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:284:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:296:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:308:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:320:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:45:50",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

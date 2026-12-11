@@ -2,9 +2,9 @@
  "source": "core/game/uno/board.py",
  "from": "python",
  "to": "rust",
- "total": 196,
- "full": 177,
- "partial": 3,
+ "total": 334,
+ "full": 306,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/game/uno/board.py:14:0",
@@ -35,18 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `_font` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/game/uno/board.py:63:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `round` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/uno/board.py:70:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/uno/board.py:77:0",
@@ -97,10 +85,64 @@
    "reason": "function `_draw_players` has unannotated parameter(s): d, img, players"
   },
   {
-   "src": "core/game/uno/board.py:372:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_hand` has unannotated parameter(s): playable"
+   "src": "core/game/uno/board.py:383:54",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/game/uno/board.py:383:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:384:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:385:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:385:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:394:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:396:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:396:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/game/uno/board.py:398:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/board.py:398:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
   }
  ],
  "partial_notes": [
@@ -118,6 +160,18 @@
   },
   {
    "src": "core/game/uno/board.py:69:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/uno/board.py:374:27",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/uno/board.py:390:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

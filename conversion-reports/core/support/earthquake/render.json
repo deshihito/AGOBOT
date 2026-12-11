@@ -2,8 +2,8 @@
  "source": "core/support/earthquake/render.py",
  "from": "python",
  "to": "rust",
- "total": 128,
- "full": 122,
+ "total": 137,
+ "full": 131,
  "partial": 1,
  "unsupported": [
   {
@@ -15,8 +15,8 @@
   {
    "src": "core/support/earthquake/render.py:26:11",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/support/earthquake/render.py:50:13",

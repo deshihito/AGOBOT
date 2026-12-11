@@ -25,6 +25,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -393,6 +395,153 @@ fn __xlate_casefold(__s: &str) -> String {
         }
     }
     __out
+}
+#[derive(Clone, Debug)]
+struct __XlateMatch {
+    groups: Vec<Option<String>>,
+    start: i64,
+    end: i64,
+}
+impl __XlateMatch {
+    fn group(&self, __i: i64) -> String {
+        self.groups
+            .get(__i as usize)
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+    fn groups(&self) -> Vec<String> {
+        self.groups
+            .iter()
+            .skip(1)
+            .map(|__g| __g.clone().unwrap_or_default())
+            .collect()
+    }
+    fn start(&self) -> i64 {
+        self.start
+    }
+    fn end(&self) -> i64 {
+        self.end
+    }
+    fn span(&self) -> (i64, i64) {
+        (self.start, self.end)
+    }
+}
+#[derive(Clone)]
+struct __XlatePattern {
+    re: regex::Regex,
+}
+impl __XlatePattern {
+    fn new(__pat: &str) -> Self {
+        let __translated = __pat.replace("(?P<", "(?<");
+        Self {
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+        }
+    }
+    fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
+        let __caps = if __full {
+            let __re = regex::Regex::new(&format!("^(?:{})$", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else if __anchored {
+            let __re = regex::Regex::new(&format!("^(?:{})", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else {
+            self.re.captures(__text)?
+        };
+        let __whole = __caps.get(0)?;
+        let __groups: Vec<Option<String>> = (0..__caps.len())
+            .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
+            .collect();
+        Some(__XlateMatch {
+            groups: __groups,
+            start: __text[..__whole.start()].chars().count() as i64,
+            end: __text[..__whole.end()].chars().count() as i64,
+        })
+    }
+    fn search(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, false)
+    }
+    fn match_(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, true, false)
+    }
+    fn fullmatch(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, true)
+    }
+    fn findall(&self, __text: &str) -> Vec<String> {
+        if self.re.captures_len() > 1 {
+            self.re
+                .captures_iter(__text)
+                .map(|__c| {
+                    __c.get(1)
+                        .map(|__m| __m.as_str().to_string())
+                        .unwrap_or_default()
+                })
+                .collect()
+        } else {
+            self.re
+                .find_iter(__text)
+                .map(|__m| __m.as_str().to_string())
+                .collect()
+        }
+    }
+    fn findall_groups(&self, __text: &str) -> Vec<Vec<String>> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| {
+                (1..__c.len())
+                    .map(|__i| {
+                        __c.get(__i)
+                            .map(|__m| __m.as_str().to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+    fn sub(&self, __repl: &str, __text: &str) -> String {
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
+    }
+    fn split(&self, __text: &str) -> Vec<String> {
+        self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -811,9 +960,36 @@ pub fn _is_content_term(term: String) -> bool {
     term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_0 = *char; ("一" <= __cmp_0.as_str()) && (__cmp_0.as_str() <= "龥") } || { let __cmp_1 = *char; ("ァ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ヶ") } || (*char.isascii() && (!*char.is_empty() && *char.chars().all(|__c| __c.is_alphanumeric()))))
 }
 
-// UNIMPLEMENTED: function _query_terms: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/luna_ai.py:1101:0)
+pub fn _query_terms(query: String) -> HashSet<String> {
+    let mut text = query.to_lowercase();
+    let mut terms: HashSet<String> = std::collections::HashSet::new();
+    for word in __XlatePattern::new(&"[a-z0-9_]{2,}").findall(&text) {
+        {
+            terms.insert(word);
+        };
+    }
+    for seq in __XlatePattern::new(&"[ぁ-んァ-ヶ一-龥]+").findall(&text) {
+        if ((seq).chars().count() as i64) >= 2 {
+            for index in 0..((seq).chars().count() as i64) - 1 {
+                let mut bigram =
+                    __xlate_slice_str(&seq, Some(index as i64), Some(index + 2 as i64), None);
+                if _is_content_term(bigram) {
+                    {
+                        terms.insert(bigram);
+                    };
+                }
+            }
+        }
+        if ((seq).chars().count() as i64) <= 5 && _is_content_term(seq) {
+            {
+                terms.insert(seq);
+            };
+        }
+    }
+    terms
+}
 
-// UNIMPLEMENTED: function `_chunk_score` has unannotated parameter(s): chunk, terms (core/support/server_assist/features/luna_ai.py:1117:0)
+// UNIMPLEMENTED: function `_chunk_score` has unannotated parameter(s): chunk (core/support/server_assist/features/luna_ai.py:1117:0)
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/luna_ai.py:1133:0)
 
@@ -1095,19 +1271,22 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.server_assist.features.luna_ai");
         logger.set_level(20i64);
-        let mut SARASHINA_THINKING_MODELS = frozenset(std::collections::HashSet::from([
-            "sarashina3.2-mini-thinking".to_string(),
-        ]));
+        let mut SARASHINA_THINKING_MODELS =
+            std::collections::HashSet::from(["sarashina3.2-mini-thinking".to_string()])
+                .iter()
+                .cloned()
+                .collect::<std::collections::HashSet<_>>();
         let mut ICON_PATH = asset_path("luna_ai_icon.jpg");
         let mut ICON_B64_PATH = ICON_PATH.with_name("luna_ai_icon.jpg.b64");
         let mut FEATURE = Feature::new();
         let mut INTEGRATION_SYSTEM_PROMPT = format!("あなたは会話の記憶管理者です。既存の記憶ドキュメントと新しい会話ターンを統合し、更新後の記憶ドキュメント全体を Markdown で出力してください。\n- 会話に出た人物・話題・決定・約束・ネタ・未解決の話など、意味のある情報は落とさない\n- 落としてよいのは冗長な表現だけ\n- 全体は{}字以内。超えそうなら古い雑談の粒度を落として圧縮する\n- 出力は記憶ドキュメント本文のみ。前置きや説明は書かない", MEMORY_MAX_CHARS);
-        let mut _PERSONA_ID_RE = re.compile("^[A-Za-z0-9_-]{1,64}$");
+        let mut _PERSONA_ID_RE = __XlatePattern::new(&"^[A-Za-z0-9_-]{1,64}$");
         // UNIMPLEMENTED: annotated assignment `_rag_corpus` has an unsupported type annotation (core/support/server_assist/features/luna_ai.py:1033:0)
-        let mut _EVERYONE_RE = re.compile("@(everyone|here)", re.IGNORECASE);
-        let mut _MENTION_ID_RE = re.compile("<(@[!&]?|#)(\\d+)>");
-        let mut _NAME_CONTROL_RE = re.compile("[\\x00-\\x1f\\x7f]");
-        let mut _NAME_BRACKET_RE = re.compile("[\\[\\]{}()<>（）【】「」『』〈〉《》:：]");
+        let mut _EVERYONE_RE = __XlatePattern::new(&format!("(?i){}", "@(everyone|here)"));
+        let mut _MENTION_ID_RE = __XlatePattern::new(&"<(@[!&]?|#)(\\d+)>");
+        let mut _NAME_CONTROL_RE = __XlatePattern::new(&"[\\x00-\\x1f\\x7f]");
+        let mut _NAME_BRACKET_RE =
+            __XlatePattern::new(&"[\\[\\]{}()<>（）【】「」『』〈〉《》:：]");
         // UNIMPLEMENTED: annotated assignment `_runtimes` has an unsupported type annotation (core/support/server_assist/features/luna_ai.py:1353:0)
         let mut _icon_bytes_cache: Option<Vec<u8>> = ();
         // UNIMPLEMENTED: annotated assignment `_webhook_cache` has an unsupported type annotation (core/support/server_assist/features/luna_ai.py:1811:0)

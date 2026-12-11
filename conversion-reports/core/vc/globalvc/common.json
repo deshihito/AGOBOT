@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 66,
  "full": 46,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/vc/globalvc/common.py:3:0",
@@ -65,12 +65,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `numpy` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/globalvc/common.py:51:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/common.py:51:28",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/vc/globalvc/common.py:51:38",

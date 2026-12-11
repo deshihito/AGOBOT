@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 415,
- "full": 308,
- "partial": 35,
+ "full": 309,
+ "partial": 36,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:16:0",
@@ -169,12 +169,6 @@
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "tests/test_all_commands.py:140:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@property` is unsupported by default"
-  },
-  {
    "src": "tests/test_all_commands.py:144:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -221,12 +215,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:174:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_all_commands.py:174:75",
@@ -523,6 +511,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:174:31",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   },
   {
    "src": "tests/test_all_commands.py:183:18",

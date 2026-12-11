@@ -1,5 +1,7 @@
 //! Regression coverage for every server-assist settings toggle through the V2 wrapper.
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

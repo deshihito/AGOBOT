@@ -15,6 +15,8 @@
 //! 例外：UNLIMITED_USER_IDS のユーザー（ユーザー本人）は回数制限の
 //! 対象外で、保存も固定もせず毎回新規に抽選する。
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -366,8 +368,10 @@ pub fn main() {
         let mut JST = timezone(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("omikuji.json".to_string());
-        let mut UNLIMITED_USER_IDS =
-            frozenset(std::collections::HashSet::from([1320705325686587408]));
+        let mut UNLIMITED_USER_IDS = std::collections::HashSet::from([1320705325686587408])
+            .iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

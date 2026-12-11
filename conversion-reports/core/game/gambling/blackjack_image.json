@@ -2,9 +2,9 @@
  "source": "core/game/gambling/blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 254,
- "full": 240,
- "partial": 3,
+ "total": 258,
+ "full": 245,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/game/gambling/blackjack_image.py:25:0",
@@ -23,12 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:120:11",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:127:0",
@@ -65,12 +59,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:60:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -85,6 +73,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:60:13",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:68:15",

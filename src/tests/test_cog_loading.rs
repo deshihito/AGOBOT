@@ -5,6 +5,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,

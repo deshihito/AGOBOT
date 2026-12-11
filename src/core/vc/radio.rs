@@ -160,9 +160,46 @@ impl RadioState {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.vc.radio");
-    // UNIMPLEMENTED: annotated assignment `STATIONS` has an unsupported type annotation (core/vc/radio.py:52:0)
+    let mut STATIONS: Vec<Station> = (
+        Station::new(
+            "groovesalad",
+            "SomaFM Groove Salad",
+            "アンビエント",
+            "https://ice1.somafm.com/groovesalad-128-mp3",
+        ),
+        Station::new(
+            "lush",
+            "SomaFM Lush",
+            "チルアウト",
+            "https://ice1.somafm.com/lush-128-mp3",
+        ),
+        Station::new(
+            "dronezone",
+            "SomaFM Drone Zone",
+            "ドローン／作業用",
+            "https://ice1.somafm.com/dronezone-128-mp3",
+        ),
+        Station::new(
+            "poptron",
+            "SomaFM PopTron",
+            "エレクトロポップ",
+            "https://ice1.somafm.com/poptron-128-mp3",
+        ),
+        Station::new(
+            "secretagent",
+            "SomaFM Secret Agent",
+            "ラウンジ／スパイジャズ",
+            "https://ice1.somafm.com/secretagent-128-mp3",
+        ),
+        Station::new(
+            "nightride",
+            "Nightride FM",
+            "シンセウェーブ",
+            "https://stream.nightride.fm/nightride.mp3",
+        ),
+    );
     let mut STATION_BY_ID: HashMap<String, Station> = STATIONS
-        .into_iter()
-        .map(|s| (s.id, s))
+        .iter()
+        .map(|s| ((*s).id, *s))
         .collect::<std::collections::HashMap<_, _>>();
 }

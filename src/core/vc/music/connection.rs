@@ -127,8 +127,7 @@ pub struct ConnectionMixin {}
 impl ConnectionMixin {
     // UNIMPLEMENTED: return type of `_join_impl` cannot be determined uniquely from its return statements (core/vc/music/connection.py:42:4)
     // UNIMPLEMENTED: return type of `_leave_impl` cannot be determined uniquely from its return statements (core/vc/music/connection.py:69:4)
-    // UNIMPLEMENTED: decorator `@staticmethod` is unsupported by default (core/vc/music/connection.py:98:4)
-    pub fn _stop_hint(&self, feature: String) -> String {
+    pub fn _stop_hint(feature: String) -> String {
         use crate::core::vc::voice_session::stop_hint;
         stop_hint(feature)
     }

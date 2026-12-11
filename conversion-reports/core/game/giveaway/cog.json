@@ -40,7 +40,7 @@
    "src": "core/game/giveaway/cog.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `draw` has unannotated parameter(s): exclude, rng"
+   "reason": "function `draw` has unannotated parameter(s): rng"
   },
   {
    "src": "core/game/giveaway/cog.py:44:0",

@@ -159,7 +159,10 @@ pub fn main() {
     let mut BOARD_SIZE = 9 * SQUARE_SIZE;
     let mut IMG_W = BOARD_SIZE + 2 * MARGIN;
     let mut IMG_H = BOARD_SIZE + 2 * MARGIN;
-    let mut MOVE_LABELS = tuple("123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        .chars()
+        .map(|__c| __c.to_string())
+        .collect::<Vec<_>>();
     let mut SHOGI_VALUES = HashMap::from([
         (PieceType.PAWN, 100),
         (PieceType.LANCE, 300),

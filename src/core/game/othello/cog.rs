@@ -137,6 +137,9 @@ pub fn main() {
     let mut DIRECTIONS =
         todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
     let mut ASSET_DIR = asset_path("reversi");
-    let mut MOVE_LABELS = tuple("123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        .chars()
+        .map(|__c| __c.to_string())
+        .collect::<Vec<_>>();
     let mut OthelloMoveView = OthelloMovePanel;
 }

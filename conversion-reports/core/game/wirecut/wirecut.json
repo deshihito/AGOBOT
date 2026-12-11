@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 16,
  "full": 13,
- "partial": 1,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/game/wirecut/wirecut.py:23:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/game/wirecut/wirecut.py:16:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -25,6 +19,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/wirecut/wirecut.py:16:10",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 500,
- "full": 426,
+ "full": 428,
  "partial": 15,
  "unsupported": [
   {
@@ -59,18 +59,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
-  },
-  {
-   "src": "core/vc/common.py:207:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `divmod` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/common.py:208:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `divmod` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/common.py:31:4",

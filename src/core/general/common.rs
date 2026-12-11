@@ -1,5 +1,7 @@
 //! 汎用機能の共通基盤（定数・ジャンル定義）。元 cogs/general.py の冒頭部。
 
+use std::collections::HashSet;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -289,7 +291,7 @@ pub fn main() {
     let mut CHAT_EXP_INTERVAL = 5 * 60;
     let mut VC_EXP_INTERVAL = 5 * 60;
     let mut VC_MAX_GAP_SECONDS = 3 * 60;
-    let mut MONEY_PRISON_BLOCKED_VALUES = frozenset(std::collections::HashSet::from([
+    let mut MONEY_PRISON_BLOCKED_VALUES = std::collections::HashSet::from([
         "pay".to_string(),
         "token_buy".to_string(),
         "token_sell".to_string(),
@@ -312,5 +314,8 @@ pub fn main() {
         "gacha".to_string(),
         "starter_claim".to_string(),
         "daily_bonus_claim".to_string(),
-    ]));
+    ])
+    .iter()
+    .cloned()
+    .collect::<std::collections::HashSet<_>>();
 }

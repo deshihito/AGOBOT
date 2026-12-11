@@ -20,6 +20,8 @@
 //! 環境変数 STEAL_DATA_PATH で変更可）にメモリ主体＋バッチフラッシュ
 //! ＋原子差し替え。
 
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -124,7 +126,7 @@ pub fn fine_amount(actor_balance: i64) -> i64 {
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/circulation/steal.py:100:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"STEAL_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

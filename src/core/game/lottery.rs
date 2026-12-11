@@ -22,6 +22,10 @@
 //! 環境変数 LOTTERY_DATA_PATH で変更可）にメモリ主体＋バッチフラッシュ
 //! ＋原子差し替え。
 
+use std::collections::HashMap;
+
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -108,6 +112,11 @@ pub const PAYOUT_RATE: f64 = 0.9;
 
 pub const DRAW_HOUR: i64 = 21;
 
+pub fn __data_PRIZE_SHARES() -> &'static HashMap<i64, Vec<f64>> {
+    static DATA: std::sync::OnceLock<HashMap<i64, Vec<f64>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::from([(1, (1.0,)), (2, (0.65, 0.35)), (3, (0.5, 0.3, 0.2))]))
+}
+
 pub const HISTORY_LIMIT: i64 = 30;
 
 pub const FLUSH_EVERY_EVENTS: i64 = 20;
@@ -124,7 +133,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/lottery.py:139:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"LOTTERY_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
@@ -132,7 +141,6 @@ pub fn default_path() -> Path {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.game.lottery");
-    // UNIMPLEMENTED: annotated assignment `PRIZE_SHARES` has an unsupported type annotation (core/game/lottery.py:64:0)
     let mut _DEFAULT_PATH = crate::core::support::data_paths::data_path("lottery.json".to_string());
     let mut _STRAY_PATH = data_paths.stray_path(std::path::PathBuf::from(file!()), "lottery.json");
 }

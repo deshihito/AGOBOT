@@ -2,9 +2,9 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 454,
- "full": 354,
- "partial": 42,
+ "total": 453,
+ "full": 353,
+ "partial": 44,
  "unsupported": [
   {
    "src": "scripts/sync_locales.py:9:0",
@@ -113,12 +113,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:92:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve` has no rule"
   },
   {
    "src": "scripts/sync_locales.py:92:65",
@@ -347,12 +341,6 @@
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
    "reason": "except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "scripts/sync_locales.py:24:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -487,6 +475,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "scripts/sync_locales.py:24:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

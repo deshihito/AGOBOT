@@ -2,8 +2,8 @@
  "source": "core/general/news/cog.py",
  "from": "python",
  "to": "rust",
- "total": 137,
- "full": 112,
+ "total": 149,
+ "full": 122,
  "partial": 6,
  "unsupported": [
   {
@@ -55,10 +55,16 @@
    "reason": "method `replace` has no rule"
   },
   {
+   "src": "core/general/news/cog.py:60:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
+  },
+  {
    "src": "core/general/news/cog.py:60:19",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `%H:%M` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/news/cog.py:71:16",
@@ -71,12 +77,18 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/general/news/cog.py:74:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
   },
   {
    "src": "core/general/news/cog.py:74:19",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `%H:%M` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/news/cog.py:79:0",

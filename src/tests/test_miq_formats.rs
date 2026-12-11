@@ -8,6 +8,8 @@
 //! LINE/ペアが選ばれないこと、LINE の返信チェーン収集 (最大4件・時系列順・循環防止)、
 //! LINE のメディア合成 (写真/スタンプ/カスタム絵文字) を確認する。
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();
@@ -99,6 +101,103 @@ fn __xlate_expandvars(__p: &str) -> String {
         }
         __out.push(__bytes[__i]);
         __i += 1;
+    }
+    __out
+}
+fn __xlate_glob_match(__pat: &str, __name: &str) -> bool {
+    let __p: Vec<char> = __pat.chars().collect();
+    let __n: Vec<char> = __name.chars().collect();
+    fn __m(__p: &[char], __n: &[char]) -> bool {
+        if __p.is_empty() {
+            return __n.is_empty();
+        }
+        match __p[0] {
+            '*' => {
+                for __i in 0..=__n.len() {
+                    if __m(&__p[1..], &__n[__i..]) {
+                        return true;
+                    }
+                }
+                false
+            }
+            '?' => !__n.is_empty() && __m(&__p[1..], &__n[1..]),
+            '[' => {
+                if __n.is_empty() {
+                    return false;
+                }
+                let mut __i = 1usize;
+                let __neg = __i < __p.len() && (__p[__i] == '!' || __p[__i] == '^');
+                if __neg {
+                    __i += 1;
+                }
+                let mut __matched = false;
+                let mut __first = true;
+                while __i < __p.len() && (__p[__i] != ']' || __first) {
+                    __first = false;
+                    if __i + 2 < __p.len() && __p[__i + 1] == '-' && __p[__i + 2] != ']' {
+                        if __p[__i] <= __n[0] && __n[0] <= __p[__i + 2] {
+                            __matched = true;
+                        }
+                        __i += 3;
+                    } else {
+                        if __p[__i] == __n[0] {
+                            __matched = true;
+                        }
+                        __i += 1;
+                    }
+                }
+                if __i >= __p.len() {
+                    return __n[0] == '[' && __m(&__p[1..], &__n[1..]);
+                }
+                (__matched != __neg) && __m(&__p[__i + 1..], &__n[1..])
+            }
+            __c => !__n.is_empty() && __n[0] == __c && __m(&__p[1..], &__n[1..]),
+        }
+    }
+    __m(&__p, &__n)
+}
+fn __xlate_glob(
+    __base: &std::path::Path,
+    __pat: &str,
+    __recursive: bool,
+) -> Vec<std::path::PathBuf> {
+    fn __walk(__dir: &std::path::Path, __parts: &[&str], __out: &mut Vec<std::path::PathBuf>) {
+        if __parts.is_empty() {
+            return;
+        }
+        let __head = __parts[0];
+        if __head == "**" {
+            __walk(__dir, &__parts[1..], __out);
+            if let Ok(__rd) = std::fs::read_dir(__dir) {
+                for __e in __rd.flatten() {
+                    if __e.path().is_dir() {
+                        __walk(&__e.path(), __parts, __out);
+                    }
+                }
+            }
+            return;
+        }
+        if let Ok(__rd) = std::fs::read_dir(__dir) {
+            for __e in __rd.flatten() {
+                let __name = __e.file_name().to_string_lossy().into_owned();
+                if __xlate_glob_match(__head, &__name) {
+                    if __parts.len() == 1 {
+                        __out.push(__e.path());
+                    } else if __e.path().is_dir() {
+                        __walk(&__e.path(), &__parts[1..], __out);
+                    }
+                }
+            }
+        }
+    }
+    let mut __out = Vec::new();
+    if __recursive {
+        let mut __parts: Vec<&str> = vec!["**"];
+        __parts.extend(__pat.split('/'));
+        __walk(__base, &__parts, &mut __out);
+    } else {
+        let __parts: Vec<&str> = __pat.split('/').collect();
+        __walk(__base, &__parts, &mut __out);
     }
     __out
 }
@@ -225,7 +324,12 @@ pub fn main() {
         .join("assets")
         .join("miq_ago");
     let mut _AGO_PRESENT = _AGO_DIR.is_dir()
-        && ((_AGO_DIR.glob("ago_*.png").into_iter().collect::<Vec<_>>()).len() as i64) == 5;
+        && ((__xlate_glob(&_AGO_DIR, &"ago_*.png", false)
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>())
+        .len() as i64)
+            == 5;
     let mut _needs_ago_assets =
         unittest.skipUnless(_AGO_PRESENT, "アゴアセット未配置のためスキップ");
     unittest.main();

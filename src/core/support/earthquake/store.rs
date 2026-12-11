@@ -9,6 +9,8 @@
 //! またいでも同じ地震を二重投稿しない。投稿は稀なイベントなので、
 //! 更新のたびに即時保存する（バッチフラッシュにはしない）。
 
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -81,7 +83,7 @@ pub const EARTHQUAKE_SECTION: &str = "earthquake";
 
 pub const DEFAULT_MIN_SCALE: i64 = 30;
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"EARTHQUAKE_FEED_PATH").ok() || _DEFAULT_PATH)
 }
 

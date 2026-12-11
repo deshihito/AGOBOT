@@ -1,5 +1,7 @@
 //! AGO CODE HARNESS entry point. See DESIGN.md and README.md.
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,

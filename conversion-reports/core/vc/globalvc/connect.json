@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 37,
- "full": 12,
+ "full": 13,
  "partial": 8,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS, _disconnect_and_cleanup, _persist_join, _remove_vc_from_rooms"
-  },
-  {
-   "src": "core/vc/globalvc/connect.py:37:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
    "src": "core/vc/globalvc/connect.py:37:4",

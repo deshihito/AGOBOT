@@ -2,9 +2,9 @@
  "source": "code-harness/harness/config.py",
  "from": "python",
  "to": "rust",
- "total": 136,
- "full": 109,
- "partial": 9,
+ "total": 148,
+ "full": 123,
+ "partial": 11,
  "unsupported": [
   {
    "src": "code-harness/harness/config.py:43:4",
@@ -14,15 +14,9 @@
   },
   {
    "src": "code-harness/harness/config.py:47:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@classmethod` is unsupported by default"
-  },
-  {
-   "src": "code-harness/harness/config.py:47:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `from_dict` has unannotated parameter(s): cls, d"
+   "reason": "function `from_dict` has unannotated parameter(s): d"
   },
   {
    "src": "code-harness/harness/config.py:63:4",
@@ -43,28 +37,34 @@
    "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "code-harness/harness/config.py:69:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@classmethod` is unsupported by default"
+   "src": "code-harness/harness/config.py:70:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `cls` (no rule; not defined in this module)"
   },
   {
-   "src": "code-harness/harness/config.py:69:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `defaults` has unannotated parameter(s): cls"
+   "src": "code-harness/harness/config.py:72:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/config.py:77:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/config.py:80:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "code-harness/harness/config.py:88:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@classmethod` is unsupported by default"
-  },
-  {
-   "src": "code-harness/harness/config.py:88:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `from_dict` has unannotated parameter(s): cls, d"
+   "reason": "function `from_dict` has unannotated parameter(s): d"
   },
   {
    "src": "code-harness/harness/config.py:111:4",
@@ -79,40 +79,16 @@
    "reason": "method `cwd` has no rule"
   },
   {
-   "src": "code-harness/harness/config.py:136:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
    "src": "code-harness/harness/config.py:137:8",
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
    "reason": "except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "code-harness/harness/config.py:141:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `defaults` has no rule"
-  },
-  {
    "src": "code-harness/harness/config.py:146:31",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `to_dict` has no rule"
-  },
-  {
-   "src": "code-harness/harness/config.py:146:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/config.py:146:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `write_text` has no rule"
   }
  ],
  "partial_notes": [

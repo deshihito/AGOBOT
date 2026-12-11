@@ -1,5 +1,7 @@
 //! 導入履歴（guild_history）と直近導入数の集計のテスト。
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

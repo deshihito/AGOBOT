@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 260,
- "full": 227,
+ "full": 228,
  "partial": 5,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `exists` has no rule"
-  },
-  {
-   "src": "core/general/omikuji/render.py:115:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `divmod` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/omikuji/render.py:124:0",

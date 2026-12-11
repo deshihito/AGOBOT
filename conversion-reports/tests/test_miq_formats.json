@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 91,
  "full": 38,
- "partial": 16,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:18:0",
@@ -211,12 +211,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_miq_formats.py:589:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `glob` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:590:20",
    "node": "Call",
    "rule": null,
@@ -289,6 +283,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_miq_formats.py:589:46",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
   }
  ],
  "llm_filled": 0,

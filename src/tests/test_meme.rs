@@ -5,6 +5,8 @@
 //! 確認し、/general へのジャンル追加が action_registry に伝播すること、
 //! meme_create が AI tools の代理実行候補に入らないことを確認する。
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

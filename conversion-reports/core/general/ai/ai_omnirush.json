@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 215,
  "full": 177,
- "partial": 17,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/general/ai/ai_omnirush.py:8:0",
@@ -77,12 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `glob` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:92:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_file` has no rule"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:92:35",

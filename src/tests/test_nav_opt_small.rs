@@ -1,5 +1,7 @@
 //! 導線最適化 小変更群（S1/S2/S5/S8/S10/S11）の固定テスト。
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

@@ -11,6 +11,8 @@
 //! 保存は data/person_analysis.json へ、usage_stats / garden と同じ
 //! バッチフラッシュ方式（core/store_flush.py の DirtyFlushMixin）。
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -354,7 +356,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
 
 pub const PERSON_ANALYSIS_SECTION: &str = "person_analysis";
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"PERSON_ANALYSIS_PATH").ok() || _DEFAULT_PATH)
 }
 

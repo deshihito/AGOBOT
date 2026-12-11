@@ -2,8 +2,8 @@
  "source": "core/general/bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 130,
- "full": 94,
+ "total": 141,
+ "full": 108,
  "partial": 2,
  "unsupported": [
   {
@@ -59,24 +59,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `set_kv_factory` has unannotated parameter(s): factory"
-  },
-  {
-   "src": "core/general/bg_cutout.py:63:15",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
-  },
-  {
-   "src": "core/general/bg_cutout.py:65:15",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
-  },
-  {
-   "src": "core/general/bg_cutout.py:66:11",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
   },
   {
    "src": "core/general/bg_cutout.py:69:0",

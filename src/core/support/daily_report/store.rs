@@ -12,6 +12,8 @@
 //! 環境変数 DAILY_REPORT_DATA_PATH で変更可）にメモリ主体＋バッチ
 //! フラッシュ＋原子差し替え。
 
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -98,7 +100,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/support/daily_report/store.py:46:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"DAILY_REPORT_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

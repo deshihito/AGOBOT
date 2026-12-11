@@ -2,8 +2,8 @@
  "source": "core/game/bingo/bingo.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 60,
+ "total": 69,
+ "full": 64,
  "partial": 1,
  "unsupported": [
   {
@@ -21,14 +21,14 @@
   {
    "src": "core/game/bingo/bingo.py:107:29",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `2d` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/bingo/bingo.py:109:29",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `2d` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [
@@ -41,5 +41,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

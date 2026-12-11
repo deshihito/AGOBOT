@@ -2,9 +2,9 @@
  "source": "core/general/circulation/worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 133,
- "full": 106,
- "partial": 7,
+ "total": 125,
+ "full": 98,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/circulation/worldbox_discord.py:61:0",
@@ -16,7 +16,7 @@
    "src": "core/general/circulation/worldbox_discord.py:70:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_directory_entry` has unannotated parameter(s): channels, global_channel_ids"
+   "reason": "function `build_directory_entry` has unannotated parameter(s): channels"
   },
   {
    "src": "core/general/circulation/worldbox_discord.py:93:0",
@@ -89,42 +89,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_directory_kv` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:47:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:48:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:50:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:51:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:52:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:54:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -163,6 +127,42 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:47:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:48:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:50:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:51:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:52:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:54:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

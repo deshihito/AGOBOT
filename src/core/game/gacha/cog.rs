@@ -87,9 +87,9 @@ pub use crate::core::support::messages::COIN_UPDATE_FAILED_UNCHANGED;
 
 pub const GACHA_COLOR: i64 = 15105570;
 
-// UNIMPLEMENTED: function `summary_embed` has unannotated parameter(s): cog (core/game/gacha/cog.py:35:0)
+// UNIMPLEMENTED: function summary_embed: return type annotation has no Rust equivalent in v1 (core/game/gacha/cog.py:35:0)
 
-// UNIMPLEMENTED: function `collection_embed` has unannotated parameter(s): cog (core/game/gacha/cog.py:56:0)
+// UNIMPLEMENTED: function collection_embed: return type annotation has no Rust equivalent in v1 (core/game/gacha/cog.py:56:0)
 
 // UNIMPLEMENTED: class GachaView: inheritance from discord.ui.View is not supported in v1 (core/game/gacha/cog.py:83:0)
 

@@ -23,5 +23,8 @@ pub const INFO_TOKENS: i64 = 2;
 // UNIMPLEMENTED: class WireCutGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/wirecut/wirecut.py:23:0)
 
 pub fn main() {
-    let mut NUMBERS = tuple((1..13).collect::<Vec<i64>>());
+    let mut NUMBERS = (1..13)
+        .collect::<Vec<i64>>()
+        .into_iter()
+        .collect::<Vec<_>>();
 }

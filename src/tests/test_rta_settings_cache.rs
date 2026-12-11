@@ -1,5 +1,7 @@
 //! bump_rta_settings キャッシュ TTL（Web 書き込みを Bot が拾うための失効）のテスト。
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

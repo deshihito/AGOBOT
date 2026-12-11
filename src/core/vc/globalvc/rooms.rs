@@ -251,6 +251,153 @@ impl __XlateLogger {
         self.emit(50, msg);
     }
 }
+#[derive(Clone, Debug)]
+struct __XlateMatch {
+    groups: Vec<Option<String>>,
+    start: i64,
+    end: i64,
+}
+impl __XlateMatch {
+    fn group(&self, __i: i64) -> String {
+        self.groups
+            .get(__i as usize)
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+    fn groups(&self) -> Vec<String> {
+        self.groups
+            .iter()
+            .skip(1)
+            .map(|__g| __g.clone().unwrap_or_default())
+            .collect()
+    }
+    fn start(&self) -> i64 {
+        self.start
+    }
+    fn end(&self) -> i64 {
+        self.end
+    }
+    fn span(&self) -> (i64, i64) {
+        (self.start, self.end)
+    }
+}
+#[derive(Clone)]
+struct __XlatePattern {
+    re: regex::Regex,
+}
+impl __XlatePattern {
+    fn new(__pat: &str) -> Self {
+        let __translated = __pat.replace("(?P<", "(?<");
+        Self {
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+        }
+    }
+    fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
+        let __caps = if __full {
+            let __re = regex::Regex::new(&format!("^(?:{})$", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else if __anchored {
+            let __re = regex::Regex::new(&format!("^(?:{})", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else {
+            self.re.captures(__text)?
+        };
+        let __whole = __caps.get(0)?;
+        let __groups: Vec<Option<String>> = (0..__caps.len())
+            .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
+            .collect();
+        Some(__XlateMatch {
+            groups: __groups,
+            start: __text[..__whole.start()].chars().count() as i64,
+            end: __text[..__whole.end()].chars().count() as i64,
+        })
+    }
+    fn search(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, false)
+    }
+    fn match_(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, true, false)
+    }
+    fn fullmatch(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, true)
+    }
+    fn findall(&self, __text: &str) -> Vec<String> {
+        if self.re.captures_len() > 1 {
+            self.re
+                .captures_iter(__text)
+                .map(|__c| {
+                    __c.get(1)
+                        .map(|__m| __m.as_str().to_string())
+                        .unwrap_or_default()
+                })
+                .collect()
+        } else {
+            self.re
+                .find_iter(__text)
+                .map(|__m| __m.as_str().to_string())
+                .collect()
+        }
+    }
+    fn findall_groups(&self, __text: &str) -> Vec<Vec<String>> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| {
+                (1..__c.len())
+                    .map(|__i| {
+                        __c.get(__i)
+                            .map(|__m| __m.as_str().to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+    fn sub(&self, __repl: &str, __text: &str) -> String {
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
+    }
+    fn split(&self, __text: &str) -> Vec<String> {
+        self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -434,73 +581,73 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
             (
                 "ja".to_string(),
                 (
-                    "日本語・日替わりテーマ",
-                    "毎日テーマが変わる常設ルームです。テーマに沿って雑談しましょう。",
-                    "日本語・フリー雑談",
-                    "テーマなしの自由な常設ルームです。",
+                    "日本語・日替わりテーマ".to_string(),
+                    "毎日テーマが変わる常設ルームです。テーマに沿って雑談しましょう。".to_string(),
+                    "日本語・フリー雑談".to_string(),
+                    "テーマなしの自由な常設ルームです。".to_string(),
                 ),
             ),
             (
                 "en".to_string(),
                 (
-                    "English - Daily Theme",
-                    "A permanent room with a new theme every day.",
-                    "English - Free Chat",
-                    "A permanent room with no theme. Chat about anything.",
+                    "English - Daily Theme".to_string(),
+                    "A permanent room with a new theme every day.".to_string(),
+                    "English - Free Chat".to_string(),
+                    "A permanent room with no theme. Chat about anything.".to_string(),
                 ),
             ),
             (
                 "zh".to_string(),
                 (
-                    "中文 - 每日主题",
-                    "每天更换主题的常设房间。",
-                    "中文 - 自由聊天",
-                    "没有主题的自由常设房间。",
+                    "中文 - 每日主题".to_string(),
+                    "每天更换主题的常设房间。".to_string(),
+                    "中文 - 自由聊天".to_string(),
+                    "没有主题的自由常设房间。".to_string(),
                 ),
             ),
             (
                 "ko".to_string(),
                 (
-                    "한국어 - 오늘의 테마",
-                    "매일 테마가 바뀌는 상설 방입니다.",
-                    "한국어 - 자유 채팅",
-                    "테마 없는 자유로운 상설 방입니다.",
+                    "한국어 - 오늘의 테마".to_string(),
+                    "매일 테마가 바뀌는 상설 방입니다.".to_string(),
+                    "한국어 - 자유 채팅".to_string(),
+                    "테마 없는 자유로운 상설 방입니다.".to_string(),
                 ),
             ),
             (
                 "id".to_string(),
                 (
-                    "Bahasa Indonesia - Tema Harian",
-                    "Ruang permanen dengan tema baru setiap hari.",
-                    "Bahasa Indonesia - Obrolan Bebas",
-                    "Ruang permanen tanpa tema. Bebas mengobrol apa saja.",
+                    "Bahasa Indonesia - Tema Harian".to_string(),
+                    "Ruang permanen dengan tema baru setiap hari.".to_string(),
+                    "Bahasa Indonesia - Obrolan Bebas".to_string(),
+                    "Ruang permanen tanpa tema. Bebas mengobrol apa saja.".to_string(),
                 ),
             ),
             (
                 "th".to_string(),
                 (
-                    "ไทย - ธีมประจำวัน",
-                    "ห้องถาวรที่เปลี่ยนธีมทุกวัน",
-                    "ไทย - ห้องคุยอิสระ",
-                    "ห้องถาวรไม่มีธีม คุยได้ทุกเรื่อง",
+                    "ไทย - ธีมประจำวัน".to_string(),
+                    "ห้องถาวรที่เปลี่ยนธีมทุกวัน".to_string(),
+                    "ไทย - ห้องคุยอิสระ".to_string(),
+                    "ห้องถาวรไม่มีธีม คุยได้ทุกเรื่อง".to_string(),
                 ),
             ),
             (
                 "ar".to_string(),
                 (
-                    "العربية - موضوع اليوم",
-                    "غرفة دائمة بموضوع جديد كل يوم.",
-                    "العربية - دردشة حرة",
-                    "غرفة دائمة بدون موضوع. دردش بحرية.",
+                    "العربية - موضوع اليوم".to_string(),
+                    "غرفة دائمة بموضوع جديد كل يوم.".to_string(),
+                    "العربية - دردشة حرة".to_string(),
+                    "غرفة دائمة بدون موضوع. دردش بحرية.".to_string(),
                 ),
             ),
             (
                 "hi".to_string(),
                 (
-                    "हिन्दी - दैनिक थीम",
-                    "हर दिन नई थीम वाला स्थायी रूम।",
-                    "हिन्दी - फ्री चैट",
-                    "बिना थीम का स्थायी रूम। किसी भी विषय पर बात करें।",
+                    "हिन्दी - दैनिक थीम".to_string(),
+                    "हर दिन नई थीम वाला स्थायी रूम।".to_string(),
+                    "हिन्दी - फ्री चैट".to_string(),
+                    "बिना थीम का स्थायी रूम। किसी भी विषय पर बात करें।".to_string(),
                 ),
             ),
         ])
@@ -780,15 +927,14 @@ pub const _WEBHOOK_BANNED_WORDS: ((&str, &str, &str), &[&str]) =
 
 pub fn _safe_webhook_username(name: String) -> String {
     for (word, ch, repl) in _WEBHOOK_BANNED_WORDS.into_iter() {
-        name = regex::Regex::new(&word)
-            .unwrap()
-            .replace_all(&name, |m| {
+        name = __XlatePattern::new(&word).sub(
+            &|m| {
                 m.group(0)
                     .replace(ch, repl)
                     .replace(ch.upper(), repl.upper())
-                    .as_str()
-            })
-            .into_owned();
+            },
+            &name,
+        );
     }
     {
         let __v = (__xlate_slice_str(&name, None, Some(80 as i64), None)

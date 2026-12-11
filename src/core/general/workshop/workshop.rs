@@ -17,6 +17,8 @@
 //! コインの実移動（加工機の購入）は呼び出し側（cogs/workshop.py）が
 //! wallet の安全な経路で行う。
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -257,7 +259,7 @@ pub fn streak_bonus_rate(streak_days: i64) -> f64 {
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/workshop/workshop.py:148:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"WORKSHOP_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

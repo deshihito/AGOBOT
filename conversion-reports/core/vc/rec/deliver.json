@@ -2,8 +2,8 @@
  "source": "core/vc/rec/deliver.py",
  "from": "python",
  "to": "rust",
- "total": 147,
- "full": 105,
+ "total": 157,
+ "full": 115,
  "partial": 9,
  "unsupported": [
   {
@@ -175,34 +175,34 @@
    "reason": "method `warning` has no rule"
   },
   {
-   "src": "core/vc/rec/deliver.py:182:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@staticmethod` is unsupported by default"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:183:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `divmod` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:184:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `divmod` (no rule; not defined in this module)"
+   "src": "core/vc/rec/deliver.py:185:15",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/vc/rec/deliver.py:185:15",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:185:15",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/vc/rec/deliver.py:185:52",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:185:52",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [

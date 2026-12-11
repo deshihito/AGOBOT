@@ -20,6 +20,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -151,7 +153,7 @@ pub fn party_power_of(party_ids: Vec<String>) -> i64 {
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/gacha/gacha.py:222:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"GACHA_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

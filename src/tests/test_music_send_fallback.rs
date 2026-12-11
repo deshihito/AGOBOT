@@ -3,6 +3,8 @@
 //! 保持した古い Interaction はトークン失効（15分）で 401 になるため、
 //! チャンネルへ直接送るフォールバックを検証する。
 
+use std::path::PathBuf;
+
 // from __future__ import annotations (compile-time only)
 
 // import os (mapped)

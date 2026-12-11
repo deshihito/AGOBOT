@@ -37,8 +37,8 @@
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): BetModal, BlackjackView, DiceModal, DiceView, DoubleView, GamblingCog, SlotStartModal, SlotView, _slot_embed (tests/test_gambling.py:28:0)
 
+pub use crate::core::game::gambling::cog::_double_status_text;
 pub use crate::core::game::gambling::cog::_fmt_multiplier;
-// UNIMPLEMENTED: project import `core.game.gambling.cog` has unresolved symbol(s): _double_status_text (tests/test_gambling.py:29:0)
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_gambling.py:32:0)
 
@@ -101,16 +101,15 @@ impl _FakePanelMessage {
 pub fn main() {
     {
         let _ = 0;
-        let _ = format!(
-            "{}",
-            std::env::current_exe()
-                .unwrap()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf()
-        );
+        let _ = std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .to_string_lossy()
+            .into_owned();
     };
 }

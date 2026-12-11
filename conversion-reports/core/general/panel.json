@@ -2,9 +2,9 @@
  "source": "core/general/panel.py",
  "from": "python",
  "to": "rust",
- "total": 22,
- "full": 8,
- "partial": 0,
+ "total": 41,
+ "full": 27,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/general/panel.py:5:0",
@@ -83,15 +83,16 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `shortcuts` has unresolved symbol(s): RegisterShortcutButton, ShortcutCommitButton"
-  },
+  }
+ ],
+ "partial_notes": [
   {
    "src": "core/general/panel.py:145:0",
    "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `MONEY_PANEL_ENTRIES` has an unsupported type annotation"
+   "rule": "module-data-static",
+   "reason": "module-level data `MONEY_PANEL_ENTRIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
- "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

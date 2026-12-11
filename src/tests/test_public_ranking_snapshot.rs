@@ -2,6 +2,8 @@
 //!
 //! 公開境界の要: スナップショットにユーザーID等の ID 類が含まれないこと。
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

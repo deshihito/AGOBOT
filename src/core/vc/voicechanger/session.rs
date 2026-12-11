@@ -95,7 +95,6 @@ pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
 pub struct SessionMixin {}
 impl SessionMixin {
     // UNIMPLEMENTED: return type of `_changer_impl` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:26:4)
-    // UNIMPLEMENTED: decorator `@staticmethod` is unsupported by default (core/vc/voicechanger/session.py:60:4)
     // UNIMPLEMENTED: return type of `_resolve_buffer` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:60:4)
     // UNIMPLEMENTED: function `_apply` has unannotated parameter(s): session, pitch, buffer_ms, max_ms (core/vc/voicechanger/session.py:71:4)
     // UNIMPLEMENTED: function `_send_status` has unannotated parameter(s): session (core/vc/voicechanger/session.py:92:4)

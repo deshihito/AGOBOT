@@ -2,8 +2,8 @@
  "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total": 252,
- "full": 210,
+ "total": 264,
+ "full": 224,
  "partial": 12,
  "unsupported": [
   {
@@ -97,12 +97,6 @@
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "core/support/earthquake/feed.py:142:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@property` is unsupported by default"
-  },
-  {
    "src": "core/support/earthquake/feed.py:146:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -165,20 +159,14 @@
   {
    "src": "core/support/earthquake/feed.py:336:11",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.1f` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:18:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:43:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `SCALE_CHOICES` has an unsupported type annotation"
   },
   {
    "src": "core/support/earthquake/feed.py:61:0",

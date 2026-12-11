@@ -6,6 +6,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -153,7 +155,7 @@ pub use crate::code_harness::harness::config::HarnessConfig;
 
 pub fn _start_run(
     cfg: HarnessConfig,
-    project: Path,
+    project: &PathBuf,
     task: String,
     profile_name: String,
     mode: String,
@@ -240,13 +242,15 @@ pub fn _start_run(
     run_id
 }
 
-pub fn serve(cfg: HarnessConfig, cfg_path: Path, project: Path, port: i64) {
+pub fn serve(cfg: HarnessConfig, cfg_path: &PathBuf, project: &PathBuf, port: i64) {
     let mut state = serde_json::json!({ "cfg": cfg, "models_cache": () });
     // UNIMPLEMENTED: class Handler: inheritance from BaseHTTPRequestHandler is not supported in v1 (code-harness/harness/ui.py:51:4)
     let mut server = ThreadingHTTPServer(("127.0.0.1", port), Handler);
     println!(
         "AGO CODE HARNESS UI: http://127.0.0.1:{}/  (project: {}, config: {})",
-        port, project, cfg_path
+        port,
+        project.display(),
+        cfg_path.display()
     );
     println!("{}", "Ctrl+C to stop.");
     {

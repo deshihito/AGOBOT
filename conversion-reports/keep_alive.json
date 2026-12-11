@@ -2,9 +2,9 @@
  "source": "keep_alive.py",
  "from": "python",
  "to": "rust",
- "total": 467,
- "full": 358,
- "partial": 26,
+ "total": 465,
+ "full": 356,
+ "partial": 27,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
@@ -89,12 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "keep_alive.py:144:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.fullmatch` has no rule"
   },
   {
    "src": "keep_alive.py:146:4",
@@ -625,6 +619,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `home` inferred as `String`"
+  },
+  {
+   "src": "keep_alive.py:144:42",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
    "src": "keep_alive.py:550:12",

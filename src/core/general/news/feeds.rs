@@ -11,6 +11,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -272,7 +274,7 @@ pub const SITE_URL: &str = "https://www.gdeltproject.org/";
 pub fn __data_TOPICS() -> &'static HashMap<String, (String, String)> {
     static DATA: std::sync::OnceLock<HashMap<String, (String, String)>> =
         std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([("top".to_string(), ("日本のニュース", "sourcecountry:JA sourcelang:japanese")), ("politics".to_string(), ("政治", "(politics OR government OR election OR parliament OR diplomacy) sourcelang:japanese")), ("business".to_string(), ("経済", "(economy OR market OR stocks OR trade OR inflation) sourcelang:japanese")), ("world".to_string(), ("国際", "(summit OR \"foreign minister\" OR ukraine OR \"middle east\" OR nato OR \"un security council\") sourcelang:japanese")), ("sports".to_string(), ("スポーツ", "(baseball OR soccer OR olympics OR \"world cup\" OR tennis) sourcelang:japanese")), ("disaster".to_string(), ("防災", "(earthquake OR typhoon OR tsunami OR flood OR evacuation) sourcecountry:JA sourcelang:japanese"))]))
+    DATA.get_or_init(|| HashMap::from([("top".to_string(), ("日本のニュース".to_string(), "sourcecountry:JA sourcelang:japanese".to_string())), ("politics".to_string(), ("政治".to_string(), "(politics OR government OR election OR parliament OR diplomacy) sourcelang:japanese".to_string())), ("business".to_string(), ("経済".to_string(), "(economy OR market OR stocks OR trade OR inflation) sourcelang:japanese".to_string())), ("world".to_string(), ("国際".to_string(), "(summit OR \"foreign minister\" OR ukraine OR \"middle east\" OR nato OR \"un security council\") sourcelang:japanese".to_string())), ("sports".to_string(), ("スポーツ".to_string(), "(baseball OR soccer OR olympics OR \"world cup\" OR tennis) sourcelang:japanese".to_string())), ("disaster".to_string(), ("防災".to_string(), "(earthquake OR typhoon OR tsunami OR flood OR evacuation) sourcecountry:JA sourcelang:japanese".to_string()))]))
 }
 
 // UNIMPLEMENTED: class RateLimited: inheritance from Exception is not supported in v1 (core/general/news/feeds.py:54:0)
@@ -313,7 +315,7 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
         return vec![];
     }
     let mut items: Vec<NewsItem> = vec![];
-    // UNIMPLEMENTED: annotated assignment `seen_links` has an unsupported type annotation (core/general/news/feeds.py:113:4)
+    let mut seen_links: HashSet<String> = std::collections::HashSet::new();
     for entry in articles {
         if !(entry.is_object()) {
             continue;
@@ -327,7 +329,9 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
         if !(!(title).is_empty()) || !(!(link).is_empty()) || seen_links.contains(&link) {
             continue;
         }
-        seen_links.add(link);
+        {
+            seen_links.insert(link);
+        };
         items.push(NewsItem::new());
         if ((items).len() as i64) >= limit {
             break;
@@ -346,7 +350,10 @@ pub fn select_new(
     if !(!(seen_links).is_empty()) {
         return (vec![], true);
     }
-    let mut seen = set(seen_links);
+    let mut seen = seen_links
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
     let mut fresh = items
         .iter()
         .filter(|item| !seen.contains(&(**item).link))

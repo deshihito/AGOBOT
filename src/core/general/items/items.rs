@@ -22,6 +22,10 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -499,7 +503,7 @@ pub fn resolve_item_id(text: String) -> Option<String> {
 
 // UNIMPLEMENTED: class ItemError: inheritance from Exception is not supported in v1 (core/general/items/items.py:543:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"ITEMS_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
@@ -515,10 +519,10 @@ pub fn __data_EFFECT_HANDLERS() -> &'static HashMap<String, EffectHandler> {
 // UNIMPLEMENTED: function register_effect: return type annotation has no Rust equivalent in v1 (core/general/items/items.py:610:0)
 
 // UNIMPLEMENTED: decorator `@register_effect(FEE_DISCOUNT_EFFECT)` is unsupported by default (core/general/items/items.py:619:0)
-// UNIMPLEMENTED: function `_fee_discount_handler` has unannotated parameter(s): store, definition, now (core/general/items/items.py:619:0)
+// UNIMPLEMENTED: function `_fee_discount_handler` has unannotated parameter(s): definition, now (core/general/items/items.py:619:0)
 
 pub fn _timed_effect_handler(verb: String) -> EffectHandler {
-    // UNIMPLEMENTED: function `handler` has unannotated parameter(s): store, definition, now (core/general/items/items.py:627:4)
+    // UNIMPLEMENTED: function `handler` has unannotated parameter(s): definition, now (core/general/items/items.py:627:4)
     handler
 }
 
@@ -534,10 +538,10 @@ pub fn main() {
             // UNIMPLEMENTED: assignment target is unsupported (core/general/items/items.py:476:4)
         }
         // UNIMPLEMENTED: statement Delete is not supported in v1 (core/general/items/items.py:477:0)
-        let mut BOX_NEVER_DROP =
-            frozenset(std::collections::HashSet::from(
-                ["treasure_box".to_string()],
-            ));
+        let mut BOX_NEVER_DROP = std::collections::HashSet::from(["treasure_box".to_string()])
+            .iter()
+            .cloned()
+            .collect::<std::collections::HashSet<_>>();
         // UNIMPLEMENTED: annotated assignment `BOX_DROPS` has an unsupported type annotation (core/general/items/items.py:494:0)
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("items.json".to_string());

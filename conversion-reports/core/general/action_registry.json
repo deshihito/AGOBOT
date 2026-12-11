@@ -2,9 +2,9 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 556,
- "full": 479,
- "partial": 15,
+ "total": 729,
+ "full": 649,
+ "partial": 32,
  "unsupported": [
   {
    "src": "core/general/action_registry.py:179:4",
@@ -59,12 +59,6 @@
    "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:193:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/action_registry.py:215:4",
@@ -145,18 +139,6 @@
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "core/general/action_registry.py:234:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/action_registry.py:240:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/action_registry.py:244:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -205,10 +187,10 @@
    "reason": "function `register_many` has unannotated parameter(s): specs"
   },
   {
-   "src": "core/general/action_registry.py:394:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function all: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/action_registry.py:395:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
    "src": "core/general/action_registry.py:407:15",
@@ -217,16 +199,16 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/action_registry.py:409:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function by_root: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/action_registry.py:410:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
-   "src": "core/general/action_registry.py:412:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function for_surface: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/action_registry.py:413:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
    "src": "core/general/action_registry.py:420:0",
@@ -239,12 +221,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `kwargs` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/action_registry.py:576:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/action_registry.py:576:12",
@@ -307,66 +283,6 @@
    "reason": "function `build_shortcut_roots` has unannotated parameter(s): specs"
   },
   {
-   "src": "core/general/action_registry.py:29:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/action_registry.py:33:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/action_registry.py:34:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/action_registry.py:45:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/action_registry.py:53:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/action_registry.py:113:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/action_registry.py:138:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/action_registry.py:151:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/action_registry.py:442:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `VC_SHORTCUT_ACTIONS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/action_registry.py:482:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/action_registry.py:495:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -393,10 +309,22 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/general/action_registry.py:193:30",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/action_registry.py:204:28",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:234:18",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/action_registry.py:239:16",
@@ -405,10 +333,46 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/general/action_registry.py:240:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:395:15",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/action_registry.py:410:15",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/action_registry.py:413:15",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/action_registry.py:442:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `VC_SHORTCUT_ACTIONS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "core/general/action_registry.py:573:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/action_registry.py:576:33",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/action_registry.py:576:43",
@@ -417,10 +381,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/action_registry.py:29:14",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/action_registry.py:29:24",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:33:16",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/action_registry.py:33:26",
@@ -429,10 +405,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/action_registry.py:34:14",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/action_registry.py:34:24",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:45:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/action_registry.py:45:25",
@@ -441,10 +429,22 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/action_registry.py:53:17",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/action_registry.py:53:27",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:113:31",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/action_registry.py:113:41",
@@ -453,16 +453,34 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/action_registry.py:138:17",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/action_registry.py:138:27",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/action_registry.py:151:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/action_registry.py:151:39",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:482:24",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/action_registry.py:482:34",

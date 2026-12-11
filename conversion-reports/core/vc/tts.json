@@ -2,8 +2,8 @@
  "source": "core/vc/tts.py",
  "from": "python",
  "to": "rust",
- "total": 300,
- "full": 262,
+ "total": 301,
+ "full": 265,
  "partial": 16,
  "unsupported": [
   {
@@ -101,18 +101,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/vc/tts.py:112:19",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
-  },
-  {
-   "src": "core/vc/tts.py:120:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `round` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/tts.py:150:0",

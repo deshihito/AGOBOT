@@ -2,9 +2,9 @@
  "source": "core/vc/music/common.py",
  "from": "python",
  "to": "rust",
- "total": 368,
- "full": 300,
- "partial": 16,
+ "total": 361,
+ "full": 294,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/vc/music/common.py:1:0",
@@ -153,8 +153,8 @@
   {
    "src": "core/vc/music/common.py:156:19",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.6f` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/vc/music/common.py:207:0",
@@ -167,12 +167,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.FFmpegPCMAudio is not supported in v1"
-  },
-  {
-   "src": "core/vc/music/common.py:276:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `divmod` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/common.py:281:0",
@@ -191,24 +185,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/music/common.py:64:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:68:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:83:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   },
   {
    "src": "core/vc/music/common.py:95:4",
@@ -397,6 +373,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/music/common.py:64:22",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/vc/music/common.py:68:20",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/vc/music/common.py:83:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
    "src": "core/vc/music/common.py:115:28",

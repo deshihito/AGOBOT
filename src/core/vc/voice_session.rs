@@ -22,6 +22,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -199,43 +201,70 @@ pub fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
         HashMap::from([
             (
                 "music".to_string(),
-                ("音楽再生", "/vc の音楽操作パネルから停止"),
+                (
+                    "音楽再生".to_string(),
+                    "/vc の音楽操作パネルから停止".to_string(),
+                ),
             ),
-            ("record".to_string(), ("録音", "/vc のパネルから録音停止")),
+            (
+                "record".to_string(),
+                ("録音".to_string(), "/vc のパネルから録音停止".to_string()),
+            ),
             (
                 "echo".to_string(),
-                ("やまびこ", "/vc のパネルからやまびこ停止"),
+                (
+                    "やまびこ".to_string(),
+                    "/vc のパネルからやまびこ停止".to_string(),
+                ),
             ),
             (
                 "transcribe".to_string(),
-                ("文字起こし", "/vc のパネルから文字起こし停止"),
+                (
+                    "文字起こし".to_string(),
+                    "/vc のパネルから文字起こし停止".to_string(),
+                ),
             ),
             (
                 "tts".to_string(),
-                ("読み上げ", "/vc のパネルから読み上げ停止"),
+                (
+                    "読み上げ".to_string(),
+                    "/vc のパネルから読み上げ停止".to_string(),
+                ),
             ),
             (
                 "karaoke".to_string(),
-                ("カラオケ", "/vc のパネルからカラオケ停止"),
+                (
+                    "カラオケ".to_string(),
+                    "/vc のパネルからカラオケ停止".to_string(),
+                ),
             ),
             (
                 "changer".to_string(),
                 (
-                    "ボイスチェンジャー",
-                    "/vc のパネルからボイスチェンジャー停止",
+                    "ボイスチェンジャー".to_string(),
+                    "/vc のパネルからボイスチェンジャー停止".to_string(),
                 ),
             ),
             (
                 "match".to_string(),
-                ("ランダム通話", "/vc のパネルからランダム通話退出"),
+                (
+                    "ランダム通話".to_string(),
+                    "/vc のパネルからランダム通話退出".to_string(),
+                ),
             ),
             (
                 "global".to_string(),
-                ("グローバルVC", "/vc のパネルからグローバルVC退出"),
+                (
+                    "グローバルVC".to_string(),
+                    "/vc のパネルからグローバルVC退出".to_string(),
+                ),
             ),
             (
                 "radio".to_string(),
-                ("ラジオ", "/vc のラジオパネルから停止"),
+                (
+                    "ラジオ".to_string(),
+                    "/vc のラジオパネルから停止".to_string(),
+                ),
             ),
         ])
     })
@@ -292,11 +321,9 @@ impl VoiceSession {
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:123:4)
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:125:4)
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:126:4)
-    // UNIMPLEMENTED: decorator `@property` is unsupported by default (core/vc/voice_session.py:129:4)
     pub fn guild_id(&self) -> i64 {
         self.guild.id
     }
-    // UNIMPLEMENTED: decorator `@property` is unsupported by default (core/vc/voice_session.py:133:4)
     pub fn label(&self) -> String {
         feature_label(self.feature)
     }
@@ -361,14 +388,17 @@ pub fn main() {
                 return;
             }
         }
-        let mut SHARED_FEATURES = frozenset(std::collections::HashSet::from([
+        let mut SHARED_FEATURES = std::collections::HashSet::from([
             "music".to_string(),
             "global".to_string(),
             "transcribe".to_string(),
             "tts".to_string(),
             "match".to_string(),
             "radio".to_string(),
-        ]));
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
         let mut Cleanup = Callable[(vec![str], Any)];
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

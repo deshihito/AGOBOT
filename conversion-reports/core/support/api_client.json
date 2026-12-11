@@ -2,8 +2,8 @@
  "source": "core/support/api_client.py",
  "from": "python",
  "to": "rust",
- "total": 88,
- "full": 63,
+ "total": 120,
+ "full": 74,
  "partial": 5,
  "unsupported": [
   {
@@ -49,16 +49,142 @@
    "reason": "function `_json_default` has unannotated parameter(s): value"
   },
   {
-   "src": "core/support/api_client.py:65:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `client` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/support/api_client.py:68:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "core/support/api_client.py:70:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/api_client.py:74:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/api_client.py:78:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/api_client.py:82:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/api_client.py:86:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/api_client.py:90:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_filter` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/support/api_client.py:94:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `eq` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/support/api_client.py:97:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `neq` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/support/api_client.py:100:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `gt` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/support/api_client.py:103:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `gte` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/support/api_client.py:106:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `lt` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/support/api_client.py:109:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `lte` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/support/api_client.py:112:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function like: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/api_client.py:115:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function ilike: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/api_client.py:118:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `contains` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/support/api_client.py:121:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `is_` has unannotated parameter(s): value"
+  },
+  {
+   "src": "core/support/api_client.py:124:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `in_` has unannotated parameter(s): values"
+  },
+  {
+   "src": "core/support/api_client.py:127:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/api_client.py:131:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/api_client.py:135:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/api_client.py:144:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_execute` has no rule"
   },
   {
    "src": "core/support/api_client.py:147:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `client` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `params` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "core/support/api_client.py:157:0",

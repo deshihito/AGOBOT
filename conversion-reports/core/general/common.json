@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 305,
  "full": 285,
- "partial": 12,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/common.py:6:0",
@@ -47,12 +47,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError"
-  },
-  {
-   "src": "core/general/common.py:79:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/common.py:79:30",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/common.py:79:40",

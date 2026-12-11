@@ -189,7 +189,11 @@ pub const MIN_PLAYERS: i64 = 2;
 pub const MAX_PLAYERS: i64 = 5;
 
 pub fn player_labels(game: WireCutGame) -> HashMap<i64, String> {
-    enumerate(game.players)
+    game.players
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+        .collect::<Vec<_>>()
         .into_iter()
         .filter_map(|__comp_item| {
             let (i, uid) = __comp_item.clone();
@@ -206,18 +210,25 @@ pub fn board_png(game: WireCutGame) -> Vec<u8> {
     let mut fuse_left = game.max_miss - game.misses;
     let mut key = (
         "wirecut",
-        tuple(players.iter().cloned().map(|p| {
-            (
-                p.get("label")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label")))
-                    .clone(),
-                tuple(
+        players
+            .iter()
+            .cloned()
+            .map(|p| {
+                (
+                    p.get("label")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label")))
+                        .clone(),
                     p.get("slots")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots")))
-                        .clone(),
-                ),
-            )
-        })),
+                        .clone()
+                        .as_array()
+                        .into_iter()
+                        .flat_map(|__a| __a.iter().cloned())
+                        .collect::<Vec<_>>(),
+                )
+            })
+            .into_iter()
+            .collect::<Vec<_>>(),
         game.remaining_numbers(),
         fuse_left,
         game.max_miss,

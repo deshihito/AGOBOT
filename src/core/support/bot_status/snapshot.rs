@@ -338,6 +338,61 @@ impl std::fmt::Display for __XlateDate {
         write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
 }
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -373,10 +428,13 @@ pub fn _process_rss_mb() -> Option<i64> {
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
                 // UNIMPLEMENTED: import `psutil` has no Rust mapping (core/support/bot_status/snapshot.py:78:8)
-                return Some(Some(round(__truediv(
-                    (psutil.Process().memory_info().rss as f64),
-                    (1024 * 1024 as f64),
-                ))));
+                return Some(Some(__xlate_round_f64(
+                    __truediv(
+                        (psutil.Process().memory_info().rss as f64),
+                        (1024 * 1024 as f64),
+                    ),
+                    None,
+                ) as i64));
                 None
             }));
         match __try_res_0 {
@@ -423,10 +481,13 @@ pub fn _process_rss_mb() -> Option<i64> {
         let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
                 // UNIMPLEMENTED: import `resource` has no Rust mapping (core/support/bot_status/snapshot.py:84:8)
-                return Some(Some(round(__truediv(
-                    (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss as f64),
-                    1024.0,
-                ))));
+                return Some(Some(__xlate_round_f64(
+                    __truediv(
+                        (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss as f64),
+                        1024.0,
+                    ),
+                    None,
+                ) as i64));
                 None
             }));
         match __try_res_4 {

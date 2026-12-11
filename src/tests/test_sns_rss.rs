@@ -1,5 +1,7 @@
 //! Tests for generic RSS subscriptions in SNS notify (feature gap #4).
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

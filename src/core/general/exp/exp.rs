@@ -1,11 +1,7 @@
 //! EXP・レベルの計算と永続化。元 cogs/general.py から分割。
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
+use std::path::PathBuf;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -124,6 +120,69 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -135,10 +194,7 @@ pub fn exp_for_next(level: i64, base: i64, ratio: f64) -> i64 {
     if level < 1 {
         level = 1;
     }
-    std::cmp::max(
-        1,
-        round((base as f64) * __pypow_f64(ratio, (level - 1 as f64))),
-    )
+    std::cmp::max(1, (base as f64) * __pypow_f64(ratio, (level - 1 as f64)))
 }
 
 pub fn level_from_exp(total_exp: i64, base: i64, ratio: f64) -> (i64, i64, i64) {
@@ -169,7 +225,7 @@ pub fn general_level(chat_exp: i64, vc_exp: i64) -> i64 {
 
 // UNIMPLEMENTED: function `_as_int` has unannotated parameter(s): value (core/general/exp/exp.py:50:0)
 
-pub fn _repo_root() -> Path {
+pub fn _repo_root() -> PathBuf {
     _shared_repo_root()
 }
 
@@ -216,19 +272,20 @@ pub fn main() {
             if __v.is_some() {
                 __v
             } else {
-                __truediv(
-                    (__truediv((_REPO_ROOT as f64), ("data" as f64)) as f64),
-                    ("exp.json" as f64),
-                )
+                _REPO_ROOT.join("data").join("exp.json")
             }
         });
-        let mut _EXP_STRAY_FILE = __truediv(
-            (__truediv(
-                (std::env::current_exe().unwrap().parents[2 as usize] as f64),
-                ("data" as f64),
-            ) as f64),
-            ("exp.json" as f64),
-        );
+        let mut _EXP_STRAY_FILE = __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            2 as i64,
+        )
+        .join("data")
+        .join("exp.json");
         // UNIMPLEMENTED: annotated assignment `_EXP_DATA` has an unsupported type annotation (core/general/exp/exp.py:79:0)
         // UNIMPLEMENTED: annotated assignment `_EXP_LOCK` has an unsupported type annotation (core/general/exp/exp.py:80:0)
     })) {

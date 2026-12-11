@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 126,
- "full": 99,
- "partial": 3,
+ "full": 100,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/general/meme.py:5:0",
@@ -71,18 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/meme.py:179:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/meme.py:188:4",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
    "src": "core/general/meme.py:188:4",
@@ -163,6 +151,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/meme.py:179:19",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,

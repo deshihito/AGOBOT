@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq_line.py",
  "from": "python",
  "to": "rust",
- "total": 155,
- "full": 105,
- "partial": 1,
+ "total": 153,
+ "full": 103,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/general/miq/miq_line.py:5:0",
@@ -283,35 +283,36 @@
    "reason": "function `_miq_versus_file_for` has unannotated parameter(s): target, prefs"
   },
   {
-   "src": "core/general/miq/miq_line.py:54:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_line.py:62:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `_MIQ_AGO_CACHE` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:839:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `compile` has no rule"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/miq/miq_line.py:54:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
   {
    "src": "core/general/miq/miq_line.py:54:31",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:839:26",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

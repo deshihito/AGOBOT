@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/autoreact.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 46,
- "partial": 4,
+ "total": 72,
+ "full": 45,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/autoreact.py:10:0",
@@ -121,12 +121,6 @@
    "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "core/support/server_assist/features/autoreact.py:23:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/autoreact.py:25:10",
    "node": "Call",
    "rule": null,
@@ -169,6 +163,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:23:9",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

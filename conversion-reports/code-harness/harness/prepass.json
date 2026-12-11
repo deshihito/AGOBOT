@@ -2,9 +2,9 @@
  "source": "code-harness/harness/prepass.py",
  "from": "python",
  "to": "rust",
- "total": 265,
- "full": 223,
- "partial": 19,
+ "total": 410,
+ "full": 361,
+ "partial": 24,
  "unsupported": [
   {
    "src": "code-harness/harness/prepass.py:20:0",
@@ -123,20 +123,32 @@
   {
    "src": "code-harness/harness/prepass.py:104:23",
    "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "rule": "py-fstring",
+   "reason": "f-string format spec `>7` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "code-harness/harness/prepass.py:106:38",
+   "src": "code-harness/harness/prepass.py:117:29",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "code-harness/harness/prepass.py:113:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_detect_commands` has unannotated parameter(s): files"
+   "src": "code-harness/harness/prepass.py:117:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:121:55",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:138:12",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (line) escape into enclosing scope"
   },
   {
    "src": "code-harness/harness/prepass.py:149:0",
@@ -244,6 +256,30 @@
   },
   {
    "src": "code-harness/harness/prepass.py:103:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:106:38",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:119:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:126:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:136:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

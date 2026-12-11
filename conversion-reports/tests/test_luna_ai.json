@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 96,
  "full": 35,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_luna_ai.py:8:0",
@@ -301,12 +301,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_luna_ai.py:1123:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_luna_ai.py:408:4",
    "node": "Call",
    "rule": null,
@@ -355,6 +349,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1123:6",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

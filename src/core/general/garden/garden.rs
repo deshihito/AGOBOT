@@ -11,6 +11,110 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -103,6 +207,24 @@ pub const STAGE_GROWING: &str = "growing";
 
 pub const STAGE_MATURE: &str = "mature";
 
+pub fn __data_BONSAI_TRAITS() -> &'static Vec<String> {
+    static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| ("直幹", "斜幹", "曲幹", "懸崖"))
+}
+
+pub fn __data_BONSAI_FORM_BANDS() -> &'static Vec<(f64, String)> {
+    static DATA: std::sync::OnceLock<Vec<(f64, String)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            (100.0, "国宝級"),
+            (60.0, "逸品"),
+            (30.0, "名品"),
+            (10.0, "佳作"),
+            (0.0, "若木"),
+        )
+    })
+}
+
 pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
@@ -138,8 +260,9 @@ pub const _RECORD_KEYS: (&str, &str, &str, &str, &str) = (
 // UNIMPLEMENTED: function `form_points` has unannotated parameter(s): plant (core/general/garden/garden.py:247:0)
 
 pub fn form_band(points: f64) -> (String, Option<f64>) {
-    for (index, (threshold, label)) in BONSAI_FORM_BANDS
-        .into_iter()
+    for (index, (threshold, label)) in __data_BONSAI_FORM_BANDS()
+        .iter()
+        .cloned()
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
@@ -149,13 +272,13 @@ pub fn form_band(points: f64) -> (String, Option<f64>) {
             }
             return (
                 label,
-                BONSAI_FORM_BANDS[index - 1 as usize][0 as usize] - points,
+                (__xlate_index(&__data_BONSAI_FORM_BANDS(), index - 1 as i64)).0 - points,
             );
         }
     }
     (
-        BONSAI_FORM_BANDS[-1 as usize][1 as usize],
-        BONSAI_FORM_BANDS[-2 as usize][0 as usize] - points,
+        (__xlate_index(&__data_BONSAI_FORM_BANDS(), -1 as i64)).1,
+        (__xlate_index(&__data_BONSAI_FORM_BANDS(), -2 as i64)).0 - points,
     )
 }
 
@@ -198,7 +321,7 @@ impl PlantStatus {
 
 // UNIMPLEMENTED: function `format_duration` has unannotated parameter(s): seconds (core/general/garden/garden.py:389:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     let mut r#override = {
         let __v = (std::env::var(&"GARDEN_DATA_PATH").ok()).clone();
         if __v.is_some() {
@@ -232,19 +355,34 @@ pub fn _empty_records() -> HashMap<String, i64> {
 // UNIMPLEMENTED: class GardenStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/garden/garden.py:485:0)
 
 pub fn main() {
-    let mut logger = __XlateLogger::new("core.general.garden.garden");
-    let mut WATER_BOOST_SECONDS = 2 * 3600;
-    let mut WATER_COOLDOWN_SECONDS = 4 * 3600;
-    let mut PRUNE_COOLDOWN_SECONDS = 24 * 3600;
-    // UNIMPLEMENTED: annotated assignment `SPECIES` has an unsupported type annotation (core/general/garden/garden.py:57:0)
-    // UNIMPLEMENTED: annotated assignment `_STAGE_THRESHOLDS` has an unsupported type annotation (core/general/garden/garden.py:78:0)
-    let mut _STAGE_LABELS = HashMap::from([
-        (STAGE_SEED.to_string(), "種"),
-        (STAGE_SPROUT.to_string(), "芽"),
-        (STAGE_GROWING.to_string(), "成長中"),
-        (STAGE_MATURE.to_string(), "成熟"),
-    ]);
-    // UNIMPLEMENTED: annotated assignment `BONSAI_TRAITS` has an unsupported type annotation (core/general/garden/garden.py:91:0)
-    // UNIMPLEMENTED: annotated assignment `BONSAI_FORM_BANDS` has an unsupported type annotation (core/general/garden/garden.py:94:0)
-    let mut _DEFAULT_PATH = default_path();
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.general.garden.garden");
+        let mut WATER_BOOST_SECONDS = 2 * 3600;
+        let mut WATER_COOLDOWN_SECONDS = 4 * 3600;
+        let mut PRUNE_COOLDOWN_SECONDS = 24 * 3600;
+        // UNIMPLEMENTED: annotated assignment `SPECIES` has an unsupported type annotation (core/general/garden/garden.py:57:0)
+        let mut _STAGE_THRESHOLDS: Vec<(f64, String)> = (
+            (0.45, STAGE_GROWING),
+            (0.12, STAGE_SPROUT),
+            (0.0, STAGE_SEED),
+        );
+        let mut _STAGE_LABELS = HashMap::from([
+            (STAGE_SEED.to_string(), "種"),
+            (STAGE_SPROUT.to_string(), "芽"),
+            (STAGE_GROWING.to_string(), "成長中"),
+            (STAGE_MATURE.to_string(), "成熟"),
+        ]);
+        let mut _DEFAULT_PATH = default_path();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

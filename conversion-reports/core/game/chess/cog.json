@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 185,
  "full": 143,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/chess/cog.py:7:0",
@@ -217,12 +217,6 @@
    "reason": "unknown function `asset_path` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/chess/cog.py:61:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/game/chess/cog.py:70:15",
    "node": "Starred",
    "rule": "py-starred",
@@ -259,6 +253,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/chess/cog.py:61:14",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

@@ -27,6 +27,8 @@
 //! - 委託加工（core/general/workshop/workshop.py）は同じテーブルを rare 重み倍率つきで
 //!   引く。rare=True の結果行が「レア結果」で、倍率の対象になる。
 
+use std::collections::HashSet;
+
 // from __future__ import annotations (compile-time only)
 
 // import random (mapped)
@@ -51,7 +53,15 @@ pub fn recipe_key(item_a: String, item_b: String) -> (String, String) {
 
 // UNIMPLEMENTED: function hidden_recipes: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:164:0)
 
-// UNIMPLEMENTED: function craftable_item_ids: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:168:0)
+pub fn craftable_item_ids() -> HashSet<String> {
+    let mut ids: HashSet<String> = std::collections::HashSet::new();
+    for recipe in RECIPES {
+        ids.extend(recipe["inputs"].iter().cloned());
+    }
+    ids.iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+}
 
 pub const RARE_BOOST_CAP: f64 = 3.0;
 

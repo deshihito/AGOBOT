@@ -2,9 +2,9 @@
  "source": "core/vc/music/music_activity.py",
  "from": "python",
  "to": "rust",
- "total": 13,
- "full": 5,
- "partial": 3,
+ "total": 12,
+ "full": 4,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/vc/music/music_activity.py:7:0",
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/vc/music/music_activity.py:9:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -55,11 +49,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/music_activity.py:9:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "regex = \"1\""
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

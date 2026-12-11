@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 278,
- "full": 244,
+ "full": 246,
  "partial": 14,
  "unsupported": [
   {
@@ -35,18 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `re.search` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:88:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:88:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/general/ai/coder_service.py:104:8",

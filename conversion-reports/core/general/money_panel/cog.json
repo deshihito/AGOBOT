@@ -2,9 +2,9 @@
  "source": "core/general/money_panel/cog.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 42,
- "partial": 6,
+ "total": 85,
+ "full": 60,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/general/money_panel/cog.py:32:0",
@@ -103,22 +103,10 @@
    "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "core/general/money_panel/cog.py:67:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `CATEGORIES` has an unsupported type annotation"
-  },
-  {
    "src": "core/general/money_panel/cog.py:75:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/money_panel/cog.py:172:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -157,6 +145,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:67:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `CATEGORIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:172:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

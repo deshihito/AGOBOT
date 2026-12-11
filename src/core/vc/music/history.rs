@@ -12,6 +12,8 @@
 //!   候補（その場にいるユーザーの履歴、関連曲、全体集計）を注入すれば
 //!   ネットワークも Discord も無しに単体テストできる。
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -223,7 +225,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 
 pub const HISTORY_TOP_PER_USER: i64 = 25;
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"MUSIC_HISTORY_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 

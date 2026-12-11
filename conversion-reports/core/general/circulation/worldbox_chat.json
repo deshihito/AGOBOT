@@ -2,9 +2,9 @@
  "source": "core/general/circulation/worldbox_chat.py",
  "from": "python",
  "to": "rust",
- "total": 47,
- "full": 36,
- "partial": 4,
+ "total": 46,
+ "full": 35,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/general/circulation/worldbox_chat.py:21:0",
@@ -41,12 +41,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_kv` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/general/circulation/worldbox_chat.py:34:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -73,6 +67,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/worldbox_chat.py:34:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

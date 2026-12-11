@@ -2,9 +2,9 @@
  "source": "core/general/garden/garden.py",
  "from": "python",
  "to": "rust",
- "total": 179,
- "full": 119,
- "partial": 13,
+ "total": 207,
+ "full": 148,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/garden/garden.py:15:0",
@@ -269,24 +269,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `SPECIES` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/garden/garden.py:78:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_STAGE_THRESHOLDS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/garden/garden.py:91:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `BONSAI_TRAITS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/garden/garden.py:94:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `BONSAI_FORM_BANDS` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -337,6 +319,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/garden/garden.py:91:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BONSAI_TRAITS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/garden/garden.py:94:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BONSAI_FORM_BANDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/garden/garden.py:261:4",

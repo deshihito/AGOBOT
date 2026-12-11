@@ -2,9 +2,9 @@
  "source": "core/game/mendou/cog.py",
  "from": "python",
  "to": "rust",
- "total": 240,
- "full": 209,
- "partial": 8,
+ "total": 244,
+ "full": 215,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/mendou/cog.py:16:0",
@@ -37,18 +37,6 @@
    "reason": "project import `core.game.mendou.mendou` has unresolved symbol(s): MendouGame"
   },
   {
-   "src": "core/game/mendou/cog.py:35:57",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/mendou/cog.py:35:57",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/game/mendou/cog.py:43:26",
    "node": "MethodCall",
    "rule": null,
@@ -79,18 +67,6 @@
    "reason": "method `items` has no rule"
   },
   {
-   "src": "core/game/mendou/cog.py:133:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/mendou/cog.py:133:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/game/mendou/cog.py:134:11",
    "node": "Call",
    "rule": null,
@@ -113,12 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/game/mendou/cog.py:140:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/mendou/cog.py:141:11",
@@ -189,10 +159,28 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/game/mendou/cog.py:133:28",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/mendou/cog.py:133:42",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
    "src": "core/game/mendou/cog.py:139:12",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/mendou/cog.py:140:26",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

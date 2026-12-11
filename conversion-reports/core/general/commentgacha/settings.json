@@ -2,9 +2,9 @@
  "source": "core/general/commentgacha/settings.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 27,
- "partial": 1,
+ "total": 42,
+ "full": 35,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/general/commentgacha/settings.py:46:0",
@@ -31,12 +31,6 @@
    "reason": "function fetch_settings: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/general/commentgacha/settings.py:25:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `COOLDOWN_PRESETS` has an unsupported type annotation"
-  },
-  {
    "src": "core/general/commentgacha/settings.py:38:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -49,6 +43,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/commentgacha/settings.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `COOLDOWN_PRESETS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

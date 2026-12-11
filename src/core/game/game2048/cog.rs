@@ -30,7 +30,14 @@
 pub const GAME_ID: &str = "game2048";
 
 pub fn board_png(game: Game2048) -> Vec<u8> {
-    let mut key = ("2048", tuple(game.board.into_iter().map(|row| tuple(row))));
+    let mut key = (
+        "2048",
+        game.board
+            .into_iter()
+            .map(|row| row.into_iter().collect::<Vec<_>>())
+            .into_iter()
+            .collect::<Vec<_>>(),
+    );
     render_cached(key, || render_2048(game.board))
 }
 

@@ -2,9 +2,9 @@
  "source": "core/game/clan/clan.py",
  "from": "python",
  "to": "rust",
- "total": 183,
- "full": 149,
- "partial": 14,
+ "total": 202,
+ "full": 168,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/clan/clan.py:23:0",
@@ -119,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `exception` has no rule"
-  },
-  {
-   "src": "core/game/clan/clan.py:64:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `LEVEL_TABLE` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -169,6 +163,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/clan.py:64:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `LEVEL_TABLE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/clan/clan.py:89:4",

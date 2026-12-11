@@ -17,6 +17,8 @@
 //! メモリ主体＋バッチフラッシュ＋原子差し替え。コインの支払いは
 //! cogs/clan.py が wallet の CAS 経路で行う。
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -110,6 +112,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -238,6 +248,19 @@ pub const POINTS_GACHA_PER_PULL: i64 = 1;
 
 pub const ACTIVITIES: (&str, &str, &str) = ("mining", "craft", "gacha");
 
+pub fn __data_LEVEL_TABLE() -> &'static Vec<(i64, i64, i64)> {
+    static DATA: std::sync::OnceLock<Vec<(i64, i64, i64)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            (1, 0, 10),
+            (2, 500, 15),
+            (3, 2000, 20),
+            (4, 5000, 30),
+            (5, 12000, 50),
+        )
+    })
+}
+
 pub const STATS_LEVEL: i64 = 3;
 
 pub const KICK_COOLDOWN_DAYS: i64 = 3;
@@ -250,8 +273,8 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn level_for(points: i64) -> i64 {
     points = (points as i64);
-    let mut level = LEVEL_TABLE[0 as usize][0 as usize];
-    for (lv, required, _cap) in LEVEL_TABLE {
+    let mut level = (__xlate_index(&__data_LEVEL_TABLE(), 0 as i64)).0;
+    for (lv, required, _cap) in __data_LEVEL_TABLE() {
         if points >= required {
             level = lv;
         }
@@ -261,17 +284,17 @@ pub fn level_for(points: i64) -> i64 {
 
 pub fn member_cap_for(points: i64) -> i64 {
     let mut level = level_for(points);
-    for (lv, _required, cap) in LEVEL_TABLE {
+    for (lv, _required, cap) in __data_LEVEL_TABLE() {
         if lv == level {
             return cap;
         }
     }
-    LEVEL_TABLE[0 as usize][2 as usize]
+    (__xlate_index(&__data_LEVEL_TABLE(), 0 as i64)).2
 }
 
 pub fn next_level_requirement(points: i64) -> Option<i64> {
     let mut level = level_for(points);
-    for (lv, required, _cap) in LEVEL_TABLE {
+    for (lv, required, _cap) in __data_LEVEL_TABLE() {
         if lv == level + 1 {
             return Some(required);
         }
@@ -299,7 +322,7 @@ pub fn normalize_name(name: String) -> String {
 
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/clan/clan.py:143:0)
 
-pub fn default_path() -> Path {
+pub fn default_path() -> PathBuf {
     std::path::PathBuf::from(std::env::var(&"CLAN_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
@@ -371,7 +394,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.game.clan.clan");
-        // UNIMPLEMENTED: annotated assignment `LEVEL_TABLE` has an unsupported type annotation (core/game/clan/clan.py:64:0)
         let mut _DEFAULT_PATH = std::env::current_exe()
             .unwrap()
             .parent()

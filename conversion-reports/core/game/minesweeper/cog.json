@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 48,
- "full": 29,
+ "full": 31,
  "partial": 3,
  "unsupported": [
   {
@@ -47,18 +47,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/game/minesweeper/cog.py:46:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `chr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/minesweeper/cog.py:46:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/minesweeper/cog.py:49:0",
@@ -125,5 +113,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

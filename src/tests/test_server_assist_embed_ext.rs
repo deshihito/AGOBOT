@@ -1,5 +1,7 @@
 //! Tests for embed builder extensions: image/fields/templates (feature gap #7).
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

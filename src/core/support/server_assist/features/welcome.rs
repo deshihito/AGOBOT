@@ -1,11 +1,7 @@
 //! Welcome and goodbye messages (ProBot-style join/leave notices).
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
+use std::path::PathBuf;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -318,6 +314,61 @@ impl __XlateBytesIO {
         target as i64
     }
 }
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -359,7 +410,7 @@ pub const DEFAULT_CARD_THEME: &str = "white";
 
 pub const _CARD_SS: i64 = 2;
 
-pub fn _repo_root() -> Path {
+pub fn _repo_root() -> PathBuf {
     _shared_repo_root()
 }
 
@@ -426,7 +477,7 @@ pub fn _font_covers_japanese(path: String) -> bool {
                     _JP_PROBE
                         .chars()
                         .map(|__c| __c.to_string())
-                        .all(|ch| cmap.contains(&ord(*ch))),
+                        .all(|ch| cmap.contains(&__xlate_ord(&*ch))),
                 );
                 None
             }));
@@ -522,7 +573,7 @@ pub fn _card_safe_name(name: String) -> String {
     .chars()
     .map(|__c| __c.to_string())
     {
-        let mut o = ord(ch);
+        let mut o = __xlate_ord(&ch);
         if o >= 126976
             || {
                 let __cmp_8 = o;
@@ -557,7 +608,7 @@ pub fn render_welcome_card(
     let mut S = _CARD_SS;
     let (mut W, mut H) = (CARD_W * S, CARD_H * S);
     fn px(v: f64) -> i64 {
-        (round(v * (S as f64)) as i64)
+        (__xlate_round_f64(v * (S as f64), None) as i64 as i64)
     }
     let mut bg = (
         todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
@@ -734,27 +785,19 @@ pub fn main() {
         let (mut CARD_W, mut CARD_H) = (1000, 360);
         let mut _REPO_ROOT = _repo_root();
         let mut _FONT_CANDIDATES = (
-            format!(
-                "{}",
-                __truediv(
-                    (__truediv(
-                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
-                        ("fonts" as f64)
-                    ) as f64),
-                    ("MPLUSRounded1c-Regular.ttf" as f64)
-                )
-            ),
-            format!(
-                "{}",
-                __truediv(
-                    (__truediv(
-                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
-                        ("fonts" as f64)
-                    ) as f64),
-                    ("HachiMaruPop-Regular.ttf" as f64)
-                )
-            ),
-            format!("{}", __truediv((_REPO_ROOT as f64), ("font.ttf" as f64))),
+            _REPO_ROOT
+                .join("assets")
+                .join("fonts")
+                .join("MPLUSRounded1c-Regular.ttf")
+                .to_string_lossy()
+                .into_owned(),
+            _REPO_ROOT
+                .join("assets")
+                .join("fonts")
+                .join("HachiMaruPop-Regular.ttf")
+                .to_string_lossy()
+                .into_owned(),
+            _REPO_ROOT.join("font.ttf").to_string_lossy().into_owned(),
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",

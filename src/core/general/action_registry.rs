@@ -20,6 +20,8 @@
 //!
 //! surfaces は入口ごとの可否（"panel" / "shortcut" / "aitools" / "palette"）が正。
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -114,6 +116,44 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_repr_str(__s: &str) -> String {
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut __out = String::new();
+    __out.push(__quote);
+    for __c in __s.chars() {
+        match __c {
+            '\\' => __out.push_str("\\\\"),
+            '\n' => __out.push_str("\\n"),
+            '\r' => __out.push_str("\\r"),
+            '\t' => __out.push_str("\\t"),
+            __c if __c == __quote => {
+                __out.push('\\');
+                __out.push(__c);
+            }
+            __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
+                __out.push_str(&format!("\\x{:02x}", __c as u32));
+            }
+            __c => __out.push(__c),
+        }
+    }
+    __out.push(__quote);
+    __out
+}
+fn __xlate_repr_vec_str(__xs: &[String]) -> String {
+    let __parts: Vec<String> = __xs.iter().map(|__s| __xlate_repr_str(__s)).collect();
+    format!("[{}]", __parts.join(", "))
+}
+fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
+    let __parts: Vec<&str> = __xs
+        .iter()
+        .map(|__b| if *__b { "True" } else { "False" })
+        .collect();
+    format!("[{}]", __parts.join(", "))
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -148,7 +188,11 @@ impl ParamSpec {
                 "ValueError",
                 format!(
                     "{}",
-                    format!("ParamSpec {}: 未知の型 {}", self.name, self.r#type)
+                    format!(
+                        "ParamSpec {}: 未知の型 {}",
+                        format!("{:?}", self.name),
+                        format!("{:?}", self.r#type)
+                    )
                 ),
             );
         }
@@ -163,12 +207,21 @@ impl ParamSpec {
         } else {
             vec![]
         };
-        if ((values).len() as i64) != ((set(values)).len() as i64) {
+        if ((values).len() as i64)
+            != ((values
+                .into_iter()
+                .copied()
+                .collect::<std::collections::HashSet<_>>())
+            .len() as i64)
+        {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "{}",
-                    format!("ParamSpec {}: choices の値が重複しています", self.name)
+                    format!(
+                        "ParamSpec {}: choices の値が重複しています",
+                        format!("{:?}", self.name)
+                    )
                 ),
             );
         }
@@ -177,7 +230,10 @@ impl ParamSpec {
                 "ValueError",
                 format!(
                     "{}",
-                    format!("ParamSpec {}: choice 型には choices が必要です", self.name)
+                    format!(
+                        "ParamSpec {}: choice 型には choices が必要です",
+                        format!("{:?}", self.name)
+                    )
                 ),
             );
         }
@@ -188,7 +244,7 @@ impl ParamSpec {
                     "{}",
                     format!(
                         "ParamSpec {}: choices は choice 型でのみ使えます",
-                        self.name
+                        format!("{:?}", self.name)
                     )
                 ),
             );
@@ -200,7 +256,7 @@ impl ParamSpec {
                     "{}",
                     format!(
                         "ParamSpec {}: min_value が max_value を上回っています",
-                        self.name
+                        format!("{:?}", self.name)
                     )
                 ),
             );
@@ -213,7 +269,7 @@ impl ParamSpec {
                         "{}",
                         format!(
                             "ParamSpec {}: 既定値が choices に含まれていません",
-                            self.name
+                            format!("{:?}", self.name)
                         )
                     ),
                 );
@@ -230,7 +286,10 @@ impl ParamSpec {
                         "ValueError",
                         format!(
                             "{}",
-                            format!("ParamSpec {}: 既定値が min_value 未満です", self.name)
+                            format!(
+                                "ParamSpec {}: 既定値が min_value 未満です",
+                                format!("{:?}", self.name)
+                            )
                         ),
                     );
                 }
@@ -239,7 +298,10 @@ impl ParamSpec {
                         "ValueError",
                         format!(
                             "{}",
-                            format!("ParamSpec {}: 既定値が max_value を超えています", self.name)
+                            format!(
+                                "ParamSpec {}: 既定値が max_value を超えています",
+                                format!("{:?}", self.name)
+                            )
                         ),
                     );
                 }
@@ -269,7 +331,10 @@ impl ActionSpec {
                 "ValueError",
                 format!(
                     "{}",
-                    format!("ActionSpec: id {} が root:value と一致しません", self.id)
+                    format!(
+                        "ActionSpec: id {} が root:value と一致しません",
+                        format!("{:?}", self.id)
+                    )
                 ),
             );
         }
@@ -278,28 +343,44 @@ impl ActionSpec {
                 "ValueError",
                 format!(
                     "{}",
-                    format!("ActionSpec {}: 未知の risk {}", self.id, self.risk)
+                    format!(
+                        "ActionSpec {}: 未知の risk {}",
+                        format!("{:?}", self.id),
+                        format!("{:?}", self.risk)
+                    )
                 ),
             );
         }
-        let mut unknown = set(self.surfaces) - SURFACE_NAMES;
+        let mut unknown = self
+            .surfaces
+            .into_iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>()
+            - SURFACE_NAMES;
         if unknown {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "{}",
-                    format!("ActionSpec {}: 未知の surfaces {}", self.id, {
-                        let mut __v = unknown.clone();
-                        __v.sort();
-                        __v
-                    })
+                    format!(
+                        "ActionSpec {}: 未知の surfaces {}",
+                        format!("{:?}", self.id),
+                        {
+                            let mut __v = unknown.clone();
+                            __v.sort();
+                            __v
+                        }
+                    )
                 ),
             );
         }
         if !(self.surfaces) {
             __xlate_raise(
                 "ValueError",
-                format!("{}", format!("ActionSpec {}: surfaces が空です", self.id)),
+                format!(
+                    "{}",
+                    format!("ActionSpec {}: surfaces が空です", format!("{:?}", self.id))
+                ),
             );
         }
         let mut names = self
@@ -307,12 +388,21 @@ impl ActionSpec {
             .into_iter()
             .map(|param| param.name)
             .collect::<Vec<_>>();
-        if ((names).len() as i64) != ((set(names)).len() as i64) {
+        if ((names).len() as i64)
+            != ((names
+                .into_iter()
+                .copied()
+                .collect::<std::collections::HashSet<_>>())
+            .len() as i64)
+        {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "{}",
-                    format!("ActionSpec {}: params の名前が重複しています", self.id)
+                    format!(
+                        "ActionSpec {}: params の名前が重複しています",
+                        format!("{:?}", self.id)
+                    )
                 ),
             );
         }
@@ -343,7 +433,9 @@ impl ActionRegistry {
         spec
     }
     // UNIMPLEMENTED: function `register_many` has unannotated parameter(s): specs (core/general/action_registry.py:390:4)
-    // UNIMPLEMENTED: function all: return type annotation has no Rust equivalent in v1 (core/general/action_registry.py:394:4)
+    pub fn all(&self) -> Vec<ActionSpec> {
+        self._by_id.values().into_iter().collect::<Vec<_>>()
+    }
     pub fn __len__(&self) -> i64 {
         ((self._by_id).len() as i64)
     }
@@ -356,15 +448,86 @@ impl ActionRegistry {
     pub fn get(&self, action_id: String, default: Option<ActionSpec>) -> Option<ActionSpec> {
         Some(self._by_id.get(action_id, default))
     }
-    // UNIMPLEMENTED: function by_root: return type annotation has no Rust equivalent in v1 (core/general/action_registry.py:409:4)
-    // UNIMPLEMENTED: function for_surface: return type annotation has no Rust equivalent in v1 (core/general/action_registry.py:412:4)
+    pub fn by_root(&self, root: String) -> Vec<ActionSpec> {
+        self._by_id
+            .values()
+            .into_iter()
+            .filter(|spec| spec.root == root)
+            .map(|spec| spec)
+            .into_iter()
+            .collect::<Vec<_>>()
+    }
+    pub fn for_surface(&self, surface: String) -> Vec<ActionSpec> {
+        self._by_id
+            .values()
+            .into_iter()
+            .filter(|spec| spec.surfaces.contains(&surface))
+            .map(|spec| spec)
+            .into_iter()
+            .collect::<Vec<_>>()
+    }
 }
 
 // UNIMPLEMENTED: function `build_general_actions` has unannotated parameter(s): general_actions, general_genres (core/general/action_registry.py:420:0)
 
+pub fn __data_VC_SHORTCUT_ACTIONS() -> &'static Vec<(String, String)> {
+    static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            ("VC参加", "join"),
+            ("VC退出", "leave"),
+            ("VC状態", "status"),
+            ("音楽操作パネル", "music_panel"),
+            ("ラジオ", "radio_panel"),
+            ("プレイリスト管理", "music_playlist"),
+            ("立体音響設定", "music_spatial"),
+            ("自動再生・再生履歴管理", "music_autoplay"),
+            ("キュー表示", "music_queue"),
+            ("楽曲検索・追加", "music_search"),
+            ("音声ファイルID一覧", "music_files"),
+            ("グロチャ自動接続設定", "gvc_auto_connect"),
+            ("録音開始", "record_start"),
+            ("録音停止", "record_stop"),
+            ("やまびこ開始", "echo_start"),
+            ("やまびこ停止", "echo_stop"),
+            ("文字起こし開始", "transcribe_start"),
+            ("文字起こし停止", "transcribe_stop"),
+            ("カラオケ開始", "karaoke_start"),
+            ("カラオケ停止", "karaoke_stop"),
+            ("ランダム通話開始", "match_start"),
+            ("ランダム通話終了", "match_stop"),
+            ("グローバルVC開始", "global_start"),
+            ("グローバルVC終了", "global_stop"),
+            ("録音状態", "record_status"),
+            ("録音音程解析", "record_pitch"),
+            ("やまびこ状態", "echo_status"),
+            ("カラオケ採点", "karaoke_score"),
+            ("ボイスチェンジャー開始", "changer_start"),
+            ("ボイスチェンジャー停止", "changer_stop"),
+            ("ボイスチェンジャー状態", "changer_status"),
+            ("グローバルVCルーム一覧", "gvc_room_list"),
+            ("メンバー確認", "gvc_members"),
+            ("グロチャ接続解除", "gvc_chat_disconnect"),
+            ("グローバルVC言語設定", "gvc_lang_setting"),
+            ("読み上げ停止", "tts_stop"),
+            ("音声トリガー一覧・削除", "trigger_panel"),
+            ("グローバルVCルーム作成", "gvc_room_create"),
+            ("グローバルVC常設ルームテーマ変更", "gvc_room_theme"),
+            ("グローバルVCルーム情報", "gvc_room_info"),
+            ("グローバルVCルーム削除", "gvc_room_delete"),
+            ("グロチャ接続", "gvc_chat_connect"),
+            ("読み上げ開始", "tts_start"),
+            ("読み上げ: 1回だけ読む", "tts_say"),
+            ("読み上げ設定", "tts_config"),
+            ("音声トリガー登録", "trigger_register"),
+            ("やまびこ遅延変更", "echo_delay"),
+        )
+    })
+}
+
 pub fn build_vc_actions() -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = vec![];
-    for (label, value) in VC_SHORTCUT_ACTIONS {
+    for (label, value) in __data_VC_SHORTCUT_ACTIONS() {
         // UNIMPLEMENTED: annotated assignment `kwargs` has an unsupported type annotation (core/general/action_registry.py:574:8)
         if VC_FORM_ACTION_VALUES.contains(&value) {
             // UNIMPLEMENTED: assignment target is unsupported (core/general/action_registry.py:576:12)
@@ -420,7 +583,7 @@ pub fn default_registry() -> ActionRegistry {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut PARAM_TYPES = frozenset(std::collections::HashSet::from([
+        let mut PARAM_TYPES = std::collections::HashSet::from([
             "text".to_string(),
             "int".to_string(),
             "number".to_string(),
@@ -431,25 +594,37 @@ pub fn main() {
             "channel".to_string(),
             "role".to_string(),
             "duration".to_string(),
-        ]));
-        let mut SURFACE_NAMES = frozenset(std::collections::HashSet::from([
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+        let mut SURFACE_NAMES = std::collections::HashSet::from([
             "panel".to_string(),
             "shortcut".to_string(),
             "aitools".to_string(),
             "palette".to_string(),
-        ]));
-        let mut RISK_LEVELS = frozenset(std::collections::HashSet::from([
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+        let mut RISK_LEVELS = std::collections::HashSet::from([
             "safe".to_string(),
             "confirm".to_string(),
             "blocked".to_string(),
-        ]));
-        let mut ALL_SURFACES = frozenset(std::collections::HashSet::from([
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+        let mut ALL_SURFACES = std::collections::HashSet::from([
             "panel".to_string(),
             "shortcut".to_string(),
             "aitools".to_string(),
             "palette".to_string(),
-        ]));
-        let mut AI_BLOCKED_IDS = frozenset(std::collections::HashSet::from([
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+        let mut AI_BLOCKED_IDS = std::collections::HashSet::from([
             "general:pay".to_string(),
             "general:token_buy".to_string(),
             "general:token_sell".to_string(),
@@ -504,8 +679,11 @@ pub fn main() {
             "support:moderation_log".to_string(),
             "vc:record_start".to_string(),
             "vc:transcribe_start".to_string(),
-        ]));
-        let mut MESSAGE_SHORTCUT_BLOCKED_IDS = frozenset(std::collections::HashSet::from([
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+        let mut MESSAGE_SHORTCUT_BLOCKED_IDS = std::collections::HashSet::from([
             "general:miq_settings".to_string(),
             "general:ai_default".to_string(),
             "general:reasoning_default".to_string(),
@@ -523,15 +701,21 @@ pub fn main() {
             "general:miq_refuse".to_string(),
             "general:fujo_status".to_string(),
             "general:daily_report".to_string(),
-        ]));
-        let mut AI_CONFIRM_IDS = frozenset(std::collections::HashSet::from([
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+        let mut AI_CONFIRM_IDS = std::collections::HashSet::from([
             "vc:echo_start".to_string(),
             "vc:karaoke_start".to_string(),
             "vc:global_start".to_string(),
             "vc:match_start".to_string(),
             "vc:changer_start".to_string(),
-        ]));
-        let mut SUPPORT_AI_EXCLUDED_VALUES = frozenset(std::collections::HashSet::from([
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+        let mut SUPPORT_AI_EXCLUDED_VALUES = std::collections::HashSet::from([
             "sticky".to_string(),
             "giveaway".to_string(),
             "auth_panel".to_string(),
@@ -569,9 +753,11 @@ pub fn main() {
             "binjou_custom".to_string(),
             "quest_manual".to_string(),
             "commentgacha".to_string(),
-        ]));
-        // UNIMPLEMENTED: annotated assignment `VC_SHORTCUT_ACTIONS` has an unsupported type annotation (core/general/action_registry.py:442:0)
-        let mut VC_FORM_ACTION_VALUES = frozenset(std::collections::HashSet::from([
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+        let mut VC_FORM_ACTION_VALUES = std::collections::HashSet::from([
             "gvc_room_create".to_string(),
             "gvc_room_theme".to_string(),
             "gvc_room_info".to_string(),
@@ -585,7 +771,10 @@ pub fn main() {
             "echo_delay".to_string(),
             "music_search".to_string(),
             "gvc_auto_connect".to_string(),
-        ]));
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
         // UNIMPLEMENTED: annotated assignment `_CHANGER_PARAMS` has an unsupported type annotation (core/general/action_registry.py:495:0)
         // UNIMPLEMENTED: annotated assignment `VC_ACTION_PARAMS` has an unsupported type annotation (core/general/action_registry.py:504:0)
         let mut _default_registry: Option<ActionRegistry> = ();

@@ -182,6 +182,61 @@ impl __XlateLogger {
         self.emit(50, msg);
     }
 }
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -251,7 +306,7 @@ pub fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {
     if freq < 27.5 || freq > 4186.0 {
         return None;
     }
-    let mut midi_num = (round(69 + 12 * math.log2(__truediv(freq, 440.0))) as i64);
+    let mut midi_num = (69 + 12 * math.log2(__truediv(freq, 440.0)) as i64);
     let mut idx = __pymod(midi_num, 12);
     let mut octave = __floordiv(midi_num, 12) - 1;
     Some((
@@ -279,7 +334,7 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
         return vec![];
     }
     let mut sorted_peaks = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-    let (mut results, mut seen_midi) = (vec![], set());
+    let (mut results, mut seen_midi) = (vec![], std::collections::HashSet::new());
     for p in sorted_peaks {
         let mut res = freq_to_notes(freqs[p]);
         if {

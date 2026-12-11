@@ -2,9 +2,9 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 174,
- "full": 135,
- "partial": 11,
+ "total": 172,
+ "full": 133,
+ "partial": 13,
  "unsupported": [
   {
    "src": "deploy/write_build_status.py:19:0",
@@ -161,18 +161,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `os.replace` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:27:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:28:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `re.compile` has no rule"
   }
  ],
  "partial_notes": [
@@ -217,6 +205,18 @@
    "node": "With",
    "rule": "py-with-open",
    "reason": "with open(..., 'w') lowered to std::fs file handle"
+  },
+  {
+   "src": "deploy/write_build_status.py:27:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "deploy/write_build_status.py:28:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   }
  ],
  "llm_filled": 0,

@@ -2,16 +2,10 @@
  "source": "core/support/person_analysis/metrics.py",
  "from": "python",
  "to": "rust",
- "total": 256,
- "full": 205,
- "partial": 18,
+ "total": 288,
+ "full": 243,
+ "partial": 27,
  "unsupported": [
-  {
-   "src": "core/support/person_analysis/metrics.py:24:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function nodes_of: return type annotation has no Rust equivalent in v1"
-  },
   {
    "src": "core/support/person_analysis/metrics.py:41:0",
    "node": "Function",
@@ -23,36 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:113:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `undirected` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:115:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:115:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:117:39",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:117:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
   },
   {
    "src": "core/support/person_analysis/metrics.py:118:12",
@@ -67,58 +31,16 @@
    "reason": "method `add` has no rule"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:120:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `seen` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:121:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `groups` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:125:8",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `group` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:127:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
    "src": "core/support/person_analysis/metrics.py:129:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:130:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:133:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:136:4",
+   "src": "core/support/person_analysis/metrics.py:136:40",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:136:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sort` has no rule"
+   "reason": "unknown function `min` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/person_analysis/metrics.py:157:19",
@@ -143,18 +65,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:168:48",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:168:48",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/person_analysis/metrics.py:170:4",
@@ -219,6 +129,30 @@
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/person_analysis/metrics.py:25:22",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:26:16",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:26:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:27:8",
+   "node": "Call",
+   "rule": "py-set-method",
+   "reason": "set update lowered to HashSet extend"
+  },
+  {
    "src": "core/support/person_analysis/metrics.py:33:15",
    "node": "Call",
    "rule": "py-dict-method",
@@ -231,10 +165,22 @@
    "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
+   "src": "core/support/person_analysis/metrics.py:113:38",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "core/support/person_analysis/metrics.py:114:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:115:35",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/person_analysis/metrics.py:116:8",
@@ -243,10 +189,28 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/person_analysis/metrics.py:117:39",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:120:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/support/person_analysis/metrics.py:122:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:125:26",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/person_analysis/metrics.py:131:12",

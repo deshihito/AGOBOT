@@ -4,6 +4,8 @@
 //! watch pages without login (title/duration/audio formats for sm9), so only
 //! URL routing was missing.
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

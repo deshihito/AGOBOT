@@ -1,5 +1,7 @@
 //! Retry only API responses known to have failed before SQL execution.
 
+use std::collections::HashSet;
+
 // from __future__ import annotations (compile-time only)
 
 // import time (mapped)
@@ -18,7 +20,8 @@ pub fn is_transient_error(exc: BaseException) -> bool {
 
 pub fn main() {
     let mut T = TypeVar("T");
-    let mut TRANSIENT_CODES = frozenset(std::collections::HashSet::from([
-        "API_UNAVAILABLE".to_string()
-    ]));
+    let mut TRANSIENT_CODES = std::collections::HashSet::from(["API_UNAVAILABLE".to_string()])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
 }

@@ -7,6 +7,8 @@
 //! - ステータススナップショット: メモリ系の任意項目が、渡したときだけ
 //!   含まれること（従来の形は完全一致のまま）。
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,

@@ -9,6 +9,8 @@
 //! - 会話履歴には生成された原文がそのまま保存されること
 //! - フラグ付きペイロードは英語ロケールでも localize_kwargs で不変なこと
 
+use std::path::PathBuf;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();

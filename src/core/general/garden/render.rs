@@ -228,10 +228,7 @@ pub fn _bonsai_trunk_points(r#trait: String, cx: f64, base_y: f64, height: f64) 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _FONT_PATH = __truediv(
-            (crate::core::support::data_paths::repo_root() as f64),
-            ("font.ttf" as f64),
-        );
+        let mut _FONT_PATH = crate::core::support::data_paths::repo_root().join("font.ttf");
         let mut CELL = __floordiv(WIDTH, crate::core::general::garden::garden::POT_COUNT);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
