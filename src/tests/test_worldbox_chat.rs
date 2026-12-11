@@ -137,17 +137,37 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 // UNIMPLEMENTED: class FakeKV: field `records` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_chat.py:9:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_worldbox_chat.py:30:0)
+// UNIMPLEMENTED: return type of `entry` cannot be determined uniquely from its return statements (tests/test_worldbox_chat.py:30:0)
 
 pub fn test_parse_valid_and_invalid() {
-    if !(chat.parse_outbox_entry(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).is_some()) { __xlate_raise("AssertionError", String::new()); }
-    if !(chat.parse_outbox_entry(entry()).is_none()) {
+    if !(chat.parse_outbox_entry(entry(HashMap::new())).is_some()) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(chat.parse_outbox_entry(entry()).is_none()) {
+    if !(chat
+        .parse_outbox_entry(entry(HashMap::from([(
+            "channelId".to_string(),
+            serde_json::json!("abc"),
+        )])))
+        .is_none())
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(chat.parse_outbox_entry(entry()).is_none()) {
+    if !(chat
+        .parse_outbox_entry(entry(HashMap::from([(
+            "text".to_string(),
+            serde_json::json!(""),
+        )])))
+        .is_none())
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chat
+        .parse_outbox_entry(entry(HashMap::from([(
+            "status".to_string(),
+            serde_json::json!("sent"),
+        )])))
+        .is_none())
+    {
         __xlate_raise("AssertionError", String::new());
     }
     if !(chat.parse_outbox_entry("not json").is_none()) {
@@ -161,9 +181,7 @@ pub fn test_parse_valid_and_invalid() {
 pub fn test_poll_sends_and_deletes() {
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:56:4)
-    let mut kv = FakeKV::new(
-        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
-    );
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry(HashMap::new()) }));
     let mut worker = chat.WorldBoxChatWorker();
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 1) {
@@ -179,9 +197,7 @@ pub fn test_poll_sends_and_deletes() {
 
 pub fn test_poll_keeps_failed_for_retry() {
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:69:4)
-    let mut kv = FakeKV::new(
-        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
-    );
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry(HashMap::new()) }));
     let mut worker = chat.WorldBoxChatWorker();
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 0) {
@@ -205,7 +221,7 @@ pub fn test_poll_cleans_broken_and_expired() {
         - 60.0)
         * 1000.0 as i64);
     let mut kv = FakeKV::new(
-        serde_json::json!({ "broken": HashMap::from([("id".to_string(), 123)]), "expired": entry() }),
+        serde_json::json!({ "broken": HashMap::from([("id".to_string(), 123)]), "expired": entry(HashMap::from([("id".to_string(), serde_json::json!("m2")), ("at".to_string(), serde_json::json!(old_ms))])) }),
     );
     let mut worker = chat.WorldBoxChatWorker();
     let mut handled = __xlate_block_on(worker.poll_once());
@@ -239,9 +255,7 @@ pub fn test_poll_kv_failure_returns_zero() {
 pub fn test_poll_claims_before_send() {
     let mut seen = serde_json::json!({});
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:113:4)
-    let mut kv = FakeKV::new(
-        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
-    );
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry(HashMap::new()) }));
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 1) {
         __xlate_raise("AssertionError", String::new());
@@ -255,21 +269,24 @@ pub fn test_poll_claims_before_send() {
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(seen
-        .get("claim")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
-        .clone()
-        .is_object()
-        && __truthy(
-            &seen
-                .get("claim")
+    if !({
+        let __v = (seen
+            .get("claim")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
+            .clone()
+            .is_object())
+        .clone();
+        if __v {
+            seen.get("claim")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
                 .clone()
                 .get("token")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "token")))
-                .clone(),
-        ))
-    {
+                .clone()
+        } else {
+            __v
+        }
+    }) {
         __xlate_raise("AssertionError", String::new());
     }
     if !(kv.deleted == vec!["m1".to_string()]) {
@@ -281,9 +298,7 @@ pub fn test_poll_no_resend_when_delete_fails() {
     // UNIMPLEMENTED: class DeleteFailsKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:128:4)
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:134:4)
-    let mut kv = DeleteFailsKV(
-        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
-    );
+    let mut kv = DeleteFailsKV(serde_json::json!({ "m1": entry(HashMap::new()) }));
     let mut worker = chat.WorldBoxChatWorker();
     __xlate_block_on(worker.poll_once());
     if !(sent == vec!["こんにちは".to_string()]) {
@@ -305,7 +320,9 @@ pub fn test_poll_drops_stale_claim_without_resend() {
         - crate::core::general::circulation::worldbox_chat::CLAIM_STALE_SECONDS
         - 10.0)
         * 1000.0 as i64);
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
+    let mut kv = FakeKV::new(
+        serde_json::json!({ "m1": entry(HashMap::from([("status".to_string(), serde_json::json!("sending")), ("claim".to_string(), serde_json::json!({ "token": "old", "at": old_ms }))])) }),
+    );
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 1) {
         __xlate_raise("AssertionError", String::new());
@@ -326,7 +343,9 @@ pub fn test_poll_skips_fresh_claim_from_other_worker() {
         .unwrap()
         .as_secs_f64()
         * 1000.0 as i64);
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
+    let mut kv = FakeKV::new(
+        serde_json::json!({ "m1": entry(HashMap::from([("status".to_string(), serde_json::json!("sending")), ("claim".to_string(), serde_json::json!({ "token": "other", "at": now_ms }))])) }),
+    );
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
@@ -345,9 +364,7 @@ pub fn test_poll_skips_fresh_claim_from_other_worker() {
 pub fn test_poll_releases_claim_on_send_failure() {
     let mut calls = HashMap::from([("n".to_string(), 0)]);
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:184:4)
-    let mut kv = FakeKV::new(
-        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
-    );
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry(HashMap::new()) }));
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
@@ -373,9 +390,7 @@ pub fn test_poll_claim_lost_race_skips_send() {
     // UNIMPLEMENTED: class RaceLostKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:202:4)
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:210:4)
-    let mut kv = RaceLostKV(
-        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
-    );
+    let mut kv = RaceLostKV(serde_json::json!({ "m1": entry(HashMap::new()) }));
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
@@ -388,7 +403,10 @@ pub fn test_poll_claim_lost_race_skips_send() {
 pub fn test_event_entry_length_and_event_sender_dispatch() {
     let mut long_text =
         "x" * (crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT + 20);
-    let mut parsed_event = chat.parse_outbox_entry(entry());
+    let mut parsed_event = chat.parse_outbox_entry(entry(HashMap::from([
+        ("kind".to_string(), serde_json::json!("event")),
+        ("text".to_string(), serde_json::json!(long_text)),
+    ])));
     if !(parsed_event.is_some()) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -400,7 +418,10 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
     {
         __xlate_raise("AssertionError", String::new());
     }
-    let mut parsed_chat = chat.parse_outbox_entry(entry());
+    let mut parsed_chat = chat.parse_outbox_entry(entry(HashMap::from([(
+        "text".to_string(),
+        serde_json::json!(long_text),
+    )])));
     if !(parsed_chat.is_some()) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -416,7 +437,9 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
     let mut events = vec![];
     // UNIMPLEMENTED: function `chat_sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:235:4)
     // UNIMPLEMENTED: function `event_sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:239:4)
-    let mut kv = FakeKV::new(serde_json::json!({ "c1": entry(), "e1": entry() }));
+    let mut kv = FakeKV::new(
+        serde_json::json!({ "c1": entry(HashMap::from([("id".to_string(), serde_json::json!("c1")), ("text".to_string(), serde_json::json!("会話"))])), "e1": entry(HashMap::from([("id".to_string(), serde_json::json!("e1")), ("kind".to_string(), serde_json::json!("event")), ("name".to_string(), serde_json::json!("戦争")), ("text".to_string(), serde_json::json!("宣戦布告")), ("at".to_string(), serde_json::json!((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() * 1000.0 as i64) + 1))])) }),
+    );
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 2) {
         __xlate_raise("AssertionError", String::new());

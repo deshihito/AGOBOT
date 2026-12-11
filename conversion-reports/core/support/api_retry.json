@@ -28,7 +28,7 @@
    "src": "core/support/api_retry.py:18:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `run_with_retry` has unannotated parameter(s): operation"
   },
   {
    "src": "core/support/api_retry.py:8:4",

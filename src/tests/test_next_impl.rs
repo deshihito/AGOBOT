@@ -32,7 +32,7 @@
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_next_impl.py:28:0)
+// import types (SimpleNamespace mapped)
 
 // project import `core.general` resolved via crate::
 
@@ -76,7 +76,7 @@
 
 // UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_next_impl.py:97:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_next_impl.py:105:0)
+// UNIMPLEMENTED: function `_circulation_cog` has unannotated parameter(s): tmp, wallet, bot_cogs (tests/test_next_impl.py:105:0)
 
 // UNIMPLEMENTED: class CoinDistributionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_next_impl.py:128:0)
 

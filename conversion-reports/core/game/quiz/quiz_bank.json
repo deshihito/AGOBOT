@@ -10,7 +10,7 @@
    "src": "core/game/quiz/quiz_bank.py:65:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `get_questions` has unannotated parameter(s): rng"
   },
   {
    "src": "core/game/quiz/quiz_bank.py:69:0",

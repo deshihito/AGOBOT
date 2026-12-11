@@ -68,7 +68,7 @@ impl __XlateLogger {
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_gauge (core/general/gauge/cog.py:18:0)
+pub use crate::core::game::hub::board_image::render_gauge;
 
 pub use crate::core::game::hub::game_v2::text_panel;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/general/gauge/cog.py:19:0)

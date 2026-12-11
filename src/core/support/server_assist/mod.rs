@@ -94,13 +94,13 @@ pub fn section(key: String) -> String {
 
 // UNIMPLEMENTED: function get_settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/__init__.py:46:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/__init__.py:50:0)
+// UNIMPLEMENTED: function update_settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/__init__.py:50:0)
 
 // UNIMPLEMENTED: function `has_manage_permission` has unannotated parameter(s): interaction (core/support/server_assist/__init__.py:56:0)
 
 // UNIMPLEMENTED: function `as_int` has unannotated parameter(s): value (core/support/server_assist/__init__.py:64:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/__init__.py:68:0)
+// UNIMPLEMENTED: function `register_persistent_views` has unannotated parameter(s): cog (core/support/server_assist/__init__.py:68:0)
 
 // UNIMPLEMENTED: function `usable_text_channels` has unannotated parameter(s): guild (core/support/server_assist/__init__.py:80:0)
 
@@ -108,10 +108,34 @@ pub fn section(key: String) -> String {
 
 // UNIMPLEMENTED: function `format_template` has unannotated parameter(s): member, guild (core/support/server_assist/__init__.py:122:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/__init__.py:145:0)
+pub fn discover_features(refresh: bool) -> Vec<Feature> {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/__init__.py:147:4)
+    if _features.is_some() && !(refresh) {
+        return _features.into_iter().collect::<Vec<_>>();
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_features, package) escape into enclosing scope (core/support/server_assist/__init__.py:151:4)
+    let mut found: Vec<Feature> = vec![];
+    for info in {
+        let mut __v = pkgutil.iter_modules(package.__path__).clone();
+        __v.sort();
+        __v
+    } {
+        if info.name.startswith("_") {
+            continue;
+        }
+        let mut module_name = format!("{}.{}", FEATURE_PACKAGE, info.name);
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/__init__.py:163:8)
+    }
+    let mut _features = {
+        let mut __v = found.clone();
+        __v.sort();
+        __v
+    };
+    _features.iter().cloned().collect::<Vec<_>>()
+}
 
 pub fn find_feature(key: String) -> Option<Feature> {
-    for feature in todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") {
+    for feature in discover_features(false) {
         if Feature::__classvar_key() == key {
             return Some(feature);
         }

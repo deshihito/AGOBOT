@@ -306,18 +306,18 @@ pub fn build_url(topic_key: String) -> String {
 
 pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/general/news/feeds.py:103:4)
-    let mut articles = if data.is_object() {
+    let mut articles = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         data.get("articles")
     } else {
         ()
     };
-    if !(articles.is_array()) {
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
         return vec![];
     }
     let mut items: Vec<NewsItem> = vec![];
     let mut seen_links: HashSet<String> = std::collections::HashSet::new();
     for entry in articles {
-        if !(entry.is_object()) {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
             continue;
         }
         let mut title = format!("{}", entry.get("title") || !("").is_empty())

@@ -9,6 +9,8 @@
 //! - 週次還流などの出口系は DB 行への CAS で適用される
 //! - snapshot は他経路（Web 直接適用）の変更を取り込む
 
+use std::collections::HashMap;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -313,7 +315,27 @@ pub const _STATE_KEYS: (&str, &str, &str, &str, &str, &str, &str, &str, &str) = 
 
 // UNIMPLEMENTED: class _TableQuery: field `_client` has no usable type annotation (from the __init__ parameter) (tests/test_economy_pool_db.py:51:0)
 
-// UNIMPLEMENTED: class _FakeDbClient: field `fail_rpc` has no usable type annotation (from the __init__ parameter) (tests/test_economy_pool_db.py:85:0)
+pub struct _FakeDbClient {
+    pub fail_rpc: bool,
+}
+impl _FakeDbClient {
+    pub fn new(fail_rpc: bool) -> Self {
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_economy_pool_db.py:89:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_economy_pool_db.py:91:8)
+        Self { fail_rpc }
+    }
+    // UNIMPLEMENTED: function `rpc` has unannotated parameter(s): name, params (tests/test_economy_pool_db.py:94:4)
+    // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_economy_pool_db.py:97:4)
+    pub fn _ensure_row(&self) {
+        if self.row.is_none() {
+            self.row = _STATE_KEYS
+                .into_iter()
+                .map(|key| (key, if key == "last_release_date" { () } else { 0 }))
+                .collect::<std::collections::HashMap<_, _>>();
+        }
+    }
+    // UNIMPLEMENTED: function `apply_rpc` has unannotated parameter(s): name, params (tests/test_economy_pool_db.py:105:4)
+}
 
 // UNIMPLEMENTED: class EconomyPoolDbTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_pool_db.py:162:0)
 

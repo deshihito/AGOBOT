@@ -111,7 +111,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_globalchat_moderation.py:5:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_globalchat_moderation.py:6:0)
 

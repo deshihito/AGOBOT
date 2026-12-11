@@ -131,7 +131,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: class FakeKV: field `records` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_market_bridge.py:65:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_worldbox_market_bridge.py:79:0)
+// UNIMPLEMENTED: function `make_bridge` has unannotated parameter(s): kv, buy, sell, convert, store (tests/test_worldbox_market_bridge.py:79:0)
 
 // UNIMPLEMENTED: class PollOnceTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_worldbox_market_bridge.py:99:0)
 

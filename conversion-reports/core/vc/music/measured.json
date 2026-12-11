@@ -2,16 +2,10 @@
  "source": "core/vc/music/measured.py",
  "from": "python",
  "to": "rust",
- "total": 202,
- "full": 190,
+ "total": 203,
+ "full": 193,
  "partial": 8,
  "unsupported": [
-  {
-   "src": "core/vc/music/measured.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): shared_asset_path"
-  },
   {
    "src": "core/vc/music/measured.py:16:0",
    "node": "Import",
@@ -23,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `load_speakers` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/vc/music/measured.py:20:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `shared_asset_path` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

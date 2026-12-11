@@ -107,7 +107,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_server_assist_warnings_escalation.py:8:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_server_assist_warnings_escalation.py:9:0)
 
@@ -121,7 +121,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_server_assist_warnings_escalation.py:19:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_server_assist_warnings_escalation.py:22:0)
+// UNIMPLEMENTED: return type of `make_current` cannot be determined uniquely from its return statements (tests/test_server_assist_warnings_escalation.py:22:0)
 
 // UNIMPLEMENTED: class EscalationLogicTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_server_assist_warnings_escalation.py:33:0)
 

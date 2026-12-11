@@ -2,21 +2,15 @@
  "source": "tests/test_ai_history.py",
  "from": "python",
  "to": "rust",
- "total": 16,
- "full": 6,
- "partial": 1,
+ "total": 26,
+ "full": 13,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_ai_history.py:4:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_ai_history.py:6:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_ai_history.py:12:0",
@@ -37,10 +31,10 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_ai_history.py:113:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_message` cannot be determined uniquely from its return statements"
+   "src": "tests/test_ai_history.py:115:19",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
    "src": "tests/test_ai_history.py:123:0",
@@ -67,9 +61,35 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_ai_history.py:6:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_ai_history.py:113:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_message` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_ai_history.py:114:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ai_history.py:116:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

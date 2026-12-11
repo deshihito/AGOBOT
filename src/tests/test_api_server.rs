@@ -1,3 +1,7 @@
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_api_server.py:1:0)
 
 // UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_api_server.py:2:0)
@@ -25,7 +29,9 @@ impl _FakeConnection {
         // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_api_server.py:45:8)
     }
     // UNIMPLEMENTED: function `execute` has unannotated parameter(s): _statement (tests/test_api_server.py:47:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_api_server.py:50:4)
+    pub fn cursor(&self, _kwargs: HashMap<String, Value>) -> _FakeCursor {
+        _FakeCursor::new(self)
+    }
 }
 
 // UNIMPLEMENTED: class _FakePool: field `opened` has no usable type annotation (from the __init__ parameter) (tests/test_api_server.py:54:0)

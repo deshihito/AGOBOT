@@ -2,21 +2,15 @@
  "source": "tests/test_disboard_rta_rich_content.py",
  "from": "python",
  "to": "rust",
- "total": 45,
- "full": 27,
- "partial": 8,
+ "total": 49,
+ "full": 30,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_rich_content.py:12:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:13:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_disboard_rta_rich_content.py:21:0",
@@ -34,25 +28,19 @@
    "src": "tests/test_disboard_rta_rich_content.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_message` has unannotated parameter(s): author_id, embeds, components, content"
   },
   {
    "src": "tests/test_disboard_rta_rich_content.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_embed` has unannotated parameter(s): description, fields"
   },
   {
    "src": "tests/test_disboard_rta_rich_content.py:63:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `text_display` has unannotated parameter(s): text"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:67:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "tests/test_disboard_rta_rich_content.py:71:0",
@@ -79,6 +67,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:13:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:67:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `container` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_rich_content.py:68:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_disboard_rta_rich_content.py:17:4",

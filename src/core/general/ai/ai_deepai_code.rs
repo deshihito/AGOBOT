@@ -756,7 +756,17 @@ pub fn machine_fingerprint() -> String {
     __XlateHash::new("sha256", &raw.as_bytes().to_vec()).hexdigest()
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_deepai_code.py:114:0)
+pub fn build_headers(lane: Option<String>) -> HashMap<String, String> {
+    let mut headers = serde_json::json!({ "Api-Key": api_key(), "User-Agent": USER_AGENT, "X-DeepAI-Code-Instance": _INSTANCE_ID });
+    let mut fingerprint = machine_fingerprint();
+    if !(fingerprint).is_empty() {
+        headers["X-DeepAI-Code-Machine"] = serde_json::json!(fingerprint);
+    }
+    if (lane).is_some() {
+        headers["X-DeepAI-Code-Theos"] = serde_json::json!(lane);
+    }
+    headers
+}
 
 // UNIMPLEMENTED: function `ensure_system_message` has unannotated parameter(s): messages (core/general/ai/ai_deepai_code.py:129:0)
 
@@ -765,7 +775,7 @@ pub fn _retry_after(value: Option<String>) -> f64 {
     (1.0).max(std::cmp::min(seconds, 30.0))
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_deepai_code.py:148:0)
+// UNIMPLEMENTED: function `_request` has unannotated parameter(s): session (core/general/ai/ai_deepai_code.py:148:0)
 
 // UNIMPLEMENTED: function `_raise_for_status` has unannotated parameter(s): payload (core/general/ai/ai_deepai_code.py:167:0)
 
@@ -854,9 +864,9 @@ pub async fn _ensure_free_model(bare: String) {
 
 // UNIMPLEMENTED: function fetch_theos: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_deepai_code.py:350:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_deepai_code.py:361:0)
+// UNIMPLEMENTED: function `chat_completion` has unannotated parameter(s): messages, tools, tool_choice (core/general/ai/ai_deepai_code.py:361:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_deepai_code.py:408:0)
+// UNIMPLEMENTED: function `chat` has unannotated parameter(s): messages (core/general/ai/ai_deepai_code.py:408:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

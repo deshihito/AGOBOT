@@ -402,7 +402,7 @@ pub fn _duration(seconds: f64) -> String {
 
 // UNIMPLEMENTED: function `_elapsed_or_none` has unannotated parameter(s): row (core/game/sokunuke_rta/cog.py:135:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/sokunuke_rta/cog.py:144:0)
+// UNIMPLEMENTED: function `_rank_of` has unannotated parameter(s): rows (core/game/sokunuke_rta/cog.py:144:0)
 
 // UNIMPLEMENTED: function `_human_voice_states` has unannotated parameter(s): guild (core/game/sokunuke_rta/cog.py:157:0)
 

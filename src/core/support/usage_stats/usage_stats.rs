@@ -501,7 +501,7 @@ pub fn share_percent(count: i64, total: i64) -> f64 {
     __truediv(((count as f64) * 100.0 as f64), (total as f64))
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/usage_stats/usage_stats.py:226:0)
+// UNIMPLEMENTED: function `format_top_lines` has unannotated parameter(s): label_for (core/support/usage_stats/usage_stats.py:226:0)
 
 pub fn get_store() -> UsageStatsStore {
     // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/usage_stats/usage_stats.py:255:4)

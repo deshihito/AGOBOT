@@ -2,8 +2,8 @@
  "source": "tools/coin_distribution.py",
  "from": "python",
  "to": "rust",
- "total": 299,
- "full": 234,
+ "total": 293,
+ "full": 226,
  "partial": 30,
  "unsupported": [
   {
@@ -61,10 +61,22 @@
    "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
   },
   {
+   "src": "tools/coin_distribution.py:113:38",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "tools/coin_distribution.py:113:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tools/coin_distribution.py:114:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tools/coin_distribution.py:118:27",
@@ -81,8 +93,8 @@
   {
    "src": "tools/coin_distribution.py:119:11",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tools/coin_distribution.py:124:13",

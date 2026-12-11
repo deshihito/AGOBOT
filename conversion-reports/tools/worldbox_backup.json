@@ -2,8 +2,8 @@
  "source": "tools/worldbox_backup.py",
  "from": "python",
  "to": "rust",
- "total": 156,
- "full": 120,
+ "total": 157,
+ "full": 122,
  "partial": 15,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "tools/worldbox_backup.py:84:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `restore_all` has unannotated parameter(s): data"
   },
   {
    "src": "tools/worldbox_backup.py:103:13",
@@ -119,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tools/worldbox_backup.py:119:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tools/worldbox_backup.py:120:20",

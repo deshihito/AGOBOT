@@ -15,6 +15,12 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -202,9 +208,215 @@ pub fn in_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
         .sum::<i64>()
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/person_analysis/metrics.py:41:0)
+pub fn pagerank(
+    edges: HashMap<i64, HashMap<i64, i64>>,
+    damping: f64,
+    tol: f64,
+    max_iter: i64,
+) -> HashMap<i64, f64> {
+    let mut nodes = {
+        let mut __v = nodes_of(edges).clone();
+        __v.sort();
+        __v
+    };
+    let mut n = ((nodes).len() as i64);
+    if n == 0 {
+        return HashMap::new();
+    }
+    let mut out_weight = nodes
+        .iter()
+        .map(|u| {
+            (
+                *u,
+                edges
+                    .get(&*u)
+                    .cloned()
+                    .unwrap_or(serde_json::json!({}))
+                    .values()
+                    .cloned()
+                    .collect::<Vec<_>>()
+                    .iter()
+                    .cloned()
+                    .sum::<i64>(),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut rank = nodes
+        .iter()
+        .map(|u| (*u, __truediv(1.0, (n as f64))))
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut base = __truediv(1.0 - damping, (n as f64));
+    for _ in 0..max_iter {
+        let mut dangling = nodes
+            .iter()
+            .filter(|u| {
+                out_weight
+                    .get(&**u)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", **u)))
+                    .clone()
+                    == 0
+            })
+            .map(|u| {
+                rank.get(&*u)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *u)))
+                    .clone()
+            })
+            .sum::<i64>();
+        let mut new = nodes
+            .iter()
+            .map(|v| {
+                (
+                    *v,
+                    base + __truediv(damping * (dangling as f64), (n as f64)),
+                )
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        for u in nodes.iter().cloned() {
+            let mut weight = out_weight
+                .get(&u)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
+                .clone();
+            if weight == 0 {
+                continue;
+            }
+            let mut share = __truediv(
+                damping
+                    * rank
+                        .get(&u)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
+                        .clone(),
+                (weight as f64),
+            );
+            for (v, w) in edges
+                .get(&u)
+                .cloned()
+                .unwrap_or(serde_json::json!({}))
+                .iter()
+            {
+                new.get(&v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
+                    .clone() += share * w;
+            }
+        }
+        let mut delta = nodes
+            .iter()
+            .map(|v| {
+                (new.get(&*v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *v)))
+                    .clone()
+                    - rank
+                        .get(&*v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *v)))
+                        .clone())
+                .abs()
+            })
+            .sum::<i64>();
+        rank = new;
+        if (delta as f64) < tol {
+            break;
+        }
+    }
+    rank
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/person_analysis/metrics.py:68:0)
+pub fn betweenness(
+    edges: HashMap<i64, HashMap<i64, i64>>,
+    max_nodes: i64,
+) -> Option<HashMap<i64, f64>> {
+    let mut nodes = nodes_of(edges);
+    if ((nodes).len() as i64) > max_nodes {
+        return None;
+    }
+    let mut adjacency = nodes
+        .iter()
+        .map(|u| {
+            (*u, {
+                let mut __v = edges
+                    .get(&*u)
+                    .cloned()
+                    .unwrap_or(serde_json::json!({}))
+                    .clone();
+                __v.sort();
+                __v
+            })
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut centrality = nodes
+        .iter()
+        .map(|v| (*v, 0.0))
+        .collect::<std::collections::HashMap<_, _>>();
+    for s in {
+        let mut __v = nodes.clone();
+        __v.sort();
+        __v
+    }
+    .iter()
+    .cloned()
+    {
+        let mut stack: Vec<i64> = vec![];
+        let mut predecessors: HashMap<i64, Vec<i64>> = nodes
+            .iter()
+            .map(|w| (*w, vec![]))
+            .collect::<std::collections::HashMap<_, _>>(
+        );
+        let mut sigma = dict.fromkeys(nodes, 0);
+        // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:83:8)
+        let mut dist = dict.fromkeys(nodes, -1);
+        // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:85:8)
+        let mut queue = deque(vec![s]);
+        while queue {
+            let mut v = queue.popleft();
+            stack.push(v);
+            for w in adjacency.get(&v).cloned().unwrap_or(()).into_iter() {
+                if dist[w] < 0 {
+                    queue.push(w);
+                    // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:93:20)
+                }
+                if dist[w] == dist[v] + 1 {
+                    sigma[w] += sigma[v];
+                    predecessors
+                        .get(&w)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                        .clone()
+                        .push(v);
+                }
+            }
+        }
+        let mut delta = dict.fromkeys(nodes, 0.0);
+        while !(stack).is_empty() {
+            let mut w = stack.pop().unwrap();
+            for v in predecessors
+                .get(&w)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                .clone()
+            {
+                delta[v] += __truediv((sigma[v] as f64), (sigma[w as usize] as f64))
+                    * (1.0 + delta[w as usize]);
+            }
+            if w != s {
+                centrality
+                    .get(&w)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                    .clone() += delta[w as usize];
+            }
+        }
+    }
+    let mut n = ((nodes).len() as i64);
+    if n > 2 {
+        let mut scale = __truediv(1.0, ((n - 1) * (n - 2) as f64));
+        centrality = centrality
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (v, c) = __comp_item.clone();
+                Some((v, c * scale))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+    }
+    Some(centrality)
+}
 
 pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (String, i64)> {
     let mut undirected: HashMap<i64, HashSet<i64>> = HashMap::new();

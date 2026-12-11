@@ -104,6 +104,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();
@@ -197,6 +289,153 @@ fn __xlate_expandvars(__p: &str) -> String {
         __i += 1;
     }
     __out
+}
+#[derive(Clone, Debug)]
+struct __XlateMatch {
+    groups: Vec<Option<String>>,
+    start: i64,
+    end: i64,
+}
+impl __XlateMatch {
+    fn group(&self, __i: i64) -> String {
+        self.groups
+            .get(__i as usize)
+            .cloned()
+            .flatten()
+            .unwrap_or_default()
+    }
+    fn groups(&self) -> Vec<String> {
+        self.groups
+            .iter()
+            .skip(1)
+            .map(|__g| __g.clone().unwrap_or_default())
+            .collect()
+    }
+    fn start(&self) -> i64 {
+        self.start
+    }
+    fn end(&self) -> i64 {
+        self.end
+    }
+    fn span(&self) -> (i64, i64) {
+        (self.start, self.end)
+    }
+}
+#[derive(Clone)]
+struct __XlatePattern {
+    re: regex::Regex,
+}
+impl __XlatePattern {
+    fn new(__pat: &str) -> Self {
+        let __translated = __pat.replace("(?P<", "(?<");
+        Self {
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+        }
+    }
+    fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
+        let __caps = if __full {
+            let __re = regex::Regex::new(&format!("^(?:{})$", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else if __anchored {
+            let __re = regex::Regex::new(&format!("^(?:{})", self.re.as_str())).ok()?;
+            __re.captures(__text)?
+        } else {
+            self.re.captures(__text)?
+        };
+        let __whole = __caps.get(0)?;
+        let __groups: Vec<Option<String>> = (0..__caps.len())
+            .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
+            .collect();
+        Some(__XlateMatch {
+            groups: __groups,
+            start: __text[..__whole.start()].chars().count() as i64,
+            end: __text[..__whole.end()].chars().count() as i64,
+        })
+    }
+    fn search(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, false)
+    }
+    fn match_(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, true, false)
+    }
+    fn fullmatch(&self, __text: &str) -> Option<__XlateMatch> {
+        self.__captures(__text, false, true)
+    }
+    fn findall(&self, __text: &str) -> Vec<String> {
+        if self.re.captures_len() > 1 {
+            self.re
+                .captures_iter(__text)
+                .map(|__c| {
+                    __c.get(1)
+                        .map(|__m| __m.as_str().to_string())
+                        .unwrap_or_default()
+                })
+                .collect()
+        } else {
+            self.re
+                .find_iter(__text)
+                .map(|__m| __m.as_str().to_string())
+                .collect()
+        }
+    }
+    fn findall_groups(&self, __text: &str) -> Vec<Vec<String>> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| {
+                (1..__c.len())
+                    .map(|__i| {
+                        __c.get(__i)
+                            .map(|__m| __m.as_str().to_string())
+                            .unwrap_or_default()
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+    fn sub(&self, __repl: &str, __text: &str) -> String {
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
+    }
+    fn split(&self, __text: &str) -> Vec<String> {
+        self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -356,7 +595,146 @@ pub fn cli_timeout_seconds() -> i64 {
     )
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_omnirush.py:119:0)
+pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<String>) -> String {
+    if !MODEL_IDS.contains(&model_id) {
+        __xlate_raise(
+            "OmniRushError",
+            format!("{}", "選択されたOmniRushモデルは許可リストにありません。"),
+        );
+    }
+    prompt = prompt.replace(&"\0", &" ");
+    if !(!(prompt.trim().to_string()).is_empty()) {
+        __xlate_raise("OmniRushError", format!("{}", "質問内容が空です。"));
+    }
+    if ((prompt).chars().count() as i64) > MAX_PROMPT_CHARS {
+        __xlate_raise(
+            "OmniRushError",
+            format!("{}", "OmniRushへ送る質問は32,000文字までです。"),
+        );
+    }
+    let mut executable = cli_path();
+    if !((executable).is_some()) {
+        __xlate_raise("OmniRushUnavailable", format!("{}", "OmniRush CLIが見つかりません。Bot実行ユーザーのPATH、または OMNIRUSH_CLI_PATH=/home/luna/.npm-global/bin/omnirush を確認してください。"));
+    }
+    if _request_lock.locked() {
+        __xlate_raise(
+            "OmniRushBusy",
+            format!(
+                "{}",
+                "OmniRushの別リクエストを処理中です。少し待ってから再試行してください。"
+            ),
+        );
+    }
+    let mut cli_model = MODEL_IDS[model_id];
+    let mut args = vec![
+        executable,
+        "--permissions".to_string(),
+        "careful".to_string(),
+    ];
+    if cli_model {
+        args.extend(vec!["--model".to_string(), cli_model]);
+    }
+    if REASONING_EFFORTS.contains(&reasoning_effort) {
+        args.extend(vec!["--thinking".to_string(), reasoning_effort]);
+    }
+    args.extend(vec![
+        "--print".to_string(),
+        format!("{}\n\nユーザーの質問:\n{}", _SYSTEM_INSTRUCTION, prompt),
+    ]);
+    let mut home = format!("{}", Path.home());
+    let mut path_entries = vec![std::path::PathBuf::from(executable)
+        .parent()
+        .unwrap_or(std::path::Path::new(""))
+        .to_path_buf()
+        .to_string_lossy()
+        .into_owned()];
+    let mut node_executable = shutil.which("node");
+    if node_executable {
+        path_entries.push(
+            std::path::PathBuf::from(node_executable)
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .to_string_lossy()
+                .into_owned(),
+        );
+    } else {
+        let mut nvm_node_root = __truediv(
+            (__truediv(
+                (__truediv((Path.home() as f64), (".nvm" as f64)) as f64),
+                ("versions" as f64),
+            ) as f64),
+            ("node" as f64),
+        );
+        let mut nvm_nodes = nvm_node_root
+            .glob("*/bin/node")
+            .into_iter()
+            .filter(|path| path.is_file() && os.access(path, os.X_OK))
+            .map(|path| path)
+            .collect::<Vec<_>>();
+        if nvm_nodes {
+            let mut newest_node = max(nvm_nodes);
+            path_entries.push(format!("{}", newest_node.parent));
+        }
+    }
+    path_entries.extend(("/usr/local/bin", "/usr/bin", "/bin"));
+    let mut safe_path = os.pathsep.join(dict.fromkeys(path_entries));
+    let mut child_env = serde_json::json!({ "HOME": home, "PATH": safe_path, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8" });
+    let mut timeout_seconds = cli_timeout_seconds();
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_omnirush.py:172:4)
+    let mut answer = stdout.decode("utf-8").strip();
+    let mut stderr_text = stderr.decode("utf-8").strip();
+    let mut stdout_text = stdout.decode("utf-8").strip();
+    let mut error_text = format!("{}\n{}", stderr_text, stdout_text).to_lowercase();
+    if process.returncode != 0 {
+        if ("login", "log in", "sign in", "unauthoriz", "authenticat")
+            .into_iter()
+            .any(|token| error_text.contains(&*token))
+        {
+            __xlate_raise("OmniRushLoginRequired", format!("{}", format!("OmniRush CLIのログインが必要です。CLI出力: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
+        }
+        if (
+            "unknown model",
+            "invalid model",
+            "model not found",
+            "model unavailable",
+        )
+            .into_iter()
+            .any(|token| error_text.contains(&*token))
+        {
+            __xlate_raise("OmniRushError", format!("{}", format!("選択したOmniRushモデルを利用できません。モデル一覧を開き直してください。詳細: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
+        }
+        let mut detail = stderr_text || stdout_text || !("stderr/stdout が空です").is_empty();
+        detail = __XlatePattern::new(&"\\x1b\\[[0-?]*[ -/]*[@-~]").sub(&"", &detail);
+        detail = __XlatePattern::new(&"[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]").sub(&"", &detail);
+        detail = __xlate_slice_str(&detail, Some(-1800 as i64), None, None);
+        __xlate_raise(
+            "OmniRushError",
+            format!(
+                "{}",
+                format!(
+                    "OmniRush CLIがエラーを返しました (exit {})\n{}",
+                    process.returncode, detail
+                )
+            ),
+        );
+    }
+    if !(answer) {
+        let mut detail = if stderr_text {
+            todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
+        } else {
+            "CLIの標準出力が空です"
+        };
+        __xlate_raise(
+            "OmniRushError",
+            format!(
+                "{}",
+                format!("OmniRush CLIから空の回答が返りました。\n{}", detail)
+            ),
+        );
+    }
+    answer
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

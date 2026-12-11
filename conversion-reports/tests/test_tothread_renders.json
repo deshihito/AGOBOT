@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 36,
  "full": 18,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_tothread_renders.py:12:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:14:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_tothread_renders.py:15:0",
@@ -97,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:14:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_tothread_renders.py:19:4",

@@ -65,7 +65,13 @@ pub fn craftable_item_ids() -> HashSet<String> {
 
 pub const RARE_BOOST_CAP: f64 = 3.0;
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/workshop/craft.py:181:0)
+pub fn combine_rare_boost(factors: Vec<f64>) -> f64 {
+    let mut boost = 1.0;
+    for factor in factors {
+        boost *= (factor as f64);
+    }
+    (boost).min(RARE_BOOST_CAP)
+}
 
 // UNIMPLEMENTED: function `outcome_weights` has unannotated parameter(s): recipe (core/general/workshop/craft.py:189:0)
 

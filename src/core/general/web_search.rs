@@ -1012,7 +1012,69 @@ pub fn _unwrap_result_url(href: String, base_url: String) -> String {
 
 // UNIMPLEMENTED: function `_fetch_html` has unannotated parameter(s): session (core/general/web_search.py:103:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/web_search.py:149:0)
+pub async fn search(query: String, max_results: i64) -> Vec<HashMap<String, String>> {
+    query = __xlate_slice_str(
+        &__XlatePattern::new(&"\\s+")
+            .sub(&" ", &{
+                let __v = (query).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    ""
+                }
+            })
+            .trim()
+            .to_string(),
+        None,
+        Some(MAX_QUERY_LENGTH as i64),
+        None,
+    );
+    if !(!(query).is_empty()) {
+        __xlate_raise("WebSearchError", format!("{}", "検索語が空です。"));
+    }
+    max_results = std::cmp::max(1, std::cmp::min(max_results, 5));
+    let mut url = format!("https://html.duckduckgo.com/html/?q={}", quote_plus(query));
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/web_search.py:155:4)
+    let mut soup = BeautifulSoup(html, "html.parser");
+    let mut results: Vec<HashMap<String, String>> = vec![];
+    for result in soup.select(".result") {
+        let mut link = result.select_one("a.result__a");
+        if !(link) || !(link.get("href")) {
+            continue;
+        }
+        let mut result_url = _unwrap_result_url(format!("{}", link["href"]), url);
+        if !(_is_public_url(result_url)) {
+            continue;
+        }
+        let mut snippet = result.select_one(".result__snippet");
+        results.push(serde_json::json!({ "title": todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), "url": result_url, "snippet": if snippet { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } else { "" } }));
+        if ((results).len() as i64) >= max_results {
+            break;
+        }
+    }
+    if !(results).is_empty() {
+        return results;
+    }
+    let mut bing_url = format!("https://www.bing.com/search?q={}", quote_plus(query));
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/web_search.py:179:4)
+    soup = BeautifulSoup(html, "html.parser");
+    for result in soup.select("li.b_algo") {
+        let mut link = result.select_one("h2 a");
+        if !(link) || !(link.get("href")) {
+            continue;
+        }
+        let mut result_url = _unwrap_result_url(format!("{}", link["href"]), bing_url);
+        if !(_is_public_url(result_url)) {
+            continue;
+        }
+        let mut snippet = result.select_one(".b_caption p") || result.select_one("p");
+        results.push(serde_json::json!({ "title": todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), "url": result_url, "snippet": if snippet { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } else { "" } }));
+        if ((results).len() as i64) >= max_results {
+            break;
+        }
+    }
+    results
+}
 
 pub fn _extract_text(html: String) -> (String, String) {
     let mut soup = BeautifulSoup(html, "html.parser");
@@ -1038,7 +1100,12 @@ pub fn _extract_text(html: String) -> (String, String) {
     (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&text, None, Some(MAX_PAGE_CHARS as i64), None))
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/web_search.py:210:0)
+pub async fn retrieve(query: String, max_results: i64) -> Vec<HashMap<String, String>> {
+    let mut results = (search(query, max_results)).await;
+    let mut documents: Vec<HashMap<String, String>> = vec![];
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/web_search.py:214:4)
+    documents
+}
 
 pub fn compact_documents(documents: Vec<HashMap<String, String>>) -> String {
     let mut blocks: Vec<String> = Vec::new();

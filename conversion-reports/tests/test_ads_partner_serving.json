@@ -22,7 +22,7 @@
    "src": "tests/test_ads_partner_serving.py:35:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `record` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_ads_partner_serving.py:48:0",

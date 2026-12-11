@@ -148,7 +148,7 @@
    "src": "core/vc/music/loader.py:178:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `enqueue_track` has unannotated parameter(s): track, auto"
   }
  ],
  "partial_notes": [

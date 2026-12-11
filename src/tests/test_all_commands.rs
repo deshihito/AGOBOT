@@ -15,6 +15,8 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -134,7 +136,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_all_commands.py:23:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_all_commands.py:24:0)
 
@@ -196,11 +198,21 @@ impl FakeResponse {
 pub struct FakeQuery {}
 impl FakeQuery {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): db, table (tests/test_all_commands.py:96:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:102:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:106:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:110:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:114:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:118:4)
+    pub fn select(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> FakeQuery {
+        self.action = if self.action == "select" {
+            "select"
+        } else {
+            self.action
+        };
+        self
+    }
+    // UNIMPLEMENTED: function `insert` has unannotated parameter(s): payload (tests/test_all_commands.py:106:4)
+    // UNIMPLEMENTED: function `upsert` has unannotated parameter(s): payload, on_conflict (tests/test_all_commands.py:110:4)
+    // UNIMPLEMENTED: function `update` has unannotated parameter(s): payload (tests/test_all_commands.py:114:4)
+    pub fn delete(&self, kwargs: HashMap<String, Value>) -> FakeQuery {
+        self.action = "delete";
+        self
+    }
     // UNIMPLEMENTED: function `_add` has unannotated parameter(s): column, test (tests/test_all_commands.py:123:4)
     // UNIMPLEMENTED: function `eq` has unannotated parameter(s): c, v (tests/test_all_commands.py:128:4)
     // UNIMPLEMENTED: function `neq` has unannotated parameter(s): c, v (tests/test_all_commands.py:129:4)
@@ -216,9 +228,9 @@ impl FakeQuery {
         self.negate = true;
         self
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:144:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:148:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:152:4)
+    // UNIMPLEMENTED: function `order` has unannotated parameter(s): column, desc (tests/test_all_commands.py:144:4)
+    // UNIMPLEMENTED: function `limit` has unannotated parameter(s): n (tests/test_all_commands.py:148:4)
+    // UNIMPLEMENTED: function `range` has unannotated parameter(s): start, end (tests/test_all_commands.py:152:4)
     pub fn single(&self) -> FakeQuery {
         self._single = true;
         self
@@ -228,11 +240,12 @@ impl FakeQuery {
     pub fn execute(&self) -> FakeResponse {
         let mut rows = self.db.tables.setdefault(self.table, vec![]);
         if ("insert", "upsert").contains(&self.action) {
-            let mut payloads = if self.payload.is_array() {
-                self.payload
-            } else {
-                vec![self.payload]
-            };
+            let mut payloads =
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                    self.payload
+                } else {
+                    vec![self.payload]
+                };
             let mut out = vec![];
             let mut keys = if self.on_conflict {
                 self.on_conflict || !("").is_empty().split(",")
@@ -313,14 +326,18 @@ impl FakeDBAPI {
     }
     // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_all_commands.py:207:4)
     // UNIMPLEMENTED: class variable `from_` has no determinable type (tests/test_all_commands.py:210:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:212:4)
+    // UNIMPLEMENTED: function `rpc` has unannotated parameter(s): name, params (tests/test_all_commands.py:212:4)
 }
 
 // UNIMPLEMENTED: class Recorder: field `replies` has no usable type annotation (from the __init__ parameter) (tests/test_all_commands.py:217:0)
 
 // UNIMPLEMENTED: function `fake_message` has unannotated parameter(s): recorder (tests/test_all_commands.py:236:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:248:0)
+pub async fn _no_history(args: Vec<Value>, kwargs: HashMap<String, Value>) {
+    if false {
+        // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_all_commands.py:250:8)
+    }
+}
 
 // UNIMPLEMENTED: function `fake_member` has unannotated parameter(s): user_id, guild, recorder, name (tests/test_all_commands.py:253:0)
 
@@ -331,21 +348,41 @@ impl AsyncCM {
     pub async fn __aenter__(&self) -> AsyncCM {
         self
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:325:4)
+    pub async fn __aexit__(&self, exc: Vec<Value>) -> bool {
+        false
+    }
 }
 
 // UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): bot (tests/test_all_commands.py:329:0)
 
 // UNIMPLEMENTED: function `fake_context` has unannotated parameter(s): bot, command (tests/test_all_commands.py:359:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:378:0)
+pub fn _blocked(args: Vec<Value>, kwargs: HashMap<String, Value>) {
+    __xlate_raise(
+        "OSError",
+        format!("{}", "network and subprocesses are disabled in tests"),
+    );
+}
 
 pub struct _FailedProcess {}
 impl _FailedProcess {
     pub const returncode: i64 = 1;
     pub const pid: i64 = 0;
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:385:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:387:4)
+    pub async fn communicate(
+        &self,
+        args: Vec<Value>,
+        kwargs: HashMap<String, Value>,
+    ) -> (Vec<u8>, Vec<u8>) {
+        (
+            Vec::<u8>::new(),
+            vec![
+                115u8, 117u8, 98u8, 112u8, 114u8, 111u8, 99u8, 101u8, 115u8, 115u8, 101u8, 115u8,
+                32u8, 97u8, 114u8, 101u8, 32u8, 100u8, 105u8, 115u8, 97u8, 98u8, 108u8, 101u8,
+                100u8, 32u8, 105u8, 110u8, 32u8, 116u8, 101u8, 115u8, 116u8, 115u8,
+            ],
+        )
+    }
     pub async fn wait(&self) -> i64 {
         1
     }
@@ -353,7 +390,9 @@ impl _FailedProcess {
     // UNIMPLEMENTED: class variable `terminate` has no determinable type (tests/test_all_commands.py:396:4)
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:399:0)
+pub async fn _failed_process(args: Vec<Value>, kwargs: HashMap<String, Value>) -> _FailedProcess {
+    _FailedProcess::new()
+}
 
 // UNIMPLEMENTED: class AllCommandsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_all_commands.py:405:0)
 

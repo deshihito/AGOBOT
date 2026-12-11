@@ -2,7 +2,7 @@
 
 // UNIMPLEMENTED: import `copy` has no Rust mapping (tests/test_board_ai.py:2:0)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_board_ai.py:3:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_board_ai.py:4:0)
 

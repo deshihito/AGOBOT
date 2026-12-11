@@ -28,7 +28,7 @@
    "src": "core/general/ai/cog.py:35:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_reply_without_localization` has unannotated parameter(s): ctx"
   },
   {
    "src": "core/general/ai/cog.py:78:0",

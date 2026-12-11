@@ -120,7 +120,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import sys (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_boardnotify_ad_slot.py:15:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_boardnotify_ad_slot.py:16:0)
 
@@ -138,7 +138,8 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView (tests/test_boardnotify_ad_slot.py:31:0)
 
-// UNIMPLEMENTED: project import `tests.test_bump_rta_record_ranks` has unresolved symbol(s): FakeDb, make_cog, make_message, seed_pending, sent_embed (tests/test_boardnotify_ad_slot.py:32:0)
+pub use crate::tests::test_bump_rta_record_ranks::make_message;
+// UNIMPLEMENTED: project import `tests.test_bump_rta_record_ranks` has unresolved symbol(s): FakeDb, make_cog, seed_pending, sent_embed (tests/test_boardnotify_ad_slot.py:32:0)
 
 // UNIMPLEMENTED: project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): FakeStore, use_store (tests/test_boardnotify_ad_slot.py:35:0)
 

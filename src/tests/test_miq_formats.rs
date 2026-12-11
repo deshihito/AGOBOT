@@ -274,7 +274,7 @@ fn __xlate_glob(
 
 // UNIMPLEMENTED: class MiqBundledOnlyRenderTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_miq_formats.py:911:0)
 
-// UNIMPLEMENTED: import `types` has runtime use (_SimpleNamespace) and is not erased (tests/test_miq_formats.py:983:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: class _FakeCogForRegen: inheritance from g.MiqMixin is not supported in v1 (tests/test_miq_formats.py:986:0)
 

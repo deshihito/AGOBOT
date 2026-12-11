@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 60,
  "full": 29,
- "partial": 13,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_restart_restore.py:16:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_restart_restore.py:17:0",
    "node": "Import",
@@ -151,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restart_restore.py:16:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_restart_restore.py:18:0",

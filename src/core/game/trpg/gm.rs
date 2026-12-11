@@ -192,11 +192,11 @@ pub async fn _pick_model() -> Option<String> {
     })
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/trpg/gm.py:41:0)
+// UNIMPLEMENTED: function `_chat` has unannotated parameter(s): messages (core/game/trpg/gm.py:41:0)
 
 // UNIMPLEMENTED: function parse_gm_json: return type annotation has no Rust equivalent in v1 (core/game/trpg/gm.py:54:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/trpg/gm.py:74:0)
+// UNIMPLEMENTED: function `_scenario_context` has unannotated parameter(s): pack (core/game/trpg/gm.py:74:0)
 
 // UNIMPLEMENTED: function `generate_scenario` has unannotated parameter(s): pack (core/game/trpg/gm.py:91:0)
 

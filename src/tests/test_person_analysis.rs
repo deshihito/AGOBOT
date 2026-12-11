@@ -113,7 +113,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_person_analysis.py:10:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_person_analysis.py:11:0)
 
@@ -133,7 +133,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: function `make_user` has unannotated parameter(s): user_id, bot (tests/test_person_analysis.py:33:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_person_analysis.py:37:0)
+// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): guild_id, author_id, author_bot, webhook_id, msg_type, reply_author, mentions, created_at (tests/test_person_analysis.py:37:0)
 
 // UNIMPLEMENTED: class MessageTargetsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_person_analysis.py:56:0)
 

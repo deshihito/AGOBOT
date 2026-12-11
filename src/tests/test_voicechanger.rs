@@ -6,7 +6,7 @@
 
 // UNIMPLEMENTED: import `struct` has no Rust mapping (tests/test_voicechanger.py:8:0)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_voicechanger.py:9:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_voicechanger.py:10:0)
 

@@ -116,7 +116,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import sys (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_command_control.py:10:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_command_control.py:11:0)
 
@@ -136,7 +136,7 @@ pub use crate::core::support::command_control::OMIKUJI_ACTION_ID;
 
 // UNIMPLEMENTED: return type of `make_store` cannot be determined uniquely from its return statements (tests/test_command_control.py:57:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_command_control.py:61:0)
+// UNIMPLEMENTED: function `fake_user` has unannotated parameter(s): user_id, administrator, manage_guild (tests/test_command_control.py:61:0)
 
 // UNIMPLEMENTED: class SettingsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_command_control.py:69:0)
 

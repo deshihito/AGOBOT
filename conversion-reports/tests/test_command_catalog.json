@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 57,
  "full": 35,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_command_catalog.py:11:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `contextlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_command_catalog.py:16:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
    "src": "tests/test_command_catalog.py:17:0",
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_command_catalog.py:16:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_command_catalog.py:18:0",

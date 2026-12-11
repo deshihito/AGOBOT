@@ -276,7 +276,7 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
 
 // UNIMPLEMENTED: function `plan_auto_start` has unannotated parameter(s): settings (core/vc/auto_start.py:103:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/auto_start.py:125:0)
+// UNIMPLEMENTED: function `_flatten_send` has unannotated parameter(s): content, embed (core/vc/auto_start.py:125:0)
 
 // UNIMPLEMENTED: class _CaptureContext: field `guild` has no usable type annotation (from the __init__ parameter) (core/vc/auto_start.py:134:0)
 

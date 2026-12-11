@@ -2,9 +2,9 @@
  "source": "tests/test_api_server.py",
  "from": "python",
  "to": "rust",
- "total": 21,
- "full": 6,
- "partial": 2,
+ "total": 24,
+ "full": 9,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_api_server.py:1:0",
@@ -61,12 +61,6 @@
    "reason": "function `execute` has unannotated parameter(s): _statement"
   },
   {
-   "src": "tests/test_api_server.py:50:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "tests/test_api_server.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -97,9 +91,17 @@
    "node": "Assign",
    "rule": "py-class-var",
    "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_api_server.py:50:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `cursor` inferred as `_FakeCursor`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

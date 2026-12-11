@@ -28,7 +28,7 @@
    "src": "core/game/jinrou/common.py:111:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `phase_summary_view` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/jinrou/common.py:124:0",

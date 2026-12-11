@@ -522,10 +522,35 @@ pub fn _slug(text: String, limit: i64) -> String {
     .strip("-")
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (code-harness/harness/agent.py:50:0)
+pub fn _git(root: &PathBuf, args: Vec<String>) -> (i64, String) {
+    let mut proc = subprocess.run(vec![
+        "git".to_string(),
+        "-C".to_string(),
+        root.to_string_lossy().into_owned(),
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+    ]);
+    (
+        proc.returncode,
+        ({
+            let __v = (proc.stdout).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        }) + ({
+            let __v = (proc.stderr).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        }),
+    )
+}
 
 pub fn is_git_repo(root: &PathBuf) -> bool {
-    let (mut code, _) = _git(root, "rev-parse", "--git-dir");
+    let (mut code, _) = _git(root, vec!["rev-parse".to_string(), "--git-dir".to_string()]);
     code == 0
 }
 
@@ -571,9 +596,19 @@ pub fn git_diff(root: &PathBuf) -> (String, String) {
         }
         return (stats.join("\n").trim().to_string(), diffs.join("\n"));
     }
-    let (_, mut stat) = _git(root, "diff", "--stat", "HEAD");
-    let (_, mut diff) = _git(root, "diff", "HEAD");
-    let (_, mut untracked) = _git(root, "ls-files", "--others", "--exclude-standard");
+    let (_, mut stat) = _git(
+        root,
+        vec!["diff".to_string(), "--stat".to_string(), "HEAD".to_string()],
+    );
+    let (_, mut diff) = _git(root, vec!["diff".to_string(), "HEAD".to_string()]);
+    let (_, mut untracked) = _git(
+        root,
+        vec![
+            "ls-files".to_string(),
+            "--others".to_string(),
+            "--exclude-standard".to_string(),
+        ],
+    );
     if untracked.strip() {
         stat += format!("{}{}", "\nUntracked:\n", untracked);
     }

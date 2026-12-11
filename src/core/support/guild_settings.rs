@@ -205,7 +205,7 @@ pub fn autoplay_enabled(guild_id: Option<i64>) -> bool {
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/support/guild_settings.py:171:4)
     let mut value = raw.get("enabled");
-    if value.is_boolean() {
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         value
     } else {
         AUTOPLAY_DEFAULTS

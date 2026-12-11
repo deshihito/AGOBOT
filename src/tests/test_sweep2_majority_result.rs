@@ -5,7 +5,7 @@
 //! 最終結果の生成 (names.get) で AttributeError になり、最終結果も
 //! record_win も実行されなかった。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_sweep2_majority_result.py:8:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_sweep2_majority_result.py:9:0)
 

@@ -410,9 +410,9 @@ pub const GLOBAL_CID: &str = "444444444444444444";
 
 // UNIMPLEMENTED: class FakeKV: field `records` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_discord.py:15:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_worldbox_discord.py:26:0)
+// UNIMPLEMENTED: function `make_worker` has unannotated parameter(s): nations, settings, directory, board, guild_channels, global_ids (tests/test_worldbox_discord.py:26:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_worldbox_discord.py:45:0)
+// UNIMPLEMENTED: return type of `snapshot` cannot be determined uniquely from its return statements (tests/test_worldbox_discord.py:45:0)
 
 pub fn test_build_directory_entry_caps_and_global() {
     let mut channels = vec![
@@ -506,7 +506,14 @@ pub fn test_publish_directory_only_for_nations() {
             ])],
         ),
     ];
-    let (mut worker, mut kvs) = make_worker();
+    let (mut worker, mut kvs) = make_worker(
+        nations,
+        (),
+        (),
+        (),
+        guild_channels,
+        std::collections::HashSet::from([GLOBAL_CID.to_string()]),
+    );
     let mut published = __xlate_block_on(worker.publish_directory_once());
     if !(published == 1) {
         __xlate_raise("AssertionError", String::new());
@@ -708,8 +715,10 @@ pub fn test_handle_message_appends_to_board() {
         format!("union:{}", GID),
         serde_json::to_string(&vec![]).unwrap(),
     )]);
-    let (mut worker, mut kvs) = make_worker();
-    if !(__xlate_block_on(worker.handle_message(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))) == true) { __xlate_raise("AssertionError", String::new()); }
+    let (mut worker, mut kvs) = make_worker((), settings, (), board, (), ());
+    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::new()))) == true) {
+        __xlate_raise("AssertionError", String::new());
+    }
     let mut entries =
         serde_json::from_str::<serde_json::Value>(&kvs["board"].records[format!("union:{}", GID)])
             .unwrap();
@@ -767,20 +776,45 @@ pub fn test_handle_message_filters() {
         format!("union:{}", GID),
         serde_json::to_string(&vec![]).unwrap(),
     )]);
-    let (mut worker, mut kvs) = make_worker();
-    if !(__xlate_block_on(worker.handle_message(snapshot())) == false) {
+    let (mut worker, mut kvs) = make_worker((), settings, (), board, (), ());
+    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
+        "author_is_bot".to_string(),
+        serde_json::json!(true),
+    )]))))
+        == false)
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__xlate_block_on(worker.handle_message(snapshot())) == false) {
+    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
+        "is_webhook".to_string(),
+        serde_json::json!(true),
+    )]))))
+        == false)
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__xlate_block_on(worker.handle_message(snapshot())) == false) {
+    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
+        "content".to_string(),
+        serde_json::json!("**でし**（WORLD BOX ユニオン）: やあ"),
+    )]))))
+        == false)
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__xlate_block_on(worker.handle_message(snapshot())) == false) {
+    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
+        "channel_id".to_string(),
+        serde_json::json!(CID2),
+    )]))))
+        == false)
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__xlate_block_on(worker.handle_message(snapshot())) == false) {
+    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
+        "content".to_string(),
+        serde_json::json!("<@123456789012345678>"),
+    )]))))
+        == false)
+    {
         __xlate_raise("AssertionError", String::new());
     }
     if !(serde_json::from_str::<serde_json::Value>(&kvs["board"].records[format!("union:{}", GID)])
@@ -801,11 +835,24 @@ pub fn test_handle_message_global_mode_uses_directory() {
         format!("union:{}", GID),
         serde_json::to_string(&vec![]).unwrap(),
     )]);
-    let (mut worker, mut kvs) = make_worker();
-    if !(__xlate_block_on(worker.handle_message(snapshot())) == true) {
+    let (mut worker, mut kvs) = make_worker((), settings, directory, board, (), ());
+    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
+        "channel_id".to_string(),
+        serde_json::json!(GLOBAL_CID),
+    )]))))
+        == true)
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__xlate_block_on(worker.handle_message(snapshot())) == false) {
+    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([
+        ("channel_id".to_string(), serde_json::json!(CID)),
+        (
+            "message_id".to_string(),
+            serde_json::json!("666666666666666666"),
+        ),
+    ]))))
+        == false)
+    {
         __xlate_raise("AssertionError", String::new());
     }
     let mut entries =
@@ -821,8 +868,10 @@ pub fn test_handle_message_no_link() {
         format!("union:{}", GID),
         serde_json::to_string(&vec![]).unwrap(),
     )]);
-    let (mut worker, mut kvs) = make_worker();
-    if !(__xlate_block_on(worker.handle_message(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))) == false) { __xlate_raise("AssertionError", String::new()); }
+    let (mut worker, mut kvs) = make_worker((), (), (), board, (), ());
+    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::new()))) == false) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 // UNIMPLEMENTED: class SlowBoardKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_discord.py:199:0)

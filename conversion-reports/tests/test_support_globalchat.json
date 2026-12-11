@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 43,
  "full": 21,
- "partial": 7,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "tests/test_support_globalchat.py:11:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_support_globalchat.py:12:0",
    "node": "Import",
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_support_globalchat.py:11:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_support_globalchat.py:13:0",

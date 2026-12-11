@@ -22,7 +22,7 @@
    "src": "tests/test_fast_html.py:22:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.fast_html` has unresolved symbol(s): FAST_HTML_MAX_BYTES, FAST_HTML_TTL_SECONDS, FastHtmlResultView, _fast_html_attachment, create_fast_html_token, fast_html_attachment_error, fast_html_cdn_url_ok"
+   "reason": "project import `core.general.fast_html` has unresolved symbol(s): FAST_HTML_MAX_BYTES, FAST_HTML_TTL_SECONDS, FastHtmlResultView, _fast_html_attachment, fast_html_attachment_error, fast_html_cdn_url_ok"
   },
   {
    "src": "tests/test_fast_html.py:57:13",

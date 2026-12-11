@@ -119,7 +119,7 @@ pub const MARKET_COLOR: i64 = 3066993;
 
 // UNIMPLEMENTED: function `_chart_stats` has unannotated parameter(s): store (core/general/market/cog.py:91:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/market/cog.py:109:0)
+// UNIMPLEMENTED: function `_market_embed` has unannotated parameter(s): store (core/general/market/cog.py:109:0)
 
 // UNIMPLEMENTED: function `_render_chart` has unannotated parameter(s): history, stats (core/general/market/cog.py:138:0)
 

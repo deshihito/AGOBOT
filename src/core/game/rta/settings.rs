@@ -118,7 +118,7 @@ impl SettingsMixin {
     }
     // UNIMPLEMENTED: function `_rta_ranking_rows` has unannotated parameter(s): guild_id (core/game/rta/settings.py:123:4)
     // UNIMPLEMENTED: function `_rta_me_embed` has unannotated parameter(s): guild_id, user_id, user_name (core/game/rta/settings.py:151:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/rta/settings.py:197:4)
+    // UNIMPLEMENTED: function `build_rta_board` has unannotated parameter(s): guild_id, user_id, user_name (core/game/rta/settings.py:197:4)
     // UNIMPLEMENTED: function `leaderboard` has unannotated parameter(s): interaction (core/game/rta/settings.py:244:4)
     // UNIMPLEMENTED: function `bumprta_command` has unannotated parameter(s): interaction, action (core/game/rta/settings.py:274:4)
 }

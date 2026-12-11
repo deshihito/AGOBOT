@@ -164,7 +164,7 @@ pub fn idle_notice(player_name: String, action_text: String) -> String {
     )
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/autoplay.py:175:0)
+// UNIMPLEMENTED: function `take_idle_turn` has unannotated parameter(s): channel, state, legal_actions, describe, fallback, game (core/game/hub/autoplay.py:175:0)
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.game.hub.autoplay");

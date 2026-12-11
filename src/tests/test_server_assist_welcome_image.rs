@@ -107,7 +107,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_server_assist_welcome_image.py:8:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_server_assist_welcome_image.py:9:0)
 

@@ -2,15 +2,15 @@
  "source": "core/general/economy_helpers.py",
  "from": "python",
  "to": "rust",
- "total": 29,
- "full": 24,
+ "total": 31,
+ "full": 26,
  "partial": 2,
  "unsupported": [
   {
-   "src": "core/general/economy_helpers.py:22:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/economy_helpers.py:25:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/general/economy_helpers.py:37:0",

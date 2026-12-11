@@ -28,7 +28,7 @@
    "src": "tests/test_playing_cards.py:18:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): card_spec, render_card, render_card_hand, render_card_pile, render_card_rows"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): card_spec, render_card, render_card_hand, render_card_rows"
   },
   {
    "src": "tests/test_playing_cards.py:27:0",

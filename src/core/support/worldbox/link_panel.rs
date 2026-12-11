@@ -84,10 +84,11 @@ pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/worldbox/link_panel.py:30:0)
 
+pub use crate::core::support::worldbox::link::build_link_status_fields;
 pub use crate::core::support::worldbox::link::build_union_settings_record;
 pub use crate::core::support::worldbox::link::NATIONS_NS;
 pub use crate::core::support::worldbox::link::UNION_SETTINGS_NS;
-// UNIMPLEMENTED: project import `core.support.worldbox.link` has unresolved symbol(s): build_link_status_fields, parse_nation_guild_ids, parse_union_events, parse_union_link (core/support/worldbox/link_panel.py:31:0)
+// UNIMPLEMENTED: project import `core.support.worldbox.link` has unresolved symbol(s): parse_nation_guild_ids, parse_union_events, parse_union_link (core/support/worldbox/link_panel.py:31:0)
 
 pub const WORLDBOX_LINK_BOT_PERMISSIONS: (&str, &str) = ("view_channel", "send_messages");
 

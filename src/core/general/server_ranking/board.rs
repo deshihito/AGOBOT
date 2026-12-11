@@ -14,6 +14,6 @@ pub use crate::core::general::server_ranking::scoring::PERIOD_LABELS;
 
 pub const ACCENT: (i64, i64, i64) = (32, 145, 178);
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/server_ranking/board.py:18:0)
+// UNIMPLEMENTED: function `render_board_png` has unannotated parameter(s): page_rows, names, icons, highlight_guild_id (core/general/server_ranking/board.py:18:0)
 
 fn main() {}

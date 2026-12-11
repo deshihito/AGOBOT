@@ -16,7 +16,7 @@ pub fn is_transient_error(exc: BaseException) -> bool {
     TRANSIENT_CODES.contains(&getattr(exc, "code", ()))
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_retry.py:18:0)
+// UNIMPLEMENTED: function `run_with_retry` has unannotated parameter(s): operation (core/support/api_retry.py:18:0)
 
 pub fn main() {
     let mut T = TypeVar("T");

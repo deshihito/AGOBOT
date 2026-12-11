@@ -2,7 +2,7 @@
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_user_names.py:3:0)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_user_names.py:4:0)
+// import types (SimpleNamespace mapped)
 
 // project import `core.general` resolved via crate::
 

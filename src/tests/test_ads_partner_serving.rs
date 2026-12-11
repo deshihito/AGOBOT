@@ -133,7 +133,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 pub const REGISTRY: &[(&str, &[(&str, &str)])] =
     &[("111", &[("name", "対象鯖")]), ("222", &[("name", "別鯖")])];
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_ads_partner_serving.py:35:0)
+// UNIMPLEMENTED: return type of `record` cannot be determined uniquely from its return statements (tests/test_ads_partner_serving.py:35:0)
 
 // UNIMPLEMENTED: class FakeKv: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_ads_partner_serving.py:48:0)
 

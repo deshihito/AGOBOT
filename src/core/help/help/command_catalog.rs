@@ -21,6 +21,19 @@
 //!       }]
 //!     }
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+
 // from __future__ import annotations (compile-time only)
 
 // UNIMPLEMENTED: import `inspect` has no Rust mapping (core/help/help/command_catalog.py:27:0)
@@ -101,7 +114,24 @@ pub fn permission_label(name: String) -> String {
 
 // UNIMPLEMENTED: function `_check_info` has unannotated parameter(s): check (core/help/help/command_catalog.py:99:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/help/help/command_catalog.py:116:0)
+pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
+    let mut out: Vec<String> = vec![];
+    for items in lists {
+        for item in {
+            let __v = (items).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                vec![]
+            }
+        } {
+            if !out.contains(&item) {
+                out.push(item);
+            }
+        }
+    }
+    out
+}
 
 // UNIMPLEMENTED: function `_slash_root` has unannotated parameter(s): command (core/help/help/command_catalog.py:126:0)
 
@@ -138,7 +168,7 @@ pub fn _clean_description(text: Option<String>) -> String {
 
 // UNIMPLEMENTED: function `_apply_meta` has unannotated parameter(s): entry, meta (core/help/help/command_catalog.py:277:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/help/help/command_catalog.py:294:0)
+// UNIMPLEMENTED: function `build_catalog` has unannotated parameter(s): bot, meta, categories, now (core/help/help/command_catalog.py:294:0)
 
 pub const CATEGORY_FIELDS: (&str, &str, &str, &str) = ("id", "label", "description", "guide");
 
@@ -172,7 +202,7 @@ pub const OPTION_FIELDS: (&str, &str, &str, &str) = ("name", "type", "required",
 
 // UNIMPLEMENTED: function `visible_commands` has unannotated parameter(s): catalog (core/help/help/command_catalog.py:329:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/help/help/command_catalog.py:334:0)
+// UNIMPLEMENTED: function `find_command` has unannotated parameter(s): catalog (core/help/help/command_catalog.py:334:0)
 
 // UNIMPLEMENTED: function `validate_catalog` has unannotated parameter(s): catalog (core/help/help/command_catalog.py:357:0)
 

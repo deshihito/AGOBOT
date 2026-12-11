@@ -2,9 +2,9 @@
  "source": "core/general/exp/levelup.py",
  "from": "python",
  "to": "rust",
- "total": 294,
- "full": 266,
- "partial": 8,
+ "total": 1159,
+ "full": 1047,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/general/exp/levelup.py:5:0",
@@ -79,10 +79,508 @@
    "reason": "function `_levelup_draw_tracked` has unannotated parameter(s): d, xy, text, font, fill"
   },
   {
-   "src": "core/general/exp/levelup.py:229:0",
+   "src": "core/general/exp/levelup.py:248:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
+  },
+  {
+   "src": "core/general/exp/levelup.py:257:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `palette` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:258:10",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:259:11",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:260:12",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:261:12",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:262:14",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:263:12",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:265:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:266:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:268:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:268:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:281:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:281:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:286:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `BytesIO` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:286:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:286:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:286:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:288:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:288:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:291:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:292:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:293:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:293:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:294:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:294:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:295:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:296:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:296:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:296:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:297:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:308:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (bot_avatar) escape into enclosing scope"
+  },
+  {
+   "src": "core/general/exp/levelup.py:321:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:321:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:322:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:323:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:323:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:323:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:324:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:340:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:340:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:347:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:347:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:367:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:367:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:368:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:368:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:383:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `centered_baseline` has unannotated parameter(s): text, font"
+  },
+  {
+   "src": "core/general/exp/levelup.py:395:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `centered_baseline` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/levelup.py:402:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `centered_baseline` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/levelup.py:403:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `centered_baseline` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/exp/levelup.py:405:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:405:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:412:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:412:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rectangle` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:423:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:423:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `polygon` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:432:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:432:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:441:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:441:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:441:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:446:19",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.0f` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:451:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:451:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:451:59",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:451:59",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:456:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:456:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:457:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:457:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:460:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:460:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:463:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:463:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:469:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:469:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:476:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:476:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textlength` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:480:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:480:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:482:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup.py:484:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/exp/levelup.py:484:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
   },
   {
    "src": "core/general/exp/levelup.py:496:4",
@@ -106,13 +604,13 @@
    "src": "core/general/exp/levelup.py:533:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_levelup_image` has unannotated parameter(s): user"
   },
   {
    "src": "core/general/exp/levelup.py:573:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_notify_levelup` has unannotated parameter(s): guild, user, fallback_channel"
   },
   {
    "src": "core/general/exp/levelup.py:631:4",
@@ -151,6 +649,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/levelup.py:459:16",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

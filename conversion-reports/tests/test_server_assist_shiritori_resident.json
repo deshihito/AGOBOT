@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 36,
- "full": 17,
+ "full": 18,
  "partial": 7,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_server_assist_shiritori_resident.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): discover_features"
   },
   {
    "src": "tests/test_server_assist_shiritori_resident.py:19:0",

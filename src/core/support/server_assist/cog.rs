@@ -71,7 +71,8 @@ impl __XlateLogger {
 pub use crate::core::support::messages::feature_not_loaded;
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): discover_features, has_manage_permission (core/support/server_assist/cog.py:15:0)
+pub use crate::core::support::server_assist::discover_features;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): has_manage_permission (core/support/server_assist/cog.py:15:0)
 
 // UNIMPLEMENTED: class ServerAssistCog: inheritance from commands.Cog is not supported in v1 (core/support/server_assist/cog.py:20:0)
 

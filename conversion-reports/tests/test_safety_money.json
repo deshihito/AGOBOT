@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 52,
  "full": 17,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_safety_money.py:18:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_safety_money.py:20:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_safety_money.py:21:0",
@@ -94,7 +88,7 @@
    "src": "tests/test_safety_money.py:132:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_user` has unannotated parameter(s): user_id, bot, name"
   },
   {
    "src": "tests/test_safety_money.py:138:0",
@@ -106,7 +100,7 @@
    "src": "tests/test_safety_money.py:145:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_panel_cog` has unannotated parameter(s): tmp, wallet, prison_store"
   },
   {
    "src": "tests/test_safety_money.py:164:0",
@@ -201,6 +195,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_safety_money.py:20:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_safety_money.py:23:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -209,5 +209,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

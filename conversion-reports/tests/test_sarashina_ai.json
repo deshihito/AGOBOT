@@ -2,9 +2,9 @@
  "source": "tests/test_sarashina_ai.py",
  "from": "python",
  "to": "rust",
- "total": 72,
- "full": 47,
- "partial": 10,
+ "total": 84,
+ "full": 57,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_sarashina_ai.py:8:0",
@@ -61,10 +61,10 @@
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "tests/test_sarashina_ai.py:111:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "tests/test_sarashina_ai.py:116:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_sarashina_ai.py:119:0",
@@ -142,6 +142,18 @@
   },
   {
    "src": "tests/test_sarashina_ai.py:106:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:112:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:114:16",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"

@@ -7,6 +7,10 @@
 //! 更新されること、レジストリ登録（読み取り扱い・メッセージ経由
 //! ショートカット対象外）。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 // from __future__ import annotations (compile-time only)
 
 // import asyncio (mapped)
@@ -21,7 +25,7 @@
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_money_panel.py:18:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_money_panel.py:20:0)
 
@@ -76,7 +80,9 @@ impl _FakeFollowup {
         // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_money_panel.py:95:8)
         Self {}
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_money_panel.py:97:4)
+    pub async fn send(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
+        self.sent.push((args, kwargs));
+    }
 }
 
 pub struct _FakeMessage {}
@@ -85,7 +91,9 @@ impl _FakeMessage {
         // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_money_panel.py:103:8)
         Self {}
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_money_panel.py:105:4)
+    pub async fn edit(&self, kwargs: HashMap<String, Value>) {
+        self.edits.push(kwargs);
+    }
 }
 
 // UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_money_panel.py:109:0)

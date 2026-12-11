@@ -536,7 +536,26 @@ pub const BULK_MIN: i64 = 20;
 
 pub const MIN_LINE_LEN: i64 = 12;
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/pr_overwrite_guard.py:62:0)
+pub fn git(args: Vec<String>) -> String {
+    let mut proc = subprocess.run(vec![
+        "git".to_string(),
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+    ]);
+    if proc.returncode != 0 {
+        __xlate_raise(
+            "RuntimeError",
+            format!(
+                "{}",
+                format!(
+                    "git {} failed: {}",
+                    args.join(" "),
+                    proc.stderr.trim().to_string()
+                )
+            ),
+        );
+    }
+    proc.stdout
+}
 
 pub fn is_exempt(path: String) -> bool {
     EXEMPT_PATTERNS.into_iter().any(|p| *p.search(path))
@@ -576,7 +595,13 @@ pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
 }
 
 pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64)> {
-    let mut out = git("blame", "--porcelain", rev, "--", path);
+    let mut out = git(vec![
+        "blame".to_string(),
+        "--porcelain".to_string(),
+        rev,
+        "--".to_string(),
+        path,
+    ]);
     let mut result: HashMap<i64, (String, String, i64)> = HashMap::new();
     // UNIMPLEMENTED: annotated assignment `info_by_sha` has an unsupported type annotation (tools/pr_overwrite_guard.py:105:4)
     let mut sha = "";
@@ -630,7 +655,12 @@ pub fn __py_main() -> i64 {
         }
     }
     let mut numstat = serde_json::json!({});
-    for entry in __xlate_splitlines(&git("diff", "--numstat", merge_base, args.head)) {
+    for entry in __xlate_splitlines(&git(vec![
+        "diff".to_string(),
+        "--numstat".to_string(),
+        merge_base,
+        args.head,
+    ])) {
         let mut parts = entry
             .split(&"\t")
             .map(|__s| __s.to_string())
@@ -654,15 +684,15 @@ pub fn __py_main() -> i64 {
         {
             continue;
         }
-        let mut diff_text = git(
-            "diff",
-            "--unified=0",
-            "--no-color",
+        let mut diff_text = git(vec![
+            "diff".to_string(),
+            "--unified=0".to_string(),
+            "--no-color".to_string(),
             merge_base,
             args.head,
-            "--",
+            "--".to_string(),
             path,
-        );
+        ]);
         let mut deleted = parse_deleted_lines(diff_text);
         if !(!(deleted).is_empty()) {
             continue;
@@ -715,7 +745,14 @@ pub fn __py_main() -> i64 {
                             || -> Option<i64> {
                                 subjects.insert(
                                     sha,
-                                    git("log", "-1", "--format=%s", sha).trim().to_string(),
+                                    git(vec![
+                                        "log".to_string(),
+                                        "-1".to_string(),
+                                        "--format=%s".to_string(),
+                                        sha,
+                                    ])
+                                    .trim()
+                                    .to_string(),
                                 );
                                 None
                             },

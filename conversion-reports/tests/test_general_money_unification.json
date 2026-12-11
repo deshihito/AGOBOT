@@ -4,25 +4,13 @@
  "to": "rust",
  "total": 47,
  "full": 24,
- "partial": 7,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_general_money_unification.py:15:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_general_money_unification.py:16:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_general_money_unification.py:18:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_general_money_unification.py:19:0",
@@ -46,7 +34,7 @@
    "src": "tests/test_general_money_unification.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.panel` has unresolved symbol(s): MONEY_PANEL_ENTRIES, GeneralActionSelect, GeneralGenreSelect, GeneralPanel, general_panel_actions, general_panel_genres"
+   "reason": "project import `core.general.panel` has unresolved symbol(s): MONEY_PANEL_ENTRIES, GeneralActionSelect, GeneralGenreSelect, GeneralPanel, general_panel_actions"
   },
   {
    "src": "tests/test_general_money_unification.py:45:0",
@@ -123,10 +111,22 @@
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_general_money_unification.py:15:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_general_money_unification.py:17:0",
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:18:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_general_money_unification.py:21:0",
@@ -137,5 +137,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

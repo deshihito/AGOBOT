@@ -112,7 +112,7 @@
    "src": "core/vc/globalvc/entry.py:36:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): logger, ROOM_TEXT_LINKS, CHANNEL_TO_ROOM, _text_link_to_dict, _restore_text_links, _remove_text_link"
+   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): logger, ROOM_TEXT_LINKS, CHANNEL_TO_ROOM, _text_link_to_dict, _restore_text_links"
   },
   {
    "src": "core/vc/globalvc/entry.py:37:0",

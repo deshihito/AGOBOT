@@ -695,11 +695,11 @@ pub fn best_reports(events: Vec<QuakeEvent>) -> HashMap<String, QuakeEvent> {
     best
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/earthquake/feed.py:231:0)
+// UNIMPLEMENTED: function `plan_posts` has unannotated parameter(s): state, now, fresh_window (core/support/earthquake/feed.py:231:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/earthquake/feed.py:281:0)
+// UNIMPLEMENTED: function `prune_state` has unannotated parameter(s): state, now, keep (core/support/earthquake/feed.py:281:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/earthquake/feed.py:301:0)
+// UNIMPLEMENTED: function `group_points` has unannotated parameter(s): points (core/support/earthquake/feed.py:301:0)
 
 pub fn format_magnitude(magnitude: Option<f64>) -> String {
     if magnitude.is_none() {

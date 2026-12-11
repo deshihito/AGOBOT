@@ -1,6 +1,6 @@
 //! 導線最適化 S9（ギャンブルパネルのルール隔離・更新ボタン削除）の固定テスト。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_nav_opt_gambling.py:3:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_nav_opt_gambling.py:4:0)
 

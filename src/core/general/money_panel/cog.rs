@@ -310,13 +310,13 @@ pub fn _fmt_minutes(seconds: f64) -> String {
 
 // UNIMPLEMENTED: function `_next_step_line` has unannotated parameter(s): status (core/general/money_panel/cog.py:93:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/money_panel/cog.py:118:0)
+// UNIMPLEMENTED: function `status_embed` has unannotated parameter(s): status (core/general/money_panel/cog.py:118:0)
 
 // UNIMPLEMENTED: function `_status_field_value` has unannotated parameter(s): row (core/general/money_panel/cog.py:156:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/money_panel/cog.py:176:0)
+// UNIMPLEMENTED: function `status_panel_content` has unannotated parameter(s): status (core/general/money_panel/cog.py:176:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/money_panel/cog.py:251:0)
+// UNIMPLEMENTED: function `status_panel_png` has unannotated parameter(s): status (core/general/money_panel/cog.py:251:0)
 
 // UNIMPLEMENTED: class MoneyPanelView: inheritance from discord.ui.View is not supported in v1 (core/general/money_panel/cog.py:264:0)
 

@@ -5,6 +5,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -160,7 +162,25 @@ impl SarashinaTestCase {
         }
         sarashina._key_cooldown_until.clear();
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_sarashina_ai.py:111:4)
+    pub fn set_env(&self, kwargs: HashMap<String, Value>) {
+        for (name, value) in kwargs.iter() {
+            if value.is_none() {
+                {
+                    let __k = name.to_string();
+                    let __d = ().to_string();
+                    match std::env::var(&__k) {
+                        Ok(__v) => {
+                            std::env::remove_var(&__k);
+                            __v
+                        }
+                        Err(_) => __d,
+                    }
+                };
+            } else {
+                // UNIMPLEMENTED: assignment target is unsupported (tests/test_sarashina_ai.py:116:16)
+            }
+        }
+    }
 }
 
 // UNIMPLEMENTED: class ApiKeysParsingTests: inheritance from SarashinaTestCase, unittest.TestCase is not supported in v1 (tests/test_sarashina_ai.py:119:0)

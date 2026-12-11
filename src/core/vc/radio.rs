@@ -114,7 +114,7 @@ pub const DEFAULT_STATION: &str = "groovesalad";
 
 // UNIMPLEMENTED: function radio_settings: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:87:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/radio.py:91:0)
+// UNIMPLEMENTED: function save_radio_settings: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:91:0)
 
 // UNIMPLEMENTED: function make_stream_source: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:95:0)
 

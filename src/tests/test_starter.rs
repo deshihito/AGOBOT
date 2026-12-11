@@ -17,7 +17,7 @@
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_starter.py:15:0)
+// import types (SimpleNamespace mapped)
 
 // project import `core.general.money_panel` resolved via crate::
 

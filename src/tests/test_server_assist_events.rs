@@ -105,7 +105,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_server_assist_events.py:7:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_server_assist_events.py:8:0)
 
@@ -119,7 +119,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_events.py:19:0)
 
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): discover_features (tests/test_server_assist_events.py:20:0)
+pub use crate::core::support::server_assist::discover_features;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
@@ -133,7 +133,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_events.py:51:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_server_assist_events.py:67:0)
+// UNIMPLEMENTED: return type of `entry` cannot be determined uniquely from its return statements (tests/test_server_assist_events.py:67:0)
 
 // UNIMPLEMENTED: class EventTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_events.py:78:0)
 

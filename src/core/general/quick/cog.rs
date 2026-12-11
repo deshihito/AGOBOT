@@ -87,11 +87,11 @@ pub const AUTOCOMPLETE_LIMIT: i64 = 25;
 
 // UNIMPLEMENTED: function `_matches` has unannotated parameter(s): spec (core/general/quick/cog.py:50:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/quick/cog.py:59:0)
+// UNIMPLEMENTED: function `filter_palette_actions` has unannotated parameter(s): registry (core/general/quick/cog.py:59:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/quick/cog.py:71:0)
+// UNIMPLEMENTED: function `autocomplete_choices` has unannotated parameter(s): registry (core/general/quick/cog.py:71:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/quick/cog.py:87:0)
+// UNIMPLEMENTED: function `_send_ephemeral` has unannotated parameter(s): interaction (core/general/quick/cog.py:87:0)
 
 // UNIMPLEMENTED: function `dispatch_action` has unannotated parameter(s): bot, interaction, spec, params (core/general/quick/cog.py:94:0)
 

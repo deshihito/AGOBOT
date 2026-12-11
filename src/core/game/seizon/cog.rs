@@ -364,8 +364,9 @@ pub use crate::core::support::api_client::API_NOT_CONFIGURED_MESSAGE;
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/seizon/cog.py:33:0)
 
+pub use crate::core::game::seizon::analysis::render_hourly_chart;
 pub use crate::core::game::seizon::analysis::ANALYSIS_WINDOW_DAYS;
-// UNIMPLEMENTED: project import `core.game.seizon.analysis` has unresolved symbol(s): average_hourly_profile, render_hourly_chart (core/game/seizon/cog.py:34:0)
+// UNIMPLEMENTED: project import `core.game.seizon.analysis` has unresolved symbol(s): average_hourly_profile (core/game/seizon/cog.py:34:0)
 
 // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name (core/game/seizon/cog.py:39:0)
 
@@ -403,7 +404,9 @@ pub fn _is_gateway_html_error(exc: Exception) -> bool {
         return true;
     }
     let mut details = getattr(exc, "details", ());
-    if details.is_string() && details.lower().contains(&"<html") {
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        && details.lower().contains(&"<html")
+    {
         return true;
     }
     false

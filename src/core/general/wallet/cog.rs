@@ -199,7 +199,7 @@ pub const COIN_COLOR: i64 = 15844367;
 
 // UNIMPLEMENTED: function coin_embed: return type annotation has no Rust equivalent in v1 (core/general/wallet/cog.py:77:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/wallet/cog.py:89:0)
+// UNIMPLEMENTED: function `read_user_balance` has unannotated parameter(s): user_id, balance_reader (core/general/wallet/cog.py:89:0)
 
 // UNIMPLEMENTED: class WalletCog: inheritance from commands.Cog is not supported in v1 (core/general/wallet/cog.py:107:0)
 

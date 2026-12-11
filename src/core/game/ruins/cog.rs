@@ -253,7 +253,7 @@ impl __XlateLogger {
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_tiles (core/game/ruins/cog.py:17:0)
+pub use crate::core::game::hub::board_image::render_tiles;
 
 pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
@@ -310,7 +310,11 @@ pub fn path_png(game: RuinsGame) -> Vec<u8> {
             vec![vec![("・", (60, 60, 60))]]
         }
     };
-    render_tiles(rows)
+    render_tiles(
+        rows,
+        56,
+        format!("探検の道（ラウンド{}）", game.round_index + 1),
+    )
 }
 
 // UNIMPLEMENTED: function `event_text` has unannotated parameter(s): event (core/game/ruins/cog.py:49:0)

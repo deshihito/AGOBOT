@@ -58,7 +58,7 @@
    "src": "core/support/server_assist/features/autorole.py:70:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `apply_roles` has unannotated parameter(s): guild, member"
   },
   {
    "src": "core/support/server_assist/features/autorole.py:91:0",

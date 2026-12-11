@@ -2,8 +2,8 @@
  "source": "core/support/server_setup/cog.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 38,
+ "total": 73,
+ "full": 47,
  "partial": 2,
  "unsupported": [
   {
@@ -91,12 +91,6 @@
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "core/support/server_setup/cog.py:273:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "core/support/server_setup/cog.py:277:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -118,7 +112,7 @@
    "src": "core/support/server_setup/cog.py:305:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `check_permissions` has unannotated parameter(s): guild, channel, auth, global_channel_ids"
   },
   {
    "src": "core/support/server_setup/cog.py:366:0",

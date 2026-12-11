@@ -30,7 +30,7 @@ pub const IMAGE_UNSUPPORTED_MESSAGE: &str =
 
 // UNIMPLEMENTED: function `has_image_attachment` has unannotated parameter(s): attachments (core/general/ai/ai_input.py:39:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_input.py:43:0)
+// UNIMPLEMENTED: function `build_user_content` has unannotated parameter(s): attachments (core/general/ai/ai_input.py:43:0)
 
 pub fn main() {
     let mut MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024;

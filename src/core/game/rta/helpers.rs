@@ -91,7 +91,7 @@ pub use crate::core::game::rta::common::REMINDER_ANCHOR;
 
 // UNIMPLEMENTED: function `_has_rich_content` has unannotated parameter(s): message (core/game/rta/helpers.py:80:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/rta/helpers.py:86:0)
+// UNIMPLEMENTED: function `_white_embed` has unannotated parameter(s): description, title (core/game/rta/helpers.py:86:0)
 
 // UNIMPLEMENTED: function `_snowflake_ts` has unannotated parameter(s): snowflake_id (core/game/rta/helpers.py:91:0)
 

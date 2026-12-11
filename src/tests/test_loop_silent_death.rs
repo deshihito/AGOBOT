@@ -15,7 +15,7 @@ use std::path::PathBuf;
 
 // import sys (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_loop_silent_death.py:13:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_loop_silent_death.py:14:0)
 

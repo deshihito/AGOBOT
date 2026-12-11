@@ -46,7 +46,7 @@
    "src": "tests/test_safety_circulation.py:101:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_make_cog` has unannotated parameter(s): tmp, wallet, mining_rng, lottery_rng, steal_rng, prison_store"
   },
   {
    "src": "tests/test_safety_circulation.py:125:0",

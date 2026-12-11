@@ -148,19 +148,19 @@
    "src": "core/support/earthquake/feed.py:231:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `plan_posts` has unannotated parameter(s): state, now, fresh_window"
   },
   {
    "src": "core/support/earthquake/feed.py:281:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `prune_state` has unannotated parameter(s): state, now, keep"
   },
   {
    "src": "core/support/earthquake/feed.py:301:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `group_points` has unannotated parameter(s): points"
   },
   {
    "src": "core/support/earthquake/feed.py:336:11",

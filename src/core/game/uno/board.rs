@@ -445,14 +445,14 @@ pub fn parse_card(card: String) -> (Option<String>, String) {
 
 // UNIMPLEMENTED: function _oval_layer: return type annotation has no Rust equivalent in v1 (core/game/uno/board.py:135:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/uno/board.py:162:0)
+// UNIMPLEMENTED: function `draw_card` has unannotated parameter(s): img (core/game/uno/board.py:162:0)
 
 pub fn board_height(player_count: i64) -> i64 {
     let mut rows = std::cmp::max(1, __floordiv(std::cmp::max(1, player_count) + 5, 6));
     484 + rows * 100 + (rows - 1) * 10 + 16
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/uno/board.py:235:0)
+// UNIMPLEMENTED: function `render_board` has unannotated parameter(s): players (core/game/uno/board.py:235:0)
 
 // UNIMPLEMENTED: function `_draw_direction` has unannotated parameter(s): d (core/game/uno/board.py:311:0)
 
@@ -492,7 +492,16 @@ pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec
         let (mut row, mut col) = __xlate_divmod_i64(i, per_row);
         let mut x = pad + col * (card_w + gap);
         let mut y = pad + title_h + row * (card_h + gap);
-        draw_card(img, x, y, card_w, card_h, card);
+        draw_card(
+            img,
+            x,
+            y,
+            card_w,
+            card_h,
+            card,
+            false,
+            !playable.contains(&card),
+        );
     }
     let mut out = img.resize((width, height), Image.LANCZOS).convert("RGB");
     let mut buf = __XlateBytesIO::new(Vec::new());

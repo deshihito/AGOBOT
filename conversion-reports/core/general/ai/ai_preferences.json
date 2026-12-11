@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_preferences.py",
  "from": "python",
  "to": "rust",
- "total": 105,
- "full": 84,
+ "total": 102,
+ "full": 78,
  "partial": 0,
  "unsupported": [
   {
@@ -43,6 +43,12 @@
    "reason": "method `get` has no rule"
   },
   {
+   "src": "core/general/ai/ai_preferences.py:19:20",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "core/general/ai/ai_preferences.py:19:47",
    "node": "MethodCall",
    "rule": null,
@@ -67,6 +73,12 @@
    "reason": "method `get` has no rule"
   },
   {
+   "src": "core/general/ai/ai_preferences.py:28:20",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "core/general/ai/ai_preferences.py:28:47",
    "node": "MethodCall",
    "rule": null,
@@ -89,6 +101,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:37:20",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/ai/ai_preferences.py:37:47",

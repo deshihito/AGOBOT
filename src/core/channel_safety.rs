@@ -17,6 +17,6 @@ pub const HIDDEN_CHANNEL_LABEL: &str = "（閲覧できないチャンネル）"
 
 // UNIMPLEMENTED: function `is_hidden_channel` has unannotated parameter(s): channel (core/channel_safety.py:21:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/channel_safety.py:29:0)
+// UNIMPLEMENTED: function `channel_display_name` has unannotated parameter(s): channel (core/channel_safety.py:29:0)
 
 fn main() {}

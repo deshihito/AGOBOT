@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_omnirush.py",
  "from": "python",
  "to": "rust",
- "total": 215,
- "full": 177,
- "partial": 18,
+ "total": 493,
+ "full": 426,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/general/ai/ai_omnirush.py:8:0",
@@ -109,10 +109,154 @@
    "reason": "variable(s) assigned inside `try`/`except` (configured) escape into enclosing scope"
   },
   {
-   "src": "core/general/ai/ai_omnirush.py:119:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/ai/ai_omnirush.py:134:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `locked` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:146:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `home` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:149:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `shutil.which` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:154:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `home` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:156:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `glob` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:156:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `glob` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:157:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_file` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:157:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `os.access` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:160:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:160:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:163:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fromkeys` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:163:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:172:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:201:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:201:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:201:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:202:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:202:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:202:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:203:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:203:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:203:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:209:75",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:213:131",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:226:17",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:27:27",
@@ -166,6 +310,12 @@
   },
   {
    "src": "core/general/ai/ai_omnirush.py:99:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:155:20",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

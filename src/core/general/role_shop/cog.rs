@@ -107,7 +107,7 @@ pub const SHOP_FILENAME: &str = "role_shop.png";
 
 // UNIMPLEMENTED: function `role_shop_panel_png` has unannotated parameter(s): snapshot (core/general/role_shop/cog.py:63:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/role_shop/cog.py:73:0)
+// UNIMPLEMENTED: function `shop_embed` has unannotated parameter(s): snapshot (core/general/role_shop/cog.py:73:0)
 
 // UNIMPLEMENTED: class RoleShopView: inheritance from discord.ui.View is not supported in v1 (core/general/role_shop/cog.py:92:0)
 

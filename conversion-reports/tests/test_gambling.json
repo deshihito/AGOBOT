@@ -2,21 +2,15 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 17,
- "partial": 9,
+ "total": 66,
+ "full": 31,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_gambling.py:17:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_gambling.py:19:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_gambling.py:26:0",
@@ -46,7 +40,7 @@
    "src": "tests/test_gambling.py:70:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function _user_state: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "tests/test_gambling.py:77:0",
@@ -127,22 +121,10 @@
    "reason": "annotated assignment target is unsupported"
   },
   {
-   "src": "tests/test_gambling.py:756:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "tests/test_gambling.py:762:8",
    "node": "AnnAssign",
    "rule": "py-ann-assign",
    "reason": "annotated assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_gambling.py:764:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "tests/test_gambling.py:768:0",
@@ -211,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gambling.py:19:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_gambling.py:21:0",

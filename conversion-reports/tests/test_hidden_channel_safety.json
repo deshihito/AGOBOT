@@ -2,16 +2,10 @@
  "source": "tests/test_hidden_channel_safety.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 21,
- "partial": 5,
+ "total": 51,
+ "full": 28,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_hidden_channel_safety.py:10:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_hidden_channel_safety.py:11:0",
    "node": "Import",
@@ -103,12 +97,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_hidden_channel_safety.py:35:12",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "`types.SimpleNamespace()` has no Rust equivalent"
-  },
-  {
    "src": "tests/test_hidden_channel_safety.py:212:4",
    "node": "Call",
    "rule": null,
@@ -123,6 +111,12 @@
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_hidden_channel_safety.py:10:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_hidden_channel_safety.py:12:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -133,6 +127,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_hidden_channel_safety.py:35:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,

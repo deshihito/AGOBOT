@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 34,
- "full": 16,
- "partial": 7,
+ "full": 17,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_customreplies.py:7:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_server_assist_customreplies.py:8:0",
    "node": "Import",
@@ -35,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): discover_features"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:21:0",
@@ -91,6 +79,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies.py:7:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:13:4",

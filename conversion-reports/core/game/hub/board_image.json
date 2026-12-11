@@ -2,9 +2,9 @@
  "source": "core/game/hub/board_image.py",
  "from": "python",
  "to": "rust",
- "total": 466,
- "full": 402,
- "partial": 4,
+ "total": 1046,
+ "full": 942,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/hub/board_image.py:23:0",
@@ -37,16 +37,220 @@
    "reason": "function `_centered` has unannotated parameter(s): draw, cx, cy, text, font, fill"
   },
   {
-   "src": "core/game/hub/board_image.py:73:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/game/hub/board_image.py:76:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/game/hub/board_image.py:103:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/game/hub/board_image.py:76:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:80:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:81:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:84:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:84:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:90:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:90:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:92:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:92:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:94:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:94:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:99:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:99:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:110:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:111:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:121:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:121:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:123:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:123:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:124:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:124:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:128:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:128:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `polygon` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:129:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:129:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:132:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:132:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `polygon` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:134:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:134:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:136:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:136:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:137:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:137:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:139:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:139:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
   },
   {
    "src": "core/game/hub/board_image.py:164:0",
@@ -64,37 +268,37 @@
    "src": "core/game/hub/board_image.py:186:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_minesweeper` has unannotated parameter(s): states, selected"
   },
   {
    "src": "core/game/hub/board_image.py:247:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_2048` has unannotated parameter(s): board"
   },
   {
    "src": "core/game/hub/board_image.py:271:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_sudoku` has unannotated parameter(s): board, givens, selected"
   },
   {
    "src": "core/game/hub/board_image.py:319:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_nonogram` has unannotated parameter(s): row_clues, col_clues, grid, selected"
   },
   {
    "src": "core/game/hub/board_image.py:386:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_wirecut_board` has unannotated parameter(s): players"
   },
   {
    "src": "core/game/hub/board_image.py:446:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_bingo_card` has unannotated parameter(s): grid, marked"
   },
   {
    "src": "core/game/hub/board_image.py:501:0",
@@ -148,31 +352,49 @@
    "src": "core/game/hub/board_image.py:652:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_card` has unannotated parameter(s): spec"
   },
   {
    "src": "core/game/hub/board_image.py:663:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_card_hand` has unannotated parameter(s): cards"
   },
   {
    "src": "core/game/hub/board_image.py:703:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_card_rows` has unannotated parameter(s): rows"
   },
   {
-   "src": "core/game/hub/board_image.py:741:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/game/hub/board_image.py:753:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:756:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/hub/board_image.py:762:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/board_image.py:762:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
   },
   {
    "src": "core/game/hub/board_image.py:766:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_yotsuba` has unannotated parameter(s): words, hints"
   },
   {
    "src": "core/game/hub/board_image.py:819:0",
@@ -286,19 +508,19 @@
    "src": "core/game/hub/board_image.py:1362:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_hanafuda` has unannotated parameter(s): card_id"
   },
   {
    "src": "core/game/hub/board_image.py:1374:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_hanafuda_hand` has unannotated parameter(s): cards, highlight"
   },
   {
    "src": "core/game/hub/board_image.py:1420:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_hanafuda_rows` has unannotated parameter(s): rows"
   },
   {
    "src": "core/game/hub/board_image.py:1468:0",
@@ -310,7 +532,7 @@
    "src": "core/game/hub/board_image.py:1488:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_codenames_board` has unannotated parameter(s): words, cells"
   },
   {
    "src": "core/game/hub/board_image.py:1528:0",
@@ -328,13 +550,13 @@
    "src": "core/game/hub/board_image.py:1546:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_bingo_board` has unannotated parameter(s): drawn"
   },
   {
    "src": "core/game/hub/board_image.py:1587:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_bars` has unannotated parameter(s): rows, bar_color"
   },
   {
    "src": "core/game/hub/board_image.py:1641:0",
@@ -346,19 +568,19 @@
    "src": "core/game/hub/board_image.py:1651:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_mendou_rows` has unannotated parameter(s): rows"
   },
   {
    "src": "core/game/hub/board_image.py:1706:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_loveletter_cards` has unannotated parameter(s): cards"
   },
   {
    "src": "core/game/hub/board_image.py:1742:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_hoshi_board` has unannotated parameter(s): rows"
   },
   {
    "src": "core/game/hub/board_image.py:52:0",
@@ -385,6 +607,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/board_image.py:87:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/board_image.py:89:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/board_image.py:120:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/game/hub/board_image.py:817:0",

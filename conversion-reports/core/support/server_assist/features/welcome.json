@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/welcome.py",
  "from": "python",
  "to": "rust",
- "total": 614,
- "full": 531,
+ "total": 611,
+ "full": 528,
  "partial": 8,
  "unsupported": [
   {
@@ -309,8 +309,8 @@
   {
    "src": "core/support/server_assist/features/welcome.py:232:7",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:235:37",
@@ -376,7 +376,7 @@
    "src": "core/support/server_assist/features/welcome.py:269:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_embed` has unannotated parameter(s): member, guild"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:290:0",

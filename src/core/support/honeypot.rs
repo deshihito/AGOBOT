@@ -18,7 +18,7 @@ pub struct HoneypotSupportMixin {}
 impl HoneypotSupportMixin {
     // UNIMPLEMENTED: function `show_honeypot_settings` has unannotated parameter(s): interaction (core/support/honeypot.py:146:4)
     // UNIMPLEMENTED: function `_honeypot_channel` has unannotated parameter(s): guild (core/support/honeypot.py:163:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/honeypot.py:187:4)
+    // UNIMPLEMENTED: function `send_honeypot_panel` has unannotated parameter(s): guild (core/support/honeypot.py:187:4)
     // UNIMPLEMENTED: function `_handle_honeypot_message` has unannotated parameter(s): message (core/support/honeypot.py:226:4)
 }
 

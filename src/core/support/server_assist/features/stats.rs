@@ -94,7 +94,7 @@ pub fn _last_renames_by_channel(guild_id: i64) -> HashMap<i64, f64> {
     let mut raw = get_settings(guild_id, KEY);
     let mut stored = raw.get("last_rename_channels");
     let mut result: HashMap<i64, f64> = HashMap::new();
-    if stored.is_object() {
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         for (raw_id, raw_ts) in stored.iter() {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/stats.py:83:12)
             let mut epoch = _as_epoch(raw_ts);
@@ -124,7 +124,7 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/stats.py:100:4)
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/stats.py:106:0)
+// UNIMPLEMENTED: function `update_stats` has unannotated parameter(s): guild, current (core/support/server_assist/features/stats.py:106:0)
 
 // UNIMPLEMENTED: function `_runner` has unannotated parameter(s): cog (core/support/server_assist/features/stats.py:153:0)
 

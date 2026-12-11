@@ -6,6 +6,21 @@ fn __truediv(a: f64, b: f64) -> f64 {
     }
     a / b
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -99,6 +114,517 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
+    }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
+    fn read(&mut self) -> String {
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
+    let __neg = __int_part.starts_with('-');
+    let __digits = if __neg { &__int_part[1..] } else { __int_part };
+    let mut __out = String::new();
+    if __neg {
+        __out.push('-');
+    }
+    for (__i, __c) in __digits.chars().enumerate() {
+        if __i > 0 && (__digits.len() - __i) % 3 == 0 {
+            __out.push(__sep);
+        }
+        __out.push(__c);
+    }
+    __out
+}
+struct __XlateSpec {
+    fill: char,
+    align: Option<char>,
+    sign: Option<char>,
+    zero: bool,
+    width: usize,
+    grouping: Option<char>,
+    precision: Option<usize>,
+    ty: Option<char>,
+}
+fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
+    let __chars: Vec<char> = __spec.chars().collect();
+    let mut __i = 0usize;
+    let mut __fill = ' ';
+    let mut __align = None;
+    if __chars.len() >= 2 && matches!(__chars[1], '<' | '>' | '=' | '^') {
+        __fill = __chars[0];
+        __align = Some(__chars[1]);
+        __i = 2;
+    } else if !__chars.is_empty() && matches!(__chars[0], '<' | '>' | '=' | '^') {
+        __align = Some(__chars[0]);
+        __i = 1;
+    }
+    let mut __sign = None;
+    if __i < __chars.len() && matches!(__chars[__i], '+' | '-' | ' ') {
+        __sign = Some(__chars[__i]);
+        __i += 1;
+    }
+    if __i < __chars.len() && __chars[__i] == '#' {
+        __i += 1;
+    }
+    let mut __zero = false;
+    if __i < __chars.len() && __chars[__i] == '0' {
+        __zero = true;
+        __i += 1;
+    }
+    let mut __width = 0usize;
+    while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+        __width = __width * 10 + (__chars[__i] as usize - '0' as usize);
+        __i += 1;
+    }
+    let mut __grouping = None;
+    if __i < __chars.len() && matches!(__chars[__i], ',' | '_') {
+        __grouping = Some(__chars[__i]);
+        __i += 1;
+    }
+    let mut __precision = None;
+    if __i < __chars.len() && __chars[__i] == '.' {
+        __i += 1;
+        let mut __p = 0usize;
+        while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+            __p = __p * 10 + (__chars[__i] as usize - '0' as usize);
+            __i += 1;
+        }
+        __precision = Some(__p);
+    }
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
+    __XlateSpec {
+        fill: __fill,
+        align: __align,
+        sign: __sign,
+        zero: __zero,
+        width: __width,
+        grouping: __grouping,
+        precision: __precision,
+        ty: __ty,
+    }
+}
+fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> String {
+    let __len = __body.chars().count();
+    if __sp.width <= __len {
+        return __body;
+    }
+    let __pad = __sp.width - __len;
+    let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
+    if __sp.zero && __sp.align.is_none() && __numeric {
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
+        return format!(
+            "{}{}{}",
+            &__body[..__sign_len],
+            "0".repeat(__pad),
+            &__body[__sign_len..]
+        );
+    }
+    match __align {
+        '<' => format!("{}{}", __body, __sp.fill.to_string().repeat(__pad)),
+        '^' => {
+            let __left = __pad / 2;
+            format!(
+                "{}{}{}",
+                __sp.fill.to_string().repeat(__left),
+                __body,
+                __sp.fill.to_string().repeat(__pad - __left)
+            )
+        }
+        '=' if __numeric => {
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
+            format!(
+                "{}{}{}",
+                &__body[..__sign_len],
+                __sp.fill.to_string().repeat(__pad),
+                &__body[__sign_len..]
+            )
+        }
+        _ => format!("{}{}", __sp.fill.to_string().repeat(__pad), __body),
+    }
+}
+fn __xlate_apply_sign(__body: String, __neg: bool, __sp: &__XlateSpec) -> String {
+    if __neg {
+        format!("-{}", __body)
+    } else {
+        match __sp.sign {
+            Some('+') => format!("+{}", __body),
+            Some(' ') => format!(" {}", __body),
+            _ => __body,
+        }
+    }
+}
+fn __xlate_group_body(__body: &str, __sp: &__XlateSpec) -> String {
+    if let Some(__sep) = __sp.grouping {
+        let (__int, __rest) = match __body.find('.') {
+            Some(__p) => (&__body[..__p], &__body[__p..]),
+            None => (__body, ""),
+        };
+        format!("{}{}", __xlate_group_digits(__int, __sep), __rest)
+    } else {
+        __body.to_string()
+    }
+}
+fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('g');
+    if __v.is_nan() {
+        let __body = if __ty.is_uppercase() { "NAN" } else { "nan" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    if __v.is_infinite() {
+        let __body = if __ty.is_uppercase() { "INF" } else { "inf" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    let __neg = __v.is_sign_negative();
+    let __a = __v.abs();
+    let __body = match __ty {
+        'f' | 'F' => {
+            let __p = __sp.precision.unwrap_or(6);
+            __xlate_group_body(&format!("{:.*}", __p, __a), &__sp)
+        }
+        '%' => {
+            let __p = __sp.precision.unwrap_or(6);
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
+        }
+        'e' | 'E' => {
+            let __p = __sp.precision.unwrap_or(6);
+            let __raw = format!("{:.*e}", __p, __a);
+            let (__mant, __exp) = __raw.split_once('e').unwrap();
+            let __exp: i32 = __exp.parse().unwrap_or(0);
+            format!(
+                "{}{}{}{:02}",
+                __mant,
+                if __ty == 'E' { 'E' } else { 'e' },
+                if __exp < 0 { '-' } else { '+' },
+                __exp.abs()
+            )
+        }
+        _ => {
+            // 'g' / 'G' / default
+            let __p = __sp.precision.unwrap_or(6).max(1);
+            if __a == 0.0 {
+                "0".to_string()
+            } else {
+                let __exp = __a.log10().floor() as i32;
+                if __exp < -4 || __exp >= __p as i32 {
+                    let __raw = format!("{:.*e}", __p - 1, __a);
+                    let (__mant, __e) = __raw.split_once('e').unwrap();
+                    let __mant = __mant.trim_end_matches('0').trim_end_matches('.');
+                    let __e: i32 = __e.parse().unwrap_or(0);
+                    format!(
+                        "{}{}{}{:02}",
+                        __mant,
+                        if __ty == 'G' { 'E' } else { 'e' },
+                        if __e < 0 { '-' } else { '+' },
+                        __e.abs()
+                    )
+                } else {
+                    let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
+                    let __raw = format!("{:.*}", __dec, __a);
+                    let __trimmed = if __raw.contains('.') {
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
+                    } else {
+                        __raw
+                    };
+                    __xlate_group_body(&__trimmed, &__sp)
+                }
+            }
+        }
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('d');
+    if matches!(__ty, 'f' | 'F' | 'e' | 'E' | 'g' | 'G' | '%') {
+        return __xlate_pyformat_f64(__v as f64, __spec);
+    }
+    let __neg = __v < 0;
+    let __a = (__v as i128).unsigned_abs() as u64;
+    let __body = match __ty {
+        'x' => format!("{:x}", __a),
+        'X' => format!("{:X}", __a),
+        'o' => format!("{:o}", __a),
+        'b' => format!("{:b}", __a),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
+        _ => __xlate_group_body(&__a.to_string(), &__sp),
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __body: String = match __sp.precision {
+        Some(__p) => __v.chars().take(__p).collect(),
+        None => __v.to_string(),
+    };
+    __xlate_pad_spec(__body, &__sp, false)
 }
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
@@ -299,7 +825,292 @@ pub fn levelup_xp_info(chat_exp: i64, vc_exp: i64) -> (f64, i64, i64) {
     )
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/exp/levelup.py:229:0)
+pub fn render_levelup_card(
+    avatar_bytes: Option<Vec<u8>>,
+    name: String,
+    before: i64,
+    after: i64,
+    seed: i64,
+    bot_avatar_bytes: Option<Vec<u8>>,
+    theme: String,
+    xp_progress: Option<f64>,
+    xp_remain_chat: Option<i64>,
+    xp_remain_vc: Option<i64>,
+) -> Vec<u8> {
+    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/exp/levelup.py:248:4)
+    let mut S = _LEVELUP_SS;
+    let (mut W, mut H) = (LEVELUP_CARD_W * S, LEVELUP_CARD_H * S);
+    let (_, mut can_cjk) = _levelup_pick_font();
+    fn px(v: f64) -> i64 {
+        (__xlate_round_f64(v * (S as f64), None) as i64 as i64)
+    }
+    let mut pal = levelup_card.palette(theme);
+    let mut BG = (
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        255,
+    );
+    let mut INK = (
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        255,
+    );
+    let mut MUTE = (
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        255,
+    );
+    let mut LINE = (
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        255,
+    );
+    let mut ACCENT = (
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        255,
+    );
+    let mut RING = (
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        255,
+    );
+    let mut img = Image.new("RGBA", (W, H), (0, 0, 0, 0));
+    let mut d = ImageDraw.Draw(img);
+    d.rounded_rectangle(vec![0, 0, W - 1, H - 1]);
+    let mut D = px(196.0);
+    let (mut ax, mut ay) = (px(56.0), __floordiv(H - D, 2));
+    let mut ring_w = px(4.0);
+    let mut R = __floordiv(D, 2) + px(8.0) + ring_w;
+    let (mut acx, mut acy) = (ax + __floordiv(D, 2), ay + __floordiv(D, 2));
+    d.ellipse(vec![acx - R, acy - R, acx + R, acy + R]);
+    let mut avatar = ();
+    if (avatar_bytes).is_some() {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_2: Option<Vec<u8>> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_1 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
+                    avatar = Image
+                        .open(io.BytesIO(avatar_bytes))
+                        .convert("RGBA")
+                        .resize((D, D), Image.LANCZOS);
+                    None
+                }));
+            match __try_res_1 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_2 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Vec<u8>> {
+                                    logger
+                                        .debug("レベルアップカード: アバターの取得に失敗しました");
+                                    avatar = ();
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_3 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_2 {
+                return __v;
+            }
+        }
+    }
+    if avatar.is_none() {
+        avatar = Image.new("RGBA", (D, D), (235, 238, 245, 255));
+        let mut ad = ImageDraw.Draw(avatar);
+        ad.ellipse(vec![
+            (D as f64) * 0.34,
+            (D as f64) * 0.2,
+            (D as f64) * 0.66,
+            (D as f64) * 0.52,
+        ]);
+        ad.ellipse(vec![
+            (D as f64) * 0.18,
+            (D as f64) * 0.58,
+            (D as f64) * 0.82,
+            (D as f64) * 1.15,
+        ]);
+    }
+    let mut amask = Image.new("L", (D, D), 0);
+    ImageDraw.Draw(amask).ellipse(vec![0, 0, D - 1, D - 1]);
+    img.paste(avatar, (ax, ay), amask);
+    let mut BOT_D = px(56.0);
+    let mut BOT_MARGIN = px(28.0);
+    let mut bx = W - BOT_MARGIN - BOT_D;
+    let mut by = BOT_MARGIN;
+    if (bot_avatar_bytes).is_some() {
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (bot_avatar) escape into enclosing scope (core/general/exp/levelup.py:308:8)
+        if bot_avatar.is_some() {
+            let mut bring_w = px(2.0);
+            let mut bR = __floordiv(BOT_D, 2) + px(4.0) + bring_w;
+            let (mut bcx, mut bcy) = (bx + __floordiv(BOT_D, 2), by + __floordiv(BOT_D, 2));
+            d.ellipse(vec![bcx - bR, bcy - bR, bcx + bR, bcy + bR]);
+            let mut bmask = Image.new("L", (BOT_D, BOT_D), 0);
+            ImageDraw
+                .Draw(bmask)
+                .ellipse(vec![0, 0, BOT_D - 1, BOT_D - 1]);
+            img.paste(bot_avatar, (bx, by), bmask);
+        }
+    }
+    let mut TX = ax + D + px(52.0);
+    let mut right = W - px(56.0);
+    let mut center_y = __floordiv(H, 2);
+    let mut up_text = "LEVEL UP";
+    let mut up_size = px(64.0);
+    let mut up_font = _levelup_display_font(up_size);
+    let mut max_up_w = (right - TX) * 0.58;
+    while up_size > px(30.0) && d.textlength(up_text) > max_up_w {
+        up_size -= px(2.0);
+        up_font = _levelup_display_font(up_size);
+    }
+    let mut up_tracking = px(3.0);
+    let mut up_w = up_text
+        .chars()
+        .map(|__c| __c.to_string())
+        .map(|ch| d.textlength(ch))
+        .sum::<i64>()
+        + up_tracking * (((up_text).chars().count() as i64) - 1);
+    let (mut prev_text, mut new_text) = (format!("{}", before), format!("{}", after));
+    let mut arrow_w = px(56.0);
+    let mut arrow_h = px(26.0);
+    let mut shaft_h = std::cmp::max(px(4.0), ((arrow_h as f64) * 0.18 as i64));
+    let mut gap_before = px(20.0);
+    let mut gap_after = px(16.0);
+    let (mut p_size, mut n_size) = (px(42.0), px(72.0));
+    while true {
+        let mut pfont = _levelup_display_font(p_size);
+        let mut nfont = _levelup_display_font(n_size);
+        let mut p_w = d.textlength(prev_text);
+        let mut n_w = d.textlength(new_text);
+        let mut group_w = p_w + gap_before + arrow_w + gap_after + n_w;
+        let mut group_x = TX + up_w + px(56.0);
+        if group_x + group_w <= right || n_size <= px(40.0) {
+            break;
+        }
+        p_size -= px(2.0);
+        n_size -= px(2.0);
+    }
+    if group_x + group_w > right {
+        let mut group_x = std::cmp::max(TX, right - group_w);
+    }
+    let mut heading_cy = if xp_progress.is_some() {
+        px(124.0)
+    } else {
+        center_y
+    };
+    // UNIMPLEMENTED: function `centered_baseline` has unannotated parameter(s): text, font (core/general/exp/levelup.py:383:4)
+    let mut up_top = centered_baseline(up_text, up_font);
+    _levelup_draw_tracked(
+        d,
+        (TX, up_top),
+        up_text,
+        up_font,
+        INK,
+        (up_tracking as f64),
+        "ls".to_string(),
+    );
+    let mut p_top = centered_baseline(prev_text, pfont);
+    let mut n_top = centered_baseline(new_text, nfont);
+    d.text((group_x, p_top), prev_text);
+    let mut arrow_x0 = group_x + p_w + gap_before;
+    let mut arrow_cy = heading_cy;
+    d.rectangle(vec![
+        arrow_x0,
+        arrow_cy - __floordiv(shaft_h, 2),
+        arrow_x0 + arrow_w - px(16.0),
+        arrow_cy + __floordiv(shaft_h, 2),
+    ]);
+    let mut tip_x = arrow_x0 + arrow_w;
+    d.polygon(vec![
+        (tip_x, arrow_cy),
+        (
+            arrow_x0 + arrow_w - px(20.0),
+            arrow_cy - __floordiv(arrow_h, 2),
+        ),
+        (
+            arrow_x0 + arrow_w - px(20.0),
+            arrow_cy + __floordiv(arrow_h, 2),
+        ),
+    ]);
+    d.text((arrow_x0 + arrow_w + gap_after, n_top), new_text);
+    if xp_progress.is_some() {
+        let mut prog = (1.0).min((0.0).max((xp_progress as f64)));
+        if xp_remain_chat.is_some() && xp_remain_vc.is_some() {
+            let mut label = format!("次のレベルまで あと {} EXP（チャット {} / VC {}）", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
+        } else {
+            let mut label = "次のレベルまで";
+        }
+        let mut pct_text = format!("{}%", todo!("UNIMPLEMENTED: f-string format spec `.0f` on a value whose type is not statically known is unsupported"));
+        let mut label_size = px(21.0);
+        let mut lfont = _levelup_font(label_size);
+        while label_size > px(14.0)
+            && d.textlength(label) + px(16.0) + d.textlength(pct_text) > right - TX
+        {
+            label_size -= px(1.0);
+            lfont = _levelup_font(label_size);
+        }
+        let mut label_y = px(196.0);
+        d.text((TX, label_y), label);
+        d.text((right, label_y), pct_text);
+        let (mut bar_y0, mut bar_y1) = (px(228.0), px(244.0));
+        let mut track = (0..3)
+            .collect::<Vec<i64>>()
+            .into_iter()
+            .map(|i| (BG[i] * 0.35 + LINE[i] * 0.65 as i64))
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+            + (255,);
+        d.rounded_rectangle(vec![TX, bar_y0, right, bar_y1]);
+        if prog > 0 {
+            let mut fill_w = std::cmp::max(px(16.0), ((right - TX) * prog as i64));
+            d.rounded_rectangle(vec![TX, bar_y0, TX + fill_w, bar_y1]);
+        }
+    }
+    let mut line_y = H - px(58.0);
+    d.line(vec![px(56.0), line_y, W - px(56.0), line_y]);
+    let mut shown = _levelup_safe_name(name, can_cjk);
+    if !(shown).is_empty() {
+        let mut nfont_small = _levelup_font(px(20.0));
+        let mut maxw = W - px(112.0);
+        let mut text = shown;
+        while ((text).chars().count() as i64) > 1 && d.textlength(text) > maxw {
+            text = __xlate_slice_str(&text, None, Some(-1 as i64), None);
+        }
+        if text != shown {
+            text = format!(
+                "{}{}",
+                text.trim_end().to_string(),
+                if can_cjk { "…" } else { "..." }
+            );
+        }
+        d.text((px(56.0), H - px(32.0)), text);
+    }
+    let mut out = img.resize((LEVELUP_CARD_W, LEVELUP_CARD_H), Image.LANCZOS);
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    out.save(buf);
+    buf.getvalue()
+}
 
 pub struct LevelUpMixin {}
 impl LevelUpMixin {
@@ -309,8 +1120,8 @@ impl LevelUpMixin {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/exp/levelup.py:523:8)
         unreachable!();
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/exp/levelup.py:533:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/exp/levelup.py:573:4)
+    // UNIMPLEMENTED: function `render_levelup_image` has unannotated parameter(s): user (core/general/exp/levelup.py:533:4)
+    // UNIMPLEMENTED: function `_notify_levelup` has unannotated parameter(s): guild, user, fallback_channel (core/general/exp/levelup.py:573:4)
     // UNIMPLEMENTED: function `_notify_level_rewards` has unannotated parameter(s): guild, member (core/general/exp/levelup.py:631:4)
 }
 

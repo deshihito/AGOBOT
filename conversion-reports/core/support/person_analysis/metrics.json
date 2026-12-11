@@ -2,21 +2,57 @@
  "source": "core/support/person_analysis/metrics.py",
  "from": "python",
  "to": "rust",
- "total": 288,
- "full": 243,
- "partial": 27,
+ "total": 583,
+ "full": 517,
+ "partial": 42,
  "unsupported": [
   {
-   "src": "core/support/person_analysis/metrics.py:41:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/support/person_analysis/metrics.py:82:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fromkeys` has no rule"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:68:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/support/person_analysis/metrics.py:83:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:84:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fromkeys` has no rule"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:85:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:86:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `deque` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:88:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `popleft` has no rule"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:93:20",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:97:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fromkeys` has no rule"
   },
   {
    "src": "core/support/person_analysis/metrics.py:118:12",
@@ -163,6 +199,96 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:47:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:48:25",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:48:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:49:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:53:14",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:54:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:59:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:77:16",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:78:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:79:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:81:45",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:90:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:100:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:107:47",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:107:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "core/support/person_analysis/metrics.py:113:38",

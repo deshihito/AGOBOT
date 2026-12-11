@@ -2,9 +2,9 @@
  "source": "core/game/seizon/analysis.py",
  "from": "python",
  "to": "rust",
- "total": 55,
- "full": 38,
- "partial": 4,
+ "total": 375,
+ "full": 324,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/seizon/analysis.py:25:0",
@@ -73,10 +73,202 @@
    "reason": "return type of `_font` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/game/seizon/analysis.py:120:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/game/seizon/analysis.py:122:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:131:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:132:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:137:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:137:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:139:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:139:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:142:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:142:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:144:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:150:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:150:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:151:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.1f` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:152:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:152:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:153:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:153:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:154:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:154:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:164:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:164:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rectangle` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:166:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:166:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:167:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:167:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:172:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:172:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:173:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:173:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:177:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:177:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:180:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:180:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
   },
   {
    "src": "core/game/seizon/analysis.py:27:6",
@@ -109,6 +301,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:148:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:158:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

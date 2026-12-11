@@ -21,6 +21,12 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -141,6 +147,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -232,6 +246,160 @@ fn __xlate_slice_str(
         .into_iter()
         .map(|__i| __chars[__i])
         .collect()
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
+    }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
+    fn read(&mut self) -> String {
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -589,7 +757,15 @@ pub fn dealer_visible_total(dealer_hand: Vec<i64>) -> i64 {
     )
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/blackjack_image.py:103:0)
+pub fn dealer_badge_text(dealer_hand: Vec<i64>, dealer_hidden: bool) -> String {
+    if dealer_hidden {
+        return format!("{} + ?", dealer_visible_total(dealer_hand));
+    }
+    format!(
+        "{}",
+        calc_total(dealer_hand.iter().cloned().collect::<Vec<_>>())
+    )
+}
 
 pub fn player_badge_text(player_hand: Vec<i64>) -> String {
     format!(
@@ -612,7 +788,7 @@ pub fn format_delta(delta: i64) -> String {
 
 // UNIMPLEMENTED: function _card_back_tile: return type annotation has no Rust equivalent in v1 (core/game/gambling/blackjack_image.py:186:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/blackjack_image.py:213:0)
+// UNIMPLEMENTED: function `_draw_badge` has unannotated parameter(s): draw, fill, ink (core/game/gambling/blackjack_image.py:213:0)
 
 pub fn _hand_xs(count: i64) -> Vec<i64> {
     if count <= 0 {
@@ -637,7 +813,160 @@ pub fn _hand_xs(count: i64) -> Vec<i64> {
 
 // UNIMPLEMENTED: function _felt_background: return type annotation has no Rust equivalent in v1 (core/game/gambling/blackjack_image.py:241:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/blackjack_image.py:266:0)
+pub fn render_blackjack_png(
+    player_hand: Vec<i64>,
+    dealer_hand: Vec<i64>,
+    dealer_hidden: bool,
+    bet: i64,
+    player_name: String,
+    user_id: Option<i64>,
+    avatar_bytes: Option<Vec<u8>>,
+    outcome: Option<String>,
+    delta: Option<i64>,
+) -> Vec<u8> {
+    let mut player = player_hand.iter().map(|v| (*v as i64)).collect::<Vec<_>>();
+    let mut dealer = dealer_hand.iter().map(|v| (*v as i64)).collect::<Vec<_>>();
+    let mut img = _felt_background();
+    let mut draw = ImageDraw.Draw(img);
+    let mut title_font = _font(36);
+    draw.text((36, 26), "ブラックジャック");
+    let mut bet_text = format!("BET {} AGO", __xlate_pyformat_i64((bet as i64), ","));
+    let mut bet_font = _font(28);
+    let mut bbox = draw.textbbox((0, 0), bet_text);
+    let mut bw = bbox[2 as usize] - bbox[0 as usize] + 36;
+    draw.rounded_rectangle((BOARD_W - 36 - bw, 24, BOARD_W - 36, 68));
+    draw.text(
+        (
+            BOARD_W
+                - 36
+                - __truediv((bw as f64), 2.0)
+                - __truediv((bbox[2 as usize] - bbox[0 as usize] as f64), 2.0)
+                - bbox[0 as usize],
+            46 - __truediv((bbox[3 as usize] - bbox[1 as usize] as f64), 2.0) - bbox[1 as usize],
+        ),
+        bet_text,
+    );
+    let mut label_font = _font(26);
+    draw.text((36, 92), "ディーラー");
+    _draw_badge(
+        draw,
+        BOARD_W - 110,
+        105,
+        dealer_badge_text(dealer, dealer_hidden),
+    );
+    let mut dealer_y = 128;
+    if dealer_hidden {
+        let mut visible = __xlate_slice_vec(&dealer, None, Some(1 as i64), None);
+        let mut xs = if !(visible).is_empty() {
+            _hand_xs(((visible).len() as i64) + 1)
+        } else {
+            _hand_xs(1)
+        };
+        for (i, value) in visible
+            .iter()
+            .cloned()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x))
+        {
+            _draw_card_face(draw, __xlate_index(&xs, i as i64), dealer_y, value, i);
+        }
+        let mut back = _card_back_tile();
+        img.paste(
+            back,
+            (
+                __xlate_index(&xs, ((visible).len() as i64) as i64),
+                dealer_y,
+            ),
+        );
+        draw = ImageDraw.Draw(img);
+    } else {
+        let mut xs = _hand_xs(((dealer).len() as i64));
+        for (i, value) in dealer
+            .iter()
+            .cloned()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x))
+        {
+            _draw_card_face(draw, __xlate_index(&xs, i as i64), dealer_y, value, i);
+        }
+    }
+    if _OUTCOME_TEXT.iter().any(|(__k, _)| *__k == outcome) {
+        let mut text = _OUTCOME_TEXT
+            .iter()
+            .find(|(__k, _)| *__k == outcome)
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", outcome)));
+        if delta.is_some() {
+            text = format!("{}  {}", text, format_delta(delta));
+        }
+        let mut font = _font(40);
+        bbox = draw.textbbox((0, 0), text);
+        draw.text(
+            (
+                __truediv(
+                    (BOARD_W - (bbox[2 as usize] - bbox[0 as usize]) as f64),
+                    2.0,
+                ) - bbox[0 as usize],
+                316 - bbox[1 as usize],
+            ),
+            text,
+        );
+    }
+    let mut player_y = 356;
+    let mut xs = _hand_xs(((player).len() as i64));
+    for (i, value) in player
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        _draw_card_face(draw, __xlate_index(&xs, i as i64), player_y, value, i);
+    }
+    let mut avatar = circle_avatar(
+        user_id,
+        {
+            let __v = (player_name).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "あなた"
+            }
+        },
+        avatar_bytes,
+        52,
+    );
+    img.paste(avatar, (36, BOARD_H - 66), avatar);
+    draw = ImageDraw.Draw(img);
+    let mut name_font = _font(26);
+    let mut name = format!("{}", {
+        let __v = (player_name).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "あなた"
+        }
+    });
+    bbox = draw.textbbox((0, 0), name);
+    if bbox[2 as usize] - bbox[0 as usize] > 380 {
+        while {
+            let __v = (name).clone();
+            if !__v.is_empty() {
+                bbox[2 as usize] - bbox[0 as usize] > 380
+            } else {
+                __v
+            }
+        } {
+            name = __xlate_slice_str(&name, None, Some(-1 as i64), None);
+            bbox = draw.textbbox((0, 0), format!("{}{}", name, "…"));
+        }
+        name = format!("{}{}", name, "…");
+    }
+    draw.text((102, BOARD_H - 62), name);
+    _draw_badge(draw, BOARD_W - 110, BOARD_H - 40, player_badge_text(player));
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    img.save(buf);
+    buf.getvalue()
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

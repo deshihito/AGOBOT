@@ -2,16 +2,10 @@
  "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total": 58,
- "full": 28,
- "partial": 10,
+ "total": 72,
+ "full": 35,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:12:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:13:0",
    "node": "Import",
@@ -103,10 +97,22 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:390:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `fake_panel_interaction` cannot be determined uniquely from its return statements"
+   "src": "tests/test_sokunuke_rta_improvements.py:398:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:398:66",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:399:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:402:0",
@@ -141,6 +147,12 @@
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_sokunuke_rta_improvements.py:12:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_sokunuke_rta_improvements.py:14:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -151,6 +163,36 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:390:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_panel_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:391:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:393:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:395:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:397:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:20:4",

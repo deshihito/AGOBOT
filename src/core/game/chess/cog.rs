@@ -60,7 +60,8 @@ impl __XlateLogger {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, asset_path (core/game/chess/cog.py:7:0)
+pub use crate::core::paths::asset_path;
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/chess/cog.py:7:0)
 
 pub use crate::core::support::emojis::LEFT;
 pub use crate::core::support::emojis::RIGHT;
@@ -103,7 +104,7 @@ pub const BACK_RANK: &str = "RNBQKBNR";
 
 // UNIMPLEMENTED: function `clone_board` has unannotated parameter(s): board (core/game/chess/cog.py:98:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/chess/cog.py:102:0)
+// UNIMPLEMENTED: function `pseudo_moves` has unannotated parameter(s): board, row, col, ep (core/game/chess/cog.py:102:0)
 
 // UNIMPLEMENTED: function `king_pos` has unannotated parameter(s): board, side (core/game/chess/cog.py:152:0)
 
@@ -166,7 +167,7 @@ pub const PIECE_VALUES: &[(&str, i64)] = &[
 pub fn main() {
     let mut logger = __XlateLogger::new("core.game.chess.cog");
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
-    let mut ASSET = asset_path("chess", "IMG_4904.png");
+    let mut ASSET = asset_path(vec!["chess".to_string(), "IMG_4904.png".to_string()]);
     let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
         .chars()
         .map(|__c| __c.to_string())

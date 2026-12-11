@@ -174,7 +174,23 @@ pub const SUCCESS_LEVELS: (&str, &str, &str) = ("critical", "hard", "success");
 
 // UNIMPLEMENTED: function `roll_dice` has unannotated parameter(s): rng (core/game/trpg/system.py:64:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/trpg/system.py:69:0)
+pub fn success_level(roll: i64, effective: i64, require_hard: bool) -> String {
+    if roll == 1 {
+        let mut level = "critical";
+    } else if roll >= 96 && roll > effective {
+        let mut level = "fumble";
+    } else if roll <= __floordiv(effective, 5) {
+        let mut level = "hard";
+    } else if roll <= effective {
+        let mut level = "success";
+    } else {
+        let mut level = "failure";
+    }
+    if require_hard && level == "success" {
+        let mut level = "failure";
+    }
+    level
+}
 
 pub fn is_success(level: String) -> bool {
     SUCCESS_LEVELS.contains(&level)
@@ -192,7 +208,7 @@ pub fn dodge_for(abilities: HashMap<String, i64>) -> i64 {
 
 // UNIMPLEMENTED: function `skill_table_for_pack` has unannotated parameter(s): pack (core/game/trpg/system.py:104:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/trpg/system.py:114:0)
+// UNIMPLEMENTED: function `create_character` has unannotated parameter(s): pack, interest_skills, rng (core/game/trpg/system.py:114:0)
 
 // UNIMPLEMENTED: function `abilities_text` has unannotated parameter(s): abilities (core/game/trpg/system.py:155:0)
 

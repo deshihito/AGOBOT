@@ -1,6 +1,6 @@
 //! 人狼の勝った陣営がランキングに記録されるかのテスト。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_ranking_jinrou.py:3:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_ranking_jinrou.py:4:0)
 

@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 91,
  "full": 60,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_music_group.py:22:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_music_group.py:26:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
    "src": "tests/test_music_group.py:27:0",
@@ -151,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_music_group.py:26:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_music_group.py:28:0",

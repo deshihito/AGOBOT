@@ -76,7 +76,7 @@
    "src": "core/vc/radio.py:91:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function save_radio_settings: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/vc/radio.py:95:0",

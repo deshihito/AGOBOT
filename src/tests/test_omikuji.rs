@@ -113,7 +113,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_omikuji.py:16:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_omikuji.py:17:0)
 
@@ -139,7 +139,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: class RenderTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:195:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_omikuji.py:237:0)
+// UNIMPLEMENTED: function `_fake_message` has unannotated parameter(s): guild_id, user_id, content, bot, webhook_id, dm (tests/test_omikuji.py:237:0)
 
 // UNIMPLEMENTED: class TriggerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_omikuji.py:254:0)
 

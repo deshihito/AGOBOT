@@ -2,21 +2,15 @@
  "source": "tests/test_ai_auto_selection.py",
  "from": "python",
  "to": "rust",
- "total": 22,
- "full": 10,
- "partial": 4,
+ "total": 33,
+ "full": 17,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_ai_auto_selection.py:4:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `importlib.util` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_ai_auto_selection.py:6:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_ai_auto_selection.py:7:0",
@@ -37,16 +31,10 @@
    "reason": "function `load_cog` has unannotated parameter(s): name"
   },
   {
-   "src": "tests/test_ai_auto_selection.py:29:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "tests/test_ai_auto_selection.py:33:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_ctx` cannot be determined uniquely from its return statements"
+   "src": "tests/test_ai_auto_selection.py:35:58",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ai_auto_selection.py:38:0",
@@ -63,10 +51,46 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_ai_auto_selection.py:6:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_ai_auto_selection.py:26:4",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `__aenter__` inferred as `Typing`"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:29:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aexit__` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:33:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_ctx` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:34:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:34:34",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:34:67",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,

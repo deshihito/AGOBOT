@@ -2,8 +2,8 @@
  "source": "core/support/errorhandler/cog.py",
  "from": "python",
  "to": "rust",
- "total": 78,
- "full": 60,
+ "total": 211,
+ "full": 177,
  "partial": 3,
  "unsupported": [
   {
@@ -39,20 +39,20 @@
   {
    "src": "core/support/errorhandler/cog.py:36:7",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/errorhandler/cog.py:38:7",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/errorhandler/cog.py:50:11",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/errorhandler/cog.py:53:0",
@@ -61,10 +61,106 @@
    "reason": "function `prefix_usage` has unannotated parameter(s): command"
   },
   {
-   "src": "core/support/errorhandler/cog.py:72:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/support/errorhandler/cog.py:81:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:85:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:89:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:90:15",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `.1f` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:91:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:95:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:97:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:99:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:104:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:106:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:108:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:112:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:114:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:116:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:118:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:121:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:125:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/errorhandler/cog.py:135:0",

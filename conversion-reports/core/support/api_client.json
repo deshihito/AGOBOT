@@ -2,8 +2,8 @@
  "source": "core/support/api_client.py",
  "from": "python",
  "to": "rust",
- "total": 120,
- "full": 75,
+ "total": 117,
+ "full": 73,
  "partial": 6,
  "unsupported": [
   {
@@ -33,8 +33,8 @@
   {
    "src": "core/support/api_client.py:52:11",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/api_client.py:55:0",
@@ -52,31 +52,31 @@
    "src": "core/support/api_client.py:70:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function select: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:74:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `insert` has unannotated parameter(s): values"
   },
   {
    "src": "core/support/api_client.py:78:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `upsert` has unannotated parameter(s): values"
   },
   {
    "src": "core/support/api_client.py:82:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `update` has unannotated parameter(s): values"
   },
   {
    "src": "core/support/api_client.py:86:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function delete: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:90:4",
@@ -154,19 +154,19 @@
    "src": "core/support/api_client.py:127:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function order: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:131:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function limit: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:135:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function range: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:147:0",
@@ -209,12 +209,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/api_client.py:216:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/api_client.py:220:4",

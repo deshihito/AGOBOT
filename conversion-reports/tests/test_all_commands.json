@@ -2,9 +2,9 @@
  "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total": 417,
- "full": 314,
- "partial": 36,
+ "total": 445,
+ "full": 342,
+ "partial": 42,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:16:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `socket` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_all_commands.py:23:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
    "src": "tests/test_all_commands.py:24:0",
@@ -73,34 +67,22 @@
    "reason": "function `__init__` has unannotated parameter(s): db, table"
   },
   {
-   "src": "tests/test_all_commands.py:102:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "tests/test_all_commands.py:106:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `insert` has unannotated parameter(s): payload"
   },
   {
    "src": "tests/test_all_commands.py:110:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `upsert` has unannotated parameter(s): payload, on_conflict"
   },
   {
    "src": "tests/test_all_commands.py:114:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "tests/test_all_commands.py:118:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `update` has unannotated parameter(s): payload"
   },
   {
    "src": "tests/test_all_commands.py:123:4",
@@ -172,19 +154,19 @@
    "src": "tests/test_all_commands.py:144:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `order` has unannotated parameter(s): column, desc"
   },
   {
    "src": "tests/test_all_commands.py:148:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `limit` has unannotated parameter(s): n"
   },
   {
    "src": "tests/test_all_commands.py:152:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `range` has unannotated parameter(s): start, end"
   },
   {
    "src": "tests/test_all_commands.py:159:4",
@@ -203,6 +185,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:167:39",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_all_commands.py:169:19",
@@ -316,7 +304,7 @@
    "src": "tests/test_all_commands.py:212:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `rpc` has unannotated parameter(s): name, params"
   },
   {
    "src": "tests/test_all_commands.py:217:0",
@@ -331,10 +319,10 @@
    "reason": "function `fake_message` has unannotated parameter(s): recorder"
   },
   {
-   "src": "tests/test_all_commands.py:248:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "tests/test_all_commands.py:250:8",
+   "node": "Yield",
+   "rule": null,
+   "reason": "expression Yield is not supported in v1"
   },
   {
    "src": "tests/test_all_commands.py:253:0",
@@ -349,12 +337,6 @@
    "reason": "function `fake_env` has unannotated parameter(s): bot"
   },
   {
-   "src": "tests/test_all_commands.py:325:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "tests/test_all_commands.py:329:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -367,34 +349,16 @@
    "reason": "function `fake_context` has unannotated parameter(s): bot, command"
   },
   {
-   "src": "tests/test_all_commands.py:378:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "tests/test_all_commands.py:385:4",
    "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "tests/test_all_commands.py:387:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "tests/test_all_commands.py:396:4",
    "node": "Assign",
    "rule": "py-class-var",
    "reason": "class variable `terminate` has no determinable type"
-  },
-  {
-   "src": "tests/test_all_commands.py:399:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "tests/test_all_commands.py:405:0",
@@ -441,6 +405,12 @@
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_all_commands.py:23:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_all_commands.py:25:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -463,6 +433,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:102:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_all_commands.py:118:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `delete` inferred as `FakeQuery`"
   },
   {
    "src": "tests/test_all_commands.py:140:4",
@@ -543,10 +525,28 @@
    "reason": "return type of `__aenter__` inferred as `AsyncCM`"
   },
   {
+   "src": "tests/test_all_commands.py:325:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aexit__` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_all_commands.py:387:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `communicate` inferred as `(Vec<u8>, Vec<u8>)`"
+  },
+  {
    "src": "tests/test_all_commands.py:390:4",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `wait` inferred as `i64`"
+  },
+  {
+   "src": "tests/test_all_commands.py:399:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_failed_process` inferred as `_FailedProcess`"
   },
   {
    "src": "tests/test_all_commands.py:31:4",

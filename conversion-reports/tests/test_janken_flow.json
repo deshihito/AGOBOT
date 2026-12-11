@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 13,
  "full": 5,
- "partial": 2,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_janken_flow.py:5:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_janken_flow.py:6:0",
    "node": "Import",
@@ -55,9 +49,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_janken_flow.py:5:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

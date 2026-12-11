@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 68,
  "full": 28,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_next_impl.py:25:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_next_impl.py:28:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_next_impl.py:42:0",
@@ -76,7 +70,7 @@
    "src": "tests/test_next_impl.py:105:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_circulation_cog` has unannotated parameter(s): tmp, wallet, bot_cogs"
   },
   {
    "src": "tests/test_next_impl.py:128:0",
@@ -229,6 +223,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_next_impl.py:28:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_next_impl.py:30:0",

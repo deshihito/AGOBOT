@@ -4,9 +4,11 @@
 //! - allstats: _get_py_file_tree（.py ファイルツリー生成）
 //! - ggrks: 検索キーワードの URL エンコード
 
+use serde_json::Value;
+
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_small_cogs.py:9:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_small_cogs.py:10:0)
 
@@ -31,7 +33,9 @@ impl _FakeTyping {
     pub async fn __aenter__(&self) {
         ()
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_small_cogs.py:84:4)
+    pub async fn __aexit__(&self, exc: Vec<Value>) -> bool {
+        false
+    }
 }
 
 // UNIMPLEMENTED: class AllStatsEmbedTests: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_small_cogs.py:88:0)

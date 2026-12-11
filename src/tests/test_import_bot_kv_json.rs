@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 // UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_import_bot_kv_json.py:1:0)
 
 // import json (mapped)
@@ -21,7 +23,9 @@ impl _Transaction {
     pub fn __enter__(&self) -> _Transaction {
         self
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_import_bot_kv_json.py:25:4)
+    pub fn __exit__(&self, _exc: Vec<Value>) -> bool {
+        false
+    }
 }
 
 // UNIMPLEMENTED: class _Connection: field `statements` has no usable type annotation (from the __init__ parameter) (tests/test_import_bot_kv_json.py:29:0)

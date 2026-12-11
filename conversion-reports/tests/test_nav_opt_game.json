@@ -2,9 +2,9 @@
  "source": "tests/test_nav_opt_game.py",
  "from": "python",
  "to": "rust",
- "total": 9,
- "full": 3,
- "partial": 0,
+ "total": 13,
+ "full": 5,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_game.py:3:0",
@@ -25,12 +25,6 @@
    "reason": "field `edits` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_nav_opt_game.py:87:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `fake_interaction` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_nav_opt_game.py:92:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -43,8 +37,29 @@
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_nav_opt_game.py:87:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_nav_opt_game.py:88:4",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_nav_opt_game.py:89:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

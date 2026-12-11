@@ -234,7 +234,7 @@ impl Verdict {
     }
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/command_control.py:173:0)
+// UNIMPLEMENTED: function `check` has unannotated parameter(s): settings (core/support/command_control.py:173:0)
 
 pub fn format_retry_after(seconds: f64) -> String {
     let mut total = std::cmp::max(1, ((seconds as f64).ceil() as i64));

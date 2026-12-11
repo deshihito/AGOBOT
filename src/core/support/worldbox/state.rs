@@ -29,6 +29,6 @@ pub const ROLE_NAMES: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: function `_as_dict` has unannotated parameter(s): raw (core/support/worldbox/state.py:28:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/worldbox/state.py:40:0)
+// UNIMPLEMENTED: function `build_state_lines` has unannotated parameter(s): profile, presence, save (core/support/worldbox/state.py:40:0)
 
 fn main() {}

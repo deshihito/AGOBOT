@@ -2,8 +2,8 @@
  "source": "code-harness/harness/gitpub.py",
  "from": "python",
  "to": "rust",
- "total": 212,
- "full": 177,
+ "total": 253,
+ "full": 216,
  "partial": 8,
  "unsupported": [
   {
@@ -19,16 +19,28 @@
    "reason": "import `urllib.request` has no Rust mapping"
   },
   {
-   "src": "code-harness/harness/gitpub.py:29:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "code-harness/harness/gitpub.py:31:52",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "code-harness/harness/gitpub.py:41:14",
+   "src": "code-harness/harness/gitpub.py:31:15",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:31:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `subprocess.run` has no rule"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:31:52",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "code-harness/harness/gitpub.py:45:0",
@@ -37,16 +49,16 @@
    "reason": "function _resolve_repo: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "code-harness/harness/gitpub.py:73:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "code-harness/harness/gitpub.py:74:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:83:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "code-harness/harness/gitpub.py:89:30",
@@ -85,6 +97,12 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
+   "src": "code-harness/harness/gitpub.py:107:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "code-harness/harness/gitpub.py:109:17",
    "node": "Call",
    "rule": null,
@@ -101,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "code-harness/harness/gitpub.py:114:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "code-harness/harness/gitpub.py:115:20",

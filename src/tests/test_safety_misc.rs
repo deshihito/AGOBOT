@@ -24,7 +24,7 @@
 
 // import threading (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_safety_misc.py:21:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_safety_misc.py:22:0)
 
@@ -60,7 +60,7 @@
 
 // UNIMPLEMENTED: class GiveawayManageViewTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_safety_misc.py:351:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_safety_misc.py:374:0)
+// UNIMPLEMENTED: return type of `_block_only` cannot be determined uniquely from its return statements (tests/test_safety_misc.py:374:0)
 
 // UNIMPLEMENTED: class PokerPrisonTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_safety_misc.py:385:0)
 

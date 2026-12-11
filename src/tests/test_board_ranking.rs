@@ -115,7 +115,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_board_ranking.py:10:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_board_ranking.py:15:0)
 

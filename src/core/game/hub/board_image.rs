@@ -16,11 +16,31 @@
 //!   残存ギャップ対応（2026-11-08）で追加した盤面・集計・専用カード描画。
 //! どちらも PNG の bytes を返す純関数で、単体テストで検証できる。
 
+use std::collections::HashMap;
+
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
     }
     a / b
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -116,6 +136,160 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
+    }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
+    fn read(&mut self) -> String {
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
 
 // import io (mapped)
 
@@ -145,9 +319,118 @@ pub const _CACHE_MAX: i64 = 32;
 
 // UNIMPLEMENTED: function `_centered` has unannotated parameter(s): draw, cx, cy, text, font, fill (core/game/hub/board_image.py:67:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:73:0)
+pub fn render_tiles(
+    rows: Vec<Vec<(String, (i64, i64, i64))>>,
+    tile: i64,
+    title: Option<String>,
+) -> Vec<u8> {
+    let mut cols = max(rows.iter().cloned().map(|r| ((r).len() as i64)));
+    let mut title_h = if (title).is_some() { 34 } else { 0 };
+    let mut width = PAD * 2 + cols * tile + std::cmp::max(0, cols - 1) * GAP;
+    let mut height = PAD * 2
+        + title_h
+        + ((rows).len() as i64) * tile
+        + std::cmp::max(0, ((rows).len() as i64) - 1) * GAP;
+    let mut img = Image.new(
+        "RGB",
+        (std::cmp::max(width, 120), std::cmp::max(height, 80)),
+        BG,
+    );
+    let mut draw = ImageDraw.Draw(img);
+    let mut y = PAD;
+    if (title).is_some() {
+        draw.text((PAD, y), title);
+        y += title_h;
+    }
+    let mut font = _font(22);
+    for row in rows {
+        let mut x = PAD;
+        for (label, color) in row {
+            draw.rounded_rectangle(vec![x, y, x + tile, y + tile]);
+            if label {
+                let mut bbox = draw.textbbox((0, 0), label);
+                let (mut tw, mut th) = (
+                    bbox[2 as usize] - bbox[0 as usize],
+                    bbox[3 as usize] - bbox[1 as usize],
+                );
+                draw.text(
+                    (
+                        (x as f64) + __truediv((tile - tw as f64), 2.0) - bbox[0 as usize],
+                        (y as f64) + __truediv((tile - th as f64), 2.0) - bbox[1 as usize],
+                    ),
+                    label,
+                );
+            }
+            x += tile + GAP;
+        }
+        y += tile + GAP;
+    }
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    img.save(buf);
+    buf.getvalue()
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:103:0)
+pub fn render_gauge(
+    center: Option<i64>,
+    guess: Option<i64>,
+    scale: i64,
+    left: String,
+    right: String,
+) -> Vec<u8> {
+    let mut cell = 52;
+    let mut width = PAD * 2 + (scale + 1) * cell;
+    let mut height = 150;
+    let mut img = Image.new("RGB", (width, height), BG);
+    let mut draw = ImageDraw.Draw(img);
+    let mut font = _font(18);
+    let (mut y0, mut y1) = (44, 96);
+    for pos in 0..scale + 1 {
+        let mut x = PAD + pos * cell;
+        if center.is_none() {
+            let mut color = (70, 76, 90);
+        } else {
+            let mut d = (pos - center).abs();
+            let mut color = __get_or(
+                &HashMap::from([(0, (255, 193, 7)), (1, (255, 152, 0)), (2, (255, 213, 79))]),
+                d,
+                serde_json::json!((70, 76, 90)),
+            );
+        }
+        draw.rounded_rectangle(vec![x + 2, y0, x + cell - 2, y1]);
+        let mut label = format!("{}", pos);
+        let mut bbox = draw.textbbox((0, 0), label);
+        draw.text(
+            (
+                (x as f64) + __truediv((cell - (bbox[2 as usize] - bbox[0 as usize]) as f64), 2.0)
+                    - bbox[0 as usize],
+                y0 + 16 - bbox[1 as usize],
+            ),
+            label,
+        );
+    }
+    if guess.is_some() {
+        let mut x = PAD + guess * cell + __floordiv(cell, 2);
+        draw.polygon(vec![(x, y1 + 6), (x - 9, y1 + 24), (x + 9, y1 + 24)]);
+        draw.text((x - 12, y1 + 26), "予想");
+    }
+    if center.is_some() {
+        let mut x = PAD + center * cell + __floordiv(cell, 2);
+        draw.polygon(vec![(x, y0 - 6), (x - 9, y0 - 24), (x + 9, y0 - 24)]);
+    }
+    if !(left).is_empty() {
+        draw.text((PAD, 4), format!("◀ {}", left));
+    }
+    if !(right).is_empty() {
+        let mut bbox = draw.textbbox((0, 0), format!("{} ▶", right));
+        draw.text(
+            (width - PAD - (bbox[2 as usize] - bbox[0 as usize]), 4),
+            format!("{} ▶", right),
+        );
+    }
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    img.save(buf);
+    buf.getvalue()
+}
 
 pub const MS_NUMBER_COLORS: &[(i64, (i64, i64, i64))] = &[
     (1, (37, 99, 235)),
@@ -172,7 +455,7 @@ pub const MS_OPEN_BG: (i64, i64, i64) = (224, 227, 232);
 
 // UNIMPLEMENTED: function `_ms_mine` has unannotated parameter(s): draw, x, y, tile (core/game/hub/board_image.py:176:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:186:0)
+// UNIMPLEMENTED: function `render_minesweeper` has unannotated parameter(s): states, selected (core/game/hub/board_image.py:186:0)
 
 pub const TILE2048_COLORS: &[(i64, (i64, i64, i64))] = &[
     (0, (205, 193, 180)),
@@ -191,11 +474,11 @@ pub const TILE2048_COLORS: &[(i64, (i64, i64, i64))] = &[
 
 pub const TILE2048_SUPER: (i64, i64, i64) = (62, 58, 50);
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:247:0)
+// UNIMPLEMENTED: function `render_2048` has unannotated parameter(s): board (core/game/hub/board_image.py:247:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:271:0)
+// UNIMPLEMENTED: function `render_sudoku` has unannotated parameter(s): board, givens, selected (core/game/hub/board_image.py:271:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:319:0)
+// UNIMPLEMENTED: function `render_nonogram` has unannotated parameter(s): row_clues, col_clues, grid, selected (core/game/hub/board_image.py:319:0)
 
 pub const WIRE_HIDDEN: (i64, i64, i64) = (96, 110, 130);
 
@@ -203,7 +486,7 @@ pub const WIRE_CUT: (i64, i64, i64) = (129, 199, 132);
 
 pub const WIRE_RED: (i64, i64, i64) = (183, 28, 28);
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:386:0)
+// UNIMPLEMENTED: function `render_wirecut_board` has unannotated parameter(s): players (core/game/hub/board_image.py:386:0)
 
 pub const BINGO_LETTERS: &str = "BINGO";
 
@@ -213,7 +496,7 @@ pub const BINGO_FREE: (i64, i64, i64) = (255, 193, 7);
 
 pub const BINGO_UNMARKED: (i64, i64, i64) = (236, 239, 241);
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:446:0)
+// UNIMPLEMENTED: function `render_bingo_card` has unannotated parameter(s): grid, marked (core/game/hub/board_image.py:446:0)
 
 pub const CARD_RANKS: (
     &str,
@@ -271,15 +554,55 @@ pub const CARD_H: i64 = 146;
 
 // UNIMPLEMENTED: function `_paint_card` has unannotated parameter(s): canvas, x, y, w, h, spec (core/game/hub/board_image.py:600:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:652:0)
+// UNIMPLEMENTED: function `render_card` has unannotated parameter(s): spec (core/game/hub/board_image.py:652:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:663:0)
+// UNIMPLEMENTED: function `render_card_hand` has unannotated parameter(s): cards (core/game/hub/board_image.py:663:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:703:0)
+// UNIMPLEMENTED: function `render_card_rows` has unannotated parameter(s): rows (core/game/hub/board_image.py:703:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:741:0)
+pub fn render_card_pile(count: i64, label: Option<String>, card_w: i64) -> Vec<u8> {
+    let mut w = card_w;
+    let mut h = (__truediv((w * CARD_H as f64), (CARD_W as f64)) as i64);
+    let mut fan = 14;
+    let mut width = w + fan * 2 + 190 + PAD * 2;
+    let mut height = h + fan + PAD * 2;
+    let mut img = Image.new("RGB", (width, std::cmp::max(height, 120)), BG);
+    for i in 0..3 {
+        _paint_card(
+            img,
+            PAD + i * fan,
+            PAD + (2 - i) * __floordiv(fan, 2),
+            w,
+            h,
+            (),
+        );
+    }
+    let mut draw = ImageDraw.Draw(img);
+    let mut tx = PAD + w + fan * 2 + 22;
+    _centered(
+        draw,
+        tx + 80,
+        PAD + __floordiv(h, 2) - 18,
+        format!("{}枚", count),
+        _font(40),
+        FG,
+    );
+    if (label).is_some() {
+        _centered(
+            draw,
+            tx + 80,
+            PAD + __floordiv(h, 2) + 26,
+            label,
+            _font(19),
+            (170, 178, 195),
+        );
+    }
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    img.save(buf);
+    buf.getvalue()
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:766:0)
+// UNIMPLEMENTED: function `render_yotsuba` has unannotated parameter(s): words, hints (core/game/hub/board_image.py:766:0)
 
 // import math (mapped)
 
@@ -349,11 +672,11 @@ pub fn hanafuda_size(card_w: i64) -> (i64, i64) {
     )
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:1362:0)
+// UNIMPLEMENTED: function `render_hanafuda` has unannotated parameter(s): card_id (core/game/hub/board_image.py:1362:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:1374:0)
+// UNIMPLEMENTED: function `render_hanafuda_hand` has unannotated parameter(s): cards, highlight (core/game/hub/board_image.py:1374:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:1420:0)
+// UNIMPLEMENTED: function `render_hanafuda_rows` has unannotated parameter(s): rows (core/game/hub/board_image.py:1420:0)
 
 // UNIMPLEMENTED: function `_fit_font` has unannotated parameter(s): draw, text, max_w, start_size, min_size (core/game/hub/board_image.py:1468:0)
 
@@ -366,7 +689,7 @@ pub const CODENAMES_COLORS: &[(&str, (i64, i64, i64))] = &[
 
 pub const CODENAMES_FACE: (i64, i64, i64) = (238, 233, 218);
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:1488:0)
+// UNIMPLEMENTED: function `render_codenames_board` has unannotated parameter(s): words, cells (core/game/hub/board_image.py:1488:0)
 
 // UNIMPLEMENTED: function `codenames_public_cells` has unannotated parameter(s): key, revealed (core/game/hub/board_image.py:1528:0)
 
@@ -376,7 +699,7 @@ pub const BINGO_DRAWN: (i64, i64, i64) = (232, 126, 32);
 
 pub const BINGO_UNDRAWN: (i64, i64, i64) = (52, 56, 68);
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:1546:0)
+// UNIMPLEMENTED: function `render_bingo_board` has unannotated parameter(s): drawn (core/game/hub/board_image.py:1546:0)
 
 pub const BAR_BG: (i64, i64, i64) = (246, 247, 250);
 
@@ -386,7 +709,7 @@ pub const BAR_TRACK: (i64, i64, i64) = (231, 234, 241);
 
 pub const BAR_DEFAULT: (i64, i64, i64) = (66, 110, 210);
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:1587:0)
+// UNIMPLEMENTED: function `render_bars` has unannotated parameter(s): rows, bar_color (core/game/hub/board_image.py:1587:0)
 
 pub const MENDOU_COLORS: &[(&str, (i64, i64, i64))] = &[
     ("宿題", (64, 110, 190)),
@@ -401,7 +724,7 @@ pub const MENDOU_COLORS: &[(&str, (i64, i64, i64))] = &[
 
 // UNIMPLEMENTED: function `_mendou_tiles_height` has unannotated parameter(s): rows, per_row (core/game/hub/board_image.py:1641:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:1651:0)
+// UNIMPLEMENTED: function `render_mendou_rows` has unannotated parameter(s): rows (core/game/hub/board_image.py:1651:0)
 
 pub const LOVELETTER_COLORS: &[(i64, (i64, i64, i64))] = &[
     (1, (96, 104, 118)),
@@ -414,9 +737,9 @@ pub const LOVELETTER_COLORS: &[(i64, (i64, i64, i64))] = &[
     (8, (210, 170, 60)),
 ];
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:1706:0)
+// UNIMPLEMENTED: function `render_loveletter_cards` has unannotated parameter(s): cards (core/game/hub/board_image.py:1706:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/board_image.py:1742:0)
+// UNIMPLEMENTED: function `render_hoshi_board` has unannotated parameter(s): rows (core/game/hub/board_image.py:1742:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

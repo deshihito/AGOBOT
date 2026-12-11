@@ -8,6 +8,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 // import os (mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_api_fast_html.py:11:0)
@@ -31,7 +33,9 @@ impl _FakeConnection {
         // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_api_fast_html.py:42:8)
     }
     // UNIMPLEMENTED: function `execute` has unannotated parameter(s): _statement (tests/test_api_fast_html.py:44:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_api_fast_html.py:47:4)
+    pub fn cursor(&self, _kwargs: HashMap<String, Value>) -> _FakeCursor {
+        _FakeCursor::new(self)
+    }
 }
 
 // UNIMPLEMENTED: class _FakePool: field `opened` has no usable type annotation (from the __init__ parameter) (tests/test_api_fast_html.py:51:0)

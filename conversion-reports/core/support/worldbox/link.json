@@ -2,8 +2,8 @@
  "source": "core/support/worldbox/link.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 43,
+ "total": 126,
+ "full": 114,
  "partial": 4,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `global_reuse_channel_id` has unannotated parameter(s): global_channel_ids"
-  },
-  {
-   "src": "core/support/worldbox/link.py:135:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   }
  ],
  "partial_notes": [

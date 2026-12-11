@@ -2,9 +2,9 @@
  "source": "core/support/common.py",
  "from": "python",
  "to": "rust",
- "total": 534,
- "full": 316,
- "partial": 12,
+ "total": 548,
+ "full": 330,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/common.py:10:0",
@@ -88,19 +88,13 @@
    "src": "core/support/common.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `edit_interaction_message` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/common.py:48:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `report_callback_error` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/common.py:204:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "core/support/common.py:293:0",
@@ -1303,6 +1297,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/common.py:205:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/support/common.py:201:27",

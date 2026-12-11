@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 38,
- "full": 16,
- "partial": 8,
+ "full": 17,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_polls.py:7:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_server_assist_polls.py:8:0",
    "node": "Import",
@@ -35,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_server_assist_polls.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): discover_features"
   },
   {
    "src": "tests/test_server_assist_polls.py:22:0",
@@ -76,7 +64,7 @@
    "src": "tests/test_server_assist_polls.py:63:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `entry` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_server_assist_polls.py:73:0",
@@ -109,6 +97,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_polls.py:7:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_server_assist_polls.py:9:0",

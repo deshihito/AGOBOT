@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 62,
  "full": 31,
- "partial": 11,
+ "partial": 12,
  "unsupported": [
-  {
-   "src": "tests/test_vc_feature_resume.py:18:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_vc_feature_resume.py:19:0",
    "node": "Import",
@@ -76,13 +70,13 @@
    "src": "tests/test_vc_feature_resume.py:151:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_world` has unannotated parameter(s): humans"
   },
   {
    "src": "tests/test_vc_feature_resume.py:164:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `entry` has unannotated parameter(s): settings, voice_channel_id, text_channel_id, user_id"
   },
   {
    "src": "tests/test_vc_feature_resume.py:175:0",
@@ -151,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:18:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_vc_feature_resume.py:20:0",

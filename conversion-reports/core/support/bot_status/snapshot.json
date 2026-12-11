@@ -2,8 +2,8 @@
  "source": "core/support/bot_status/snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 94,
- "full": 70,
+ "total": 93,
+ "full": 68,
  "partial": 5,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "core/support/bot_status/snapshot.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_snapshot` has unannotated parameter(s): guild_count, member_count, latency_ms, started_at, now, process_rss_mb, cached_member_count, cached_user_count"
   },
   {
    "src": "core/support/bot_status/snapshot.py:78:8",
@@ -58,7 +58,7 @@
    "src": "core/support/bot_status/snapshot.py:92:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `collect_snapshot` has unannotated parameter(s): bot, started_at, now"
   },
   {
    "src": "core/support/bot_status/snapshot.py:136:0",
@@ -70,7 +70,7 @@
    "src": "core/support/bot_status/snapshot.py:146:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_history` has unannotated parameter(s): previous, snapshot, cmd_hours, now"
   },
   {
    "src": "core/support/bot_status/snapshot.py:188:17",
@@ -97,6 +97,12 @@
    "reason": "method `items` has no rule"
   },
   {
+   "src": "core/support/bot_status/snapshot.py:192:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "core/support/bot_status/snapshot.py:190:33",
    "node": "MethodCall",
    "rule": null,
@@ -112,7 +118,7 @@
    "src": "core/support/bot_status/snapshot.py:198:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `write_snapshot` has unannotated parameter(s): bot, started_at"
   },
   {
    "src": "core/support/bot_status/snapshot.py:27:6",

@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/lang.py",
  "from": "python",
  "to": "rust",
- "total": 101,
- "full": 95,
+ "total": 100,
+ "full": 93,
  "partial": 1,
  "unsupported": [
   {
@@ -35,6 +35,12 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
+  },
+  {
+   "src": "core/vc/globalvc/lang.py:56:18",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [

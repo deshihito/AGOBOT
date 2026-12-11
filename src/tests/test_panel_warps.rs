@@ -116,7 +116,8 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.panel_warps` has unresolved symbol(s): PANEL_WARPS, warps_from (tests/test_panel_warps.py:17:0)
+pub use crate::core::panel_warps::warps_from;
+// UNIMPLEMENTED: project import `core.panel_warps` has unresolved symbol(s): PANEL_WARPS (tests/test_panel_warps.py:17:0)
 
 // UNIMPLEMENTED: function _genre_keys: return type annotation has no Rust equivalent in v1 (tests/test_panel_warps.py:20:0)
 

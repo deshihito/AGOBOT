@@ -615,7 +615,42 @@ pub fn _fast_html_signing_key() -> Option<Vec<u8>> {
     Some(if key { key.encode("utf-8") } else { () })
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/fast_html.py:102:0)
+pub fn create_fast_html_token(cdn_url: String, now: Option<f64>) -> Option<(String, i64)> {
+    let mut key = _fast_html_signing_key();
+    if key.is_none() {
+        return None;
+    }
+    let mut issued = (if now.is_none() {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64()
+    } else {
+        now
+    } as i64);
+    let mut expires_at = issued + FAST_HTML_TTL_SECONDS;
+    let mut payload =
+        serde_json::to_string(&serde_json::json!({ "u": cdn_url, "exp": expires_at })).unwrap();
+    let mut signing_input = format!(
+        "{}.{}",
+        FAST_HTML_TOKEN_VERSION,
+        _b64url_encode(payload.as_bytes().to_vec())
+    );
+    let mut signature = __XlateHash {
+        algo: "sha256".to_string(),
+        data: Vec::new(),
+        precomputed: Some(__xlate_hmac_digest(
+            "sha256",
+            &key,
+            &signing_input.encode("ascii"),
+        )),
+    }
+    .digest();
+    Some((
+        format!("{}.{}", signing_input, _b64url_encode(signature)),
+        expires_at,
+    ))
+}
 
 // UNIMPLEMENTED: class FastHtmlCancelView: inheritance from AttachmentWaitCancelView is not supported in v1 (core/general/fast_html.py:127:0)
 

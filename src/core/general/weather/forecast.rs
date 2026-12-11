@@ -533,7 +533,7 @@ pub fn _date_of(iso: String) -> String {
 
 // UNIMPLEMENTED: function `_parse_weekly` has unannotated parameter(s): report (core/general/weather/forecast.py:254:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/weather/forecast.py:285:0)
+// UNIMPLEMENTED: function `fetch_forecast` has unannotated parameter(s): session, now (core/general/weather/forecast.py:285:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

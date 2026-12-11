@@ -40,7 +40,7 @@
    "src": "core/support/data_paths.py:112:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function load_migrated: return type annotation has no Rust equivalent in v1"
   }
  ],
  "partial_notes": [

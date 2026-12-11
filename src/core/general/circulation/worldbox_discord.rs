@@ -466,7 +466,10 @@ pub fn is_relay_text(text: String) -> bool {
 }
 
 pub fn sanitize_relay_text(text: String) -> String {
-    if !(isinstance(text, str)) {
+    if !({
+        let _ = &text;
+        true
+    }) {
         return "".to_string();
     }
     let mut cleaned = text;
@@ -486,7 +489,7 @@ pub fn sanitize_relay_text(text: String) -> String {
 
 // UNIMPLEMENTED: function `parse_board` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:165:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/circulation/worldbox_discord.py:187:0)
+// UNIMPLEMENTED: function build_board_entry: return type annotation has no Rust equivalent in v1 (core/general/circulation/worldbox_discord.py:187:0)
 
 // UNIMPLEMENTED: function `append_board_entry` has unannotated parameter(s): board, entry (core/general/circulation/worldbox_discord.py:205:0)
 

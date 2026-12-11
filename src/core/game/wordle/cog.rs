@@ -173,7 +173,7 @@ impl __XlateLogger {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): asset_path (core/game/wordle/cog.py:19:0)
+pub use crate::core::paths::asset_path;
 
 pub use crate::core::support::emojis::B_;
 pub use crate::core::support::emojis::G_;
@@ -243,7 +243,7 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.game.wordle.cog");
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
-        let mut DATA_DIR = asset_path("wordle");
+        let mut DATA_DIR = asset_path(vec!["wordle".to_string()]);
         let (mut GREEN, mut YELLOW, mut GRAY) = (G_, Y_, B_);
         let mut ANSWERS = _load("answers.txt".to_string());
         let mut VALID = ANSWERS

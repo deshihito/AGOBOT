@@ -10,7 +10,7 @@
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_support_pager.py:11:0)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_support_pager.py:12:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_support_pager.py:13:0)
 

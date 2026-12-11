@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/stats.py",
  "from": "python",
  "to": "rust",
- "total": 82,
- "full": 57,
+ "total": 81,
+ "full": 55,
  "partial": 7,
  "unsupported": [
   {
@@ -61,6 +61,12 @@
    "reason": "method `get` has no rule"
   },
   {
+   "src": "core/support/server_assist/features/stats.py:81:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "core/support/server_assist/features/stats.py:83:12",
    "node": "Try",
    "rule": "py-try-loop-jump",
@@ -76,7 +82,7 @@
    "src": "core/support/server_assist/features/stats.py:106:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `update_stats` has unannotated parameter(s): guild, current"
   },
   {
    "src": "core/support/server_assist/features/stats.py:153:0",

@@ -333,7 +333,15 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 pub use crate::core::support::messages::feature_not_loaded;
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/economy_helpers.py:22:0)
+pub async fn record_transaction_history(
+    sender_id: String,
+    receiver_id: String,
+    amount: i64,
+    reason: String,
+    log_label: String,
+) {
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/economy_helpers.py:25:4)
+}
 
 // UNIMPLEMENTED: function `wallet_cog` has unannotated parameter(s): bot, error_factory (core/general/economy_helpers.py:37:0)
 

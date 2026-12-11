@@ -110,9 +110,9 @@ impl _Completed {
 
 // UNIMPLEMENTED: function `wrap_panel_view` has unannotated parameter(s): view (core/support/panel_v2.py:403:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/panel_v2.py:409:0)
+// UNIMPLEMENTED: function `edit_panel_view` has unannotated parameter(s): interaction, view, button (core/support/panel_v2.py:409:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/panel_v2.py:423:0)
+// UNIMPLEMENTED: function `edit_panel_with_files` has unannotated parameter(s): interaction, view, button (core/support/panel_v2.py:423:0)
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.panel_v2");

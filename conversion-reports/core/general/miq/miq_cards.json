@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq_cards.py",
  "from": "python",
  "to": "rust",
- "total": 194,
- "full": 179,
- "partial": 0,
+ "total": 3324,
+ "full": 2933,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/miq/miq_cards.py:5:0",
@@ -22,7 +22,7 @@
    "src": "core/general/miq/miq_cards.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_glow_lines, _miq_glow_lines_units, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_special_font_path, _miq_star4, _miq_star5"
+   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_glow_lines, _miq_glow_lines_units, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_star4, _miq_star5"
   },
   {
    "src": "core/general/miq/miq_cards.py:39:0",
@@ -31,34 +31,1366 @@
    "reason": "function `_miq_pick_card_rarity` has unannotated parameter(s): rng"
   },
   {
-   "src": "core/general/miq/miq_cards.py:45:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/miq/miq_cards.py:47:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "core/general/miq/miq_cards.py:154:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/miq/miq_cards.py:53:4",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/general/miq/miq_cards.py:199:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/miq/miq_cards.py:56:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
   },
   {
-   "src": "core/general/miq/miq_cards.py:240:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/miq/miq_cards.py:57:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
   },
   {
-   "src": "core/general/miq/miq_cards.py:290:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/miq/miq_cards.py:59:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:59:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:60:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:61:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:62:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_rng` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:64:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `randrange` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:64:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `randrange` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:65:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star4` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:65:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `choice` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:65:71",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `choice` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:66:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:66:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:67:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:67:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:67:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:68:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:72:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:74:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:79:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:79:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:80:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:81:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:81:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:81:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:82:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:83:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:86:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:86:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:90:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:90:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:91:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:92:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:93:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:93:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:94:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:94:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:96:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star5` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:100:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:100:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:100:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fit` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:101:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:102:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:103:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:103:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:105:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:106:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_date_str` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:106:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:106:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:107:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:108:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:113:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:114:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:114:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:115:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:115:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:119:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_rng` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:120:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:121:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:123:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `randrange` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:124:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `randrange` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:125:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star4` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:125:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `choice` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:126:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:126:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:126:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:127:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:129:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:130:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:132:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:132:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `polygon` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:136:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `crop` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:136:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:136:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:136:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:136:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:137:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:142:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:142:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:146:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:148:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:149:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:149:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:150:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star4` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:151:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:156:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:163:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:164:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:166:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:166:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:167:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:171:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:172:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:172:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:172:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:173:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GaussianBlur` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:173:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `filter` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:174:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:174:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:175:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:175:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:176:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_circle_avatar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:177:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:178:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:179:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:179:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:180:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:180:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:183:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:183:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:185:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_glow_lines_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:186:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:189:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:190:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:191:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_wrap_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:192:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:192:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_glow_lines_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:193:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:195:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:196:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:201:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:208:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:209:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:209:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fit` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:210:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `grayscale` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:210:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:211:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Brightness` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:211:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `enhance` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:212:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Contrast` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:212:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `enhance` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:215:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:216:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:221:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:221:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:222:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:222:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:222:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:223:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:226:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:226:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:230:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:230:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:232:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:232:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:233:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:234:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:234:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:234:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:236:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:237:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:242:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:249:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:250:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:253:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:253:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:257:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:257:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:258:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:258:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:259:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:259:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star4` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:263:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:263:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:267:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:272:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:272:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:273:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_rounded_avatar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:274:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:275:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:276:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:276:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:280:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:280:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:281:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:281:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:282:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:283:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:284:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:284:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:286:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:286:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:286:68",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:287:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:292:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:300:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:301:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:306:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_mix` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:308:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_mix` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:309:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:309:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:310:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:311:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:314:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:314:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:315:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:315:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:315:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:316:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:319:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_heart` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:320:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_heart` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:321:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star4` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:322:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star4` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:323:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star4` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:324:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star4` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:328:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:328:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:329:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:329:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:330:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_circle_avatar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:331:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:332:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:335:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:336:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:337:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:339:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:339:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:340:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:340:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:342:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:342:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:345:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:345:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:349:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:351:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_cards.py:366:0",
@@ -67,16 +1399,646 @@
    "reason": "function `_miq_pick_ticket_palette` has unannotated parameter(s): rng"
   },
   {
-   "src": "core/general/miq/miq_cards.py:372:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/miq/miq_cards.py:374:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "core/general/miq/miq_cards.py:451:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/miq/miq_cards.py:383:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:387:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:388:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:389:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:389:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:390:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:390:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:391:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:392:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:392:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:392:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:393:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `putalpha` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:394:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:395:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:400:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:400:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:401:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:401:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:402:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:402:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:405:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:406:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:406:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:407:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:408:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:408:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:411:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:411:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:415:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:415:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:417:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:417:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:420:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:421:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:422:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:422:82",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:424:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:425:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_date_str` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:429:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:429:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:430:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:434:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:434:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:435:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_circle_avatar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:436:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:437:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:439:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:440:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:440:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:440:47",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:441:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_rng` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:444:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `choice` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:445:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `random` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:446:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:446:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:447:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `choice` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:448:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:453:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:460:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:461:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:464:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:464:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:465:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:465:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `line` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:467:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:467:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ellipse` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:471:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:471:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:475:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:479:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:480:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:481:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:481:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:481:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:482:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:482:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fit` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:482:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:483:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:483:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rotate` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:484:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:485:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:485:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:485:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:486:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:486:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `point` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:486:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `putalpha` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:487:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:488:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:488:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `putalpha` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:489:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:490:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:491:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:492:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:492:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rotate` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:493:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:494:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:497:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_star4` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:498:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:499:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:500:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:501:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:501:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:502:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:504:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:505:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:505:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
   },
   {
    "src": "core/general/miq/miq_cards.py:515:0",
@@ -91,14 +2053,311 @@
    "reason": "function `_miq_glass_draw_line` has unannotated parameter(s): img, draw, line, chain, emoji_path, fill"
   },
   {
-   "src": "core/general/miq/miq_cards.py:557:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/miq/miq_cards.py:563:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:571:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:572:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `putpixel` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:573:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `putpixel` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:574:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `putpixel` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:575:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `putpixel` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:576:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:580:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `crop` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:580:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GaussianBlur` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:580:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `filter` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:580:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:581:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:581:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:582:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:583:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:583:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:583:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:584:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:584:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:585:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:586:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:586:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:586:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:587:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:587:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `alpha_composite` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:587:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:588:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:593:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_circle_avatar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:594:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:595:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:596:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:597:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:598:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:598:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:600:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:610:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:610:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:616:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_fallback_fonts` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:624:16",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:629:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/miq/miq_cards.py:144:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:228:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:265:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:347:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:413:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:428:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:466:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:473:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:580:22",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:626:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

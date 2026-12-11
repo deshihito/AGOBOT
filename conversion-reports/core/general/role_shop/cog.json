@@ -46,7 +46,7 @@
    "src": "core/general/role_shop/cog.py:73:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `shop_embed` has unannotated parameter(s): snapshot"
   },
   {
    "src": "core/general/role_shop/cog.py:92:0",

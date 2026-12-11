@@ -609,9 +609,10 @@ fn __xlate_uuid4() -> String {
 
 // project import `core.general` resolved via crate::
 
+pub use crate::core::general::fast_html::create_fast_html_token;
 pub use crate::core::general::fast_html::fast_html_public_url;
 pub use crate::core::general::fast_html::FastHtmlMixin;
-// UNIMPLEMENTED: project import `core.general.fast_html` has unresolved symbol(s): FAST_HTML_MAX_BYTES, FAST_HTML_TTL_SECONDS, FastHtmlResultView, _fast_html_attachment, create_fast_html_token, fast_html_attachment_error, fast_html_cdn_url_ok (tests/test_fast_html.py:22:0)
+// UNIMPLEMENTED: project import `core.general.fast_html` has unresolved symbol(s): FAST_HTML_MAX_BYTES, FAST_HTML_TTL_SECONDS, FastHtmlResultView, _fast_html_attachment, fast_html_attachment_error, fast_html_cdn_url_ok (tests/test_fast_html.py:22:0)
 
 pub fn _b64url_decode(text: String) -> Vec<u8> {
     __xlate_b64decode(

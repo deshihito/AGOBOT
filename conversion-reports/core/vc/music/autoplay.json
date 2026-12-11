@@ -2,8 +2,8 @@
  "source": "core/vc/music/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 353,
- "full": 263,
+ "total": 382,
+ "full": 286,
  "partial": 16,
  "unsupported": [
   {
@@ -136,13 +136,49 @@
    "src": "core/vc/music/autoplay.py:60:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_note_track_started` has unannotated parameter(s): entry, requester_id, auto, title, source_input, is_yt, b62_id, artist"
   },
   {
-   "src": "core/vc/music/autoplay.py:94:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/vc/music/autoplay.py:96:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_state` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:97:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:98:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:101:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:101:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_outcome` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:103:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:103:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
   },
   {
    "src": "core/vc/music/autoplay.py:108:4",

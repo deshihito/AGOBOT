@@ -2,8 +2,8 @@
  "source": "core/general/shortcuts.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 4,
+ "total": 34,
+ "full": 8,
  "partial": 0,
  "unsupported": [
   {
@@ -121,16 +121,10 @@
    "reason": "return type of `is_done` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/shortcuts.py:410:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "core/general/shortcuts.py:413:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `send_message` has unannotated parameter(s): content"
   },
   {
    "src": "core/general/shortcuts.py:419:4",
@@ -154,7 +148,7 @@
    "src": "core/general/shortcuts.py:451:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `execute_shortcut` has unannotated parameter(s): message, item, invoker"
   },
   {
    "src": "core/general/shortcuts.py:499:0",
@@ -172,5 +166,7 @@
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

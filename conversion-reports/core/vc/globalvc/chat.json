@@ -88,7 +88,7 @@
    "src": "core/vc/globalvc/chat.py:33:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): CHANNEL_TO_ROOM, ROOM_TEXT_LINKS, _remove_text_link"
+   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): CHANNEL_TO_ROOM, ROOM_TEXT_LINKS"
   },
   {
    "src": "core/vc/globalvc/chat.py:39:4",

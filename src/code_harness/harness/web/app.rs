@@ -377,9 +377,34 @@ pub fn _env_int(name: String, default: i64) -> i64 {
     unreachable!();
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (code-harness/harness/web/app.py:81:0)
+// UNIMPLEMENTED: function `_http_json` has unannotated parameter(s): data, form (code-harness/harness/web/app.py:81:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (code-harness/harness/web/app.py:106:0)
+pub fn _git(cwd: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
+    let mut proc = subprocess.run(vec![
+        "git".to_string(),
+        "-C".to_string(),
+        cwd.to_string_lossy().into_owned(),
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+    ]);
+    (
+        proc.returncode,
+        ({
+            let __v = (proc.stdout).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        }) + ({
+            let __v = (proc.stderr).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        }),
+    )
+}
 
 // UNIMPLEMENTED: class WebApp: field `data` has no usable type annotation (from the __init__ parameter) (code-harness/harness/web/app.py:112:0)
 

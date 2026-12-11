@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "2d7212fb07bfd8122c590f2aaa2a70006bd66ea4",
+ "engine_commit": "22c98f841d8ae56aa744cca47fb7ded26981bc61",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 66836,
- "full": 50096,
- "partial": 4699,
- "converted_nodes": 54795,
- "unsupported": 12041,
- "node_coverage_percent": 81.98,
+ "total_nodes": 79075,
+ "full": 61083,
+ "partial": 5115,
+ "converted_nodes": 66198,
+ "unsupported": 12877,
+ "node_coverage_percent": 83.72,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
@@ -27,47 +27,47 @@
  "unsupported_by_node": [
   [
    "Import",
-   3584
+   3388
   ],
   [
    "Function",
-   2623
+   2506
   ],
   [
    "Class",
-   2474
+   2473
   ],
   [
    "MethodCall",
-   1315
+   1894
   ],
   [
    "Call",
-   1312
+   1814
   ],
   [
    "Assign",
-   175
+   180
   ],
   [
    "AnnAssign",
-   147
+   150
   ],
   [
    "Try",
-   106
+   117
   ],
   [
    "Slice",
-   59
-  ],
-  [
-   "Global",
-   53
+   70
   ],
   [
    "JoinedStr",
-   46
+   55
+  ],
+  [
+   "Global",
+   55
   ],
   [
    "Decorator",
@@ -75,31 +75,31 @@
   ],
   [
    "With",
-   42
+   43
   ],
   [
    "Starred",
-   19
+   37
+  ],
+  [
+   "AsyncWith",
+   13
   ],
   [
    "Subscript",
    9
   ],
   [
-   "AsyncWith",
-   7
-  ],
-  [
    "Yield",
-   5
+   6
   ],
   [
    "DictLit",
-   5
+   6
   ],
   [
    "BinOp",
-   4
+   5
   ],
   [
    "DictComp",
@@ -136,20 +136,16 @@
  ],
  "unsupported_by_reason": [
   [
+   "keyword arguments are not supported",
+   797
+  ],
+  [
    "inheritance from unittest.TestCase is not supported in v1",
    712
   ],
   [
-   "keyword arguments are not supported",
-   568
-  ],
-  [
    "import `discord` has no Rust mapping",
    389
-  ],
-  [
-   "variadic parameters (*args/**kwargs) are not supported in v1",
-   388
   ],
   [
    "import `unittest` has no Rust mapping",
@@ -172,12 +168,12 @@
    155
   ],
   [
-   "import `types` has runtime use (types) and is not erased",
-   153
-  ],
-  [
    "inheritance from discord.ui.View is not supported in v1",
    136
+  ],
+  [
+   "method `get` has no rule",
+   131
   ],
   [
    "method `Choice` has no rule",
@@ -186,10 +182,6 @@
   [
    "field `id` has no usable type annotation (from the __init__ parameter)",
    125
-  ],
-  [
-   "method `get` has no rule",
-   123
   ],
   [
    "function `setup` has unannotated parameter(s): bot",
@@ -208,12 +200,16 @@
    90
   ],
   [
+   "method `Draw` has no rule",
+   90
+  ],
+  [
    "inheritance from discord.ui.Select is not supported in v1",
    84
   ],
   [
    "method `strip` has no rule",
-   78
+   82
   ],
   [
    "import `numpy` has no Rust mapping",
@@ -224,16 +220,32 @@
    74
   ],
   [
+   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
+   70
+  ],
+  [
+   "isinstance target/class is not statically known",
+   68
+  ],
+  [
    "project import `core.support.legacy` has unresolved symbol(s): Responder",
    68
   ],
   [
-   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   59
+   "import `PIL` has no Rust mapping",
+   66
+  ],
+  [
+   "method `new` has no rule",
+   66
+  ],
+  [
+   "method `text` has no rule",
+   60
   ],
   [
    "statement Global is not supported in v1",
-   53
+   55
   ],
   [
    "inheritance from GamePanelView is not supported in v1",
@@ -245,15 +257,11 @@
   ],
   [
    "assignment target is unsupported",
-   44
+   49
   ],
   [
    "method `add_argument` has no rule",
-   44
-  ],
-  [
-   "import `PIL` has no Rust mapping",
-   44
+   48
   ],
   [
    "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager",
@@ -261,7 +269,11 @@
   ],
   [
    "`with` context manager is unsupported",
-   42
+   43
+  ],
+  [
+   "method `convert` has no rule",
+   40
   ],
   [
    "import `game_fakes` has no Rust mapping",
@@ -276,33 +288,35 @@
    39
   ],
   [
-   "import `types` has runtime use (SimpleNamespace) and is not erased",
+   "method `line` has no rule",
    38
   ],
   [
-   "import `aiohttp` has no Rust mapping",
-   35
-  ],
-  [
-   "import `copy` has no Rust mapping",
-   34
-  ],
-  [
-   "method `group` has no rule",
-   31
-  ],
-  [
-   "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)",
-   30
+   "starred unpacking expression is unsupported",
+   37
   ]
  ],
  "worst_files": [
   {
+   "file": "core/general/miq/miq_styles.py",
+   "total": 3917,
+   "full": 3461,
+   "partial": 24,
+   "unsupported": 432
+  },
+  {
+   "file": "core/general/miq/miq_cards.py",
+   "total": 3324,
+   "full": 2933,
+   "partial": 10,
+   "unsupported": 381
+  },
+  {
    "file": "core/support/common.py",
-   "total": 534,
-   "full": 316,
-   "partial": 12,
-   "unsupported": 206
+   "total": 548,
+   "full": 330,
+   "partial": 13,
+   "unsupported": 205
   },
   {
    "file": "core/support/sns.py",
@@ -313,23 +327,44 @@
   },
   {
    "file": "core/support/server_assist/features/luna_ai.py",
-   "total": 815,
-   "full": 647,
+   "total": 852,
+   "full": 689,
    "partial": 44,
-   "unsupported": 124
+   "unsupported": 119
+  },
+  {
+   "file": "core/general/exp/levelup.py",
+   "total": 1159,
+   "full": 1047,
+   "partial": 9,
+   "unsupported": 103
+  },
+  {
+   "file": "core/game/hub/board_image.py",
+   "total": 1046,
+   "full": 942,
+   "partial": 7,
+   "unsupported": 97
   },
   {
    "file": "core/general/miq/miq.py",
-   "total": 1073,
-   "full": 951,
+   "total": 1108,
+   "full": 984,
    "partial": 28,
-   "unsupported": 94
+   "unsupported": 96
   },
   {
-   "file": "tests/test_worldbox_chat.py",
-   "total": 510,
-   "full": 426,
-   "partial": 4,
+   "file": "core/support/quest.py",
+   "total": 675,
+   "full": 569,
+   "partial": 21,
+   "unsupported": 85
+  },
+  {
+   "file": "core/vc/music/autoplay.py",
+   "total": 382,
+   "full": 286,
+   "partial": 16,
    "unsupported": 80
   },
   {
@@ -341,24 +376,10 @@
   },
   {
    "file": "core/support/server_assist/features/welcome.py",
-   "total": 614,
-   "full": 531,
+   "total": 611,
+   "full": 528,
    "partial": 8,
    "unsupported": 75
-  },
-  {
-   "file": "core/support/quest.py",
-   "total": 700,
-   "full": 605,
-   "partial": 21,
-   "unsupported": 74
-  },
-  {
-   "file": "core/vc/music/autoplay.py",
-   "total": 353,
-   "full": 263,
-   "partial": 16,
-   "unsupported": 74
   },
   {
    "file": "keep_alive.py",
@@ -369,16 +390,16 @@
   },
   {
    "file": "core/general/ai/ai_latex.py",
-   "total": 1058,
-   "full": 953,
+   "total": 1054,
+   "full": 948,
    "partial": 34,
-   "unsupported": 71
+   "unsupported": 72
   },
   {
-   "file": "tests/test_all_commands.py",
-   "total": 417,
-   "full": 314,
-   "partial": 36,
+   "file": "core/general/web_search.py",
+   "total": 457,
+   "full": 377,
+   "partial": 13,
    "unsupported": 67
   },
   {
@@ -389,18 +410,18 @@
    "unsupported": 64
   },
   {
-   "file": "tests/test_worldbox_discord.py",
-   "total": 867,
-   "full": 727,
-   "partial": 76,
-   "unsupported": 64
+   "file": "tests/test_worldbox_chat.py",
+   "total": 568,
+   "full": 484,
+   "partial": 21,
+   "unsupported": 63
   },
   {
-   "file": "core/game/hub/board_image.py",
-   "total": 466,
-   "full": 402,
-   "partial": 4,
-   "unsupported": 60
+   "file": "tests/test_all_commands.py",
+   "total": 445,
+   "full": 342,
+   "partial": 42,
+   "unsupported": 61
   },
   {
    "file": "core/support/server_analytics/render.py",
@@ -424,13 +445,6 @@
    "unsupported": 57
   },
   {
-   "file": "scripts/sync_locales.py",
-   "total": 453,
-   "full": 353,
-   "partial": 44,
-   "unsupported": 56
-  },
-  {
    "file": "core/game/rta/worker.py",
    "total": 306,
    "full": 242,
@@ -442,6 +456,13 @@
    "total": 164,
    "full": 96,
    "partial": 15,
+   "unsupported": 53
+  },
+  {
+   "file": "scripts/sync_locales.py",
+   "total": 462,
+   "full": 365,
+   "partial": 44,
    "unsupported": 53
   },
   {
@@ -459,6 +480,13 @@
    "unsupported": 50
   },
   {
+   "file": "tests/test_worldbox_discord.py",
+   "total": 911,
+   "full": 775,
+   "partial": 86,
+   "unsupported": 50
+  },
+  {
    "file": "core/vc/music/common.py",
    "total": 361,
    "full": 294,
@@ -466,46 +494,18 @@
    "unsupported": 48
   },
   {
-   "file": "tests/test_luna_ai.py",
-   "total": 98,
-   "full": 37,
-   "partial": 13,
-   "unsupported": 48
-  },
-  {
    "file": "core/general/miq/miq_line.py",
    "total": 153,
-   "full": 103,
+   "full": 104,
    "partial": 3,
-   "unsupported": 47
+   "unsupported": 46
   },
   {
-   "file": "core/vc/globalvc/rooms.py",
-   "total": 342,
-   "full": 276,
-   "partial": 21,
-   "unsupported": 45
-  },
-  {
-   "file": "core/general/garden/garden.py",
-   "total": 207,
-   "full": 148,
+   "file": "tests/test_luna_ai.py",
+   "total": 100,
+   "full": 39,
    "partial": 15,
-   "unsupported": 44
-  },
-  {
-   "file": "core/vc/music/restore.py",
-   "total": 138,
-   "full": 81,
-   "partial": 14,
-   "unsupported": 43
-  },
-  {
-   "file": "api/app.py",
-   "total": 289,
-   "full": 195,
-   "partial": 52,
-   "unsupported": 42
+   "unsupported": 46
   }
  ]
 }

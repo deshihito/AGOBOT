@@ -2,16 +2,10 @@
  "source": "tests/test_music_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 25,
- "full": 8,
- "partial": 0,
+ "total": 49,
+ "full": 31,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_music_panel_v2.py:6:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_music_panel_v2.py:7:0",
    "node": "Import",
@@ -43,12 +37,6 @@
    "reason": "project import `core.vc.music.ui` has unresolved symbol(s): build_music_panel_layout"
   },
   {
-   "src": "tests/test_music_panel_v2.py:21:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `fake_cog` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_music_panel_v2.py:30:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -76,7 +64,7 @@
    "src": "tests/test_music_panel_v2.py:100:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `_panel_state` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_music_panel_v2.py:111:0",
@@ -109,8 +97,29 @@
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_music_panel_v2.py:6:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:21:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_cog` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:27:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

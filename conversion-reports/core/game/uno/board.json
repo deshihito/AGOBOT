@@ -2,8 +2,8 @@
  "source": "core/game/uno/board.py",
  "from": "python",
  "to": "rust",
- "total": 334,
- "full": 306,
+ "total": 337,
+ "full": 310,
  "partial": 5,
  "unsupported": [
   {
@@ -64,13 +64,13 @@
    "src": "core/game/uno/board.py:162:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `draw_card` has unannotated parameter(s): img"
   },
   {
    "src": "core/game/uno/board.py:235:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_board` has unannotated parameter(s): players"
   },
   {
    "src": "core/game/uno/board.py:311:0",
@@ -113,12 +113,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/uno/board.py:394:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/game/uno/board.py:396:10",

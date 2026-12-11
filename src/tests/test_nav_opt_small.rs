@@ -101,7 +101,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_nav_opt_small.py:4:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_nav_opt_small.py:9:0)
+// UNIMPLEMENTED: return type of `read` cannot be determined uniquely from its return statements (tests/test_nav_opt_small.py:9:0)
 
 // UNIMPLEMENTED: class VoiceGuidanceTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_nav_opt_small.py:14:0)
 

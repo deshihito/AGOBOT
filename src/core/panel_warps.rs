@@ -37,7 +37,13 @@ impl PanelWarp {
     }
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/panel_warps.py:76:0)
+pub fn warps_from(root: String, genre: Option<String>, scope: String) -> Vec<PanelWarp> {
+    PANEL_WARPS
+        .into_iter()
+        .filter(|warp| warp.from_root == root && warp.from_genre == genre && warp.scope == scope)
+        .map(|warp| warp)
+        .collect::<Vec<_>>()
+}
 
 // UNIMPLEMENTED: return type of `make_warp_button` cannot be determined uniquely from its return statements (core/panel_warps.py:84:0)
 

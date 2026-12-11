@@ -6,6 +6,10 @@
 //! 安定性、精算表示、そして描画失敗時にテキスト表示へフォールバック
 //! してゲームが止まらないこと。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 // from __future__ import annotations (compile-time only)
 
 // import io (mapped)
@@ -28,7 +32,11 @@ pub use crate::core::game::gambling::gambling::calc_total;
 
 // UNIMPLEMENTED: class DeltaFormatTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_blackjack_image.py:66:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_blackjack_image.py:73:0)
+pub fn _render(overrides: HashMap<String, Value>) -> Vec<u8> {
+    let mut kwargs = dict();
+    kwargs.update(overrides);
+    todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+}
 
 // UNIMPLEMENTED: class RenderTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_blackjack_image.py:82:0)
 

@@ -343,9 +343,59 @@ pub fn _note_key_429(
 
 // UNIMPLEMENTED: function _transcription_form: return type annotation has no Rust equivalent in v1 (core/general/ai/sarashina.py:152:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/sarashina.py:160:0)
+pub async fn transcribe_audio(audio: Vec<u8>, filename: String) -> String {
+    let mut timeout = aiohttp.ClientTimeout();
+    async fn _attempt(key: String) -> String {
+        let mut headers = HashMap::from([("Authorization".to_string(), format!("Bearer {}", key))]);
+        let mut form = _transcription_form(audio, filename);
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/sarashina.py:172:8)
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        {
+            return result["text"].strip();
+        }
+        logger.warning(
+            "Sarashina 音声認識の応答に text がありません。応答の型: %s",
+            r#type(result).__name__,
+        );
+        __xlate_raise(
+            "RuntimeError",
+            format!(
+                "{}",
+                "Sarashina 音声認識 API の応答に文字起こし結果がありませんでした。"
+            ),
+        );
+    }
+    (_with_key_failover(_attempt)).await
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/sarashina.py:192:0)
+pub async fn synthesize_speech(text: String, voice: String, speed: f64) -> Vec<u8> {
+    if !__data_VOICES().contains(&voice) {
+        __xlate_raise(
+            "ValueError",
+            format!("{}", format!("Sarashina の声 '{}' は使えません。", voice)),
+        );
+    }
+    if ((text).chars().count() as i64) > TTS_MAX_CHARS {
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!(
+                    "Sarashina TTS は1リクエスト {} 文字までです。",
+                    TTS_MAX_CHARS
+                )
+            ),
+        );
+    }
+    let mut timeout = aiohttp.ClientTimeout();
+    let mut payload = serde_json::json!({ "model": TTS_MODEL, "input": text, "voice": voice, "response_format": "wav", "speed": speed });
+    async fn _attempt(key: String) -> Vec<u8> {
+        let mut headers = serde_json::json!({ "Authorization": format!("Bearer {}", key), "Content-Type": "application/json" });
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/sarashina.py:209:8)
+    }
+    (_with_key_failover(_attempt)).await
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

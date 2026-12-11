@@ -115,7 +115,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_earthquake.py:11:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_earthquake.py:12:0)
 
@@ -137,7 +137,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: function `_fmt` has unannotated parameter(s): dt (tests/test_earthquake.py:31:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_earthquake.py:35:0)
+// UNIMPLEMENTED: function `make_report` has unannotated parameter(s): occurred, issued, name, magnitude, depth, max_scale, tsunami, points, code (tests/test_earthquake.py:35:0)
 
 pub const REAL_DETAIL_SCALE: &[(&str, i64)] = &[
     ("code", 551),
@@ -219,7 +219,7 @@ impl FakeSettingsStore {
     }
     // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_earthquake.py:309:4)
     // UNIMPLEMENTED: function `all_sections` has unannotated parameter(s): section (tests/test_earthquake.py:312:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_earthquake.py:317:4)
+    // UNIMPLEMENTED: function `update` has unannotated parameter(s): guild_id, section (tests/test_earthquake.py:317:4)
 }
 
 // UNIMPLEMENTED: class CogPollTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_earthquake.py:328:0)

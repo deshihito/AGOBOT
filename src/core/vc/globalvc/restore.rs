@@ -162,7 +162,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (core/vc/globalvc/restore.py:11:0)
+// import types (SimpleNamespace mapped)
 
 // typing import (Optional) (erased)
 

@@ -2,9 +2,9 @@
  "source": "core/general/bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 141,
- "full": 109,
- "partial": 7,
+ "total": 258,
+ "full": 216,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/bg_cutout.py:25:0",
@@ -67,16 +67,16 @@
    "reason": "method `encode` has no rule"
   },
   {
-   "src": "core/general/bg_cutout.py:102:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/bg_cutout.py:130:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
   },
   {
    "src": "core/general/bg_cutout.py:134:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function verify_bgcut_token: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/bg_cutout.py:180:0",
@@ -88,7 +88,7 @@
    "src": "core/general/bg_cutout.py:203:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `bgcut_result_post_plan` has unannotated parameter(s): records"
   },
   {
    "src": "core/general/bg_cutout.py:228:0",
@@ -145,10 +145,52 @@
    "reason": "return type of `_bgcut_result_channel` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/bg_cutout.py:359:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/bg_cutout.py:361:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
+  },
+  {
+   "src": "core/general/bg_cutout.py:367:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/bg_cutout.py:373:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/general/bg_cutout.py:382:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `BytesIO` has no rule"
+  },
+  {
+   "src": "core/general/bg_cutout.py:382:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/bg_cutout.py:382:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `File` has no rule"
+  },
+  {
+   "src": "core/general/bg_cutout.py:383:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/general/bg_cutout.py:396:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/general/bg_cutout.py:37:24",
@@ -187,6 +229,18 @@
    "node": "Call",
    "rule": "py-stdlib-base64",
    "reason": "invalid base64 input is not rejected like CPython"
+  },
+  {
+   "src": "core/general/bg_cutout.py:366:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/bg_cutout.py:372:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

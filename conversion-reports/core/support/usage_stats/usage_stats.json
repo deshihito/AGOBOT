@@ -58,7 +58,7 @@
    "src": "core/support/usage_stats/usage_stats.py:226:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `format_top_lines` has unannotated parameter(s): label_for"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:255:4",

@@ -14,13 +14,13 @@
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_general_money_unification.py:15:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_general_money_unification.py:16:0)
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_general_money_unification.py:18:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_general_money_unification.py:19:0)
 
@@ -34,7 +34,8 @@ pub use crate::core::general::common::GENERAL_ACTIONS;
 pub use crate::core::general::common::GENERAL_GENRES;
 pub use crate::core::general::common::MONEY_PANEL_CATEGORY_VALUES;
 
-// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): MONEY_PANEL_ENTRIES, GeneralActionSelect, GeneralGenreSelect, GeneralPanel, general_panel_actions, general_panel_genres (tests/test_general_money_unification.py:32:0)
+pub use crate::core::general::panel::general_panel_genres;
+// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): MONEY_PANEL_ENTRIES, GeneralActionSelect, GeneralGenreSelect, GeneralPanel, general_panel_actions (tests/test_general_money_unification.py:32:0)
 
 // project import `core.general.money_panel` resolved via crate::
 

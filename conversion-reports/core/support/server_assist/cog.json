@@ -40,7 +40,7 @@
    "src": "core/support/server_assist/cog.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): discover_features, has_manage_permission"
+   "reason": "project import `core.support.server_assist` has unresolved symbol(s): has_manage_permission"
   },
   {
    "src": "core/support/server_assist/cog.py:20:0",

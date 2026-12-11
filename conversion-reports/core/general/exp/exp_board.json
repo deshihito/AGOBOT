@@ -2,8 +2,8 @@
  "source": "core/general/exp/exp_board.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 37,
+ "total": 74,
+ "full": 59,
  "partial": 1,
  "unsupported": [
   {
@@ -76,19 +76,19 @@
    "src": "core/general/exp/exp_board.py:173:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_board_png` has unannotated parameter(s): rows, names, avatars, highlight_user_id"
   },
   {
-   "src": "core/general/exp/exp_board.py:209:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/exp/exp_board.py:214:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/exp/exp_board.py:220:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_render_card` has unannotated parameter(s): user_id, name, avatar_bytes, chat_exp, vc_exp, server_rank, global_rank"
   }
  ],
  "partial_notes": [

@@ -204,7 +204,8 @@ pub use crate::core::vc::globalvc::rooms::RoomConfig;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): theme_day, theme_for (core/vc/globalvc/manage.py:35:0)
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): ROOM_TEXT_LINKS, _remove_text_link (core/vc/globalvc/manage.py:36:0)
+pub use crate::core::vc::globalvc::textlink::_remove_text_link;
+// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): ROOM_TEXT_LINKS (core/vc/globalvc/manage.py:36:0)
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): GlobalRoomListView, _TextChatToggleView (core/vc/globalvc/manage.py:37:0)
 

@@ -294,9 +294,9 @@ pub fn get_store() -> MusicHistoryStore {
 
 // UNIMPLEMENTED: function `_weighted_pick` has unannotated parameter(s): items, rng (core/vc/music/history.py:298:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/history.py:309:0)
+// UNIMPLEMENTED: function `_as_candidate` has unannotated parameter(s): track (core/vc/music/history.py:309:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/history.py:323:0)
+// UNIMPLEMENTED: function `select_autoplay_candidate` has unannotated parameter(s): histories, related, global_pool, exclude_keys, rng (core/vc/music/history.py:323:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

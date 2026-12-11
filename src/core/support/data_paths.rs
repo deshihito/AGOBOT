@@ -216,7 +216,7 @@ pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
 
 // UNIMPLEMENTED: function `fill_merge` has unannotated parameter(s): canonical, stray (core/support/data_paths.py:91:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/data_paths.py:112:0)
+// UNIMPLEMENTED: function load_migrated: return type annotation has no Rust equivalent in v1 (core/support/data_paths.py:112:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

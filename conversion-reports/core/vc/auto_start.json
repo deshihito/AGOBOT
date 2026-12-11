@@ -82,7 +82,7 @@
    "src": "core/vc/auto_start.py:125:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_flatten_send` has unannotated parameter(s): content, embed"
   },
   {
    "src": "core/vc/auto_start.py:134:0",

@@ -17,7 +17,7 @@ pub struct StickySupportMixin {}
 impl StickySupportMixin {
     // UNIMPLEMENTED: function `show_sticky_settings` has unannotated parameter(s): interaction (core/support/sticky.py:220:4)
     // UNIMPLEMENTED: function `_sticky_channel` has unannotated parameter(s): guild (core/support/sticky.py:235:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/sticky.py:259:4)
+    // UNIMPLEMENTED: function `send_sticky_panel` has unannotated parameter(s): guild (core/support/sticky.py:259:4)
 }
 
 fn main() {}

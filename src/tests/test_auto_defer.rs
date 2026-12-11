@@ -14,7 +14,7 @@
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_auto_defer.py:17:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_auto_defer.py:18:0)
 
@@ -33,7 +33,7 @@ pub use crate::core::support::auto_defer::install_auto_defer;
 
 // UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): interaction_type (tests/test_auto_defer.py:75:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_auto_defer.py:94:0)
+// UNIMPLEMENTED: function `make_view` has unannotated parameter(s): callback (tests/test_auto_defer.py:94:0)
 
 // UNIMPLEMENTED: class ErrorRecordingView: inheritance from discord.ui.View is not supported in v1 (tests/test_auto_defer.py:102:0)
 

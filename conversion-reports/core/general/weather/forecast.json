@@ -172,7 +172,7 @@
    "src": "core/general/weather/forecast.py:285:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `fetch_forecast` has unannotated parameter(s): session, now"
   },
   {
    "src": "core/general/weather/forecast.py:25:6",

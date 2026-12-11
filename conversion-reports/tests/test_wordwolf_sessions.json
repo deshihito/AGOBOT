@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 48,
  "full": 32,
- "partial": 11,
+ "partial": 12,
  "unsupported": [
-  {
-   "src": "tests/test_wordwolf_sessions.py:10:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_wordwolf_sessions.py:11:0",
    "node": "Import",
@@ -49,6 +43,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:10:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_wordwolf_sessions.py:12:0",

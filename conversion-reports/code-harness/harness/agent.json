@@ -2,8 +2,8 @@
  "source": "code-harness/harness/agent.py",
  "from": "python",
  "to": "rust",
- "total": 182,
- "full": 154,
+ "total": 214,
+ "full": 183,
  "partial": 9,
  "unsupported": [
   {
@@ -37,10 +37,28 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "code-harness/harness/agent.py:50:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "code-harness/harness/agent.py:51:51",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "code-harness/harness/agent.py:51:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/agent.py:51:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `subprocess.run` has no rule"
+  },
+  {
+   "src": "code-harness/harness/agent.py:51:51",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "code-harness/harness/agent.py:65:11",

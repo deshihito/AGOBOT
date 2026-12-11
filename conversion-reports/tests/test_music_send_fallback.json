@@ -46,7 +46,7 @@
    "src": "tests/test_music_send_fallback.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_interaction` has unannotated parameter(s): followup_send"
   },
   {
    "src": "tests/test_music_send_fallback.py:50:0",

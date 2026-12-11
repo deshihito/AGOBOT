@@ -1,6 +1,6 @@
 //! ハイ＆ローの同点フロー（2026-11-07）: 同点→選択パネル→続ける/やめる/時間切れ。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_highlow_tie_flow.py:3:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_highlow_tie_flow.py:4:0)
 

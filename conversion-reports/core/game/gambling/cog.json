@@ -2,8 +2,8 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 308,
- "full": 257,
+ "total": 304,
+ "full": 253,
  "partial": 9,
  "unsupported": [
   {
@@ -111,8 +111,8 @@
   {
    "src": "core/game/gambling/cog.py:219:15",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/game/gambling/cog.py:222:24",
@@ -130,7 +130,7 @@
    "src": "core/game/gambling/cog.py:233:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function _slot_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/gambling/cog.py:274:0",
@@ -178,7 +178,7 @@
    "src": "core/game/gambling/cog.py:418:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function _double_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/gambling/cog.py:435:0",
@@ -196,7 +196,7 @@
    "src": "core/game/gambling/cog.py:524:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function _blackjack_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/gambling/cog.py:553:0",
@@ -208,7 +208,7 @@
    "src": "core/game/gambling/cog.py:710:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function _dice_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/gambling/cog.py:720:0",
@@ -226,7 +226,7 @@
    "src": "core/game/gambling/cog.py:792:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function _duel_embed: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/gambling/cog.py:831:0",

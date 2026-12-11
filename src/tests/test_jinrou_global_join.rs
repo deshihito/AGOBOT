@@ -1,6 +1,10 @@
 //! グローバル人狼の合流パネル（GlobalJoinView）のテスト。Discord には接続しない。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
+
+use serde_json::Value;
 
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -109,7 +113,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import sys (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_jinrou_global_join.py:5:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_jinrou_global_join.py:6:0)
 
@@ -120,7 +124,13 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 pub struct Chan {}
 impl Chan {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): cid (tests/test_jinrou_global_join.py:17:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_jinrou_global_join.py:20:4)
+    pub async fn send(&self, a: Vec<Value>, k: HashMap<String, Value>) {
+        self.sent.push(if !(a).is_empty() {
+            __xlate_index(&a, 0 as i64)
+        } else {
+            k
+        });
+    }
 }
 
 // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): uid, chan (tests/test_jinrou_global_join.py:24:0)

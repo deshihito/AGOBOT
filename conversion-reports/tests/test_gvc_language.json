@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 55,
  "full": 31,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_gvc_language.py:14:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_gvc_language.py:15:0",
    "node": "Import",
@@ -109,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_language.py:14:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_gvc_language.py:16:0",

@@ -2,8 +2,8 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1073,
- "full": 951,
+ "total": 1108,
+ "full": 984,
  "partial": 28,
  "unsupported": [
   {
@@ -280,13 +280,13 @@
    "src": "core/general/miq/miq.py:551:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_miq_fit_units` has unannotated parameter(s): draw, text, primary_path"
   },
   {
    "src": "core/general/miq/miq.py:574:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_miq_draw_units_line` has unannotated parameter(s): layer, draw, line, primary_path, fill"
   },
   {
    "src": "core/general/miq/miq.py:595:0",
@@ -298,13 +298,13 @@
    "src": "core/general/miq/miq.py:611:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_miq_truncate_units` has unannotated parameter(s): draw, text, primary_path"
   },
   {
    "src": "core/general/miq/miq.py:641:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_miq_draw_name_units` has unannotated parameter(s): layer, draw, primary_path, fill, anchor, stroke_width"
   },
   {
    "src": "core/general/miq/miq.py:708:11",
@@ -340,7 +340,7 @@
    "src": "core/general/miq/miq.py:760:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_miq_fit` has unannotated parameter(s): draw"
   },
   {
    "src": "core/general/miq/miq.py:779:0",
@@ -364,7 +364,7 @@
    "src": "core/general/miq/miq.py:800:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_miq_frames` has unannotated parameter(s): frames"
   },
   {
    "src": "core/general/miq/miq.py:911:0",
@@ -373,10 +373,22 @@
    "reason": "return type of `_miq_open_avatar` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/miq/miq.py:922:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/miq/miq.py:924:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:927:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq.py:927:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:931:0",
@@ -508,13 +520,13 @@
    "src": "core/general/miq/miq.py:1150:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_miq_fetch_avatar_bytes` has unannotated parameter(s): author"
   },
   {
    "src": "core/general/miq/miq.py:1158:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_miq_output_view` has unannotated parameter(s): target"
   },
   {
    "src": "core/general/miq/miq.py:1173:4",

@@ -9,7 +9,7 @@
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_coordinate_order.py:10:0)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_coordinate_order.py:11:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_coordinate_order.py:12:0)
 

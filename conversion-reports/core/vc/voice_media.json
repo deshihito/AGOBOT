@@ -88,7 +88,7 @@
    "src": "core/vc/voice_media.py:208:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `remove_audio_source` has unannotated parameter(s): vc, error"
   },
   {
    "src": "core/vc/voice_media.py:213:0",
@@ -100,7 +100,7 @@
    "src": "core/vc/voice_media.py:218:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `add_mixer_tap` has unannotated parameter(s): vc, callback"
   },
   {
    "src": "core/vc/voice_media.py:225:0",

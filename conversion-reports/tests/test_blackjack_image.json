@@ -2,9 +2,9 @@
  "source": "tests/test_blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 12,
- "partial": 6,
+ "total": 39,
+ "full": 17,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_blackjack_image.py:13:0",
@@ -37,10 +37,28 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_blackjack_image.py:73:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "tests/test_blackjack_image.py:74:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:74:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:78:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:79:11",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_blackjack_image.py:82:0",
@@ -99,6 +117,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_blackjack_image.py:73:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_render` inferred as `Vec<u8>`"
+  },
+  {
    "src": "tests/test_blackjack_image.py:16:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -107,5 +131,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

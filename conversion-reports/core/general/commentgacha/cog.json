@@ -22,19 +22,19 @@
    "src": "core/general/commentgacha/cog.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_eligible` has unannotated parameter(s): message, exclude_id"
   },
   {
    "src": "core/general/commentgacha/cog.py:80:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_edge_message` has unannotated parameter(s): channel"
   },
   {
    "src": "core/general/commentgacha/cog.py:93:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `draw_random_message` has unannotated parameter(s): channel, exclude_id"
   },
   {
    "src": "core/general/commentgacha/cog.py:146:0",

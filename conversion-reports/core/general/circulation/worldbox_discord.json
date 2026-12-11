@@ -2,8 +2,8 @@
  "source": "core/general/circulation/worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 125,
- "full": 98,
+ "total": 123,
+ "full": 97,
  "partial": 13,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "reason": "method `match` has no rule"
   },
   {
-   "src": "core/general/circulation/worldbox_discord.py:154:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/circulation/worldbox_discord.py:158:18",
    "node": "MethodCall",
    "rule": null,
@@ -76,7 +70,7 @@
    "src": "core/general/circulation/worldbox_discord.py:187:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function build_board_entry: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/circulation/worldbox_discord.py:205:0",

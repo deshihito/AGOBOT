@@ -118,7 +118,7 @@
    "src": "core/support/roles.py:733:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `bulk_role_update` has unannotated parameter(s): guild, role"
   },
   {
    "src": "core/support/roles.py:793:4",

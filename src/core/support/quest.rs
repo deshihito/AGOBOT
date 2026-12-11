@@ -623,12 +623,12 @@ impl QuestRegion {
 
 pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (payload) escape into enclosing scope (core/support/quest.py:79:4)
-    let mut rows = if payload.is_object() {
+    let mut rows = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         payload.get("quests")
     } else {
         payload
     };
-    if !(rows.is_array()) {
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
         __xlate_raise(
             "QuestError",
             format!("{}", "リージョン情報の形式を認識できませんでした。"),
@@ -636,20 +636,20 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
     }
     let mut result: HashMap<String, QuestRegion> = HashMap::new();
     for row in rows {
-        if !(row.is_object()) {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
             continue;
         }
         let mut raw_id = row.get("id");
-        if raw_id.is_boolean()
-            || !(isinstance(raw_id, (str, int)))
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             || !(!(format!("{}", raw_id).trim().to_string()).is_empty())
         {
             continue;
         }
         let mut regions = row.get("regions");
-        if regions.is_array() {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             let (mut include, mut exclude) = (regions, vec![]);
-        } else if regions.is_object() {
+        } else if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             let (mut include, mut exclude) = (
                 regions.get("include") || !(vec![]).is_empty(),
                 regions.get("exclude") || !(vec![]).is_empty(),
@@ -778,18 +778,18 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
     if (vec![123u8], vec![91u8]).contains(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")) {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (payload) escape into enclosing scope (core/support/quest.py:186:8)
         let mut rows = payload;
-        if payload.is_object() {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             // UNIMPLEMENTED: `for ... else` is unsupported (core/support/quest.py:198:12)
         }
-        if !(rows.is_array()) {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
             __xlate_raise("QuestError", format!("{}", "JSONは配列、または {\"quests\": [...]} の形式にしてください。"));
         }
         let mut items: Vec<QuestItem> = vec![];
         for row in rows {
-            if !(row.is_object()) {
+            if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
                 continue;
             }
-            if row.get("config").is_object() || row.contains(&"rewards_config") || row.get("messages").is_object() {
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || row.contains(&"rewards_config") || todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                 let mut converted = _quest_from_discord(row);
                 if converted.is_some() {
                     items.push(converted);
@@ -797,13 +797,13 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
                 continue;
             }
             let mut raw_id = row.get("id");
-            if raw_id.is_boolean() || !(isinstance(raw_id, (str, int))) || !(!(format!("{}", raw_id).trim().to_string()).is_empty()) {
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) || !(!(format!("{}", raw_id).trim().to_string()).is_empty()) {
                 continue;
             }
             items.push(QuestItem::new(__xlate_slice_str(&format!("{}", raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("title") || row.get("name") || row.get("quest_name") || !("").is_empty()).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(row.get("url"))).clone(); if __v.is_some() { __v } else { "" } }, __xlate_slice_str(&format!("{}", row.get("reward") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("reward_type") || !("").is_empty()).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&format!("{}", row.get("game") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), if row.get("ends_at") { format!("{}", row["ends_at"]) } else { () }, _quest_http_url(row.get("image"))));
         }
         if rows && !(!(items).is_empty()) {
-            let mut sample = rows.into_iter().filter(|r| r.is_object()).map(|r| r).into_iter().next().unwrap_or(());
+            let mut sample = rows.into_iter().filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|r| r).into_iter().next().unwrap_or(());
             let mut keys = if sample { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join(", ") } else { "?" };
             __xlate_raise("QuestError", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
         }

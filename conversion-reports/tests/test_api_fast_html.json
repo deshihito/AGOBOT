@@ -2,9 +2,9 @@
  "source": "tests/test_api_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 27,
- "full": 12,
- "partial": 2,
+ "total": 30,
+ "full": 15,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_api_fast_html.py:11:0",
@@ -61,12 +61,6 @@
    "reason": "function `execute` has unannotated parameter(s): _statement"
   },
   {
-   "src": "tests/test_api_fast_html.py:47:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "tests/test_api_fast_html.py:51:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -93,6 +87,12 @@
    "reason": "Python `os` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_api_fast_html.py:47:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `cursor` inferred as `_FakeCursor`"
+  },
+  {
    "src": "tests/test_api_fast_html.py:67:7",
    "node": "DictLit",
    "rule": "py-dict",
@@ -101,5 +101,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

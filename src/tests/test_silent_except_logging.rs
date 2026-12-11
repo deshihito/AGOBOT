@@ -3,7 +3,7 @@
 //! 代表経路について、例外時にログが出ることと、従来どおりの
 //! フォールバック挙動（制御フロー不変）が保たれることを確認する。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_silent_except_logging.py:7:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_silent_except_logging.py:8:0)
 

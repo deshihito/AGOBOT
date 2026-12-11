@@ -36,7 +36,7 @@ impl RoleSupportMixin {
     // UNIMPLEMENTED: function `handle_role_panel_assign` has unannotated parameter(s): interaction (core/support/roles.py:626:4)
     // UNIMPLEMENTED: function `_add_role` has unannotated parameter(s): interaction, role (core/support/roles.py:695:4)
     // UNIMPLEMENTED: function `_remove_role` has unannotated parameter(s): interaction, role (core/support/roles.py:714:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/roles.py:733:4)
+    // UNIMPLEMENTED: function `bulk_role_update` has unannotated parameter(s): guild, role (core/support/roles.py:733:4)
     // UNIMPLEMENTED: function `_role_bulk` has unannotated parameter(s): interaction, role (core/support/roles.py:793:4)
 }
 

@@ -270,7 +270,28 @@ impl __XlatePattern {
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (deploy/write_build_status.py:31:0)
+pub fn _git(repo: String, args: Vec<String>) -> String {
+    let mut result = subprocess.run(vec![
+        "git".to_string(),
+        "-C".to_string(),
+        repo,
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+    ]);
+    if result.returncode != 0 {
+        __xlate_raise(
+            "RuntimeError",
+            format!("{}", {
+                let __v = (result.stderr.trim().to_string()).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    "git failed"
+                }
+            }),
+        );
+    }
+    result.stdout
+}
 
 // UNIMPLEMENTED: function collect_prs: return type annotation has no Rust equivalent in v1 (deploy/write_build_status.py:43:0)
 
@@ -290,7 +311,9 @@ pub fn __py_main() -> i64 {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                    head = _git(args.repo, "rev-parse", "HEAD").trim().to_string();
+                    head = _git(args.repo, vec!["rev-parse".to_string(), "HEAD".to_string()])
+                        .trim()
+                        .to_string();
                     None
                 }));
             match __try_res_0 {
@@ -347,7 +370,10 @@ pub fn __py_main() -> i64 {
     } else {
         vec![]
     };
-    if !(prs) && existing.get("prs").is_array() && existing.get("commit") == head {
+    if !(prs)
+        && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        && existing.get("commit") == head
+    {
         prs = existing["prs"];
     }
     let mut payload = serde_json::json!({ "state": args.state, "commit": head, "prs": prs, "started_at": started_at, "finished_at": if args.state == "building" { () } else { now }, "updated_at": now });

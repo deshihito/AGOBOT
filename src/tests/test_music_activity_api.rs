@@ -1,3 +1,7 @@
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -117,13 +121,13 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_music_activity_api.py:12:0)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_music_activity_api.py:13:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_music_activity_api.py:14:0)
 
 pub struct FakeCog {}
 impl FakeCog {
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_music_activity_api.py:35:4)
+    // UNIMPLEMENTED: function `activity_snapshot` has unannotated parameter(s): guild_id, is_playing, now (tests/test_music_activity_api.py:35:4)
 }
 
 // UNIMPLEMENTED: class FakeBot: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_music_activity_api.py:44:0)
@@ -137,7 +141,15 @@ pub fn main() {
         if _previous_coder_service.is_none() {
             let mut coder_service_stub =
                 todo!("UNIMPLEMENTED: `types.ModuleType()` has no Rust equivalent");
-            // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_music_activity_api.py:22:4)
+            async fn _unused_reply(_args: Vec<Value>, _kwargs: HashMap<String, Value>) {
+                __xlate_raise(
+                    "AssertionError",
+                    format!(
+                        "{}",
+                        "Activity state requests must never call the AI service"
+                    ),
+                );
+            }
             coder_service_stub.reply = _unused_reply;
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_music_activity_api.py:25:4)
         }

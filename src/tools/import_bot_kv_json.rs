@@ -170,7 +170,35 @@ pub fn local_dsn() -> String {
     dsn
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/import_bot_kv_json.py:86:0)
+pub fn reconcile(path: &PathBuf, apply: bool) {
+    let (mut normal, mut pending) = read_snapshot(path);
+    let mut dsn = local_dsn();
+    let mut missing = 0;
+    let mut divergent = 0;
+    let mut inserted = 0;
+    let mut overwritten = 0;
+    let mut deleted = 0;
+    // UNIMPLEMENTED: `with` context manager is unsupported (tools/import_bot_kv_json.py:95:4)
+    let mut mode = if apply {
+        "APPLIED"
+    } else {
+        "DRY RUN (no database changes)"
+    };
+    println!(
+        "{}: local entries={}, missing from DB={}, differing existing values={}",
+        mode,
+        ((normal).len() as i64),
+        missing,
+        divergent
+    );
+    println!(
+        "Pending journal: value upserts={}, deletes={}",
+        pending_values, pending_deletes
+    );
+    if apply {
+        println!("Changed rows: inserted missing={}, pending values upserted={}, pending deletes applied={}", inserted, overwritten, deleted);
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -179,7 +207,7 @@ pub fn main() {
         parser.add_argument("--file");
         parser.add_argument("--apply");
         let mut args = parser.parse_args();
-        reconcile(args.file);
+        reconcile(args.file, args.apply);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

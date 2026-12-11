@@ -282,7 +282,7 @@ impl std::fmt::Display for __XlateDate {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_server_analytics.py:10:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_server_analytics.py:11:0)
 
@@ -302,13 +302,13 @@ impl std::fmt::Display for __XlateDate {
 
 // UNIMPLEMENTED: function `make_user` has unannotated parameter(s): user_id, bot (tests/test_server_analytics.py:35:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_server_analytics.py:39:0)
+// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): guild_id, author_id, author_bot, webhook_id, msg_type, mentions, content, created_at (tests/test_server_analytics.py:39:0)
 
 // UNIMPLEMENTED: class ExtractEmojisTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_server_analytics.py:55:0)
 
 // UNIMPLEMENTED: class StoreRecordTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_server_analytics.py:69:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_server_analytics.py:184:0)
+// UNIMPLEMENTED: function `_day` has unannotated parameter(s): messages, users, hours (tests/test_server_analytics.py:184:0)
 
 // UNIMPLEMENTED: class MetricsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_server_analytics.py:199:0)
 

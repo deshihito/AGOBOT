@@ -130,9 +130,10 @@ pub const RECOVERY_WAIT_SECONDS: f64 = 1.5;
 // UNIMPLEMENTED: project import `core.support.earthquake.cog` has unresolved symbol(s): EarthquakeCog (cogs/support.py:119:0)
 
 pub use crate::core::support::errorhandler::cog::_with_usage;
+pub use crate::core::support::errorhandler::cog::classify;
 pub use crate::core::support::errorhandler::cog::new_error_id;
 pub use crate::core::support::errorhandler::cog::unexpected_message;
-// UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): permission_label, _permissions_text, prefix_usage, classify, _cog_overrides, prefix_has_local_handler, app_has_local_handler, ErrorHandler (cogs/support.py:124:0)
+// UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): permission_label, _permissions_text, prefix_usage, _cog_overrides, prefix_has_local_handler, app_has_local_handler, ErrorHandler (cogs/support.py:124:0)
 
 // UNIMPLEMENTED: project import `core.support.globalchat.cog` has unresolved symbol(s): CROCK, GlobalChatCog (cogs/support.py:141:0)
 
@@ -169,12 +170,13 @@ pub use crate::core::support::panel_recovery::cog::FALLBACK_MESSAGE;
 
 // UNIMPLEMENTED: project import `core.support.server_assist.cog` has unresolved symbol(s): discover_features, has_manage_permission, ServerAssistCog (cogs/support.py:225:0)
 
+pub use crate::core::support::server_setup::cog::build_welcome_view;
 pub use crate::core::support::server_setup::cog::EMBED_COLOR;
 pub use crate::core::support::server_setup::cog::ONBOARDING_SECTION;
 pub use crate::core::support::server_setup::cog::SITE_URL;
 pub use crate::core::support::server_setup::cog::SUPPORT_SERVER_URL;
 pub use crate::core::support::server_setup::cog::WELCOME_VERSION;
-// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, welcome_stats, WelcomeView, build_welcome_view, _missing, check_permissions, format_permission_report, check_onboarding_permissions, has_missing_permissions, format_onboarding_report, ServerSetup (cogs/support.py:234:0)
+// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, welcome_stats, WelcomeView, _missing, check_permissions, format_permission_report, check_onboarding_permissions, has_missing_permissions, format_onboarding_report, ServerSetup (cogs/support.py:234:0)
 
 // UNIMPLEMENTED: project import `core.support.stat.cog` has unresolved symbol(s): SystemInfoCog (cogs/support.py:260:0)
 

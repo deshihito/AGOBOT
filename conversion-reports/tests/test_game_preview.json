@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 33,
  "full": 11,
- "partial": 2,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_game_preview.py:9:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_game_preview.py:10:0",
    "node": "Import",
@@ -135,6 +129,12 @@
    "reason": "Python `random` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_game_preview.py:9:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_game_preview.py:27:19",
    "node": "SetLit",
    "rule": "py-set",
@@ -143,5 +143,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

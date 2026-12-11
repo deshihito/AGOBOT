@@ -28,13 +28,13 @@
    "src": "core/support/public_ranking/snapshot.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `best_rta_rows` has unannotated parameter(s): event_rows"
   },
   {
    "src": "core/support/public_ranking/snapshot.py:94:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `pool_rta_boards` has unannotated parameter(s): boards"
   },
   {
    "src": "core/support/public_ranking/snapshot.py:129:0",
@@ -52,7 +52,7 @@
    "src": "core/support/public_ranking/snapshot.py:177:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_snapshot` has unannotated parameter(s): exp_rows, coin_rows, names, now, bump_rows, up_rows, rta_boards, server_boards, server_guild_info"
   },
   {
    "src": "core/support/public_ranking/snapshot.py:270:0",

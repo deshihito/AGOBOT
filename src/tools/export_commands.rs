@@ -7,7 +7,11 @@
 //! 外部コマンドの起動は禁止、作業フォルダは一時フォルダ）、core.help.help.command_catalog で JSON にする。
 //! 読み込み中に cog が出すログは標準エラーへ回すので、標準出力には JSON だけが出る。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
+
+use serde_json::Value;
 
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -158,7 +162,9 @@ pub const SHARED_FILES: (&str, &str, &str, &str, &str) = (
 pub struct OfflineDBAPI {}
 impl OfflineDBAPI {
     // UNIMPLEMENTED: function `__getattr__` has unannotated parameter(s): name (tools/export_commands.py:45:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/export_commands.py:48:4)
+    pub fn __call__(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> OfflineDBAPI {
+        self
+    }
     pub fn execute(&self) -> _Result {
         _Result::new()
     }
@@ -173,9 +179,22 @@ impl _Result {
     pub const count: i64 = 0;
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/export_commands.py:60:0)
+pub fn _blocked(args: Vec<Value>, kwargs: HashMap<String, Value>) {
+    __xlate_raise(
+        "OSError",
+        format!(
+            "{}",
+            "export_commands: network and subprocesses are disabled"
+        ),
+    );
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/export_commands.py:64:0)
+pub async fn _no_process(args: Vec<Value>, kwargs: HashMap<String, Value>) {
+    __xlate_raise(
+        "OSError",
+        format!("{}", "export_commands: subprocesses are disabled"),
+    );
+}
 
 // UNIMPLEMENTED: decorator `@contextlib.contextmanager` is unsupported by default (tools/export_commands.py:69:0)
 pub fn offline_environment() {

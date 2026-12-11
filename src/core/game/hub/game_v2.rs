@@ -192,7 +192,7 @@ pub const PANEL_COOLDOWN_SECONDS: f64 = 1.0;
 
 // UNIMPLEMENTED: class GamePanelView: inheritance from discord.ui.LayoutView is not supported in v1 (core/game/hub/game_v2.py:91:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/game_v2.py:184:0)
+// UNIMPLEMENTED: function `board_image_panel` has unannotated parameter(s): timeout (core/game/hub/game_v2.py:184:0)
 
 pub fn lobby_auto_start_text(seconds: i64) -> String {
     format!(
@@ -209,7 +209,7 @@ pub fn lobby_not_enough_text(min_players: i64) -> String {
 }
 
 pub fn text_panel(title: String, body: String) -> GamePanelView {
-    GamePanelView::new(title, body)
+    GamePanelView::new(title, body, (), ())
 }
 
 // UNIMPLEMENTED: function `safe_delete` has unannotated parameter(s): message (core/game/hub/game_v2.py:212:0)

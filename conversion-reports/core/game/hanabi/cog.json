@@ -2,8 +2,8 @@
  "source": "core/game/hanabi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 139,
- "full": 121,
+ "total": 140,
+ "full": 125,
  "partial": 6,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/hanabi/cog.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_tiles"
   },
   {
    "src": "core/game/hanabi/cog.py:19:0",
@@ -41,18 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
-  },
-  {
-   "src": "core/game/hanabi/cog.py:39:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hanabi/cog.py:39:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_tiles` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/hanabi/cog.py:51:0",

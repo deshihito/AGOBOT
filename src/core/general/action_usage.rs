@@ -88,11 +88,11 @@ pub const MAX_RECENT: i64 = 10;
 
 // UNIMPLEMENTED: function `frequent_for` has unannotated parameter(s): store (core/general/action_usage.py:72:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/action_usage.py:78:0)
+// UNIMPLEMENTED: function `history_panel_specs` has unannotated parameter(s): store, registry (core/general/action_usage.py:78:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/action_usage.py:113:0)
+// UNIMPLEMENTED: function `record_safely` has unannotated parameter(s): store (core/general/action_usage.py:113:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/action_usage.py:141:0)
+// UNIMPLEMENTED: function `record_safely_in_background` has unannotated parameter(s): store (core/general/action_usage.py:141:0)
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.general.action_usage");

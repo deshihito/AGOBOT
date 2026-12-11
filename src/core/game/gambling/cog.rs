@@ -665,7 +665,7 @@ impl _SessionPanel {
     // UNIMPLEMENTED: function `render_interaction` has unannotated parameter(s): interaction (core/game/gambling/cog.py:199:4)
     pub async fn _disable_on_timeout(&self) {
         for child in self.children {
-            if isinstance(child, discord.ui.Button) {
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                 child.disabled = true;
             }
         }
@@ -676,7 +676,7 @@ impl _SessionPanel {
     }
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:233:0)
+// UNIMPLEMENTED: function _slot_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:233:0)
 
 // UNIMPLEMENTED: class SlotStartModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:274:0)
 
@@ -747,23 +747,23 @@ pub fn _double_status_text(cog: GamblingCog, user_id: i64) -> String {
     text
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:418:0)
+// UNIMPLEMENTED: function _double_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:418:0)
 
 // UNIMPLEMENTED: class BetModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:435:0)
 
 // UNIMPLEMENTED: class DoubleView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:465:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:524:0)
+// UNIMPLEMENTED: function _blackjack_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:524:0)
 
 // UNIMPLEMENTED: class BlackjackView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:553:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:710:0)
+// UNIMPLEMENTED: function _dice_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:710:0)
 
 // UNIMPLEMENTED: class DiceModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:720:0)
 
 // UNIMPLEMENTED: class DiceView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:753:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:792:0)
+// UNIMPLEMENTED: function _duel_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:792:0)
 
 // UNIMPLEMENTED: class DuelBetModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:831:0)
 

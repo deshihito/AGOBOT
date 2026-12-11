@@ -2,16 +2,10 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 82,
- "full": 65,
- "partial": 7,
+ "total": 103,
+ "full": 78,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_support_split_dispatch.py:4:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_support_split_dispatch.py:5:0",
    "node": "Import",
@@ -31,10 +25,10 @@
    "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES, SupportCog"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:30:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_interaction` cannot be determined uniquely from its return statements"
+   "src": "tests/test_support_split_dispatch.py:42:52",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_support_split_dispatch.py:46:0",
@@ -75,10 +69,64 @@
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_support_split_dispatch.py:4:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_support_split_dispatch.py:6:0",
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:30:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:31:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:32:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:34:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:39:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:40:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:41:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:42:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_support_split_dispatch.py:11:4",

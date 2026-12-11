@@ -70,7 +70,7 @@ pub use crate::core::general::common::GENERAL_ACTIONS;
 
 // UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_fine_fixes.py:76:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_fine_fixes.py:84:0)
+// UNIMPLEMENTED: function `_circulation` has unannotated parameter(s): wallet, steal_rng (tests/test_fine_fixes.py:84:0)
 
 // UNIMPLEMENTED: class PanelComponentsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_fine_fixes.py:104:0)
 

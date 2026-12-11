@@ -2,8 +2,8 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 108,
- "full": 67,
+ "total": 136,
+ "full": 92,
  "partial": 22,
  "unsupported": [
   {
@@ -64,13 +64,31 @@
    "src": "code-harness/harness/web/app.py:81:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_http_json` has unannotated parameter(s): data, form"
   },
   {
-   "src": "code-harness/harness/web/app.py:106:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "code-harness/harness/web/app.py:107:50",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:107:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:107:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `subprocess.run` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:107:50",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "code-harness/harness/web/app.py:112:0",

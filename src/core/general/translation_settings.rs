@@ -22,9 +22,29 @@ pub async fn ensure_loaded() {
 
 // UNIMPLEMENTED: function `translation_settings` has unannotated parameter(s): store (core/general/translation_settings.py:29:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/translation_settings.py:52:0)
+// UNIMPLEMENTED: function update_translation_settings: return type annotation has no Rust equivalent in v1 (core/general/translation_settings.py:52:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/translation_settings.py:70:0)
+pub async fn translate_message(
+    text: String,
+    source_locale: String,
+    target_locale: String,
+    client: Option<LibreTranslateClient>,
+) -> String {
+    if !({
+        let _ = &text;
+        true
+    }) || !(!(text.trim().to_string()).is_empty())
+    {
+        return text;
+    }
+    source_locale = normalize_source_locale(source_locale);
+    target_locale = localization.normalize_locale(target_locale);
+    if source_locale.as_str() != "auto" && source_locale == target_locale {
+        return text;
+    }
+    client = (client).is_some() || LibreTranslateClient();
+    (client.translate(text)).await
+}
 
 pub fn main() {
     let mut SOURCE_LOCALES =

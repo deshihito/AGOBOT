@@ -162,7 +162,7 @@ impl __XlatePattern {
 
 // UNIMPLEMENTED: function `_finite_number` has unannotated parameter(s): value (core/vc/music/music_activity.py:43:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/music_activity.py:51:0)
+// UNIMPLEMENTED: function `build_music_activity_snapshot` has unannotated parameter(s): state (core/vc/music/music_activity.py:51:0)
 
 pub fn main() {
     let mut _VIDEO_ID = __XlatePattern::new(&"^[A-Za-z0-9_-]{11}$");

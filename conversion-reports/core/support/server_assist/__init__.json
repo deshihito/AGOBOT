@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/__init__.py",
  "from": "python",
  "to": "rust",
- "total": 53,
- "full": 33,
- "partial": 3,
+ "total": 94,
+ "full": 68,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/server_assist/__init__.py:9:0",
@@ -58,7 +58,7 @@
    "src": "core/support/server_assist/__init__.py:50:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function update_settings: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/server_assist/__init__.py:56:0",
@@ -76,7 +76,7 @@
    "src": "core/support/server_assist/__init__.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `register_persistent_views` has unannotated parameter(s): cog"
   },
   {
    "src": "core/support/server_assist/__init__.py:80:0",
@@ -97,16 +97,46 @@
    "reason": "function `format_template` has unannotated parameter(s): member, guild"
   },
   {
-   "src": "core/support/server_assist/__init__.py:145:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/support/server_assist/__init__.py:147:4",
+   "node": "Global",
+   "rule": null,
+   "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/__init__.py:179:19",
+   "src": "core/support/server_assist/__init__.py:151:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_features, package) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:159:16",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:159:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `pkgutil.iter_modules` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:160:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:163:8",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:174:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [
@@ -121,6 +151,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:159:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/server_assist/__init__.py:179:4",

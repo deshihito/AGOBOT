@@ -46,19 +46,19 @@
    "src": "core/general/action_usage.py:78:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `history_panel_specs` has unannotated parameter(s): store, registry"
   },
   {
    "src": "core/general/action_usage.py:113:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `record_safely` has unannotated parameter(s): store"
   },
   {
    "src": "core/general/action_usage.py:141:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `record_safely_in_background` has unannotated parameter(s): store"
   },
   {
    "src": "core/general/action_usage.py:138:0",

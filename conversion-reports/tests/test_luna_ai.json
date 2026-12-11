@@ -2,16 +2,10 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 98,
- "full": 37,
- "partial": 13,
+ "total": 100,
+ "full": 39,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "tests/test_luna_ai.py:8:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_luna_ai.py:9:0",
    "node": "Import",
@@ -34,7 +28,7 @@
    "src": "tests/test_luna_ai.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): discover_features, update_settings"
+   "reason": "project import `core.support.server_assist` has unresolved symbol(s): update_settings"
   },
   {
    "src": "tests/test_luna_ai.py:21:0",
@@ -46,7 +40,7 @@
    "src": "tests/test_luna_ai.py:24:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `fake_message` has unannotated parameter(s): content, name, bot, webhook_id, channel_id, guild_id"
   },
   {
    "src": "tests/test_luna_ai.py:40:0",
@@ -265,12 +259,6 @@
    "reason": "function `__init__` has unannotated parameter(s): timeout"
   },
   {
-   "src": "tests/test_luna_ai.py:1113:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "tests/test_luna_ai.py:1116:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -321,6 +309,12 @@
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_luna_ai.py:8:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_luna_ai.py:10:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -343,6 +337,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `__aenter__` inferred as `FakeSarashinaSession`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1113:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aexit__` inferred as `bool`"
   },
   {
    "src": "tests/test_luna_ai.py:15:4",

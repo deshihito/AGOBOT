@@ -172,7 +172,8 @@ impl APIResponse {
 pub const API_CONNECTION_ERROR_CODE: &str = "API_CONNECTION_ERROR";
 
 pub fn is_connection_error(exc: BaseException) -> bool {
-    isinstance(exc, APIError) && exc.code == API_CONNECTION_ERROR_CODE
+    todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        && exc.code == API_CONNECTION_ERROR_CODE
 }
 
 // UNIMPLEMENTED: function `_json_default` has unannotated parameter(s): value (core/support/api_client.py:55:0)
@@ -185,11 +186,11 @@ impl _Query {
         // UNIMPLEMENTED: annotated assignment target is unsupported (core/support/api_client.py:68:8)
         Self { client }
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:70:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:74:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:78:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:82:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:86:4)
+    // UNIMPLEMENTED: function select: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:70:4)
+    // UNIMPLEMENTED: function `insert` has unannotated parameter(s): values (core/support/api_client.py:74:4)
+    // UNIMPLEMENTED: function `upsert` has unannotated parameter(s): values (core/support/api_client.py:78:4)
+    // UNIMPLEMENTED: function `update` has unannotated parameter(s): values (core/support/api_client.py:82:4)
+    // UNIMPLEMENTED: function delete: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:86:4)
     // UNIMPLEMENTED: function `_filter` has unannotated parameter(s): value (core/support/api_client.py:90:4)
     // UNIMPLEMENTED: function `eq` has unannotated parameter(s): value (core/support/api_client.py:94:4)
     // UNIMPLEMENTED: function `neq` has unannotated parameter(s): value (core/support/api_client.py:97:4)
@@ -202,9 +203,9 @@ impl _Query {
     // UNIMPLEMENTED: function `contains` has unannotated parameter(s): value (core/support/api_client.py:118:4)
     // UNIMPLEMENTED: function `is_` has unannotated parameter(s): value (core/support/api_client.py:121:4)
     // UNIMPLEMENTED: function `in_` has unannotated parameter(s): values (core/support/api_client.py:124:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:127:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:131:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/api_client.py:135:4)
+    // UNIMPLEMENTED: function order: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:127:4)
+    // UNIMPLEMENTED: function limit: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:131:4)
+    // UNIMPLEMENTED: function range: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:135:4)
     pub fn execute(&self) -> APIResponse {
         self.client._execute("/v1/query", self.payload)
     }
@@ -224,7 +225,7 @@ pub fn create_client_from_env(env: Option<HashMap<String, String>>) -> Option<AP
         return None;
     }
     let mut timeout = (env.get("BOT_API_TIMEOUT", "10") as f64);
-    Some(APIClient::new(base_url, api_key))
+    Some(APIClient::new(base_url, api_key, timeout))
 }
 
 pub fn get_client() -> Option<APIClient> {

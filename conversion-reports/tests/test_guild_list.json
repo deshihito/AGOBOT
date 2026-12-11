@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 32,
  "full": 18,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_guild_list.py:4:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_guild_list.py:5:0",
    "node": "Import",
@@ -61,6 +55,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guild_list.py:4:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_guild_list.py:6:0",

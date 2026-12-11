@@ -104,10 +104,73 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 // import sys (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_support_split_dispatch.py:4:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_support_split_dispatch.py:5:0)
 
@@ -117,7 +180,55 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES, SupportCog (tests/test_support_split_dispatch.py:13:0)
 
-// UNIMPLEMENTED: return type of `make_interaction` cannot be determined uniquely from its return statements (tests/test_support_split_dispatch.py:30:0)
+pub fn make_interaction() -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "user".to_string(),
+            serde_json::json!(__XlateNamespace::new(vec![
+                ("id".to_string(), serde_json::json!(42)),
+                (
+                    "guild_permissions".to_string(),
+                    serde_json::json!(__XlateNamespace::new(vec![
+                        ("administrator".to_string(), serde_json::json!(true)),
+                        ("manage_guild".to_string(), serde_json::json!(true)),
+                        ("manage_roles".to_string(), serde_json::json!(true)),
+                        ("manage_channels".to_string(), serde_json::json!(true)),
+                        ("manage_messages".to_string(), serde_json::json!(true))
+                    ]))
+                )
+            ])),
+        ),
+        ("guild_id".to_string(), serde_json::json!(1)),
+        (
+            "guild".to_string(),
+            serde_json::json!(__XlateNamespace::new(vec![(
+                "id".to_string(),
+                serde_json::json!(1)
+            )])),
+        ),
+        (
+            "channel".to_string(),
+            serde_json::json!(__XlateNamespace::new(vec![(
+                "id".to_string(),
+                serde_json::json!(10)
+            )])),
+        ),
+        (
+            "message".to_string(),
+            serde_json::json!(__XlateNamespace::new(vec![(
+                "id".to_string(),
+                serde_json::json!(99)
+            )])),
+        ),
+        (
+            "response".to_string(),
+            serde_json::json!(__XlateNamespace::new(vec![
+                ("send_message".to_string(), serde_json::json!(AsyncMock())),
+                ("is_done".to_string(), serde_json::json!(|| false))
+            ])),
+        ),
+    ])
+}
 
 // UNIMPLEMENTED: function `make_cog` has unannotated parameter(s): cogs (tests/test_support_split_dispatch.py:46:0)
 

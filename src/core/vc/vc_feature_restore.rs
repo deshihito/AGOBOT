@@ -162,7 +162,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (core/vc/vc_feature_restore.py:20:0)
+// import types (SimpleNamespace mapped)
 
 // typing import (Any) (erased)
 
@@ -298,7 +298,7 @@ pub fn flush_store() {
 
 // UNIMPLEMENTED: function `resolve_user` has unannotated parameter(s): guild, snapshot (core/vc/vc_feature_restore.py:121:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/vc_feature_restore.py:133:0)
+// UNIMPLEMENTED: function `build_entry` has unannotated parameter(s): voice_channel_id, text_channel_id, user, settings (core/vc/vc_feature_restore.py:133:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

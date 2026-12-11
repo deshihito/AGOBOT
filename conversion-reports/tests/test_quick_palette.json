@@ -2,16 +2,10 @@
  "source": "tests/test_quick_palette.py",
  "from": "python",
  "to": "rust",
- "total": 17,
- "full": 7,
- "partial": 1,
+ "total": 41,
+ "full": 21,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_quick_palette.py:6:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_quick_palette.py:7:0",
    "node": "Import",
@@ -25,16 +19,34 @@
    "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "tests/test_quick_palette.py:18:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `fake_interaction` cannot be determined uniquely from its return statements"
+   "src": "tests/test_quick_palette.py:21:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_quick_palette.py:34:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "tests/test_quick_palette.py:22:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_quick_palette.py:24:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_quick_palette.py:30:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_quick_palette.py:30:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_quick_palette.py:38:0",
@@ -63,13 +75,63 @@
  ],
  "partial_notes": [
   {
+   "src": "tests/test_quick_palette.py:6:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_quick_palette.py:14:0",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `registry` inferred as `ActionRegistry`"
+  },
+  {
+   "src": "tests/test_quick_palette.py:18:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_quick_palette.py:19:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_quick_palette.py:24:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_quick_palette.py:25:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_quick_palette.py:26:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_quick_palette.py:34:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_bot` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_quick_palette.py:35:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

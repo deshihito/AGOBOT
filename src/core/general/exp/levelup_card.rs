@@ -139,7 +139,7 @@ pub fn next_theme(current: Option<String>) -> String {
 
 pub fn get_theme(user_id: i64) -> String {
     let mut value = _store.load_local().get(format!("{}", user_id));
-    if value.is_object() {
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         let mut theme = value.get("theme");
         if THEMES.contains(&theme) {
             return theme;

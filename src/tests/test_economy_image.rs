@@ -20,7 +20,7 @@
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_economy_image.py:16:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_economy_image.py:18:0)
 

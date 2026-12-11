@@ -22,7 +22,7 @@
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_role_shop.py:18:0)
+// import types (SimpleNamespace mapped)
 
 // project import `core.support` resolved via crate::
 

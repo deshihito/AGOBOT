@@ -2,9 +2,9 @@
  "source": "tools/import_bot_kv_json.py",
  "from": "python",
  "to": "rust",
- "total": 99,
- "full": 70,
- "partial": 7,
+ "total": 139,
+ "full": 108,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tools/import_bot_kv_json.py:11:0",
@@ -85,10 +85,10 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "tools/import_bot_kv_json.py:86:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "tools/import_bot_kv_json.py:95:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tools/import_bot_kv_json.py:137:13",
@@ -131,12 +131,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_args` has no rule"
-  },
-  {
-   "src": "tools/import_bot_kv_json.py:146:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [

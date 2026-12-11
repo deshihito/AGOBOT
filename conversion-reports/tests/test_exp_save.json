@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 25,
  "full": 5,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "tests/test_exp_save.py:12:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_exp_save.py:13:0",
    "node": "Import",
@@ -40,7 +34,7 @@
    "src": "tests/test_exp_save.py:22:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `_user` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_exp_save.py:34:0",
@@ -127,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_exp_save.py:12:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   }
  ],
  "llm_filled": 0,

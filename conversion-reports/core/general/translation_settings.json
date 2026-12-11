@@ -2,8 +2,8 @@
  "source": "core/general/translation_settings.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 21,
+ "total": 69,
+ "full": 56,
  "partial": 0,
  "unsupported": [
   {
@@ -40,13 +40,31 @@
    "src": "core/general/translation_settings.py:52:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function update_translation_settings: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/general/translation_settings.py:70:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/translation_settings.py:81:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `normalize_locale` has no rule"
+  },
+  {
+   "src": "core/general/translation_settings.py:84:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `LibreTranslateClient` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/translation_settings.py:85:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/translation_settings.py:85:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `translate` has no rule"
   },
   {
    "src": "core/general/translation_settings.py:13:23",

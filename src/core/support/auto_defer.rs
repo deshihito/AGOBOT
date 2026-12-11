@@ -106,9 +106,9 @@ pub const _installed: bool = false;
 
 // UNIMPLEMENTED: function `auto_defer_exempt` has unannotated parameter(s): func (core/support/auto_defer.py:62:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/auto_defer.py:68:0)
+// UNIMPLEMENTED: function `defer_if_not_done` has unannotated parameter(s): interaction (core/support/auto_defer.py:68:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/auto_defer.py:88:0)
+// UNIMPLEMENTED: function `send_or_followup` has unannotated parameter(s): interaction (core/support/auto_defer.py:88:0)
 
 // UNIMPLEMENTED: function `_is_exempt` has unannotated parameter(s): view, item (core/support/auto_defer.py:100:0)
 

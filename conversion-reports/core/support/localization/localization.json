@@ -2,8 +2,8 @@
  "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total": 223,
- "full": 196,
+ "total": 309,
+ "full": 278,
  "partial": 7,
  "unsupported": [
   {
@@ -31,22 +31,40 @@
    "reason": "function `guild_locale` has unannotated parameter(s): store"
   },
   {
-   "src": "core/support/localization/localization.py:104:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/support/localization/localization.py:112:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/support/localization/localization.py:128:11",
-   "node": "Call",
+   "src": "core/support/localization/localization.py:109:42",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:109:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:110:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:121:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:122:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:124:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
   },
   {
    "src": "core/support/localization/localization.py:136:0",
@@ -95,6 +113,12 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/localization/localization.py:75:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/localization/localization.py:76:61",

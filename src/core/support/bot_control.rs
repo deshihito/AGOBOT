@@ -91,7 +91,7 @@ pub const BOT_CONTROL_SECTION: &str = "bot_control";
 
 // UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/support/bot_control.py:93:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_control.py:98:0)
+// UNIMPLEMENTED: function `plan` has unannotated parameter(s): settings (core/support/bot_control.py:98:0)
 
 // UNIMPLEMENTED: function `enforce_message` has unannotated parameter(s): message, store (core/support/bot_control.py:117:0)
 

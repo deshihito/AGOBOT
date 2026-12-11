@@ -6,7 +6,7 @@
 
 // import random (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_game_preview.py:9:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_game_preview.py:10:0)
 

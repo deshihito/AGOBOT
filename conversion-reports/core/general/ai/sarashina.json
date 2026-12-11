@@ -2,9 +2,9 @@
  "source": "core/general/ai/sarashina.py",
  "from": "python",
  "to": "rust",
- "total": 259,
- "full": 230,
- "partial": 14,
+ "total": 340,
+ "full": 301,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/ai/sarashina.py:17:0",
@@ -85,16 +85,70 @@
    "reason": "function _transcription_form: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/general/ai/sarashina.py:160:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/ai/sarashina.py:167:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/general/ai/sarashina.py:192:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/ai/sarashina.py:167:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.ClientTimeout` has no rule"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:172:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:184:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:184:40",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:185:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:186:104",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:186:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `warning` has no rule"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:198:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:198:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.ClientTimeout` has no rule"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:209:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -145,6 +199,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:170:18",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

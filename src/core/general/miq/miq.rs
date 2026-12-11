@@ -6,6 +6,8 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -230,6 +232,160 @@ fn __xlate_time_sleep(secs: f64) {
         );
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
+    }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
+    fn read(&mut self) -> String {
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
 }
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
@@ -1083,15 +1239,15 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
 
 // UNIMPLEMENTED: function `_miq_wrap_units` has unannotated parameter(s): draw, text, primary_path (core/general/miq/miq.py:523:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:551:0)
+// UNIMPLEMENTED: function `_miq_fit_units` has unannotated parameter(s): draw, text, primary_path (core/general/miq/miq.py:551:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:574:0)
+// UNIMPLEMENTED: function `_miq_draw_units_line` has unannotated parameter(s): layer, draw, line, primary_path, fill (core/general/miq/miq.py:574:0)
 
 // UNIMPLEMENTED: function `_miq_units_width` has unannotated parameter(s): draw, text, primary_path (core/general/miq/miq.py:595:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:611:0)
+// UNIMPLEMENTED: function `_miq_truncate_units` has unannotated parameter(s): draw, text, primary_path (core/general/miq/miq.py:611:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:641:0)
+// UNIMPLEMENTED: function `_miq_draw_name_units` has unannotated parameter(s): layer, draw, primary_path, fill, anchor, stroke_width (core/general/miq/miq.py:641:0)
 
 pub fn _miq_display_text(text: Option<String>) -> String {
     if !((text).is_some()) {
@@ -1198,7 +1354,7 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
 
 // UNIMPLEMENTED: function `_miq_wrap` has unannotated parameter(s): draw, font (core/general/miq/miq.py:733:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:760:0)
+// UNIMPLEMENTED: function `_miq_fit` has unannotated parameter(s): draw (core/general/miq/miq.py:760:0)
 
 // UNIMPLEMENTED: function `_miq_mix` has unannotated parameter(s): a, b (core/general/miq/miq.py:779:0)
 
@@ -1206,11 +1362,37 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
 
 // UNIMPLEMENTED: function `_miq_contrast` has unannotated parameter(s): color (core/general/miq/miq.py:788:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:800:0)
+// UNIMPLEMENTED: function `render_miq_frames` has unannotated parameter(s): frames (core/general/miq/miq.py:800:0)
 
 // UNIMPLEMENTED: return type of `_miq_open_avatar` cannot be determined uniquely from its return statements (core/general/miq/miq.py:911:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:922:0)
+pub fn render_miq_png(
+    avatar_bytes: Option<Vec<u8>>,
+    text: String,
+    name: String,
+    username: String,
+    opts: HashMap<String, Value>,
+) -> Vec<u8> {
+    let mut src = _miq_open_avatar(avatar_bytes);
+    let mut frame = src.convert("RGBA");
+    let mut img = render_miq_frames(
+        vec![frame],
+        text,
+        name,
+        username,
+        "".to_string(),
+        true,
+        false,
+        false,
+        false,
+        false,
+        (),
+        "bw".to_string(),
+    )[0 as usize];
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    img.save(buf, "PNG");
+    buf.getvalue()
+}
 
 // UNIMPLEMENTED: function `_miq_save_png` has unannotated parameter(s): img (core/general/miq/miq.py:931:0)
 
@@ -1279,8 +1461,8 @@ impl MiqMixin {
             logger.warning("MIQ: Pillow が未インストールです (pip install pillow)");
         }
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:1150:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:1158:4)
+    // UNIMPLEMENTED: function `_miq_fetch_avatar_bytes` has unannotated parameter(s): author (core/general/miq/miq.py:1150:4)
+    // UNIMPLEMENTED: function `_miq_output_view` has unannotated parameter(s): target (core/general/miq/miq.py:1158:4)
     // UNIMPLEMENTED: function `_miq_regenerate_file` has unannotated parameter(s): target, size_limit (core/general/miq/miq.py:1173:4)
     // UNIMPLEMENTED: function `_miq_create_done` has unannotated parameter(s): interaction (core/general/miq/miq.py:1217:4)
     // UNIMPLEMENTED: function `miq_context` has unannotated parameter(s): interaction, message (core/general/miq/miq.py:1246:4)

@@ -262,22 +262,41 @@ pub use crate::core::general::miq::miq::_miq_is_emoji_unit;
 pub use crate::core::general::miq::miq::_miq_split_units;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
 pub use crate::core::general::miq::miq::miq_is_refusing;
+pub use crate::core::general::miq::miq::render_miq_png;
 pub use crate::core::general::miq::miq::_MIQ_EMOJI_SIZE;
 pub use crate::core::general::miq::miq::MIQ_LINE_MAX_IMAGES;
 pub use crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fallback_fonts, _miq_fit, _miq_fit_units, _miq_is_image_attachment, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_sticker_renderable, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap, miq_render_options, miq_resolve_format, render_miq_png (core/general/miq/miq_line.py:6:0)
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fallback_fonts, _miq_fit, _miq_fit_units, _miq_is_image_attachment, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_sticker_renderable, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap, miq_render_options, miq_resolve_format (core/general/miq/miq_line.py:6:0)
 
 // UNIMPLEMENTED: project import `meme` has unresolved symbol(s): MEME_MAX_IMAGE_BYTES (core/general/miq/miq_line.py:18:0)
 
-// UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_date_str, _miq_heart, _miq_rng, render_miq_blueprint_png, render_miq_gif, render_miq_luxury_png, render_miq_manga_png, render_miq_music_png, render_miq_news_png, render_miq_novel_png, render_miq_pixel_png, render_miq_rpg_png, render_miq_tate_png, render_miq_xpost_png (core/general/miq/miq_line.py:19:0)
+pub use crate::core::general::miq::miq_styles::render_miq_blueprint_png;
+pub use crate::core::general::miq::miq_styles::render_miq_gif;
+pub use crate::core::general::miq::miq_styles::render_miq_luxury_png;
+pub use crate::core::general::miq::miq_styles::render_miq_manga_png;
+pub use crate::core::general::miq::miq_styles::render_miq_music_png;
+pub use crate::core::general::miq::miq_styles::render_miq_news_png;
+pub use crate::core::general::miq::miq_styles::render_miq_novel_png;
+pub use crate::core::general::miq::miq_styles::render_miq_pixel_png;
+pub use crate::core::general::miq::miq_styles::render_miq_rpg_png;
+pub use crate::core::general::miq::miq_styles::render_miq_tate_png;
+pub use crate::core::general::miq::miq_styles::render_miq_xpost_png;
+// UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_date_str, _miq_heart, _miq_rng (core/general/miq/miq_line.py:19:0)
 
-// UNIMPLEMENTED: project import `miq_cards` has unresolved symbol(s): render_miq_card_png, render_miq_dark_png, render_miq_glass_png, render_miq_neon_png, render_miq_note_png, render_miq_pastel_png, render_miq_pop_png, render_miq_ticket_png (core/general/miq/miq_line.py:26:0)
+pub use crate::core::general::miq::miq_cards::render_miq_card_png;
+pub use crate::core::general::miq::miq_cards::render_miq_dark_png;
+pub use crate::core::general::miq::miq_cards::render_miq_glass_png;
+pub use crate::core::general::miq::miq_cards::render_miq_neon_png;
+pub use crate::core::general::miq::miq_cards::render_miq_note_png;
+pub use crate::core::general::miq::miq_cards::render_miq_pastel_png;
+pub use crate::core::general::miq::miq_cards::render_miq_pop_png;
+pub use crate::core::general::miq::miq_cards::render_miq_ticket_png;
 
 pub const MIQ_AGO_RARE_RATE: f64 = 0.02;
 
 // UNIMPLEMENTED: function _miq_ago_images: return type annotation has no Rust equivalent in v1 (core/general/miq/miq_line.py:65:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_line.py:88:0)
+// UNIMPLEMENTED: function `apply_ago_overlay` has unannotated parameter(s): rng (core/general/miq/miq_line.py:88:0)
 
 // UNIMPLEMENTED: class MiqLineEntry: field `created_at` has no usable type annotation (from the __init__ parameter) (core/general/miq/miq_line.py:130:0)
 
@@ -366,13 +385,13 @@ pub fn _miq_unicode_emoji_supported() -> bool {
 
 // UNIMPLEMENTED: function `_miq_line_fit_media` has unannotated parameter(s): image (core/general/miq/miq_line.py:352:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_line.py:362:0)
+// UNIMPLEMENTED: function `render_miq_line_png` has unannotated parameter(s): entries (core/general/miq/miq_line.py:362:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_line.py:561:0)
+// UNIMPLEMENTED: function `render_miq_pair_png` has unannotated parameter(s): entries (core/general/miq/miq_line.py:561:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_line.py:660:0)
+// UNIMPLEMENTED: function `render_miq_versus_png` has unannotated parameter(s): entries (core/general/miq/miq_line.py:660:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_line.py:782:0)
+// UNIMPLEMENTED: function `miq_collect_line_chain` has unannotated parameter(s): message, channel_resolver (core/general/miq/miq_line.py:782:0)
 
 // UNIMPLEMENTED: function `_miq_line_split_segments` has unannotated parameter(s): emoji_images (core/general/miq/miq_line.py:842:0)
 
@@ -387,7 +406,7 @@ impl MiqLineMixin {
     // UNIMPLEMENTED: function `_miq_build_line_file` has unannotated parameter(s): chain_messages, prefs (core/general/miq/miq_line.py:977:4)
     // UNIMPLEMENTED: function `_miq_build_pair_file` has unannotated parameter(s): chain_messages, prefs (core/general/miq/miq_line.py:1023:4)
     // UNIMPLEMENTED: function `_miq_build_versus_file` has unannotated parameter(s): chain_messages, prefs (core/general/miq/miq_line.py:1061:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_line.py:1100:4)
+    // UNIMPLEMENTED: function `_miq_build_file` has unannotated parameter(s): author, prefs, created_at (core/general/miq/miq_line.py:1100:4)
     // UNIMPLEMENTED: function `_miq_line_channel_resolver` has unannotated parameter(s): channel_id (core/general/miq/miq_line.py:1191:4)
     // UNIMPLEMENTED: function `_miq_line_file_for` has unannotated parameter(s): target, prefs (core/general/miq/miq_line.py:1202:4)
     // UNIMPLEMENTED: function `_miq_pair_file_for` has unannotated parameter(s): target, prefs (core/general/miq/miq_line.py:1221:4)

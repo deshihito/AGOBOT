@@ -40,7 +40,7 @@
    "src": "core/general/market/market.py:524:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `ohlc_buckets` has unannotated parameter(s): history, now"
   },
   {
    "src": "core/general/market/market.py:41:6",

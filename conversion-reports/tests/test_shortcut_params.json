@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 40,
  "full": 21,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_shortcut_params.py:10:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:12:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
    "src": "tests/test_shortcut_params.py:13:0",
@@ -97,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:12:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_shortcut_params.py:14:0",

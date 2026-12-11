@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/textlink.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 38,
- "partial": 15,
+ "total": 117,
+ "full": 81,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/vc/globalvc/textlink.py:2:0",
@@ -115,10 +115,10 @@
    "reason": "function `_restore_text_links` has unannotated parameter(s): bot"
   },
   {
-   "src": "core/vc/globalvc/textlink.py:133:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/vc/globalvc/textlink.py:144:16",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/vc/globalvc/textlink.py:24:4",
@@ -217,6 +217,12 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:140:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

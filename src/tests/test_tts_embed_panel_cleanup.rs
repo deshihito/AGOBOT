@@ -5,7 +5,7 @@
 //!   「スナップショット付け替え → 旧削除」の順で消えること、削除失敗が
 //!   パネル表示を止めないこと
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_tts_embed_panel_cleanup.py:8:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_tts_embed_panel_cleanup.py:9:0)
 

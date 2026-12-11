@@ -132,7 +132,7 @@ impl StateMixin {
         }
     }
     // UNIMPLEMENTED: return type of `get_state` cannot be determined uniquely from its return statements (core/vc/music/state.py:50:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/state.py:102:4)
+    // UNIMPLEMENTED: function activity_snapshot: return type annotation has no Rust equivalent in v1 (core/vc/music/state.py:102:4)
     pub fn _reset_playback(&self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
         for task_name in ("playlist_load_task", "progress_task").into_iter() {

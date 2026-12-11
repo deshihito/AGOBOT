@@ -5,6 +5,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -596,7 +598,7 @@ fn __xlate_uuid4() -> String {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_ai_deepai_code.py:13:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_ai_deepai_code.py:14:0)
 
@@ -645,7 +647,9 @@ impl Typing {
     pub async fn __aenter__(&self) -> Typing {
         self
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_ai_deepai_code.py:49:4)
+    pub async fn __aexit__(&self, _: Vec<Value>) -> bool {
+        false
+    }
 }
 
 // UNIMPLEMENTED: class FakeResponse: field `status` has no usable type annotation (from the __init__ parameter) (tests/test_ai_deepai_code.py:53:0)

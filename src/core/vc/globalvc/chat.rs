@@ -199,8 +199,9 @@ pub use crate::core::vc::globalvc::rooms::_safe_webhook_username;
 // UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): ROOMS (core/vc/globalvc/chat.py:32:0)
 
 pub use crate::core::vc::globalvc::textlink::_persist_text_links;
+pub use crate::core::vc::globalvc::textlink::_remove_text_link;
 pub use crate::core::vc::globalvc::textlink::TextLink;
-// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): CHANNEL_TO_ROOM, ROOM_TEXT_LINKS, _remove_text_link (core/vc/globalvc/chat.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): CHANNEL_TO_ROOM, ROOM_TEXT_LINKS (core/vc/globalvc/chat.py:33:0)
 
 pub struct ChatMixin {}
 impl ChatMixin {

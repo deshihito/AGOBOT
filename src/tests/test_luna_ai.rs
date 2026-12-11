@@ -2,6 +2,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();
@@ -107,7 +109,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_luna_ai.py:8:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_luna_ai.py:9:0)
 
@@ -119,13 +121,14 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_luna_ai.py:18:0)
 
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): discover_features, update_settings (tests/test_luna_ai.py:19:0)
+pub use crate::core::support::server_assist::discover_features;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): update_settings (tests/test_luna_ai.py:19:0)
 
 // project import `core.support.server_assist.features` resolved via crate::
 
 // UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_luna_ai.py:21:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_luna_ai.py:24:0)
+// UNIMPLEMENTED: function `fake_message` has unannotated parameter(s): content, name, bot, webhook_id, channel_id, guild_id (tests/test_luna_ai.py:24:0)
 
 // UNIMPLEMENTED: class NormalizeSettingsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_luna_ai.py:40:0)
 
@@ -211,7 +214,9 @@ impl FakeSarashinaSession {
     pub async fn __aenter__(&self) -> FakeSarashinaSession {
         self
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_luna_ai.py:1113:4)
+    pub async fn __aexit__(&self, exc: Vec<Value>) -> bool {
+        false
+    }
     // UNIMPLEMENTED: function `post` has unannotated parameter(s): url, headers, json (tests/test_luna_ai.py:1116:4)
 }
 

@@ -60,7 +60,8 @@ impl __XlateLogger {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, asset_path (core/game/othello/cog.py:7:0)
+pub use crate::core::paths::asset_path;
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/othello/cog.py:7:0)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/othello/cog.py:9:0)
 
@@ -136,7 +137,7 @@ pub fn main() {
     let (mut EMPTY, mut BLACK, mut WHITE) = (".", "●", "○");
     let mut DIRECTIONS =
         todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
-    let mut ASSET_DIR = asset_path("reversi");
+    let mut ASSET_DIR = asset_path(vec!["reversi".to_string()]);
     let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         .chars()
         .map(|__c| __c.to_string())

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 66,
  "full": 37,
- "partial": 7,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "tests/test_server_analytics.py:10:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_server_analytics.py:11:0",
    "node": "Import",
@@ -46,7 +40,7 @@
    "src": "tests/test_server_analytics.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_message` has unannotated parameter(s): guild_id, author_id, author_bot, webhook_id, msg_type, mentions, content, created_at"
   },
   {
    "src": "tests/test_server_analytics.py:55:0",
@@ -64,7 +58,7 @@
    "src": "tests/test_server_analytics.py:184:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_day` has unannotated parameter(s): messages, users, hours"
   },
   {
    "src": "tests/test_server_analytics.py:199:0",
@@ -151,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_analytics.py:10:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_server_analytics.py:12:0",

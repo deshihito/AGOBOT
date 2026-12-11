@@ -64,8 +64,8 @@ impl Overview {
 
 // UNIMPLEMENTED: function `_top` has unannotated parameter(s): counter (core/support/server_analytics/metrics.py:51:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_analytics/metrics.py:55:0)
+// UNIMPLEMENTED: function `build_overview` has unannotated parameter(s): snapshot, end (core/support/server_analytics/metrics.py:55:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_analytics/metrics.py:81:0)
+// UNIMPLEMENTED: function `build_heatmap` has unannotated parameter(s): snapshot, end (core/support/server_analytics/metrics.py:81:0)
 
 fn main() {}

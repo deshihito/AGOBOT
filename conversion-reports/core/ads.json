@@ -2,8 +2,8 @@
  "source": "core/ads.py",
  "from": "python",
  "to": "rust",
- "total": 137,
- "full": 110,
+ "total": 165,
+ "full": 138,
  "partial": 7,
  "unsupported": [
   {
@@ -49,10 +49,16 @@
    "reason": "function `partner_creatives_from_records` has unannotated parameter(s): records"
   },
   {
-   "src": "core/ads.py:141:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/ads.py:147:4",
+   "node": "Global",
+   "rule": null,
+   "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "core/ads.py:155:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/ads.py:174:4",
@@ -71,12 +77,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope"
-  },
-  {
-   "src": "core/ads.py:186:45",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/ads.py:186:28",

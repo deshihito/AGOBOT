@@ -20,7 +20,11 @@
 //!
 //! surfaces は入口ごとの可否（"panel" / "shortcut" / "aitools" / "palette"）が正。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
+
+use serde_json::Value;
 
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -255,7 +259,18 @@ impl ActionSpec {
 
 // UNIMPLEMENTED: function `_check_param_range` has unannotated parameter(s): param (core/general/action_registry.py:349:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/action_registry.py:357:0)
+pub fn make_action(root: String, value: String, label: String, genre: String, genre_label: String, kwargs: HashMap<String, Value>) -> ActionSpec {
+    let mut action_id = format!("{}:{}", root, value);
+    if AI_BLOCKED_IDS.contains(&action_id) {
+        kwargs.entry("risk".to_string()).or_insert("blocked").clone();
+        let mut surfaces = kwargs.get("surfaces").cloned().unwrap_or(serde_json::json!(ALL_SURFACES)).as_array().into_iter().flat_map(|__a| __a.iter().cloned()).cloned().collect::<std::collections::HashSet<_>>();
+        surfaces.discard("aitools");
+        kwargs.insert("surfaces", surfaces.into_iter().copied().collect::<std::collections::HashSet<_>>());
+    } else if AI_CONFIRM_IDS.contains(&action_id) {
+        kwargs.entry("risk".to_string()).or_insert("confirm").clone();
+    }
+    ActionSpec::new()
+}
 
 pub struct ActionRegistry {
 }
@@ -306,7 +321,7 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
         if VC_FORM_ACTION_VALUES.contains(&value) {
             // UNIMPLEMENTED: assignment target is unsupported (core/general/action_registry.py:576:12)
         }
-        specs.push(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        specs.push(make_action("vc".to_string(), value, label, "vc".to_string(), ROOT_LABELS.iter().find(|(__k, _)| *__k == "vc").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "vc"))).to_string(), HashMap::new()));
     }
     specs
 }
@@ -316,7 +331,7 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
 // UNIMPLEMENTED: function `build_support_actions` has unannotated parameter(s): support_actions, actions_by_genre, support_genres (core/general/action_registry.py:600:0)
 
 pub fn build_help_actions() -> Vec<ActionSpec> {
-    vec![make_action("help".to_string(), "overview".to_string(), "ヘルプを表示".to_string(), "help".to_string(), ROOT_LABELS.iter().find(|(__k, _)| *__k == "help").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "help"))).to_string())]
+    vec![make_action("help".to_string(), "overview".to_string(), "ヘルプを表示".to_string(), "help".to_string(), ROOT_LABELS.iter().find(|(__k, _)| *__k == "help").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "help"))).to_string(), HashMap::from([("surfaces".to_string(), serde_json::json!(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "aitools".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>()))]))]
 }
 
 pub fn default_action_specs() -> Vec<ActionSpec> {

@@ -1,5 +1,9 @@
 //! ショートカット管理の UI と実行。元 cogs/general.py から分割。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 // from __future__ import annotations (compile-time only)
 
 // UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/shortcuts.py:5:0)
@@ -40,8 +44,10 @@ pub struct _MessageResponse {}
 impl _MessageResponse {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): source (core/general/shortcuts.py:404:4)
     // UNIMPLEMENTED: return type of `is_done` cannot be determined uniquely from its return statements (core/general/shortcuts.py:407:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/shortcuts.py:410:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/shortcuts.py:413:4)
+    pub async fn defer(&self, kwargs: HashMap<String, Value>) {
+        self.done = true;
+    }
+    // UNIMPLEMENTED: function `send_message` has unannotated parameter(s): content (core/general/shortcuts.py:413:4)
     // UNIMPLEMENTED: function `send_modal` has unannotated parameter(s): modal (core/general/shortcuts.py:419:4)
 }
 
@@ -51,7 +57,7 @@ impl _MessageResponse {
 
 pub struct ShortcutsMixin {}
 impl ShortcutsMixin {
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/shortcuts.py:451:4)
+    // UNIMPLEMENTED: function `execute_shortcut` has unannotated parameter(s): message, item, invoker (core/general/shortcuts.py:451:4)
 }
 
 // UNIMPLEMENTED: project import `panel` has unresolved symbol(s): GeneralPanel (core/general/shortcuts.py:499:0)

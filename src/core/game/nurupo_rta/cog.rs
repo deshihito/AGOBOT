@@ -124,13 +124,13 @@ pub const RECORDS_CAP: i64 = 1000;
 
 // UNIMPLEMENTED: function `_pair_of` has unannotated parameter(s): row (core/game/nurupo_rta/cog.py:126:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/nurupo_rta/cog.py:137:0)
+// UNIMPLEMENTED: function `_pair_records` has unannotated parameter(s): records (core/game/nurupo_rta/cog.py:137:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/nurupo_rta/cog.py:160:0)
+// UNIMPLEMENTED: function `_global_pair_records` has unannotated parameter(s): all_settings (core/game/nurupo_rta/cog.py:160:0)
 
 // UNIMPLEMENTED: function `_pair_best_ms` has unannotated parameter(s): records (core/game/nurupo_rta/cog.py:169:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/nurupo_rta/cog.py:181:0)
+// UNIMPLEMENTED: function `_rank_of` has unannotated parameter(s): rows (core/game/nurupo_rta/cog.py:181:0)
 
 // UNIMPLEMENTED: class NurupoRta: inheritance from commands.Cog is not supported in v1 (core/game/nurupo_rta/cog.py:192:0)
 

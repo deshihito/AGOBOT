@@ -100,13 +100,13 @@
    "src": "core/game/nurupo_rta/cog.py:137:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_pair_records` has unannotated parameter(s): records"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:160:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_global_pair_records` has unannotated parameter(s): all_settings"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:169:0",
@@ -118,7 +118,7 @@
    "src": "core/game/nurupo_rta/cog.py:181:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_rank_of` has unannotated parameter(s): rows"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:192:0",

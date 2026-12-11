@@ -2,9 +2,9 @@
  "source": "tests/test_music_activity_api.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 28,
- "partial": 9,
+ "total": 54,
+ "full": 31,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_music_activity_api.py:4:0",
@@ -25,12 +25,6 @@
    "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "tests/test_music_activity_api.py:13:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
-  },
-  {
    "src": "tests/test_music_activity_api.py:14:0",
    "node": "Import",
    "rule": "py-import-external",
@@ -40,7 +34,7 @@
    "src": "tests/test_music_activity_api.py:35:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `activity_snapshot` has unannotated parameter(s): guild_id, is_playing, now"
   },
   {
    "src": "tests/test_music_activity_api.py:44:0",
@@ -65,12 +59,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "`types.ModuleType()` has no Rust equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:22:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "tests/test_music_activity_api.py:25:4",
@@ -151,6 +139,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_music_activity_api.py:13:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   }
  ],
  "llm_filled": 0,

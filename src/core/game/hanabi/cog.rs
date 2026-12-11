@@ -164,7 +164,7 @@ impl __XlateLogger {
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_tiles (core/game/hanabi/cog.py:18:0)
+pub use crate::core::game::hub::board_image::render_tiles;
 
 pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
@@ -231,7 +231,7 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
                 .collect::<Vec<_>>(),
         );
     }
-    render_tiles(rows)
+    render_tiles(rows, 52, "花火の場（1行目=完成状況）")
 }
 
 pub fn board_text(game: HanabiGame) -> String {

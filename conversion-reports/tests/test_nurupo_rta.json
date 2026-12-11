@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 66,
  "full": 35,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_nurupo_rta.py:12:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_nurupo_rta.py:13:0",
    "node": "Import",
@@ -82,7 +76,7 @@
    "src": "tests/test_nurupo_rta.py:205:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_message` has unannotated parameter(s): user_id, content, at, channel, guild_id, bot, webhook_id"
   },
   {
    "src": "tests/test_nurupo_rta.py:216:0",
@@ -145,6 +139,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:12:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_nurupo_rta.py:14:0",

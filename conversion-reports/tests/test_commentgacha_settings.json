@@ -2,16 +2,10 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 16,
- "partial": 6,
+ "total": 49,
+ "full": 22,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_commentgacha_settings.py:13:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_commentgacha_settings.py:14:0",
    "node": "Import",
@@ -58,7 +52,7 @@
    "src": "tests/test_commentgacha_settings.py:130:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_author` has unannotated parameter(s): name, bot, user_id"
   },
   {
    "src": "tests/test_commentgacha_settings.py:137:0",
@@ -76,13 +70,7 @@
    "src": "tests/test_commentgacha_settings.py:177:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:185:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `hist_message` has unannotated parameter(s): msg_id, content, author"
   },
   {
    "src": "tests/test_commentgacha_settings.py:191:0",
@@ -94,7 +82,7 @@
    "src": "tests/test_commentgacha_settings.py:201:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `settings_dict` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_commentgacha_settings.py:207:0",
@@ -133,6 +121,30 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:13:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:185:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_guild` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:186:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:187:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_commentgacha_settings.py:19:4",

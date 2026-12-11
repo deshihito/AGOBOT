@@ -415,7 +415,7 @@ pub fn _shop_rows() -> (Vec<PanelRow>, Vec<PanelRow>) {
 
 // UNIMPLEMENTED: function `items_panel_png` has unannotated parameter(s): store (core/general/items/cog.py:121:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/items/cog.py:139:0)
+// UNIMPLEMENTED: function `_items_embed` has unannotated parameter(s): store (core/general/items/cog.py:139:0)
 
 // UNIMPLEMENTED: class ItemAmountModal: inheritance from discord.ui.Modal is not supported in v1 (core/general/items/cog.py:170:0)
 

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 138,
  "full": 81,
- "partial": 14,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/vc/music/restore.py:1:0",
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/restore.py:7:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
    "src": "core/vc/music/restore.py:9:0",
@@ -262,7 +256,7 @@
    "src": "core/vc/music/restore.py:262:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_restore_current_track` has unannotated parameter(s): state, current"
   }
  ],
  "partial_notes": [
@@ -277,6 +271,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:7:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "core/vc/music/restore.py:8:0",

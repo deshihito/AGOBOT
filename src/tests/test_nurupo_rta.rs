@@ -116,7 +116,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import sys (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_nurupo_rta.py:12:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_nurupo_rta.py:13:0)
 
@@ -146,7 +146,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: function `make_channel` has unannotated parameter(s): channel_id (tests/test_nurupo_rta.py:201:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_nurupo_rta.py:205:0)
+// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): user_id, content, at, channel, guild_id, bot, webhook_id (tests/test_nurupo_rta.py:205:0)
 
 // UNIMPLEMENTED: class OnMessageTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_nurupo_rta.py:216:0)
 

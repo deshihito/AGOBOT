@@ -95,9 +95,9 @@ pub struct ReminderMixin {}
 impl ReminderMixin {
     // UNIMPLEMENTED: return type of `_send_lead` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:26:4)
     // UNIMPLEMENTED: function `_observe_send` has unannotated parameter(s): source, started, message (core/game/rta/reminder.py:35:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/rta/reminder.py:44:4)
+    // UNIMPLEMENTED: function `_send_timed` has unannotated parameter(s): channel (core/game/rta/reminder.py:44:4)
     // UNIMPLEMENTED: function `_register` has unannotated parameter(s): rem (core/game/rta/reminder.py:51:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/rta/reminder.py:61:4)
+    // UNIMPLEMENTED: function `_cancel` has unannotated parameter(s): mid, mark_done (core/game/rta/reminder.py:61:4)
     // UNIMPLEMENTED: function `_cancel_guild` has unannotated parameter(s): guild_id (core/game/rta/reminder.py:70:4)
     // UNIMPLEMENTED: function `_register_reminder` has unannotated parameter(s): message, user_id, kind, event_at, due_at (core/game/rta/reminder.py:76:4)
     // UNIMPLEMENTED: function `_persist_reminder` has unannotated parameter(s): rem, superseded (core/game/rta/reminder.py:98:4)

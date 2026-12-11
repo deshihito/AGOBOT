@@ -285,7 +285,39 @@ pub fn _persist_text_links() {
 
 // UNIMPLEMENTED: function `_restore_text_links` has unannotated parameter(s): bot (core/vc/globalvc/textlink.py:75:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/globalvc/textlink.py:133:0)
+pub async fn _remove_text_link(channel_id: i64, delete_webhook: bool) -> Option<String> {
+    let mut room_name = __data_CHANNEL_TO_ROOM().remove(&channel_id).unwrap_or(());
+    if room_name.is_none() {
+        return None;
+    }
+    let mut links = __data_ROOM_TEXT_LINKS()
+        .get(&room_name)
+        .cloned()
+        .unwrap_or(vec![]);
+    for link in links.iter().cloned().collect::<Vec<_>>() {
+        if link.channel_id == channel_id {
+            {
+                let __v = link;
+                match links.iter().position(|__x| __x == &__v) {
+                    Some(__p) => {
+                        links.remove(__p);
+                    }
+                    None => {
+                        __xlate_raise("ValueError", "list.remove(x): x not in list".to_string())
+                    }
+                }
+            };
+            if delete_webhook {
+                // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/globalvc/textlink.py:144:16)
+            }
+        }
+    }
+    if !(!(links).is_empty()) {
+        __data_ROOM_TEXT_LINKS().remove(&room_name).unwrap_or(());
+    }
+    _persist_text_links();
+    Some(room_name)
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

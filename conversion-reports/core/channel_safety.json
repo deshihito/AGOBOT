@@ -16,7 +16,7 @@
    "src": "core/channel_safety.py:29:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `channel_display_name` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [],

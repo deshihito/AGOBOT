@@ -34,13 +34,13 @@
    "src": "core/support/auto_defer.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `defer_if_not_done` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/auto_defer.py:88:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `send_or_followup` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/auto_defer.py:100:0",

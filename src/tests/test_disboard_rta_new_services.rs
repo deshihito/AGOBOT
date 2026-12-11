@@ -2,13 +2,13 @@
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_disboard_rta_new_services.py:3:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_disboard_rta_new_services.py:5:0)
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): COOLDOWN, DCAFE_BOT_ID, DICOALL_BOT_ID, DISCOM_BOT_ID, DSIO_BOT_ID, SHARKBOT_BOT_ID, _named_field_next_time, detect_event (tests/test_disboard_rta_new_services.py:6:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_disboard_rta_new_services.py:21:0)
+// UNIMPLEMENTED: function `make_message` has unannotated parameter(s): author_id, title, description, fields, user_id (tests/test_disboard_rta_new_services.py:21:0)
 
 // UNIMPLEMENTED: class DicoallDetectionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_disboard_rta_new_services.py:50:0)
 

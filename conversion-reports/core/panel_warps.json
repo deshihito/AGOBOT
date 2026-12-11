@@ -2,9 +2,9 @@
  "source": "core/panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 114,
- "full": 94,
- "partial": 2,
+ "total": 133,
+ "full": 113,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/panel_warps.py:29:4",
@@ -35,12 +35,6 @@
    "node": "Assign",
    "rule": "py-class-var",
    "reason": "class variable `label` without a value is unsupported"
-  },
-  {
-   "src": "core/panel_warps.py:76:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "core/panel_warps.py:84:0",
@@ -127,6 +121,12 @@
    "node": "Assign",
    "rule": "py-class-var",
    "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/panel_warps.py:78:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

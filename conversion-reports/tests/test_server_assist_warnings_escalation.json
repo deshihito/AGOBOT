@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 36,
  "full": 16,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:8:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:9:0",
    "node": "Import",
@@ -40,7 +34,7 @@
    "src": "tests/test_server_assist_warnings_escalation.py:22:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `make_current` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:33:0",
@@ -103,6 +97,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:8:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:14:4",

@@ -274,7 +274,7 @@
    "src": "core/vc/music/panel.py:229:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `_spatial_impl` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/vc/music/panel.py:260:15",

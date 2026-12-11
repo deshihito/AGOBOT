@@ -70,13 +70,13 @@
    "src": "core/support/server_analytics/metrics.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_overview` has unannotated parameter(s): snapshot, end"
   },
   {
    "src": "core/support/server_analytics/metrics.py:81:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_heatmap` has unannotated parameter(s): snapshot, end"
   }
  ],
  "partial_notes": [

@@ -64,7 +64,7 @@
    "src": "core/support/localization/cog.py:43:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `localized` has unannotated parameter(s): self, __original"
   },
   {
    "src": "core/support/localization/cog.py:61:8",

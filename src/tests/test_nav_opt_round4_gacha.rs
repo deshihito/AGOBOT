@@ -2,7 +2,7 @@
 //!
 //! R4-4: 編成中のキャラが常にセレクト25件枠の先頭に入ることの固定。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_nav_opt_round4_gacha.py:6:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_nav_opt_round4_gacha.py:7:0)
 

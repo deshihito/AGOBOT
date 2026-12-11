@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 13,
  "full": 4,
- "partial": 2,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_janken_escrow.py:8:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_janken_escrow.py:9:0",
    "node": "Import",
@@ -51,6 +45,12 @@
  ],
  "partial_notes": [
   {
+   "src": "tests/test_janken_escrow.py:8:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_janken_escrow.py:10:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -65,5 +65,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

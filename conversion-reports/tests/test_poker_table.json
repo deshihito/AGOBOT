@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 32,
  "full": 14,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_poker_table.py:10:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_poker_table.py:12:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_poker_table.py:17:0",
@@ -97,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_poker_table.py:12:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_poker_table.py:15:0",

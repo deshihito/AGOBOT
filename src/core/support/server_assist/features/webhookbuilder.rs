@@ -471,7 +471,7 @@ pub fn valid_avatar_url(value: Option<String>) -> Option<String> {
 
 // UNIMPLEMENTED: function `get_or_create_webhook` has unannotated parameter(s): channel (core/support/server_assist/features/webhookbuilder.py:67:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/webhookbuilder.py:86:0)
+// UNIMPLEMENTED: function `post_via_webhook` has unannotated parameter(s): channel (core/support/server_assist/features/webhookbuilder.py:86:0)
 
 // UNIMPLEMENTED: class WebhookPostButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/webhookbuilder.py:107:0)
 

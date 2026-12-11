@@ -16,7 +16,7 @@
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_panel_ack_race.py:19:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_panel_ack_race.py:20:0)
 
@@ -30,7 +30,7 @@
 
 // UNIMPLEMENTED: class MinimalPanel: inheritance from discord.ui.View is not supported in v1 (tests/test_panel_ack_race.py:33:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_panel_ack_race.py:41:0)
+// UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): done (tests/test_panel_ack_race.py:41:0)
 
 pub async fn drain_background_records() {
     let mut tasks = action_usage

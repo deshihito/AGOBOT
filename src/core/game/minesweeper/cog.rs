@@ -205,11 +205,11 @@ pub fn coord(col: i64, row: i64) -> String {
     format!("X={}, Y={}", __xlate_chr(__xlate_ord(&"A") + col), row + 1)
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/minesweeper/cog.py:49:0)
+// UNIMPLEMENTED: return type of `board_states` cannot be determined uniquely from its return statements (core/game/minesweeper/cog.py:49:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/minesweeper/cog.py:68:0)
+// UNIMPLEMENTED: function `board_png` has unannotated parameter(s): selected (core/game/minesweeper/cog.py:68:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/minesweeper/cog.py:75:0)
+// UNIMPLEMENTED: function `board_file` has unannotated parameter(s): selected (core/game/minesweeper/cog.py:75:0)
 
 // UNIMPLEMENTED: class BoardPanel: inheritance from GamePanelView is not supported in v1 (core/game/minesweeper/cog.py:79:0)
 

@@ -384,11 +384,11 @@ pub fn _mix_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
 
 // UNIMPLEMENTED: function `add_audio_source` has unannotated parameter(s): vc, source, after (core/vc/voice_media.py:200:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/voice_media.py:208:0)
+// UNIMPLEMENTED: function `remove_audio_source` has unannotated parameter(s): vc, error (core/vc/voice_media.py:208:0)
 
 // UNIMPLEMENTED: function `has_audio_source` has unannotated parameter(s): vc (core/vc/voice_media.py:213:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/voice_media.py:218:0)
+// UNIMPLEMENTED: function `add_mixer_tap` has unannotated parameter(s): vc, callback (core/vc/voice_media.py:218:0)
 
 // UNIMPLEMENTED: function `remove_mixer_tap` has unannotated parameter(s): vc (core/vc/voice_media.py:225:0)
 

@@ -116,7 +116,16 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/circulation/steal.py:76:0)
+pub fn steal_amount(target_balance: i64, rate_multiplier: f64, cap_multiplier: f64) -> i64 {
+    let mut balance = (target_balance as i64);
+    if balance < TARGET_MIN_BALANCE {
+        return 0;
+    }
+    let mut amount =
+        ((balance as f64) * STEAL_BALANCE_RATE * (0.0).max((rate_multiplier as f64)) as i64);
+    let mut cap = (STEAL_MAX_AMOUNT * (0.0).max((cap_multiplier as f64)) as i64);
+    std::cmp::max(1, std::cmp::min(amount, cap))
+}
 
 pub fn fine_amount(actor_balance: i64) -> i64 {
     std::cmp::min(FINE_AMOUNT, std::cmp::max(0, (actor_balance as i64)))

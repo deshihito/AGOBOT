@@ -2,8 +2,8 @@
  "source": "core/game/seizon/cog.py",
  "from": "python",
  "to": "rust",
- "total": 272,
- "full": 237,
+ "total": 271,
+ "full": 235,
  "partial": 10,
  "unsupported": [
   {
@@ -40,7 +40,7 @@
    "src": "core/game/seizon/cog.py:34:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.seizon.analysis` has unresolved symbol(s): average_hourly_profile, render_hourly_chart"
+   "reason": "project import `core.game.seizon.analysis` has unresolved symbol(s): average_hourly_profile"
   },
   {
    "src": "core/game/seizon/cog.py:39:0",
@@ -71,6 +71,12 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/seizon/cog.py:124:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/game/seizon/cog.py:124:47",

@@ -173,7 +173,7 @@ impl __XlateLogger {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): shared_asset_path (core/vc/music/measured.py:14:0)
+pub use crate::core::paths::shared_asset_path;
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/measured.py:16:0)
 
@@ -235,7 +235,7 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-        let mut _ASSETS = shared_asset_path("spatial");
+        let mut _ASSETS = shared_asset_path(vec!["spatial".to_string()]);
         let mut _speaker_cache = ();
         let mut _BAND_ALPHA = _BAND_CENTER_HZ
             .into_iter()

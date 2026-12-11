@@ -1,6 +1,6 @@
 //! 人狼フェーズ境界スナップショット（core/game/jinrou/jinrou_snapshot.py）のテスト。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_jinrou_snapshot.py:2:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_jinrou_snapshot.py:3:0)
 

@@ -94,7 +94,7 @@
    "src": "core/vc/globalvc/manage.py:36:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): ROOM_TEXT_LINKS, _remove_text_link"
+   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): ROOM_TEXT_LINKS"
   },
   {
    "src": "core/vc/globalvc/manage.py:37:0",

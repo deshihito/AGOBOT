@@ -98,7 +98,7 @@ pub const NAMESPACES: &[&str] = &[
 
 // UNIMPLEMENTED: function dump_all: return type annotation has no Rust equivalent in v1 (tools/worldbox_backup.py:75:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/worldbox_backup.py:84:0)
+// UNIMPLEMENTED: function `restore_all` has unannotated parameter(s): data (tools/worldbox_backup.py:84:0)
 
 pub fn main() {
     {
@@ -145,7 +145,7 @@ pub fn main() {
             &std::fs::read_to_string(&std::path::PathBuf::from(args.infile)).unwrap(),
         )
         .unwrap();
-        let mut counts = __xlate_block_on(restore_all(data));
+        let mut counts = __xlate_block_on(restore_all(data, args.yes));
         let mut total = counts.values().into_iter().sum::<i64>();
         let mut mode = if args.yes { "restore" } else { "dry-run" };
         println!(

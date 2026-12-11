@@ -22,7 +22,7 @@
    "src": "core/general/garden/render.py:61:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_draw_pot` has unannotated parameter(s): draw"
   },
   {
    "src": "core/general/garden/render.py:83:0",
@@ -40,13 +40,13 @@
    "src": "core/general/garden/render.py:97:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_draw_grass` has unannotated parameter(s): draw, rng"
   },
   {
    "src": "core/general/garden/render.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_draw_tree` has unannotated parameter(s): draw, rng"
   },
   {
    "src": "core/general/garden/render.py:167:0",

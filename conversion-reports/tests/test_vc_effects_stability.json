@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 47,
  "full": 27,
- "partial": 11,
+ "partial": 12,
  "unsupported": [
-  {
-   "src": "tests/test_vc_effects_stability.py:14:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_vc_effects_stability.py:15:0",
    "node": "Import",
@@ -85,6 +79,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:14:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_vc_effects_stability.py:16:0",

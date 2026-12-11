@@ -106,13 +106,13 @@
    "src": "core/support/panel_v2.py:409:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `edit_panel_view` has unannotated parameter(s): interaction, view, button"
   },
   {
    "src": "core/support/panel_v2.py:423:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `edit_panel_with_files` has unannotated parameter(s): interaction, view, button"
   }
  ],
  "partial_notes": [

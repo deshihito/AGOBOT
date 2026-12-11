@@ -60,11 +60,40 @@ pub const RANK_GOLD: (i64, i64, i64) = (184, 134, 11);
 
 // UNIMPLEMENTED: function `top_clan` has unannotated parameter(s): clans (core/general/exp/exp_board.py:159:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/exp/exp_board.py:173:0)
+// UNIMPLEMENTED: function `render_board_png` has unannotated parameter(s): rows, names, avatars, highlight_user_id (core/general/exp/exp_board.py:173:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/exp/exp_board.py:209:0)
+pub fn render_card_png(
+    user_id: i64,
+    name: String,
+    avatar_bytes: Option<Vec<u8>>,
+    chat_exp: i64,
+    vc_exp: i64,
+    server_rank: Option<i64>,
+    global_rank: Option<i64>,
+) -> Vec<u8> {
+    let mut key = (
+        "exp-card",
+        user_id,
+        name,
+        chat_exp,
+        vc_exp,
+        server_rank,
+        global_rank,
+    );
+    render_cached(key, || {
+        _render_card(
+            user_id,
+            name,
+            avatar_bytes,
+            chat_exp,
+            vc_exp,
+            server_rank,
+            global_rank,
+        )
+    })
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/exp/exp_board.py:220:0)
+// UNIMPLEMENTED: function `_render_card` has unannotated parameter(s): user_id, name, avatar_bytes, chat_exp, vc_exp, server_rank, global_rank (core/general/exp/exp_board.py:220:0)
 
 pub fn main() {
     let (mut CARD_W, mut CARD_H) = (1000, 400);

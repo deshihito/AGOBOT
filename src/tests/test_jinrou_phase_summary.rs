@@ -4,7 +4,7 @@
 //! 1枚の「追放結果」V2 パネルで送られ、勝敗確定も V2 パネルになること。
 //! 実況ライン（投票なし等）は従来どおりプレーンのまま。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_jinrou_phase_summary.py:7:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_jinrou_phase_summary.py:8:0)
 

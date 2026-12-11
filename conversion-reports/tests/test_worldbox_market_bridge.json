@@ -28,7 +28,7 @@
    "src": "tests/test_worldbox_market_bridge.py:79:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_bridge` has unannotated parameter(s): kv, buy, sell, convert, store"
   },
   {
    "src": "tests/test_worldbox_market_bridge.py:99:0",

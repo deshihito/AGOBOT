@@ -129,7 +129,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_db_health_regressions.py:20:0)
+// import types (SimpleNamespace mapped)
 
 // project import `core.support` resolved via crate::
 

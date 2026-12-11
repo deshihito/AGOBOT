@@ -227,11 +227,11 @@ pub const TEAMS: &[(&str, &str)] = &[
 
 pub fn load_use_slug(path: &PathBuf) -> bool {
     for node in ast.parse(path.read_text()).body {
-        if isinstance(node, ast.Assign)
-            && node
-                .targets
-                .into_iter()
-                .any(|t| isinstance(*t, ast.Name) && (*t).id == "ROLE_URL_USE_SLUG")
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && node.targets.into_iter().any(|t| {
+                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && (*t).id == "ROLE_URL_USE_SLUG"
+            })
         {
             return ast.literal_eval(node.value);
         }

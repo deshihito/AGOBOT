@@ -154,9 +154,17 @@ pub fn data_path(filename: String) -> PathBuf {
     __truediv((DATA_DIR as f64), (filename as f64))
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/paths.py:54:0)
+pub fn asset_path(parts: Vec<String>) -> PathBuf {
+    ASSETS_DIR.joinpath(todo!(
+        "UNIMPLEMENTED: starred unpacking expression is unsupported"
+    ))
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/paths.py:59:0)
+pub fn shared_asset_path(parts: Vec<String>) -> PathBuf {
+    SHARED_ASSETS_DIR.joinpath(todo!(
+        "UNIMPLEMENTED: starred unpacking expression is unsupported"
+    ))
+}
 
 pub fn font_path(filename: String) -> PathBuf {
     __truediv((FONTS_DIR as f64), (filename as f64))

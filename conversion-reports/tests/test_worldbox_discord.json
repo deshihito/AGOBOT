@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 867,
- "full": 727,
- "partial": 76,
+ "total": 911,
+ "full": 775,
+ "partial": 86,
  "unsupported": [
   {
    "src": "tests/test_worldbox_discord.py:15:0",
@@ -16,13 +16,13 @@
    "src": "tests/test_worldbox_discord.py:26:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_worker` has unannotated parameter(s): nations, settings, directory, board, guild_channels, global_ids"
   },
   {
    "src": "tests/test_worldbox_discord.py:45:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `snapshot` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_worldbox_discord.py:64:24",
@@ -71,12 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_nation_guild_ids` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:91:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_worldbox_discord.py:92:28",
@@ -181,34 +175,10 @@
    "reason": "method `append_board_entry` has no rule"
   },
   {
-   "src": "tests/test_worldbox_discord.py:156:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:157:45",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:157:23",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:168:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:170:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_worldbox_discord.py:170:23",
@@ -217,22 +187,10 @@
    "reason": "method `handle_message` has no rule"
   },
   {
-   "src": "tests/test_worldbox_discord.py:171:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:171:23",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:173:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_worldbox_discord.py:173:23",
@@ -241,22 +199,10 @@
    "reason": "method `handle_message` has no rule"
   },
   {
-   "src": "tests/test_worldbox_discord.py:175:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:175:23",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:177:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_worldbox_discord.py:177:23",
@@ -265,46 +211,16 @@
    "reason": "method `handle_message` has no rule"
   },
   {
-   "src": "tests/test_worldbox_discord.py:185:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:187:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:187:23",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `handle_message` has no rule"
   },
   {
-   "src": "tests/test_worldbox_discord.py:188:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:188:23",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:195:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:196:45",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_worldbox_discord.py:196:23",
@@ -537,6 +453,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_worldbox_discord.py:91:89",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_worldbox_discord.py:96:11",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -609,6 +531,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_worldbox_discord.py:166:15",
    "node": "DictLit",
    "rule": "py-dict",
@@ -622,6 +550,36 @@
   },
   {
    "src": "tests/test_worldbox_discord.py:167:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -657,7 +615,25 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_worldbox_discord.py:194:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

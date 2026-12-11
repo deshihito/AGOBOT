@@ -2,8 +2,8 @@
  "source": "tests/test_support_worldbox_state.py",
  "from": "python",
  "to": "rust",
- "total": 194,
- "full": 159,
+ "total": 188,
+ "full": 153,
  "partial": 13,
  "unsupported": [
   {
@@ -45,14 +45,14 @@
   {
    "src": "tests/test_support_worldbox_state.py:25:11",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_support_worldbox_state.py:27:19",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_support_worldbox_state.py:28:27",

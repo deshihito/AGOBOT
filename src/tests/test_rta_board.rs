@@ -116,7 +116,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import sys (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_rta_board.py:12:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_rta_board.py:13:0)
 
@@ -124,7 +124,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_rta_board.py:15:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_rta_board.py:25:0)
+// UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_rta_board.py:25:0)
 
 // UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): user_id, name (tests/test_rta_board.py:36:0)
 

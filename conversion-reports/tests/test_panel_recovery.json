@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 80,
  "full": 49,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_panel_recovery.py:10:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `importlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:13:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
    "src": "tests/test_panel_recovery.py:14:0",
@@ -112,7 +106,7 @@
    "src": "tests/test_panel_recovery.py:186:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_interaction` has unannotated parameter(s): custom_id, done, type_"
   },
   {
    "src": "tests/test_panel_recovery.py:196:0",
@@ -136,7 +130,7 @@
    "src": "tests/test_panel_recovery.py:305:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_store_interaction` has unannotated parameter(s): custom_id, response"
   },
   {
    "src": "tests/test_panel_recovery.py:316:0",
@@ -181,6 +175,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:13:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_panel_recovery.py:34:0",

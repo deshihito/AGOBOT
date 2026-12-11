@@ -2,6 +2,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -104,6 +106,69 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -111,7 +176,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_ai_auto_selection.py:6:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_ai_auto_selection.py:7:0)
 
@@ -124,10 +189,31 @@ impl Typing {
     pub async fn __aenter__(&self) -> Typing {
         self
     }
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_ai_auto_selection.py:29:4)
+    pub async fn __aexit__(&self, _: Vec<Value>) -> bool {
+        false
+    }
 }
 
-// UNIMPLEMENTED: return type of `make_ctx` cannot be determined uniquely from its return statements (tests/test_ai_auto_selection.py:33:0)
+pub fn make_ctx() -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "author".to_string(),
+            serde_json::json!(__XlateNamespace::new(vec![(
+                "id".to_string(),
+                serde_json::json!(123)
+            )])),
+        ),
+        (
+            "message".to_string(),
+            serde_json::json!(__XlateNamespace::new(vec![(
+                "reference".to_string(),
+                serde_json::json!(())
+            )])),
+        ),
+        ("typing".to_string(), serde_json::json!(|| Typing::new())),
+        ("reply".to_string(), serde_json::json!(AsyncMock())),
+    ])
+}
 
 // UNIMPLEMENTED: class AiAutoSelectionTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_ai_auto_selection.py:38:0)
 

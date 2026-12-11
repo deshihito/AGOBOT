@@ -200,7 +200,7 @@ pub struct ConnectMixin {}
 impl ConnectMixin {
     // UNIMPLEMENTED: return type of `_cleanup` cannot be determined uniquely from its return statements (core/vc/globalvc/connect.py:37:4)
     // UNIMPLEMENTED: function `_connect_room` has unannotated parameter(s): guild, vc_channel, user, text_channel (core/vc/globalvc/connect.py:56:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/globalvc/connect.py:107:4)
+    // UNIMPLEMENTED: function `_leave_room` has unannotated parameter(s): vc, notice (core/vc/globalvc/connect.py:107:4)
 }
 
 pub fn main() {

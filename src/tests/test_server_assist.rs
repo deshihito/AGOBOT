@@ -105,7 +105,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_server_assist.py:7:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_server_assist.py:8:0)
 
@@ -115,7 +115,8 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist.py:16:0)
 
-// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): discover_features, format_template (tests/test_server_assist.py:17:0)
+pub use crate::core::support::server_assist::discover_features;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): format_template (tests/test_server_assist.py:17:0)
 
 // project import `core.support.server_assist.features` resolved via crate::
 

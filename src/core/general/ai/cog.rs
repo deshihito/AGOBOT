@@ -240,7 +240,7 @@ pub fn _resolve_preferred(saved: Option<String>) -> String {
     crate::core::general::ai::ai_deepai_code::default_prefixed_model()
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/cog.py:35:0)
+// UNIMPLEMENTED: function `_reply_without_localization` has unannotated parameter(s): ctx (core/general/ai/cog.py:35:0)
 
 pub const HISTORY_AUTO_DEFAULT: i64 = 10;
 

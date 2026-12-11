@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 245,
- "full": 204,
+ "total": 270,
+ "full": 230,
  "partial": 14,
  "unsupported": [
   {
@@ -43,12 +43,6 @@
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:114:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "core/general/ai/ai_deepai_code.py:129:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -64,7 +58,7 @@
    "src": "core/general/ai/ai_deepai_code.py:148:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_request` has unannotated parameter(s): session"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:167:0",
@@ -142,13 +136,13 @@
    "src": "core/general/ai/ai_deepai_code.py:361:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `chat_completion` has unannotated parameter(s): messages, tools, tool_choice"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:408:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `chat` has unannotated parameter(s): messages"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:45:10",

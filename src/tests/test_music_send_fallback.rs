@@ -29,7 +29,7 @@ pub fn make_mixin() -> PlaybackMixin {
 
 // UNIMPLEMENTED: class FakeInteraction: inheritance from discord.Interaction is not supported in v1 (tests/test_music_send_fallback.py:27:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_music_send_fallback.py:39:0)
+// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): followup_send (tests/test_music_send_fallback.py:39:0)
 
 // UNIMPLEMENTED: function http_error: return type annotation has no Rust equivalent in v1 (tests/test_music_send_fallback.py:50:0)
 

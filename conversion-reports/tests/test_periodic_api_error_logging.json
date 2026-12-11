@@ -2,16 +2,10 @@
  "source": "tests/test_periodic_api_error_logging.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 25,
- "partial": 1,
+ "total": 50,
+ "full": 27,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_periodic_api_error_logging.py:10:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_periodic_api_error_logging.py:11:0",
    "node": "Import",
@@ -79,12 +73,6 @@
    "reason": "method `__new__` has no rule"
   },
   {
-   "src": "tests/test_periodic_api_error_logging.py:88:14",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "`types.SimpleNamespace()` has no Rust equivalent"
-  },
-  {
    "src": "tests/test_periodic_api_error_logging.py:91:24",
    "node": "Call",
    "rule": null,
@@ -145,6 +133,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_periodic_api_error_logging.py:10:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_periodic_api_error_logging.py:88:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,

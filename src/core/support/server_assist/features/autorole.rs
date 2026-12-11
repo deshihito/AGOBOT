@@ -81,7 +81,7 @@ pub const MAX_ROLES: i64 = 10;
 
 // UNIMPLEMENTED: function `_resolve_roles` has unannotated parameter(s): guild (core/support/server_assist/features/autorole.py:65:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/autorole.py:70:0)
+// UNIMPLEMENTED: function `apply_roles` has unannotated parameter(s): guild, member (core/support/server_assist/features/autorole.py:70:0)
 
 // UNIMPLEMENTED: class AutoRoleSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/autorole.py:91:0)
 

@@ -4,7 +4,7 @@
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_nav_opt_round2_support.py:4:0)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_nav_opt_round2_support.py:5:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: class SupportPublicPanelTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_nav_opt_round2_support.py:8:0)
 

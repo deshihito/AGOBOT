@@ -2,9 +2,9 @@
  "source": "core/game/gambling/blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 258,
- "full": 245,
- "partial": 4,
+ "total": 644,
+ "full": 593,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/gambling/blackjack_image.py:25:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _font, circle_avatar"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:103:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:127:0",
@@ -46,7 +40,7 @@
    "src": "core/game/gambling/blackjack_image.py:213:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_draw_badge` has unannotated parameter(s): draw, fill, ink"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:241:0",
@@ -55,10 +49,214 @@
    "reason": "function _felt_background: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/gambling/blackjack_image.py:266:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/game/gambling/blackjack_image.py:283:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:286:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:287:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:287:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:289:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:290:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:290:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:292:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:292:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rounded_rectangle` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:294:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:294:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:299:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:300:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:300:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:301:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:311:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:312:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:323:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:324:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:324:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:325:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:325:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:336:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `circle_avatar` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:338:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:339:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:340:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:342:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:342:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:346:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:346:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `textbbox` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:348:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:348:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:349:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:353:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:353:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
   }
  ],
  "partial_notes": [
@@ -73,6 +271,36 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:280:13",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:281:13",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:308:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:315:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:332:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:60:13",

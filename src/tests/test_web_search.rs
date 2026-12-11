@@ -8,7 +8,7 @@
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_web_search.py:10:0)
+// UNIMPLEMENTED: return type of `_dns` cannot be determined uniquely from its return statements (tests/test_web_search.py:10:0)
 
 // UNIMPLEMENTED: class FakeContent: field `_offset` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:17:0)
 

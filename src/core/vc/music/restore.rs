@@ -154,7 +154,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (core/vc/music/restore.py:7:0)
+// import types (SimpleNamespace mapped)
 
 // import logging (mapped)
 
@@ -453,7 +453,7 @@ impl RestoreMixin {
         }
     }
     // UNIMPLEMENTED: function `_restore_guild_music` has unannotated parameter(s): snapshot (core/vc/music/restore.py:182:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/restore.py:262:4)
+    // UNIMPLEMENTED: function `_restore_current_track` has unannotated parameter(s): state, current (core/vc/music/restore.py:262:4)
 }
 
 pub fn main() {

@@ -125,7 +125,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_vc_feature_resume.py:18:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_vc_feature_resume.py:19:0)
 
@@ -161,9 +161,9 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: class StoreTestCase: inheritance from unittest.TestCase is not supported in v1 (tests/test_vc_feature_resume.py:140:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_vc_feature_resume.py:151:0)
+// UNIMPLEMENTED: function `make_world` has unannotated parameter(s): humans (tests/test_vc_feature_resume.py:151:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_vc_feature_resume.py:164:0)
+// UNIMPLEMENTED: function `entry` has unannotated parameter(s): settings, voice_channel_id, text_channel_id, user_id (tests/test_vc_feature_resume.py:164:0)
 
 // UNIMPLEMENTED: class FeatureStoreTest: inheritance from StoreTestCase is not supported in v1 (tests/test_vc_feature_resume.py:175:0)
 

@@ -64,7 +64,7 @@
    "src": "core/general/money_panel/cog.py:118:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `status_embed` has unannotated parameter(s): status"
   },
   {
    "src": "core/general/money_panel/cog.py:156:0",
@@ -76,13 +76,13 @@
    "src": "core/general/money_panel/cog.py:176:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `status_panel_content` has unannotated parameter(s): status"
   },
   {
    "src": "core/general/money_panel/cog.py:251:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `status_panel_png` has unannotated parameter(s): status"
   },
   {
    "src": "core/general/money_panel/cog.py:264:0",

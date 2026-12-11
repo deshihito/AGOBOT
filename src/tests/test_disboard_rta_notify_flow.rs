@@ -18,7 +18,7 @@
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_disboard_rta_notify_flow.py:18:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_disboard_rta_notify_flow.py:20:0)
 

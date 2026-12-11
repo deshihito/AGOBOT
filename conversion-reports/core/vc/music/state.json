@@ -160,7 +160,7 @@
    "src": "core/vc/music/state.py:102:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function activity_snapshot: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/vc/music/state.py:113:19",

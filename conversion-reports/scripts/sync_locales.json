@@ -2,8 +2,8 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 453,
- "full": 353,
+ "total": 462,
+ "full": 365,
  "partial": 44,
  "unsupported": [
   {
@@ -106,13 +106,7 @@
    "src": "scripts/sync_locales.py:79:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "scripts/sync_locales.py:87:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
+   "reason": "function git: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "scripts/sync_locales.py:92:65",
@@ -131,12 +125,6 @@
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "scripts/sync_locales.py:96:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "scripts/sync_locales.py:102:17",
@@ -323,12 +311,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:147:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "scripts/sync_locales.py:150:13",

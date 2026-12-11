@@ -2,16 +2,10 @@
  "source": "tests/test_small_cogs.py",
  "from": "python",
  "to": "rust",
- "total": 22,
- "full": 6,
- "partial": 3,
+ "total": 24,
+ "full": 8,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_small_cogs.py:9:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_small_cogs.py:10:0",
    "node": "Import",
@@ -61,12 +55,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_small_cogs.py:84:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
    "src": "tests/test_small_cogs.py:88:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -93,6 +81,12 @@
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_small_cogs.py:9:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_small_cogs.py:11:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -103,9 +97,17 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `__aenter__` inferred as `()`"
+  },
+  {
+   "src": "tests/test_small_cogs.py:84:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aexit__` inferred as `bool`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

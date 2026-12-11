@@ -1,6 +1,6 @@
 //! チケット高度化（種別振分・アサイン・トランスクリプト）のテスト。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_ticket_upgrades.py:3:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_ticket_upgrades.py:4:0)
 

@@ -40,7 +40,7 @@
    "src": "core/general/ai/ai_input.py:43:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_user_content` has unannotated parameter(s): attachments"
   }
  ],
  "partial_notes": [

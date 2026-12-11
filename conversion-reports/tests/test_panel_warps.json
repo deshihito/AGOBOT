@@ -16,7 +16,7 @@
    "src": "tests/test_panel_warps.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.panel_warps` has unresolved symbol(s): PANEL_WARPS, warps_from"
+   "reason": "project import `core.panel_warps` has unresolved symbol(s): PANEL_WARPS"
   },
   {
    "src": "tests/test_panel_warps.py:20:0",

@@ -100,7 +100,7 @@
    "src": "core/support/server_assist/features/starboard.py:108:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_reaction_count` has unannotated parameter(s): message"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:126:0",

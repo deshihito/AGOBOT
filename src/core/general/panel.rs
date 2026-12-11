@@ -37,11 +37,21 @@ pub fn __data_MONEY_PANEL_ENTRIES() -> &'static Vec<(String, String)> {
 
 pub const _MERGED_ECONOMY_GENRES: (&str, &str) = ("trade_craft", "play");
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/panel.py:158:0)
+pub fn general_panel_genres(shortcut_mode: bool) -> Vec<String> {
+    let mut genres = GENERAL_GENRES.into_iter().collect::<Vec<_>>();
+    if shortcut_mode {
+        return genres;
+    }
+    genres
+        .into_iter()
+        .filter(|g| !_MERGED_ECONOMY_GENRES.contains(&g))
+        .map(|g| g)
+        .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/panel.py:170:0)
+// UNIMPLEMENTED: function general_panel_actions: return type annotation has no Rust equivalent in v1 (core/general/panel.py:170:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/panel.py:181:0)
+// UNIMPLEMENTED: function general_action_pages: return type annotation has no Rust equivalent in v1 (core/general/panel.py:181:0)
 
 // UNIMPLEMENTED: class GeneralActionSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/panel.py:195:0)
 

@@ -2,9 +2,9 @@
  "source": "core/game/codenames/cog.py",
  "from": "python",
  "to": "rust",
- "total": 47,
- "full": 29,
- "partial": 4,
+ "total": 79,
+ "full": 56,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/codenames/cog.py:14:0",
@@ -43,16 +43,34 @@
    "reason": "function `status_text` has unannotated parameter(s): session"
   },
   {
-   "src": "core/game/codenames/cog.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/game/codenames/cog.py:60:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `codenames_key_cells` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/codenames/cog.py:62:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `codenames_public_cells` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/codenames/cog.py:64:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/codenames/cog.py:64:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_codenames_board` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/codenames/cog.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function board_file: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/codenames/cog.py:72:0",
@@ -115,6 +133,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/codenames/cog.py:63:30",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/codenames/cog.py:63:49",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

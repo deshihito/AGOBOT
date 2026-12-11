@@ -235,7 +235,7 @@ impl __XlateLock {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (core/game/hub/game_restore.py:56:0)
+// import types (SimpleNamespace mapped)
 
 // import pathlib (mapped)
 

@@ -12,7 +12,7 @@
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_music_autoplay.py:12:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_music_autoplay.py:13:0)
 
@@ -33,7 +33,7 @@ pub use crate::core::vc::music::restore::RestoreMixin;
 
 // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): AutoplayToggleButton, build_music_panel_layout (tests/test_music_autoplay.py:23:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_music_autoplay.py:26:0)
+// UNIMPLEMENTED: function `_track` has unannotated parameter(s): key, count, title, source_input, is_yt, b62_id (tests/test_music_autoplay.py:26:0)
 
 // UNIMPLEMENTED: class TrackKeyTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_music_autoplay.py:43:0)
 
@@ -41,7 +41,7 @@ pub use crate::core::vc::music::restore::RestoreMixin;
 
 // UNIMPLEMENTED: class SelectCandidateTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_music_autoplay.py:130:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_music_autoplay.py:180:0)
+// UNIMPLEMENTED: function `_member` has unannotated parameter(s): user_id, bot, name (tests/test_music_autoplay.py:180:0)
 
 // UNIMPLEMENTED: class _RefillCog: inheritance from AutoplayMixin, LoaderMixin is not supported in v1 (tests/test_music_autoplay.py:187:0)
 

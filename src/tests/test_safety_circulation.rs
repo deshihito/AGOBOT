@@ -46,7 +46,7 @@
 
 // UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_safety_circulation.py:93:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_safety_circulation.py:101:0)
+// UNIMPLEMENTED: function `_make_cog` has unannotated parameter(s): tmp, wallet, mining_rng, lottery_rng, steal_rng, prison_store (tests/test_safety_circulation.py:101:0)
 
 // UNIMPLEMENTED: class StealReserveStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_circulation.py:125:0)
 

@@ -418,7 +418,7 @@ pub const CMD_HOURS_KEEP: i64 = 48;
 
 // UNIMPLEMENTED: function `_as_count` has unannotated parameter(s): value (core/support/bot_status/snapshot.py:34:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_status/snapshot.py:41:0)
+// UNIMPLEMENTED: function `build_snapshot` has unannotated parameter(s): guild_count, member_count, latency_ms, started_at, now, process_rss_mb, cached_member_count, cached_user_count (core/support/bot_status/snapshot.py:41:0)
 
 pub fn _process_rss_mb() -> Option<i64> {
     {
@@ -533,11 +533,11 @@ pub fn _process_rss_mb() -> Option<i64> {
     unreachable!();
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_status/snapshot.py:92:0)
+// UNIMPLEMENTED: function `collect_snapshot` has unannotated parameter(s): bot, started_at, now (core/support/bot_status/snapshot.py:92:0)
 
 // UNIMPLEMENTED: function `_clean_day_entry` has unannotated parameter(s): value (core/support/bot_status/snapshot.py:136:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_status/snapshot.py:146:0)
+// UNIMPLEMENTED: function `build_history` has unannotated parameter(s): previous, snapshot, cmd_hours, now (core/support/bot_status/snapshot.py:146:0)
 
 pub fn collect_cmd_hours() -> HashMap<String, i64> {
     {
@@ -557,7 +557,9 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
                         .into_iter()
                         .filter_map(|__comp_item| {
                             let (hour, bucket) = __comp_item.clone();
-                            if bucket.is_object() {
+                            if todo!(
+                                "UNIMPLEMENTED: isinstance target/class is not statically known"
+                            ) {
                                 Some((
                                     format!("{}", hour),
                                     _as_count(bucket.get("commands"))
@@ -615,7 +617,7 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
     unreachable!();
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_status/snapshot.py:198:0)
+// UNIMPLEMENTED: function `write_snapshot` has unannotated parameter(s): bot, started_at (core/support/bot_status/snapshot.py:198:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

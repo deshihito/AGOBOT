@@ -24,7 +24,7 @@
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_safety_money.py:20:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_safety_money.py:21:0)
 
@@ -64,11 +64,11 @@ pub use crate::core::support::messages::MARKET_INVALID_AMOUNT;
 
 // UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:115:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_safety_money.py:132:0)
+// UNIMPLEMENTED: function `_user` has unannotated parameter(s): user_id, bot, name (tests/test_safety_money.py:132:0)
 
 // UNIMPLEMENTED: function `_button` has unannotated parameter(s): view, label (tests/test_safety_money.py:138:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_safety_money.py:145:0)
+// UNIMPLEMENTED: function `_panel_cog` has unannotated parameter(s): tmp, wallet, prison_store (tests/test_safety_money.py:145:0)
 
 // UNIMPLEMENTED: class ClaimStarterSafetyTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_money.py:164:0)
 

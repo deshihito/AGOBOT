@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 55,
  "full": 32,
- "partial": 4,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/game/doubt/cog.py:3:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
-  },
   {
    "src": "core/game/doubt/cog.py:5:0",
    "node": "Import",
@@ -28,7 +22,7 @@
    "src": "core/game/doubt/cog.py:8:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card, render_card_hand, render_card_pile"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card, render_card_hand"
   },
   {
    "src": "core/game/doubt/cog.py:9:0",
@@ -127,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/doubt/cog.py:3:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "core/game/doubt/cog.py:16:0",

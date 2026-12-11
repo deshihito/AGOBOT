@@ -56,7 +56,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: function `_delete` has unannotated parameter(s): message (core/game/hub/game_panels.py:10:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/game_panels.py:20:0)
+// UNIMPLEMENTED: function `replace` has unannotated parameter(s): channel (core/game/hub/game_panels.py:20:0)
 
 // UNIMPLEMENTED: function `adopt` has unannotated parameter(s): channel, message (core/game/hub/game_panels.py:31:0)
 

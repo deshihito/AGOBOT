@@ -46,7 +46,7 @@
    "src": "core/support/worldbox/link_panel.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.worldbox.link` has unresolved symbol(s): build_link_status_fields, parse_nation_guild_ids, parse_union_events, parse_union_link"
+   "reason": "project import `core.support.worldbox.link` has unresolved symbol(s): parse_nation_guild_ids, parse_union_events, parse_union_link"
   },
   {
    "src": "core/support/worldbox/link_panel.py:51:0",

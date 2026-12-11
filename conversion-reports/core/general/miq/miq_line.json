@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 153,
- "full": 103,
+ "full": 104,
  "partial": 3,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "core/general/miq/miq_line.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fallback_fonts, _miq_fit, _miq_fit_units, _miq_is_image_attachment, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_sticker_renderable, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap, miq_render_options, miq_resolve_format, render_miq_png"
+   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fallback_fonts, _miq_fit, _miq_fit_units, _miq_is_image_attachment, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_sticker_renderable, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap, miq_render_options, miq_resolve_format"
   },
   {
    "src": "core/general/miq/miq_line.py:18:0",
@@ -28,13 +28,7 @@
    "src": "core/general/miq/miq_line.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_date_str, _miq_heart, _miq_rng, render_miq_blueprint_png, render_miq_gif, render_miq_luxury_png, render_miq_manga_png, render_miq_music_png, render_miq_news_png, render_miq_novel_png, render_miq_pixel_png, render_miq_rpg_png, render_miq_tate_png, render_miq_xpost_png"
-  },
-  {
-   "src": "core/general/miq/miq_line.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `miq_cards` has unresolved symbol(s): render_miq_card_png, render_miq_dark_png, render_miq_glass_png, render_miq_neon_png, render_miq_note_png, render_miq_pastel_png, render_miq_pop_png, render_miq_ticket_png"
+   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_date_str, _miq_heart, _miq_rng"
   },
   {
    "src": "core/general/miq/miq_line.py:65:0",
@@ -46,7 +40,7 @@
    "src": "core/general/miq/miq_line.py:88:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `apply_ago_overlay` has unannotated parameter(s): rng"
   },
   {
    "src": "core/general/miq/miq_line.py:130:0",
@@ -172,25 +166,25 @@
    "src": "core/general/miq/miq_line.py:362:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_miq_line_png` has unannotated parameter(s): entries"
   },
   {
    "src": "core/general/miq/miq_line.py:561:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_miq_pair_png` has unannotated parameter(s): entries"
   },
   {
    "src": "core/general/miq/miq_line.py:660:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_miq_versus_png` has unannotated parameter(s): entries"
   },
   {
    "src": "core/general/miq/miq_line.py:782:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `miq_collect_line_chain` has unannotated parameter(s): message, channel_resolver"
   },
   {
    "src": "core/general/miq/miq_line.py:842:0",
@@ -256,7 +250,7 @@
    "src": "core/general/miq/miq_line.py:1100:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_miq_build_file` has unannotated parameter(s): author, prefs, created_at"
   },
   {
    "src": "core/general/miq/miq_line.py:1191:4",

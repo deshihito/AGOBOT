@@ -52,7 +52,7 @@
    "src": "core/support/honeypot.py:187:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `send_honeypot_panel` has unannotated parameter(s): guild"
   },
   {
    "src": "core/support/honeypot.py:226:4",

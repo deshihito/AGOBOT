@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 // from __future__ import annotations (compile-time only)
 
 // import json (mapped)
@@ -55,12 +57,90 @@ pub fn __data__KEY_CATALOGS() -> &'static HashMap<String, HashMap<String, String
 
 // UNIMPLEMENTED: function `guild_locale` has unannotated parameter(s): store (core/support/localization/localization.py:101:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/localization/localization.py:104:0)
+pub fn text(key: String, locale: String, values: HashMap<String, Value>) -> String {
+    locale = normalize_locale(locale);
+    let mut result = __data__KEY_CATALOGS()
+        .get(&locale)
+        .cloned()
+        .unwrap_or(serde_json::json!({}))
+        .get(&key)
+        .cloned();
+    if result.is_none() {
+        let mut translations = _TRANSLATIONS
+            .iter()
+            .find(|(__k, _)| *__k == key.as_str())
+            .map(|(_, __v)| *__v)
+            .unwrap_or(serde_json::json!({}));
+        result = translations.get(locale, translations.get(DEFAULT_LOCALE, key));
+    }
+    result.format()
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/localization/localization.py:112:0)
+pub fn tr(
+    key: String,
+    guild_id: Option<i64>,
+    locale: Option<String>,
+    values: HashMap<String, Value>,
+) -> String {
+    if locale.is_none() {
+        locale = if guild_id.is_some() {
+            guild_locale(guild_id, ())
+        } else {
+            DEFAULT_LOCALE
+        };
+    }
+    locale = normalize_locale(locale);
+    let mut result = (__data__KEY_CATALOGS()
+        .get(&locale)
+        .cloned()
+        .unwrap_or(serde_json::json!({}))
+        .get(&key)
+        .cloned())
+    .is_some()
+        || (__data__KEY_CATALOGS()
+            .get("en")
+            .cloned()
+            .unwrap_or(serde_json::json!({}))
+            .get(&key)
+            .cloned())
+        .is_some()
+        || (__data__KEY_CATALOGS()
+            .get(DEFAULT_LOCALE)
+            .cloned()
+            .unwrap_or(serde_json::json!({}))
+            .get(&key)
+            .cloned())
+        .is_some()
+        || (__data__KEY_CATALOGS()
+            .get("ja")
+            .cloned()
+            .unwrap_or(serde_json::json!({}))
+            .get(&key)
+            .cloned())
+        .is_some()
+        || _TRANSLATIONS
+            .iter()
+            .find(|(__k, _)| *__k == key.as_str())
+            .map(|(_, __v)| *__v)
+            .unwrap_or(serde_json::json!({}))
+            .get(locale)
+        || _TRANSLATIONS
+            .iter()
+            .find(|(__k, _)| *__k == key.as_str())
+            .map(|(_, __v)| *__v)
+            .unwrap_or(serde_json::json!({}))
+            .get(DEFAULT_LOCALE)
+        || !(key).is_empty();
+    result.format()
+}
 
 pub fn translate_text(value: String, locale: String) -> String {
-    if !(isinstance(value, str)) || normalize_locale(locale).as_str() != "en" || !(_ENGLISH_PAIRS) {
+    if !({
+        let _ = &value;
+        true
+    }) || normalize_locale(locale).as_str() != "en"
+        || !(_ENGLISH_PAIRS)
+    {
         return value;
     }
     let mut result = value;
@@ -95,7 +175,7 @@ pub fn main() {
     let mut _KEY_CATALOG_DIR = _REPO_ROOT.join("locales");
     for _locale in SUPPORTED_LOCALES.into_iter() {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope (core/support/localization/localization.py:71:4)
-        if _data.is_object() {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             __data__KEY_CATALOGS().insert(
                 _locale,
                 _data

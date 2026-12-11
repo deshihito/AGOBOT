@@ -94,7 +94,7 @@
    "src": "core/game/sokunuke_rta/cog.py:144:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_rank_of` has unannotated parameter(s): rows"
   },
   {
    "src": "core/game/sokunuke_rta/cog.py:157:0",

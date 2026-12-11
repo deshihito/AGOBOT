@@ -516,16 +516,16 @@ pub fn supported_reasoning_efforts(provider: String, model: String) -> Vec<Strin
 
 // UNIMPLEMENTED: function `supports_images` has unannotated parameter(s): metadata (core/general/ai/ai_provider_router.py:228:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_provider_router.py:256:0)
+// UNIMPLEMENTED: function `chat_with_model` has unannotated parameter(s): messages (core/general/ai/ai_provider_router.py:256:0)
 
 pub fn _retry_after(value: Option<String>) -> f64 {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (seconds) escape into enclosing scope (core/general/ai/ai_provider_router.py:284:4)
     std::cmp::max(1, std::cmp::min(seconds, 300))
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_provider_router.py:291:0)
+// UNIMPLEMENTED: function `_call` has unannotated parameter(s): messages (core/general/ai/ai_provider_router.py:291:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_provider_router.py:324:0)
+// UNIMPLEMENTED: function `chat` has unannotated parameter(s): messages (core/general/ai/ai_provider_router.py:324:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

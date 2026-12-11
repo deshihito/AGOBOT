@@ -34,7 +34,7 @@
    "src": "core/game/trpg/gm.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_chat` has unannotated parameter(s): messages"
   },
   {
    "src": "core/game/trpg/gm.py:54:0",
@@ -46,7 +46,7 @@
    "src": "core/game/trpg/gm.py:74:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_scenario_context` has unannotated parameter(s): pack"
   },
   {
    "src": "core/game/trpg/gm.py:91:0",

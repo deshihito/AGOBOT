@@ -734,7 +734,8 @@ pub fn render_welcome_card(
     }
     d.text((TX, px(148.0)), shown);
     let mut sub = format!("{} へようこそ！", guild_shown);
-    if isinstance(member_count, int) && member_count >= 0 {
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && member_count >= 0
+    {
         sub.push_str(&format!(" • メンバー {}人", member_count));
     }
     let mut sub_font = _card_font(px(30.0));
@@ -754,7 +755,7 @@ pub fn render_welcome_card(
 
 // UNIMPLEMENTED: function `_avatar_url` has unannotated parameter(s): member (core/support/server_assist/features/welcome.py:264:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/welcome.py:269:0)
+// UNIMPLEMENTED: function `build_embed` has unannotated parameter(s): member, guild (core/support/server_assist/features/welcome.py:269:0)
 
 // UNIMPLEMENTED: class WelcomeMessageButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/welcome.py:290:0)
 

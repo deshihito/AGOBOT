@@ -15,7 +15,7 @@ use std::collections::HashMap;
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_panel_recovery.py:13:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_panel_recovery.py:14:0)
 
@@ -56,7 +56,7 @@ pub fn make_catalog() -> Value {
 
 // UNIMPLEMENTED: class FakeHelpCog: field `_catalog` has no usable type annotation (from the __init__ parameter) (tests/test_panel_recovery.py:178:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_panel_recovery.py:186:0)
+// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): custom_id, done, type_ (tests/test_panel_recovery.py:186:0)
 
 // UNIMPLEMENTED: class FallbackTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_panel_recovery.py:196:0)
 
@@ -68,7 +68,7 @@ pub const GENERAL_GENRE_KEY: (i64, &str) = (3, "panel:general:genre");
 
 // UNIMPLEMENTED: class RaisingResponse: inheritance from FakeResponse is not supported in v1 (tests/test_panel_recovery.py:293:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_panel_recovery.py:305:0)
+// UNIMPLEMENTED: function `make_store_interaction` has unannotated parameter(s): custom_id, response (tests/test_panel_recovery.py:305:0)
 
 // UNIMPLEMENTED: function `live_view` has unannotated parameter(s): finished (tests/test_panel_recovery.py:316:0)
 

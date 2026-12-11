@@ -64,7 +64,8 @@ impl __XlateLogger {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT, asset_path (core/game/shogi/cog.py:8:0)
+pub use crate::core::paths::asset_path;
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT (core/game/shogi/cog.py:8:0)
 
 pub use crate::core::support::emojis::LEFT;
 pub use crate::core::support::emojis::RIGHT;
@@ -155,7 +156,7 @@ pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 pub fn main() {
     let mut logger = __XlateLogger::new("core.game.shogi.cog");
     crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
-    let mut ASSET_DIR = asset_path("shogi");
+    let mut ASSET_DIR = asset_path(vec!["shogi".to_string()]);
     let mut BOARD_SIZE = 9 * SQUARE_SIZE;
     let mut IMG_W = BOARD_SIZE + 2 * MARGIN;
     let mut IMG_H = BOARD_SIZE + 2 * MARGIN;

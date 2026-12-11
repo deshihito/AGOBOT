@@ -443,9 +443,9 @@ pub fn craft_panel_png(cog: WorkshopCog, user_id: i64) -> Vec<u8> {
     render_panel_png()
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/workshop/cog.py:164:0)
+// UNIMPLEMENTED: function _workshop_embed: return type annotation has no Rust equivalent in v1 (core/general/workshop/cog.py:164:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/workshop/cog.py:197:0)
+// UNIMPLEMENTED: function _craft_embed: return type annotation has no Rust equivalent in v1 (core/general/workshop/cog.py:197:0)
 
 // UNIMPLEMENTED: class BuyMachineView: inheritance from discord.ui.View is not supported in v1 (core/general/workshop/cog.py:219:0)
 

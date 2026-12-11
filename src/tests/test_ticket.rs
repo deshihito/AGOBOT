@@ -3,7 +3,7 @@
 //! Discord には接続せず、設定の正規化・権限判定・custom_id の振り分けなど
 //! 「壊れると静かにチケットが作れない／権限が漏れる」部分を固定する。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_ticket.py:7:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_ticket.py:8:0)
 

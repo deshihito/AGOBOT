@@ -2,8 +2,8 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 700,
- "full": 605,
+ "total": 675,
+ "full": 569,
  "partial": 21,
  "unsupported": [
   {
@@ -55,10 +55,28 @@
    "reason": "variable(s) assigned inside `try`/`except` (payload) escape into enclosing scope"
   },
   {
+   "src": "core/support/quest.py:83:36",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "core/support/quest.py:83:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:84:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:89:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/quest.py:91:17",
@@ -67,16 +85,34 @@
    "reason": "method `get` has no rule"
   },
   {
+   "src": "core/support/quest.py:92:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "core/support/quest.py:92:43",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/quest.py:94:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:95:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:97:13",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/quest.py:98:31",
@@ -151,22 +187,40 @@
    "reason": "variable(s) assigned inside `try`/`except` (payload) escape into enclosing scope"
   },
   {
+   "src": "core/support/quest.py:197:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "core/support/quest.py:198:12",
    "node": "For",
    "rule": "py-for-else",
    "reason": "`for ... else` is unsupported"
   },
   {
-   "src": "core/support/quest.py:213:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/support/quest.py:205:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/quest.py:215:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/support/quest.py:210:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:213:16",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:215:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/quest.py:221:21",
@@ -175,10 +229,16 @@
    "reason": "method `get` has no rule"
   },
   {
+   "src": "core/support/quest.py:222:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "core/support/quest.py:222:47",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/quest.py:227:30",
@@ -233,6 +293,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:237:46",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/quest.py:238:29",

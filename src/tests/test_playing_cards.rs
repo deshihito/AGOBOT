@@ -16,8 +16,9 @@
 
 // project import `core.game.hub` resolved via crate::
 
+pub use crate::core::game::hub::board_image::render_card_pile;
 pub use crate::core::game::hub::board_image::CARD_JOKER;
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): card_spec, render_card, render_card_hand, render_card_pile, render_card_rows (tests/test_playing_cards.py:18:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): card_spec, render_card, render_card_hand, render_card_rows (tests/test_playing_cards.py:18:0)
 
 // project import `core.game.poker` resolved via crate::
 

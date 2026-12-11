@@ -52,19 +52,19 @@
    "src": "core/game/minesweeper/cog.py:49:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `board_states` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/minesweeper/cog.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `board_png` has unannotated parameter(s): selected"
   },
   {
    "src": "core/game/minesweeper/cog.py:75:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `board_file` has unannotated parameter(s): selected"
   },
   {
    "src": "core/game/minesweeper/cog.py:79:0",

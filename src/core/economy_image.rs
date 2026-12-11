@@ -85,20 +85,20 @@ pub fn _row_height(sub_lines: i64) -> i64 {
 
 // UNIMPLEMENTED: function `_normalize_sections` has unannotated parameter(s): sections (core/economy_image.py:121:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:133:0)
+// UNIMPLEMENTED: function `render_panel_png` has unannotated parameter(s): sections, accent, avatars (core/economy_image.py:133:0)
 
 // UNIMPLEMENTED: function `_layout_rows` has unannotated parameter(s): draw, rows, sub_font (core/economy_image.py:153:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:167:0)
+// UNIMPLEMENTED: function `_draw_panel` has unannotated parameter(s): title, sections, accent, subtitle, banner, hero, avatars, empty_text (core/economy_image.py:167:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:248:0)
+// UNIMPLEMENTED: function `_draw_hero` has unannotated parameter(s): draw, img, y, avatars, accent (core/economy_image.py:248:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:274:0)
+// UNIMPLEMENTED: function `_draw_row` has unannotated parameter(s): draw, x, y, w, accent (core/economy_image.py:274:0)
 
 // UNIMPLEMENTED: function `_chart_version` has unannotated parameter(s): buckets, ma, stats (core/economy_image.py:308:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:320:0)
+// UNIMPLEMENTED: function `render_market_chart_png` has unannotated parameter(s): buckets, ma, stats (core/economy_image.py:320:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:341:0)
+// UNIMPLEMENTED: function `_draw_chart` has unannotated parameter(s): buckets, ma, token_name, stats (core/economy_image.py:341:0)
 
 fn main() {}

@@ -2,8 +2,8 @@
  "source": "core/game/trpg/system.py",
  "from": "python",
  "to": "rust",
- "total": 153,
- "full": 141,
+ "total": 196,
+ "full": 185,
  "partial": 3,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `roll_dice` has unannotated parameter(s): rng"
-  },
-  {
-   "src": "core/game/trpg/system.py:69:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "core/game/trpg/system.py:90:0",
@@ -40,7 +34,7 @@
    "src": "core/game/trpg/system.py:114:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `create_character` has unannotated parameter(s): pack, interest_skills, rng"
   },
   {
    "src": "core/game/trpg/system.py:155:0",

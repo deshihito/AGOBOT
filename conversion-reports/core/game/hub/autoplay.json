@@ -70,7 +70,7 @@
    "src": "core/game/hub/autoplay.py:175:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `take_idle_turn` has unannotated parameter(s): channel, state, legal_actions, describe, fallback, game"
   }
  ],
  "partial_notes": [

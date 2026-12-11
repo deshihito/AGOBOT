@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 34,
  "full": 18,
- "partial": 1,
+ "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_new_services.py:1:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_disboard_rta_new_services.py:3:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_disboard_rta_new_services.py:5:0",
@@ -34,7 +28,7 @@
    "src": "tests/test_disboard_rta_new_services.py:21:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_message` has unannotated parameter(s): author_id, title, description, fields, user_id"
   },
   {
    "src": "tests/test_disboard_rta_new_services.py:50:0",
@@ -103,9 +97,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_disboard_rta_new_services.py:3:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

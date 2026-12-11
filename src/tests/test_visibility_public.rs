@@ -15,7 +15,7 @@ use std::path::PathBuf;
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_visibility_public.py:15:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_visibility_public.py:16:0)
 
@@ -25,7 +25,7 @@ use std::path::PathBuf;
 
 // UNIMPLEMENTED: return type of `fake_interaction` cannot be determined uniquely from its return statements (tests/test_visibility_public.py:24:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_visibility_public.py:44:0)
+// UNIMPLEMENTED: function `find_button` has unannotated parameter(s): view, custom_id, label (tests/test_visibility_public.py:44:0)
 
 // UNIMPLEMENTED: class GameRankingVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_visibility_public.py:53:0)
 

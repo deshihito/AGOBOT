@@ -23,7 +23,7 @@
 
 // project import `core.support.usage_stats` resolved via crate::
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_usage_stats.py:20:0)
+// UNIMPLEMENTED: function `make_store` has unannotated parameter(s): tmpdir (tests/test_usage_stats.py:20:0)
 
 // UNIMPLEMENTED: class UsageStatsStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_usage_stats.py:24:0)
 

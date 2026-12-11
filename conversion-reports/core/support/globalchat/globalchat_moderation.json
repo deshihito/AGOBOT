@@ -2,8 +2,8 @@
  "source": "core/support/globalchat/globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 146,
- "full": 118,
+ "total": 162,
+ "full": 135,
  "partial": 7,
  "unsupported": [
   {
@@ -118,13 +118,7 @@
    "src": "core/support/globalchat/globalchat_moderation.py:85:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:90:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function save: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:96:0",

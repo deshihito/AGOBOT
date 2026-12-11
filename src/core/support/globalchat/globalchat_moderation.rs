@@ -354,9 +354,12 @@ pub fn parse_ids(text: String) -> Vec<i64> {
 
 // UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/globalchat/globalchat_moderation.py:75:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/globalchat/globalchat_moderation.py:85:0)
+// UNIMPLEMENTED: function save: return type annotation has no Rust equivalent in v1 (core/support/globalchat/globalchat_moderation.py:85:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/globalchat/globalchat_moderation.py:90:0)
+pub fn is_blocked_by(target_guild_id: i64, user_id: i64, source_guild_id: i64) -> bool {
+    let mut s = settings(target_guild_id);
+    s["blocked_users"].contains(&user_id) || s["blocked_guilds"].contains(&source_guild_id)
+}
 
 // UNIMPLEMENTED: class RateLimiter: field `clock` has no usable type annotation (from the __init__ parameter) (core/support/globalchat/globalchat_moderation.py:96:0)
 

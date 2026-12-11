@@ -28,7 +28,7 @@
    "src": "core/support/guild_registry.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `count_recent_joins` has unannotated parameter(s): events, now"
   },
   {
    "src": "core/support/guild_registry.py:57:0",

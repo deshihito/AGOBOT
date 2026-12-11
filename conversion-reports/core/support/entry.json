@@ -124,7 +124,7 @@
    "src": "core/support/entry.py:52:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.common` has unresolved symbol(s): _SUPPORT_ACTION_BY_VALUE, _support_actions, _support_int"
+   "reason": "project import `core.support.common` has unresolved symbol(s): _SUPPORT_ACTION_BY_VALUE, _support_int"
   },
   {
    "src": "core/support/entry.py:53:0",

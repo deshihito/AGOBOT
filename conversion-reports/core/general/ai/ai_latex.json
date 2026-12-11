@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_latex.py",
  "from": "python",
  "to": "rust",
- "total": 1058,
- "full": 953,
+ "total": 1054,
+ "full": 948,
  "partial": 34,
  "unsupported": [
   {
@@ -285,8 +285,14 @@
   {
    "src": "core/general/ai/ai_latex.py:310:15",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:314:24",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/ai/ai_latex.py:319:0",

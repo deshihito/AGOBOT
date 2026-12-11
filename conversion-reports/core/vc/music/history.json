@@ -70,13 +70,13 @@
    "src": "core/vc/music/history.py:309:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_as_candidate` has unannotated parameter(s): track"
   },
   {
    "src": "core/vc/music/history.py:323:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `select_autoplay_candidate` has unannotated parameter(s): histories, related, global_pool, exclude_keys, rng"
   }
  ],
  "partial_notes": [

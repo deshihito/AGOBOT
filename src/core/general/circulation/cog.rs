@@ -427,7 +427,7 @@ pub fn lottery_panel_png(cog: CirculationCog, user_id: i64) -> Vec<u8> {
     render_panel_png()
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/circulation/cog.py:189:0)
+// UNIMPLEMENTED: function _lottery_embed: return type annotation has no Rust equivalent in v1 (core/general/circulation/cog.py:189:0)
 
 // UNIMPLEMENTED: class BuyLotteryView: inheritance from discord.ui.View is not supported in v1 (core/general/circulation/cog.py:222:0)
 

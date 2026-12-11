@@ -3,7 +3,7 @@
 //! DB API には触らず、一時エラー判定・称号計算・ストリーク更新・
 //! ステータス判定の境界など、純粋／差し替え可能な部分を固定する。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_seizon.py:7:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_seizon.py:8:0)
 

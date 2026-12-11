@@ -110,7 +110,7 @@ impl __XlateLogger {
 
 pub use crate::core::support::messages::CALLBACK_ERROR;
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/common.py:41:0)
+// UNIMPLEMENTED: function `edit_interaction_message` has unannotated parameter(s): interaction (core/support/common.py:41:0)
 
 // UNIMPLEMENTED: function `report_callback_error` has unannotated parameter(s): interaction (core/support/common.py:48:0)
 
@@ -148,7 +148,12 @@ pub fn support_genre_for_action(value: String) -> Option<String> {
     None
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/common.py:204:0)
+pub fn _support_actions(values: Vec<String>) -> Vec<(String, String)> {
+    values
+        .iter()
+        .map(|value| _SUPPORT_ACTION_BY_VALUE[*value])
+        .collect::<Vec<_>>()
+}
 
 pub const THINKING_SECTION: &str = "thinking_reaction";
 
@@ -321,126 +326,129 @@ pub fn main() {
     let mut SUPPORT_ACTIONS_BY_GENRE = HashMap::from([
         (
             "moderation".to_string(),
-            _support_actions(
-                "muted",
-                "muted_settings",
-                "whisper",
-                "sticky",
-                "clear",
-                "honeypot",
-                "ticket",
-                "ticket_types",
-                "ticket_transcript",
-                "ticket_assign",
-                "giveaway",
-                "bot_fixer",
-                "bot_fixer_bots",
-                "bot_fixer_rates",
-                "assist_automod",
-                "assist_warnings",
-                "assist_applications",
-            ),
+            _support_actions(vec![
+                "muted".to_string(),
+                "muted_settings".to_string(),
+                "whisper".to_string(),
+                "sticky".to_string(),
+                "clear".to_string(),
+                "honeypot".to_string(),
+                "ticket".to_string(),
+                "ticket_types".to_string(),
+                "ticket_transcript".to_string(),
+                "ticket_assign".to_string(),
+                "giveaway".to_string(),
+                "bot_fixer".to_string(),
+                "bot_fixer_bots".to_string(),
+                "bot_fixer_rates".to_string(),
+                "assist_automod".to_string(),
+                "assist_warnings".to_string(),
+                "assist_applications".to_string(),
+            ]),
         ),
         (
             "roles".to_string(),
-            _support_actions(
-                "role_bulk",
-                "auth_panel",
-                "auth_questions",
-                "role_panel",
-                "assist_autorole",
-                "assist_leveling",
-                "assist_reactionroles",
-                "assist_stickyroles",
-            ),
+            _support_actions(vec![
+                "role_bulk".to_string(),
+                "auth_panel".to_string(),
+                "auth_questions".to_string(),
+                "role_panel".to_string(),
+                "assist_autorole".to_string(),
+                "assist_leveling".to_string(),
+                "assist_reactionroles".to_string(),
+                "assist_stickyroles".to_string(),
+            ]),
         ),
         (
             "logs".to_string(),
-            _support_actions(
-                "vc_log",
-                "message_log",
-                "moderation_log",
-                "assist_serverlog",
-                "assist_invites",
-            ),
+            _support_actions(vec![
+                "vc_log".to_string(),
+                "message_log".to_string(),
+                "moderation_log".to_string(),
+                "assist_serverlog".to_string(),
+                "assist_invites".to_string(),
+            ]),
         ),
         (
             "automation".to_string(),
-            _support_actions(
-                "assist_welcome",
-                "assist_goodbye",
-                "assist_starboard",
-                "assist_tempvoice",
-                "tempvoice_panel",
-                "assist_suggestions",
-                "assist_polls",
-                "assist_autothread",
-                "assist_stats",
-                "assist_embed",
-                "assist_embed_templates",
-                "assist_webhook",
-                "assist_timed",
-                "assist_reminder",
-                "assist_autoreact",
-                "commentgacha",
-                "assist_events",
-                "assist_events_link",
-                "assist_customreplies",
-                "assist_shiritori_resident",
-                "assist_luna_ai",
-                "assist_warning_escalation",
-                "assist_application_review",
-            ),
+            _support_actions(vec![
+                "assist_welcome".to_string(),
+                "assist_goodbye".to_string(),
+                "assist_starboard".to_string(),
+                "assist_tempvoice".to_string(),
+                "tempvoice_panel".to_string(),
+                "assist_suggestions".to_string(),
+                "assist_polls".to_string(),
+                "assist_autothread".to_string(),
+                "assist_stats".to_string(),
+                "assist_embed".to_string(),
+                "assist_embed_templates".to_string(),
+                "assist_webhook".to_string(),
+                "assist_timed".to_string(),
+                "assist_reminder".to_string(),
+                "assist_autoreact".to_string(),
+                "commentgacha".to_string(),
+                "assist_events".to_string(),
+                "assist_events_link".to_string(),
+                "assist_customreplies".to_string(),
+                "assist_shiritori_resident".to_string(),
+                "assist_luna_ai".to_string(),
+                "assist_warning_escalation".to_string(),
+                "assist_application_review".to_string(),
+            ]),
         ),
         (
             "notices".to_string(),
-            _support_actions(
-                "binjou",
-                "binjou_custom",
-                "auto_react",
-                "levelup_notify",
-                "levelup_card_theme",
-                "voice_trigger",
-                "quest_notify",
-                "quest_manual",
-                "earthquake",
-                "news_notify",
-                "language",
-                "globalchat",
-                "globalchat_mod",
-                "worldbox_link",
-                "vc_auto_start",
-            ),
+            _support_actions(vec![
+                "binjou".to_string(),
+                "binjou_custom".to_string(),
+                "auto_react".to_string(),
+                "levelup_notify".to_string(),
+                "levelup_card_theme".to_string(),
+                "voice_trigger".to_string(),
+                "quest_notify".to_string(),
+                "quest_manual".to_string(),
+                "earthquake".to_string(),
+                "news_notify".to_string(),
+                "language".to_string(),
+                "globalchat".to_string(),
+                "globalchat_mod".to_string(),
+                "worldbox_link".to_string(),
+                "vc_auto_start".to_string(),
+            ]),
         ),
         (
             "boardnotify".to_string(),
-            _support_actions(
-                "bumprta_bump",
-                "bumprta_up",
-                "bumprta_vote",
-                "bumprta_takasumi",
-                "bumprta_dicoall",
-                "bumprta_dcafe",
-                "bumprta_sharkbot",
-                "bumprta_dsio",
-                "bumprta_discom",
-                "bumprta_settings",
-                "sokunuke_settings",
-            ),
+            _support_actions(vec![
+                "bumprta_bump".to_string(),
+                "bumprta_up".to_string(),
+                "bumprta_vote".to_string(),
+                "bumprta_takasumi".to_string(),
+                "bumprta_dicoall".to_string(),
+                "bumprta_dcafe".to_string(),
+                "bumprta_sharkbot".to_string(),
+                "bumprta_dsio".to_string(),
+                "bumprta_discom".to_string(),
+                "bumprta_settings".to_string(),
+                "sokunuke_settings".to_string(),
+            ]),
         ),
         (
             "sns".to_string(),
-            _support_actions(
-                "sns_youtube",
-                "sns_x",
-                "sns_github",
-                "sns_rss",
-                "sns_youtube_live",
-            ),
+            _support_actions(vec![
+                "sns_youtube".to_string(),
+                "sns_x".to_string(),
+                "sns_github".to_string(),
+                "sns_rss".to_string(),
+                "sns_youtube_live".to_string(),
+            ]),
         ),
         (
             "analysis".to_string(),
-            _support_actions("person_analysis", "server_analytics"),
+            _support_actions(vec![
+                "person_analysis".to_string(),
+                "server_analytics".to_string(),
+            ]),
         ),
     ]);
     let mut THINKING_EMOJI = discord.PartialEmoji();

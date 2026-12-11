@@ -2,8 +2,8 @@
  "source": "core/support/guild_settings.py",
  "from": "python",
  "to": "rust",
- "total": 75,
- "full": 60,
+ "total": 74,
+ "full": 58,
  "partial": 3,
  "unsupported": [
   {
@@ -47,6 +47,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/guild_settings.py:176:20",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/guild_settings.py:190:0",

@@ -2,8 +2,8 @@
  "source": "core/general/circulation/steal.py",
  "from": "python",
  "to": "rust",
- "total": 70,
- "full": 52,
+ "total": 104,
+ "full": 87,
  "partial": 12,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST, ItemError"
-  },
-  {
-   "src": "core/general/circulation/steal.py:76:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "core/general/circulation/steal.py:96:0",

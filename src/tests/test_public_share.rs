@@ -5,7 +5,7 @@
 //! - EXPステータスは本人だけが操作でき、「公開で出す」で公開できる
 //! - 公開化した EXPランキングの「更新」は誰が押しても同じ公開データを再表示する
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_public_share.py:8:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_public_share.py:9:0)
 

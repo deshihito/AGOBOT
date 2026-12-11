@@ -22,7 +22,7 @@
    "src": "core/general/exp/exp_ui.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `exp_board` has unresolved symbol(s): build_rows, find_rank, paginate, render_board_png, render_card_png, rival_info, top_clan"
+   "reason": "project import `exp_board` has unresolved symbol(s): build_rows, find_rank, paginate, render_board_png, rival_info, top_clan"
   },
   {
    "src": "core/general/exp/exp_ui.py:25:0",

@@ -184,7 +184,7 @@
    "src": "core/support/server_analytics/render.py:252:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_draw_rank_list` has unannotated parameter(s): draw, img"
   },
   {
    "src": "core/support/server_analytics/render.py:286:0",

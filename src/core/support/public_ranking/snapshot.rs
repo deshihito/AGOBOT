@@ -90,9 +90,9 @@ pub const RTA_SERVICE_TYPES: (&str, &str, &str, &str, &str, &str, &str, &str, &s
 
 // UNIMPLEMENTED: function `_rta_entries` has unannotated parameter(s): rows, names (core/support/public_ranking/snapshot.py:50:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/public_ranking/snapshot.py:67:0)
+// UNIMPLEMENTED: function `best_rta_rows` has unannotated parameter(s): event_rows (core/support/public_ranking/snapshot.py:67:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/public_ranking/snapshot.py:94:0)
+// UNIMPLEMENTED: function `pool_rta_boards` has unannotated parameter(s): boards (core/support/public_ranking/snapshot.py:94:0)
 
 // UNIMPLEMENTED: function `_rta_board_entries` has unannotated parameter(s): rows, names (core/support/public_ranking/snapshot.py:129:0)
 
@@ -100,7 +100,7 @@ pub const SERVER_PERIODS: (&str, &str, &str) = ("today", "week", "month");
 
 // UNIMPLEMENTED: function `_server_board_entries` has unannotated parameter(s): rows, guild_info (core/support/public_ranking/snapshot.py:150:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/public_ranking/snapshot.py:177:0)
+// UNIMPLEMENTED: function `build_snapshot` has unannotated parameter(s): exp_rows, coin_rows, names, now, bump_rows, up_rows, rta_boards, server_boards, server_guild_info (core/support/public_ranking/snapshot.py:177:0)
 
 // UNIMPLEMENTED: function `collect_snapshot` has unannotated parameter(s): bot (core/support/public_ranking/snapshot.py:270:0)
 

@@ -1088,7 +1088,7 @@ pub fn _draw_overview(data: OverviewImage) -> Vec<u8> {
 
 // UNIMPLEMENTED: function `_draw_trend` has unannotated parameter(s): draw (core/support/server_analytics/render.py:211:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_analytics/render.py:252:0)
+// UNIMPLEMENTED: function `_draw_rank_list` has unannotated parameter(s): draw, img (core/support/server_analytics/render.py:252:0)
 
 // UNIMPLEMENTED: function `_named_rows` has unannotated parameter(s): pairs (core/support/server_analytics/render.py:286:0)
 

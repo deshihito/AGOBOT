@@ -14,7 +14,7 @@
 
 // project import `core.general.ai` resolved via crate::
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_web_search.py:43:0)
+// UNIMPLEMENTED: function `answer_with_web_search` has unannotated parameter(s): messages (core/general/ai/ai_web_search.py:43:0)
 
 pub fn main() {
     // UNIMPLEMENTED: annotated assignment `WEB_SEARCH_TOOL` has an unsupported type annotation (core/general/ai/ai_web_search.py:14:0)

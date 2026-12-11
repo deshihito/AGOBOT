@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 44,
  "full": 15,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_omikuji.py:16:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_omikuji.py:17:0",
    "node": "Import",
@@ -76,7 +70,7 @@
    "src": "tests/test_omikuji.py:237:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_fake_message` has unannotated parameter(s): guild_id, user_id, content, bot, webhook_id, dm"
   },
   {
    "src": "tests/test_omikuji.py:254:0",
@@ -157,6 +151,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_omikuji.py:16:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_omikuji.py:22:4",

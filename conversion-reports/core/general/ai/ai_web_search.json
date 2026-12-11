@@ -10,7 +10,7 @@
    "src": "core/general/ai/ai_web_search.py:43:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `answer_with_web_search` has unannotated parameter(s): messages"
   },
   {
    "src": "core/general/ai/ai_web_search.py:14:0",

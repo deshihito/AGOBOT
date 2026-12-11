@@ -52,19 +52,19 @@
    "src": "core/general/quick/cog.py:59:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `filter_palette_actions` has unannotated parameter(s): registry"
   },
   {
    "src": "core/general/quick/cog.py:71:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `autocomplete_choices` has unannotated parameter(s): registry"
   },
   {
    "src": "core/general/quick/cog.py:87:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_send_ephemeral` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/quick/cog.py:94:0",

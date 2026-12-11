@@ -2,8 +2,8 @@
  "source": "core/game/shogi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 165,
- "full": 122,
+ "total": 166,
+ "full": 124,
  "partial": 9,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "core/game/shogi/cog.py:8:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT, asset_path"
+   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT"
   },
   {
    "src": "core/game/shogi/cog.py:10:0",
@@ -197,12 +197,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `setup` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/game/shogi/cog.py:45:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `asset_path` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/shogi/cog.py:192:0",

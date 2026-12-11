@@ -2,9 +2,9 @@
  "source": "core/general/meme.py",
  "from": "python",
  "to": "rust",
- "total": 126,
- "full": 100,
- "partial": 4,
+ "total": 316,
+ "full": 280,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/general/meme.py:5:0",
@@ -34,13 +34,67 @@
    "src": "core/general/meme.py:35:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_meme_fit` has unannotated parameter(s): draw"
   },
   {
-   "src": "core/general/meme.py:55:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/meme.py:61:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
+  },
+  {
+   "src": "core/general/meme.py:69:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (img) escape into enclosing scope"
+  },
+  {
+   "src": "core/general/meme.py:81:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/general/meme.py:83:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/general/meme.py:86:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Draw` has no rule"
+  },
+  {
+   "src": "core/general/meme.py:100:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/meme.py:100:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "core/general/meme.py:105:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/meme.py:107:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/meme.py:108:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/meme.py:111:0",
@@ -148,6 +202,12 @@
   },
   {
    "src": "core/general/meme.py:29:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/meme.py:98:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 44,
  "full": 22,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_loop_silent_death.py:13:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_loop_silent_death.py:14:0",
    "node": "Import",
@@ -105,6 +99,12 @@
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_loop_silent_death.py:13:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_loop_silent_death.py:18:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -131,5 +131,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

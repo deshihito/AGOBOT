@@ -105,7 +105,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_server_assist_events_sync.py:7:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_server_assist_events_sync.py:8:0)
 
@@ -127,7 +127,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_events_sync.py:34:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_server_assist_events_sync.py:42:0)
+// UNIMPLEMENTED: return type of `entry` cannot be determined uniquely from its return statements (tests/test_server_assist_events_sync.py:42:0)
 
 // UNIMPLEMENTED: class ParseStartTimeTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_server_assist_events_sync.py:53:0)
 

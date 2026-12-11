@@ -50,7 +50,7 @@ impl __XlateLogger {
 
 // import io (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (core/game/doubt/cog.py:3:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/doubt/cog.py:5:0)
 
@@ -58,7 +58,8 @@ impl __XlateLogger {
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card, render_card_hand, render_card_pile (core/game/doubt/cog.py:8:0)
+pub use crate::core::game::hub::board_image::render_card_pile;
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card, render_card_hand (core/game/doubt/cog.py:8:0)
 
 pub use crate::core::game::hub::game_v2::text_panel;
 pub use crate::core::game::hub::game_v2::GAME_MSG_NOT_JOINED;

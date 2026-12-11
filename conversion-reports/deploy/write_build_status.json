@@ -2,8 +2,8 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 172,
- "full": 133,
+ "total": 197,
+ "full": 155,
  "partial": 13,
  "unsupported": [
   {
@@ -13,10 +13,28 @@
    "reason": "import `argparse` has no Rust mapping"
   },
   {
-   "src": "deploy/write_build_status.py:31:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "deploy/write_build_status.py:33:28",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "deploy/write_build_status.py:32:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "deploy/write_build_status.py:32:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `subprocess.run` has no rule"
+  },
+  {
+   "src": "deploy/write_build_status.py:33:28",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "deploy/write_build_status.py:43:0",
@@ -127,10 +145,10 @@
    "reason": "variable(s) assigned inside `try`/`except` (existing, fh) escape into enclosing scope"
   },
   {
-   "src": "deploy/write_build_status.py:116:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "deploy/write_build_status.py:116:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "deploy/write_build_status.py:116:61",

@@ -81,7 +81,7 @@ pub fn _now_iso() -> String {
     datetime.datetime.now(datetime.timezone.utc).isoformat()
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/guild_registry.py:34:0)
+// UNIMPLEMENTED: function `count_recent_joins` has unannotated parameter(s): events, now (core/support/guild_registry.py:34:0)
 
 // UNIMPLEMENTED: function `_structure` has unannotated parameter(s): guild (core/support/guild_registry.py:57:0)
 

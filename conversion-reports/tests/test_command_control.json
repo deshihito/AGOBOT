@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 53,
  "full": 27,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_command_control.py:10:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_command_control.py:11:0",
    "node": "Import",
@@ -40,7 +34,7 @@
    "src": "tests/test_command_control.py:61:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `fake_user` has unannotated parameter(s): user_id, administrator, manage_guild"
   },
   {
    "src": "tests/test_command_control.py:69:0",
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_command_control.py:10:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_command_control.py:12:0",

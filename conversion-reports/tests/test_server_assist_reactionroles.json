@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 37,
  "full": 16,
- "partial": 7,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_reactionroles.py:7:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_server_assist_reactionroles.py:8:0",
    "node": "Import",
@@ -40,7 +34,7 @@
    "src": "tests/test_server_assist_reactionroles.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles, discover_features"
+   "reason": "project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:21:0",
@@ -109,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_reactionroles.py:7:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:13:4",

@@ -1,6 +1,6 @@
 //! core/game/hub/party_ranking.py と /game のランキング表示のテスト。偽の Supabase で動かし、通信はしない。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_party_ranking.py:3:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_party_ranking.py:4:0)
 

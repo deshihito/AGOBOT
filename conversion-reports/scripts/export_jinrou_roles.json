@@ -2,8 +2,8 @@
  "source": "scripts/export_jinrou_roles.py",
  "from": "python",
  "to": "rust",
- "total": 188,
- "full": 150,
+ "total": 182,
+ "full": 144,
  "partial": 16,
  "unsupported": [
   {
@@ -45,14 +45,14 @@
   {
    "src": "scripts/export_jinrou_roles.py:47:11",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "scripts/export_jinrou_roles.py:47:48",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "scripts/export_jinrou_roles.py:48:24",

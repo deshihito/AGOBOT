@@ -238,8 +238,9 @@ pub use crate::core::vc::globalvc::lang::LANG_OVERRIDE_KEY;
 pub use crate::core::vc::globalvc::lang::LOCALE_LABELS;
 
 pub use crate::core::vc::globalvc::textlink::_persist_text_links;
+pub use crate::core::vc::globalvc::textlink::_remove_text_link;
 pub use crate::core::vc::globalvc::textlink::TextLink;
-// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): logger, ROOM_TEXT_LINKS, CHANNEL_TO_ROOM, _text_link_to_dict, _restore_text_links, _remove_text_link (core/vc/globalvc/entry.py:36:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): logger, ROOM_TEXT_LINKS, CHANNEL_TO_ROOM, _text_link_to_dict, _restore_text_links (core/vc/globalvc/entry.py:36:0)
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): logger, _RoomJoinButton, _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView (core/vc/globalvc/entry.py:37:0)
 

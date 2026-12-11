@@ -63,7 +63,7 @@ impl __XlateLogger {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): shared_asset_path (core/vc/music/hrtf.py:12:0)
+pub use crate::core::paths::shared_asset_path;
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/hrtf.py:14:0)
 
@@ -71,7 +71,8 @@ impl __XlateLogger {
 
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
-    let mut _HRTF_PATH = shared_asset_path("hrtf", "kemar_hrir_48k.npz");
+    let mut _HRTF_PATH =
+        shared_asset_path(vec!["hrtf".to_string(), "kemar_hrir_48k.npz".to_string()]);
     let mut _ELEVATION_TO_Y = HashMap::from([(-30, -4.0), (0, 0.0), (30, 4.0)]);
     let mut _cache = ();
 }

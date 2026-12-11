@@ -537,6 +537,12 @@ pub fn areas_text(event: QuakeEvent) -> String {
 
 // UNIMPLEMENTED: class EarthquakePostView: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/earthquake/render.py:66:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/earthquake/render.py:104:0)
+pub fn build_post_view(
+    event: QuakeEvent,
+    badge_png: Option<Vec<u8>>,
+    map_png: Option<Vec<u8>>,
+) -> EarthquakePostView {
+    EarthquakePostView::new(event, badge_png, map_png)
+}
 
 fn main() {}

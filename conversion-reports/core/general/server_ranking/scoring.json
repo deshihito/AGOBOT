@@ -28,13 +28,13 @@
    "src": "core/general/server_ranking/scoring.py:73:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `aggregate_guild` has unannotated parameter(s): snapshot, today"
   },
   {
    "src": "core/general/server_ranking/scoring.py:112:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_rows` has unannotated parameter(s): snapshots, today, opted_out"
   },
   {
    "src": "core/general/server_ranking/scoring.py:145:0",

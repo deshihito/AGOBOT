@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 30,
  "full": 7,
- "partial": 1,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_seizon.py:7:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_seizon.py:8:0",
    "node": "Import",
@@ -141,6 +135,12 @@
  ],
  "partial_notes": [
   {
+   "src": "tests/test_seizon.py:7:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
    "src": "tests/test_seizon.py:9:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -149,5 +149,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

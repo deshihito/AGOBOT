@@ -2,8 +2,8 @@
  "source": "core/general/exp/levelup_card.py",
  "from": "python",
  "to": "rust",
- "total": 97,
- "full": 85,
+ "total": 96,
+ "full": 83,
  "partial": 1,
  "unsupported": [
   {
@@ -35,6 +35,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup_card.py:67:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/exp/levelup_card.py:68:16",

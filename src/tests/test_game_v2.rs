@@ -4,7 +4,8 @@
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_game_v2.py:5:0)
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_gauge, render_tiles (tests/test_game_v2.py:7:0)
+pub use crate::core::game::hub::board_image::render_gauge;
+pub use crate::core::game::hub::board_image::render_tiles;
 
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
 // UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (tests/test_game_v2.py:8:0)

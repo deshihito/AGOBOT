@@ -2,8 +2,8 @@
  "source": "tests/test_sns_live.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 20,
+ "total": 41,
+ "full": 24,
  "partial": 6,
  "unsupported": [
   {
@@ -19,10 +19,22 @@
    "reason": "project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, get_sns_settings, sns_youtube_kind_allowed"
   },
   {
-   "src": "tests/test_sns_live.py:60:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "tests/test_sns_live.py:61:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_sns_live.py:61:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "tests/test_sns_live.py:61:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
   },
   {
    "src": "tests/test_sns_live.py:64:0",

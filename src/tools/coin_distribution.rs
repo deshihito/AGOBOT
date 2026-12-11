@@ -454,12 +454,12 @@ pub fn fetch_balances() -> Vec<i64> {
 
 pub fn fetch_token_balances(market_json: &PathBuf) -> HashMap<String, f64> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (tools/coin_distribution.py:109:4)
-    let mut balances = if raw.is_object() {
+    let mut balances = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         raw.get("balances")
     } else {
         ()
     };
-    if !(balances.is_object()) {
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
         return HashMap::new();
     }
     balances
@@ -467,7 +467,8 @@ pub fn fetch_token_balances(market_json: &PathBuf) -> HashMap<String, f64> {
         .into_iter()
         .filter_map(|__comp_item| {
             let (uid, amount) = __comp_item.clone();
-            if isinstance(amount, (int, float)) && amount > 0 {
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && amount > 0
+            {
                 Some((format!("{}", uid), (amount as f64)))
             } else {
                 None

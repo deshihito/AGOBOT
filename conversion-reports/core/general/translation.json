@@ -28,7 +28,7 @@
    "src": "core/general/translation.py:59:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `translation_settings_update` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/translation.py:68:0",

@@ -276,7 +276,11 @@ pub fn main() {
             for path in folder.rglob("*.py") {
                 // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (scripts/generate_l10n_catalog.py:12:8)
                 for node in ast.walk(tree) {
-                    if !(isinstance(node, ast.Constant)) || !(node.value.is_string()) {
+                    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+                        || !(todo!(
+                            "UNIMPLEMENTED: isinstance target/class is not statically known"
+                        ))
+                    {
                         continue;
                     }
                     let mut value = node.value;
@@ -298,7 +302,7 @@ pub fn main() {
                         serde_json::json!({ "text": value, "locations": vec![] }),
                     );
                     let mut locations = entry["locations"];
-                    if !(locations.is_array()) {
+                    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
                         __xlate_raise("AssertionError", String::new());
                     }
                     if ((locations).len() as i64) < 5 {

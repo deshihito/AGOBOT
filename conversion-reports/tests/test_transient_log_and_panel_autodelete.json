@@ -2,16 +2,10 @@
  "source": "tests/test_transient_log_and_panel_autodelete.py",
  "from": "python",
  "to": "rust",
- "total": 21,
- "full": 4,
- "partial": 0,
+ "total": 24,
+ "full": 5,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:10:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:11:0",
    "node": "Import",
@@ -52,7 +46,7 @@
    "src": "tests/test_transient_log_and_panel_autodelete.py:23:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_ctx` has unannotated parameter(s): send_result"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:34:0",
@@ -91,10 +85,10 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:150:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_message` cannot be determined uniquely from its return statements"
+   "src": "tests/test_transient_log_and_panel_autodelete.py:151:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:154:0",
@@ -109,8 +103,29 @@
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:10:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:150:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_message` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:151:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

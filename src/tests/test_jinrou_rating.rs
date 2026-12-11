@@ -2,6 +2,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -104,10 +106,73 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 // import sys (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_jinrou_rating.py:3:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_jinrou_rating.py:4:0)
 
@@ -122,13 +187,43 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 pub struct FakeQuery {}
 impl FakeQuery {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): db, table (tests/test_jinrou_rating.py:18:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_jinrou_rating.py:21:4)
+    pub fn select(&self, _: Vec<Value>) -> FakeQuery {
+        self.op = "select";
+        self
+    }
     // UNIMPLEMENTED: function `insert` has unannotated parameter(s): values (tests/test_jinrou_rating.py:24:4)
     // UNIMPLEMENTED: function `update` has unannotated parameter(s): values (tests/test_jinrou_rating.py:27:4)
     // UNIMPLEMENTED: function `eq` has unannotated parameter(s): col, val (tests/test_jinrou_rating.py:30:4)
     // UNIMPLEMENTED: function `order` has unannotated parameter(s): col, desc (tests/test_jinrou_rating.py:33:4)
     // UNIMPLEMENTED: function `limit` has unannotated parameter(s): n (tests/test_jinrou_rating.py:36:4)
-    // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_jinrou_rating.py:39:4)
+    pub fn execute(&self) -> __XlateNamespace {
+        let mut rows = self.db.rows;
+        let mut r#match = rows
+            .into_iter()
+            .filter(|r| self.filters.items().into_iter().all(|(k, v)| r.get(k) == v))
+            .map(|r| r)
+            .collect::<Vec<_>>();
+        if self.op == "insert" {
+            let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+            rows.push(row);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::json!(vec![row]))]);
+        }
+        if self.op == "update" {
+            for r in r#match {
+                r.update(self.values);
+            }
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::json!(r#match))]);
+        }
+        if self.order_desc {
+            let (mut col, mut desc) = self.order_desc;
+            r#match = {
+                let mut __v = r#match.clone();
+                __v.sort();
+                __v
+            };
+        }
+        __XlateNamespace::new(vec![("data".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|r| dict(r)).collect::<Vec<_>>()))])
+    }
 }
 
 // UNIMPLEMENTED: class FakeDB: field `rows` has no usable type annotation (from the __init__ parameter) (tests/test_jinrou_rating.py:56:0)

@@ -2,8 +2,8 @@
  "source": "core/game/hub/game_v2.py",
  "from": "python",
  "to": "rust",
- "total": 112,
- "full": 98,
+ "total": 113,
+ "full": 100,
  "partial": 2,
  "unsupported": [
   {
@@ -40,13 +40,7 @@
    "src": "core/game/hub/game_v2.py:184:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/game/hub/game_v2.py:205:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
+   "reason": "function `board_image_panel` has unannotated parameter(s): timeout"
   },
   {
    "src": "core/game/hub/game_v2.py:212:0",

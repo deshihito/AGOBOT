@@ -8,7 +8,7 @@
 
 // UNIMPLEMENTED: class TranslationToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/general/translation.py:42:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/translation.py:59:0)
+// UNIMPLEMENTED: return type of `translation_settings_update` cannot be determined uniquely from its return statements (core/general/translation.py:59:0)
 
 // UNIMPLEMENTED: class TranslationView: inheritance from discord.ui.View is not supported in v1 (core/general/translation.py:68:0)
 

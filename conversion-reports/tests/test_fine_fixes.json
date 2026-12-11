@@ -88,7 +88,7 @@
    "src": "tests/test_fine_fixes.py:84:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_circulation` has unannotated parameter(s): wallet, steal_rng"
   },
   {
    "src": "tests/test_fine_fixes.py:104:0",

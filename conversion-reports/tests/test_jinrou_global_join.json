@@ -2,16 +2,10 @@
  "source": "tests/test_jinrou_global_join.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 20,
- "partial": 6,
+ "total": 45,
+ "full": 31,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_jinrou_global_join.py:5:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_jinrou_global_join.py:6:0",
    "node": "Import",
@@ -23,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `__init__` has unannotated parameter(s): cid"
-  },
-  {
-   "src": "tests/test_jinrou_global_join.py:20:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
    "src": "tests/test_jinrou_global_join.py:24:0",
@@ -73,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:5:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_jinrou_global_join.py:7:0",

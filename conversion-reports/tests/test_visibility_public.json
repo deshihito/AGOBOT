@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 24,
  "full": 8,
- "partial": 1,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_visibility_public.py:15:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_visibility_public.py:16:0",
    "node": "Import",
@@ -40,7 +34,7 @@
    "src": "tests/test_visibility_public.py:44:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `find_button` has unannotated parameter(s): view, custom_id, label"
   },
   {
    "src": "tests/test_visibility_public.py:53:0",
@@ -103,9 +97,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_visibility_public.py:15:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

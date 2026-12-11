@@ -251,11 +251,11 @@ pub const DRAW_WINDOW: i64 = 50;
 
 pub const DRAW_ATTEMPTS: i64 = 3;
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/commentgacha/cog.py:54:0)
+// UNIMPLEMENTED: function `_eligible` has unannotated parameter(s): message, exclude_id (core/general/commentgacha/cog.py:54:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/commentgacha/cog.py:80:0)
+// UNIMPLEMENTED: function `_edge_message` has unannotated parameter(s): channel (core/general/commentgacha/cog.py:80:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/commentgacha/cog.py:93:0)
+// UNIMPLEMENTED: function `draw_random_message` has unannotated parameter(s): channel, exclude_id (core/general/commentgacha/cog.py:93:0)
 
 pub const _ZERO_WIDTH: &str = "​";
 

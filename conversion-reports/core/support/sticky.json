@@ -46,7 +46,7 @@
    "src": "core/support/sticky.py:259:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `send_sticky_panel` has unannotated parameter(s): guild"
   }
  ],
  "partial_notes": [],

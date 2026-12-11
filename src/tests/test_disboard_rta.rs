@@ -4,7 +4,7 @@
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_disboard_rta.py:4:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_disboard_rta.py:5:0)
 

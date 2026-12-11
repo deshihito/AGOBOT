@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 56,
  "full": 16,
- "partial": 14,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "tests/test_safety_misc.py:21:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_safety_misc.py:22:0",
    "node": "Import",
@@ -106,7 +100,7 @@
    "src": "tests/test_safety_misc.py:374:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `_block_only` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_safety_misc.py:385:0",
@@ -205,6 +199,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_misc.py:21:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_safety_misc.py:23:0",

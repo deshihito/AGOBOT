@@ -132,9 +132,10 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // project import `core.general` resolved via crate::
 
+pub use crate::core::general::bg_cutout::create_bgcut_token;
 pub use crate::core::general::bg_cutout::BgCutoutMixin;
 pub use crate::core::general::bg_cutout::BG_CUTOUT_RESULTS_NAMESPACE;
-// UNIMPLEMENTED: project import `core.general.bg_cutout` has unresolved symbol(s): BG_CUTOUT_TTL_SECONDS, bgcut_result_post_plan, bgcut_result_text, create_bgcut_token, verify_bgcut_token (tests/test_bg_cutout.py:26:0)
+// UNIMPLEMENTED: project import `core.general.bg_cutout` has unresolved symbol(s): BG_CUTOUT_TTL_SECONDS, bgcut_result_post_plan, bgcut_result_text, verify_bgcut_token (tests/test_bg_cutout.py:26:0)
 
 pub const _TEST_KEY: &str = "test-bot-api-key";
 
@@ -154,7 +155,7 @@ pub const _TEST_KEY: &str = "test-bot-api-key";
 
 pub const _NOW: f64 = 1700100000.0;
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_bg_cutout.py:221:0)
+// UNIMPLEMENTED: return type of `_record` cannot be determined uniquely from its return statements (tests/test_bg_cutout.py:221:0)
 
 // UNIMPLEMENTED: class _FakeKv: field `records` has no usable type annotation (from the __init__ parameter) (tests/test_bg_cutout.py:244:0)
 

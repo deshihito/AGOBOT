@@ -2,8 +2,8 @@
  "source": "tools/pr_overwrite_guard.py",
  "from": "python",
  "to": "rust",
- "total": 573,
- "full": 509,
+ "total": 602,
+ "full": 535,
  "partial": 28,
  "unsupported": [
   {
@@ -13,10 +13,28 @@
    "reason": "import `argparse` has no Rust mapping"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:62:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "tools/pr_overwrite_guard.py:64:16",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:63:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:63:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `subprocess.run` has no rule"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:64:16",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "tools/pr_overwrite_guard.py:73:15",

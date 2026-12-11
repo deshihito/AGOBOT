@@ -64,9 +64,9 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: class AttachmentWaitCancelView: inheritance from discord.ui.View is not supported in v1 (core/general/attachment_wait.py:18:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/attachment_wait.py:44:0)
+// UNIMPLEMENTED: function `wait_for_attachment` has unannotated parameter(s): bot, check, event (core/general/attachment_wait.py:44:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/attachment_wait.py:67:0)
+// UNIMPLEMENTED: function `edit_original_response_quietly` has unannotated parameter(s): interaction (core/general/attachment_wait.py:67:0)
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.general.attachment_wait");

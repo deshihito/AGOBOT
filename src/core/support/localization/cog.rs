@@ -91,7 +91,7 @@ pub fn install_discord_localization() {
         if original.is_none() || getattr(original, "_agobot_localized", false) {
             continue;
         }
-        // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/localization/cog.py:43:8)
+        // UNIMPLEMENTED: function `localized` has unannotated parameter(s): self, __original (core/support/localization/cog.py:43:8)
         localized._agobot_localized = true;
         setattr(cls, method_name, localized);
     }

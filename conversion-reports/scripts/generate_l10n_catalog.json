@@ -2,8 +2,8 @@
  "source": "scripts/generate_l10n_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 127,
- "full": 104,
+ "total": 121,
+ "full": 96,
  "partial": 6,
  "unsupported": [
   {
@@ -51,8 +51,14 @@
   {
    "src": "scripts/generate_l10n_catalog.py:17:19",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "scripts/generate_l10n_catalog.py:17:57",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "scripts/generate_l10n_catalog.py:20:71",
@@ -71,6 +77,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "scripts/generate_l10n_catalog.py:26:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "scripts/generate_l10n_catalog.py:28:36",

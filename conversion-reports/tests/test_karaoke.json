@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 18,
  "full": 3,
- "partial": 1,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_karaoke.py:8:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_karaoke.py:9:0",
    "node": "Import",
@@ -97,9 +91,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_karaoke.py:8:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

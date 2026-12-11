@@ -2,21 +2,15 @@
  "source": "tests/test_bump_rta_slowest.py",
  "from": "python",
  "to": "rust",
- "total": 32,
- "full": 10,
- "partial": 1,
+ "total": 39,
+ "full": 14,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_bump_rta_slowest.py:1:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_bump_rta_slowest.py:3:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:4:0",
@@ -70,13 +64,7 @@
    "src": "tests/test_bump_rta_slowest.py:168:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "tests/test_bump_rta_slowest.py:175:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_message` cannot be determined uniquely from its return statements"
+   "reason": "function `seed_pending` has unannotated parameter(s): db, bump_at, message_id, user_id"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:180:0",
@@ -94,13 +82,13 @@
    "src": "tests/test_bump_rta_slowest.py:222:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `board_rows` has unannotated parameter(s): cog"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:228:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `board_embed` has unannotated parameter(s): cog"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:235:0",
@@ -139,9 +127,41 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:3:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:175:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_message` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:176:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:177:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:177:55",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

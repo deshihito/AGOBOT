@@ -13,7 +13,7 @@
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_exp_save.py:12:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_exp_save.py:13:0)
 
@@ -27,7 +27,7 @@
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_exp_save.py:19:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_exp_save.py:22:0)
+// UNIMPLEMENTED: return type of `_user` cannot be determined uniquely from its return statements (tests/test_exp_save.py:22:0)
 
 // UNIMPLEMENTED: class _FakeChannel: field `voice_states` has no usable type annotation (from the __init__ parameter) (tests/test_exp_save.py:34:0)
 

@@ -182,15 +182,15 @@ pub const _TEXT_SUB: (i64, i64, i64) = (122, 110, 94);
 
 // UNIMPLEMENTED: function `_centered` has unannotated parameter(s): draw, font, fill (core/general/garden/render.py:56:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/garden/render.py:61:0)
+// UNIMPLEMENTED: function `_draw_pot` has unannotated parameter(s): draw (core/general/garden/render.py:61:0)
 
 // UNIMPLEMENTED: function `_draw_seed` has unannotated parameter(s): draw (core/general/garden/render.py:83:0)
 
 // UNIMPLEMENTED: function `_draw_sprout` has unannotated parameter(s): draw, rng (core/general/garden/render.py:89:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/garden/render.py:97:0)
+// UNIMPLEMENTED: function `_draw_grass` has unannotated parameter(s): draw, rng (core/general/garden/render.py:97:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/garden/render.py:115:0)
+// UNIMPLEMENTED: function `_draw_tree` has unannotated parameter(s): draw, rng (core/general/garden/render.py:115:0)
 
 pub fn _bonsai_trunk_points(r#trait: String, cx: f64, base_y: f64, height: f64) -> Vec<(f64, f64)> {
     let mut steps = 24;

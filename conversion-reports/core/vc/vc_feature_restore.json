@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 72,
  "full": 54,
- "partial": 2,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "core/vc/vc_feature_restore.py:20:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "core/vc/vc_feature_restore.py:37:0",
    "node": "Function",
@@ -100,7 +94,7 @@
    "src": "core/vc/vc_feature_restore.py:133:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_entry` has unannotated parameter(s): voice_channel_id, text_channel_id, user, settings"
   }
  ],
  "partial_notes": [
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:20:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   }
  ],
  "llm_filled": 0,

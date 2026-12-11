@@ -22,13 +22,13 @@
    "src": "core/general/attachment_wait.py:44:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `wait_for_attachment` has unannotated parameter(s): bot, check, event"
   },
   {
    "src": "core/general/attachment_wait.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `edit_original_response_quietly` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

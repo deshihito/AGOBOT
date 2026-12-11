@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 117,
  "full": 89,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_earthquake.py:11:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_earthquake.py:12:0",
    "node": "Import",
@@ -46,7 +40,7 @@
    "src": "tests/test_earthquake.py:35:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `make_report` has unannotated parameter(s): occurred, issued, name, magnitude, depth, max_scale, tsunami, points, code"
   },
   {
    "src": "tests/test_earthquake.py:85:0",
@@ -106,7 +100,7 @@
    "src": "tests/test_earthquake.py:317:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `update` has unannotated parameter(s): guild_id, section"
   },
   {
    "src": "tests/test_earthquake.py:328:0",
@@ -139,6 +133,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_earthquake.py:11:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
    "src": "tests/test_earthquake.py:13:0",

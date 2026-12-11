@@ -2,15 +2,15 @@
  "source": "core/game/othello/cog.py",
  "from": "python",
  "to": "rust",
- "total": 72,
- "full": 39,
+ "total": 73,
+ "full": 41,
  "partial": 6,
  "unsupported": [
   {
    "src": "core/game/othello/cog.py:7:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, asset_path"
+   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH"
   },
   {
    "src": "core/game/othello/cog.py:9:0",
@@ -161,12 +161,6 @@
    "node": "ListComp",
    "rule": "py-list-comprehension",
    "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "core/game/othello/cog.py:26:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `asset_path` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

@@ -16,7 +16,7 @@
    "src": "tests/test_nav_opt_small.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "return type of `read` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_nav_opt_small.py:14:0",

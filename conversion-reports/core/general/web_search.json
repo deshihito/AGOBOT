@@ -2,9 +2,9 @@
  "source": "core/general/web_search.py",
  "from": "python",
  "to": "rust",
- "total": 271,
- "full": 220,
- "partial": 10,
+ "total": 457,
+ "full": 377,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/web_search.py:6:0",
@@ -169,10 +169,166 @@
    "reason": "function `_fetch_html` has unannotated parameter(s): session"
   },
   {
-   "src": "core/general/web_search.py:149:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/web_search.py:154:49",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `quote_plus` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/web_search.py:155:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/web_search.py:157:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BeautifulSoup` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/web_search.py:159:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:160:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select_one` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:161:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:166:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select_one` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:168:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/web_search.py:168:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_text` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:168:21",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/general/web_search.py:170:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/web_search.py:170:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_text` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:170:23",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/general/web_search.py:178:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `quote_plus` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/web_search.py:179:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/web_search.py:181:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BeautifulSoup` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/web_search.py:182:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:183:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select_one` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:184:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:189:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select_one` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:189:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select_one` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:191:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/web_search.py:191:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_text` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:191:21",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/general/web_search.py:193:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/web_search.py:193:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_text` has no rule"
+  },
+  {
+   "src": "core/general/web_search.py:193:23",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/web_search.py:201:11",
@@ -235,10 +391,10 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/general/web_search.py:210:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "core/general/web_search.py:214:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/general/web_search.py:18:10",
@@ -289,6 +445,18 @@
    "node": "Call",
    "rule": "py-stdlib-base64",
    "reason": "invalid base64 input is not rejected like CPython"
+  },
+  {
+   "src": "core/general/web_search.py:159:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/web_search.py:182:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/general/web_search.py:203:4",

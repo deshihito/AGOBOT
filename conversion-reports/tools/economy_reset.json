@@ -2,9 +2,9 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 62,
- "full": 39,
- "partial": 7,
+ "total": 223,
+ "full": 176,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tools/economy_reset.py:28:0",
@@ -76,7 +76,7 @@
    "src": "tools/economy_reset.py:184:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function apply_reset: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "tools/economy_reset.py:227:0",
@@ -91,16 +91,124 @@
    "reason": "function `_print_summary` has unannotated parameter(s): summary"
   },
   {
-   "src": "tools/economy_reset.py:260:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "src": "tools/economy_reset.py:262:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tools/economy_reset.py:315:21",
+   "src": "tools/economy_reset.py:262:13",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "module function `argparse.ArgumentParser` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:264:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/economy_reset.py:264:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:266:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/economy_reset.py:266:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:269:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/economy_reset.py:269:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:271:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/economy_reset.py:271:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_argument` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:273:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_args` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:276:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `error` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:290:8",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/economy_reset.py:299:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `home` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:300:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `now` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:300:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strftime` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:302:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `today` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:302:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:308:8",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tools/economy_reset.py:308:8",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [

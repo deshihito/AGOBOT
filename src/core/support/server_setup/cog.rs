@@ -7,6 +7,10 @@
 //!   4. まとめ: 設定内容と、機能ごとに Bot に足りない権限
 //! 設定は core/support/guild_settings.py（Supabase の bot_kv。使えないときはローカルの JSON）に保存する。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -389,7 +393,13 @@ pub const _WELCOME_PANELS: &[(&str, (&str, &str))] = &[
 
 // UNIMPLEMENTED: class WelcomeView: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/server_setup/cog.py:193:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_setup/cog.py:273:0)
+pub fn build_welcome_view(
+    bot_name: String,
+    locale: String,
+    kwargs: HashMap<String, Value>,
+) -> WelcomeView {
+    WelcomeView::new(bot_name, locale, (), (), false, false)
+}
 
 // UNIMPLEMENTED: function `_welcomed_recently` has unannotated parameter(s): onboarding, now (core/support/server_setup/cog.py:277:0)
 
@@ -397,7 +407,7 @@ pub const _WELCOME_PANELS: &[(&str, (&str, &str))] = &[
 
 // UNIMPLEMENTED: function `_channel_missing` has unannotated parameter(s): channel, me, names (core/support/server_setup/cog.py:296:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_setup/cog.py:305:0)
+// UNIMPLEMENTED: function `check_permissions` has unannotated parameter(s): guild, channel, auth, global_channel_ids (core/support/server_setup/cog.py:305:0)
 
 // UNIMPLEMENTED: function `format_permission_report` has unannotated parameter(s): results (core/support/server_setup/cog.py:366:0)
 

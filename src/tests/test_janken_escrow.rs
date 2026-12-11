@@ -4,7 +4,7 @@
 //! 精算前にプロセスが再起動したら起動時返金 (_refund_orphaned) で全額戻る。
 //! 再起動は「新しい cog インスタンス + ディスクから読み直した台帳」で模擬する。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_janken_escrow.py:8:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_janken_escrow.py:9:0)
 

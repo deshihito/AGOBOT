@@ -12,7 +12,7 @@ pub const QUESTIONS: &[&[(&str, &str)]] = &[&[("category", "一般常識"), ("q"
 
 pub struct QuizSource {}
 impl QuizSource {
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/quiz/quiz_bank.py:65:4)
+    // UNIMPLEMENTED: function `get_questions` has unannotated parameter(s): rng (core/game/quiz/quiz_bank.py:65:4)
 }
 
 // UNIMPLEMENTED: class BankQuizSource: inheritance from QuizSource is not supported in v1 (core/game/quiz/quiz_bank.py:69:0)

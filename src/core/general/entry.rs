@@ -197,7 +197,8 @@ pub use crate::core::general::miq::miq::_MIQ_JP_PROBE;
 pub use crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS;
 // UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _MIQ_CUSTOM_EMOJI, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATA, _MIQ_EMOJI_PATH_CACHE, _MIQ_FONTS_CACHE, _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _MIQ_LOCK, _MIQ_NO_LINE_START, _MIQ_REPO_FONT, _miq_contrast, _miq_draw_centered, _miq_fallback_fonts, _miq_fit, _miq_font_cmap, _miq_is_image_attachment, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_sticker_renderable, _miq_unit_font, _miq_unit_width, _miq_wrap (core/general/entry.py:72:0)
 
-// UNIMPLEMENTED: project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_draw_vertical, _miq_fit_vertical, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_special_font_path, _miq_star4, _miq_star5, _miq_vertical_columns (core/general/entry.py:73:0)
+pub use crate::core::general::miq::miq_styles::_miq_special_font_path;
+// UNIMPLEMENTED: project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_draw_vertical, _miq_fit_vertical, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_star4, _miq_star5, _miq_vertical_columns (core/general/entry.py:73:0)
 
 pub use crate::core::general::miq::miq_cards::_MIQ_CARD_FRAME_STOPS;
 pub use crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES;

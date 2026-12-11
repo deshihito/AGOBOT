@@ -12,7 +12,7 @@
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_economy_copy_trim.py:12:0)
+// import types (SimpleNamespace mapped)
 
 // project import `core.game` resolved via crate::
 

@@ -154,7 +154,7 @@
    "src": "core/leaderboard_image.py:190:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_card_rect` has unannotated parameter(s): draw, box, fill, border"
   },
   {
    "src": "core/leaderboard_image.py:200:0",
@@ -172,25 +172,25 @@
    "src": "core/leaderboard_image.py:230:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `render_leaderboard_png` has unannotated parameter(s): sections, accent, highlight_user_id, avatars"
   },
   {
    "src": "core/leaderboard_image.py:250:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_draw_leaderboard` has unannotated parameter(s): title, sections, accent, subtitle, podium, highlight_user_id, avatars, empty_text"
   },
   {
    "src": "core/leaderboard_image.py:305:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_draw_podium` has unannotated parameter(s): draw, img, top_rows, y, avatars, highlight_user_id, accent"
   },
   {
    "src": "core/leaderboard_image.py:347:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `_draw_row` has unannotated parameter(s): draw, img, row, rank, y, avatars, highlight_user_id, accent"
   },
   {
    "src": "core/leaderboard_image.py:383:0",

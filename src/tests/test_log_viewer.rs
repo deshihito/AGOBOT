@@ -2,7 +2,7 @@
 //!
 //! bot.log_buffer のフェイクで、行数指定・重要度フィルタ・エラー分岐を固定する。
 
-// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_log_viewer.py:6:0)
+// import types (SimpleNamespace mapped)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_log_viewer.py:7:0)
 

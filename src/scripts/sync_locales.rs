@@ -414,14 +414,24 @@ pub async fn sync_target(
     Some(path)
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (scripts/sync_locales.py:79:0)
+// UNIMPLEMENTED: function git: return type annotation has no Rust equivalent in v1 (scripts/sync_locales.py:79:0)
 
 pub fn commit_and_push(paths: Vec<PathBuf>, message: String, push: bool, remote: String) {
     if !(!(paths).is_empty()) {
         println!("{}", "No locale files changed; nothing to commit");
         return;
     }
-    if git("diff", "--cached", "--quiet").returncode != 0 {
+    if git(
+        vec![
+            "diff".to_string(),
+            "--cached".to_string(),
+            "--quiet".to_string(),
+        ],
+        false,
+    )
+    .returncode
+        != 0
+    {
         __xlate_raise(
             "RuntimeError",
             format!(
@@ -493,21 +503,36 @@ pub fn commit_and_push(paths: Vec<PathBuf>, message: String, push: bool, remote:
         "--",
         todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
     );
-    if git("diff", "--cached", "--quiet").returncode == 0 {
+    if git(
+        vec![
+            "diff".to_string(),
+            "--cached".to_string(),
+            "--quiet".to_string(),
+        ],
+        false,
+    )
+    .returncode
+        == 0
+    {
         println!("{}", "No locale changes detected; nothing to commit");
         return;
     }
-    git("commit", "-m", message);
+    git(vec!["commit".to_string(), "-m".to_string(), message], true);
     println!("Committed {}", relative_paths.join(", "));
     if push {
-        let mut branch = git("branch", "--show-current").stdout.strip();
+        let mut branch = git(
+            vec!["branch".to_string(), "--show-current".to_string()],
+            true,
+        )
+        .stdout
+        .strip();
         if !(branch) {
             __xlate_raise(
                 "RuntimeError",
                 format!("{}", "Refusing to push from a detached HEAD"),
             );
         }
-        git("push", remote, branch);
+        git(vec!["push".to_string(), remote, branch], true);
         println!("Pushed {}/{}", remote, branch);
     }
 }
@@ -565,7 +590,17 @@ pub async fn __py_main() -> i64 {
         return 1;
     }
     if args.git_commit || args.git_push {
-        if git("diff", "--cached", "--quiet").returncode != 0 {
+        if git(
+            vec![
+                "diff".to_string(),
+                "--cached".to_string(),
+                "--quiet".to_string(),
+            ],
+            false,
+        )
+        .returncode
+            != 0
+        {
             eprintln!(
                 "{}",
                 "Locale sync stopped: staged Git changes already exist"

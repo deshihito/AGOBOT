@@ -124,7 +124,7 @@
    "src": "core/support/server_assist/features/webhookbuilder.py:86:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `post_via_webhook` has unannotated parameter(s): channel"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:107:0",

@@ -1144,14 +1144,20 @@ pub async fn _process(answer: String) -> LatexResult {
     }
     let mut images: Vec<MathImage> = vec![];
     for part in parts {
-        if !(isinstance(part, _Formula)) {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
             continue;
         }
         part.text = (_resolve(part, images)).await;
     }
     let mut text = parts
         .into_iter()
-        .map(|p| if p.is_string() { p } else { p.text })
+        .map(|p| {
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                p
+            } else {
+                p.text
+            }
+        })
         .join("");
     text = __XlatePattern::new(&"\\n{3,}").sub(&"\n\n", &text);
     LatexResult::new(text, images)

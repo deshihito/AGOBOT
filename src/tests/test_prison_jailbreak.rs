@@ -20,7 +20,7 @@
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_prison_jailbreak.py:17:0)
+// import types (SimpleNamespace mapped)
 
 // project import `core.game.hub` resolved via crate::
 

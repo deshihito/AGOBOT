@@ -2,16 +2,10 @@
  "source": "tests/test_levelup_notify.py",
  "from": "python",
  "to": "rust",
- "total": 23,
- "full": 8,
- "partial": 0,
+ "total": 42,
+ "full": 18,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_levelup_notify.py:15:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "import `types` has runtime use (types) and is not erased"
-  },
   {
    "src": "tests/test_levelup_notify.py:16:0",
    "node": "Import",
@@ -46,19 +40,13 @@
    "src": "tests/test_levelup_notify.py:53:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `fake_channel` has unannotated parameter(s): cid, view, send, attach"
   },
   {
    "src": "tests/test_levelup_notify.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `fake_guild` has unannotated parameter(s): channels"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:77:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `fake_user` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_levelup_notify.py:81:0",
@@ -79,10 +67,22 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_levelup_notify.py:183:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `fake_panel_interaction` cannot be determined uniquely from its return statements"
+   "src": "tests/test_levelup_notify.py:192:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:193:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:195:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_levelup_notify.py:199:0",
@@ -97,8 +97,65 @@
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_levelup_notify.py:15:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:77:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_user` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:78:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:183:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_panel_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:184:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:187:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:189:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:191:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:195:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -682,7 +682,7 @@ impl PanelMixin {
     // UNIMPLEMENTED: function _eq_choices: return type annotation has no Rust equivalent in v1 (core/vc/music/panel.py:194:4)
     // UNIMPLEMENTED: return type of `_volume_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:206:4)
     // UNIMPLEMENTED: return type of `_speed_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:217:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/panel.py:229:4)
+    // UNIMPLEMENTED: return type of `_spatial_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:229:4)
     pub async fn _spatial_panel(&self, r: Responder, guild_id: i64) {
         let mut view = SpatialControlView(self, guild_id);
         (r.send()).await;

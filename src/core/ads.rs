@@ -236,7 +236,18 @@ impl Creative {
 
 // UNIMPLEMENTED: function `partner_creatives_from_records` has unannotated parameter(s): records (core/ads.py:104:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/ads.py:141:0)
+pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/ads.py:147:4)
+    let mut now_mono = __xlate_monotonic();
+    if !(force) && _partner_loaded_at.is_some() && now_mono - _partner_loaded_at < CACHE_TTL_SECONDS
+    {
+        return _partner_creatives.into_iter().collect::<Vec<_>>();
+    }
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/ads.py:155:4)
+    let mut _partner_creatives = creatives;
+    let mut _partner_loaded_at = now_mono;
+    creatives.into_iter().collect::<Vec<_>>()
+}
 
 pub fn _schedule_refresh() {
     // UNIMPLEMENTED: statement Global is not supported in v1 (core/ads.py:174:4)
@@ -248,7 +259,7 @@ pub fn _schedule_refresh() {
         return;
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/ads.py:182:4)
-    let mut _partner_refresh_task = r#loop.create_task(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+    let mut _partner_refresh_task = r#loop.create_task(refresh_partner_ads(false));
 }
 
 pub fn _pick_house() -> Option<Creative> {

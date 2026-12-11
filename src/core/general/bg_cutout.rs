@@ -951,9 +951,50 @@ pub fn _bgcut_signing_key() -> Option<Vec<u8>> {
     Some(if key { key.encode("utf-8") } else { () })
 }
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/bg_cutout.py:102:0)
+pub fn create_bgcut_token(
+    user_id: i64,
+    purpose: String,
+    guild_id: i64,
+    channel_id: i64,
+    now: Option<f64>,
+    job_id: Option<String>,
+) -> Option<(String, i64)> {
+    let mut key = _bgcut_signing_key();
+    if key.is_none() {
+        return None;
+    }
+    let mut issued = (if now.is_none() {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64()
+    } else {
+        now
+    } as i64);
+    let mut expires_at = issued + BG_CUTOUT_TTL_SECONDS;
+    let mut payload = serde_json::to_string(&serde_json::json!({ "u": (user_id as i64), "p": purpose, "g": (guild_id as i64), "c": (channel_id as i64), "j": ({ let __v = (job_id).clone(); if __v.is_some() { __v } else { String::from_utf8(__xlate_b64encode(&__xlate_random_bytes(12 as usize), true)).unwrap().trim_end_matches('=').to_string() } }), "exp": expires_at })).unwrap();
+    let mut signing_input = format!(
+        "{}.{}",
+        BG_CUTOUT_TOKEN_VERSION,
+        _b64url_encode(payload.as_bytes().to_vec())
+    );
+    let mut signature = __XlateHash {
+        algo: "sha256".to_string(),
+        data: Vec::new(),
+        precomputed: Some(__xlate_hmac_digest(
+            "sha256",
+            &key,
+            &signing_input.encode("ascii"),
+        )),
+    }
+    .digest();
+    Some((
+        format!("{}.{}", signing_input, _b64url_encode(signature)),
+        expires_at,
+    ))
+}
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/bg_cutout.py:134:0)
+// UNIMPLEMENTED: function verify_bgcut_token: return type annotation has no Rust equivalent in v1 (core/general/bg_cutout.py:134:0)
 
 pub fn bgcut_public_url(token: String) -> String {
     format!("{}/bgcut/{}", BG_CUTOUT_PUBLIC_BASE, token)
@@ -972,7 +1013,7 @@ pub const _RESULT_INT_FIELDS: (&str, &str, &str, &str, &str, &str, &str, &str) =
 
 // UNIMPLEMENTED: function `_result_record_ok` has unannotated parameter(s): record (core/general/bg_cutout.py:180:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/bg_cutout.py:203:0)
+// UNIMPLEMENTED: function `bgcut_result_post_plan` has unannotated parameter(s): records (core/general/bg_cutout.py:203:0)
 
 // UNIMPLEMENTED: class BgCutoutStartView: inheritance from discord.ui.View is not supported in v1 (core/general/bg_cutout.py:228:0)
 
@@ -991,7 +1032,37 @@ impl BgCutoutMixin {
         (self.bot.wait_until_ready()).await;
     }
     // UNIMPLEMENTED: return type of `_bgcut_result_channel` cannot be determined uniquely from its return statements (core/general/bg_cutout.py:347:4)
-    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/bg_cutout.py:359:4)
+    pub async fn _bgcut_post_pending_results(&self, now: Option<f64>) {
+        let mut kv = _get_results_kv();
+        let mut records = (kv.load_all()).await;
+        if !(records) {
+            return;
+        }
+        let (mut posts, mut discards) = bgcut_result_post_plan(
+            records,
+            if now.is_none() {
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64()
+            } else {
+                now
+            },
+        );
+        for key in discards {
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/bg_cutout.py:367:12)
+        }
+        for (key, record) in posts {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/bg_cutout.py:373:12)
+            let mut channel = (self._bgcut_result_channel((record["channel_id"] as i64))).await;
+            if channel.is_none() {
+                continue;
+            }
+            let mut file = discord.File(io.BytesIO(data));
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/bg_cutout.py:383:12)
+            (kv.delete(key)).await;
+        }
+    }
 }
 
 pub fn main() {

@@ -240,7 +240,13 @@ pub fn server_locale(guild_id: i64) -> String {
 
 pub fn lang_override(guild_id: i64) -> Option<String> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/vc/globalvc/lang.py:51:4)
-    Some(if raw.is_string() && raw { raw } else { () })
+    Some(
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && raw {
+            raw
+        } else {
+            ()
+        },
+    )
 }
 
 pub fn effective_filter_lang(guild_id: Option<i64>) -> Option<String> {

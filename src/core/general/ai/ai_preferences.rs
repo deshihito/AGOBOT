@@ -12,11 +12,14 @@ pub async fn ensure_loaded() {
 
 pub fn get_model(user_id: i64) -> Option<String> {
     let mut value = _store.load_local().get(format!("{}", user_id));
-    Some(if value.is_string() && value.strip() {
-        value
-    } else {
-        ()
-    })
+    Some(
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && value.strip()
+        {
+            value
+        } else {
+            ()
+        },
+    )
 }
 
 pub async fn set_model(user_id: i64, model: String) {
@@ -25,11 +28,14 @@ pub async fn set_model(user_id: i64, model: String) {
 
 pub fn get_image_model(user_id: i64) -> Option<String> {
     let mut value = _image_store.load_local().get(format!("{}", user_id));
-    Some(if value.is_string() && value.strip() {
-        value
-    } else {
-        ()
-    })
+    Some(
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && value.strip()
+        {
+            value
+        } else {
+            ()
+        },
+    )
 }
 
 pub async fn set_image_model(user_id: i64, model: String) {
@@ -38,11 +44,14 @@ pub async fn set_image_model(user_id: i64, model: String) {
 
 pub fn get_reasoning_effort(user_id: i64) -> Option<String> {
     let mut value = _reasoning_store.load_local().get(format!("{}", user_id));
-    Some(if value.is_string() && value.strip() {
-        value
-    } else {
-        ()
-    })
+    Some(
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && value.strip()
+        {
+            value
+        } else {
+            ()
+        },
+    )
 }
 
 pub async fn set_reasoning_effort(user_id: i64, effort: String) {

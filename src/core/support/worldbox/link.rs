@@ -354,7 +354,51 @@ pub fn build_union_settings_record(
 
 // UNIMPLEMENTED: function `global_reuse_channel_id` has unannotated parameter(s): global_channel_ids (core/support/worldbox/link.py:122:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/worldbox/link.py:135:0)
+pub fn build_link_status_fields(
+    mode: String,
+    channel_id: Option<String>,
+    channel_name: Option<String>,
+    global_channel_name: Option<String>,
+    has_nation: bool,
+    missing_bot_permissions: Vec<String>,
+) -> Vec<(String, String)> {
+    let mut fields: Vec<(String, String)> = vec![];
+    if mode.as_str() == "channel" {
+        if (channel_name).is_some() {
+            fields.push(("状態", format!("専用チャンネル連携中: #{}", channel_name)));
+        } else {
+            fields.push(("状態", "専用チャンネル連携中（連携先チャンネルが見つかりません。削除された可能性があります）"));
+        }
+    } else if mode.as_str() == "global" {
+        if (global_channel_name).is_some() {
+            fields.push((
+                "状態",
+                format!("グローバルチャット流用中: #{}", global_channel_name),
+            ));
+        } else {
+            fields.push(("状態", "グローバルチャット流用中（このサーバーのグローバルチャット連携チャンネルが見つかりません）"));
+        }
+    } else {
+        fields.push(("状態", "未連携"));
+    }
+    if !(has_nation) {
+        fields.push((
+            "WORLD BOX の国",
+            "まだ建国されていません（連携設定は保存され、建国後にそのまま有効になります）",
+        ));
+    }
+    if !(missing_bot_permissions).is_empty() {
+        fields.push((
+            "Bot の権限",
+            format!(
+                "{}{}",
+                "連携先チャンネルで足りない権限: ",
+                missing_bot_permissions.join("、")
+            ),
+        ));
+    }
+    fields
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

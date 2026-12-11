@@ -239,19 +239,19 @@ pub const _PLACEHOLDER_COLORS: (
 
 // UNIMPLEMENTED: function `_tint` has unannotated parameter(s): color (core/leaderboard_image.py:185:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:190:0)
+// UNIMPLEMENTED: function `_card_rect` has unannotated parameter(s): draw, box, fill, border (core/leaderboard_image.py:190:0)
 
 // UNIMPLEMENTED: function `_medal` has unannotated parameter(s): draw (core/leaderboard_image.py:200:0)
 
 // UNIMPLEMENTED: function `_version_of` has unannotated parameter(s): sections, avatars (core/leaderboard_image.py:216:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:230:0)
+// UNIMPLEMENTED: function `render_leaderboard_png` has unannotated parameter(s): sections, accent, highlight_user_id, avatars (core/leaderboard_image.py:230:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:250:0)
+// UNIMPLEMENTED: function `_draw_leaderboard` has unannotated parameter(s): title, sections, accent, subtitle, podium, highlight_user_id, avatars, empty_text (core/leaderboard_image.py:250:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:305:0)
+// UNIMPLEMENTED: function `_draw_podium` has unannotated parameter(s): draw, img, top_rows, y, avatars, highlight_user_id, accent (core/leaderboard_image.py:305:0)
 
-// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:347:0)
+// UNIMPLEMENTED: function `_draw_row` has unannotated parameter(s): draw, img, row, rank, y, avatars, highlight_user_id, accent (core/leaderboard_image.py:347:0)
 
 // UNIMPLEMENTED: function `fetch_avatar_bytes` has unannotated parameter(s): bot, user_ids (core/leaderboard_image.py:383:0)
 

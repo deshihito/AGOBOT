@@ -16,7 +16,7 @@
    "src": "core/support/worldbox/state.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+   "reason": "function `build_state_lines` has unannotated parameter(s): profile, presence, save"
   }
  ],
  "partial_notes": [
