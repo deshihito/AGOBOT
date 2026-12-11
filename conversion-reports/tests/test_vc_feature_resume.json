@@ -2,9 +2,9 @@
  "source": "tests/test_vc_feature_resume.py",
  "from": "python",
  "to": "rust",
- "total": 66,
- "full": 35,
- "partial": 9,
+ "total": 62,
+ "full": 31,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_vc_feature_resume.py:18:0",
@@ -121,18 +121,6 @@
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:25:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:28:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_vc_feature_resume.py:492:4",
    "node": "Call",
    "rule": null,
@@ -171,6 +159,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_vc_feature_resume.py:25:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_vc_feature_resume.py:27:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -181,6 +175,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:28:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

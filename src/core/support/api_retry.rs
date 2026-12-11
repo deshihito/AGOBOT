@@ -18,7 +18,7 @@ pub fn is_transient_error(exc: BaseException) -> bool {
 
 pub fn main() {
     let mut T = TypeVar("T");
-    let mut TRANSIENT_CODES = frozenset(todo!(
-        "UNIMPLEMENTED: expression Set is not supported in v1"
-    ));
+    let mut TRANSIENT_CODES = frozenset(std::collections::HashSet::from([
+        "API_UNAVAILABLE".to_string()
+    ]));
 }

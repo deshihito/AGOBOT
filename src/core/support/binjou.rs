@@ -12,12 +12,14 @@ pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 // UNIMPLEMENTED: return type of `normalize_binjou_emoji` cannot be determined uniquely from its return statements (core/support/binjou.py:29:0)
 
 pub fn binjou_emoji_key(value: String) -> String {
-    value = (if !value.is_empty() || !"".is_empty() {
-        "True"
-    } else {
-        "False"
+    value = format!("{}", {
+        let __v = (value).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
     })
-    .to_string()
     .trim()
     .to_string();
     if value.isdecimal() {

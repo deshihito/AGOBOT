@@ -17,7 +17,7 @@
 // UNIMPLEMENTED: function `channel_label` has unannotated parameter(s): channel_id (core/support/server_assist/ui.py:57:0)
 
 pub fn notice_line(notice: Option<String>) -> String {
-    if notice.is_some() {
+    if (notice).is_some() {
         format!("\n\n**{}**", notice)
     } else {
         ""

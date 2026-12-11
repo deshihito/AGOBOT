@@ -2,9 +2,9 @@
  "source": "core/game/rta/common.py",
  "from": "python",
  "to": "rust",
- "total": 176,
- "full": 108,
- "partial": 7,
+ "total": 195,
+ "full": 144,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/rta/common.py:23:0",
@@ -53,120 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
-  },
-  {
-   "src": "core/game/rta/common.py:51:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/common.py:51:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/common.py:52:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/common.py:52:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/common.py:53:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/common.py:53:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/common.py:54:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/common.py:54:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/common.py:55:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/common.py:55:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/common.py:56:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/common.py:56:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/common.py:57:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/common.py:57:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/common.py:58:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/common.py:58:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/common.py:59:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/common.py:59:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/common.py:72:24",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/game/rta/common.py:83:4",
@@ -365,12 +251,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Choice` has no rule"
-  },
-  {
-   "src": "core/game/rta/common.py:119:24",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -415,6 +295,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/common.py:50:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/rta/common.py:72:24",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/rta/common.py:119:24",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

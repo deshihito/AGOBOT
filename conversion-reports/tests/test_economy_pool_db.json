@@ -2,8 +2,8 @@
  "source": "tests/test_economy_pool_db.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 17,
+ "total": 36,
+ "full": 21,
  "partial": 5,
  "unsupported": [
   {
@@ -59,18 +59,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:27:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:27:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_economy_pool_db.py:273:4",

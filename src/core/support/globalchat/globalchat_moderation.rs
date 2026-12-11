@@ -98,13 +98,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
-    let len = xs.len() as i64;
-    let i = if idx < 0 { len + idx } else { idx };
-    if i < 0 || i >= len {
-        __xlate_raise("IndexError", "list index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    xs[i as usize].clone()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 
 // from __future__ import annotations (compile-time only)
@@ -139,7 +223,14 @@ pub const DEFAULT_NG_WORDS: (&str, &str, &str, &str, &str, &str, &str, &str, &st
 
 pub fn normalize(text: String) -> String {
     text = unicodedata
-        .normalize("NFKC", !text.is_empty() || !"".is_empty())
+        .normalize("NFKC", {
+            let __v = (text).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        })
         .lower();
     let mut out = vec![];
     for ch in text.chars().map(|__c| __c.to_string()) {
@@ -150,7 +241,7 @@ pub fn normalize(text: String) -> String {
         } {
             ch = chr(code - 96);
         }
-        if !(ch.isspace()) {
+        if !(!ch.is_empty() && ch.chars().all(|__c| __c.is_whitespace())) {
             out.push(ch);
         }
     }
@@ -161,34 +252,47 @@ pub fn normalize(text: String) -> String {
 
 pub fn parse_words(text: String) -> Vec<String> {
     let (mut seen, mut result) = (set(), vec![]);
-    for part in !text.is_empty()
-        || !""
-            .is_empty()
-            .replace("、", ",")
-            .replace("\n", ",")
-            .split(",")
+    for part in {
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .replace("、", ",")
+    .replace("\n", ",")
+    .split(",")
     {
         part = part.strip();
         if part && !seen.contains(&normalize(part)) {
             seen.add(normalize(part));
-            result.push(part[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]);
+            result.push(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
         }
     }
-    result[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
 }
 
 pub fn parse_ids(text: String) -> Vec<i64> {
     let mut result: Vec<i64> = Vec::new();
-    for part in !text.is_empty() || !"".is_empty().replace(",", " ").replace("、", " ").split() {
+    for part in {
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .replace(",", " ")
+    .replace("、", " ")
+    .split()
+    {
         part = part.strip("<@!&>#");
         if part.isdigit() && !result.contains(&(part as i64)) {
             result.push((part as i64));
         }
     }
-    __xlate_index(
-        &result,
-        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-    )
+    __xlate_slice_vec(&result, None, Some(MAX_BLOCKS as i64), None)
 }
 
 // UNIMPLEMENTED: function `_int_list` has unannotated parameter(s): value (core/support/globalchat/globalchat_moderation.py:71:0)

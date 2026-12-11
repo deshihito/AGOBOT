@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/embedbuilder.py",
  "from": "python",
  "to": "rust",
- "total": 62,
- "full": 34,
+ "total": 64,
+ "full": 36,
  "partial": 7,
  "unsupported": [
   {

@@ -2,9 +2,9 @@
  "source": "tests/test_rta_settings_cache.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 20,
- "partial": 5,
+ "total": 26,
+ "full": 15,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_rta_settings_cache.py:7:0",
@@ -23,18 +23,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_rta_settings_cache.py:9:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_rta_settings_cache.py:11:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
   },
   {
    "src": "tests/test_rta_settings_cache.py:44:4",
@@ -61,9 +49,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_rta_settings_cache.py:11:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

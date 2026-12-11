@@ -127,27 +127,27 @@ pub fn __data_CORE_SKILLS() -> &'static HashMap<String, (String, i64)> {
     static DATA: std::sync::OnceLock<HashMap<String, (String, i64)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         HashMap::from([
-            ("観察", ("知覚", 25)),
-            ("聞き耳", ("知覚", 20)),
-            ("追跡", ("知覚", 10)),
-            ("第六感", ("知覚", 10)),
-            ("説得", ("対人", 10)),
-            ("交渉", ("対人", 5)),
-            ("威圧", ("対人", 15)),
-            ("嘘を見抜く", ("対人", 5)),
-            ("変装", ("対人", 5)),
-            ("医学", ("知識・技術", 5)),
-            ("応急手当", ("知識・技術", 30)),
-            ("機械修理", ("知識・技術", 10)),
-            ("電子機器", ("知識・技術", 5)),
-            ("運転", ("知識・技術", 20)),
-            ("学問", ("知識・技術", 5)),
-            ("運動", ("身体・戦闘", 20)),
-            ("隠れる", ("身体・戦闘", 20)),
-            ("鍵開け", ("知識・技術", 5)),
-            ("近接戦闘", ("身体・戦闘", 25)),
-            ("射撃", ("身体・戦闘", 20)),
-            ("水泳", ("身体・戦闘", 20)),
+            ("観察".to_string(), ("知覚", 25)),
+            ("聞き耳".to_string(), ("知覚", 20)),
+            ("追跡".to_string(), ("知覚", 10)),
+            ("第六感".to_string(), ("知覚", 10)),
+            ("説得".to_string(), ("対人", 10)),
+            ("交渉".to_string(), ("対人", 5)),
+            ("威圧".to_string(), ("対人", 15)),
+            ("嘘を見抜く".to_string(), ("対人", 5)),
+            ("変装".to_string(), ("対人", 5)),
+            ("医学".to_string(), ("知識・技術", 5)),
+            ("応急手当".to_string(), ("知識・技術", 30)),
+            ("機械修理".to_string(), ("知識・技術", 10)),
+            ("電子機器".to_string(), ("知識・技術", 5)),
+            ("運転".to_string(), ("知識・技術", 20)),
+            ("学問".to_string(), ("知識・技術", 5)),
+            ("運動".to_string(), ("身体・戦闘", 20)),
+            ("隠れる".to_string(), ("身体・戦闘", 20)),
+            ("鍵開け".to_string(), ("知識・技術", 5)),
+            ("近接戦闘".to_string(), ("身体・戦闘", 25)),
+            ("射撃".to_string(), ("身体・戦闘", 20)),
+            ("水泳".to_string(), ("身体・戦闘", 20)),
         ])
     })
 }
@@ -183,11 +183,11 @@ pub fn is_success(level: String) -> bool {
 // UNIMPLEMENTED: function `roll_abilities` has unannotated parameter(s): rng (core/game/trpg/system.py:90:0)
 
 pub fn max_hp_for(abilities: HashMap<String, i64>) -> i64 {
-    __floordiv((abilities.get(&"体力").cloned().unwrap_or(50) as i64), 5) + 10
+    __floordiv((abilities.get("体力").cloned().unwrap_or(50) as i64), 5) + 10
 }
 
 pub fn dodge_for(abilities: HashMap<String, i64>) -> i64 {
-    __floordiv((abilities.get(&"敏捷").cloned().unwrap_or(50) as i64), 2)
+    __floordiv((abilities.get("敏捷").cloned().unwrap_or(50) as i64), 2)
 }
 
 // UNIMPLEMENTED: function `skill_table_for_pack` has unannotated parameter(s): pack (core/game/trpg/system.py:104:0)

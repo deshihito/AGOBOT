@@ -25,9 +25,59 @@
 pub fn main() {
     let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
     if !sys.path.contains(&format!("{}", ROOT)) {
-        sys.path.insert(0, format!("{}", ROOT));
+        {
+            let _ = 0;
+            let _ = format!("{}", ROOT);
+        };
     }
-    let mut NEW_VALUES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
-    let mut REMOVED_VALUES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut NEW_VALUES = std::collections::HashSet::from([
+        "bumprta_bump".to_string(),
+        "bumprta_up".to_string(),
+        "bumprta_vote".to_string(),
+        "bumprta_takasumi".to_string(),
+        "bumprta_dicoall".to_string(),
+        "bumprta_dcafe".to_string(),
+        "bumprta_sharkbot".to_string(),
+        "bumprta_settings".to_string(),
+        "sns_youtube".to_string(),
+        "sns_x".to_string(),
+        "sns_github".to_string(),
+        "sns_rss".to_string(),
+        "sns_youtube_live".to_string(),
+        "bot_fixer_bots".to_string(),
+        "bot_fixer_rates".to_string(),
+        "muted_settings".to_string(),
+        "ticket_types".to_string(),
+        "ticket_transcript".to_string(),
+        "ticket_assign".to_string(),
+        "auth_questions".to_string(),
+        "assist_reminder".to_string(),
+        "assist_goodbye".to_string(),
+        "globalchat_mod".to_string(),
+        "tempvoice_panel".to_string(),
+        "assist_embed_templates".to_string(),
+        "assist_warning_escalation".to_string(),
+        "assist_application_review".to_string(),
+        "assist_events_link".to_string(),
+        "levelup_card_theme".to_string(),
+        "binjou_custom".to_string(),
+        "quest_manual".to_string(),
+        "news_notify".to_string(),
+        "sokunuke_settings".to_string(),
+        "worldbox_link".to_string(),
+        "commentgacha".to_string(),
+    ]);
+    let mut REMOVED_VALUES = std::collections::HashSet::from([
+        "bumprta_status".to_string(),
+        "bumprta_on".to_string(),
+        "bumprta_off".to_string(),
+        "bumprta_role".to_string(),
+        "sns_notify".to_string(),
+        "sokunuke_status".to_string(),
+        "sokunuke_on".to_string(),
+        "sokunuke_off".to_string(),
+        "sokunuke_vc_on".to_string(),
+        "sokunuke_vc_off".to_string(),
+    ]);
     unittest.main();
 }

@@ -37,10 +37,10 @@
    "reason": "module function `uuid.uuid4` has no rule"
   },
   {
-   "src": "core/support/errorhandler/cog.py:27:28",
+   "src": "core/support/errorhandler/cog.py:27:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/errorhandler/cog.py:30:0",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 154,
- "full": 128,
+ "full": 130,
  "partial": 4,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "function make_deck: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/daifugo/cog.py:51:44",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/game/daifugo/cog.py:58:8",
    "node": "MethodCall",
    "rule": null,
@@ -53,12 +47,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `sort_hand` has unannotated parameter(s): hand"
-  },
-  {
-   "src": "core/game/daifugo/cog.py:77:53",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/game/daifugo/cog.py:80:0",

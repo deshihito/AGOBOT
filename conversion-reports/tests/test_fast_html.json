@@ -2,9 +2,9 @@
  "source": "tests/test_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 116,
- "full": 78,
- "partial": 7,
+ "total": 114,
+ "full": 76,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_fast_html.py:10:0",
@@ -181,12 +181,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_fast_html.py:19:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_fast_html.py:389:4",
    "node": "Call",
    "rule": null,
@@ -229,6 +223,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_fast_html.py:19:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

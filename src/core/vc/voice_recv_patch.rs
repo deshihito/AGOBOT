@@ -176,6 +176,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: function `_media_type_candidates` has unannotated parameter(s): session (core/vc/voice_recv_patch.py:60:0)
 
+pub const _DAVE_SILENCE_FRAME: &[u8] = vec![248u8, 255u8, 254u8];
+
 // UNIMPLEMENTED: function `_cached_media_type_candidates` has unannotated parameter(s): session (core/vc/voice_recv_patch.py:87:0)
 
 pub fn patch_voice_recv_client() {
@@ -248,8 +250,6 @@ pub fn main() {
         }
         let mut _UNSET = object();
         let mut _media_type_audio = _UNSET;
-        let mut _DAVE_SILENCE_FRAME =
-            todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1");
         // UNIMPLEMENTED: annotated assignment `_candidates_cache` has an unsupported type annotation (core/vc/voice_recv_patch.py:84:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

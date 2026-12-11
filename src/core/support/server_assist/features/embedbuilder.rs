@@ -97,7 +97,8 @@ pub const MAX_FIELDS: i64 = 10;
 // UNIMPLEMENTED: function `_clean_spec` has unannotated parameter(s): raw (core/support/server_assist/features/embedbuilder.py:41:0)
 
 pub fn _is_http_url(value: String) -> bool {
-    value.starts_with(&("http://", "https://")) && (value.chars().count() as i64) > 10
+    (value.starts_with(&"http://") || value.starts_with(&"https://"))
+        && ((value).chars().count() as i64) > 10
 }
 
 // UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/embedbuilder.py:79:0)

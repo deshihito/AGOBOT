@@ -117,7 +117,7 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         serve(
-            if (std::env::args().collect::<Vec<String>>().len() as i64) > 1 {
+            if ((std::env::args().collect::<Vec<String>>()).len() as i64) > 1 {
                 __xlate_parse_int(&__xlate_index(
                     &std::env::args().collect::<Vec<String>>(),
                     1 as i64,

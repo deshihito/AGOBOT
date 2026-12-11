@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/applications.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 51,
- "partial": 6,
+ "total": 98,
+ "full": 55,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/applications.py:7:0",
@@ -62,12 +62,6 @@
   },
   {
    "src": "core/support/server_assist/features/applications.py:46:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:47:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
@@ -199,12 +193,6 @@
    "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:22:10",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "core/support/server_assist/features/applications.py:24:10",
    "node": "Call",
    "rule": null,
@@ -271,6 +259,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/applications.py:22:10",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -55,6 +55,13 @@ pub use crate::core::game::hub::cog::GAME_COGS;
 // UNIMPLEMENTED: class StartNoticeTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_game_preview.py:227:0)
 
 pub fn main() {
-    let mut EXPECTED_PREVIEW = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut EXPECTED_PREVIEW = std::collections::HashSet::from([
+        "wirecut".to_string(),
+        "liardice".to_string(),
+        "ito".to_string(),
+        "hanabi".to_string(),
+        "hoshi".to_string(),
+        "trpg".to_string(),
+    ]);
     unittest.main();
 }

@@ -109,11 +109,11 @@ pub fn _claim_channel_edit(channel_id: i64) -> bool {
         .get(&channel_id)
         .cloned()
         .unwrap_or(vec![])
-        .into_iter()
-        .filter(|ts| now - ts < (_CHANNEL_EDIT_WINDOW_SECONDS as f64))
-        .map(|ts| ts)
-        .collect();
-    if (claims.len() as i64) >= _CHANNEL_EDIT_MAX_PER_WINDOW {
+        .iter()
+        .filter(|ts| now - **ts < (_CHANNEL_EDIT_WINDOW_SECONDS as f64))
+        .map(|ts| *ts)
+        .collect::<Vec<_>>();
+    if ((claims).len() as i64) >= _CHANNEL_EDIT_MAX_PER_WINDOW {
         __data__channel_edit_claims().insert(channel_id, claims);
         return false;
     }

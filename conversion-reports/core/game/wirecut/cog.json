@@ -2,9 +2,9 @@
  "source": "core/game/wirecut/cog.py",
  "from": "python",
  "to": "rust",
- "total": 158,
- "full": 129,
- "partial": 5,
+ "total": 169,
+ "full": 138,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/wirecut/cog.py:18:0",
@@ -43,10 +43,16 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
-   "src": "core/game/wirecut/cog.py:36:11",
-   "node": "DictComp",
+   "src": "core/game/wirecut/cog.py:36:57",
+   "node": "Call",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:36:57",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/wirecut/cog.py:39:0",
@@ -169,6 +175,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:36:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "core/game/wirecut/cog.py:57:14",

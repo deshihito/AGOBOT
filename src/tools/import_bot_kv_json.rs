@@ -125,19 +125,21 @@ pub const UPSERT_PENDING: &str = "INSERT INTO public.bot_kv (namespace, key, val
 // UNIMPLEMENTED: function read_snapshot: return type annotation has no Rust equivalent in v1 (tools/import_bot_kv_json.py:35:0)
 
 pub fn local_dsn() -> String {
-    let mut dsn = os.environ.get("DATABASE_URL", "").strip();
+    let mut dsn = {
+        let __d = "".to_string();
+        std::env::var(&"DATABASE_URL").unwrap_or(__d)
+    }
+    .strip();
     if !(dsn) {
         // UNIMPLEMENTED: import `dotenv` has no Rust mapping (tools/import_bot_kv_json.py:73:8)
-        let mut env_file = std::path::PathBuf::from(
-            os.environ
-                .get("BOT_API_ENV_FILE", "/etc/bot-postgres-api.env"),
-        );
-        dsn = (if dotenv_values(env_file).get("DATABASE_URL") || !"".is_empty() {
-            "True"
-        } else {
-            "False"
-        })
-        .to_string()
+        let mut env_file = std::path::PathBuf::from({
+            let __d = "/etc/bot-postgres-api.env".to_string();
+            std::env::var(&"BOT_API_ENV_FILE").unwrap_or(__d)
+        });
+        dsn = format!(
+            "{}",
+            dotenv_values(env_file).get("DATABASE_URL") || !("").is_empty()
+        )
         .trim()
         .to_string();
     }
@@ -148,7 +150,12 @@ pub fn local_dsn() -> String {
     let mut database = info.get("dbname") || info.get("database");
     let mut host = info.get("host", "");
     if database != "botdb"
-        || !todo!("UNIMPLEMENTED: expression Set is not supported in v1").contains(&host)
+        || !std::collections::HashSet::from([
+            "127.0.0.1".to_string(),
+            "localhost".to_string(),
+            "::1".to_string(),
+        ])
+        .contains(&host)
     {
         __xlate_raise(
             "SystemExit",

@@ -103,15 +103,19 @@ pub fn fast_html_public_url(token: String) -> String {
 // UNIMPLEMENTED: function `fast_html_attachment_error` has unannotated parameter(s): att (core/general/fast_html.py:66:0)
 
 pub fn _fast_html_display_name(filename: String) -> String {
-    let mut name = !filename.is_empty()
-        || !""
-            .is_empty()
-            .into_iter()
-            .filter(|ch| !"\r\n`".contains(&ch))
-            .map(|ch| ch)
-            .join("");
-    !name.is_empty()
-        || !"index.html".is_empty()[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+    let mut name = {
+        let __v = (filename).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .into_iter()
+    .filter(|ch| !"\r\n`".contains(&ch))
+    .map(|ch| ch)
+    .join("");
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
 }
 
 // UNIMPLEMENTED: function `fast_html_cdn_url_ok` has unannotated parameter(s): url (core/general/fast_html.py:88:0)
@@ -119,14 +123,20 @@ pub fn _fast_html_display_name(filename: String) -> String {
 pub fn _b64url_encode(raw: Vec<u8>) -> String {
     base64
         .urlsafe_b64encode(raw)
-        .rstrip(todo!(
-            "UNIMPLEMENTED: literal of type bytes is not supported in v1"
-        ))
+        .rstrip(vec![61u8])
         .decode("ascii")
 }
 
 pub fn _fast_html_signing_key() -> Option<Vec<u8>> {
-    let mut key = std::env::var(&"BOT_API_KEY").ok().is_some() || !"".is_empty().strip();
+    let mut key = {
+        let __v = (std::env::var(&"BOT_API_KEY").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .strip();
     Some(if key { key.encode("utf-8") } else { () })
 }
 
@@ -146,6 +156,13 @@ pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.general"));
     let mut FAST_HTML_TTL_SECONDS = 60 * 60;
     let mut FAST_HTML_MAX_BYTES = 5 * 1024 * 1024;
-    let mut FAST_HTML_PUBLIC_BASE = std::env::var(&"FASTHTML_PUBLIC_BASE_URL").ok().is_some()
-        || !"https://fast.agobot.app".is_empty().rstrip("/");
+    let mut FAST_HTML_PUBLIC_BASE = {
+        let __v = (std::env::var(&"FASTHTML_PUBLIC_BASE_URL").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            "https://fast.agobot.app"
+        }
+    }
+    .rstrip("/");
 }

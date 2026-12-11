@@ -2,9 +2,9 @@
  "source": "code-harness/harness/ui.py",
  "from": "python",
  "to": "rust",
- "total": 115,
- "full": 88,
- "partial": 6,
+ "total": 121,
+ "full": 92,
+ "partial": 7,
  "unsupported": [
   {
    "src": "code-harness/harness/ui.py:11:0",
@@ -37,10 +37,10 @@
    "reason": "module function `uuid.uuid4` has no rule"
   },
   {
-   "src": "code-harness/harness/ui.py:25:30",
+   "src": "code-harness/harness/ui.py:25:13",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/ui.py:27:4",
@@ -79,10 +79,16 @@
    "reason": "method `run` has no rule"
   },
   {
-   "src": "code-harness/harness/ui.py:38:30",
-   "node": "DictComp",
+   "src": "code-harness/harness/ui.py:38:48",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "code-harness/harness/ui.py:38:48",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
    "src": "code-harness/harness/ui.py:42:43",
@@ -151,6 +157,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/ui.py:38:30",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "code-harness/harness/ui.py:42:30",

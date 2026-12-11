@@ -2,8 +2,8 @@
  "source": "core/general/omikuji/render.py",
  "from": "python",
  "to": "rust",
- "total": 257,
- "full": 223,
+ "total": 260,
+ "full": 227,
  "partial": 5,
  "unsupported": [
   {
@@ -95,12 +95,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/omikuji/render.py:148:17",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/general/omikuji/render.py:151:0",

@@ -151,16 +151,19 @@ pub const GLOBAL_CID: &str = "444444444444444444";
 
 pub fn test_build_directory_entry_caps_and_global() {
     let mut channels = vec![
-        HashMap::from([("id", CID), ("name", "general")]),
-        HashMap::from([("id", GLOBAL_CID), ("name", "global-chat")]),
+        HashMap::from([("id".to_string(), CID), ("name".to_string(), "general")]),
+        HashMap::from([
+            ("id".to_string(), GLOBAL_CID),
+            ("name".to_string(), "global-chat"),
+        ]),
     ];
-    channels += (0..150).collect::<Vec<i64>>().into_iter().map(|i| serde_json::json!({ "id": todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1"), "name": format!("ch{}", i) })).collect();
+    channels += (0..150).collect::<Vec<i64>>().into_iter().map(|i| serde_json::json!({ "id": todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1"), "name": format!("ch{}", i) })).collect::<Vec<_>>();
     let mut entry = wd.build_directory_entry(
         channels,
-        todo!("UNIMPLEMENTED: expression Set is not supported in v1"),
+        std::collections::HashSet::from([GLOBAL_CID.to_string()]),
         123,
     );
-    if !((entry["channels"].len() as i64)
+    if !(((entry["channels"]).len() as i64)
         == crate::core::general::circulation::worldbox_discord::MAX_CHANNELS)
     {
         __xlate_raise("AssertionError", String::new());
@@ -173,7 +176,7 @@ pub fn test_build_directory_entry_caps_and_global() {
     }
     let mut entry2 = wd.build_directory_entry(
         channels,
-        todo!("UNIMPLEMENTED: expression Set is not supported in v1"),
+        std::collections::HashSet::from(["999999999999999999".to_string()]),
         1,
     );
     if !(entry2["globalChatChannelId"].is_none()) {
@@ -181,21 +184,26 @@ pub fn test_build_directory_entry_caps_and_global() {
     }
     let mut entry3 = wd.build_directory_entry(
         vec![
-            HashMap::from([("id", "abc"), ("name", "x")]),
-            HashMap::from([("id", CID), ("name", "ok")]),
+            HashMap::from([("id".to_string(), "abc"), ("name".to_string(), "x")]),
+            HashMap::from([("id".to_string(), CID), ("name".to_string(), "ok")]),
         ],
         set(),
         1,
     );
-    if !(entry3["channels"].into_iter().map(|c| c["id"]).collect() == vec![CID.to_string()]) {
+    if !(entry3["channels"]
+        .into_iter()
+        .map(|c| c["id"])
+        .collect::<Vec<_>>()
+        == vec![CID.to_string()])
+    {
         __xlate_raise("AssertionError", String::new());
     }
 }
 
 pub fn test_parse_nation_guild_ids() {
-    let mut raw = serde_json::to_string(&serde_json::json!({ "v": 1, "nations": serde_json::json!({ GID: HashMap::from([("guildId", GID)]), CID: HashMap::from([("guildId", CID)]) }) })).unwrap();
+    let mut raw = serde_json::to_string(&serde_json::json!({ "v": 1, "nations": serde_json::json!({ GID: HashMap::from([("guildId".to_string(), GID)]), CID: HashMap::from([("guildId".to_string(), CID)]) }) })).unwrap();
     if !(wd.parse_nation_guild_ids(raw)
-        == todo!("UNIMPLEMENTED: expression Set is not supported in v1"))
+        == std::collections::HashSet::from([GID.to_string(), CID.to_string()]))
     {
         __xlate_raise("AssertionError", String::new());
     }
@@ -213,16 +221,25 @@ pub fn test_parse_nation_guild_ids() {
 }
 
 pub fn test_publish_directory_only_for_nations() {
-    let mut nations = HashMap::from([("nations", serde_json::to_string(&serde_json::json!({ "v": 1, "nations": serde_json::json!({ GID: HashMap::from([("guildId", GID)]) }) })).unwrap())]);
+    let mut nations = HashMap::from([("nations".to_string(), serde_json::to_string(&serde_json::json!({ "v": 1, "nations": serde_json::json!({ GID: HashMap::from([("guildId".to_string(), GID)]) }) })).unwrap())]);
     let mut guild_channels = vec![
         (
             GID,
             vec![
-                HashMap::from([("id", CID), ("name", "general")]),
-                HashMap::from([("id", GLOBAL_CID), ("name", "global-chat")]),
+                HashMap::from([("id".to_string(), CID), ("name".to_string(), "general")]),
+                HashMap::from([
+                    ("id".to_string(), GLOBAL_CID),
+                    ("name".to_string(), "global-chat"),
+                ]),
             ],
         ),
-        (CID2, vec![HashMap::from([("id", CID), ("name", "other")])]),
+        (
+            CID2,
+            vec![HashMap::from([
+                ("id".to_string(), CID),
+                ("name".to_string(), "other"),
+            ])],
+        ),
     ];
     let (mut worker, mut kvs) = make_worker();
     let mut published = __xlate_block_on(worker.publish_directory_once());
@@ -252,7 +269,7 @@ pub fn test_publish_directory_only_for_nations() {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
                 .clone()
         })
-        .collect()
+        .collect::<Vec<_>>()
         == vec!["general".to_string(), "global-chat".to_string()])
     {
         __xlate_raise("AssertionError", String::new());
@@ -263,33 +280,43 @@ pub fn test_publish_directory_only_for_nations() {
 }
 
 pub fn test_parse_union_link_modes_and_legacy() {
-    if !(wd.parse_union_link(HashMap::from([("mode", "global")])) == ("global", ())) {
+    if !(wd.parse_union_link(HashMap::from([("mode".to_string(), "global")])) == ("global", ())) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(wd.parse_union_link(HashMap::from([("mode", "channel"), ("channelId", CID)]))
+    if !(wd.parse_union_link(HashMap::from([
+        ("mode".to_string(), "channel"),
+        ("channelId".to_string(), CID),
+    ])) == ("channel", CID))
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(wd.parse_union_link(HashMap::from([
+        ("mode".to_string(), "channel"),
+        ("channelId".to_string(), "x"),
+    ])) == ("none", ()))
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(wd.parse_union_link(HashMap::from([("mode".to_string(), "none")])) == ("none", ())) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(wd.parse_union_link(HashMap::from([("chatChannelId".to_string(), CID)]))
         == ("channel", CID))
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(wd.parse_union_link(HashMap::from([("mode", "channel"), ("channelId", "x")]))
-        == ("none", ()))
-    {
-        __xlate_raise("AssertionError", String::new());
-    }
-    if !(wd.parse_union_link(HashMap::from([("mode", "none")])) == ("none", ())) {
-        __xlate_raise("AssertionError", String::new());
-    }
-    if !(wd.parse_union_link(HashMap::from([("chatChannelId", CID)])) == ("channel", CID)) {
-        __xlate_raise("AssertionError", String::new());
-    }
-    if !(wd.parse_union_link(HashMap::from([("chatChannelId", "")])) == ("none", ())) {
+    if !(wd.parse_union_link(HashMap::from([("chatChannelId".to_string(), "")])) == ("none", ())) {
         __xlate_raise("AssertionError", String::new());
     }
     if !(wd.parse_union_link(()) == ("none", ())) {
         __xlate_raise("AssertionError", String::new());
     }
     if !(wd.parse_union_link(
-        serde_json::to_string(&HashMap::from([("mode", "channel"), ("channelId", CID)])).unwrap(),
+        serde_json::to_string(&HashMap::from([
+            ("mode".to_string(), "channel"),
+            ("channelId".to_string(), CID),
+        ]))
+        .unwrap(),
     ) == ("channel", CID))
     {
         __xlate_raise("AssertionError", String::new());
@@ -349,9 +376,9 @@ pub fn test_sanitize_relay_text() {
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !((crate::core::general::circulation::worldbox_discord::sanitize_relay_text(
+    if !(((crate::core::general::circulation::worldbox_discord::sanitize_relay_text(
         "x" * 200.to_string(),
-    )
+    ))
     .chars()
     .count() as i64)
         == 120)
@@ -389,11 +416,13 @@ pub fn test_append_board_entry_prunes_and_dedupes() {
         serde_json::json!({ "id": "b", "channel": "union", "text": "keep", "at": now - 1000 });
     let mut entry = wd.build_board_entry();
     let mut board = wd.append_board_entry(vec![old, keep], entry, now);
-    if !(board.into_iter().map(|e| e["id"]).collect() == vec![entry["id"], "b".to_string()]) {
+    if !(board.into_iter().map(|e| e["id"]).collect::<Vec<_>>()
+        == vec![entry["id"], "b".to_string()])
+    {
         __xlate_raise("AssertionError", String::new());
     }
     let mut board2 = wd.append_board_entry(board, entry, now);
-    if !((board2.len() as i64) == 2) {
+    if !(((board2).len() as i64) == 2) {
         __xlate_raise("AssertionError", String::new());
     }
     if !(entry["source"] == "discord" && entry["channel"] == "union") {
@@ -403,8 +432,12 @@ pub fn test_append_board_entry_prunes_and_dedupes() {
 
 pub fn test_handle_message_appends_to_board() {
     let mut settings = HashMap::from([(
-        GID,
-        serde_json::to_string(&HashMap::from([("mode", "channel"), ("channelId", CID)])).unwrap(),
+        GID.to_string(),
+        serde_json::to_string(&HashMap::from([
+            ("mode".to_string(), "channel"),
+            ("channelId".to_string(), CID),
+        ]))
+        .unwrap(),
     )]);
     let mut board = HashMap::from([(
         format!("union:{}", GID),
@@ -458,8 +491,12 @@ pub fn test_handle_message_appends_to_board() {
 
 pub fn test_handle_message_filters() {
     let mut settings = HashMap::from([(
-        GID,
-        serde_json::to_string(&HashMap::from([("mode", "channel"), ("channelId", CID)])).unwrap(),
+        GID.to_string(),
+        serde_json::to_string(&HashMap::from([
+            ("mode".to_string(), "channel"),
+            ("channelId".to_string(), CID),
+        ]))
+        .unwrap(),
     )]);
     let mut board = HashMap::from([(
         format!("union:{}", GID),
@@ -491,10 +528,10 @@ pub fn test_handle_message_filters() {
 
 pub fn test_handle_message_global_mode_uses_directory() {
     let mut settings = HashMap::from([(
-        GID,
-        serde_json::to_string(&HashMap::from([("mode", "global")])).unwrap(),
+        GID.to_string(),
+        serde_json::to_string(&HashMap::from([("mode".to_string(), "global")])).unwrap(),
     )]);
-    let mut directory = HashMap::from([(GID, serde_json::to_string(&serde_json::json!({ "channels": vec![HashMap::from([("id", GLOBAL_CID), ("name", "global-chat")])], "globalChatChannelId": GLOBAL_CID, "updatedAt": 1 })).unwrap())]);
+    let mut directory = HashMap::from([(GID.to_string(), serde_json::to_string(&serde_json::json!({ "channels": vec![HashMap::from([("id".to_string(), GLOBAL_CID), ("name".to_string(), "global-chat")])], "globalChatChannelId": GLOBAL_CID, "updatedAt": 1 })).unwrap())]);
     let mut board = HashMap::from([(
         format!("union:{}", GID),
         serde_json::to_string(&vec![]).unwrap(),
@@ -527,8 +564,12 @@ pub fn test_handle_message_no_link() {
 
 pub fn test_handle_message_concurrent_posts_do_not_lose_entries() {
     let mut settings = HashMap::from([(
-        GID,
-        serde_json::to_string(&HashMap::from([("mode", "channel"), ("channelId", CID)])).unwrap(),
+        GID.to_string(),
+        serde_json::to_string(&HashMap::from([
+            ("mode".to_string(), "channel"),
+            ("channelId".to_string(), CID),
+        ]))
+        .unwrap(),
     )]);
     let mut board_kv = SlowBoardKV::new(HashMap::from([(
         format!("union:{}", GID),
@@ -565,12 +606,12 @@ pub fn test_handle_message_concurrent_posts_do_not_lose_entries() {
 }
 
 pub fn test_publish_directory_survives_provider_failure() {
-    let mut nations = HashMap::from([("nations", serde_json::to_string(&serde_json::json!({ "v": 1, "nations": serde_json::json!({ GID: HashMap::from([("guildId", GID)]) }) })).unwrap())]);
+    let mut nations = HashMap::from([("nations".to_string(), serde_json::to_string(&serde_json::json!({ "v": 1, "nations": serde_json::json!({ GID: HashMap::from([("guildId".to_string(), GID)]) }) })).unwrap())]);
     let mut kvs = HashMap::from([
-        ("directory", FakeKV::new(serde_json::json!({}))),
-        ("nations", FakeKV::new(nations)),
-        ("settings", FakeKV::new(serde_json::json!({}))),
-        ("board", FakeKV::new(serde_json::json!({}))),
+        ("directory".to_string(), FakeKV::new(serde_json::json!({}))),
+        ("nations".to_string(), FakeKV::new(nations)),
+        ("settings".to_string(), FakeKV::new(serde_json::json!({}))),
+        ("board".to_string(), FakeKV::new(serde_json::json!({}))),
     ]);
     fn boom() {
         __xlate_raise("RuntimeError", format!("{}", "discord down"));
@@ -582,10 +623,22 @@ pub fn test_publish_directory_survives_provider_failure() {
 }
 
 pub fn test_publish_directory_survives_write_failure() {
-    let mut nations = HashMap::from([("nations", serde_json::to_string(&serde_json::json!({ "v": 1, "nations": serde_json::json!({ GID: HashMap::from([("guildId", GID)]), CID2: HashMap::from([("guildId", CID2)]) }) })).unwrap())]);
+    let mut nations = HashMap::from([("nations".to_string(), serde_json::to_string(&serde_json::json!({ "v": 1, "nations": serde_json::json!({ GID: HashMap::from([("guildId".to_string(), GID)]), CID2: HashMap::from([("guildId".to_string(), CID2)]) }) })).unwrap())]);
     let mut guild_channels = vec![
-        (GID, vec![HashMap::from([("id", CID), ("name", "general")])]),
-        (CID2, vec![HashMap::from([("id", CID2), ("name", "other")])]),
+        (
+            GID,
+            vec![HashMap::from([
+                ("id".to_string(), CID),
+                ("name".to_string(), "general"),
+            ])],
+        ),
+        (
+            CID2,
+            vec![HashMap::from([
+                ("id".to_string(), CID2),
+                ("name".to_string(), "other"),
+            ])],
+        ),
     ];
     // UNIMPLEMENTED: class FlakyDirectoryKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_discord.py:271:4)
     let mut kvs = serde_json::json!({ "directory": FlakyDirectoryKV(serde_json::json!({  })), "nations": FakeKV::new(nations), "settings": FakeKV::new(serde_json::json!({  })), "board": FakeKV::new(serde_json::json!({  })) });

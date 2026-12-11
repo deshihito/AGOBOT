@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 400,
- "full": 306,
+ "full": 308,
  "partial": 22,
  "unsupported": [
   {
@@ -113,12 +113,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `hexdigest` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:91:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
   },
   {
    "src": "activity_media_worker.py:92:15",
@@ -251,12 +245,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "activity_media_worker.py:170:26",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "activity_media_worker.py:171:8",

@@ -102,14 +102,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    __chars[__i as usize].to_string()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -355,7 +438,7 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
         let mut raw_id = row.get("id");
         if raw_id.is_boolean()
             || !(isinstance(raw_id, (str, int)))
-            || !(!format!("{}", raw_id).trim().to_string().is_empty())
+            || !(!(format!("{}", raw_id).trim().to_string()).is_empty())
         {
             continue;
         }
@@ -364,16 +447,18 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
             let (mut include, mut exclude) = (regions, vec![]);
         } else if regions.is_object() {
             let (mut include, mut exclude) = (
-                regions.get("include") || !vec![].is_empty(),
-                regions.get("exclude") || !vec![].is_empty(),
+                regions.get("include") || !(vec![]).is_empty(),
+                regions.get("exclude") || !(vec![]).is_empty(),
             );
         } else {
             let (mut include, mut exclude) = (vec![], vec![]);
         }
         result.insert(
-            __xlate_str_index(
+            __xlate_slice_str(
                 &format!("{}", raw_id).trim().to_string(),
-                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+                None,
+                Some(100 as i64),
+                None,
             ),
             QuestRegion::new(),
         );
@@ -383,7 +468,8 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
 
 pub fn _quest_feed_url() -> String {
     let mut url = QUEST_FEED_URL.trim().to_string();
-    if todo!("UNIMPLEMENTED: expression Set is not supported in v1").contains(&urlparse(url).scheme)
+    if std::collections::HashSet::from(["http".to_string(), "https".to_string()])
+        .contains(&urlparse(url).scheme)
     {
         url
     } else {
@@ -485,38 +571,22 @@ impl QuestItem {
 // UNIMPLEMENTED: function `_quest_from_discord` has unannotated parameter(s): row (core/support/quest.py:140:0)
 
 pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
-    data = data.removeprefix(todo!(
-        "UNIMPLEMENTED: literal of type bytes is not supported in v1"
-    ));
-    if (
-        todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1"),
-        todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1"),
-    )
-        .contains(&data.lstrip()[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")])
-    {
+    data = data.removeprefix(vec![239u8, 187u8, 191u8]);
+    if (vec![123u8], vec![91u8]).contains(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")) {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (payload) escape into enclosing scope (core/support/quest.py:186:8)
         let mut rows = payload;
         if payload.is_object() {
             // UNIMPLEMENTED: `for ... else` is unsupported (core/support/quest.py:198:12)
         }
         if !(rows.is_array()) {
-            __xlate_raise(
-                "QuestError",
-                format!(
-                    "{}",
-                    "JSONは配列、または {\"quests\": [...]} の形式にしてください。"
-                ),
-            );
+            __xlate_raise("QuestError", format!("{}", "JSONは配列、または {\"quests\": [...]} の形式にしてください。"));
         }
         let mut items: Vec<QuestItem> = vec![];
         for row in rows {
             if !(row.is_object()) {
                 continue;
             }
-            if row.get("config").is_object()
-                || row.contains(&"rewards_config")
-                || row.get("messages").is_object()
-            {
+            if row.get("config").is_object() || row.contains(&"rewards_config") || row.get("messages").is_object() {
                 let mut converted = _quest_from_discord(row);
                 if converted.is_some() {
                     items.push(converted);
@@ -524,114 +594,20 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
                 continue;
             }
             let mut raw_id = row.get("id");
-            if raw_id.is_boolean()
-                || !(isinstance(raw_id, (str, int)))
-                || !(!format!("{}", raw_id).trim().to_string().is_empty())
-            {
+            if raw_id.is_boolean() || !(isinstance(raw_id, (str, int))) || !(!(format!("{}", raw_id).trim().to_string()).is_empty()) {
                 continue;
             }
-            items.push(QuestItem::new(
-                __xlate_str_index(
-                    &format!("{}", raw_id).trim().to_string(),
-                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-                ),
-                __xlate_str_index(
-                    &(if row.get("title")
-                        || row.get("name")
-                        || row.get("quest_name")
-                        || !"".is_empty()
-                    {
-                        "True"
-                    } else {
-                        "False"
-                    })
-                    .to_string()
-                    .trim()
-                    .to_string(),
-                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-                ),
-                _quest_http_url(row.get("url")).is_some() || !"".is_empty(),
-                __xlate_str_index(
-                    &(if row.get("reward") || !"".is_empty() {
-                        "True"
-                    } else {
-                        "False"
-                    })
-                    .to_string()
-                    .trim()
-                    .to_string(),
-                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-                ),
-                __xlate_str_index(
-                    &(if row.get("reward_type") || !"".is_empty() {
-                        "True"
-                    } else {
-                        "False"
-                    })
-                    .to_string()
-                    .trim()
-                    .to_string(),
-                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-                ),
-                __xlate_str_index(
-                    &(if row.get("game") || !"".is_empty() {
-                        "True"
-                    } else {
-                        "False"
-                    })
-                    .to_string()
-                    .trim()
-                    .to_string(),
-                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-                ),
-                if row.get("ends_at") {
-                    format!("{}", row["ends_at"])
-                } else {
-                    ()
-                },
-                _quest_http_url(row.get("image")),
-            ));
+            items.push(QuestItem::new(__xlate_slice_str(&format!("{}", raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("title") || row.get("name") || row.get("quest_name") || !("").is_empty()).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(row.get("url"))).clone(); if __v.is_some() { __v } else { "" } }, __xlate_slice_str(&format!("{}", row.get("reward") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("reward_type") || !("").is_empty()).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&format!("{}", row.get("game") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), if row.get("ends_at") { format!("{}", row["ends_at"]) } else { () }, _quest_http_url(row.get("image"))));
         }
-        if rows && !(!items.is_empty()) {
+        if rows && !(!(items).is_empty()) {
             let mut sample = next(rows.into_iter().filter(|r| r.is_object()).map(|r| r), ());
-            let mut keys = if sample {
-                sample.into_iter().collect::<Vec<_>>()
-                    [todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-                .join(", ")
-            } else {
-                "?"
-            };
-            __xlate_raise(
-                "QuestError",
-                format!(
-                    "{}",
-                    format!(
-                        "Questの形式を認識できませんでした（先頭項目のキー: {}）。",
-                        keys
-                    )
-                ),
-            );
+            let mut keys = if sample { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join(", ") } else { "?" };
+            __xlate_raise("QuestError", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
         }
         return items;
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `SnsError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:242:4)
-    rss_items
-        .into_iter()
-        .map(|i| {
-            QuestItem::new(
-                i.id[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
-                i.title.splitlines()
-                    || !vec!["".to_string()].is_empty()[0 as usize]
-                        [todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
-                _quest_http_url(i.url).is_some() || !"".is_empty(),
-                "".to_string(),
-                "".to_string(),
-                "".to_string(),
-                (),
-                (),
-            )
-        })
-        .collect()
+    rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if __v.is_some() { __v } else { "" } }, "".to_string(), "".to_string(), "".to_string(), (), ())).collect::<Vec<_>>()
 }
 
 // UNIMPLEMENTED: class QuestFetcher: field `session` has no usable type annotation (from the __init__ parameter) (core/support/quest.py:256:0)
@@ -674,7 +650,7 @@ impl QuestSupportMixin {
     // UNIMPLEMENTED: function `quest_send_manual` has unannotated parameter(s): guild (core/support/quest.py:793:4)
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=QUEST_POLL_SECONDS)` is unsupported by default (core/support/quest.py:814:4)
     pub async fn quest_poll(&self) {
-        if self._quest.is_none() || !(!_quest_feed_url().is_empty()) {
+        if self._quest.is_none() || !(!(_quest_feed_url()).is_empty()) {
             return;
         }
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/quest.py:818:8)

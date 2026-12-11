@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "35ca65b1b692af79c2781d066bd2c0a76c9df347",
+ "engine_commit": "045a6fe84f041ce07999c4aeaf9c71adecfbf251",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 63860,
- "full": 46818,
- "partial": 3826,
- "converted_nodes": 50644,
- "unsupported": 13216,
- "node_coverage_percent": 79.3,
+ "total_nodes": 63872,
+ "full": 47044,
+ "partial": 4292,
+ "converted_nodes": 51336,
+ "unsupported": 12536,
+ "node_coverage_percent": 80.37,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
@@ -26,19 +26,19 @@
   ],
   [
    "Function",
-   2620
+   2623
   ],
   [
    "Class",
    2475
   ],
   [
-   "MethodCall",
-   1793
+   "Call",
+   1556
   ],
   [
-   "Call",
-   1616
+   "MethodCall",
+   1379
   ],
   [
    "Stmt",
@@ -49,28 +49,24 @@
    182
   ],
   [
-   "Slice",
-   126
-  ],
-  [
    "Try",
-   105
-  ],
-  [
-   "Set",
-   85
+   103
   ],
   [
    "Decorator",
    68
   ],
   [
+   "Slice",
+   63
+  ],
+  [
    "Global",
-   56
+   53
   ],
   [
    "Assign",
-   46
+   44
   ],
   [
    "With",
@@ -81,20 +77,12 @@
    41
   ],
   [
-   "DictComp",
-   30
-  ],
-  [
-   "Constant",
-   23
-  ],
-  [
    "Starred",
-   17
+   18
   ],
   [
    "Subscript",
-   11
+   8
   ],
   [
    "AsyncWith",
@@ -109,12 +97,12 @@
    5
   ],
   [
-   "SetComp",
+   "BinOp",
    4
   ],
   [
-   "BinOp",
-   2
+   "DictComp",
+   3
   ],
   [
    "ListComp",
@@ -148,7 +136,7 @@
   ],
   [
    "keyword arguments are not supported",
-   583
+   550
   ],
   [
    "import `discord` has no Rust mapping",
@@ -179,14 +167,6 @@
    200
   ],
   [
-   "method `insert` has no rule",
-   181
-  ],
-  [
-   "method `get` has no rule",
-   162
-  ],
-  [
    "import `unittest.mock` has no Rust mapping",
    155
   ],
@@ -203,12 +183,12 @@
    131
   ],
   [
-   "expression Slice is not supported in v1",
-   126
-  ],
-  [
    "field `id` has no usable type annotation (from the __init__ parameter)",
    125
+  ],
+  [
+   "method `get` has no rule",
+   120
   ],
   [
    "function `setup` has unannotated parameter(s): bot",
@@ -227,20 +207,16 @@
    90
   ],
   [
-   "method `strip` has no rule",
-   86
-  ],
-  [
-   "expression Set is not supported in v1",
-   85
-  ],
-  [
    "inheritance from discord.ui.Select is not supported in v1",
    84
   ],
   [
    "module function `re.compile` has no rule",
    82
+  ],
+  [
+   "method `strip` has no rule",
+   79
   ],
   [
    "import `numpy` has no Rust mapping",
@@ -255,12 +231,12 @@
    68
   ],
   [
-   "method `abspath` has no rule",
-   66
+   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
+   63
   ],
   [
    "statement Global is not supported in v1",
-   56
+   53
   ],
   [
    "inheritance from GamePanelView is not supported in v1",
@@ -271,16 +247,12 @@
    53
   ],
   [
-   "method `setdefault` has no rule",
-   48
+   "unknown function `frozenset` (no rule; not defined in this module)",
+   46
   ],
   [
    "assignment target is unsupported",
-   46
-  ],
-  [
-   "unknown function `frozenset` (no rule; not defined in this module)",
-   46
+   44
   ],
   [
    "method `add_argument` has no rule",
@@ -301,71 +273,80 @@
   [
    "f-string format specifiers are not supported in v1",
    41
+  ],
+  [
+   "import `game_fakes` has no Rust mapping",
+   40
+  ],
+  [
+   "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase",
+   40
+  ],
+  [
+   "dataclass field with non-literal default or unsupported annotation",
+   39
+  ],
+  [
+   "import `types` has runtime use (SimpleNamespace) and is not erased",
+   38
   ]
  ],
  "worst_files": [
   {
    "file": "core/support/common.py",
-   "total": 525,
-   "full": 307,
-   "partial": 11,
-   "unsupported": 207
+   "total": 534,
+   "full": 316,
+   "partial": 12,
+   "unsupported": 206
   },
   {
    "file": "core/support/sns.py",
-   "total": 848,
-   "full": 689,
-   "partial": 15,
-   "unsupported": 144
+   "total": 850,
+   "full": 695,
+   "partial": 17,
+   "unsupported": 138
   },
   {
    "file": "core/support/server_assist/features/luna_ai.py",
-   "total": 766,
-   "full": 596,
-   "partial": 28,
-   "unsupported": 142
+   "total": 767,
+   "full": 603,
+   "partial": 30,
+   "unsupported": 134
   },
   {
    "file": "core/general/miq/miq.py",
-   "total": 1064,
-   "full": 934,
-   "partial": 20,
-   "unsupported": 110
+   "total": 1077,
+   "full": 947,
+   "partial": 25,
+   "unsupported": 105
   },
   {
-   "file": "core/support/quest.py",
-   "total": 477,
-   "full": 382,
-   "partial": 5,
-   "unsupported": 90
+   "file": "core/general/ai/ai_latex.py",
+   "total": 1070,
+   "full": 962,
+   "partial": 22,
+   "unsupported": 86
   },
   {
    "file": "keep_alive.py",
    "total": 467,
-   "full": 352,
+   "full": 358,
    "partial": 26,
-   "unsupported": 89
-  },
-  {
-   "file": "core/general/ai/ai_latex.py",
-   "total": 1035,
-   "full": 926,
-   "partial": 21,
-   "unsupported": 88
-  },
-  {
-   "file": "api/app.py",
-   "total": 217,
-   "full": 123,
-   "partial": 11,
    "unsupported": 83
+  },
+  {
+   "file": "core/support/quest.py",
+   "total": 479,
+   "full": 393,
+   "partial": 6,
+   "unsupported": 80
   },
   {
    "file": "core/support/server_analytics/render.py",
-   "total": 666,
-   "full": 578,
-   "partial": 5,
-   "unsupported": 83
+   "total": 633,
+   "full": 549,
+   "partial": 4,
+   "unsupported": 80
   },
   {
    "file": "tests/test_worldbox_chat.py",
@@ -375,24 +356,17 @@
    "unsupported": 80
   },
   {
-   "file": "core/general/ai/ai_context.py",
-   "total": 566,
-   "full": 475,
-   "partial": 13,
-   "unsupported": 78
+   "file": "core/vc/music/autoplay.py",
+   "total": 354,
+   "full": 260,
+   "partial": 15,
+   "unsupported": 79
   },
   {
    "file": "core/support/server_assist/features/welcome.py",
    "total": 614,
    "full": 528,
    "partial": 8,
-   "unsupported": 78
-  },
-  {
-   "file": "core/vc/music/autoplay.py",
-   "total": 332,
-   "full": 241,
-   "partial": 13,
    "unsupported": 78
   },
   {
@@ -404,52 +378,45 @@
   },
   {
    "file": "tests/test_all_commands.py",
-   "total": 417,
-   "full": 310,
-   "partial": 32,
-   "unsupported": 75
-  },
-  {
-   "file": "core/general/action_registry.py",
-   "total": 403,
-   "full": 326,
-   "partial": 4,
-   "unsupported": 73
+   "total": 415,
+   "full": 308,
+   "partial": 35,
+   "unsupported": 72
   },
   {
    "file": "activity_media_worker.py",
    "total": 400,
-   "full": 306,
+   "full": 308,
    "partial": 22,
-   "unsupported": 72
+   "unsupported": 70
+  },
+  {
+   "file": "core/general/ai/ai_context.py",
+   "total": 582,
+   "full": 498,
+   "partial": 16,
+   "unsupported": 68
   },
   {
    "file": "tests/test_worldbox_discord.py",
-   "total": 861,
-   "full": 722,
-   "partial": 68,
-   "unsupported": 71
+   "total": 865,
+   "full": 726,
+   "partial": 71,
+   "unsupported": 68
   },
   {
-   "file": "tools/pr_overwrite_guard.py",
-   "total": 576,
-   "full": 491,
-   "partial": 22,
-   "unsupported": 63
+   "file": "api/app.py",
+   "total": 289,
+   "full": 195,
+   "partial": 32,
+   "unsupported": 62
   },
   {
-   "file": "core/game/rta/common.py",
-   "total": 176,
-   "full": 108,
-   "partial": 7,
-   "unsupported": 61
-  },
-  {
-   "file": "scripts/sync_locales.py",
-   "total": 448,
-   "full": 350,
-   "partial": 37,
-   "unsupported": 61
+   "file": "core/general/action_registry.py",
+   "total": 556,
+   "full": 479,
+   "partial": 15,
+   "unsupported": 62
   },
   {
    "file": "core/game/hub/board_image.py",
@@ -460,10 +427,17 @@
   },
   {
    "file": "core/vc/common.py",
-   "total": 496,
-   "full": 423,
-   "partial": 14,
+   "total": 500,
+   "full": 426,
+   "partial": 15,
    "unsupported": 59
+  },
+  {
+   "file": "scripts/sync_locales.py",
+   "total": 454,
+   "full": 354,
+   "partial": 42,
+   "unsupported": 58
   },
   {
    "file": "core/vc/music/state.py",
@@ -474,16 +448,9 @@
   },
   {
    "file": "core/game/rta/worker.py",
-   "total": 310,
-   "full": 245,
+   "total": 306,
+   "full": 241,
    "partial": 11,
-   "unsupported": 54
-  },
-  {
-   "file": "core/vc/music/common.py",
-   "total": 333,
-   "full": 265,
-   "partial": 14,
    "unsupported": 54
   },
   {
@@ -494,25 +461,46 @@
    "unsupported": 54
   },
   {
-   "file": "core/general/web_search.py",
-   "total": 262,
-   "full": 204,
-   "partial": 5,
-   "unsupported": 53
+   "file": "core/vc/music/common.py",
+   "total": 368,
+   "full": 300,
+   "partial": 16,
+   "unsupported": 52
   },
   {
    "file": "core/vc/transcription/dsp.py",
    "total": 214,
-   "full": 154,
+   "full": 155,
    "partial": 7,
-   "unsupported": 53
+   "unsupported": 52
   },
   {
    "file": "tests/test_luna_ai.py",
-   "total": 101,
-   "full": 40,
-   "partial": 8,
-   "unsupported": 53
+   "total": 96,
+   "full": 35,
+   "partial": 10,
+   "unsupported": 51
+  },
+  {
+   "file": "core/game/gambling/cog.py",
+   "total": 210,
+   "full": 155,
+   "partial": 5,
+   "unsupported": 50
+  },
+  {
+   "file": "core/general/miq/miq_line.py",
+   "total": 155,
+   "full": 105,
+   "partial": 1,
+   "unsupported": 49
+  },
+  {
+   "file": "core/general/garden/garden.py",
+   "total": 179,
+   "full": 119,
+   "partial": 13,
+   "unsupported": 47
   }
  ]
 }

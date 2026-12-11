@@ -99,7 +99,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/support/daily_report/store.py:46:0)
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("DAILY_REPORT_DATA_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"DAILY_REPORT_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class DailyReportStore: inheritance from DirtyFlushMixin is not supported in v1 (core/support/daily_report/store.py:70:0)

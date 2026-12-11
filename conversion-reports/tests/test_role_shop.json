@@ -2,9 +2,9 @@
  "source": "tests/test_role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 29,
- "partial": 8,
+ "total": 49,
+ "full": 22,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_role_shop.py:15:0",
@@ -97,12 +97,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_role_shop.py:20:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_role_shop.py:29:5",
    "node": "Call",
    "rule": null,
@@ -157,6 +151,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_role_shop.py:20:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

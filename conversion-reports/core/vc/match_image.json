@@ -151,10 +151,10 @@
    "reason": "unknown function `zip` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/match_image.py:119:43",
+   "src": "core/vc/match_image.py:119:38",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/match_image.py:120:8",

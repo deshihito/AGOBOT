@@ -2,9 +2,9 @@
  "source": "core/general/common.py",
  "from": "python",
  "to": "rust",
- "total": 283,
- "full": 263,
- "partial": 11,
+ "total": 305,
+ "full": 285,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/general/common.py:6:0",
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/common.py:79:40",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -127,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/common.py:79:40",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

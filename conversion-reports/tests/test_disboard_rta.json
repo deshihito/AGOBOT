@@ -2,8 +2,8 @@
  "source": "tests/test_disboard_rta.py",
  "from": "python",
  "to": "rust",
- "total": 38,
- "full": 24,
+ "total": 32,
+ "full": 18,
  "partial": 2,
  "unsupported": [
   {

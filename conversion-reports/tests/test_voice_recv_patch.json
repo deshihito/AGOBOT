@@ -2,9 +2,9 @@
  "source": "tests/test_voice_recv_patch.py",
  "from": "python",
  "to": "rust",
- "total": 55,
- "full": 38,
- "partial": 7,
+ "total": 51,
+ "full": 34,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_voice_recv_patch.py:14:0",
@@ -49,18 +49,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_voice_recv_patch.py:22:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_voice_recv_patch.py:25:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_voice_recv_patch.py:180:4",
    "node": "Call",
    "rule": null,
@@ -87,6 +75,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_voice_recv_patch.py:22:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_voice_recv_patch.py:24:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -97,6 +91,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_voice_recv_patch.py:25:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

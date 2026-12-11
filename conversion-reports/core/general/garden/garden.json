@@ -2,9 +2,9 @@
  "source": "core/general/garden/garden.py",
  "from": "python",
  "to": "rust",
- "total": 175,
- "full": 115,
- "partial": 12,
+ "total": 179,
+ "full": 119,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/garden/garden.py:15:0",
@@ -235,12 +235,6 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/general/garden/garden.py:418:11",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
-  },
-  {
    "src": "core/general/garden/garden.py:421:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -349,6 +343,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/garden/garden.py:418:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "core/general/garden/garden.py:83:16",

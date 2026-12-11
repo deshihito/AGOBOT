@@ -171,7 +171,7 @@ pub const _SUIT_TO_LETTER: &[(&str, &str)] = &[("♠", "S"), ("♥", "H"), ("♦
 // UNIMPLEMENTED: function `settle_hand` has unannotated parameter(s): stacks, contributions, folded, scores (core/game/poker/cog.py:265:0)
 
 pub fn chips_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("POKER_CHIPS_PATH") || _DEFAULT_CHIPS_PATH)
+    std::path::PathBuf::from(std::env::var(&"POKER_CHIPS_PATH").ok() || _DEFAULT_CHIPS_PATH)
 }
 
 // UNIMPLEMENTED: class ChipCustodyStore: field `path` has no usable type annotation (from the __init__ parameter) (core/game/poker/cog.py:286:0)

@@ -205,7 +205,7 @@ pub fn test_poll_cleans_broken_and_expired() {
         - 60.0)
         * 1000.0 as i64);
     let mut kv = FakeKV::new(
-        serde_json::json!({ "broken": HashMap::from([("id", 123)]), "expired": entry() }),
+        serde_json::json!({ "broken": HashMap::from([("id".to_string(), 123)]), "expired": entry() }),
     );
     let mut worker = chat.WorldBoxChatWorker();
     let mut handled = __xlate_block_on(worker.poll_once());
@@ -343,7 +343,7 @@ pub fn test_poll_skips_fresh_claim_from_other_worker() {
 }
 
 pub fn test_poll_releases_claim_on_send_failure() {
-    let mut calls = HashMap::from([("n", 0)]);
+    let mut calls = HashMap::from([("n".to_string(), 0)]);
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:184:4)
     let mut kv = FakeKV::new(
         serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
@@ -395,7 +395,7 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
     if !(parsed_event["kind"] == "event") {
         __xlate_raise("AssertionError", String::new());
     }
-    if !((parsed_event["text"].len() as i64)
+    if !(((parsed_event["text"]).len() as i64)
         == crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT)
     {
         __xlate_raise("AssertionError", String::new());
@@ -407,7 +407,7 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
     if !(parsed_chat["kind"] == "chat") {
         __xlate_raise("AssertionError", String::new());
     }
-    if !((parsed_chat["text"].len() as i64)
+    if !(((parsed_chat["text"]).len() as i64)
         == crate::core::general::circulation::worldbox_chat::TEXT_MAX_CHAT)
     {
         __xlate_raise("AssertionError", String::new());

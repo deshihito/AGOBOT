@@ -3,28 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 106,
- "full": 103,
+ "full": 106,
  "partial": 0,
- "unsupported": [
-  {
-   "src": "core/support/emojis.py:47:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `removeprefix` has no rule"
-  },
-  {
-   "src": "core/support/emojis.py:47:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lstrip` has no rule"
-  },
-  {
-   "src": "core/support/emojis.py:47:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 55,
- "full": 38,
+ "full": 40,
  "partial": 10,
  "unsupported": [
   {
@@ -29,18 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `load_dotenv` (no rule; not defined in this module)"
-  },
-  {
-   "src": "config.py:14:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
-  },
-  {
-   "src": "config.py:41:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
   },
   {
    "src": "config.py:45:6",

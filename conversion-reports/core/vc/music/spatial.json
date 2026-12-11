@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 91,
- "full": 51,
+ "full": 49,
  "partial": 12,
  "unsupported": [
   {
@@ -131,6 +131,18 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
+  },
+  {
+   "src": "core/vc/music/spatial.py:38:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.hrtf` has unresolved symbol(s): load_hrtf_tables"
+  },
+  {
+   "src": "core/vc/music/spatial.py:39:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.measured` has unresolved symbol(s): load_speakers"
   },
   {
    "src": "core/vc/music/spatial.py:40:0",

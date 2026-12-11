@@ -64,7 +64,7 @@
    "src": "core/vc/voicechanger/entry.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, logger, FRAME_SIZE, BYTES_PER_SECOND, CHUNK_BYTES, OPUS_SILENCE, _partial, _shared_we, we"
+   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, logger, FRAME_SIZE, BYTES_PER_SECOND, CHUNK_BYTES, _partial, _shared_we, we"
   },
   {
    "src": "core/vc/voicechanger/entry.py:17:0",

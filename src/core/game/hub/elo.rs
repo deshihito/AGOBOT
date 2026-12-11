@@ -197,7 +197,7 @@ pub const GAMES: (&str, &str, &str, &str, &str) =
     ("othello", "shogi", "chess", "gomoku", "connect4");
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("ELO_RATINGS_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"ELO_RATINGS_PATH").ok() || _DEFAULT_PATH)
 }
 
 pub fn expected_score(rating_a: f64, rating_b: f64) -> f64 {

@@ -44,8 +44,11 @@ pub async fn ensure_loaded() {
 pub fn main() {
     let mut FEATURES = (FEATURE_COMMENTGACHA, FEATURE_IMAKITA);
     let mut FEATURE_LABELS = HashMap::from([
-        (FEATURE_COMMENTGACHA, "コメントガチャで掘り返さない"),
-        (FEATURE_IMAKITA, "今北産業の要約に使わない"),
+        (
+            FEATURE_COMMENTGACHA.to_string(),
+            "コメントガチャで掘り返さない",
+        ),
+        (FEATURE_IMAKITA.to_string(), "今北産業の要約に使わない"),
     ]);
     let mut _store = KVStore(OPTOUT_NAMESPACE);
 }

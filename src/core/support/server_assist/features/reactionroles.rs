@@ -181,12 +181,19 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
     let mut mappings: HashMap<String, i64> = HashMap::new();
     for token in regex::Regex::new(&"[\\n,]+")
         .unwrap()
-        .split(&!value.is_empty() || !"".is_empty())
+        .split(&{
+            let __v = (value).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        })
         .map(|__s| __s.to_string())
         .collect::<Vec<String>>()
     {
         token = token.trim().to_string();
-        if !(!token.is_empty()) {
+        if !(!(token).is_empty()) {
             continue;
         }
         let mut separator = if token.contains("=") {
@@ -204,10 +211,20 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
                 format!("{}", "絵文字=ロールID の形式で入力してください。"),
             );
         }
-        let (mut emoji, mut role_text) = token
-            .split(&separator)
-            .map(|__s| __s.to_string())
-            .collect::<Vec<String>>();
+        let (mut emoji, mut role_text) = {
+            let __m = 1;
+            if __m < 0 {
+                token
+                    .split(&separator)
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            } else {
+                token
+                    .splitn((__m + 1) as usize, &separator)
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            }
+        };
         emoji = emoji.strip();
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (role_id) escape into enclosing scope (core/support/server_assist/features/reactionroles.py:62:8)
         if !(emoji) || role_id <= 0 {
@@ -218,7 +235,7 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
         }
         mappings.insert(emoji, role_id);
     }
-    if (mappings.len() as i64) > MAX_MAPPINGS {
+    if ((mappings).len() as i64) > MAX_MAPPINGS {
         __xlate_raise(
             "ValueError",
             format!(

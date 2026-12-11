@@ -34,19 +34,19 @@ pub const MAX_PLAYERS: i64 = 6;
 pub fn main() {
     let mut ROLE_INFO = HashMap::from([
         (
-            WOLF,
+            WOLF.to_string(),
             "人狼陣営。仲間の人狼が分かります。正体がばれずに誰か村人側が処刑されれば勝ちです。",
         ),
         (
-            SEER,
+            SEER.to_string(),
             "村人陣営。プレイヤー1人の役職か、中央のカード2枚を見られます。",
         ),
         (
-            ROBBER,
+            ROBBER.to_string(),
             "村人陣営。プレイヤー1人と自分のカードを交換します。勝敗は交換後の役職で決まります。",
         ),
         (
-            VILLAGER,
+            VILLAGER.to_string(),
             "村人陣営。特別な能力はありません。話し合いで人狼を見つけましょう。",
         ),
     ]);

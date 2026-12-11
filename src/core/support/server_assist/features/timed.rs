@@ -95,7 +95,17 @@ pub const REMINDER_STALE_DAYS: i64 = 7;
 pub const CATCHUP_MINUTES: i64 = 2;
 
 pub fn parse_time(value: String) -> Option<(i64, i64)> {
-    let mut r#match = TIME_RE.fullmatch(!value.is_empty() || !"".is_empty().strip());
+    let mut r#match = TIME_RE.fullmatch(
+        {
+            let __v = (value).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        }
+        .strip(),
+    );
     if !(r#match) {
         return None;
     }

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 245,
- "full": 199,
+ "full": 201,
  "partial": 11,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "reason": "inheritance from DeepAICodeError is not supported in v1"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:88:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
-  },
-  {
    "src": "core/general/ai/ai_deepai_code.py:94:8",
    "node": "Try",
    "rule": "py-try-loop-jump",
@@ -65,12 +59,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:111:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:111:11",

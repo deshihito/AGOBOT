@@ -61,9 +61,9 @@ pub const GID: i64 = 555;
 // UNIMPLEMENTED: class SweepTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_role_shop.py:259:0)
 
 pub fn main() {
-    sys.path.insert(
-        0,
-        format!(
+    {
+        let _ = 0;
+        let _ = format!(
             "{}",
             std::env::current_exe()
                 .unwrap()
@@ -73,8 +73,8 @@ pub fn main() {
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
-        ),
-    );
+        );
+    };
     let mut T0 = datetime(2026, 11, 6, 12, 0);
     unittest.main();
 }

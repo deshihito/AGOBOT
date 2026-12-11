@@ -70,5 +70,11 @@ pub use crate::core::support::emojis::FAILED;
 
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.log_viewer"));
-    let mut VALID_LEVELS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut VALID_LEVELS = std::collections::HashSet::from([
+        "DEBUG".to_string(),
+        "INFO".to_string(),
+        "WARNING".to_string(),
+        "ERROR".to_string(),
+        "CRITICAL".to_string(),
+    ]);
 }

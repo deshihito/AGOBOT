@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 146,
- "full": 115,
- "partial": 5,
+ "full": 116,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/globalchat/globalchat_moderation.py:10:0",
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `chr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:35:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isspace` has no rule"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:40:0",
@@ -85,16 +79,16 @@
    "reason": "method `add` has no rule"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:57:31",
+   "src": "core/support/globalchat/globalchat_moderation.py:57:26",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:58:18",
+   "src": "core/support/globalchat/globalchat_moderation.py:58:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:64:16",
@@ -125,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isdigit` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:68:18",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:71:0",
@@ -181,6 +169,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:35:15",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:53:4",

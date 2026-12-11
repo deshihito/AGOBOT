@@ -34,12 +34,7 @@ pub const DIFFICULTIES: &[(&str, (&str, i64))] = &[
 // UNIMPLEMENTED: function `generate` has unannotated parameter(s): rng (core/game/sudoku/sudoku.py:108:0)
 
 pub fn daily_seed(date_key: String) -> i64 {
-    int(
-        hashlib
-            .sha256(format!("sudoku-daily:{}", date_key).encode())
-            .hexdigest()[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
-        16,
-    )
+    int(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), 16)
 }
 
 // UNIMPLEMENTED: return type of `daily_puzzle` cannot be determined uniquely from its return statements (core/game/sudoku/sudoku.py:132:0)

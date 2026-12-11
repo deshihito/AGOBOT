@@ -2,9 +2,9 @@
  "source": "core/support/panel_recovery/cog.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 16,
- "partial": 2,
+ "total": 35,
+ "full": 21,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/support/panel_recovery/cog.py:39:0",
@@ -71,12 +71,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/panel_recovery/cog.py:54:24",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -91,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/panel_recovery/cog.py:54:24",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

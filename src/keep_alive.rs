@@ -102,14 +102,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    __chars[__i as usize].to_string()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
@@ -174,6 +257,37 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+}
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
     }
 }
 
@@ -260,10 +374,15 @@ pub const _worker_down_until: f64 = 0.0;
 pub const _HLS_MANIFEST_WAIT_SECONDS: i64 = 25;
 
 pub fn _media_worker_configured() -> bool {
-    std::env::var(&"ACTIVITY_MEDIA_WORKER_URL").ok().is_some()
-        && std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET")
-            .ok()
-            .is_some()
+    ({
+        let __v = (std::env::var(&"ACTIVITY_MEDIA_WORKER_URL").ok()).clone();
+        if __v.is_some() {
+            std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET").ok()
+        } else {
+            __v
+        }
+    })
+    .is_some()
 }
 
 // UNIMPLEMENTED: return type of `_proxy_activity_hls_to_worker` cannot be determined uniquely from its return statements (keep_alive.py:63:0)
@@ -284,7 +403,7 @@ pub fn _authorized(expected_path: String) -> bool {
     let mut timestamp = request.headers.get("X-AGO-Coder-Timestamp", "");
     let mut nonce = request.headers.get("X-AGO-Coder-Nonce", "");
     let mut signature = request.headers.get("X-AGO-Coder-Signature", "");
-    if !(!secret.is_empty())
+    if !(!(secret).is_empty())
         || !(timestamp)
         || !(re.fullmatch("[0-9a-f]{48}", nonce))
         || !(signature)
@@ -307,9 +426,10 @@ pub fn _authorized(expected_path: String) -> bool {
         "POST\n{}\n{}\n{}\n{}",
         expected_path, timestamp, nonce, body_hash
     )
-    .encode();
+    .as_bytes()
+    .to_vec();
     let mut expected = hmac
-        .new(secret.encode(), signed_payload, hashlib.sha256)
+        .new(secret.as_bytes().to_vec(), signed_payload, hashlib.sha256)
         .hexdigest();
     if !(secrets.compare_digest(signature, expected)) {
         return false;
@@ -326,7 +446,7 @@ pub fn _within_rate_limit(user_id: String) -> bool {
     while requests && now - requests[0 as usize] >= (_WINDOW_SECONDS as f64) {
         requests.popleft();
     }
-    if (requests.len() as i64) >= _MAX_REQUESTS_PER_WINDOW {
+    if ((requests).len() as i64) >= _MAX_REQUESTS_PER_WINDOW {
         return false;
     }
     requests.append(now);
@@ -361,7 +481,10 @@ pub fn _run_ffmpeg_task(video_id: String, directory: Path, manifest: Path) {
                 let mut header_value = headers
                     .items()
                     .into_iter()
-                    .map(|key, value| format!("{}: {}\r\n", key, value))
+                    .filter_map(|__comp_item| {
+                        let (key, value) = __comp_item.clone();
+                        Some(format!("{}: {}\r\n", key, value))
+                    })
                     .join("");
                 let mut command = vec![
                     "ffmpeg".to_string(),
@@ -369,7 +492,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: Path, manifest: Path) {
                     "-loglevel".to_string(),
                     "error".to_string(),
                 ];
-                if !header_value.is_empty() {
+                if !(header_value).is_empty() {
                     command += vec!["-headers".to_string(), header_value];
                 }
                 command += vec![
@@ -429,16 +552,19 @@ pub fn _run_ffmpeg_task(video_id: String, directory: Path, manifest: Path) {
                         );
                     }
                     __xlate_time_sleep(0.2);
-                    let mut reason = !stderr_tail.join(" / ").is_empty()
-                        || !format!("exit code {}", process.returncode).is_empty();
+                    let mut reason = {
+                        let __v = (stderr_tail.join(" / ")).clone();
+                        if !__v.is_empty() {
+                            __v
+                        } else {
+                            format!("exit code {}", process.returncode)
+                        }
+                    };
                     __xlate_raise(
                         "RuntimeError",
                         format!(
                             "{}",
-                            format!(
-                                "FFmpeg exited before creating a manifest: {}",
-                                if reason { "True" } else { "False" }
-                            )
+                            format!("FFmpeg exited before creating a manifest: {}", reason)
                         ),
                     );
                 }
@@ -460,10 +586,11 @@ pub fn _run_ffmpeg_task(video_id: String, directory: Path, manifest: Path) {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 let e: String = __exc.msg.clone();
-                                let mut detail = __xlate_str_index(
+                                let mut detail = __xlate_slice_str(
                                     &format!("{}", e),
-                                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1")
-                                        as i64,
+                                    None,
+                                    Some(400 as i64),
+                                    None,
                                 );
                                 logger.error("[ActivityVideo] HLS background task failed video_id=%s error=%s", video_id, detail);
                                 if process.is_some() && process.poll().is_none() {
@@ -597,9 +724,9 @@ pub fn main() {
         // UNIMPLEMENTED: annotated assignment `_bot` has an unsupported type annotation (keep_alive.py:31:0)
         // UNIMPLEMENTED: annotated assignment `_recent_requests` has an unsupported type annotation (keep_alive.py:32:0)
         // UNIMPLEMENTED: annotated assignment `_activity_requests` has an unsupported type annotation (keep_alive.py:33:0)
-        let mut _nonce_lock = Lock();
-        let mut _activity_rate_lock = Lock();
-        let mut _video_lock = Lock();
+        let mut _nonce_lock = __XlateLock::new();
+        let mut _activity_rate_lock = __XlateLock::new();
+        let mut _video_lock = __XlateLock::new();
         let mut _video_locks: HashMap<String, Lock> = defaultdict(Lock);
         // UNIMPLEMENTED: annotated assignment `_hls_processes` has an unsupported type annotation (keep_alive.py:41:0)
         let mut _HLS_CACHE_TTL_SECONDS = 15 * 60;

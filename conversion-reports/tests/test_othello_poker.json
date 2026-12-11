@@ -2,9 +2,9 @@
  "source": "tests/test_othello_poker.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 14,
- "partial": 4,
+ "total": 28,
+ "full": 12,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_othello_poker.py:3:0",
@@ -67,12 +67,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_othello_poker.py:8:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_othello_poker.py:144:4",
    "node": "Call",
    "rule": null,
@@ -91,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_othello_poker.py:8:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

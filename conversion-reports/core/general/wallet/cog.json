@@ -2,9 +2,9 @@
  "source": "core/general/wallet/cog.py",
  "from": "python",
  "to": "rust",
- "total": 60,
- "full": 36,
- "partial": 9,
+ "total": 57,
+ "full": 33,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/wallet/cog.py:1:0",
@@ -89,12 +89,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/wallet/cog.py:32:89",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
   }
  ],
  "partial_notes": [

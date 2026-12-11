@@ -145,7 +145,7 @@ pub fn _miq_unicode_emoji_supported() -> bool {
     }
     let mut _MIQ_UNICODE_EMOJI_SUPPORTED = false;
     let mut path = _miq_emoji_font_path();
-    if path.is_some() {
+    if (path).is_some() {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<bool> = None;
@@ -249,9 +249,11 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _MIQ_FORMAT_RENDERERS = serde_json::json!({ "manga": render_miq_manga_png, "music": render_miq_music_png, "news": render_miq_news_png, "xpost": render_miq_xpost_png, "rpg": render_miq_rpg_png, "blueprint": render_miq_blueprint_png, "pixel": render_miq_pixel_png, "card": render_miq_card_png, "neon": render_miq_neon_png, "dark": render_miq_dark_png, "pop": render_miq_pop_png, "pastel": render_miq_pastel_png, "ticket": render_miq_ticket_png, "note": render_miq_note_png, "luxury": render_miq_luxury_png, "tate": render_miq_tate_png, "novel": render_miq_novel_png, "glass": render_miq_glass_png });
-        let mut _MIQ_DATED_FORMATS = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
+        let mut _MIQ_DATED_FORMATS = frozenset(std::collections::HashSet::from([
+            "blueprint".to_string(),
+            "card".to_string(),
+            "ticket".to_string(),
+        ]));
         let mut _MIQ_AGO_DIR = __truediv(
             (__truediv((_MIQ_REPO_ROOT as f64), ("assets" as f64)) as f64),
             ("miq_ago" as f64),

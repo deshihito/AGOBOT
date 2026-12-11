@@ -300,7 +300,7 @@ pub fn normalize_name(name: String) -> String {
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/clan/clan.py:143:0)
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("CLAN_DATA_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"CLAN_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class ClanStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/clan/clan.py:212:0)

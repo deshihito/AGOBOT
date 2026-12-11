@@ -2,9 +2,9 @@
  "source": "core/general/web_search.py",
  "from": "python",
  "to": "rust",
- "total": 262,
- "full": 204,
- "partial": 5,
+ "total": 269,
+ "full": 216,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/general/web_search.py:5:0",
@@ -73,12 +73,6 @@
    "reason": "unknown function `urlparse` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/web_search.py:41:28",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "core/general/web_search.py:45:4",
    "node": "Try",
    "rule": "py-try-var-escape",
@@ -95,12 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rstrip` has no rule"
-  },
-  {
-   "src": "core/general/web_search.py:52:19",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/general/web_search.py:52:61",
@@ -169,28 +157,16 @@
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "core/general/web_search.py:94:29",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/general/web_search.py:94:21",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/web_search.py:94:55",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/web_search.py:94:47",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/web_search.py:95:22",
@@ -277,34 +253,16 @@
    "reason": "method `get_text` has no rule"
   },
   {
-   "src": "core/general/web_search.py:207:17",
+   "src": "core/general/web_search.py:207:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "core/general/web_search.py:207:29",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/web_search.py:210:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "core/general/web_search.py:238:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/web_search.py:240:31",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/general/web_search.py:18:10",
@@ -317,12 +275,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `aiohttp.ClientTimeout` has no rule"
-  },
-  {
-   "src": "core/general/web_search.py:24:16",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -339,6 +291,18 @@
    "reason": "Python `re` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/web_search.py:41:28",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/web_search.py:52:19",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/web_search.py:203:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -349,6 +313,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/web_search.py:24:16",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

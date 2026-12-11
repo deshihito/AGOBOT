@@ -278,7 +278,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 5;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("GAME_RESTORE_DATA_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"GAME_RESTORE_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: function _empty_data: return type annotation has no Rust equivalent in v1 (core/game/hub/game_restore.py:84:0)

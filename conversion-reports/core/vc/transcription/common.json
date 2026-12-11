@@ -2,9 +2,9 @@
  "source": "core/vc/transcription/common.py",
  "from": "python",
  "to": "rust",
- "total": 104,
- "full": 77,
- "partial": 7,
+ "total": 102,
+ "full": 76,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/vc/transcription/common.py:4:0",
@@ -103,18 +103,6 @@
    "reason": "import `scipy.signal` has no Rust mapping"
   },
   {
-   "src": "core/vc/transcription/common.py:75:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/transcription/common.py:81:15",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
-  },
-  {
    "src": "core/vc/transcription/common.py:86:5",
    "node": "Call",
    "rule": null,
@@ -169,6 +157,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/common.py:75:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

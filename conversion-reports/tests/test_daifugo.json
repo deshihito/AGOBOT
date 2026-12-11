@@ -2,9 +2,9 @@
  "source": "tests/test_daifugo.py",
  "from": "python",
  "to": "rust",
- "total": 27,
- "full": 15,
- "partial": 4,
+ "total": 25,
+ "full": 13,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_daifugo.py:3:0",
@@ -43,12 +43,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_daifugo.py:7:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_daifugo.py:37:4",
    "node": "Call",
    "rule": null,
@@ -67,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_daifugo.py:7:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

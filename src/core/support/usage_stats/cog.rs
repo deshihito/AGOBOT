@@ -203,7 +203,14 @@ pub fn _started_date(started_at: String) -> String {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
-                                return Some(!started_at.is_empty() || !"不明".is_empty());
+                                return Some({
+                                    let __v = (started_at).clone();
+                                    if !__v.is_empty() {
+                                        __v
+                                    } else {
+                                        "不明"
+                                    }
+                                });
                                 None
                             },
                         ));

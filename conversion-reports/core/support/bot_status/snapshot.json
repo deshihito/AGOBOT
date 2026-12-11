@@ -2,9 +2,9 @@
  "source": "core/support/bot_status/snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 77,
- "full": 55,
- "partial": 4,
+ "total": 94,
+ "full": 68,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/support/bot_status/snapshot.py:19:0",
@@ -97,10 +97,28 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/bot_status/snapshot.py:189:15",
-   "node": "DictComp",
+   "src": "core/support/bot_status/snapshot.py:191:32",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:191:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:190:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:190:69",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/bot_status/snapshot.py:198:0",
@@ -133,6 +151,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:189:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "core/support/bot_status/snapshot.py:195:15",

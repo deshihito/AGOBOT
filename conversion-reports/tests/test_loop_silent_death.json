@@ -2,9 +2,9 @@
  "source": "tests/test_loop_silent_death.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 26,
- "partial": 6,
+ "total": 44,
+ "full": 22,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_loop_silent_death.py:13:0",
@@ -85,18 +85,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_loop_silent_death.py:18:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:21:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_loop_silent_death.py:163:4",
    "node": "Call",
    "rule": null,
@@ -117,6 +105,12 @@
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_loop_silent_death.py:18:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_loop_silent_death.py:20:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -127,6 +121,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:21:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

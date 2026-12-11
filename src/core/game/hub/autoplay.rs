@@ -102,7 +102,14 @@ pub const SOURCE_D1: &str = "d1";
 pub const SOURCE_FALLBACK: &str = "fallback";
 
 pub fn d1_endpoint() -> String {
-    std::env::var(&"D1_ENDPOINT").ok().is_some() || !DEFAULT_D1_ENDPOINT.is_empty()
+    {
+        let __v = (std::env::var(&"D1_ENDPOINT").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            DEFAULT_D1_ENDPOINT
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]

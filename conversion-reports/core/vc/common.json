@@ -2,9 +2,9 @@
  "source": "core/vc/common.py",
  "from": "python",
  "to": "rust",
- "total": 496,
- "full": 423,
- "partial": 14,
+ "total": 500,
+ "full": 426,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/vc/common.py:14:0",
@@ -355,10 +355,10 @@
    "reason": "method `Choice` has no rule"
   },
   {
-   "src": "core/vc/common.py:184:19",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
+   "src": "core/vc/common.py:184:75",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   }
  ],
  "partial_notes": [
@@ -445,6 +445,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/vc/common.py:184:19",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

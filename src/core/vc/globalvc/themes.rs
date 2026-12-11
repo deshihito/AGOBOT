@@ -284,11 +284,8 @@ impl std::fmt::Display for __XlateDate {
 // UNIMPLEMENTED: function `theme_day` has unannotated parameter(s): now (core/vc/globalvc/themes.py:369:0)
 
 pub fn _room_offset(room_name: String) -> i64 {
-    let mut digest = hashlib.md5(room_name.encode("utf-8")).digest();
-    int.from_bytes(
-        digest[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
-        "big",
-    )
+    let mut digest = hashlib.md5(room_name.as_bytes().to_vec()).digest();
+    int.from_bytes(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), "big")
 }
 
 // UNIMPLEMENTED: function `theme_for` has unannotated parameter(s): day, pool (core/vc/globalvc/themes.py:383:0)

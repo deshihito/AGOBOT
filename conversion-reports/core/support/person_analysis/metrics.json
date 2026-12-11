@@ -2,39 +2,15 @@
  "source": "core/support/person_analysis/metrics.py",
  "from": "python",
  "to": "rust",
- "total": 246,
- "full": 190,
- "partial": 15,
+ "total": 256,
+ "full": 205,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/support/person_analysis/metrics.py:24:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function nodes_of: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:33:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:38:48",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:38:48",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:38:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/person_analysis/metrics.py:41:0",
@@ -145,36 +121,12 @@
    "reason": "method `sort` has no rule"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:153:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "core/support/person_analysis/metrics.py:157:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:159:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:161:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:161:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "core/support/person_analysis/metrics.py:162:4",
    "node": "Call",
    "rule": null,
@@ -187,10 +139,10 @@
    "reason": "method `sort` has no rule"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:163:16",
+   "src": "core/support/person_analysis/metrics.py:163:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/person_analysis/metrics.py:168:48",
@@ -217,16 +169,16 @@
    "reason": "method `sort` has no rule"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:171:45",
+   "src": "core/support/person_analysis/metrics.py:171:37",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:171:45",
+   "src": "core/support/person_analysis/metrics.py:171:37",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/person_analysis/metrics.py:184:4",
@@ -265,6 +217,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:33:15",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:38:48",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "core/support/person_analysis/metrics.py:114:4",
@@ -331,6 +295,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:161:33",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "core/support/person_analysis/metrics.py:168:14",

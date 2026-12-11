@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 229,
- "full": 215,
- "partial": 4,
+ "total": 233,
+ "full": 221,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/game/jinrou/jinrou_guide.py:9:0",
@@ -25,12 +25,6 @@
    "reason": "function `register_roles` has unannotated parameter(s): help_roles"
   },
   {
-   "src": "core/game/jinrou/jinrou_guide.py:84:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/game/jinrou/jinrou_guide.py:86:11",
    "node": "Call",
    "rule": null,
@@ -43,12 +37,6 @@
    "reason": "unknown function `quote` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/jinrou/jinrou_guide.py:125:43",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/game/jinrou/jinrou_guide.py:140:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -59,12 +47,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/jinrou/jinrou_guide.py:26:22",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -91,6 +73,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/jinrou/jinrou_guide.py:26:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

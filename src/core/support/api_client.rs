@@ -187,8 +187,8 @@ pub const _client_ready: bool = false;
 
 pub fn create_client_from_env(env: Option<HashMap<String, String>>) -> Option<APIClient> {
     env = if env.is_none() { os.environ } else { env };
-    let mut base_url = env.get("BOT_API_BASE_URL") || !"".is_empty().strip();
-    let mut api_key = env.get("BOT_API_KEY") || !"".is_empty().strip();
+    let mut base_url = env.get("BOT_API_BASE_URL") || !("").is_empty().strip();
+    let mut api_key = env.get("BOT_API_KEY") || !("").is_empty().strip();
     if !(base_url) || !(api_key) {
         return None;
     }

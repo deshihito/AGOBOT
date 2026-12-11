@@ -137,6 +137,235 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -169,8 +398,8 @@ pub fn is_exempt(path: String) -> bool {
 pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
     let mut deleted: Vec<(i64, String)> = vec![];
     let mut base_lineno = ();
-    for line in diff_text.splitlines() {
-        if line.startswith("@@") {
+    for line in __xlate_splitlines(&diff_text) {
+        if line.starts_with(&"@@") {
             let mut m = regex::Regex::new(&"-(\\d+)(?:,(\\d+))?")
                 .unwrap()
                 .is_match(&line);
@@ -180,15 +409,15 @@ pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
         if base_lineno.is_none() {
             continue;
         }
-        if line.startswith("-") && !(line.startswith("---")) {
+        if line.starts_with(&"-") && !(line.starts_with(&"---")) {
             deleted.push((
                 base_lineno,
-                line[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
+                __xlate_slice_str(&line, Some(1 as i64), None, None),
             ));
             base_lineno += 1;
-        } else if line.startswith("+") && !(line.startswith("+++")) {
+        } else if line.starts_with(&"+") && !(line.starts_with(&"+++")) {
             continue;
-        } else if line.startswith("\\") {
+        } else if line.starts_with(&"\\") {
             continue;
         } else {
             base_lineno += 1;
@@ -203,23 +432,31 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
     // UNIMPLEMENTED: annotated assignment `info_by_sha` has an unsupported type annotation (tools/pr_overwrite_guard.py:105:4)
     let mut sha = "";
     let mut lineno = 0;
-    for line in out.splitlines() {
+    for line in __xlate_splitlines(&out) {
         if regex::Regex::new(&format!("^(?:{})", "^[0-9a-f]{40} \\d+ \\d+"))
             .unwrap()
             .is_match(&line)
         {
-            let mut parts = line.split();
-            sha = parts[0 as usize];
-            lineno = (parts[2 as usize] as i64);
+            let mut parts = line
+                .split_whitespace()
+                .map(|__s| __s.to_string())
+                .collect::<Vec<String>>();
+            sha = __xlate_index(&parts, 0 as i64);
+            lineno = __xlate_parse_int(&__xlate_index(&parts, 2 as i64));
             info_by_sha.setdefault(sha, vec!["".to_string(), 0]);
-        } else if line.startswith("author ") && !(line.startswith("author-")) {
+        } else if line.starts_with(&"author ") && !(line.starts_with(&"author-")) {
             // UNIMPLEMENTED: assignment target is unsupported (tools/pr_overwrite_guard.py:115:12)
-        } else if line.startswith("author-mail ") {
-            let mut mail = line[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+        } else if line.starts_with(&"author-mail ") {
+            let mut mail = __xlate_slice_str(
+                &line,
+                Some((("author-mail ").chars().count() as i64) as i64),
+                None,
+                None,
+            );
             // UNIMPLEMENTED: assignment target is unsupported (tools/pr_overwrite_guard.py:118:12)
-        } else if line.startswith("author-time ") {
+        } else if line.starts_with(&"author-time ") {
             // UNIMPLEMENTED: assignment target is unsupported (tools/pr_overwrite_guard.py:120:12)
-        } else if line.startswith("\t") {
+        } else if line.starts_with(&"\t") {
             let (mut author, mut author_time) = info_by_sha.get(sha, vec!["".to_string(), 0]);
             result.insert(lineno, (sha, author.lower(), author_time));
         }
@@ -247,10 +484,16 @@ pub fn __py_main() -> i64 {
         }
     }
     let mut numstat = serde_json::json!({});
-    for entry in git("diff", "--numstat", merge_base, args.head).splitlines() {
-        let mut parts = entry.split("\t");
-        if (parts.len() as i64) == 3 {
-            numstat[parts[2 as usize]] = serde_json::json!((parts[0 as usize], parts[1 as usize]));
+    for entry in __xlate_splitlines(&git("diff", "--numstat", merge_base, args.head)) {
+        let mut parts = entry
+            .split(&"\t")
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>();
+        if ((parts).len() as i64) == 3 {
+            numstat[__xlate_index(&parts, 2 as i64)] = serde_json::json!((
+                __xlate_index(&parts, 0 as i64),
+                __xlate_index(&parts, 1 as i64)
+            ));
         }
     }
     let mut flagged: Vec<String> = vec![];
@@ -275,7 +518,7 @@ pub fn __py_main() -> i64 {
             path,
         );
         let mut deleted = parse_deleted_lines(diff_text);
-        if !(!deleted.is_empty()) {
+        if !(!(deleted).is_empty()) {
             continue;
         }
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (tools/pr_overwrite_guard.py:181:8)
@@ -292,7 +535,7 @@ pub fn __py_main() -> i64 {
         let mut subjects: HashMap<String, String> = HashMap::new();
         for (lineno, content) in deleted {
             let mut stripped = content.strip();
-            if (stripped.len() as i64) < MIN_LINE_LEN || TRIVIAL.r#match(stripped) {
+            if ((stripped).len() as i64) < MIN_LINE_LEN || TRIVIAL.r#match(stripped) {
                 continue;
             }
             if head_lines.get(stripped, 0) > 0 {
@@ -375,10 +618,10 @@ pub fn __py_main() -> i64 {
             }
         }
         let mut reasons: Vec<String> = Vec::new();
-        if (foreign.len() as i64) >= FOREIGN_MIN {
+        if ((foreign).len() as i64) >= FOREIGN_MIN {
             reasons.push(format!(
                 "R1: {} lines added by others within {}d are deleted",
-                (foreign.len() as i64),
+                ((foreign).len() as i64),
                 FOREIGN_DAYS
             ));
         }
@@ -388,7 +631,7 @@ pub fn __py_main() -> i64 {
                 recent, BULK_DAYS
             ));
         }
-        if !reasons.is_empty() {
+        if !(reasons).is_empty() {
             flagged.push(path);
             report.push(format!("### {}", path));
             report.extend(reasons.iter().cloned().map(|r| format!("- {}", r)));
@@ -401,26 +644,18 @@ pub fn __py_main() -> i64 {
                     .push(content);
             }
             for (sha, lines) in by_sha.iter() {
-                report.push(format!(
-                    "- introduced by `{}` {}",
-                    sha[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
-                    subjects.get(&sha).cloned().unwrap_or("")
-                ));
-                for sample in lines[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-                {
-                    report.push(format!(
-                        "  - deleted: `{}`",
-                        sample[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-                    ));
+                report.push(format!("- introduced by `{}` {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), subjects.get(&sha).cloned().unwrap_or("")));
+                for sample in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
+                    report.push(format!("  - deleted: `{}`", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
                 }
-                if (lines.len() as i64) > 5 {
-                    report.push(format!("  - … and {} more", (lines.len() as i64) - 5));
+                if ((lines).len() as i64) > 5 {
+                    report.push(format!("  - … and {} more", ((lines).len() as i64) - 5));
                 }
             }
             report.push("".to_string());
         }
     }
-    if !flagged.is_empty() {
+    if !(flagged).is_empty() {
         println!("{}", "## Overwrite guard: suspicious deletions found\n");
         println!("{}", report.join("\n"));
         println!("{}", "These deletions can silently cancel another PR's work (stale whole-file snapshot). Restore the lines, or, if the removal is intentional, add the PR label `confirm-removals` and re-run.");

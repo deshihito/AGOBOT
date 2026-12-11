@@ -2,9 +2,9 @@
  "source": "core/vc/voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 148,
- "full": 108,
- "partial": 8,
+ "total": 152,
+ "full": 112,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/voice_session.py:27:0",
@@ -191,12 +191,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/voice_session.py:62:28",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -247,6 +241,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/voice_session.py:62:28",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

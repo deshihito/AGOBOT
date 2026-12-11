@@ -133,7 +133,7 @@ pub async fn flush_all(timeout: f64) -> bool {
         .into_iter()
         .filter(|store| store._pending)
         .map(|store| store)
-        .collect();
+        .collect::<Vec<_>>();
     if !(stores) {
         return true;
     }

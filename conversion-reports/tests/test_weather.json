@@ -2,8 +2,8 @@
  "source": "tests/test_weather.py",
  "from": "python",
  "to": "rust",
- "total": 57,
- "full": 27,
+ "total": 54,
+ "full": 26,
  "partial": 10,
  "unsupported": [
   {
@@ -95,18 +95,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_weather.py:24:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_weather.py:24:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_weather.py:25:10",

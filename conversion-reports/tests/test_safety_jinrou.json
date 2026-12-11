@@ -2,9 +2,9 @@
  "source": "tests/test_safety_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 28,
- "partial": 6,
+ "total": 50,
+ "full": 26,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_safety_jinrou.py:13:0",
@@ -103,12 +103,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_safety_jinrou.py:21:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:334:4",
    "node": "Call",
    "rule": null,
@@ -139,6 +133,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:21:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

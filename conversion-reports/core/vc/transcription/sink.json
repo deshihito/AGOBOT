@@ -100,7 +100,7 @@
    "src": "core/vc/transcription/sink.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.transcription.common` has unresolved symbol(s): BYTES_PER_FRAME, DEBUG_DUMP_DIR, OPUS_SILENCE"
+   "reason": "project import `core.vc.transcription.common` has unresolved symbol(s): BYTES_PER_FRAME, DEBUG_DUMP_DIR"
   },
   {
    "src": "core/vc/transcription/sink.py:38:0",

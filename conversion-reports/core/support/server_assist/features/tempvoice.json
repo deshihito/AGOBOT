@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 111,
- "full": 73,
+ "total": 107,
+ "full": 69,
  "partial": 5,
  "unsupported": [
   {

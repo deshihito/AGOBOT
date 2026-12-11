@@ -169,12 +169,22 @@ pub fn __py_main(spec_path: String) -> i64 {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                let mut cfg = HarnessConfig.from_dict(
-                    __truthy(&__get(&spec, "config")) || __truthy(&serde_json::json!({})),
-                );
-                let mut profile = cfg
-                    .profile(__truthy(&__get(&spec, "profile_name")) || !"main".is_empty())
-                    || cfg.main;
+                let mut cfg = HarnessConfig.from_dict({
+                    let __v = (__get(&spec, "config")).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        serde_json::json!({})
+                    }
+                });
+                let mut profile = cfg.profile({
+                    let __v = (__get(&spec, "profile_name")).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        "main"
+                    }
+                }) || cfg.main;
                 let mut client = GatewayClient(
                     spec.get("gateway_url")
                         .unwrap_or_else(|| {
@@ -270,10 +280,10 @@ pub fn __py_main(spec_path: String) -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        sys.path.insert(
-            0,
-            format!("{}", std::env::current_exe().unwrap().parents[2 as usize]),
-        );
+        {
+            let _ = 0;
+            let _ = format!("{}", std::env::current_exe().unwrap().parents[2 as usize]);
+        };
         __xlate_raise(
             "SystemExit",
             format!(

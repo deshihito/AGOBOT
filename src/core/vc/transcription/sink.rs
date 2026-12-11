@@ -200,9 +200,10 @@ pub use crate::core::support::emojis::PAUSE;
 pub use crate::core::vc::transcription::common::MIN_LOUD_FRAMES;
 pub use crate::core::vc::transcription::common::MIN_UTTERANCE_SECONDS;
 pub use crate::core::vc::transcription::common::MIN_VOICE_RATIO;
+pub use crate::core::vc::transcription::common::OPUS_SILENCE;
 pub use crate::core::vc::transcription::common::SAMPLE_WIDTH;
 pub use crate::core::vc::transcription::common::TRANSCRIPTION_SAMPLE_RATE;
-// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): BYTES_PER_FRAME, DEBUG_DUMP_DIR, OPUS_SILENCE (core/vc/transcription/sink.py:32:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): BYTES_PER_FRAME, DEBUG_DUMP_DIR (core/vc/transcription/sink.py:32:0)
 
 pub use crate::core::vc::transcription::dsp::resample_48k_to_16k;
 

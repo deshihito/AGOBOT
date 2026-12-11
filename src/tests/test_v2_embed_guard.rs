@@ -39,7 +39,19 @@ pub fn main() {
         .unwrap_or(std::path::Path::new(""))
         .to_path_buf();
     let mut TARGET_DIRS = vec![REPO_ROOT.join("core"), REPO_ROOT.join("cogs")];
-    let mut V2_VIEW_FUNCS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
-    let mut SEND_EDIT_ATTRS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut V2_VIEW_FUNCS = std::collections::HashSet::from([
+        "as_panel_v2".to_string(),
+        "as_embed_v2".to_string(),
+        "wrap_panel_view".to_string(),
+        "PanelLayoutView".to_string(),
+        "EmbedLayoutView".to_string(),
+    ]);
+    let mut SEND_EDIT_ATTRS = std::collections::HashSet::from([
+        "send".to_string(),
+        "send_message".to_string(),
+        "edit".to_string(),
+        "edit_message".to_string(),
+        "edit_original_response".to_string(),
+    ]);
     unittest.main();
 }

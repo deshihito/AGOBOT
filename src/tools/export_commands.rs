@@ -167,7 +167,17 @@ impl _Result {
 // UNIMPLEMENTED: decorator `@contextlib.contextmanager` is unsupported by default (tools/export_commands.py:69:0)
 pub fn offline_environment() {
     for (name, value) in DUMMY_ENV.iter() {
-        os.environ.setdefault(name, value);
+        {
+            let __k = name.to_string();
+            let __d = value.to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => __v,
+                Err(_) => {
+                    std::env::set_var(&__k, &__d);
+                    __d
+                }
+            }
+        };
     }
     let mut offline = OfflineDBAPI::new();
     let mut previous_cwd = std::env::current_dir()
@@ -188,7 +198,10 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
         if !sys.path.contains(&format!("{}", ROOT)) {
-            sys.path.insert(0, format!("{}", ROOT));
+            {
+                let _ = 0;
+                let _ = format!("{}", ROOT);
+            };
         }
         __xlate_raise("SystemExit", format!("{}", __py_main(())));
     })) {

@@ -2,9 +2,9 @@
  "source": "core/support/server_analytics/render.py",
  "from": "python",
  "to": "rust",
- "total": 666,
- "full": 578,
- "partial": 5,
+ "total": 633,
+ "full": 549,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/server_analytics/render.py:15:0",
@@ -43,22 +43,10 @@
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint"
   },
   {
-   "src": "core/support/server_analytics/render.py:48:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:54:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_file` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:56:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `truetype` has no rule"
+   "src": "core/support/server_analytics/render.py:46:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_emoji_font` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/server_analytics/render.py:63:0",
@@ -95,12 +83,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_period_text` has unannotated parameter(s): start, end"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:118:38",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/support/server_analytics/render.py:121:0",
@@ -211,10 +193,10 @@
    "reason": "method `hexdigest` has no rule"
   },
   {
-   "src": "core/support/server_analytics/render.py:154:25",
+   "src": "core/support/server_analytics/render.py:154:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_analytics/render.py:160:10",
@@ -349,10 +331,10 @@
    "reason": "method `hexdigest` has no rule"
   },
   {
-   "src": "core/support/server_analytics/render.py:330:25",
+   "src": "core/support/server_analytics/render.py:330:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_analytics/render.py:333:0",
@@ -517,12 +499,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:46:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_emoji_font` inferred as `bool`"
   },
   {
    "src": "core/support/server_analytics/render.py:357:28",

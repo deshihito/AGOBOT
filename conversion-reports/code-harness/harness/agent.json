@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 182,
- "full": 151,
+ "full": 154,
  "partial": 8,
  "unsupported": [
   {
@@ -35,18 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `tools` has unresolved symbol(s): ToolExecutor, execute_tool, schemas_for"
-  },
-  {
-   "src": "code-harness/harness/agent.py:46:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "code-harness/harness/agent.py:47:14",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "code-harness/harness/agent.py:47:11",
@@ -133,16 +121,10 @@
    "reason": "function `_brief` has unannotated parameter(s): args"
   },
   {
-   "src": "code-harness/harness/agent.py:621:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "code-harness/harness/agent.py:622:17",
+   "src": "code-harness/harness/agent.py:622:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   }
  ],
  "partial_notes": [

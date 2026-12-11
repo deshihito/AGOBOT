@@ -195,7 +195,7 @@ impl __XlateLock {
 // project import `core.support` resolved via crate::
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("TRPG_CHARACTERS_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"TRPG_CHARACTERS_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class CharacterStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/game/trpg/store.py:27:0)

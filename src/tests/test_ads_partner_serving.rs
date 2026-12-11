@@ -64,20 +64,33 @@ impl AdsStateMixin {
 pub fn main() {
     let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
     if !sys.path.contains(&format!("{}", ROOT)) {
-        sys.path.insert(0, format!("{}", ROOT));
+        {
+            let _ = 0;
+            let _ = format!("{}", ROOT);
+        };
     }
     for (_name, _value) in HashMap::from([
-        ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
-        ("BOT_API_KEY", "dummy-key"),
+        ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
+        ("BOT_API_KEY".to_string(), "dummy-key"),
     ])
     .as_object()
     .unwrap()
     .iter()
     {
-        os.environ.setdefault(_name, _value);
+        {
+            let __k = _name.to_string();
+            let __d = _value.to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => __v,
+                Err(_) => {
+                    std::env::set_var(&__k, &__d);
+                    __d
+                }
+            }
+        };
     }
     let mut NOW = datetime(2026, 11, 10, 0, 0, 0);
-    let mut FUTURE = NOW + timedelta().isoformat();
-    let mut PAST = NOW - timedelta().isoformat();
+    let mut FUTURE = todo!("UNIMPLEMENTED: binary operator `+` on datetime types (None, Some("__XlateTimedelta")) is unsupported").isoformat();
+    let mut PAST = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some("__XlateTimedelta")) is unsupported").isoformat();
     unittest.main();
 }

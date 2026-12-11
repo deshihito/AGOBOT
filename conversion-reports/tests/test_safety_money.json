@@ -2,9 +2,9 @@
  "source": "tests/test_safety_money.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 19,
- "partial": 8,
+ "total": 52,
+ "full": 17,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_safety_money.py:18:0",
@@ -157,12 +157,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_safety_money.py:23:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:522:4",
    "node": "Call",
    "rule": null,
@@ -205,6 +199,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_money.py:23:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

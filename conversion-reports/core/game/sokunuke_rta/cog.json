@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 64,
- "full": 37,
+ "full": 39,
  "partial": 4,
  "unsupported": [
   {
@@ -131,18 +131,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `setup` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/game/sokunuke_rta/cog.py:29:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/sokunuke_rta/cog.py:29:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

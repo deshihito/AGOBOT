@@ -2,9 +2,9 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 848,
- "full": 689,
- "partial": 15,
+ "total": 850,
+ "full": 695,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/sns.py:5:0",
@@ -77,12 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `fullmatch` has no rule"
-  },
-  {
-   "src": "core/support/sns.py:80:87",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/support/sns.py:85:0",
@@ -349,13 +343,13 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/sns.py:264:25",
+   "src": "core/support/sns.py:264:68",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "core/support/sns.py:264:68",
+   "src": "core/support/sns.py:264:25",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
@@ -451,28 +445,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/sns.py:309:31",
+   "src": "core/support/sns.py:309:23",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "core/support/sns.py:310:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/sns.py:310:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findtext` has no rule"
-  },
-  {
-   "src": "core/support/sns.py:310:95",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/sns.py:311:33",
@@ -487,10 +463,16 @@
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "core/support/sns.py:311:94",
-   "node": "Slice",
+   "src": "core/support/sns.py:310:36",
+   "node": "Call",
    "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/sns.py:310:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `findtext` has no rule"
   },
   {
    "src": "core/support/sns.py:314:30",
@@ -553,28 +535,22 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/sns.py:328:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findtext` has no rule"
-  },
-  {
    "src": "core/support/sns.py:328:68",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "core/support/sns.py:331:24",
-   "node": "Slice",
+   "src": "core/support/sns.py:328:31",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "reason": "method `findtext` has no rule"
   },
   {
-   "src": "core/support/sns.py:332:33",
+   "src": "core/support/sns.py:331:19",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/sns.py:335:26",
@@ -601,22 +577,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/sns.py:348:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lstrip` has no rule"
-  },
-  {
    "src": "core/support/sns.py:349:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `fullmatch` has no rule"
-  },
-  {
-   "src": "core/support/sns.py:355:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isdigit` has no rule"
   },
   {
    "src": "core/support/sns.py:356:11",
@@ -873,6 +837,12 @@
  ],
  "partial_notes": [
   {
+   "src": "core/support/sns.py:80:87",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/support/sns.py:216:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -901,6 +871,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/sns.py:355:30",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
   },
   {
    "src": "core/support/sns.py:425:12",

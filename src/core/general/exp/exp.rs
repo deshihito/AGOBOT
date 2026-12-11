@@ -211,13 +211,17 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _REPO_ROOT = _repo_root();
-        let mut EXP_FILE = std::path::PathBuf::from(
-            std::env::var(&"EXP_DATA_PATH").ok().is_some()
-                || __truediv(
+        let mut EXP_FILE = std::path::PathBuf::from({
+            let __v = (std::env::var(&"EXP_DATA_PATH").ok()).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                __truediv(
                     (__truediv((_REPO_ROOT as f64), ("data" as f64)) as f64),
                     ("exp.json" as f64),
-                ),
-        );
+                )
+            }
+        });
         let mut _EXP_STRAY_FILE = __truediv(
             (__truediv(
                 (std::env::current_exe().unwrap().parents[2 as usize] as f64),

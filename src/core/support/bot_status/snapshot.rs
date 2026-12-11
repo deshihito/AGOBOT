@@ -490,9 +490,24 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
                     .snapshot()
                     .get("hourly")
                     || __truthy(&serde_json::json!({}));
-                return Some(todo!(
-                    "UNIMPLEMENTED: expression DictComp is not supported in v1"
-                ));
+                return Some(
+                    hourly
+                        .items()
+                        .into_iter()
+                        .filter_map(|__comp_item| {
+                            let (hour, bucket) = __comp_item.clone();
+                            if bucket.is_object() {
+                                Some((
+                                    format!("{}", hour),
+                                    _as_count(bucket.get("commands"))
+                                        + _as_count(bucket.get("actions")),
+                                ))
+                            } else {
+                                None
+                            }
+                        })
+                        .collect::<std::collections::HashMap<_, _>>(),
+                );
                 None
             },
         ));

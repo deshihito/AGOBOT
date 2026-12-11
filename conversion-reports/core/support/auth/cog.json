@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 86,
- "full": 61,
+ "full": 62,
  "partial": 4,
  "unsupported": [
   {
@@ -43,10 +43,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/auth/cog.py:32:55",
+   "src": "core/support/auth/cog.py:32:44",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/auth/cog.py:32:72",
@@ -55,10 +55,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/auth/cog.py:32:83",
+   "src": "core/support/auth/cog.py:32:72",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/auth/cog.py:33:42",
@@ -67,10 +67,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/auth/cog.py:33:53",
+   "src": "core/support/auth/cog.py:33:42",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/auth/cog.py:33:70",
@@ -79,16 +79,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/auth/cog.py:33:81",
+   "src": "core/support/auth/cog.py:33:70",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "core/support/auth/cog.py:36:16",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/auth/cog.py:40:0",

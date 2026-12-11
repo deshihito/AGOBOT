@@ -139,13 +139,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
-    let len = xs.len() as i64;
-    let i = if idx < 0 { len + idx } else { idx };
-    if i < 0 || i >= len {
-        __xlate_raise("IndexError", "list index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    xs[i as usize].clone()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 
 // from __future__ import annotations (compile-time only)
@@ -222,21 +306,19 @@ pub fn card_rank_label(value: i64) -> String {
 pub fn card_suit(value: i64, index: i64) -> String {
     _SUITS[__pymod(
         (value as i64) * 5 + (index as i64) * 3,
-        (_SUITS.len() as i64),
+        ((_SUITS).len() as i64),
     ) as usize]
 }
 
 pub fn dealer_visible_total(dealer_hand: Vec<i64>) -> i64 {
-    if !(!dealer_hand.is_empty()) {
+    if !(!(dealer_hand).is_empty()) {
         return 0;
     }
     calc_total(
-        __xlate_index(
-            &dealer_hand,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-        )
-        .into_iter()
-        .collect::<Vec<_>>(),
+        __xlate_slice_vec(&dealer_hand, None, Some(1 as i64), None)
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>(),
     )
 }
 
@@ -283,7 +365,7 @@ pub fn _hand_xs(count: i64) -> Vec<i64> {
         .collect::<Vec<i64>>()
         .into_iter()
         .map(|i| start + step * i)
-        .collect()
+        .collect::<Vec<_>>()
 }
 
 // UNIMPLEMENTED: function _felt_background: return type annotation has no Rust equivalent in v1 (core/game/gambling/blackjack_image.py:241:0)
@@ -296,10 +378,10 @@ pub fn main() {
         let mut _HAND_MAX_W = BOARD_W - 80;
         let mut _RED_SUITS = frozenset(("heart", "diamond"));
         let mut _OUTCOME_INK = HashMap::from([
-            ("win", WIN_INK),
-            ("lose", LOSE_INK),
-            ("push", PUSH_INK),
-            ("bust", LOSE_INK),
+            ("win".to_string(), WIN_INK),
+            ("lose".to_string(), LOSE_INK),
+            ("push".to_string(), PUSH_INK),
+            ("bust".to_string(), LOSE_INK),
         ]);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

@@ -19,14 +19,14 @@ use std::collections::HashMap;
 // UNIMPLEMENTED: function offices_of_block: return type annotation has no Rust equivalent in v1 (core/general/weather/areas.py:65:0)
 
 pub fn office_name(code: Option<String>) -> Option<String> {
-    if !(code.is_some()) {
+    if !((code).is_some()) {
         return None;
     }
     Some(OFFICE_NAMES.get(code.as_deref().unwrap_or("None").to_string()))
 }
 
 pub fn resolve_area(query: Option<String>) -> Option<String> {
-    if !(query.is_some()) {
+    if !((query).is_some()) {
         return None;
     }
     let mut text = query
@@ -54,10 +54,15 @@ pub fn resolve_area(query: Option<String>) -> Option<String> {
 pub fn main() {
     // UNIMPLEMENTED: annotated assignment `BLOCKS` has an unsupported type annotation (core/general/weather/areas.py:20:0)
     let mut OFFICE_NAMES: HashMap<String, String> =
-        todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
     let mut OFFICE_BLOCK: HashMap<String, String> =
-        todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
-    let mut BLOCK_LABELS: HashMap<String, String> =
-        todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+    let mut BLOCK_LABELS: HashMap<String, String> = BLOCKS
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (block, label, _o) = __comp_item.clone();
+            Some((block, label))
+        })
+        .collect::<std::collections::HashMap<_, _>>();
     // UNIMPLEMENTED: annotated assignment `MAJOR_CITIES` has an unsupported type annotation (core/general/weather/areas.py:49:0)
 }

@@ -194,12 +194,19 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
     let mut rewards: HashMap<String, i64> = HashMap::new();
     for token in regex::Regex::new(&"[\\n,]+")
         .unwrap()
-        .split(&!value.is_empty() || !"".is_empty())
+        .split(&{
+            let __v = (value).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        })
         .map(|__s| __s.to_string())
         .collect::<Vec<String>>()
     {
         token = token.trim().to_string();
-        if !(!token.is_empty()) {
+        if !(!(token).is_empty()) {
             continue;
         }
         let mut separator = if token.contains("=") {
@@ -217,10 +224,20 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
                 format!("{}", "レベル=ロールID の形式で入力してください。"),
             );
         }
-        let (mut level_text, mut role_text) = token
-            .split(&separator)
-            .map(|__s| __s.to_string())
-            .collect::<Vec<String>>();
+        let (mut level_text, mut role_text) = {
+            let __m = 1;
+            if __m < 0 {
+                token
+                    .split(&separator)
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            } else {
+                token
+                    .splitn((__m + 1) as usize, &separator)
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            }
+        };
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (level, role_id) escape into enclosing scope (core/support/server_assist/features/leveling.py:107:8)
         if !({
             let __cmp_0 = level;
@@ -237,14 +254,18 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
         }
         rewards.insert(format!("{}", level), role_id);
     }
-    if (rewards.len() as i64) > MAX_REWARDS {
+    if ((rewards).len() as i64) > MAX_REWARDS {
         __xlate_raise(
             "ValueError",
             format!("{}", format!("レベル報酬は最大{}件です。", MAX_REWARDS)),
         );
     }
     dict({
-        let mut __v = rewards.items().clone();
+        let mut __v = rewards
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .clone();
         __v.sort();
         __v
     })

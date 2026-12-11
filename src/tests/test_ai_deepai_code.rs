@@ -78,9 +78,10 @@ impl Typing {
 pub fn main() {
     let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
     let mut EXPECTED_FINGERPRINT = hashlib
-        .sha256(todo!(
-            "UNIMPLEMENTED: literal of type bytes is not supported in v1"
-        ))
+        .sha256(vec![
+            97u8, 98u8, 99u8, 100u8, 45u8, 49u8, 50u8, 51u8, 52u8, 109u8, 97u8, 99u8, 104u8, 105u8,
+            110u8, 101u8,
+        ])
         .hexdigest();
     unittest.main();
 }

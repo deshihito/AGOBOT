@@ -264,9 +264,8 @@ pub fn main() {
         let mut FRAME_SIZE = CHANNELS * SAMPLE_WIDTH;
         let mut FRAME_BYTE_SIZE =
             ((DISCORD_SAMPLE_RATE as f64) * FRAME_DURATION * FRAME_SIZE as i64);
-        let mut GLOBAL_MUSIC_SOURCE_NAMES = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
+        let mut GLOBAL_MUSIC_SOURCE_NAMES =
+            frozenset(std::collections::HashSet::from(["music".to_string()]));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

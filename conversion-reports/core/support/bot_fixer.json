@@ -2,9 +2,9 @@
  "source": "core/support/bot_fixer.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 24,
- "partial": 0,
+ "total": 56,
+ "full": 30,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/support/bot_fixer.py:10:0",
@@ -25,10 +25,16 @@
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "core/support/bot_fixer.py:36:23",
-   "node": "DictComp",
+   "src": "core/support/bot_fixer.py:36:56",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "method `all` has no rule"
+  },
+  {
+   "src": "core/support/bot_fixer.py:36:56",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `all` has no rule"
   },
   {
    "src": "core/support/bot_fixer.py:39:8",
@@ -151,7 +157,14 @@
    "reason": "function `on_message_bot_control` has unannotated parameter(s): message"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/bot_fixer.py:36:23",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/customreplies.py",
  "from": "python",
  "to": "rust",
- "total": 102,
- "full": 61,
- "partial": 6,
+ "total": 100,
+ "full": 66,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/customreplies.py:7:0",
@@ -43,22 +43,10 @@
    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:36:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/customreplies.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_normalize` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:61:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `casefold` has no rule"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:64:0",
@@ -77,42 +65,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `match_reply` has unannotated parameter(s): replies"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:138:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:139:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:144:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:144:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:142:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:142:13",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:149:0",
@@ -247,6 +199,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:61:11",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "casefold covers common full-fold mappings; rare codepoints may differ"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:141:17",

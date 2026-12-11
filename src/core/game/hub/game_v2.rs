@@ -257,7 +257,7 @@ pub const SELECT_PAGE_SIZE: i64 = 24;
 pub fn _page_starts(total: i64) -> Vec<i64> {
     let mut starts = vec![0];
     while total - __xlate_index(&starts, -1 as i64) > SELECT_PAGE_SIZE {
-        let mut capacity = if (starts.len() as i64) == 1 {
+        let mut capacity = if ((starts).len() as i64) == 1 {
             SELECT_PAGE_SIZE
         } else {
             SELECT_PAGE_SIZE - 1

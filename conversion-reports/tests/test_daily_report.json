@@ -2,9 +2,9 @@
  "source": "tests/test_daily_report.py",
  "from": "python",
  "to": "rust",
- "total": 58,
- "full": 35,
- "partial": 7,
+ "total": 46,
+ "full": 23,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_daily_report.py:14:0",
@@ -67,12 +67,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_daily_report.py:21:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_daily_report.py:26:9",
    "node": "Call",
    "rule": null,
@@ -133,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_daily_report.py:21:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

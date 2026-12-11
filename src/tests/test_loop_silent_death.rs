@@ -54,9 +54,9 @@ pub use crate::core::support::sns::SnsSupportMixin;
 // UNIMPLEMENTED: class WorldBoxDiscordLoopSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_loop_silent_death.py:130:0)
 
 pub fn main() {
-    sys.path.insert(
-        0,
-        std::path::PathBuf::from(
+    {
+        let _ = 0;
+        let _ = std::path::PathBuf::from(
             &std::path::Path::new(&std::path::PathBuf::from(file!()))
                 .parent()
                 .map(|__s| __s.to_string_lossy().into_owned())
@@ -64,17 +64,27 @@ pub fn main() {
         )
         .join(&"..")
         .to_string_lossy()
-        .into_owned(),
-    );
+        .into_owned();
+    };
     for (_name, _value) in HashMap::from([
-        ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
-        ("BOT_API_KEY", "dummy-key"),
+        ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
+        ("BOT_API_KEY".to_string(), "dummy-key"),
     ])
     .as_object()
     .unwrap()
     .iter()
     {
-        os.environ.setdefault(_name, _value);
+        {
+            let __k = _name.to_string();
+            let __d = _value.to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => __v,
+                Err(_) => {
+                    std::env::set_var(&__k, &__d);
+                    __d
+                }
+            }
+        };
     }
     unittest.main();
 }

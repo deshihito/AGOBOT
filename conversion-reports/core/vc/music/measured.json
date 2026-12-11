@@ -2,9 +2,9 @@
  "source": "core/vc/music/measured.py",
  "from": "python",
  "to": "rust",
- "total": 217,
- "full": 203,
- "partial": 7,
+ "total": 202,
+ "full": 190,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/vc/music/measured.py:14:0",
@@ -19,16 +19,10 @@
    "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "core/vc/music/measured.py:28:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
-   "src": "core/vc/music/measured.py:31:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope"
+   "src": "core/vc/music/measured.py:26:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `load_speakers` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/vc/music/measured.py:77:11",
@@ -67,12 +61,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/measured.py:26:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `load_speakers` inferred as `bool`"
   }
  ],
  "llm_filled": 0,

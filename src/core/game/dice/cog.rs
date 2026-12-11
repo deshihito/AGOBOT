@@ -17,7 +17,17 @@ pub const MAX_SIDES_DIGITS: i64 = 1000;
 pub const MAX_DICE_COUNT: i64 = 100;
 
 pub fn parse_dice_message(content: String) -> Option<(i64, String, Option<i64>, bool)> {
-    let mut r#match = _DICE_PATTERN.fullmatch(!content.is_empty() || !"".is_empty().strip());
+    let mut r#match = _DICE_PATTERN.fullmatch(
+        {
+            let __v = (content).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        }
+        .strip(),
+    );
     if !(r#match) {
         return None;
     }
@@ -31,7 +41,7 @@ pub fn parse_dice_message(content: String) -> Option<(i64, String, Option<i64>, 
         return Some((count, operator, (), int8));
     }
     let mut sides = (sides_text as i64);
-    if sides < 1 || (sides_text.len() as i64) > MAX_SIDES_DIGITS {
+    if sides < 1 || ((sides_text).len() as i64) > MAX_SIDES_DIGITS {
         return Some((count, operator, -1, int8));
     }
     Some((count, operator, sides, int8))

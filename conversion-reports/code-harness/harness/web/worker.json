@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/worker.py",
  "from": "python",
  "to": "rust",
- "total": 137,
- "full": 104,
- "partial": 15,
+ "total": 135,
+ "full": 102,
+ "partial": 16,
  "unsupported": [
   {
    "src": "code-harness/harness/web/worker.py:20:0",
@@ -107,12 +107,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `type` (no rule; not defined in this module)"
-  },
-  {
-   "src": "code-harness/harness/web/worker.py:18:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
   }
  ],
  "partial_notes": [
@@ -133,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:18:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

@@ -2,8 +2,8 @@
  "source": "tools/pr_overwrite_guard.py",
  "from": "python",
  "to": "rust",
- "total": 576,
- "full": 491,
+ "total": 579,
+ "full": 514,
  "partial": 22,
  "unsupported": [
   {
@@ -25,58 +25,10 @@
    "reason": "method `search` has no rule"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:80:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:81:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
    "src": "tools/pr_overwrite_guard.py:83:30",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:87:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:87:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:88:46",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:90:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:90:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:92:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
   },
   {
    "src": "tools/pr_overwrite_guard.py:105:4",
@@ -85,40 +37,10 @@
    "reason": "annotated assignment `info_by_sha` has an unsupported type annotation"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:108:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:110:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
    "src": "tools/pr_overwrite_guard.py:113:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:114:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:114:48",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:115:39",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "tools/pr_overwrite_guard.py:115:12",
@@ -127,46 +49,16 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:116:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:117:24",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "tools/pr_overwrite_guard.py:118:12",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:119:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:120:43",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "tools/pr_overwrite_guard.py:120:12",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:121:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
   },
   {
    "src": "tools/pr_overwrite_guard.py:122:34",
@@ -253,18 +145,6 @@
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:163:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:164:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
    "src": "tools/pr_overwrite_guard.py:181:8",
    "node": "Try",
    "rule": "py-try-loop-jump",
@@ -331,22 +211,22 @@
    "reason": "unknown function `defaultdict` (no rule; not defined in this module)"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:243:44",
+   "src": "tools/pr_overwrite_guard.py:243:40",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:245:36",
+   "src": "tools/pr_overwrite_guard.py:245:30",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:246:58",
+   "src": "tools/pr_overwrite_guard.py:246:51",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "tools/pr_overwrite_guard.py:52:4",

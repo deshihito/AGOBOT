@@ -2,9 +2,9 @@
  "source": "cogs/support.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 61,
- "partial": 3,
+ "total": 94,
+ "full": 64,
+ "partial": 4,
  "unsupported": [
   {
    "src": "cogs/support.py:45:0",
@@ -161,12 +161,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "cogs/support.py:371:28",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -187,6 +181,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "cogs/support.py:371:28",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

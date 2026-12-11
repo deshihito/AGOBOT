@@ -2,8 +2,8 @@
  "source": "core/general/meme.py",
  "from": "python",
  "to": "rust",
- "total": 127,
- "full": 100,
+ "total": 126,
+ "full": 99,
  "partial": 3,
  "unsupported": [
   {

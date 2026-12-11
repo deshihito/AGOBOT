@@ -126,7 +126,10 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
         if !sys.path.contains(&format!("{}", ROOT)) {
-            sys.path.insert(0, format!("{}", ROOT));
+            {
+                let _ = 0;
+                let _ = format!("{}", ROOT);
+            };
         }
         let mut COMMITTED = __truediv(
             (__truediv(

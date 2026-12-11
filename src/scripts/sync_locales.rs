@@ -172,7 +172,15 @@ pub fn load_json(path: Path) -> HashMap<String, String> {
             format!("{}", format!("Expected an object: {}", path)),
         );
     }
-    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1")
+    data.as_object()
+        .unwrap()
+        .iter()
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (key, value) = __comp_item.clone();
+            Some((format!("{}", key), format!("{}", value)))
+        })
+        .collect::<std::collections::HashMap<_, _>>()
 }
 
 pub fn save_json(path: Path, data: HashMap<String, String>) {
@@ -181,7 +189,11 @@ pub fn save_json(path: Path, data: HashMap<String, String>) {
     temporary.write_text(format!(
         "{}{}",
         serde_json::to_string(&dict({
-            let mut __v = data.items().clone();
+            let mut __v = data
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<_>>()
+                .clone();
             __v.sort();
             __v
         }))
@@ -204,14 +216,23 @@ pub async fn sync_target(
         .into_iter()
         .filter(|key| overwrite || !existing.contains_key(&key))
         .map(|key| key)
-        .collect();
-    if !(pending) {
-        println!("{}: up to date ({} keys)", target, (existing.len() as i64));
+        .collect::<Vec<_>>();
+    if !(!(pending).is_empty()) {
+        println!(
+            "{}: up to date ({} keys)",
+            target,
+            ((existing).len() as i64)
+        );
         return None;
     }
-    println!("{}: translating {} key(s)", target, (pending.len() as i64));
+    println!(
+        "{}: translating {} key(s)",
+        target,
+        ((pending).len() as i64)
+    );
     for (index, key) in pending
-        .into_iter()
+        .iter()
+        .cloned()
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 1, __x))
     {
@@ -223,14 +244,14 @@ pub async fn sync_target(
         );
         let mut translated = (client.translate(protected)).await;
         translated = restore(translated, tokens).trim().to_string();
-        if !(!translated.is_empty()) {
+        if !(!(translated).is_empty()) {
             __xlate_raise(
                 "LibreTranslateError",
                 format!("{}", format!("Empty translation for key {}", key)),
             );
         }
         existing.insert(key, translated);
-        println!("  [{}/{}] {}", index, (pending.len() as i64), key);
+        println!("  [{}/{}] {}", index, ((pending).len() as i64), key);
     }
     save_json(path, existing);
     Some(path)
@@ -239,7 +260,7 @@ pub async fn sync_target(
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (scripts/sync_locales.py:79:0)
 
 pub fn commit_and_push(paths: Vec<Path>, message: String, push: bool, remote: String) {
-    if !(!paths.is_empty()) {
+    if !(!(paths).is_empty()) {
         println!("{}", "No locale files changed; nothing to commit");
         return;
     }
@@ -344,7 +365,7 @@ pub async fn __py_main() -> i64 {
     parser.add_argument("--commit-message");
     let mut args = parser.parse_args();
     let mut source = load_json(std::path::PathBuf::from(args.source));
-    if !(source) {
+    if !(!(source).is_empty()) {
         eprintln!("No source keys found in {}", args.source);
         return 2;
     }
@@ -354,7 +375,7 @@ pub async fn __py_main() -> i64 {
         .into_iter()
         .filter(|value| value.strip() && value.strip() != "ja")
         .map(|value| value.strip())
-        .collect();
+        .collect::<Vec<_>>();
     let mut missing: HashMap<String, Vec<String>> = HashMap::new();
     for target in targets {
         let mut existing =
@@ -363,18 +384,18 @@ pub async fn __py_main() -> i64 {
             .into_iter()
             .filter(|key| !existing.contains_key(&key))
             .map(|key| key)
-            .collect();
-        if keys {
+            .collect::<Vec<_>>();
+        if !(keys).is_empty() {
             missing.insert(target, keys);
         }
     }
     if args.check_only {
-        if !(missing) {
+        if !(!(missing).is_empty()) {
             println!("{}", "Locale catalogs are complete");
             return 0;
         }
         for (target, keys) in missing.iter() {
-            println!("{}: {} missing key(s)", target, (keys.len() as i64));
+            println!("{}: {} missing key(s)", target, ((keys).len() as i64));
             for key in keys {
                 println!("  - {}", key);
             }
@@ -401,7 +422,10 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
         if !sys.path.contains(&format!("{}", ROOT)) {
-            sys.path.insert(0, format!("{}", ROOT));
+            {
+                let _ = 0;
+                let _ = format!("{}", ROOT);
+            };
         }
         let mut TOKEN_RE = re.compile("\\{[^{}]+\\}|`[^`]+`|https?://[^\\s)]+");
         __xlate_raise("SystemExit", format!("{}", __xlate_block_on(__py_main())));

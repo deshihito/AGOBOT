@@ -140,7 +140,7 @@ pub fn support_genre_for_action(value: String) -> Option<String> {
     for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.iter() {
         if items
             .into_iter()
-            .any(|_label, item_value| item_value == value)
+            .any(|(_label, item_value)| item_value == value)
         {
             return Some(genre);
         }
@@ -314,11 +314,13 @@ pub fn main() {
         app_commands.Choice(),
         app_commands.Choice(),
     ];
-    let mut _SUPPORT_ACTION_BY_VALUE =
-        todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+    let mut _SUPPORT_ACTION_BY_VALUE = SUPPORT_ACTIONS
+        .into_iter()
+        .map(|choice| (choice.value, (choice.name, choice.value)))
+        .collect::<std::collections::HashMap<_, _>>();
     let mut SUPPORT_ACTIONS_BY_GENRE = HashMap::from([
         (
-            "moderation",
+            "moderation".to_string(),
             _support_actions(
                 "muted",
                 "muted_settings",
@@ -340,7 +342,7 @@ pub fn main() {
             ),
         ),
         (
-            "roles",
+            "roles".to_string(),
             _support_actions(
                 "role_bulk",
                 "auth_panel",
@@ -353,7 +355,7 @@ pub fn main() {
             ),
         ),
         (
-            "logs",
+            "logs".to_string(),
             _support_actions(
                 "vc_log",
                 "message_log",
@@ -363,7 +365,7 @@ pub fn main() {
             ),
         ),
         (
-            "automation",
+            "automation".to_string(),
             _support_actions(
                 "assist_welcome",
                 "assist_goodbye",
@@ -391,7 +393,7 @@ pub fn main() {
             ),
         ),
         (
-            "notices",
+            "notices".to_string(),
             _support_actions(
                 "binjou",
                 "binjou_custom",
@@ -411,7 +413,7 @@ pub fn main() {
             ),
         ),
         (
-            "boardnotify",
+            "boardnotify".to_string(),
             _support_actions(
                 "bumprta_bump",
                 "bumprta_up",
@@ -427,7 +429,7 @@ pub fn main() {
             ),
         ),
         (
-            "sns",
+            "sns".to_string(),
             _support_actions(
                 "sns_youtube",
                 "sns_x",
@@ -437,7 +439,7 @@ pub fn main() {
             ),
         ),
         (
-            "analysis",
+            "analysis".to_string(),
             _support_actions("person_analysis", "server_analytics"),
         ),
     ]);

@@ -2,9 +2,9 @@
  "source": "tests/test_hcd_copy_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 38,
- "full": 23,
- "partial": 4,
+ "total": 33,
+ "full": 18,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_hcd_copy_fixes.py:17:0",
@@ -55,18 +55,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_hcd_copy_fixes.py:19:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:21:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_hcd_copy_fixes.py:112:4",
    "node": "Call",
    "rule": null,
@@ -85,9 +73,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:21:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

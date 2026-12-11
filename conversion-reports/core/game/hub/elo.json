@@ -2,21 +2,15 @@
  "source": "core/game/hub/elo.py",
  "from": "python",
  "to": "rust",
- "total": 80,
- "full": 60,
- "partial": 8,
+ "total": 78,
+ "full": 58,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/hub/elo.py:18:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/game/hub/elo.py:41:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/hub/elo.py:48:0",
@@ -109,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/elo.py:41:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

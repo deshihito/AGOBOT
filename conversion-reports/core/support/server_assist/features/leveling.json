@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 121,
  "full": 97,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/leveling.py:8:0",
@@ -73,12 +73,6 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/leveling.py:117:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/leveling.py:120:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -145,6 +139,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/leveling.py:117:23",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

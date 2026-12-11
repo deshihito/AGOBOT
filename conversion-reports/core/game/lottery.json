@@ -2,9 +2,9 @@
  "source": "core/game/lottery.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 36,
- "partial": 9,
+ "total": 54,
+ "full": 34,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/lottery.py:28:0",
@@ -47,12 +47,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_clean_state` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/game/lottery.py:156:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/lottery.py:159:0",
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/lottery.py:156:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

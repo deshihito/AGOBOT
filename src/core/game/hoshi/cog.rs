@@ -97,13 +97,14 @@ pub fn status_text(game: HoshiGame) -> String {
             format!(
                 "成功{}/2・残り{}枚",
                 game.wins[uid],
-                game.owned[uid].values().into_iter().sum::<i64>() + (game.stacks[uid].len() as i64)
+                game.owned[uid].values().into_iter().sum::<i64>()
+                    + ((game.stacks[uid]).len() as i64)
             )
         };
         lines.push(format!(
             "<@{}>: 伏せ{}枚（{}）",
             uid,
-            (game.stacks[uid].len() as i64),
+            ((game.stacks[uid]).len() as i64),
             mark
         ));
     }

@@ -2,9 +2,9 @@
  "source": "core/general/role_shop/role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 60,
- "full": 39,
- "partial": 10,
+ "total": 58,
+ "full": 37,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/general/role_shop/role_shop.py:19:0",
@@ -61,12 +61,6 @@
    "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
-   "src": "core/general/role_shop/role_shop.py:150:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/general/role_shop/role_shop.py:153:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/role_shop/role_shop.py:150:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

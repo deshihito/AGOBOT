@@ -106,14 +106,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    __chars[__i as usize].to_string()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
@@ -323,7 +406,9 @@ pub fn _authorized() -> bool {
         }
     }
     let mut body_hash = hashlib.sha256(request.get_data()).hexdigest();
-    let mut signed = format!("POST\n/v1/hls\n{}\n{}\n{}", timestamp, nonce, body_hash).encode();
+    let mut signed = format!("POST\n/v1/hls\n{}\n{}\n{}", timestamp, nonce, body_hash)
+        .as_bytes()
+        .to_vec();
     let mut expected = hmac
         .new(SECRET.encode(), signed, hashlib.sha256)
         .hexdigest();
@@ -350,7 +435,10 @@ pub fn _run_ffmpeg(video_id: String, directory: Path, manifest: Path) {
                 let mut header_value = headers
                     .items()
                     .into_iter()
-                    .map(|key, value| format!("{}: {}\r\n", key, value))
+                    .filter_map(|__comp_item| {
+                        let (key, value) = __comp_item.clone();
+                        Some(format!("{}: {}\r\n", key, value))
+                    })
                     .join("");
                 let mut command = vec![
                     "ffmpeg".to_string(),
@@ -358,7 +446,7 @@ pub fn _run_ffmpeg(video_id: String, directory: Path, manifest: Path) {
                     "-loglevel".to_string(),
                     "error".to_string(),
                 ];
-                if !header_value.is_empty() {
+                if !(header_value).is_empty() {
                     command += vec!["-headers".to_string(), header_value];
                 }
                 command += vec![
@@ -418,16 +506,19 @@ pub fn _run_ffmpeg(video_id: String, directory: Path, manifest: Path) {
                         );
                     }
                     __xlate_time_sleep(0.2);
-                    let mut reason = !stderr_tail.join(" / ").is_empty()
-                        || !format!("exit code {}", process.returncode).is_empty();
+                    let mut reason = {
+                        let __v = (stderr_tail.join(" / ")).clone();
+                        if !__v.is_empty() {
+                            __v
+                        } else {
+                            format!("exit code {}", process.returncode)
+                        }
+                    };
                     __xlate_raise(
                         "RuntimeError",
                         format!(
                             "{}",
-                            format!(
-                                "FFmpeg exited before creating a manifest: {}",
-                                if reason { "True" } else { "False" }
-                            )
+                            format!("FFmpeg exited before creating a manifest: {}", reason)
                         ),
                     );
                 }
@@ -449,10 +540,11 @@ pub fn _run_ffmpeg(video_id: String, directory: Path, manifest: Path) {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 let exc: String = __exc.msg.clone();
-                                let mut detail = __xlate_str_index(
+                                let mut detail = __xlate_slice_str(
                                     &format!("{}", exc),
-                                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1")
-                                        as i64,
+                                    None,
+                                    Some(400 as i64),
+                                    None,
                                 );
                                 logger.error(
                                     "Activity HLS worker failed for %s: %s",

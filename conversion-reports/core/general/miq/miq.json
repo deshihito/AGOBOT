@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1064,
- "full": 934,
- "partial": 20,
+ "total": 1077,
+ "full": 947,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:8:0",
@@ -91,12 +91,6 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/general/miq/miq.py:202:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
    "src": "core/general/miq/miq.py:215:4",
    "node": "Global",
    "rule": null,
@@ -113,18 +107,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/miq/miq.py:236:18",
-   "node": "SetComp",
-   "rule": null,
-   "reason": "expression SetComp is not supported in v1"
-  },
-  {
-   "src": "core/general/miq/miq.py:237:17",
-   "node": "SetComp",
-   "rule": null,
-   "reason": "expression SetComp is not supported in v1"
   },
   {
    "src": "core/general/miq/miq.py:242:8",
@@ -397,12 +379,6 @@
    "reason": "unknown function `ord` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq.py:726:26",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/general/miq/miq.py:733:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -559,10 +535,16 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/general/miq/miq.py:1140:29",
-   "node": "DictComp",
+   "src": "core/general/miq/miq.py:1140:47",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:1140:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:1147:12",
@@ -605,18 +587,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_miq_from_reply` has unannotated parameter(s): message"
-  },
-  {
-   "src": "core/general/miq/miq.py:104:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `expandvars` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:105:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `expanduser` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:290:0",
@@ -687,6 +657,18 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/miq/miq.py:236:18",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/miq/miq.py:237:17",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/miq/miq.py:238:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -709,6 +691,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:1140:29",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

@@ -73,16 +73,16 @@
    "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "code-harness/harness/gitpub.py:97:52",
+   "src": "code-harness/harness/gitpub.py:97:48",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "code-harness/harness/gitpub.py:101:46",
+   "src": "code-harness/harness/gitpub.py:101:42",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/gitpub.py:109:17",
@@ -127,10 +127,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "code-harness/harness/gitpub.py:128:54",
+   "src": "code-harness/harness/gitpub.py:128:50",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/gitpub.py:129:14",
@@ -163,10 +163,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "code-harness/harness/gitpub.py:131:55",
+   "src": "code-harness/harness/gitpub.py:131:51",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/gitpub.py:134:0",

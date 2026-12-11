@@ -128,7 +128,7 @@ pub const BEATS: &[(&str, &str)] = &[
 
 pub fn escrow_path() -> Path {
     std::path::PathBuf::from(
-        os.environ.get("JANKEN_ESCROW_PATH")
+        std::env::var(&"JANKEN_ESCROW_PATH").ok()
             || crate::core::support::data_paths::data_path("janken_escrow.json".to_string()),
     )
 }

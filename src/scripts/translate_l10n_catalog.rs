@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -106,6 +108,120 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -183,18 +299,45 @@ pub fn main() {
         }
         let mut batches = range(0, __len(&items), BATCH_SIZE)
             .into_iter()
-            .map(|i| {
-                items
-                    .get(todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-            })
-            .collect();
+            .map(|i| __xlate_slice_value(&items, Some(i as i64), Some(i + BATCH_SIZE as i64), None))
+            .collect::<Vec<_>>();
         let mut merged = serde_json::json!({});
         // UNIMPLEMENTED: `with` context manager is unsupported (scripts/translate_l10n_catalog.py:79:0)
-        let mut catalog = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        let mut catalog = items
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .map(|item| {
+                (
+                    item.get("text")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
+                        .clone(),
+                    merged
+                        .get(
+                            item.get("id")
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                                .clone()
+                                .as_str()
+                                .unwrap_or(""),
+                        )
+                        .unwrap_or_else(|| {
+                            __xlate_raise(
+                                "KeyError",
+                                format!(
+                                    "'{}'",
+                                    item.get("id")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "id")
+                                        ))
+                                        .clone()
+                                ),
+                            )
+                        })
+                        .clone(),
+                )
+            })
+            .collect::<std::collections::HashMap<_, _>>();
         OUTPUT.write_text(format!(
             "{}{}",
             serde_json::to_string(&catalog).unwrap(),
@@ -202,7 +345,7 @@ pub fn main() {
         ));
         println!(
             "wrote {} translations to {}",
-            (catalog.len() as i64),
+            ((catalog).len() as i64),
             OUTPUT
         );
     })) {

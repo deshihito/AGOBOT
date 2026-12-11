@@ -2,9 +2,9 @@
  "source": "tests/test_garden.py",
  "from": "python",
  "to": "rust",
- "total": 53,
- "full": 33,
- "partial": 7,
+ "total": 51,
+ "full": 31,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_garden.py:13:0",
@@ -73,12 +73,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_garden.py:18:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_garden.py:281:4",
    "node": "Call",
    "rule": null,
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_garden.py:18:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

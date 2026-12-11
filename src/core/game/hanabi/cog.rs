@@ -212,22 +212,23 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))),
             )
         })
-        .collect()];
+        .collect::<Vec<_>>()];
     for uid in game.players {
         rows.push(
             game.hands[uid]
                 .into_iter()
-                .map(|color, num| {
-                    (
+                .filter_map(|__comp_item| {
+                    let (color, num) = __comp_item.clone();
+                    Some((
                         format!("{}", num),
                         TILE_COLORS
                             .iter()
                             .find(|(__k, _)| *__k == color)
                             .map(|(_, __v)| *__v)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", color))),
-                    )
+                    ))
                 })
-                .collect(),
+                .collect::<Vec<_>>(),
         );
     }
     render_tiles(rows)
@@ -236,26 +237,25 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
 pub fn board_text(game: HanabiGame) -> String {
     let mut piles = COLORS
         .into_iter()
-        .map(|c| {
-            format!(
-                "{}{}",
-                COLOR_EMOJI[c],
-                if game.piles[c] || !"―".is_empty() {
-                    "True"
-                } else {
-                    "False"
-                }
-            )
-        })
+        .map(|c| format!("{}{}", COLOR_EMOJI[c], game.piles[c] || !("―").is_empty()))
         .join(" ");
-    let mut discards = !game
-        .discards
-        .into_iter()
-        .map(|c, n| format!("{}{}", COLOR_EMOJI[c], n))
-        .join(" ")
-        .is_empty()
-        || !"なし".is_empty();
-    format!("場: {}（スコア {}/25）\nヒント ⭐×{}／導火線 💥残り{}／山札 {}枚\n捨て札: {}\n手番: <@{}> ／ 手札の並びは画像の2行目以降が参加順です", piles, game.score, game.hints, game.fuse, (game.deck.len() as i64), if discards { "True" } else { "False" }, game.current)
+    let mut discards = {
+        let __v = (game
+            .discards
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (c, n) = __comp_item.clone();
+                Some(format!("{}{}", COLOR_EMOJI[c], n))
+            })
+            .join(" "))
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "なし"
+        }
+    };
+    format!("場: {}（スコア {}/25）\nヒント ⭐×{}／導火線 💥残り{}／山札 {}枚\n捨て札: {}\n手番: <@{}> ／ 手札の並びは画像の2行目以降が参加順です", piles, game.score, game.hints, game.fuse, ((game.deck).len() as i64), discards, game.current)
 }
 
 // UNIMPLEMENTED: class ActionSelectView: inheritance from discord.ui.View is not supported in v1 (core/game/hanabi/cog.py:51:0)

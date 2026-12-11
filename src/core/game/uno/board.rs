@@ -168,12 +168,14 @@ pub fn _s(v: f64) -> i64 {
 
 pub fn _safe_name(name: String) -> String {
     let mut out = vec![];
-    for ch in (if !name.is_empty() || !"".is_empty() {
-        "True"
-    } else {
-        "False"
+    for ch in format!("{}", {
+        let __v = (name).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
     })
-    .to_string()
     .chars()
     .map(|__c| __c.to_string())
     {
@@ -190,7 +192,14 @@ pub fn _safe_name(name: String) -> String {
         }
         out.push(ch);
     }
-    !out.join("").trim().to_string().is_empty() || !"プレイヤー".is_empty()
+    {
+        let __v = (out.join("").trim().to_string()).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "プレイヤー"
+        }
+    }
 }
 
 // UNIMPLEMENTED: function `_fit_text` has unannotated parameter(s): draw, font (core/game/uno/board.py:77:0)
@@ -202,10 +211,20 @@ pub fn parse_card(card: String) -> (Option<String>, String) {
         return ((), card);
     }
     if format!("{}", card).contains("の") {
-        let (mut color, mut value) = format!("{}", card)
-            .split(&"の")
-            .map(|__s| __s.to_string())
-            .collect::<Vec<String>>();
+        let (mut color, mut value) = {
+            let __m = 1;
+            if __m < 0 {
+                format!("{}", card)
+                    .split(&"の")
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            } else {
+                format!("{}", card)
+                    .splitn((__m + 1) as usize, &"の")
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            }
+        };
         return (color, value);
     }
     ((), format!("{}", card))

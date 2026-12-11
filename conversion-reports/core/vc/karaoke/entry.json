@@ -76,7 +76,7 @@
    "src": "core/vc/karaoke/entry.py:28:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.karaoke.common` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, ensure_model, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, FAILED, MUSIC, logger, OPUS_SILENCE, _partial, _shared_we, we"
+   "reason": "project import `core.vc.karaoke.common` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, ensure_model, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, FAILED, MUSIC, logger, _partial, _shared_we, we"
   },
   {
    "src": "core/vc/karaoke/entry.py:29:0",

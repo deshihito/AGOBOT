@@ -2,45 +2,15 @@
  "source": "core/general/user_names.py",
  "from": "python",
  "to": "rust",
- "total": 76,
- "full": 62,
- "partial": 5,
+ "total": 74,
+ "full": 64,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/general/user_names.py:27:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `fallback_name` has unannotated parameter(s): user_id"
-  },
-  {
-   "src": "core/general/user_names.py:33:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/user_names.py:38:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/general/user_names.py:47:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/general/user_names.py:47:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/general/user_names.py:49:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
   },
   {
    "src": "core/general/user_names.py:53:0",
@@ -85,6 +55,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/user_names.py:47:50",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "core/general/user_names.py:47:12",

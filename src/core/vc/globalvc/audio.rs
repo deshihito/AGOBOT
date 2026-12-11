@@ -100,6 +100,98 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -209,20 +301,17 @@ pub use crate::core::vc::globalvc::common::TRACK_IDLE_SECONDS;
 // UNIMPLEMENTED: class GlobalAudioSink: inheritance from voice_recv.AudioSink is not supported in v1 (core/vc/globalvc/audio.py:39:0)
 
 pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
-    if !(!frames.is_empty()) {
+    if !(!(frames).is_empty()) {
         return _SILENCE;
     }
-    if (frames.len() as i64) == 1 {
+    if ((frames).len() as i64) == 1 {
         return __xlate_index(&frames, 0 as i64);
     }
     if np.is_some() {
         let mut acc = np
             .frombuffer(__xlate_index(&frames, 0 as i64))
             .astype(np.int32);
-        for frame in __xlate_index(
-            &frames,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-        ) {
+        for frame in __xlate_slice_vec(&frames, Some(1 as i64), None, None) {
             acc += np.frombuffer(frame);
         }
         np.clip(acc, -32768, 32767);
@@ -333,8 +422,7 @@ pub fn main() {
         }
         let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
         patch_voice_recv_client();
-        let mut _SILENCE =
-            todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1") * FRAME_BYTE_SIZE;
+        let mut _SILENCE = vec![0u8] * FRAME_BYTE_SIZE;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

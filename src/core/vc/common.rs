@@ -212,7 +212,7 @@ pub fn vc_genre_for_action(value: String) -> Option<String> {
     for (genre, items) in VOICE_ACTIONS_BY_GENRE.iter() {
         if items
             .into_iter()
-            .any(|_label, item_value| item_value == value)
+            .any(|(_label, item_value)| item_value == value)
         {
             return Some(genre);
         }
@@ -396,11 +396,11 @@ pub fn main() {
         let mut COMMUNITY_ACTIONS = vec![app_commands.Choice(), app_commands.Choice()];
         let mut VOICE_ACTIONS_BY_GENRE = HashMap::from([
             (
-                "connection",
+                "connection".to_string(),
                 vec![("参加", "join"), ("退出", "leave"), ("状態", "status")],
             ),
             (
-                "music",
+                "music".to_string(),
                 vec![
                     ("音楽操作パネル", "music_panel"),
                     ("プレイリスト管理", "music_playlist"),
@@ -413,7 +413,7 @@ pub fn main() {
                 ],
             ),
             (
-                "studio",
+                "studio".to_string(),
                 (
                     ("開始", "start"),
                     ("停止", "stop"),
@@ -421,8 +421,11 @@ pub fn main() {
                     ("音程解析", "pitch"),
                 )
                     .into_iter()
-                    .map(|label, value| (format!("録音: {}", label), format!("record_{}", value)))
-                    .collect()
+                    .filter_map(|__comp_item| {
+                        let (label, value) = __comp_item.clone();
+                        Some((format!("録音: {}", label), format!("record_{}", value)))
+                    })
+                    .collect::<Vec<_>>()
                     + (
                         ("開始", "start"),
                         ("停止", "stop"),
@@ -430,10 +433,11 @@ pub fn main() {
                         ("遅延変更", "delay"),
                     )
                         .into_iter()
-                        .map(|label, value| {
-                            (format!("やまびこ: {}", label), format!("echo_{}", value))
+                        .filter_map(|__comp_item| {
+                            let (label, value) = __comp_item.clone();
+                            Some((format!("やまびこ: {}", label), format!("echo_{}", value)))
                         })
-                        .collect()
+                        .collect::<Vec<_>>()
                     + vec![
                         ("文字起こし: 開始", "transcribe_start"),
                         ("文字起こし: 停止", "transcribe_stop"),
@@ -443,7 +447,7 @@ pub fn main() {
                     ],
             ),
             (
-                "effects",
+                "effects".to_string(),
                 vec![
                     ("開始", "changer_start"),
                     ("停止", "changer_stop"),
@@ -451,7 +455,7 @@ pub fn main() {
                 ],
             ),
             (
-                "gvc_rooms",
+                "gvc_rooms".to_string(),
                 vec![
                     ("グローバルVC: 開始/参加", "global_start"),
                     ("グローバルVC: 終了/退出", "global_stop"),
@@ -473,7 +477,7 @@ pub fn main() {
                 ],
             ),
             (
-                "tts",
+                "tts".to_string(),
                 vec![
                     ("読み上げ: 開始（このチャンネルを読む）", "tts_start"),
                     ("読み上げ: 停止", "tts_stop"),
@@ -482,7 +486,7 @@ pub fn main() {
                 ],
             ),
             (
-                "trigger",
+                "trigger".to_string(),
                 vec![
                     (
                         "トリガー登録（このチャンネルの音声から選ぶ）",
@@ -492,7 +496,12 @@ pub fn main() {
                 ],
             ),
         ]);
-        let mut GVC_ROOM_ACTIONS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+        let mut GVC_ROOM_ACTIONS = std::collections::HashSet::from([
+            "gvc_room_list".to_string(),
+            "gvc_members".to_string(),
+            "gvc_chat_disconnect".to_string(),
+            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        ]);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

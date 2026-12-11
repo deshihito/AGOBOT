@@ -255,7 +255,9 @@ pub const _FEATURE_MODULES: (
 
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.support"));
-    let mut _ALLSTATS_NAMES = frozenset(todo!(
-        "UNIMPLEMENTED: expression Set is not supported in v1"
-    ));
+    let mut _ALLSTATS_NAMES = frozenset(std::collections::HashSet::from([
+        "FIELD_VALUE_LIMIT".to_string(),
+        "_limit_field_value".to_string(),
+        "SystemStatsCog".to_string(),
+    ]));
 }

@@ -47,30 +47,38 @@ pub const _CACHE_SWEEP_SIZE: i64 = 8192;
 // UNIMPLEMENTED: function `fallback_name` has unannotated parameter(s): user_id (core/general/user_names.py:27:0)
 
 pub fn _cache_get(user_id: i64) -> Option<String> {
-    let mut entry = __data__CACHE().get(user_id);
+    let mut entry = __data__CACHE().get(&user_id).cloned();
     if entry.is_none() {
         return None;
     }
     let (mut name, mut saved_at) = entry;
     if __xlate_monotonic() - saved_at > _CACHE_TTL {
-        __data__CACHE().pop(user_id, ());
+        __data__CACHE().remove(&user_id).unwrap_or(());
         return None;
     }
     Some(name)
 }
 
 pub fn _cache_put(user_id: i64, name: String) {
-    if !name.is_empty() {
-        if (__data__CACHE().len() as i64) >= _CACHE_SWEEP_SIZE {
+    if !(name).is_empty() {
+        if ((__data__CACHE()).len() as i64) >= _CACHE_SWEEP_SIZE {
             let mut now = __xlate_monotonic();
             for key in __data__CACHE()
-                .items()
-                .into_iter()
-                .filter(|k, (_, saved_at)| now - saved_at > _CACHE_TTL)
-                .map(|k, (_, saved_at)| k)
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<_>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (k, (_, saved_at)) = __comp_item.clone();
+                    if now - saved_at > _CACHE_TTL {
+                        Some(k)
+                    } else {
+                        None
+                    }
+                })
                 .collect::<Vec<_>>()
             {
-                __data__CACHE().pop(key, ());
+                __data__CACHE().remove(&key).unwrap_or(());
             }
         }
         __data__CACHE().insert(user_id, (name, __xlate_monotonic()));

@@ -125,7 +125,7 @@ pub fn fine_amount(actor_balance: i64) -> i64 {
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/circulation/steal.py:100:0)
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("STEAL_DATA_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"STEAL_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class StealStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/circulation/steal.py:132:0)

@@ -2,8 +2,8 @@
  "source": "core/game/shiritori/cog.py",
  "from": "python",
  "to": "rust",
- "total": 241,
- "full": 215,
+ "total": 242,
+ "full": 218,
  "partial": 6,
  "unsupported": [
   {
@@ -71,18 +71,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `unicodedata.normalize` has no rule"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:95:33",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:99:33",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/game/shiritori/cog.py:102:0",

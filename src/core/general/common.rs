@@ -289,7 +289,28 @@ pub fn main() {
     let mut CHAT_EXP_INTERVAL = 5 * 60;
     let mut VC_EXP_INTERVAL = 5 * 60;
     let mut VC_MAX_GAP_SECONDS = 3 * 60;
-    let mut MONEY_PRISON_BLOCKED_VALUES = frozenset(todo!(
-        "UNIMPLEMENTED: expression Set is not supported in v1"
-    ));
+    let mut MONEY_PRISON_BLOCKED_VALUES = frozenset(std::collections::HashSet::from([
+        "pay".to_string(),
+        "token_buy".to_string(),
+        "token_sell".to_string(),
+        "item_buy".to_string(),
+        "item_use".to_string(),
+        "item_sell".to_string(),
+        "box_open".to_string(),
+        "machine_buy".to_string(),
+        "workshop_claim".to_string(),
+        "craft".to_string(),
+        "craft_commission".to_string(),
+        "mining".to_string(),
+        "lottery_buy".to_string(),
+        "steal".to_string(),
+        "slot".to_string(),
+        "double".to_string(),
+        "blackjack".to_string(),
+        "dice".to_string(),
+        "bj_duel".to_string(),
+        "gacha".to_string(),
+        "starter_claim".to_string(),
+        "daily_bonus_claim".to_string(),
+    ]));
 }

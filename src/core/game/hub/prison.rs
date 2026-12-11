@@ -270,7 +270,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/hub/prison.py:89:0)
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("PRISON_DATA_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"PRISON_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class PrisonStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/hub/prison.py:122:0)

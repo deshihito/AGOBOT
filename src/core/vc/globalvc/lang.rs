@@ -251,7 +251,7 @@ pub fn effective_filter_lang(guild_id: Option<i64>) -> Option<String> {
     if r#override == "all" {
         return None;
     }
-    if r#override.is_some() {
+    if (r#override).is_some() {
         return r#override;
     }
     Some(server_locale(guild_id))
@@ -261,7 +261,7 @@ pub fn room_visible(room_language: String, filter_lang: Option<String>) -> bool 
     if filter_lang.is_none() {
         return true;
     }
-    if !(!room_language.is_empty()) {
+    if !(!(room_language).is_empty()) {
         return true;
     }
     room_language == filter_lang

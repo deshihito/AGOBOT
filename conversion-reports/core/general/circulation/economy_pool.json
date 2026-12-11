@@ -2,9 +2,9 @@
  "source": "core/general/circulation/economy_pool.py",
  "from": "python",
  "to": "rust",
- "total": 80,
- "full": 61,
- "partial": 10,
+ "total": 78,
+ "full": 59,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/general/circulation/economy_pool.py:38:0",
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_clean_state` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "core/general/circulation/economy_pool.py:115:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/circulation/economy_pool.py:118:0",
@@ -103,6 +97,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/economy_pool.py:115:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

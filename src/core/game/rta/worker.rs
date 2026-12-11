@@ -241,7 +241,7 @@ impl WorkerMixin {
         }))
         .await;
         let (mut candidates, mut expire) = (vec![], vec![]);
-        for row in rows.data || !vec![].is_empty().into_iter() {
+        for row in rows.data || !(vec![]).is_empty() {
             let mut mid = format!("{}", row["message_id"]);
             if self._done.contains(&mid) {
                 continue;

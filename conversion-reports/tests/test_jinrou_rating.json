@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_rating.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 27,
- "partial": 5,
+ "total": 47,
+ "full": 25,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_jinrou_rating.py:3:0",
@@ -97,12 +97,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_jinrou_rating.py:11:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_rating.py:145:4",
    "node": "Call",
    "rule": null,
@@ -127,6 +121,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_rating.py:11:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/general/omikuji/store.py",
  "from": "python",
  "to": "rust",
- "total": 33,
- "full": 18,
- "partial": 7,
+ "total": 36,
+ "full": 23,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/general/omikuji/store.py:32:0",
@@ -31,28 +31,10 @@
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/omikuji/store.py:37:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/omikuji/store.py:37:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/omikuji/store.py:43:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/omikuji/store.py:43:31",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -97,6 +79,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/omikuji/store.py:43:31",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

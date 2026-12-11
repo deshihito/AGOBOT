@@ -2,9 +2,9 @@
  "source": "core/vc/music/hrtf.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 32,
- "partial": 4,
+ "total": 26,
+ "full": 19,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/vc/music/hrtf.py:12:0",
@@ -19,16 +19,10 @@
    "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "core/vc/music/hrtf.py:31:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
-   "src": "core/vc/music/hrtf.py:34:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (_cache) escape into enclosing scope"
+   "src": "core/vc/music/hrtf.py:25:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `load_hrtf_tables` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/vc/music/hrtf.py:18:13",
@@ -49,12 +43,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/hrtf.py:25:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `load_hrtf_tables` inferred as `bool`"
   },
   {
    "src": "core/vc/music/hrtf.py:20:18",

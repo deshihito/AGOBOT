@@ -2,9 +2,9 @@
  "source": "tests/test_guild_settings_lost_update.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 19,
- "partial": 5,
+ "total": 30,
+ "full": 14,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_guild_settings_lost_update.py:9:0",
@@ -55,18 +55,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:15:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:17:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_guild_settings_lost_update.py:159:4",
    "node": "Call",
    "rule": null,
@@ -91,9 +79,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guild_settings_lost_update.py:17:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

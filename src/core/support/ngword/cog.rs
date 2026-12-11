@@ -82,21 +82,26 @@ pub const DEFAULT_MINUTES: i64 = 3;
 pub const MODES: &[(&str, &str)] = &[("word", "ワードモード"), ("char", "一文字モード")];
 
 pub fn normalize_kana(text: String) -> String {
-    let mut out = !text.is_empty()
-        || !""
-            .is_empty()
-            .into_iter()
-            .map(|c| {
-                if {
-                    let __cmp_0 = c;
-                    ("ァ" <= __cmp_0) && (__cmp_0 <= "ヶ")
-                } {
-                    chr(ord(c) - 96)
-                } else {
-                    c
-                }
-            })
-            .join("");
+    let mut out = {
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .into_iter()
+    .map(|c| {
+        if {
+            let __cmp_0 = c;
+            ("ァ" <= __cmp_0) && (__cmp_0 <= "ヶ")
+        } {
+            chr(ord(c) - 96)
+        } else {
+            c
+        }
+    })
+    .join("");
     out.translate(_SMALL)
 }
 
@@ -105,7 +110,16 @@ pub fn contains_ng_char(text: String, char: String) -> bool {
 }
 
 pub fn contains_ng(text: String, word: String) -> bool {
-    !text.is_empty() || !"".is_empty().lower().contains(&word.to_lowercase())
+    {
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .lower()
+    .contains(&word.to_lowercase())
 }
 
 // UNIMPLEMENTED: class NGGame: field `minutes` has no usable type annotation (from the __init__ parameter) (core/support/ngword/cog.py:63:0)

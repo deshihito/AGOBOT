@@ -2,9 +2,9 @@
  "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total": 417,
- "full": 310,
- "partial": 32,
+ "total": 415,
+ "full": 308,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:16:0",
@@ -217,10 +217,10 @@
    "reason": "method `split` has no rule"
   },
   {
-   "src": "tests/test_all_commands.py:173:108",
+   "src": "tests/test_all_commands.py:173:41",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "tests/test_all_commands.py:174:31",
@@ -301,10 +301,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_all_commands.py:196:30",
+   "src": "tests/test_all_commands.py:196:22",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "tests/test_all_commands.py:197:16",
@@ -431,24 +431,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_all_commands.py:31:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:38:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:86:17",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "tests/test_all_commands.py:570:4",
@@ -591,10 +573,22 @@
    "reason": "return type of `wait` inferred as `i64`"
   },
   {
+   "src": "tests/test_all_commands.py:31:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_all_commands.py:33:0",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:38:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
    "src": "tests/test_all_commands.py:59:13",
@@ -625,6 +619,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:86:17",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -141,7 +141,10 @@ pub fn main() {
         let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
         for p in (ROOT, __truediv((ROOT as f64), ("tests" as f64))) {
             if !sys.path.contains(&format!("{}", p)) {
-                sys.path.insert(0, format!("{}", p));
+                {
+                    let _ = 0;
+                    let _ = format!("{}", p);
+                };
             }
         }
         let mut SLUG = re.compile("^[a-z0-9]+(?:-[a-z0-9]+)*$");

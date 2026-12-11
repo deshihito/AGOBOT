@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 88,
- "full": 66,
+ "full": 67,
  "partial": 9,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
-  },
-  {
-   "src": "core/vc/rec/common.py:65:15",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
   }
  ],
  "partial_notes": [

@@ -2,9 +2,9 @@
  "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total": 209,
- "full": 186,
- "partial": 5,
+ "total": 223,
+ "full": 196,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/localization/localization.py:4:0",
@@ -79,10 +79,16 @@
    "reason": "function `localize_object` has unannotated parameter(s): value"
   },
   {
-   "src": "core/support/localization/localization.py:25:17",
-   "node": "DictComp",
+   "src": "core/support/localization/localization.py:25:51",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:25:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
    "src": "core/support/localization/localization.py:71:4",
@@ -91,10 +97,16 @@
    "reason": "variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope"
   },
   {
-   "src": "core/support/localization/localization.py:76:33",
-   "node": "DictComp",
+   "src": "core/support/localization/localization.py:76:61",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/localization/localization.py:76:61",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
    "src": "core/support/localization/localization.py:79:0",
@@ -141,10 +153,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/localization/localization.py:25:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
    "src": "core/support/localization/localization.py:70:0",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:76:33",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

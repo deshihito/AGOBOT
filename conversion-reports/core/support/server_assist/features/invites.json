@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 43,
- "full": 21,
+ "full": 22,
  "partial": 4,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/invites.py:32:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   },
   {
    "src": "core/support/server_assist/features/invites.py:33:4",

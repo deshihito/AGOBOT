@@ -15,7 +15,7 @@ use std::collections::HashMap;
 // project import `core.general.exp` resolved via crate::
 
 pub fn sample_data() -> Value {
-    serde_json::json!({ "100": serde_json::json!({ "1": HashMap::from([("chat_exp", 5000), ("vc_exp", 3000)]), "2": HashMap::from([("chat_exp", 4000), ("vc_exp", 4500)]), "3": HashMap::from([("chat_exp", 100), ("vc_exp", 50)]) }), "200": serde_json::json!({ "1": HashMap::from([("chat_exp", 700), ("vc_exp", 100)]), "4": HashMap::from([("chat_exp", 9999), ("vc_exp", 1)]) }) })
+    serde_json::json!({ "100": serde_json::json!({ "1": HashMap::from([("chat_exp".to_string(), 5000), ("vc_exp".to_string(), 3000)]), "2": HashMap::from([("chat_exp".to_string(), 4000), ("vc_exp".to_string(), 4500)]), "3": HashMap::from([("chat_exp".to_string(), 100), ("vc_exp".to_string(), 50)]) }), "200": serde_json::json!({ "1": HashMap::from([("chat_exp".to_string(), 700), ("vc_exp".to_string(), 100)]), "4": HashMap::from([("chat_exp".to_string(), 9999), ("vc_exp".to_string(), 1)]) }) })
 }
 
 // UNIMPLEMENTED: class AggregationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_exp_board.py:30:0)

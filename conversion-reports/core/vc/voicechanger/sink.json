@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 23,
- "full": 6,
+ "full": 7,
  "partial": 3,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/vc/voicechanger/sink.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): OPUS_SILENCE"
   },
   {
    "src": "core/vc/voicechanger/sink.py:19:0",

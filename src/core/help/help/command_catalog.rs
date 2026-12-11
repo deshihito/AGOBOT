@@ -106,13 +106,20 @@ pub fn permission_label(name: String) -> String {
 // UNIMPLEMENTED: function `_slash_root` has unannotated parameter(s): command (core/help/help/command_catalog.py:126:0)
 
 pub fn _clean_description(text: Option<String>) -> String {
-    text = text.is_some() || !"".is_empty().strip();
+    text = {
+        let __v = (text).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .strip();
     if ("…", "...").contains(&text) {
         ""
     } else {
         text
     }
-    .to_string()
 }
 
 // UNIMPLEMENTED: function `_slash_option` has unannotated parameter(s): parameter (core/help/help/command_catalog.py:138:0)

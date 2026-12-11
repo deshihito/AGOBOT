@@ -155,12 +155,15 @@ impl ParamSpec {
         let mut values = if self.choices {
             self.choices
                 .into_iter()
-                .map(|_label, value| value)
-                .collect()
+                .filter_map(|__comp_item| {
+                    let (_label, value) = __comp_item.clone();
+                    Some(value)
+                })
+                .collect::<Vec<_>>()
         } else {
             vec![]
         };
-        if (values.len() as i64) != (set(values).len() as i64) {
+        if ((values).len() as i64) != ((set(values)).len() as i64) {
             __xlate_raise(
                 "ValueError",
                 format!(
@@ -215,7 +218,12 @@ impl ParamSpec {
                     ),
                 );
             }
-            if todo!("UNIMPLEMENTED: expression Set is not supported in v1").contains(&self.r#type)
+            if std::collections::HashSet::from([
+                "int".to_string(),
+                "number".to_string(),
+                "duration".to_string(),
+            ])
+            .contains(&self.r#type)
             {
                 if self.min_value.is_some() && self.default < self.min_value {
                     __xlate_raise(
@@ -294,8 +302,12 @@ impl ActionSpec {
                 format!("{}", format!("ActionSpec {}: surfaces が空です", self.id)),
             );
         }
-        let mut names = self.params.into_iter().map(|param| param.name).collect();
-        if (names.len() as i64) != (set(names).len() as i64) {
+        let mut names = self
+            .params
+            .into_iter()
+            .map(|param| param.name)
+            .collect::<Vec<_>>();
+        if ((names).len() as i64) != ((set(names)).len() as i64) {
             __xlate_raise(
                 "ValueError",
                 format!(
@@ -333,7 +345,7 @@ impl ActionRegistry {
     // UNIMPLEMENTED: function `register_many` has unannotated parameter(s): specs (core/general/action_registry.py:390:4)
     // UNIMPLEMENTED: function all: return type annotation has no Rust equivalent in v1 (core/general/action_registry.py:394:4)
     pub fn __len__(&self) -> i64 {
-        (self._by_id.len() as i64)
+        ((self._by_id).len() as i64)
     }
     pub fn __contains__(&self, action_id: String) -> bool {
         self._by_id.contains(&action_id)
@@ -408,34 +420,172 @@ pub fn default_registry() -> ActionRegistry {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut PARAM_TYPES = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
-        let mut SURFACE_NAMES = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
-        let mut RISK_LEVELS = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
-        let mut ALL_SURFACES = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
-        let mut AI_BLOCKED_IDS = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
-        let mut MESSAGE_SHORTCUT_BLOCKED_IDS = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
-        let mut AI_CONFIRM_IDS = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
-        let mut SUPPORT_AI_EXCLUDED_VALUES = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
+        let mut PARAM_TYPES = frozenset(std::collections::HashSet::from([
+            "text".to_string(),
+            "int".to_string(),
+            "number".to_string(),
+            "bool".to_string(),
+            "choice".to_string(),
+            "member".to_string(),
+            "user".to_string(),
+            "channel".to_string(),
+            "role".to_string(),
+            "duration".to_string(),
+        ]));
+        let mut SURFACE_NAMES = frozenset(std::collections::HashSet::from([
+            "panel".to_string(),
+            "shortcut".to_string(),
+            "aitools".to_string(),
+            "palette".to_string(),
+        ]));
+        let mut RISK_LEVELS = frozenset(std::collections::HashSet::from([
+            "safe".to_string(),
+            "confirm".to_string(),
+            "blocked".to_string(),
+        ]));
+        let mut ALL_SURFACES = frozenset(std::collections::HashSet::from([
+            "panel".to_string(),
+            "shortcut".to_string(),
+            "aitools".to_string(),
+            "palette".to_string(),
+        ]));
+        let mut AI_BLOCKED_IDS = frozenset(std::collections::HashSet::from([
+            "general:pay".to_string(),
+            "general:token_buy".to_string(),
+            "general:token_sell".to_string(),
+            "general:item_buy".to_string(),
+            "general:item_use".to_string(),
+            "general:box_open".to_string(),
+            "general:machine_buy".to_string(),
+            "general:workshop_claim".to_string(),
+            "general:craft".to_string(),
+            "general:mining".to_string(),
+            "general:lottery_buy".to_string(),
+            "general:steal".to_string(),
+            "general:slot".to_string(),
+            "general:double".to_string(),
+            "general:blackjack".to_string(),
+            "general:dice".to_string(),
+            "general:bj_duel".to_string(),
+            "general:daily_report".to_string(),
+            "general:gacha".to_string(),
+            "general:fujo_register".to_string(),
+            "general:fujo_freeze".to_string(),
+            "general:fujo_panic_disable".to_string(),
+            "general:shortcut_manage".to_string(),
+            "general:ai_default".to_string(),
+            "general:reasoning_default".to_string(),
+            "general:optout_settings".to_string(),
+            "general:translation_settings".to_string(),
+            "general:zeta_reset".to_string(),
+            "general:status".to_string(),
+            "general:miq_settings".to_string(),
+            "general:meme_create".to_string(),
+            "general:story54".to_string(),
+            "general:fast_html".to_string(),
+            "general:bg_cutout".to_string(),
+            "general:item_sell".to_string(),
+            "general:starter_claim".to_string(),
+            "general:daily_bonus_claim".to_string(),
+            "general:craft_commission".to_string(),
+            "general:miq_refuse".to_string(),
+            "general:miq_create".to_string(),
+            "general:ai_chat".to_string(),
+            "general:role_shop_manage".to_string(),
+            "general:gacha_party".to_string(),
+            "support:clear".to_string(),
+            "support:role_bulk".to_string(),
+            "support:muted".to_string(),
+            "support:ticket".to_string(),
+            "support:honeypot".to_string(),
+            "support:whisper".to_string(),
+            "support:binjou".to_string(),
+            "support:message_log".to_string(),
+            "support:moderation_log".to_string(),
+            "vc:record_start".to_string(),
+            "vc:transcribe_start".to_string(),
+        ]));
+        let mut MESSAGE_SHORTCUT_BLOCKED_IDS = frozenset(std::collections::HashSet::from([
+            "general:miq_settings".to_string(),
+            "general:ai_default".to_string(),
+            "general:reasoning_default".to_string(),
+            "general:translation_settings".to_string(),
+            "general:optout_settings".to_string(),
+            "general:exp_status".to_string(),
+            "general:status".to_string(),
+            "general:garden".to_string(),
+            "general:items".to_string(),
+            "general:workshop".to_string(),
+            "general:money_panel".to_string(),
+            "general:starter_claim".to_string(),
+            "general:daily_bonus_claim".to_string(),
+            "general:jailbreak".to_string(),
+            "general:miq_refuse".to_string(),
+            "general:fujo_status".to_string(),
+            "general:daily_report".to_string(),
+        ]));
+        let mut AI_CONFIRM_IDS = frozenset(std::collections::HashSet::from([
+            "vc:echo_start".to_string(),
+            "vc:karaoke_start".to_string(),
+            "vc:global_start".to_string(),
+            "vc:match_start".to_string(),
+            "vc:changer_start".to_string(),
+        ]));
+        let mut SUPPORT_AI_EXCLUDED_VALUES = frozenset(std::collections::HashSet::from([
+            "sticky".to_string(),
+            "giveaway".to_string(),
+            "auth_panel".to_string(),
+            "role_panel".to_string(),
+            "language".to_string(),
+            "auto_react".to_string(),
+            "sns_notify".to_string(),
+            "quest_notify".to_string(),
+            "levelup_notify".to_string(),
+            "voice_trigger".to_string(),
+            "vc_auto_start".to_string(),
+            "globalchat".to_string(),
+            "bot_fixer".to_string(),
+            "sokunuke_settings".to_string(),
+            "person_analysis".to_string(),
+            "server_analytics".to_string(),
+            "bumprta_settings".to_string(),
+            "sns_youtube".to_string(),
+            "sns_x".to_string(),
+            "sns_github".to_string(),
+            "sns_rss".to_string(),
+            "sns_youtube_live".to_string(),
+            "earthquake".to_string(),
+            "bot_fixer_bots".to_string(),
+            "bot_fixer_rates".to_string(),
+            "muted_settings".to_string(),
+            "ticket_types".to_string(),
+            "ticket_transcript".to_string(),
+            "ticket_assign".to_string(),
+            "auth_questions".to_string(),
+            "globalchat_mod".to_string(),
+            "worldbox_link".to_string(),
+            "tempvoice_panel".to_string(),
+            "levelup_card_theme".to_string(),
+            "binjou_custom".to_string(),
+            "quest_manual".to_string(),
+            "commentgacha".to_string(),
+        ]));
         // UNIMPLEMENTED: annotated assignment `VC_SHORTCUT_ACTIONS` has an unsupported type annotation (core/general/action_registry.py:442:0)
-        let mut VC_FORM_ACTION_VALUES = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
+        let mut VC_FORM_ACTION_VALUES = frozenset(std::collections::HashSet::from([
+            "gvc_room_create".to_string(),
+            "gvc_room_theme".to_string(),
+            "gvc_room_info".to_string(),
+            "gvc_room_delete".to_string(),
+            "gvc_lang_setting".to_string(),
+            "gvc_chat_connect".to_string(),
+            "tts_start".to_string(),
+            "tts_say".to_string(),
+            "tts_config".to_string(),
+            "trigger_register".to_string(),
+            "echo_delay".to_string(),
+            "music_search".to_string(),
+            "gvc_auto_connect".to_string(),
+        ]));
         // UNIMPLEMENTED: annotated assignment `_CHANGER_PARAMS` has an unsupported type annotation (core/general/action_registry.py:495:0)
         // UNIMPLEMENTED: annotated assignment `VC_ACTION_PARAMS` has an unsupported type annotation (core/general/action_registry.py:504:0)
         let mut _default_registry: Option<ActionRegistry> = ();

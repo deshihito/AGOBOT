@@ -189,14 +189,20 @@ pub const MIN_PLAYERS: i64 = 2;
 pub const MAX_PLAYERS: i64 = 5;
 
 pub fn player_labels(game: WireCutGame) -> HashMap<i64, String> {
-    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1")
+    enumerate(game.players)
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (i, uid) = __comp_item.clone();
+            Some((uid, format!("プレイヤー{}", i + 1)))
+        })
+        .collect::<std::collections::HashMap<_, _>>()
 }
 
 // UNIMPLEMENTED: function board_slots: return type annotation has no Rust equivalent in v1 (core/game/wirecut/cog.py:39:0)
 
 pub fn board_png(game: WireCutGame) -> Vec<u8> {
     let mut labels = player_labels(game);
-    let mut players = game.players.into_iter().map(|uid| serde_json::json!({ "label": format!("{}（情報トークン {}）", labels.get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone(), game.info_left[uid]), "slots": board_slots(game, uid) })).collect();
+    let mut players = game.players.into_iter().map(|uid| serde_json::json!({ "label": format!("{}（情報トークン {}）", labels.get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone(), game.info_left[uid]), "slots": board_slots(game, uid) })).collect::<Vec<_>>();
     let mut fuse_left = game.max_miss - game.misses;
     let mut key = (
         "wirecut",
@@ -230,7 +236,7 @@ pub fn status_text(game: WireCutGame) -> String {
         game.max_miss
     )];
     for uid in game.players {
-        let mut cut_count = (0..(game.rack(uid).len() as i64))
+        let mut cut_count = (0..((game.rack(uid)).len() as i64))
             .collect::<Vec<i64>>()
             .into_iter()
             .filter(|i| game.is_cut(uid, i))

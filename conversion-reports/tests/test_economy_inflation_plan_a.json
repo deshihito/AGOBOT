@@ -2,9 +2,9 @@
  "source": "tests/test_economy_inflation_plan_a.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 18,
- "partial": 8,
+ "total": 46,
+ "full": 16,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_economy_inflation_plan_a.py:23:0",
@@ -127,12 +127,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_economy_inflation_plan_a.py:26:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_economy_inflation_plan_a.py:532:4",
    "node": "Call",
    "rule": null,
@@ -175,6 +169,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:26:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/game/hub/cog.py",
  "from": "python",
  "to": "rust",
- "total": 232,
- "full": 190,
- "partial": 3,
+ "total": 236,
+ "full": 194,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/game/hub/cog.py:12:0",
@@ -223,22 +223,10 @@
    "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "core/game/hub/cog.py:94:15",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "core/game/hub/cog.py:109:21",
    "node": "DictLit",
    "rule": "py-dict-unpack",
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "core/game/hub/cog.py:549:16",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -259,6 +247,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/cog.py:94:15",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/hub/cog.py:549:16",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

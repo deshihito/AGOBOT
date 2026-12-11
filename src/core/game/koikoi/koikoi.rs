@@ -19,6 +19,8 @@
 //! その点数で局を取り、両方なければ流局。3局の合計点で勝敗を決める。
 //! 場に同じ月が3枚配られた場合は配り直す。
 
+use std::collections::HashMap;
+
 // from __future__ import annotations (compile-time only)
 
 // import random (mapped)
@@ -111,5 +113,14 @@ pub fn main() {
         (12, "kasu", "桐のカス", ()),
         (12, "kasu", "桐のカス", ()),
     ];
-    let mut CARDS = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+    let mut CARDS = enumerate(_CARD_TABLE)
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (i, (m, k, n, t)) = __comp_item.clone();
+            Some((
+                i,
+                serde_json::json!({ "month": m, "kind": k, "name": n, "tag": t }),
+            ))
+        })
+        .collect::<std::collections::HashMap<_, _>>();
 }

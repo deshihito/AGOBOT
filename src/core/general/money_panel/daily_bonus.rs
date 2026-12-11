@@ -222,7 +222,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/money_panel/daily_bonus.py:47:0)
 
 pub fn _default_path() -> Path {
-    let mut r#override = os.environ.get("DAILY_BONUS_DATA_PATH");
+    let mut r#override = std::env::var(&"DAILY_BONUS_DATA_PATH").ok();
     if r#override {
         return std::path::PathBuf::from(r#override);
     }

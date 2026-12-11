@@ -2,8 +2,8 @@
  "source": "core/game/ruins/cog.py",
  "from": "python",
  "to": "rust",
- "total": 127,
- "full": 109,
+ "total": 130,
+ "full": 113,
  "partial": 5,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/ruins/cog.py:45:18",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/game/ruins/cog.py:46:11",

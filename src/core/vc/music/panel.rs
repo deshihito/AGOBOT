@@ -317,7 +317,11 @@ impl PanelMixin {
         };
         let mut panel_text = format!("# {} ボイスコントロールパネル\n**状態:** {}\n**オーディオ:** {} `{}%`　{} `{}x`　🎬 `{}`\n**再生中:** {}\n**進捗:** {}\n", MUSIC, status_icon, VOL, (state["volume"] * 100 as i64), THU, state["speed"], eq_label, track_info, progress_info);
         let mut loop_label = __get_str(
-            &HashMap::from([("off", "OFF"), ("track", "1曲"), ("queue", "キュー")]),
+            &HashMap::from([
+                ("off".to_string(), "OFF"),
+                ("track".to_string(), "1曲"),
+                ("queue".to_string(), "キュー"),
+            ]),
             state.get("loop_mode"),
             "OFF",
         );

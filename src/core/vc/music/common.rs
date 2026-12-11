@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -238,7 +240,15 @@ pub const MAX_QUEUE_SIZE: i64 = 50;
 pub const MAX_PLAYLIST_ITEMS: i64 = 50;
 
 pub fn soundcloud_url_kind(value: String) -> Option<String> {
-    let mut text = !value.is_empty() || !"".is_empty().strip();
+    let mut text = {
+        let __v = (value).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .strip();
     if !(SOUNDCLOUD_URL_RE.r#match(text)) {
         return None;
     }
@@ -254,15 +264,20 @@ pub fn soundcloud_url_kind(value: String) -> Option<String> {
 }
 
 pub fn niconico_url_kind(value: String) -> Option<String> {
-    let mut text = !value.is_empty() || !"".is_empty().strip();
-    Some(
-        if NICOVIDEO_URL_RE.r#match(text) {
-            "track"
+    let mut text = {
+        let __v = (value).clone();
+        if !__v.is_empty() {
+            __v
         } else {
-            ()
+            ""
         }
-        .to_string(),
-    )
+    }
+    .strip();
+    Some(if NICOVIDEO_URL_RE.r#match(text) {
+        "track"
+    } else {
+        ()
+    })
 }
 
 pub const MAX_TTS_CHARS: i64 = 300;
@@ -291,7 +306,7 @@ pub fn build_atempo_filters(speed: f64) -> Vec<String> {
 }
 
 pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
-    if !(!filter_text.is_empty())
+    if !(!(filter_text).is_empty())
         || ("\n", "\r", ";", "|")
             .into_iter()
             .any(|char| filter_text.contains(&*char))
@@ -304,10 +319,18 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
         .collect::<Vec<String>>()
     {
         let mut name = __xlate_index(
-            &part
-                .split(&"=")
-                .map(|__s| __s.to_string())
-                .collect::<Vec<String>>(),
+            &{
+                let __m = 1;
+                if __m < 0 {
+                    part.split(&"=")
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>()
+                } else {
+                    part.splitn((__m + 1) as usize, &"=")
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>()
+                }
+            },
             0 as i64,
         )
         .trim()
@@ -329,7 +352,7 @@ pub fn encode_full_id(guild_id: i64, channel_id: i64, message_id: i64) -> String
         return BASE62[0 as usize];
     }
     let mut arr = vec![];
-    let mut base = (BASE62.len() as i64);
+    let mut base = ((BASE62).len() as i64);
     while (combined != 0) {
         let (mut combined, mut rem) = divmod(combined, base);
         arr.push(BASE62[rem]);
@@ -347,7 +370,7 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
         let mut YTDL_COOKIE_FILE = std::env::var(&"YTDLP_COOKIE_FILE").ok();
-        if YTDL_COOKIE_FILE.is_some() {
+        if (YTDL_COOKIE_FILE).is_some() {
             // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/common.py:59:4)
         }
         let mut BASE62 = string.digits + string.ascii_lowercase + string.ascii_uppercase;
@@ -375,12 +398,47 @@ pub fn main() {
             app_commands.Choice(),
         ];
         let mut PLAYLIST_SCOPE_CHOICES = vec![app_commands.Choice(), app_commands.Choice()];
-        let mut SAFE_CUSTOM_AUDIO_FILTERS =
-            todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+        let mut SAFE_CUSTOM_AUDIO_FILTERS = std::collections::HashSet::from([
+            "acompressor".to_string(),
+            "aecho".to_string(),
+            "alimiter".to_string(),
+            "apulsator".to_string(),
+            "bass".to_string(),
+            "dynaudnorm".to_string(),
+            "equalizer".to_string(),
+            "extrastereo".to_string(),
+            "highpass".to_string(),
+            "lowpass".to_string(),
+            "loudnorm".to_string(),
+            "treble".to_string(),
+            "tremolo".to_string(),
+            "vibrato".to_string(),
+            "volume".to_string(),
+        ]);
         let mut MUSIC_VC_REQUIRED_MESSAGE = MUSIC_VC_REQUIRED;
         let mut EQ_SETTINGS = serde_json::json!({ "flat": (), "wfs": "wfs", "bass": "bass=g=10,dynaudnorm", "echo": "aecho=0.8:0.8:200:0.4", "hall": "extrastereo=m=2.5", "vocal": "firequalizer=gain_entry='entry(100, -5); entry(1000, 5); entry(4000, 5); entry(8000, 0)'", "superbass": "firequalizer=gain_entry='entry(31, 15); entry(62, 10); entry(125, 5)'", "live": "aecho=0.8:0.88:60:0.4,lowpass=f=15000,surround,extrastereo=m=1.5", "rotate": "apulsator=hz=0.125:amount=1", "reverb": "afir", "spatial": "asplit=2[main][hrir_dummy];[hrir_dummy]pan=4c|c0=c0|c1=c1|c2=c0|c3=c1[hrirs];[main][hrirs]headphone=map=FL|FR:hrir=multich:type=freq" });
-        let mut FFMPEG_REALTIME_PRESETS =
-            todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        let mut FFMPEG_REALTIME_PRESETS = (
+            "bass",
+            "echo",
+            "hall",
+            "vocal",
+            "superbass",
+            "live",
+            "rotate",
+        )
+            .into_iter()
+            .map(|key| {
+                (
+                    key,
+                    EQ_SETTINGS
+                        .get(key as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                )
+            })
+            .collect::<std::collections::HashMap<_, _>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

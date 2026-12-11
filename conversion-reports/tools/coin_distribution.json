@@ -2,9 +2,9 @@
  "source": "tools/coin_distribution.py",
  "from": "python",
  "to": "rust",
- "total": 234,
- "full": 177,
- "partial": 27,
+ "total": 246,
+ "full": 187,
+ "partial": 30,
  "unsupported": [
   {
    "src": "tools/coin_distribution.py:22:0",
@@ -67,10 +67,22 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "tools/coin_distribution.py:116:11",
-   "node": "DictComp",
+   "src": "tools/coin_distribution.py:118:27",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tools/coin_distribution.py:118:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tools/coin_distribution.py:119:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
   },
   {
    "src": "tools/coin_distribution.py:124:13",
@@ -101,18 +113,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_args` has no rule"
-  },
-  {
-   "src": "tools/coin_distribution.py:134:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tools/coin_distribution.py:134:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "tools/coin_distribution.py:139:10",
@@ -179,12 +179,6 @@
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
-  },
-  {
-   "src": "tools/coin_distribution.py:31:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
   }
  ],
  "partial_notes": [
@@ -225,10 +219,28 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tools/coin_distribution.py:116:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
    "src": "tools/coin_distribution.py:134:19",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tools/coin_distribution.py:134:46",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "tools/coin_distribution.py:31:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

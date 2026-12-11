@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total": 337,
- "full": 271,
- "partial": 19,
+ "total": 342,
+ "full": 276,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/vc/globalvc/rooms.py:2:0",
@@ -101,12 +101,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `rotate_room_themes` has unannotated parameter(s): now"
-  },
-  {
-   "src": "core/vc/globalvc/rooms.py:172:39",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
   },
   {
    "src": "core/vc/globalvc/rooms.py:172:8",
@@ -265,12 +259,6 @@
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "core/vc/globalvc/rooms.py:310:16",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/vc/globalvc/rooms.py:313:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -373,6 +361,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:172:84",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:172:39",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/vc/globalvc/rooms.py:185:4",

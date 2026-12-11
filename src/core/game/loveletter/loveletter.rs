@@ -160,8 +160,8 @@ pub fn card_name(rank: i64) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut NEEDS_TARGET = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
-        let mut SELF_TARGET_OK = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+        let mut NEEDS_TARGET = std::collections::HashSet::from([1, 2, 3, 5, 6]);
+        let mut SELF_TARGET_OK = std::collections::HashSet::from([5]);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

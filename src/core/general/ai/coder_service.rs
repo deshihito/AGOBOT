@@ -105,14 +105,105 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
     }
-    __chars[__i as usize].to_string()
+    xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
@@ -171,6 +262,129 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+}
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
 }
 
 // from __future__ import annotations (compile-time only)
@@ -254,21 +468,29 @@ pub fn _timeout_seconds() -> f64 {
 }
 
 pub fn _profile_name() -> String {
-    !std::env::var(&"AGO_CODER_PROFILE")
-        .unwrap_or_else(|_| "main".to_string())
-        .trim()
-        .to_string()
-        .is_empty()
-        || !"main".is_empty()
+    {
+        let __v = (std::env::var(&"AGO_CODER_PROFILE")
+            .unwrap_or_else(|_| "main".to_string())
+            .trim()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "main"
+        }
+    }
 }
 
 pub fn _extract_result(stdout: String) -> (String, String) {
     let mut marker = "=== RESULT ===";
-    let mut index = stdout.find(marker);
+    let mut index = __xlate_str_find(&stdout, &marker);
     let mut section = if index >= 0 {
-        __xlate_str_index(
+        __xlate_slice_str(
             &stdout,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+            Some(index + ((marker).chars().count() as i64) as i64),
+            None,
+            None,
         )
     } else {
         stdout
@@ -276,26 +498,66 @@ pub fn _extract_result(stdout: String) -> (String, String) {
     let mut status = "";
     let mut run_dir = "";
     let mut body_lines: Vec<String> = vec![];
-    for line in section.splitlines() {
-        let mut stripped = line.strip();
-        if stripped.startswith("status:") {
-            status = if stripped.contains(&":") {
-                stripped.split(":", 1)[1 as usize].split()[0 as usize]
+    for line in __xlate_splitlines(&section) {
+        let mut stripped = line.trim().to_string();
+        if stripped.starts_with(&"status:") {
+            status = if stripped.contains(":") {
+                __xlate_index(
+                    &__xlate_index(
+                        &{
+                            let __m = 1;
+                            if __m < 0 {
+                                stripped
+                                    .split(&":")
+                                    .map(|__s| __s.to_string())
+                                    .collect::<Vec<String>>()
+                            } else {
+                                stripped
+                                    .splitn((__m + 1) as usize, &":")
+                                    .map(|__s| __s.to_string())
+                                    .collect::<Vec<String>>()
+                            }
+                        },
+                        1 as i64,
+                    )
+                    .split_whitespace()
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>(),
+                    0 as i64,
+                )
             } else {
                 ""
             };
             continue;
         }
-        if stripped.startswith("tokens:") || stripped.startswith("diff stat:") {
+        if stripped.starts_with(&"tokens:") || stripped.starts_with(&"diff stat:") {
             continue;
         }
-        if stripped.startswith("artifacts:") {
-            run_dir = stripped.split(":", 1)[1 as usize].strip();
+        if stripped.starts_with(&"artifacts:") {
+            run_dir = __xlate_index(
+                &{
+                    let __m = 1;
+                    if __m < 0 {
+                        stripped
+                            .split(&":")
+                            .map(|__s| __s.to_string())
+                            .collect::<Vec<String>>()
+                    } else {
+                        stripped
+                            .splitn((__m + 1) as usize, &":")
+                            .map(|__s| __s.to_string())
+                            .collect::<Vec<String>>()
+                    }
+                },
+                1 as i64,
+            )
+            .trim()
+            .to_string();
             continue;
         }
         body_lines.push(line);
     }
-    if !run_dir.is_empty() {
+    if !(run_dir).is_empty() {
         for name in ("implementation_plan.md", "walkthrough.md").into_iter() {
             let mut path = std::path::PathBuf::from(run_dir).join(name);
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/coder_service.py:79:12)
@@ -337,13 +599,8 @@ pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String
     if process.returncode != 0 || status != "completed" {
         let mut detail = stderr_bytes.decode("utf-8").strip()
             || final_text
-            || !format!("exit code {}", process.returncode).is_empty();
-        logger.warning(
-            "AGO Coder harness failed: status=%s returncode=%s detail=%s",
-            status || !"-".is_empty(),
-            process.returncode,
-            detail[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
-        );
+            || !(format!("exit code {}", process.returncode)).is_empty();
+        logger.warning("AGO Coder harness failed: status=%s returncode=%s detail=%s", status || !("-").is_empty(), process.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
         __xlate_raise(
             "RuntimeError",
             format!("{}", "AGO CODE harness did not complete"),
@@ -360,7 +617,7 @@ pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String
 
 pub async fn reply(prompt: String, user_id: i64) -> CoderReply {
     prompt = prompt.trim().to_string();
-    if !(!prompt.is_empty()) || (prompt.chars().count() as i64) > 4000 {
+    if !(!(prompt).is_empty()) || ((prompt).chars().count() as i64) > 4000 {
         __xlate_raise("ValueError", format!("{}", "prompt is invalid"));
     }
     let mut profile = _profile_name();

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 467,
- "full": 352,
+ "full": 358,
  "partial": 26,
  "unsupported": [
   {
@@ -127,22 +127,10 @@
    "reason": "method `hexdigest` has no rule"
   },
   {
-   "src": "keep_alive.py:154:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
-  },
-  {
    "src": "keep_alive.py:155:15",
    "node": "Call",
    "rule": null,
    "reason": "module function `hmac.new` has no rule"
-  },
-  {
-   "src": "keep_alive.py:155:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
   },
   {
    "src": "keep_alive.py:155:15",
@@ -305,12 +293,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "keep_alive.py:325:24",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "keep_alive.py:326:8",
@@ -509,24 +491,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `_activity_requests` has an unsupported type annotation"
-  },
-  {
-   "src": "keep_alive.py:35:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Lock` (no rule; not defined in this module)"
-  },
-  {
-   "src": "keep_alive.py:36:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Lock` (no rule; not defined in this module)"
-  },
-  {
-   "src": "keep_alive.py:39:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Lock` (no rule; not defined in this module)"
   },
   {
    "src": "keep_alive.py:40:32",

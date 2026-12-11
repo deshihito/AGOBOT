@@ -2,9 +2,9 @@
  "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total": 60,
- "full": 20,
- "partial": 12,
+ "total": 56,
+ "full": 16,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_safety_misc.py:21:0",
@@ -157,18 +157,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_safety_misc.py:26:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:27:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_safety_misc.py:711:4",
    "node": "Call",
    "rule": null,
@@ -223,6 +211,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_misc.py:26:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_safety_misc.py:27:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

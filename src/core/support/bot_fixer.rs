@@ -31,7 +31,11 @@ pub const PAGE_SIZE: i64 = 25;
 pub fn _action_labels() -> HashMap<String, String> {
     // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/bot_fixer.py:34:4)
     if _label_cache.is_none() {
-        let mut _label_cache = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        let mut _label_cache = crate::core::general::action_registry::default_registry()
+            .all()
+            .into_iter()
+            .map(|spec| (spec.id, spec.label))
+            .collect::<std::collections::HashMap<_, _>>();
         _label_cache.update(MESSAGE_ONLY_ACTION_LABELS);
     }
     _label_cache

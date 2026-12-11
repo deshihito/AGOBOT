@@ -241,6 +241,8 @@ pub const MAX_GAIN: f64 = 8.0;
 
 pub const FRAME_SEC: f64 = 0.02;
 
+pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];
+
 // UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/transcription/common.py:84:0)
 
 // UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/transcription/common.py:85:0)
@@ -299,9 +301,8 @@ pub fn main() {
         }
         let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_transcription"));
         let mut FRAME_SIZE = CHANNELS * SAMPLE_WIDTH;
-        let mut DEBUG_DUMP_DIR = os.environ.get("STT_DEBUG_DIR");
+        let mut DEBUG_DUMP_DIR = std::env::var(&"STT_DEBUG_DIR").ok();
         let mut BYTES_PER_FRAME = ((DISCORD_SAMPLE_RATE as f64) * FRAME_SEC as i64) * FRAME_SIZE;
-        let mut OPUS_SILENCE = todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1");
         let mut we = _partial(_shared_we);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

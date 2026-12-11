@@ -2,9 +2,9 @@
  "source": "tests/test_guild_list.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 20,
- "partial": 5,
+ "total": 32,
+ "full": 18,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_guild_list.py:4:0",
@@ -49,12 +49,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_guild_list.py:10:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_guild_list.py:56:4",
    "node": "Call",
    "rule": null,
@@ -79,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guild_list.py:10:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

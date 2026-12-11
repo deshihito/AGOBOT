@@ -118,7 +118,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/role_shop/role_shop.py:122:0)
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("ROLE_SHOP_DATA_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"ROLE_SHOP_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class RoleShopStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/role_shop/role_shop.py:153:0)

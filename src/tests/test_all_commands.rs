@@ -131,20 +131,14 @@ impl FakeQuery {
             };
             let mut out = vec![];
             let mut keys = if self.on_conflict {
-                self.on_conflict || !"".is_empty().split(",")
+                self.on_conflict || !("").is_empty().split(",")
             } else {
                 ()
             };
             for payload in payloads {
                 let mut existing = ();
                 if self.action == "upsert" {
-                    let mut match_keys = keys
-                        || ("id", "user_id", "guild_id", "name")
-                            .into_iter()
-                            .filter(|k| payload.contains(&k))
-                            .map(|k| k)
-                            .collect()
-                            [todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+                    let mut match_keys = keys || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
                     existing = next(
                         rows.into_iter()
                             .filter(|r| {
@@ -171,18 +165,18 @@ impl FakeQuery {
             .into_iter()
             .filter(|r| self._match(r))
             .map(|r| r)
-            .collect();
+            .collect::<Vec<_>>();
         if self.action == "update" {
             for row in matched {
                 row.update(self.payload);
             }
-            return FakeResponse::new(matched.into_iter().map(|r| dict(r)).collect(), ());
+            return FakeResponse::new(matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>(), ());
         }
         if self.action == "delete" {
             for row in matched {
                 rows.remove(row);
             }
-            return FakeResponse::new(matched.into_iter().map(|r| dict(r)).collect(), ());
+            return FakeResponse::new(matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>(), ());
         }
         if self._order {
             let (mut column, mut desc) = self._order;
@@ -193,13 +187,13 @@ impl FakeQuery {
             };
         }
         if self._limit.is_some() {
-            matched = matched[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+            matched = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
         }
-        let mut data = matched.into_iter().map(|r| dict(r)).collect();
+        let mut data = matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>();
         if self._single {
             return FakeResponse::new(
                 if data { data[0 as usize] } else { () },
-                (data.len() as i64),
+                ((data).len() as i64),
             );
         }
         FakeResponse::new(data, ())
@@ -261,13 +255,16 @@ impl _FailedProcess {
 pub fn main() {
     let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
     if !sys.path.contains(&format!("{}", ROOT)) {
-        sys.path.insert(0, format!("{}", ROOT));
+        {
+            let _ = 0;
+            let _ = format!("{}", ROOT);
+        };
     }
     for (_name, _value) in serde_json::json!({ "BOT_API_BASE_URL": "http://127.0.0.1:8787", "BOT_API_KEY": "dummy-key", "GROQ_API_KEY": "dummy-key", "GEMINI_API_KEY": "dummy-key", "USAGE_STATS_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_usage_stats.json").to_string_lossy().into_owned(), "VOICE_RESTORE_DATA_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_voice_restore.json").to_string_lossy().into_owned() }).as_object().unwrap().iter() {
-        os.environ.setdefault(_name, _value);
+        { let __k = _name.to_string(); let __d = _value.to_string(); match std::env::var(&__k) { Ok(__v) => __v, Err(_) => { std::env::set_var(&__k, &__d); __d } } };
     }
-    let mut SLASH_ARGUMENTS = serde_json::json!({ "general": serde_json::json!({  }), "vc": serde_json::json!({  }), "support": serde_json::json!({  }), "game": serde_json::json!({  }), "help": serde_json::json!({  }), "quick": HashMap::from([("action", "存在しない機能")]) });
-    let mut PREFIX_ARGUMENTS = serde_json::json!({ "all_stats": serde_json::json!({  }), "mood": serde_json::json!({  }), "doubt": serde_json::json!({  }), "terminal": serde_json::json!({  }), "guild": serde_json::json!({  }), "d1ping": serde_json::json!({  }), "check_api": serde_json::json!({  }), "ggrks": HashMap::from([("keyword", "discord")]), "coin": HashMap::from([("amount", 1)]), "ffversion": serde_json::json!({  }), "ai": serde_json::json!({  }), "gvcperm": HashMap::from([("room_name", "room")]), "logs": serde_json::json!({  }), "usage_stats": serde_json::json!({  }), "wbstate": HashMap::from([("user_id", "123456789012345678")]) });
-    let mut BUILTIN_PREFIX = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut SLASH_ARGUMENTS = serde_json::json!({ "general": serde_json::json!({  }), "vc": serde_json::json!({  }), "support": serde_json::json!({  }), "game": serde_json::json!({  }), "help": serde_json::json!({  }), "quick": HashMap::from([("action".to_string(), "存在しない機能")]) });
+    let mut PREFIX_ARGUMENTS = serde_json::json!({ "all_stats": serde_json::json!({  }), "mood": serde_json::json!({  }), "doubt": serde_json::json!({  }), "terminal": serde_json::json!({  }), "guild": serde_json::json!({  }), "d1ping": serde_json::json!({  }), "check_api": serde_json::json!({  }), "ggrks": HashMap::from([("keyword".to_string(), "discord")]), "coin": HashMap::from([("amount".to_string(), 1)]), "ffversion": serde_json::json!({  }), "ai": serde_json::json!({  }), "gvcperm": HashMap::from([("room_name".to_string(), "room")]), "logs": serde_json::json!({  }), "usage_stats": serde_json::json!({  }), "wbstate": HashMap::from([("user_id".to_string(), "123456789012345678")]) });
+    let mut BUILTIN_PREFIX = std::collections::HashSet::from(["help".to_string()]);
     unittest.main();
 }

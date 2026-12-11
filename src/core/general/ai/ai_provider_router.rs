@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -236,8 +238,14 @@ pub fn routes() -> Vec<Route> {
             .to_string()
             .to_lowercase()
             .replace(&"-", &"_");
-        if !(re.fullmatch("[a-z][a-z0-9_]*", !name.is_empty() || !"".is_empty()))
-            || seen.contains(&name)
+        if !(re.fullmatch("[a-z][a-z0-9_]*", {
+            let __v = (name).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        })) || seen.contains(&name)
         {
             continue;
         }
@@ -246,34 +254,50 @@ pub fn routes() -> Vec<Route> {
         }
         seen.add(name);
         let mut prefix = format!("AI_{}", name.to_uppercase());
-        let mut key = !std::env::var(&format!("{}_API_KEY", prefix))
-            .unwrap_or_else(|_| "".to_string())
-            .trim()
-            .to_string()
-            .is_empty()
-            || !std::env::var(&format!("{}_API_KEY", name.to_uppercase()))
+        let mut key = {
+            let __v = (std::env::var(&format!("{}_API_KEY", prefix))
                 .unwrap_or_else(|_| "".to_string())
                 .trim()
-                .to_string()
-                .is_empty();
-        let mut model = !std::env::var(&format!("{}_MODEL", prefix))
-            .unwrap_or_else(|_| "".to_string())
-            .trim()
-            .to_string()
-            .is_empty()
-            || !logical_model().is_empty();
-        let mut base_url = !std::env::var(&format!("{}_BASE_URL", prefix))
-            .unwrap_or_else(|_| "".to_string())
-            .trim()
-            .to_string()
-            .is_empty()
-            || !BASE_URLS
-                .iter()
-                .find(|(__k, _)| *__k == name.as_str())
-                .map(|(_, __v)| *__v)
-                .unwrap_or("")
-                .is_empty();
-        if key && model && base_url {
+                .to_string())
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                std::env::var(&format!("{}_API_KEY", name.to_uppercase()))
+                    .unwrap_or_else(|_| "".to_string())
+                    .trim()
+                    .to_string()
+            }
+        };
+        let mut model = {
+            let __v = (std::env::var(&format!("{}_MODEL", prefix))
+                .unwrap_or_else(|_| "".to_string())
+                .trim()
+                .to_string())
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                logical_model()
+            }
+        };
+        let mut base_url = {
+            let __v = (std::env::var(&format!("{}_BASE_URL", prefix))
+                .unwrap_or_else(|_| "".to_string())
+                .trim()
+                .to_string())
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                BASE_URLS
+                    .iter()
+                    .find(|(__k, _)| *__k == name.as_str())
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or("")
+            }
+        };
+        if !(key).is_empty() && !(model).is_empty() && base_url {
             result.push(Route::new(name, model, base_url.rstrip("/"), key));
         }
     }
@@ -281,7 +305,7 @@ pub fn routes() -> Vec<Route> {
 }
 
 pub fn enabled() -> bool {
-    !routes().is_empty()
+    !(routes()).is_empty()
 }
 
 // UNIMPLEMENTED: function fetch_kiosapi_models: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_provider_router.py:99:0)
@@ -304,7 +328,12 @@ pub const _NUMES_PRICE_FIELDS: (&str, &str, &str, &str, &str, &str, &str) = (
 
 pub async fn _ensure_numes_free_model(model: String) {
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_provider_router.py:201:4)
-    if !todo!("UNIMPLEMENTED: expression SetComp is not supported in v1").contains(&model) {
+    if !catalog
+        .into_iter()
+        .map(|item| item["id"])
+        .collect::<std::collections::HashSet<_>>()
+        .contains(&model)
+    {
         __xlate_raise("ModelNotAllowedError", format!("{}", format!("モデル `{}` は AGO では使えません。Numes は free ティア（価格が 0 のモデル）だけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", model)));
     }
 }
@@ -313,7 +342,10 @@ pub fn supported_reasoning_efforts(provider: String, model: String) -> Vec<Strin
     if provider.to_lowercase().as_str() != "apinex" {
         return vec![];
     }
-    let mut model_id = model.to_lowercase().removeprefix("free/");
+    let mut model_id = {
+        let __s = &model.to_lowercase();
+        __s.strip_prefix(&"free/").unwrap_or(__s).to_string()
+    };
     let mut supported_families = (
         "deepseek-",
         "deepseek/",
@@ -327,7 +359,7 @@ pub fn supported_reasoning_efforts(provider: String, model: String) -> Vec<Strin
         "glm/",
         "grok-",
     );
-    if model_id.startswith(supported_families) {
+    if model_id.starts_with(&supported_families) {
         return vec!["low".to_string(), "medium".to_string(), "high".to_string()];
     }
     vec![]

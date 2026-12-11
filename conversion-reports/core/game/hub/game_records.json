@@ -2,21 +2,15 @@
  "source": "core/game/hub/game_records.py",
  "from": "python",
  "to": "rust",
- "total": 87,
- "full": 42,
- "partial": 9,
+ "total": 85,
+ "full": 40,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/hub/game_records.py:16:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/game/hub/game_records.py:39:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/hub/game_records.py:44:11",
@@ -259,6 +253,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_records.py:39:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

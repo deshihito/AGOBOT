@@ -2,9 +2,9 @@
  "source": "tests/test_panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 32,
- "full": 20,
- "partial": 4,
+ "total": 30,
+ "full": 18,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_panel_warps.py:10:0",
@@ -43,12 +43,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_panel_warps.py:15:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_panel_warps.py:153:4",
    "node": "Call",
    "rule": null,
@@ -67,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_panel_warps.py:15:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

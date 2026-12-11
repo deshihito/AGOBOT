@@ -238,7 +238,7 @@ pub async fn get_player_rating(player_id: i64) -> f64 {
                     .select("rating")
                     .eq("player_id", player_id)
                     .execute();
-                if response.data && (response.data.len() as i64) > 0 {
+                if response.data && ((response.data).len() as i64) > 0 {
                     return Some((todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") as f64));
                 } else {
                     return Some(ELO_STARTING_RATING);
@@ -308,29 +308,20 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                 } else {
                     ()
                 };
-                let mut values = HashMap::from([("rating", new_rating)]);
+                let mut values = HashMap::from([("rating".to_string(), new_rating)]);
                 if won.is_some() {
                     values["wins"] = serde_json::json!(
-                        (if row || __truthy(&serde_json::json!({})).get("wins") || (0 != 0) {
-                            1i64
-                        } else {
-                            0i64
-                        }) + (if won.is_some() { 1 } else { 0 })
+                        (row || __truthy(&serde_json::json!({})).get("wins") || (0 != 0) as i64)
+                            + (if (won).is_some() { 1 } else { 0 })
                     );
                     values["losses"] = serde_json::json!(
-                        (if row || __truthy(&serde_json::json!({})).get("losses") || (0 != 0) {
-                            1i64
-                        } else {
-                            0i64
-                        }) + (if won.is_some() { 0 } else { 1 })
+                        (row || __truthy(&serde_json::json!({})).get("losses") || (0 != 0) as i64)
+                            + (if (won).is_some() { 0 } else { 1 })
                     );
                     values["games_played"] = serde_json::json!(
-                        (if row || __truthy(&serde_json::json!({})).get("games_played") || (0 != 0)
-                        {
-                            1i64
-                        } else {
-                            0i64
-                        }) + 1
+                        (row || __truthy(&serde_json::json!({})).get("games_played")
+                            || (0 != 0) as i64)
+                            + 1
                     );
                 }
                 if row {

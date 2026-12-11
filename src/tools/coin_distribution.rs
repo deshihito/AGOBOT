@@ -144,14 +144,15 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 pub const PAGE_SIZE: i64 = 1000;
 
 pub fn _percentile(sorted_values: Vec<i64>, pct: f64) -> i64 {
-    if !(!sorted_values.is_empty()) {
+    if !(!(sorted_values).is_empty()) {
         return 0;
     }
     let mut index = std::cmp::min(
-        (sorted_values.len() as i64) - 1,
+        ((sorted_values).len() as i64) - 1,
         std::cmp::max(
             0,
-            ((__truediv(pct, 100.0) * ((sorted_values.len() as i64) as f64) as f64).ceil() as i64)
+            ((__truediv(pct, 100.0) * (((sorted_values).len() as i64) as f64) as f64).ceil()
+                as i64)
                 - 1,
         ),
     );
@@ -173,17 +174,11 @@ pub fn fetch_balances() -> Vec<i64> {
             .select("balance")
             .range(offset, offset + PAGE_SIZE - 1)
             .execute();
-        let mut rows = response.data || !vec![].is_empty();
-        for row in rows.into_iter() {
-            balances.push(
-                (if row.get("balance") || (0 != 0) {
-                    1i64
-                } else {
-                    0i64
-                }),
-            );
+        let mut rows = response.data || !(vec![]).is_empty();
+        for row in rows {
+            balances.push((row.get("balance") || (0 != 0) as i64));
         }
-        if (rows.len() as i64) < PAGE_SIZE {
+        if ((rows).len() as i64) < PAGE_SIZE {
             return balances;
         }
         offset += PAGE_SIZE;
@@ -200,7 +195,18 @@ pub fn fetch_token_balances(market_json: Path) -> HashMap<String, f64> {
     if !(balances.is_object()) {
         return HashMap::new();
     }
-    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1")
+    balances
+        .items()
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (uid, amount) = __comp_item.clone();
+            if isinstance(amount, (int, float)) && amount > 0 {
+                Some((format!("{}", uid), (amount as f64)))
+            } else {
+                None
+            }
+        })
+        .collect::<std::collections::HashMap<_, _>>()
 }
 
 pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
@@ -212,11 +218,13 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
     let mut tokens = fetch_token_balances(args.market_json);
     let mut token_values = tokens
         .values()
-        .into_iter()
-        .map(|amount| (amount as i64))
-        .collect();
+        .cloned()
+        .collect::<Vec<_>>()
+        .iter()
+        .map(|amount| (*amount as i64))
+        .collect::<Vec<_>>();
     let mut token_dist = compute_distribution(token_values);
-    let mut suggestions = suggest_constants(dist, (tokens.len() as i64));
+    let mut suggestions = suggest_constants(dist, ((tokens).len() as i64));
     println!("{}", "=== コイン残高の分布 ===");
     println!(
         "{}",
@@ -281,7 +289,10 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
         if !sys.path.contains(&format!("{}", ROOT)) {
-            sys.path.insert(0, format!("{}", ROOT));
+            {
+                let _ = 0;
+                let _ = format!("{}", ROOT);
+            };
         }
         __xlate_raise("SystemExit", format!("{}", __py_main(())));
     })) {

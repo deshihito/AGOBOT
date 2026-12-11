@@ -130,6 +130,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -178,6 +270,129 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
     }
+}
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
 }
 
 // from __future__ import annotations (compile-time only)
@@ -307,7 +522,7 @@ pub fn model_name() -> String {
         .unwrap_or_else(|_| "".to_string())
         .trim()
         .to_string();
-    if !r#override.is_empty() {
+    if !(r#override).is_empty() {
         return r#override;
     }
     if provider_name().as_str() == "sarashina" {
@@ -324,7 +539,7 @@ pub fn integration_model_name() -> String {
         .unwrap_or_else(|_| "".to_string())
         .trim()
         .to_string();
-    if !r#override.is_empty() {
+    if !(r#override).is_empty() {
         return r#override;
     }
     if provider_name().as_str() == "sarashina" {
@@ -351,21 +566,30 @@ pub fn provider_name() -> String {
 // UNIMPLEMENTED: class KiosAPIHTTPError: inheritance from RuntimeError is not supported in v1 (core/support/server_assist/features/luna_ai.py:201:0)
 
 pub fn _kiosapi_config() -> (String, String) {
-    let mut key = !std::env::var(&"AI_KIOSAPI_API_KEY")
-        .unwrap_or_else(|_| "".to_string())
-        .trim()
-        .to_string()
-        .is_empty()
-        || !std::env::var(&"KIOSAPI_API_KEY")
+    let mut key = {
+        let __v = (std::env::var(&"AI_KIOSAPI_API_KEY")
             .unwrap_or_else(|_| "".to_string())
             .trim()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            std::env::var(&"KIOSAPI_API_KEY")
+                .unwrap_or_else(|_| "".to_string())
+                .trim()
+                .to_string()
+        }
+    };
+    let mut base_url = {
+        let __chars = "/";
+        std::env::var(&"AI_KIOSAPI_BASE_URL")
+            .unwrap_or_else(|_| "https://kiosapi.com/v1".to_string())
+            .trim()
             .to_string()
-            .is_empty();
-    let mut base_url = std::env::var(&"AI_KIOSAPI_BASE_URL")
-        .unwrap_or_else(|_| "https://kiosapi.com/v1".to_string())
-        .trim()
-        .to_string()
-        .rstrip("/");
+            .trim_end_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+    };
     (key, base_url)
 }
 
@@ -404,11 +628,15 @@ pub fn _sarashina_api_keys() -> Vec<String> {
 }
 
 pub fn _sarashina_config() -> (Vec<String>, String) {
-    let mut base_url = std::env::var(&"SARASHINA_BASE_URL")
-        .unwrap_or_else(|_| "https://api.sarashina.ai/v1".to_string())
-        .trim()
-        .to_string()
-        .rstrip("/");
+    let mut base_url = {
+        let __chars = "/";
+        std::env::var(&"SARASHINA_BASE_URL")
+            .unwrap_or_else(|_| "https://api.sarashina.ai/v1".to_string())
+            .trim()
+            .to_string()
+            .trim_end_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+    };
     (_sarashina_api_keys(), base_url)
 }
 
@@ -417,14 +645,13 @@ pub const _sarashina_key_cursor: i64 = 0;
 pub fn _sarashina_key_order() -> Vec<(i64, String)> {
     // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/luna_ai.py:318:4)
     let mut keys = _sarashina_api_keys();
-    if !(!keys.is_empty()) {
+    if !(!(keys).is_empty()) {
         return vec![];
     }
-    let mut start = __pymod(_sarashina_key_cursor, (keys.len() as i64));
+    let mut start = __pymod(_sarashina_key_cursor, ((keys).len() as i64));
     _sarashina_key_cursor += 1;
     let mut indexed = enumerate(keys).into_iter().collect::<Vec<_>>();
-    indexed[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-        + indexed[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
 }
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/luna_ai.py:328:0)
@@ -450,7 +677,7 @@ pub const PERSONA_KEY_LEGACY: &str = "custom-legacy";
 // UNIMPLEMENTED: function `_normalize_custom` has unannotated parameter(s): raw (core/support/server_assist/features/luna_ai.py:548:0)
 
 pub fn new_persona_id() -> String {
-    uuid.uuid4().hex[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
 }
 
 // UNIMPLEMENTED: function `persona_key` has unannotated parameter(s): custom (core/support/server_assist/features/luna_ai.py:565:0)
@@ -532,33 +759,48 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
     let mut sections: Vec<(String, String)> = vec![];
     let mut heading = "概要";
     let mut body: Vec<String> = vec![];
-    for line in (if !guide.is_empty() || !"".is_empty() {
-        "True"
-    } else {
-        "False"
-    })
-    .to_string()
-    .splitlines()
-    {
-        if line.startswith("## ") {
-            if !body.is_empty() {
+    for line in __xlate_splitlines(&format!("{}", {
+        let __v = (guide).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    })) {
+        if line.starts_with(&"## ") {
+            if !(body).is_empty() {
                 sections.push((heading, body.join("\n").trim().to_string()));
             }
-            heading = line[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")].strip()
-                || !"概要".is_empty();
+            heading = {
+                let __v = (__xlate_slice_str(&line, Some(3 as i64), None, None)
+                    .trim()
+                    .to_string())
+                .clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    "概要"
+                }
+            };
             body = vec![];
         } else {
             body.push(line);
         }
     }
-    if !body.is_empty() {
+    if !(body).is_empty() {
         sections.push((heading, body.join("\n").trim().to_string()));
     }
     sections
         .iter()
-        .filter(|name, text| text)
-        .map(|name, text| (name, text))
-        .collect()
+        .filter_map(|__comp_item| {
+            let (name, text) = __comp_item.clone();
+            if !(text).is_empty() {
+                Some((name, text))
+            } else {
+                None
+            }
+        })
+        .collect::<Vec<_>>()
 }
 
 pub const COMMAND_SYSTEM_TEXT: &str = "AGO BOT の入口は /general /vc /game /support /help の5コマンドです。各コマンドはパネルを開き、ジャンルを選んでから機能を選ぶ方式です。パネル機能は /quick で機能名から検索して直接実行することもできます。/help ではコマンドや機能の詳しい説明（ガイド）を読めます。";
@@ -566,7 +808,7 @@ pub const COMMAND_SYSTEM_TEXT: &str = "AGO BOT の入口は /general /vc /game /
 // UNIMPLEMENTED: function build_rag_corpus: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/luna_ai.py:1036:0)
 
 pub fn _is_content_term(term: String) -> bool {
-    term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_0 = *char; ("一" <= __cmp_0.as_str()) && (__cmp_0.as_str() <= "龥") } || { let __cmp_1 = *char; ("ァ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ヶ") } || (*char.isascii() && *char.isalnum()))
+    term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_0 = *char; ("一" <= __cmp_0.as_str()) && (__cmp_0.as_str() <= "龥") } || { let __cmp_1 = *char; ("ァ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ヶ") } || (*char.isascii() && (!*char.is_empty() && *char.chars().all(|__c| __c.is_alphanumeric()))))
 }
 
 // UNIMPLEMENTED: function _query_terms: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/luna_ai.py:1101:0)
@@ -783,14 +1025,18 @@ pub fn icon_bytes() -> Option<Vec<u8>> {
 }
 
 pub fn icon_url() -> Option<String> {
-    Some(
-        !std::env::var(&"LUNA_AI_ICON_URL")
+    Some({
+        let __v = (std::env::var(&"LUNA_AI_ICON_URL")
             .unwrap_or_else(|_| "".to_string())
             .trim()
-            .to_string()
-            .is_empty()
-            || (),
-    )
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ()
+        }
+    })
 }
 
 // UNIMPLEMENTED: function `_ensure_webhook_avatar` has unannotated parameter(s): webhook (core/support/server_assist/features/luna_ai.py:1801:0)
@@ -849,9 +1095,9 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.server_assist.features.luna_ai");
         logger.set_level(20i64);
-        let mut SARASHINA_THINKING_MODELS = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
+        let mut SARASHINA_THINKING_MODELS = frozenset(std::collections::HashSet::from([
+            "sarashina3.2-mini-thinking".to_string(),
+        ]));
         let mut ICON_PATH = asset_path("luna_ai_icon.jpg");
         let mut ICON_B64_PATH = ICON_PATH.with_name("luna_ai_icon.jpg.b64");
         let mut FEATURE = Feature::new();

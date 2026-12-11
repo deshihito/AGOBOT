@@ -2,9 +2,9 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 22,
- "partial": 4,
+ "total": 82,
+ "full": 65,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_support_split_dispatch.py:4:0",
@@ -61,24 +61,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:11:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:15:13",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:26:17",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:247:4",
    "node": "Call",
    "rule": null,
@@ -97,6 +79,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:11:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:15:13",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:26:17",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

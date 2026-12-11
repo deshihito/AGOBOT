@@ -53,18 +53,35 @@ pub const COLOR: i64 = 16777215;
 pub const VIEW_TIMEOUT: i64 = 600;
 
 pub fn clip(text: Option<String>, limit: i64) -> String {
-    text = text.is_some() || !"".is_empty();
-    if (text.len() as i64) <= limit {
+    text = {
+        let __v = (text).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    };
+    if ((text).len() as i64) <= limit {
         text
     } else {
-        text[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")] + "…"
+        todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "…"
     }
 }
 
 pub fn discord_markdown(text: String) -> String {
     regex::Regex::new(&"^#{1,6}\\s*(.+?)\\s*$")
         .unwrap()
-        .replace_all(&!text.is_empty() || !"".is_empty(), "**\\1**".as_str())
+        .replace_all(
+            &{
+                let __v = (text).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    ""
+                }
+            },
+            "**\\1**".as_str(),
+        )
         .into_owned()
         .trim()
         .to_string()
@@ -82,7 +99,7 @@ pub fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Opt
     DATA.get_or_init(|| {
         HashMap::from([
             (
-                "support",
+                "support".to_string(),
                 vec![
                     ("general", "survival"),
                     ("support", "automation"),
@@ -91,7 +108,7 @@ pub fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Opt
                 ],
             ),
             (
-                "economy",
+                "economy".to_string(),
                 vec![
                     ("general", "money"),
                     ("general", "trade_craft"),
@@ -100,10 +117,10 @@ pub fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Opt
                     ("general", "boardnotify_rta"),
                 ],
             ),
-            ("game", vec![("game", ())]),
-            ("voice", vec![("vc", ())]),
+            ("game".to_string(), vec![("game", ())]),
+            ("voice".to_string(), vec![("vc", ())]),
             (
-                "fun",
+                "fun".to_string(),
                 vec![
                     ("general", "custom"),
                     ("general", "zeta"),
@@ -115,7 +132,7 @@ pub fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Opt
                 ],
             ),
             (
-                "admin",
+                "admin".to_string(),
                 vec![
                     ("support", "moderation"),
                     ("support", "roles"),

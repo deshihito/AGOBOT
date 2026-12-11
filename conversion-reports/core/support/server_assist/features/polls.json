@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 124,
- "full": 77,
+ "full": 80,
  "partial": 9,
  "unsupported": [
   {
@@ -44,24 +44,6 @@
   },
   {
    "src": "core/support/server_assist/features/polls.py:47:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/polls.py:48:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/polls.py:49:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/polls.py:50:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"

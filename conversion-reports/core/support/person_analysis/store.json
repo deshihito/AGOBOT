@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 71,
- "full": 46,
- "partial": 8,
+ "full": 48,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/support/person_analysis/store.py:17:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/support/person_analysis/store.py:43:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/person_analysis/store.py:46:0",
@@ -95,18 +89,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/person_analysis/store.py:32:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/person_analysis/store.py:32:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -151,6 +133,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:43:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

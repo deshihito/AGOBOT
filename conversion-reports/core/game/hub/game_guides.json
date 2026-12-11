@@ -2,16 +2,10 @@
  "source": "core/game/hub/game_guides.py",
  "from": "python",
  "to": "rust",
- "total": 1359,
- "full": 1346,
- "partial": 3,
+ "total": 1372,
+ "full": 1360,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/game/hub/game_guides.py:1812:11",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
   {
    "src": "core/game/hub/game_guides.py:1814:16",
    "node": "MethodCall",
@@ -31,10 +25,10 @@
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "core/game/hub/game_guides.py:1818:34",
+   "src": "core/game/hub/game_guides.py:1818:29",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/game/hub/game_guides.py:1818:29",
@@ -43,31 +37,25 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/game/hub/game_guides.py:1832:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "core/game/hub/game_guides.py:1839:33",
+   "src": "core/game/hub/game_guides.py:1839:28",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/game/hub/game_guides.py:1790:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/hub/game_guides.py:1790:26",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/hub/game_guides.py:1812:11",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
   {
    "src": "core/game/hub/game_guides.py:1814:4",
    "node": "For",
@@ -85,6 +73,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_guides.py:1790:26",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

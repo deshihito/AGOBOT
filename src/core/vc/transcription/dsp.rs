@@ -227,16 +227,13 @@ pub use crate::core::vc::transcription::common::VOICE_BAND_HZ;
 
 pub fn _frame_features(pcm_data: Vec<u8>) -> (f64, f64) {
     let mut x = np.frombuffer(pcm_data);
-    let mut usable = (x.len() as i64) - __pymod((x.len() as i64), CHANNELS);
+    let mut usable = ((x).len() as i64) - __pymod(((x).len() as i64), CHANNELS);
     if usable <= 0 {
         return (0.0, 0.0);
     }
-    let mut mono = x[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-        .reshape(-1, CHANNELS)
-        .astype(np.float32)
-        .mean();
+    let mut mono = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").reshape(-1, CHANNELS).astype(np.float32).mean();
     let mut rms = (np.sqrt(np.mean(mono * mono)) as f64);
-    let (mut window, mut full_mask, mut band_mask) = _spectrum_masks((mono.len() as i64));
+    let (mut window, mut full_mask, mut band_mask) = _spectrum_masks(((mono).len() as i64));
     let mut power = todo!("UNIMPLEMENTED: `**` with untyped operands is unsupported in Rust");
     let mut total = (power[full_mask].sum() as f64);
     if total <= 0.0 {
@@ -249,19 +246,15 @@ pub fn _frame_features(pcm_data: Vec<u8>) -> (f64, f64) {
 
 pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     let mut audio_16bit = np.frombuffer(pcm_data);
-    let mut usable = (audio_16bit.len() as i64) - __pymod((audio_16bit.len() as i64), CHANNELS);
+    let mut usable = ((audio_16bit).len() as i64) - __pymod(((audio_16bit).len() as i64), CHANNELS);
     if usable <= 0 {
-        return todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1");
+        return Vec::<u8>::new();
     }
-    let mut mono = audio_16bit[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-        .reshape(-1, CHANNELS)
-        .astype(np.float32)
-        .mean();
+    let mut mono = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").reshape(-1, CHANNELS).astype(np.float32).mean();
     if resample_poly.is_some() {
         let mut audio_16k = resample_poly(mono, 1, 3).astype(np.float32);
     } else {
-        let mut audio_16k = np.convolve(mono, _LPF_TAPS)
-            [todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+        let mut audio_16k = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
     }
     let mut audio_16k = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     let mut peak = if audio_16k.size {

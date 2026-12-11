@@ -176,16 +176,42 @@ pub fn next_poll_delay(handled: i64, previous: f64) -> f64 {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.general.circulation.worldbox_economy");
-    let mut EARN_REASONS = frozenset(todo!(
-        "UNIMPLEMENTED: expression Set is not supported in v1"
-    ));
-    let mut GAMBLE_REASONS = frozenset(todo!(
-        "UNIMPLEMENTED: expression Set is not supported in v1"
-    ));
-    let mut OP_KINDS = frozenset(todo!(
-        "UNIMPLEMENTED: expression Set is not supported in v1"
-    ));
-    let mut RPC_FALLBACK_CODES = frozenset(todo!(
-        "UNIMPLEMENTED: expression Set is not supported in v1"
-    ));
+    let mut EARN_REASONS = frozenset(std::collections::HashSet::from([
+        "harvest".to_string(),
+        "guild_shop_sale".to_string(),
+        "arena_prize".to_string(),
+        "arena_pvp_prize".to_string(),
+        "arena_pvp_fee_refund".to_string(),
+        "arena_tournament_prize".to_string(),
+        "arena_tournament_refund".to_string(),
+        "casino_tournament_prize".to_string(),
+        "casino_tournament_refund".to_string(),
+        "shop_sale".to_string(),
+        "guild_request_reward".to_string(),
+        "guild_request_refund".to_string(),
+        "ruins_complete".to_string(),
+        "dungeon_clear".to_string(),
+        "nation_treasury_withdraw".to_string(),
+        "token_sell".to_string(),
+    ]));
+    let mut GAMBLE_REASONS = frozenset(std::collections::HashSet::from([
+        "casino_slot".to_string(),
+        "casino_roulette".to_string(),
+        "casino_dice".to_string(),
+        "casino_slot7".to_string(),
+        "casino_blackjack".to_string(),
+        "casino_double".to_string(),
+        "horse_racing".to_string(),
+    ]));
+    let mut OP_KINDS = frozenset(std::collections::HashSet::from([
+        "spend".to_string(),
+        "earn".to_string(),
+        "transfer".to_string(),
+        "steal".to_string(),
+        "gamble".to_string(),
+    ]));
+    let mut RPC_FALLBACK_CODES = frozenset(std::collections::HashSet::from([
+        "RPC_NOT_ALLOWED".to_string(),
+        "42883".to_string(),
+    ]));
 }

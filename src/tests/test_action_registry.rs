@@ -35,8 +35,23 @@ pub use crate::core::general::action_registry::ParamSpec;
 pub fn main() {
     let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
     if !sys.path.contains(&format!("{}", ROOT)) {
-        sys.path.insert(0, format!("{}", ROOT));
+        {
+            let _ = 0;
+            let _ = format!("{}", ROOT);
+        };
     }
-    let mut MISSING_SUPPORT_VALUES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut MISSING_SUPPORT_VALUES = std::collections::HashSet::from([
+        "sticky".to_string(),
+        "giveaway".to_string(),
+        "auth_panel".to_string(),
+        "role_panel".to_string(),
+        "language".to_string(),
+        "auto_react".to_string(),
+        "sns_youtube".to_string(),
+        "quest_notify".to_string(),
+        "levelup_notify".to_string(),
+        "voice_trigger".to_string(),
+        "sokunuke_settings".to_string(),
+    ]);
     unittest.main();
 }

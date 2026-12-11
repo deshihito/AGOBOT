@@ -197,52 +197,69 @@ pub fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
         std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         HashMap::from([
-            ("music", ("音楽再生", "/vc の音楽操作パネルから停止")),
-            ("record", ("録音", "/vc のパネルから録音停止")),
-            ("echo", ("やまびこ", "/vc のパネルからやまびこ停止")),
             (
-                "transcribe",
+                "music".to_string(),
+                ("音楽再生", "/vc の音楽操作パネルから停止"),
+            ),
+            ("record".to_string(), ("録音", "/vc のパネルから録音停止")),
+            (
+                "echo".to_string(),
+                ("やまびこ", "/vc のパネルからやまびこ停止"),
+            ),
+            (
+                "transcribe".to_string(),
                 ("文字起こし", "/vc のパネルから文字起こし停止"),
             ),
-            ("tts", ("読み上げ", "/vc のパネルから読み上げ停止")),
-            ("karaoke", ("カラオケ", "/vc のパネルからカラオケ停止")),
             (
-                "changer",
+                "tts".to_string(),
+                ("読み上げ", "/vc のパネルから読み上げ停止"),
+            ),
+            (
+                "karaoke".to_string(),
+                ("カラオケ", "/vc のパネルからカラオケ停止"),
+            ),
+            (
+                "changer".to_string(),
                 (
                     "ボイスチェンジャー",
                     "/vc のパネルからボイスチェンジャー停止",
                 ),
             ),
             (
-                "match",
+                "match".to_string(),
                 ("ランダム通話", "/vc のパネルからランダム通話退出"),
             ),
             (
-                "global",
+                "global".to_string(),
                 ("グローバルVC", "/vc のパネルからグローバルVC退出"),
             ),
-            ("radio", ("ラジオ", "/vc のラジオパネルから停止")),
+            (
+                "radio".to_string(),
+                ("ラジオ", "/vc のラジオパネルから停止"),
+            ),
         ])
     })
 }
 
 pub fn __data_DEFAULT_NOTICES() -> &'static HashMap<String, Option<String>> {
     static DATA: std::sync::OnceLock<HashMap<String, Option<String>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([("stop", ()), ("time_limit", ()), ("idle", "ボイスチャンネルに誰もいない状態が{minutes}分続いたため、{label}を終了して退出しました。"), ("disconnected", "ボイスチャンネルから切断されたため、{label}を終了しました。"), ("takeover", "{by} さんが{by_label}を始めたため、{label}を終了しました。"), ("leave", "{by} さんが `/vc` で退出操作を実行したため、{label}を終了しました。")]))
+    DATA.get_or_init(|| HashMap::from([("stop".to_string(), ()), ("time_limit".to_string(), ()), ("idle".to_string(), "ボイスチャンネルに誰もいない状態が{minutes}分続いたため、{label}を終了して退出しました。"), ("disconnected".to_string(), "ボイスチャンネルから切断されたため、{label}を終了しました。"), ("takeover".to_string(), "{by} さんが{by_label}を始めたため、{label}を終了しました。"), ("leave".to_string(), "{by} さんが `/vc` で退出操作を実行したため、{label}を終了しました。")]))
 }
 
 pub fn feature_label(feature: String) -> String {
-    __data_FEATURES()
+    (__data_FEATURES()
         .get(&feature)
         .cloned()
-        .unwrap_or((feature, ""))[0 as usize]
+        .unwrap_or((feature, "")))
+    .0
 }
 
 pub fn stop_hint(feature: String) -> String {
-    __data_FEATURES()
+    (__data_FEATURES()
         .get(&feature)
         .cloned()
-        .unwrap_or(("", "/vc のパネルからVC退出"))[1 as usize]
+        .unwrap_or(("", "/vc のパネルからVC退出")))
+    .1
 }
 
 // UNIMPLEMENTED: function `_display_name` has unannotated parameter(s): user (core/vc/voice_session.py:85:0)
@@ -344,9 +361,14 @@ pub fn main() {
                 return;
             }
         }
-        let mut SHARED_FEATURES = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
+        let mut SHARED_FEATURES = frozenset(std::collections::HashSet::from([
+            "music".to_string(),
+            "global".to_string(),
+            "transcribe".to_string(),
+            "tts".to_string(),
+            "match".to_string(),
+            "radio".to_string(),
+        ]));
         let mut Cleanup = Callable[(vec![str], Any)];
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

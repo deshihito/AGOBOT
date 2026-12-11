@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -127,7 +129,14 @@ pub const RELATED_FETCH_TIMEOUT_SECONDS: f64 = 25.0;
 pub const RELATED_LIMIT: i64 = 25;
 
 pub fn youtube_video_id(url: Option<String>) -> Option<String> {
-    let mut r#match = _YT_ID_RE.search(url.is_some() || !"".is_empty());
+    let mut r#match = _YT_ID_RE.search({
+        let __v = (url).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    });
     Some(if r#match { r#match.group(1) } else { () })
 }
 
@@ -174,12 +183,12 @@ impl AutoplayMixin {
         }
         let mut channel = getattr(vc, "channel", ());
         let mut members = getattr(channel, "members", ())
-            || !vec![]
+            || !(vec![])
                 .is_empty()
                 .into_iter()
                 .filter(|m| !(getattr(m, "bot", false)))
                 .map(|m| m)
-                .collect();
+                .collect::<Vec<_>>();
         if !(members) {
             return false;
         }
@@ -188,11 +197,24 @@ impl AutoplayMixin {
         }
         let mut store = crate::core::vc::music::history::get_store();
         store.maybe_flush();
-        let mut histories = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        let mut histories = members
+            .into_iter()
+            .map(|m| (m.id, store.user_tracks(m.id)))
+            .collect::<std::collections::HashMap<_, _>>();
         let mut related = (self._fetch_related_tracks(guild_id, state)).await;
         let mut global_pool = store.all_tracks();
         let mut exclude = self._autoplay_exclude_keys(state);
-        let mut member_names = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        let mut member_names = members
+            .into_iter()
+            .map(|m| {
+                (
+                    m.id,
+                    getattr(m, "display_name", ())
+                        || getattr(m, "name", "")
+                        || !("メンバー").is_empty(),
+                )
+            })
+            .collect::<std::collections::HashMap<_, _>>();
         for _attempt in 0..3 {
             let mut picked = history.select_autoplay_candidate();
             if picked.is_none() {

@@ -87,9 +87,9 @@
 // UNIMPLEMENTED: class ZetaMigrationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_store_data_paths.py:469:0)
 
 pub fn main() {
-    sys.path.insert(
-        0,
-        format!(
+    {
+        let _ = 0;
+        let _ = format!(
             "{}",
             std::env::current_exe()
                 .unwrap()
@@ -99,8 +99,8 @@ pub fn main() {
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
-        ),
-    );
+        );
+    };
     let mut REPO_ROOT = std::env::current_exe().unwrap().parents[1 as usize];
     let mut STORES = vec![
         (items, "items.json", "ITEMS_DATA_PATH"),
@@ -120,7 +120,13 @@ pub fn main() {
             "VOICE_RESTORE_DATA_PATH",
         ),
     ];
-    let mut ALL_ENV_NAMES = STORES.into_iter().map(|_, _, env| env).collect()
+    let mut ALL_ENV_NAMES = STORES
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (_, _, env) = __comp_item.clone();
+            Some(env)
+        })
+        .collect::<Vec<_>>()
         + vec!["ZETAMODOKI_CUSTOM_PATH".to_string()];
     unittest.main();
 }

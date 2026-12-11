@@ -2,9 +2,9 @@
  "source": "tests/test_hcd_icon_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 43,
- "partial": 4,
+ "total": 47,
+ "full": 38,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_hcd_icon_fixes.py:12:0",
@@ -17,18 +17,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_icon_fixes.py:14:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_hcd_icon_fixes.py:16:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
   },
   {
    "src": "tests/test_hcd_icon_fixes.py:63:4",
@@ -49,9 +37,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hcd_icon_fixes.py:16:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

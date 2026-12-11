@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 130,
- "full": 93,
+ "full": 94,
  "partial": 2,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `base64.urlsafe_b64encode` has no rule"
-  },
-  {
-   "src": "core/general/bg_cutout.py:90:48",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
   },
   {
    "src": "core/general/bg_cutout.py:90:11",

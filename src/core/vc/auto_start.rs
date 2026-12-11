@@ -248,7 +248,7 @@ pub fn note_self_started(guild_id: i64, key: String) {
 }
 
 pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
-    let mut entry = __data__SELF_STARTED().get(guild_id);
+    let mut entry = __data__SELF_STARTED().get(&guild_id).cloned();
     if entry.is_none() {
         return false;
     }
@@ -256,7 +256,7 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
     if noted_key != key || __xlate_monotonic() - noted_at > _SELF_STARTED_TTL {
         return false;
     }
-    __data__SELF_STARTED().pop(guild_id, ());
+    __data__SELF_STARTED().remove(&guild_id).unwrap_or(());
     true
 }
 
@@ -302,9 +302,20 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.vc.auto_start");
         // UNIMPLEMENTED: annotated assignment `AUTO_START_FEATURES` has an unsupported type annotation (core/vc/auto_start.py:37:0)
-        let mut FEATURE_LABELS = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
-        let mut SESSION_FEATURE_OF =
-            todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        let mut FEATURE_LABELS = AUTO_START_FEATURES
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (key, label, _) = __comp_item.clone();
+                Some((key, label))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        let mut SESSION_FEATURE_OF = AUTO_START_FEATURES
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (key, _, session_feature) = __comp_item.clone();
+                Some((key, session_feature))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
         // UNIMPLEMENTED: annotated assignment `_RESTORING` has an unsupported type annotation (core/vc/auto_start.py:47:0)
         let mut _STARTERS = serde_json::json!({ "tts": _start_tts, "transcribe": _start_transcribe, "music_panel": _start_music_panel });
     })) {

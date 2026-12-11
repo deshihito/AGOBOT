@@ -45,7 +45,7 @@ use std::collections::HashMap;
 
 pub fn make_catalog() -> Value {
     let mut entry = serde_json::json!({ "kind": "slash", "name": "general", "category": "general", "summary": "一般機能のパネル", "usage": "/general", "guide": "ガイド本文", "permissions": vec![], "options": vec![], "aliases": vec![], "guild_only": false, "hidden": false });
-    serde_json::json!({ "categories": vec![HashMap::from([("id", "general"), ("label", "一般"), ("description", "説明"), ("guide", "")])], "commands": vec![entry] })
+    serde_json::json!({ "categories": vec![HashMap::from([("id".to_string(), "general"), ("label".to_string(), "一般"), ("description".to_string(), "説明"), ("guide".to_string(), "")])], "commands": vec![entry] })
 }
 
 // UNIMPLEMENTED: class CustomIdTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_panel_recovery.py:47:0)

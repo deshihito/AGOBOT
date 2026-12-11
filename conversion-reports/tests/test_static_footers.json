@@ -2,9 +2,9 @@
  "source": "tests/test_static_footers.py",
  "from": "python",
  "to": "rust",
- "total": 98,
- "full": 79,
- "partial": 7,
+ "total": 94,
+ "full": 75,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_static_footers.py:12:0",
@@ -61,18 +61,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_static_footers.py:17:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_static_footers.py:19:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_static_footers.py:95:4",
    "node": "Call",
    "rule": null,
@@ -109,6 +97,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_static_footers.py:17:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_static_footers.py:19:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

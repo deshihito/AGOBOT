@@ -107,14 +107,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    __chars[__i as usize].to_string()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 
 // from __future__ import annotations (compile-time only)
@@ -160,7 +243,8 @@ pub fn _is_public_ip(address: String) -> bool {
 
 pub fn _is_public_url(url: String) -> bool {
     let mut parsed = urlparse(url);
-    if !todo!("UNIMPLEMENTED: expression Set is not supported in v1").contains(&parsed.scheme)
+    if !std::collections::HashSet::from(["http".to_string(), "https".to_string()])
+        .contains(&parsed.scheme)
         || !(parsed.hostname)
     {
         return false;
@@ -173,7 +257,11 @@ pub fn _is_public_url(url: String) -> bool {
         return false;
     }
     let mut hostname = parsed.hostname.lower().rstrip(".");
-    if todo!("UNIMPLEMENTED: expression Set is not supported in v1").contains(&hostname)
+    if std::collections::HashSet::from([
+        "localhost".to_string(),
+        "localhost.localdomain".to_string(),
+    ])
+    .contains(&hostname)
         || hostname.endswith(".local")
     {
         return false;
@@ -201,7 +289,7 @@ pub fn _unwrap_result_url(href: String, base_url: String) -> String {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<String> {
-                    let mut padded = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") + "=" * __pymod(-(todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").len() as i64), 4);
+                    let mut padded = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "=" * __pymod(-((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).len() as i64), 4);
                     let mut decoded = base64.urlsafe_b64decode(padded).decode("utf-8");
                     if decoded.startswith(("http://", "https://")) {
                         return Some(decoded);
@@ -278,13 +366,7 @@ pub fn _extract_text(html: String) -> (String, String) {
         .unwrap()
         .replace_all(&main.get_text(" "), " ".as_str())
         .into_owned();
-    (
-        title[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
-        __xlate_str_index(
-            &text,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-        ),
-    )
+    (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&text, None, Some(MAX_PAGE_CHARS as i64), None))
 }
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/web_search.py:210:0)
@@ -300,19 +382,19 @@ pub fn compact_documents(documents: Vec<HashMap<String, String>>) -> String {
         blocks.push(format!(
             "[Source {}] {}\nURL: {}\n本文: {}",
             index,
-            document.get(&"title").cloned().unwrap_or(""),
-            document.get(&"url").cloned().unwrap_or(""),
-            if document.get("content") || document.get(&"snippet").cloned().unwrap_or("") {
-                "True"
-            } else {
-                "False"
+            document.get("title").cloned().unwrap_or(""),
+            document.get("url").cloned().unwrap_or(""),
+            {
+                let __v = (document.get("content").cloned()).clone();
+                if __v.is_some() {
+                    __v
+                } else {
+                    document.get("snippet").cloned().unwrap_or("")
+                }
             }
         ));
     }
-    __xlate_str_index(
-        &blocks.join("\n\n"),
-        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-    )
+    __xlate_slice_str(&blocks.join("\n\n"), None, Some(18000 as i64), None)
 }
 
 pub fn main() {
@@ -320,7 +402,7 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut TIMEOUT = aiohttp.ClientTimeout();
         let mut BODY_CHUNK_SIZE = 64 * 1024;
-        let mut ALLOWED_PORTS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+        let mut ALLOWED_PORTS = std::collections::HashSet::from([(), 80, 443]);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

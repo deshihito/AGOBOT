@@ -119,7 +119,11 @@ pub const ALREADY_ACKNOWLEDGED_CODE: i64 = 40060;
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.panel_recovery.cog");
-    let mut KNOWN_ROOTS = frozenset(todo!(
-        "UNIMPLEMENTED: expression Set is not supported in v1"
-    ));
+    let mut KNOWN_ROOTS = frozenset(std::collections::HashSet::from([
+        "general".to_string(),
+        "vc".to_string(),
+        "support".to_string(),
+        "game".to_string(),
+        "help".to_string(),
+    ]));
 }

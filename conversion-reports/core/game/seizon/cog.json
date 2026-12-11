@@ -2,8 +2,8 @@
  "source": "core/game/seizon/cog.py",
  "from": "python",
  "to": "rust",
- "total": 252,
- "full": 214,
+ "total": 254,
+ "full": 220,
  "partial": 8,
  "unsupported": [
   {
@@ -149,30 +149,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/seizon/cog.py:61:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/cog.py:61:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/seizon/cog.py:62:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/cog.py:62:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/seizon/cog.py:74:0",

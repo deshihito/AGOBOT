@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/common.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 45,
- "partial": 8,
+ "total": 66,
+ "full": 46,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/globalvc/common.py:3:0",
@@ -71,12 +71,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/globalvc/common.py:51:38",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -127,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/common.py:51:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

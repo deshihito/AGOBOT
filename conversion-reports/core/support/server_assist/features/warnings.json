@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 98,
- "full": 58,
+ "full": 59,
  "partial": 6,
  "unsupported": [
   {
@@ -50,12 +50,6 @@
   },
   {
    "src": "core/support/server_assist/features/warnings.py:43:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:44:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"

@@ -121,10 +121,10 @@
    "reason": "method `astype` has no rule"
   },
   {
-   "src": "core/vc/rec/pitch.py:52:22",
+   "src": "core/vc/rec/pitch.py:52:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/rec/pitch.py:53:22",
@@ -181,10 +181,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/vc/rec/pitch.py:65:78",
+   "src": "core/vc/rec/pitch.py:65:19",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/rec/pitch.py:66:29",

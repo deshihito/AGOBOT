@@ -137,14 +137,14 @@ pub fn _genre_meta(root: String) -> HashMap<String, (String, String)> {
         return dict(VOICE_GENRES);
     }
     if root.as_str() == "game" {
-        return HashMap::from([("games", ("ゲーム一覧", ""))]);
+        return HashMap::from([("games".to_string(), ("ゲーム一覧", ""))]);
     }
-    HashMap::from([("help", ("ヘルプ", ""))])
+    HashMap::from([("help".to_string(), ("ヘルプ", ""))])
 }
 
 pub fn _vc_genre_by_value() -> HashMap<String, String> {
     // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tools/export_action_guides.py:51:4)
-    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1")
+    todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
 }
 
 // UNIMPLEMENTED: function build_action_guides: return type annotation has no Rust equivalent in v1 (tools/export_action_guides.py:60:0)
@@ -158,7 +158,10 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
         if !sys.path.contains(&format!("{}", ROOT)) {
-            sys.path.insert(0, format!("{}", ROOT));
+            {
+                let _ = 0;
+                let _ = format!("{}", ROOT);
+            };
         }
         __xlate_raise("SystemExit", format!("{}", __py_main(())));
     })) {

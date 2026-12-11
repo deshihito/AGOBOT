@@ -2,8 +2,8 @@
  "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total": 250,
- "full": 205,
+ "total": 252,
+ "full": 210,
  "partial": 12,
  "unsupported": [
   {
@@ -121,12 +121,6 @@
    "reason": "function `parse_history` has unannotated parameter(s): payload"
   },
   {
-   "src": "core/support/earthquake/feed.py:218:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/support/earthquake/feed.py:225:36",
    "node": "Call",
    "rule": null,
@@ -179,18 +173,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:18:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:18:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/earthquake/feed.py:43:0",

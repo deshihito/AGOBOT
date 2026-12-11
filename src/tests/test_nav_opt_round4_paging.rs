@@ -25,6 +25,43 @@ pub const _ECONOMY_GENRES: (&str, &str, &str) = ("money", "trade_craft", "play")
 // UNIMPLEMENTED: class PagingMachineryTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_nav_opt_round4_paging.py:102:0)
 
 pub fn main() {
-    let mut _OLD_MONEY_VALUES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut _OLD_MONEY_VALUES = std::collections::HashSet::from([
+        "money_panel".to_string(),
+        "daily_report".to_string(),
+        "status".to_string(),
+        "pay".to_string(),
+        "market".to_string(),
+        "token_buy".to_string(),
+        "token_sell".to_string(),
+        "items".to_string(),
+        "item_buy".to_string(),
+        "item_use".to_string(),
+        "box_open".to_string(),
+        "workshop".to_string(),
+        "machine_buy".to_string(),
+        "workshop_claim".to_string(),
+        "craft".to_string(),
+        "mining".to_string(),
+        "lottery".to_string(),
+        "lottery_buy".to_string(),
+        "steal".to_string(),
+        "slot".to_string(),
+        "double".to_string(),
+        "blackjack".to_string(),
+        "bj_duel".to_string(),
+        "dice".to_string(),
+        "coin_leaderboard".to_string(),
+        "role_shop".to_string(),
+        "gacha".to_string(),
+        "clan".to_string(),
+        "starter_claim".to_string(),
+        "daily_bonus_claim".to_string(),
+        "jailbreak".to_string(),
+        "item_sell".to_string(),
+        "role_shop_manage".to_string(),
+        "craft_commission".to_string(),
+        "gacha_party".to_string(),
+        "clan_manage".to_string(),
+    ]);
     unittest.main();
 }

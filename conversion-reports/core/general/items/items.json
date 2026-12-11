@@ -2,9 +2,9 @@
  "source": "core/general/items/items.py",
  "from": "python",
  "to": "rust",
- "total": 314,
- "full": 274,
- "partial": 16,
+ "total": 315,
+ "full": 277,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/general/items/items.py:26:0",
@@ -35,12 +35,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
-  },
-  {
-   "src": "core/general/items/items.py:554:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/items/items.py:557:0",
@@ -91,18 +85,6 @@
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/items/items.py:42:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/items/items.py:42:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/items/items.py:139:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -131,12 +113,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/items/items.py:489:27",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/general/items/items.py:494:0",
@@ -213,6 +189,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/items/items.py:554:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
    "src": "core/general/items/items.py:607:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -229,6 +211,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/items.py:489:27",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

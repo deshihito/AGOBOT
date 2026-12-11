@@ -154,6 +154,175 @@ impl __XlateLogger {
         self.emit(50, msg);
     }
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateTimedelta {
+    total_us: i128,
+}
+impl __XlateTimedelta {
+    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+        Self {
+            total_us: (days as i128) * 86_400_000_000
+                + (seconds as i128) * 1_000_000
+                + (microseconds as i128),
+        }
+    }
+    fn from_parts(
+        days: i64,
+        seconds: i64,
+        microseconds: i64,
+        milliseconds: i64,
+        minutes: i64,
+        hours: i64,
+        weeks: i64,
+    ) -> Self {
+        Self {
+            total_us: (weeks as i128) * 604_800_000_000
+                + (days as i128) * 86_400_000_000
+                + (hours as i128) * 3_600_000_000
+                + (minutes as i128) * 60_000_000
+                + (seconds as i128) * 1_000_000
+                + (milliseconds as i128) * 1_000
+                + (microseconds as i128),
+        }
+    }
+    fn total_seconds(&self) -> f64 {
+        (self.total_us as f64) / 1_000_000.0
+    }
+    fn days(&self) -> i64 {
+        self.total_us.div_euclid(86_400_000_000) as i64
+    }
+}
+impl std::ops::Add for __XlateTimedelta {
+    type Output = Self;
+    fn add(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us + rhs.total_us,
+        }
+    }
+}
+impl std::ops::Sub for __XlateTimedelta {
+    type Output = Self;
+    fn sub(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us - rhs.total_us,
+        }
+    }
+}
+impl std::ops::Neg for __XlateTimedelta {
+    type Output = Self;
+    fn neg(self) -> Self {
+        Self {
+            total_us: -self.total_us,
+        }
+    }
+}
+impl std::fmt::Display for __XlateTimedelta {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let d = self.total_us.div_euclid(86_400_000_000);
+        let rem = self.total_us.rem_euclid(86_400_000_000);
+        let secs = rem / 1_000_000;
+        let us = rem % 1_000_000;
+        let hh = secs / 3600;
+        let mm = (secs % 3600) / 60;
+        let ss = secs % 60;
+        if d != 0 {
+            let unit = if d == 1 || d == -1 { "day" } else { "days" };
+            if us != 0 {
+                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
+            } else {
+                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
+            }
+        } else if us != 0 {
+            write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
+        } else {
+            write!(f, "{}:{:02}:{:02}", hh, mm, ss)
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDate {
+    year: i64,
+    month: i64,
+    day: i64,
+}
+impl __XlateDate {
+    fn new(year: i64, month: i64, day: i64) -> Self {
+        if year < 1 || year > 9999 || month < 1 || month > 12 {
+            __xlate_raise("ValueError", "date out of range".to_string());
+        }
+        let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        let dim = match month {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 => {
+                if leap {
+                    29
+                } else {
+                    28
+                }
+            }
+            _ => 0,
+        };
+        if day < 1 || day > dim {
+            __xlate_raise("ValueError", "day is out of range for month".to_string());
+        }
+        Self { year, month, day }
+    }
+    fn isoformat(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn to_ordinal(&self) -> i64 {
+        let y = self.year - if self.month <= 2 { 1 } else { 0 };
+        let era = y.div_euclid(400);
+        let yoe = y - era * 400;
+        let doy = (153 * (self.month + if self.month > 2 { -3 } else { 9 }) + 2) / 5 + self.day - 1;
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        era * 146097 + doe - 305
+    }
+    fn from_ordinal(ord: i64) -> Self {
+        if ord < 1 || ord > 3652059 {
+            __xlate_raise("OverflowError", "date value out of range".to_string());
+        }
+        let z = ord + 305;
+        let era = z.div_euclid(146097);
+        let doe = z - era * 146097;
+        let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+        let y = yoe + era * 400;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let d = doy - (153 * mp + 2) / 5 + 1;
+        let m = mp + if mp < 10 { 3 } else { -9 };
+        let y = y + if m <= 2 { 1 } else { 0 };
+        Self {
+            year: y,
+            month: m,
+            day: d,
+        }
+    }
+}
+impl std::ops::Sub<__XlateDate> for __XlateDate {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
+        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
+    }
+}
+impl std::fmt::Display for __XlateDate {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -186,7 +355,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
 pub const PERSON_ANALYSIS_SECTION: &str = "person_analysis";
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("PERSON_ANALYSIS_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"PERSON_ANALYSIS_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: function `person_analysis_enabled` has unannotated parameter(s): store, guild_id (core/support/person_analysis/store.py:46:0)
@@ -270,7 +439,7 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.person_analysis.store");
-        let mut JST = timezone(timedelta());
+        let mut JST = timezone(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("person_analysis.json".to_string());
         let mut _default_store: Option<PersonGraphStore> = ();

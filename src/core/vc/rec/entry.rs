@@ -193,10 +193,11 @@ impl __XlateLogger {
 pub use crate::core::vc::rec::common::CHANNELS;
 pub use crate::core::vc::rec::common::NOTE_NAMES_FLAT;
 pub use crate::core::vc::rec::common::NOTE_NAMES_SHARP;
+pub use crate::core::vc::rec::common::OPUS_SILENCE;
 pub use crate::core::vc::rec::common::SAMPLE_RATE;
 pub use crate::core::vc::rec::common::SAMPLE_WIDTH;
 pub use crate::core::vc::rec::common::STATUS_UPDATE_INTERVAL;
-// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, voice_connection_failed, CLOCK, FAILED, MUSIC, PAUSE, logger, FRAME_SIZE, BYTES_PER_SECOND, MIN_SAVE_BYTES, RECORD_LIMIT_SECONDS, RESYNC_THRESHOLD_BYTES, OPUS_SILENCE, we (core/vc/rec/entry.py:25:0)
+// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, voice_connection_failed, CLOCK, FAILED, MUSIC, PAUSE, logger, FRAME_SIZE, BYTES_PER_SECOND, MIN_SAVE_BYTES, RECORD_LIMIT_SECONDS, RESYNC_THRESHOLD_BYTES, we (core/vc/rec/entry.py:25:0)
 
 pub use crate::core::vc::rec::deliver::_pcm_to_wav;
 pub use crate::core::vc::rec::deliver::DeliverMixin;

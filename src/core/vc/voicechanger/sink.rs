@@ -87,8 +87,8 @@ pub use crate::core::support::emojis::THU;
 pub use crate::core::vc::voicechanger::common::DEFAULT_FADE_MS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_MAX_BUFFER_MS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
+pub use crate::core::vc::voicechanger::common::OPUS_SILENCE;
 pub use crate::core::vc::voicechanger::common::SAMPLE_RATE;
-// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): OPUS_SILENCE (core/vc/voicechanger/sink.py:18:0)
 
 // UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter (core/vc/voicechanger/sink.py:19:0)
 

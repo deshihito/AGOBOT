@@ -2,9 +2,9 @@
  "source": "tests/test_server_analytics.py",
  "from": "python",
  "to": "rust",
- "total": 76,
- "full": 45,
- "partial": 6,
+ "total": 66,
+ "full": 37,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_server_analytics.py:10:0",
@@ -103,28 +103,10 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_server_analytics.py:18:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_server_analytics.py:29:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_server_analytics.py:29:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_analytics.py:29:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_server_analytics.py:31:13",
@@ -181,9 +163,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_analytics.py:18:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

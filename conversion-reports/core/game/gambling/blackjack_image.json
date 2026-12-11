@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 254,
- "full": 239,
+ "full": 240,
  "partial": 3,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _font, circle_avatar"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:100:39",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:103:0",

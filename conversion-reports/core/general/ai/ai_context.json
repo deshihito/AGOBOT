@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_context.py",
  "from": "python",
  "to": "rust",
- "total": 566,
- "full": 475,
- "partial": 13,
+ "total": 582,
+ "full": 498,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/general/ai/ai_context.py:11:0",
@@ -61,10 +61,10 @@
    "reason": "unknown function `urlsplit` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/ai/ai_context.py:95:41",
+   "src": "core/general/ai/ai_context.py:95:20",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/ai/ai_context.py:109:12",
@@ -143,12 +143,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `urlsplit` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:164:27",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/general/ai/ai_context.py:171:4",
@@ -259,34 +253,10 @@
    "reason": "method `get_text` has no rule"
   },
   {
-   "src": "core/general/ai/ai_context.py:222:21",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:222:60",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/general/ai/ai_context.py:222:11",
    "node": "Call",
    "rule": null,
    "reason": "module function `re.search` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:222:21",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:222:60",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/general/ai/ai_context.py:224:26",
@@ -385,12 +355,6 @@
    "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/ai/ai_context.py:315:48",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/general/ai/ai_context.py:323:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -427,34 +391,10 @@
    "reason": "function `build_context` has unannotated parameter(s): ctx"
   },
   {
-   "src": "core/general/ai/ai_context.py:32:16",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "core/general/ai/ai_context.py:40:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:40:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:40:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:42:13",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/general/ai/ai_context.py:53:10",
@@ -525,6 +465,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/ai/ai_context.py:164:27",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/ai/ai_context.py:202:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -535,6 +481,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:32:16",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:42:13",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

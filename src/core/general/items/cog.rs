@@ -115,8 +115,14 @@ pub fn _shop_line(row: PanelRow) -> String {
 pub fn _shop_lines() -> (Vec<String>, Vec<String>) {
     let (mut plain, mut consumables) = _shop_rows();
     (
-        plain.into_iter().map(|row| _shop_line(row)).collect(),
-        consumables.into_iter().map(|row| _shop_line(row)).collect(),
+        plain
+            .into_iter()
+            .map(|row| _shop_line(row))
+            .collect::<Vec<_>>(),
+        consumables
+            .into_iter()
+            .map(|row| _shop_line(row))
+            .collect::<Vec<_>>(),
     )
 }
 

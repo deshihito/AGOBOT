@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 54,
- "full": 32,
+ "full": 33,
  "partial": 6,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:58:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
   },
   {
    "src": "code-harness/harness/deepai.py:58:19",

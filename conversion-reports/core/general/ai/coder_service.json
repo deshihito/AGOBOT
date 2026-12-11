@@ -2,8 +2,8 @@
  "source": "core/general/ai/coder_service.py",
  "from": "python",
  "to": "rust",
- "total": 275,
- "full": 229,
+ "total": 278,
+ "full": 244,
  "partial": 14,
  "unsupported": [
   {
@@ -23,78 +23,6 @@
    "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:60:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `find` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:61:21",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:65:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:66:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:67:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:68:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:68:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:70:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:70:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:72:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:73:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:73:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/general/ai/coder_service.py:79:12",
@@ -169,10 +97,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/general/ai/coder_service.py:123:54",
+   "src": "core/general/ai/coder_service.py:123:47",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/ai/coder_service.py:121:8",

@@ -185,7 +185,13 @@ pub const MIN_PLAYERS: i64 = 2;
 pub const MAX_PLAYERS: i64 = 6;
 
 pub fn labels(game: MendouGame) -> HashMap<i64, String> {
-    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1")
+    enumerate(game.players)
+        .into_iter()
+        .filter_map(|__comp_item| {
+            let (i, uid) = __comp_item.clone();
+            Some((uid, format!("プレイヤー{}", i + 1)))
+        })
+        .collect::<std::collections::HashMap<_, _>>()
 }
 
 pub fn status_text(game: MendouGame) -> String {
@@ -261,9 +267,15 @@ pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
         let mut kinds = game.fronts[uid]
             .items()
             .into_iter()
-            .filter(|k, n| n > 0)
-            .map(|k, n| (k, n))
-            .collect();
+            .filter_map(|__comp_item| {
+                let (k, n) = __comp_item.clone();
+                if n > 0 {
+                    Some((k, n))
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
         if kinds {
             rows.push((
                 format!(
@@ -277,16 +289,15 @@ pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
             ));
         }
     }
-    if !(!rows.is_empty()) {
+    if !(!(rows).is_empty()) {
         return None;
     }
     let mut key = (
         "mendou-fronts",
-        tuple(
-            rows.iter()
-                .cloned()
-                .map(|label, kinds| (label, tuple(kinds))),
-        ),
+        tuple(rows.iter().cloned().filter_map(|__comp_item| {
+            let (label, kinds) = __comp_item.clone();
+            Some((label, tuple(kinds)))
+        })),
     );
     Some(render_cached(key, || render_mendou_rows(rows)))
 }
@@ -295,9 +306,15 @@ pub fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {
     let mut kinds = game.hands[uid as usize]
         .items()
         .into_iter()
-        .filter(|k, n| n > 0)
-        .map(|k, n| (k, n))
-        .collect();
+        .filter_map(|__comp_item| {
+            let (k, n) = __comp_item.clone();
+            if n > 0 {
+                Some((k, n))
+            } else {
+                None
+            }
+        })
+        .collect::<Vec<_>>();
     let mut key = ("mendou-hand", tuple(kinds));
     render_cached(key, || render_mendou_rows(vec![("あなたの手札", kinds)]))
 }

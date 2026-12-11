@@ -2,9 +2,9 @@
  "source": "tests/test_judge_cog_collision.py",
  "from": "python",
  "to": "rust",
- "total": 70,
- "full": 48,
- "partial": 8,
+ "total": 63,
+ "full": 41,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_judge_cog_collision.py:13:0",
@@ -67,24 +67,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_judge_cog_collision.py:20:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:22:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:31:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_judge_cog_collision.py:126:4",
    "node": "Call",
    "rule": null,
@@ -117,6 +99,12 @@
    "reason": "return type of `_install_needle_stub` inferred as `bool`"
   },
   {
+   "src": "tests/test_judge_cog_collision.py:22:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_judge_cog_collision.py:25:19",
    "node": "DictLit",
    "rule": "py-dict",
@@ -127,9 +115,17 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:31:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

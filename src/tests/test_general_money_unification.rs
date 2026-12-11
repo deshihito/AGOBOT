@@ -65,9 +65,9 @@ pub async fn _drain_background_records() {
 // UNIMPLEMENTED: class ShowPanelCategoryTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_general_money_unification.py:183:0)
 
 pub fn main() {
-    sys.path.insert(
-        0,
-        format!(
+    {
+        let _ = 0;
+        let _ = format!(
             "{}",
             std::env::current_exe()
                 .unwrap()
@@ -77,7 +77,7 @@ pub fn main() {
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
-        ),
-    );
+        );
+    };
     unittest.main();
 }

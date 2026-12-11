@@ -2,9 +2,9 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 101,
- "full": 40,
- "partial": 8,
+ "total": 96,
+ "full": 35,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_luna_ai.py:8:0",
@@ -301,18 +301,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_luna_ai.py:13:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:15:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_luna_ai.py:1123:6",
    "node": "Call",
    "rule": null,
@@ -361,9 +349,17 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `__aenter__` inferred as `FakeSarashinaSession`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:15:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/textlink.py",
  "from": "python",
  "to": "rust",
- "total": 63,
- "full": 30,
- "partial": 12,
+ "total": 73,
+ "full": 38,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/vc/globalvc/textlink.py:2:0",
@@ -83,12 +83,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function _text_link_to_dict: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/vc/globalvc/textlink.py:66:44",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
   },
   {
    "src": "core/vc/globalvc/textlink.py:66:8",
@@ -205,6 +199,24 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:68:31",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:67:28",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:66:44",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   }
  ],
  "llm_filled": 0,

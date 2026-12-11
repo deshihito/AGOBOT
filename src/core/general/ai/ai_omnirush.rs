@@ -102,6 +102,100 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_normpath(__p: &str) -> String {
+    if __p.is_empty() {
+        return ".".to_string();
+    }
+    let __absolute = __p.starts_with('/');
+    let mut __parts: Vec<&str> = Vec::new();
+    for __part in __p.split('/') {
+        match __part {
+            "" | "." => {}
+            ".." => {
+                if __parts.last().is_some_and(|__x| *__x != "..") {
+                    __parts.pop();
+                } else if !__absolute {
+                    __parts.push("..");
+                }
+            }
+            _ => __parts.push(__part),
+        }
+    }
+    let mut __out = if __absolute {
+        format!("/{}", __parts.join("/"))
+    } else if __parts.is_empty() {
+        ".".to_string()
+    } else {
+        __parts.join("/")
+    };
+    if __out.is_empty() {
+        __out = "/".to_string();
+    }
+    __out
+}
+fn __xlate_abspath(__p: &str) -> String {
+    if __p.starts_with('/') {
+        return __xlate_normpath(__p);
+    }
+    let __cwd = std::env::current_dir()
+        .map(|__d| __d.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
+}
+fn __xlate_expanduser(__p: &str) -> String {
+    if __p == "~" || __p.starts_with("~/") {
+        if let Ok(__home) = std::env::var("HOME") {
+            if !__home.is_empty() {
+                return format!("{}{}", __home.trim_end_matches('/'), &__p[1..]);
+            }
+        }
+    }
+    __p.to_string()
+}
+fn __xlate_expandvars(__p: &str) -> String {
+    let mut __out = String::new();
+    let __bytes: Vec<char> = __p.chars().collect();
+    let mut __i = 0usize;
+    while __i < __bytes.len() {
+        if __bytes[__i] == '$' && __i + 1 < __bytes.len() {
+            if __bytes[__i + 1] == '{' {
+                if let Some(__end) = __bytes[__i + 2..].iter().position(|__c| *__c == '}') {
+                    let __name: String = __bytes[__i + 2..__i + 2 + __end].iter().collect();
+                    match std::env::var(&__name) {
+                        Ok(__v) => __out.push_str(&__v),
+                        Err(_) => {
+                            __out.push_str("${");
+                            __out.push_str(&__name);
+                            __out.push('}');
+                        }
+                    }
+                    __i += 2 + __end + 1;
+                    continue;
+                }
+            } else if __bytes[__i + 1].is_ascii_alphabetic() || __bytes[__i + 1] == '_' {
+                let mut __j = __i + 1;
+                while __j < __bytes.len()
+                    && (__bytes[__j].is_ascii_alphanumeric() || __bytes[__j] == '_')
+                {
+                    __j += 1;
+                }
+                let __name: String = __bytes[__i + 1..__j].iter().collect();
+                match std::env::var(&__name) {
+                    Ok(__v) => __out.push_str(&__v),
+                    Err(_) => {
+                        __out.push('$');
+                        __out.push_str(&__name);
+                    }
+                }
+                __i = __j;
+                continue;
+            }
+        }
+        __out.push(__bytes[__i]);
+        __i += 1;
+    }
+    __out
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -157,8 +251,8 @@ pub fn cli_path() -> Option<String> {
         .unwrap_or_else(|_| "".to_string())
         .trim()
         .to_string();
-    if !configured.is_empty() {
-        let mut expanded = os.path.abspath(os.path.expanduser(configured));
+    if !(configured).is_empty() {
+        let mut expanded = __xlate_abspath(&__xlate_expanduser(&configured));
         if std::path::Path::new(&expanded).is_file() && os.access(expanded, os.X_OK) {
             return Some(expanded);
         }
@@ -174,11 +268,22 @@ pub fn cli_path() -> Option<String> {
     }
     let mut home = Path.home();
     let mut candidates: Vec<Path> = vec![];
-    let mut npm_prefix = std::env::var(&"NPM_CONFIG_PREFIX").ok().is_some()
-        || std::env::var(&"npm_config_prefix").ok().is_some()
-        || !format!("{}", __truediv((home as f64), (".npm-global" as f64)))
-            .is_empty()
-            .strip();
+    let mut npm_prefix = {
+        let __v = (std::env::var(&"NPM_CONFIG_PREFIX").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            {
+                let __v = (std::env::var(&"npm_config_prefix").ok()).clone();
+                if __v.is_some() {
+                    __v
+                } else {
+                    format!("{}", __truediv((home as f64), (".npm-global" as f64)))
+                }
+            }
+        }
+    }
+    .strip();
     if npm_prefix {
         candidates.push(__truediv(
             (__truediv(
@@ -209,8 +314,11 @@ pub fn cli_path() -> Option<String> {
 }
 
 pub fn model_choices() -> Vec<HashMap<String, String>> {
-    if cli_path().is_some() {
-        MODEL_CHOICES.into_iter().map(|item| dict(item)).collect()
+    if (cli_path()).is_some() {
+        MODEL_CHOICES
+            .into_iter()
+            .map(|item| dict(item))
+            .collect::<Vec<_>>()
     } else {
         vec![]
     }
@@ -225,7 +333,17 @@ pub fn supports_reasoning_efforts(model_id: String) -> Vec<String> {
 }
 
 pub fn model_name(model_id: Option<String>) -> String {
-    MODEL_NAMES.get(model_id.is_some() || !"".is_empty(), "OmniRush")
+    MODEL_NAMES.get(
+        {
+            let __v = (model_id).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                ""
+            }
+        },
+        "OmniRush",
+    )
 }
 
 pub fn cli_timeout_seconds() -> i64 {
@@ -242,7 +360,10 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut MODEL_IDS = serde_json::json!({ "omnirush::gpt-6-astra": (), "omnirush::gpt-6.1-sol": "gpt-6.1-sol", "omnirush::gpt-6-sol": "gpt-6-sol" });
-        let mut MODEL_NAMES = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        let mut MODEL_NAMES = MODEL_CHOICES
+            .into_iter()
+            .map(|item| (item["id"], item["name"].split(" · ", 1)[1 as usize]))
+            .collect::<std::collections::HashMap<_, _>>();
         let mut _request_lock = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

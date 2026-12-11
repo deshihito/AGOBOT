@@ -21,10 +21,10 @@ pub const ROWS: i64 = 4;
 
 pub fn main() {
     let mut DIFFICULTIES = HashMap::from([
-        ("easy", ("かんたん", 4, ROWS, COLS)),
-        ("normal", ("ふつう", 6, ROWS, COLS)),
-        ("hard", ("むずかしい", 8, ROWS, COLS)),
-        ("wide", ("ひろびろ", 10, 9, 9)),
-        ("expert", ("エキスパート", 35, 12, 16)),
+        ("easy".to_string(), ("かんたん", 4, ROWS, COLS)),
+        ("normal".to_string(), ("ふつう", 6, ROWS, COLS)),
+        ("hard".to_string(), ("むずかしい", 8, ROWS, COLS)),
+        ("wide".to_string(), ("ひろびろ", 10, 9, 9)),
+        ("expert".to_string(), ("エキスパート", 35, 12, 16)),
     ]);
 }

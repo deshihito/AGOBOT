@@ -108,13 +108,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
-    let len = xs.len() as i64;
-    let i = if idx < 0 { len + idx } else { idx };
-    if i < 0 || i >= len {
-        __xlate_raise("IndexError", "list index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    xs[i as usize].clone()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 
 // from __future__ import annotations (compile-time only)
@@ -194,15 +278,11 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
         .into_iter()
         .filter(|r| !(r["image"]))
         .map(|r| r["name"])
-        .collect();
+        .collect::<Vec<_>>();
     println!(
         "{} 役職を書き出しました。絵がない役職: {}",
-        (roles.len() as i64),
-        if missing || !"なし".is_empty() {
-            "True"
-        } else {
-            "False"
-        }
+        ((roles).len() as i64),
+        missing || !("なし").is_empty()
     );
     0
 }
@@ -210,9 +290,9 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        sys.path.insert(
-            0,
-            format!(
+        {
+            let _ = 0;
+            let _ = format!(
                 "{}",
                 std::env::current_exe()
                     .unwrap()
@@ -222,8 +302,8 @@ pub fn main() {
                     .parent()
                     .unwrap_or(std::path::Path::new(""))
                     .to_path_buf()
-            ),
-        );
+            );
+        };
         let mut ROOT = std::env::current_exe()
             .unwrap()
             .parent()
@@ -245,9 +325,11 @@ pub fn main() {
             .join("jinrou-roles.ts");
         let mut IMG_DIR = ROOT.join("web").join("public").join("img").join("jinrou");
         let mut USE_SLUG = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        std::process::exit(__py_main(__xlate_index(
+        std::process::exit(__py_main(__xlate_slice_vec(
             &std::env::args().collect::<Vec<String>>(),
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+            Some(1 as i64),
+            None,
+            None,
         )) as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

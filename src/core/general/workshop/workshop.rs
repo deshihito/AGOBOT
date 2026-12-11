@@ -218,11 +218,11 @@ pub fn production_expected_value(tier_id: String) -> f64 {
     let mut tier = MACHINE_TIERS[tier_id];
     let mut total_weight = tier["production"]
         .into_iter()
-        .map(|_item, weight| weight)
+        .map(|(_item, weight)| weight)
         .sum::<i64>();
     let mut normal_ev = tier["production"]
         .into_iter()
-        .map(|item_id, weight| {
+        .map(|(item_id, weight)| {
             __truediv((weight as f64), (total_weight as f64)) * _material_value(item_id)
         })
         .sum::<i64>();
@@ -258,7 +258,7 @@ pub fn streak_bonus_rate(streak_days: i64) -> f64 {
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/workshop/workshop.py:148:0)
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("WORKSHOP_DATA_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"WORKSHOP_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class WorkshopStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/workshop/workshop.py:209:0)

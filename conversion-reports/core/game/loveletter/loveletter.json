@@ -2,9 +2,9 @@
  "source": "core/game/loveletter/loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 58,
- "full": 53,
- "partial": 1,
+ "total": 64,
+ "full": 59,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/game/loveletter/loveletter.py:44:0",
@@ -17,18 +17,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/game/loveletter/loveletter.py:36:15",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
-   "src": "core/game/loveletter/loveletter.py:37:17",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -37,6 +25,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:36:15",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:37:17",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

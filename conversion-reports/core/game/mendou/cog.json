@@ -2,9 +2,9 @@
  "source": "core/game/mendou/cog.py",
  "from": "python",
  "to": "rust",
- "total": 229,
- "full": 200,
- "partial": 7,
+ "total": 240,
+ "full": 209,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/mendou/cog.py:16:0",
@@ -37,10 +37,16 @@
    "reason": "project import `core.game.mendou.mendou` has unresolved symbol(s): MendouGame"
   },
   {
-   "src": "core/game/mendou/cog.py:35:11",
-   "node": "DictComp",
+   "src": "core/game/mendou/cog.py:35:57",
+   "node": "Call",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/mendou/cog.py:35:57",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/mendou/cog.py:43:26",
@@ -157,6 +163,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/mendou/cog.py:35:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "core/game/mendou/cog.py:41:4",

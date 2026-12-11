@@ -2,9 +2,9 @@
  "source": "core/game/gacha/gacha.py",
  "from": "python",
  "to": "rust",
- "total": 309,
- "full": 285,
- "partial": 11,
+ "total": 313,
+ "full": 289,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/gacha/gacha.py:24:0",
@@ -55,12 +55,6 @@
    "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
-   "src": "core/game/gacha/gacha.py:257:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/game/gacha/gacha.py:260:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -71,12 +65,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `CHARACTERS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/game/gacha/gacha.py:145:18",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
   },
   {
    "src": "core/game/gacha/gacha.py:146:0",
@@ -133,6 +121,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gacha/gacha.py:257:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/gacha/gacha.py:145:18",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

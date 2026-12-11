@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 861,
- "full": 722,
- "partial": 68,
+ "total": 865,
+ "full": 726,
+ "partial": 71,
  "unsupported": [
   {
    "src": "tests/test_worldbox_discord.py:15:0",
@@ -31,22 +31,10 @@
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "tests/test_worldbox_discord.py:65:47",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:65:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `build_directory_entry` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:70:48",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "tests/test_worldbox_discord.py:70:13",
@@ -71,12 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_nation_guild_ids` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:79:45",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "tests/test_worldbox_discord.py:80:11",
@@ -471,6 +453,18 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_worldbox_discord.py:65:47",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:70:48",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_worldbox_discord.py:73:39",
    "node": "DictLit",
    "rule": "py-dict",
@@ -499,6 +493,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:79:45",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_worldbox_discord.py:86:14",

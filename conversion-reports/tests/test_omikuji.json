@@ -2,9 +2,9 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 20,
- "partial": 6,
+ "total": 44,
+ "full": 15,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_omikuji.py:16:0",
@@ -127,18 +127,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_omikuji.py:20:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_omikuji.py:22:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_omikuji.py:630:4",
    "node": "Call",
    "rule": null,
@@ -169,9 +157,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_omikuji.py:22:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

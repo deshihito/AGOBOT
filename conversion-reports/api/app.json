@@ -2,9 +2,9 @@
  "source": "api/app.py",
  "from": "python",
  "to": "rust",
- "total": 217,
- "full": 123,
- "partial": 11,
+ "total": 289,
+ "full": 195,
+ "partial": 32,
  "unsupported": [
   {
    "src": "api/app.py:4:0",
@@ -85,12 +85,6 @@
    "reason": "inheritance from BaseModel is not supported in v1"
   },
   {
-   "src": "api/app.py:100:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "api/app.py:102:27",
    "node": "MethodCall",
    "rule": null,
@@ -103,10 +97,10 @@
    "reason": "module function `hmac.compare_digest` has no rule"
   },
   {
-   "src": "api/app.py:102:94",
+   "src": "api/app.py:102:85",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "api/app.py:115:0",
@@ -166,19 +160,7 @@
    "src": "api/app.py:311:10",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "api/app.py:311:10",
-   "node": "MethodCall",
-   "rule": null,
    "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "api/app.py:312:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "api/app.py:312:14",
@@ -283,22 +265,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:24:19",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "api/app.py:37:22",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:37:32",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "api/app.py:38:28",
@@ -307,22 +277,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:38:38",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "api/app.py:39:29",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:39:39",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "api/app.py:40:35",
@@ -331,22 +289,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:40:45",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "api/app.py:41:43",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:41:53",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "api/app.py:42:44",
@@ -355,22 +301,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:42:54",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "api/app.py:43:52",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:43:62",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "api/app.py:44:33",
@@ -379,22 +313,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:44:43",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "api/app.py:45:29",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:45:39",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "api/app.py:46:25",
@@ -403,22 +325,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:46:35",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "api/app.py:51:30",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:51:40",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "api/app.py:52:33",
@@ -427,22 +337,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:52:43",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "api/app.py:53:29",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:53:39",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "api/app.py:54:24",
@@ -451,22 +349,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:54:34",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "api/app.py:55:27",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:55:37",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "api/app.py:57:21",
@@ -475,22 +361,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "api/app.py:57:31",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "api/app.py:62:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "api/app.py:62:29",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "api/app.py:331:6",
@@ -531,6 +405,12 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "api/app.py:100:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
    "src": "api/app.py:111:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -555,6 +435,18 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "api/app.py:311:10",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "api/app.py:312:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
    "src": "api/app.py:351:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -571,6 +463,114 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `rpc` inferred as `Value`"
+  },
+  {
+   "src": "api/app.py:24:19",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:37:32",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:38:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:39:39",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:40:45",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:41:53",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:42:54",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:43:62",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:44:43",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:45:39",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:46:35",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:51:40",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:52:43",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:53:39",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:54:34",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:55:37",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:57:31",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "api/app.py:62:29",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

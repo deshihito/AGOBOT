@@ -2,9 +2,9 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 59,
- "full": 33,
- "partial": 6,
+ "total": 52,
+ "full": 26,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_person_analysis.py:10:0",
@@ -103,12 +103,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_person_analysis.py:18:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_person_analysis.py:30:11",
    "node": "Call",
    "rule": null,
@@ -151,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_person_analysis.py:18:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

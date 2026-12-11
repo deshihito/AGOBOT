@@ -2,8 +2,8 @@
  "source": "tests/test_disboard_rta_sabacha.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 24,
+ "total": 30,
+ "full": 18,
  "partial": 1,
  "unsupported": [
   {

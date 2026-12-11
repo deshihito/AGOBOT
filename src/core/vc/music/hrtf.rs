@@ -67,14 +67,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/hrtf.py:14:0)
 
-pub fn load_hrtf_tables() -> bool {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/vc/music/hrtf.py:31:4)
-    if _cache.is_some() {
-        return _cache || ();
-    }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_cache) escape into enclosing scope (core/vc/music/hrtf.py:34:4)
-    _cache || ()
-}
+// UNIMPLEMENTED: return type of `load_hrtf_tables` cannot be determined uniquely from its return statements (core/vc/music/hrtf.py:25:0)
 
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));

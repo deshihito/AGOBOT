@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 138,
- "full": 98,
- "partial": 10,
+ "full": 101,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/support/usage_stats/usage_stats.py:21:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:49:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:52:0",
@@ -59,18 +53,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:216:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:216:66",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:226:0",
@@ -169,18 +151,6 @@
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:35:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:35:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/usage_stats/usage_stats.py:45:14",
    "node": "MethodCall",
    "rule": null,
@@ -229,6 +199,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:49:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:216:18",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

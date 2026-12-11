@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 133,
- "full": 105,
+ "full": 106,
  "partial": 7,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `sub` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:162:19",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/general/circulation/worldbox_discord.py:165:0",

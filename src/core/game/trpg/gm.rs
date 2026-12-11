@@ -178,21 +178,14 @@ pub async fn _pick_model() -> Option<String> {
     let mut ids = models
         .into_iter()
         .filter(|m| m.get("id"))
-        .map(|m| {
-            (if m.get("id") || !"".is_empty() {
-                "True"
-            } else {
-                "False"
-            })
-            .to_string()
-        })
-        .collect();
+        .map(|m| format!("{}", m.get("id") || !("").is_empty()))
+        .collect::<Vec<_>>();
     for model_id in ids {
         if model_id.contains(_PREFERRED_MODEL_HINT) {
             return Some(model_id);
         }
     }
-    Some(if !ids.is_empty() {
+    Some(if !(ids).is_empty() {
         __xlate_index(&ids, 0 as i64)
     } else {
         ()

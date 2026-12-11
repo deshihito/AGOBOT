@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 97,
- "full": 47,
+ "full": 48,
  "partial": 12,
  "unsupported": [
   {
@@ -215,12 +215,6 @@
    "node": "AsyncFor",
    "rule": null,
    "reason": "statement AsyncFor is not supported in v1"
-  },
-  {
-   "src": "core/vc/music/playback.py:650:33",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/vc/music/playback.py:651:14",

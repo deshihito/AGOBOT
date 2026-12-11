@@ -18,6 +18,8 @@
 //! メモリ主体＋バッチフラッシュ＋原子差し替え。コインの支払いと
 //! 変換の付与は cogs/gacha.py が wallet の CAS 経路で行う。
 
+use std::collections::HashMap;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -150,7 +152,7 @@ pub fn party_power_of(party_ids: Vec<String>) -> i64 {
 // UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/gacha/gacha.py:222:0)
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("GACHA_DATA_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"GACHA_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
 // UNIMPLEMENTED: class GachaStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/gacha/gacha.py:260:0)
@@ -159,7 +161,10 @@ pub fn main() {
     let mut logger = __XlateLogger::new("core.game.gacha.gacha");
     let mut _EMOJI_BY_ID = serde_json::json!({ "villager": crate::core::support::emojis::AGOMUNI, "seer": crate::core::support::emojis::URANAI, "medium": crate::core::support::emojis::REIBAI, "great-medium": crate::core::support::emojis::REIBAI, "knight": crate::core::support::emojis::KISHI, "nyurou": crate::core::support::emojis::NYUROU, "baker": crate::core::support::emojis::PANYA, "maasai": crate::core::support::emojis::MASAI, "werewolf": crate::core::support::emojis::JINROU, "big-wolf": crate::core::support::emojis::JINROU, "madman": crate::core::support::emojis::KYOJIN, "fanatic": crate::core::support::emojis::KYOJIN, "hage": crate::core::support::emojis::HAGE, "menhera": crate::core::support::emojis::MENHERA, "yandere": crate::core::support::emojis::MENHERA, "agomuni-cannon": crate::core::support::emojis::AGOMUNIMUNI });
     // UNIMPLEMENTED: annotated assignment `CHARACTERS` has an unsupported type annotation (core/game/gacha/gacha.py:134:0)
-    let mut CHARACTER_BY_ID = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+    let mut CHARACTER_BY_ID = CHARACTERS
+        .into_iter()
+        .map(|c| (c["id"], c))
+        .collect::<std::collections::HashMap<_, _>>();
     // UNIMPLEMENTED: annotated assignment `_BY_RARITY` has an unsupported type annotation (core/game/gacha/gacha.py:146:0)
     let mut _DEFAULT_PATH = std::env::current_exe()
         .unwrap()

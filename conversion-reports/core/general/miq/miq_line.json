@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq_line.py",
  "from": "python",
  "to": "rust",
- "total": 152,
- "full": 102,
- "partial": 0,
+ "total": 155,
+ "full": 105,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/general/miq/miq_line.py:5:0",
@@ -289,12 +289,6 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_line.py:54:31",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "core/general/miq/miq_line.py:62:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -307,7 +301,14 @@
    "reason": "method `compile` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/miq/miq_line.py:54:31",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

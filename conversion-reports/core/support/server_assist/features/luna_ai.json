@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 766,
- "full": 596,
- "partial": 28,
+ "total": 767,
+ "full": 603,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/luna_ai.py:29:0",
@@ -67,12 +67,6 @@
    "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:211:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:215:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -97,12 +91,6 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:305:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:318:4",
    "node": "Global",
    "rule": null,
@@ -121,16 +109,16 @@
    "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:325:19",
+   "src": "core/support/server_assist/features/luna_ai.py:325:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:325:37",
+   "src": "core/support/server_assist/features/luna_ai.py:325:29",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:328:0",
@@ -193,10 +181,10 @@
    "reason": "module function `uuid.uuid4` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:562:28",
+   "src": "core/support/server_assist/features/luna_ai.py:562:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:565:0",
@@ -409,30 +397,6 @@
    "reason": "function `_db_call` has unannotated parameter(s): fn"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1009:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1010:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1013:27",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1013:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:1036:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -443,12 +407,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isascii` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1096:80",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isalnum` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1101:0",
@@ -787,12 +745,6 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:94:38",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:121:12",
    "node": "Call",
    "rule": null,
@@ -945,6 +897,12 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/support/server_assist/features/luna_ai.py:1096:80",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
    "src": "core/support/server_assist/features/luna_ai.py:1368:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -961,6 +919,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:94:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -345,24 +345,34 @@ pub fn _story54_font_path() -> Option<String> {
 }
 
 pub fn normalize_story54_text(text: String) -> String {
-    !text.is_empty() || !"".is_empty().replace("\r", "").replace("\n", "").strip()
+    {
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .replace("\r", "")
+    .replace("\n", "")
+    .strip()
 }
 
 pub fn story54_char_count(text: String) -> i64 {
-    (normalize_story54_text(text).chars().count() as i64)
+    ((normalize_story54_text(text)).chars().count() as i64)
 }
 
 pub fn render_story54_png(text: String) -> Vec<u8> {
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/story54.py:62:4)
     let mut chars = normalize_story54_text(text);
-    if (chars.chars().count() as i64) != STORY54_REQUIRED {
+    if ((chars).chars().count() as i64) != STORY54_REQUIRED {
         __xlate_raise(
             "ValueError",
             format!(
                 "{}",
                 format!(
                     "54字ぴったりではありません（{}字）",
-                    (chars.chars().count() as i64)
+                    ((chars).chars().count() as i64)
                 )
             ),
         );

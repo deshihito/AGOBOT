@@ -87,9 +87,9 @@ pub use crate::core::support::messages::MARKET_INVALID_AMOUNT;
 // UNIMPLEMENTED: class ItemBuyRefundFailureTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_money.py:475:0)
 
 pub fn main() {
-    sys.path.insert(
-        0,
-        format!(
+    {
+        let _ = 0;
+        let _ = format!(
             "{}",
             std::env::current_exe()
                 .unwrap()
@@ -99,7 +99,7 @@ pub fn main() {
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
-        ),
-    );
+        );
+    };
     unittest.main();
 }

@@ -168,9 +168,7 @@ pub fn _fmt_bytes(n: i64) -> String {
 pub fn _b64url_encode(raw: Vec<u8>) -> String {
     base64
         .urlsafe_b64encode(raw)
-        .rstrip(todo!(
-            "UNIMPLEMENTED: literal of type bytes is not supported in v1"
-        ))
+        .rstrip(vec![61u8])
         .decode("ascii")
 }
 
@@ -178,12 +176,20 @@ pub fn _b64url_decode(text: String) -> Vec<u8> {
     base64.urlsafe_b64decode(format!(
         "{}{}",
         text,
-        "=" * __pymod(-(text.chars().count() as i64), 4)
+        "=" * __pymod(-((text).chars().count() as i64), 4)
     ))
 }
 
 pub fn _bgcut_signing_key() -> Option<Vec<u8>> {
-    let mut key = std::env::var(&"BOT_API_KEY").ok().is_some() || !"".is_empty().strip();
+    let mut key = {
+        let __v = (std::env::var(&"BOT_API_KEY").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .strip();
     Some(if key { key.encode("utf-8") } else { () })
 }
 
@@ -235,8 +241,15 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut BG_CUTOUT_TTL_SECONDS = 60 * 60;
         let mut BG_CUTOUT_RESULT_TTL_SECONDS = (BG_CUTOUT_TTL_SECONDS as f64) + 300.0;
-        let mut BG_CUTOUT_PUBLIC_BASE = std::env::var(&"BGCUT_PUBLIC_BASE_URL").ok().is_some()
-            || !"https://agobot.app".is_empty().rstrip("/");
+        let mut BG_CUTOUT_PUBLIC_BASE = {
+            let __v = (std::env::var(&"BGCUT_PUBLIC_BASE_URL").ok()).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                "https://agobot.app"
+            }
+        }
+        .rstrip("/");
         let mut _kv_factory = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

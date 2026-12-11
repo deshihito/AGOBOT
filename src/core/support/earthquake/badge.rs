@@ -309,7 +309,7 @@ pub fn render_badge_png(max_scale: i64) -> Vec<u8> {
         _font(56),
         sub_ink,
     );
-    let mut label_size = if (label.chars().count() as i64) <= 1 {
+    let mut label_size = if ((label).chars().count() as i64) <= 1 {
         250
     } else {
         190

@@ -101,8 +101,9 @@ pub use crate::core::support::emojis::PAUSE;
 
 // UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): * (core/vc/rec/sink.py:26:0)
 
+pub use crate::core::vc::rec::common::OPUS_SILENCE;
 pub use crate::core::vc::rec::common::STATUS_UPDATE_INTERVAL;
-// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): BYTES_PER_SECOND, FRAME_SIZE, OPUS_SILENCE, RESYNC_THRESHOLD_BYTES (core/vc/rec/sink.py:27:0)
+// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): BYTES_PER_SECOND, FRAME_SIZE, RESYNC_THRESHOLD_BYTES (core/vc/rec/sink.py:27:0)
 
 // UNIMPLEMENTED: class RecordingSink: inheritance from voice_recv.AudioSink is not supported in v1 (core/vc/rec/sink.py:32:0)
 

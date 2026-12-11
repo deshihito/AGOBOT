@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 122,
- "full": 81,
- "partial": 13,
+ "total": 114,
+ "full": 73,
+ "partial": 17,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:27:0",
@@ -67,12 +67,6 @@
    "reason": "function `project_json` has unannotated parameter(s): project"
   },
   {
-   "src": "code-harness/harness/web/app.py:76:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "code-harness/harness/web/app.py:81:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -119,24 +113,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ThreadingHTTPServer` (no rule; not defined in this module)"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:807:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:808:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:810:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "code-harness/harness/web/app.py:812:8",
@@ -229,6 +205,30 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:76:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:807:44",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:808:40",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:810:36",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

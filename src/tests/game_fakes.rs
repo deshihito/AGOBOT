@@ -64,17 +64,30 @@ impl FakeRole {
 pub fn main() {
     let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
     if !sys.path.contains(&format!("{}", ROOT)) {
-        sys.path.insert(0, format!("{}", ROOT));
+        {
+            let _ = 0;
+            let _ = format!("{}", ROOT);
+        };
     }
     for (_name, _value) in HashMap::from([
-        ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
-        ("BOT_API_KEY", "dummy-key"),
+        ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
+        ("BOT_API_KEY".to_string(), "dummy-key"),
     ])
     .as_object()
     .unwrap()
     .iter()
     {
-        os.environ.setdefault(_name, _value);
+        {
+            let __k = _name.to_string();
+            let __d = _value.to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => __v,
+                Err(_) => {
+                    std::env::set_var(&__k, &__d);
+                    __d
+                }
+            }
+        };
     }
     party_ranking._shared = party_ranking.PartyRanking();
     let mut real_sleep = asyncio.sleep;

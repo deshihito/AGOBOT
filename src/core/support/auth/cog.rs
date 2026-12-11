@@ -92,14 +92,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    __chars[__i as usize].to_string()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -175,35 +258,31 @@ pub const PANEL_SETTINGS_ID: &str = "verify_button:settings";
 // UNIMPLEMENTED: function auth_settings: return type annotation has no Rust equivalent in v1 (core/support/auth/cog.py:19:0)
 
 pub fn sanitize_webhook_name(name: Option<String>) -> String {
-    let mut text = name.is_some() || !"".is_empty().strip();
-    text = regex::Regex::new(&"(?i)discord")
-        .unwrap()
-        .replace_all(&text, |m| {
-            m.group(0)[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-                + "​"
-                + m.group(0)[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-                    .as_str()
-        })
-        .into_owned();
-    text = regex::Regex::new(&"(?i)clyde")
-        .unwrap()
-        .replace_all(&text, |m| {
-            m.group(0)[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-                + "​"
-                + m.group(0)[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-                    .as_str()
-        })
-        .into_owned();
+    let mut text = {
+        let __v = (name).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .strip();
+    text = regex::Regex::new(&"(?i)discord").unwrap().replace_all(&text, |m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").as_str()).into_owned();
+    text = regex::Regex::new(&"(?i)clyde").unwrap().replace_all(&text, |m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").as_str()).into_owned();
     if ("everyone", "here").contains(&text.to_lowercase()) {
         text = format!("{}さん", text);
     }
-    text = __xlate_str_index(
-        &text,
-        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-    )
-    .trim()
-    .to_string();
-    !text.is_empty() || !"名無し".is_empty()
+    text = __xlate_slice_str(&text, None, Some(80 as i64), None)
+        .trim()
+        .to_string();
+    {
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "名無し"
+        }
+    }
 }
 
 // UNIMPLEMENTED: function `get_intro_webhook` has unannotated parameter(s): channel (core/support/auth/cog.py:40:0)

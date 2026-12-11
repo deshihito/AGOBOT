@@ -262,31 +262,34 @@ pub fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {
 }
 
 pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, String, i64)> {
-    if (pcm_bytes.len() as i64) < 3840 {
+    if ((pcm_bytes).len() as i64) < 3840 {
         return vec![];
     }
     let mut audio_data = np.frombuffer(pcm_bytes).astype(np.float32);
-    let mut mono = audio_data[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
-    let mut windowed = mono * np.hamming((mono.len() as i64));
+    let mut mono = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+    let mut windowed = mono * np.hamming(((mono).len() as i64));
     let mut fft_spectrum = np.abs(np.fft.rfft(windowed));
-    let mut freqs = np.fft.rfftfreq((mono.len() as i64));
+    let mut freqs = np.fft.rfftfreq(((mono).len() as i64));
     let mut max_val = np.max(fft_spectrum);
     if max_val < 500 {
         return vec![];
     }
     let (mut peaks, _) = find_peaks(fft_spectrum);
-    if (peaks.len() as i64) == 0 {
+    if ((peaks).len() as i64) == 0 {
         return vec![];
     }
-    let mut sorted_peaks = {
-        let mut __v = peaks.clone();
-        __v.sort();
-        __v
-    }[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+    let mut sorted_peaks = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
     let (mut results, mut seen_midi) = (vec![], set());
     for p in sorted_peaks {
         let mut res = freq_to_notes(freqs[p]);
-        if res.is_some() && !seen_midi.contains(&res[2 as usize]) {
+        if {
+            let __v = (res).clone();
+            if __v.is_some() {
+                !seen_midi.contains(&res[2 as usize])
+            } else {
+                __v
+            }
+        } {
             seen_midi.add(res[2 as usize]);
             results.push(res);
         }
@@ -297,14 +300,15 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
 pub fn format_notes(detected: Vec<(String, String, i64)>) -> Vec<String> {
     detected
         .iter()
-        .map(|sharp, flat, _midi| {
-            if sharp == flat {
+        .filter_map(|__comp_item| {
+            let (sharp, flat, _midi) = __comp_item.clone();
+            Some(if sharp == flat {
                 sharp
             } else {
                 format!("{}/{}", sharp, flat)
-            }
+            })
         })
-        .collect()
+        .collect::<Vec<_>>()
 }
 
 pub struct PitchMixin {}

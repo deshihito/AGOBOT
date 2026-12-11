@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 115,
- "full": 79,
- "partial": 10,
+ "full": 81,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/support/server_analytics/store.py:22:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:78:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/server_analytics/store.py:81:0",
@@ -139,18 +133,6 @@
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_analytics/store.py:38:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:38:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/server_analytics/store.py:58:19",
    "node": "Call",
    "rule": null,
@@ -211,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:78:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
    "src": "core/support/server_analytics/store.py:149:11",

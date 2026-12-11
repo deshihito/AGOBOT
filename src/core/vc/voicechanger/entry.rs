@@ -83,9 +83,10 @@ pub use crate::core::vc::voicechanger::common::CHUNK_DURATION;
 pub use crate::core::vc::voicechanger::common::DEFAULT_FADE_MS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_MAX_BUFFER_MS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
+pub use crate::core::vc::voicechanger::common::OPUS_SILENCE;
 pub use crate::core::vc::voicechanger::common::SAMPLE_RATE;
 pub use crate::core::vc::voicechanger::common::SAMPLE_WIDTH;
-// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, logger, FRAME_SIZE, BYTES_PER_SECOND, CHUNK_BYTES, OPUS_SILENCE, _partial, _shared_we, we (core/vc/voicechanger/entry.py:16:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, logger, FRAME_SIZE, BYTES_PER_SECOND, CHUNK_BYTES, _partial, _shared_we, we (core/vc/voicechanger/entry.py:16:0)
 
 pub use crate::core::vc::voicechanger::restore::RestoreMixin;
 // UNIMPLEMENTED: project import `core.vc.voicechanger.restore` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, _partial, logger (core/vc/voicechanger/entry.py:17:0)

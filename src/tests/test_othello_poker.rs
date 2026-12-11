@@ -26,6 +26,9 @@
 
 pub fn main() {
     let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
-    sys.path.insert(0, format!("{}", ROOT));
+    {
+        let _ = 0;
+        let _ = format!("{}", ROOT);
+    };
     unittest.main();
 }

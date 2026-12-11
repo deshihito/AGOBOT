@@ -2,8 +2,8 @@
  "source": "tests/test_bump_rta_slowest.py",
  "from": "python",
  "to": "rust",
- "total": 38,
- "full": 16,
+ "total": 32,
+ "full": 10,
  "partial": 1,
  "unsupported": [
   {

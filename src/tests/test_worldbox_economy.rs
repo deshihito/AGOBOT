@@ -153,24 +153,33 @@ pub fn test_apply_metric_aggregates_by_reason() {
     // UNIMPLEMENTED: project import `core.general.circulation.worldbox_economy` has unresolved symbol(s): apply_metric (tests/test_worldbox_economy.py:992:4)
     let mut rec = apply_metric(
         (),
-        HashMap::from([("kind", "earn"), ("reason", "shop_sale")]),
+        HashMap::from([
+            ("kind".to_string(), "earn"),
+            ("reason".to_string(), "shop_sale"),
+        ]),
         120,
         5000,
     );
     if !(rec
-        == serde_json::json!({ "earn": HashMap::from([("shop_sale", 120)]), "spend": serde_json::json!({  }), "bankroll": 5000 }))
+        == serde_json::json!({ "earn": HashMap::from([("shop_sale".to_string(), 120)]), "spend": serde_json::json!({  }), "bankroll": 5000 }))
     {
         __xlate_raise("AssertionError", String::new());
     }
     rec = apply_metric(
         rec,
-        HashMap::from([("kind", "earn"), ("reason", "shop_sale")]),
+        HashMap::from([
+            ("kind".to_string(), "earn"),
+            ("reason".to_string(), "shop_sale"),
+        ]),
         30,
         4800,
     );
     rec = apply_metric(
         rec,
-        HashMap::from([("kind", "spend"), ("reason", "arena_entry")]),
+        HashMap::from([
+            ("kind".to_string(), "spend"),
+            ("reason".to_string(), "arena_entry"),
+        ]),
         50,
         4800,
     );
@@ -182,7 +191,10 @@ pub fn test_apply_metric_aggregates_by_reason() {
     );
     rec = apply_metric(
         rec,
-        HashMap::from([("kind", "transfer"), ("reason", "gift")]),
+        HashMap::from([
+            ("kind".to_string(), "transfer"),
+            ("reason".to_string(), "gift"),
+        ]),
         999,
         (),
     );

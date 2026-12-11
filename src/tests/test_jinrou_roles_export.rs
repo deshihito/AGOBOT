@@ -21,6 +21,9 @@ pub fn main() {
         .parent()
         .unwrap_or(std::path::Path::new(""))
         .to_path_buf();
-    sys.path.insert(0, format!("{}", ROOT.join("scripts")));
+    {
+        let _ = 0;
+        let _ = format!("{}", ROOT.join("scripts"));
+    };
     unittest.main();
 }

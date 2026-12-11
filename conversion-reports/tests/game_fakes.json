@@ -2,9 +2,9 @@
  "source": "tests/game_fakes.py",
  "from": "python",
  "to": "rust",
- "total": 70,
- "full": 37,
- "partial": 8,
+ "total": 66,
+ "full": 33,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/game_fakes.py:12:0",
@@ -127,18 +127,6 @@
    "reason": "function `choose` has unannotated parameter(s): select, value, interaction"
   },
   {
-   "src": "tests/game_fakes.py:21:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/game_fakes.py:24:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/game_fakes.py:31:24",
    "node": "Call",
    "rule": null,
@@ -183,6 +171,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/game_fakes.py:21:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/game_fakes.py:23:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -193,6 +187,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/game_fakes.py:24:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

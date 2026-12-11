@@ -112,6 +112,106 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -141,7 +241,7 @@ pub fn _git_files(root: Path) -> Option<Vec<String>> {
             .into_iter()
             .filter(|line| line.strip())
             .map(|line| line)
-            .collect(),
+            .collect::<Vec<_>>(),
     )
 }
 
@@ -229,25 +329,13 @@ pub fn _child_repos(root: Path) -> Vec<Path> {
 
 pub fn _count_lines(path: Path) -> Option<i64> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (code-harness/harness/prepass.py:56:4)
-    if data[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")].contains(&todo!(
-        "UNIMPLEMENTED: literal of type bytes is not supported in v1"
-    )) {
+    if todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").contains(&vec![0u8]) {
         return None;
     }
     if !(data) {
         return Some(0);
     }
-    Some(
-        data.count(todo!(
-            "UNIMPLEMENTED: literal of type bytes is not supported in v1"
-        )) + (if data.endswith(todo!(
-            "UNIMPLEMENTED: literal of type bytes is not supported in v1"
-        )) {
-            0
-        } else {
-            1
-        }),
-    )
+    Some(data.count(vec![10u8]) + (if data.endswith(vec![10u8]) { 0 } else { 1 }))
 }
 
 pub fn _repo_map(root: Path, prefix: String) -> String {
@@ -259,7 +347,7 @@ pub fn _repo_map(root: Path, prefix: String) -> String {
         .into_iter()
         .filter(|f| !(is_denied(std::path::PathBuf::from(f))) && !(f.startswith(".ago-harness/")))
         .map(|f| f)
-        .collect();
+        .collect::<Vec<_>>();
     let mut lines_by_file: HashMap<String, i64> = HashMap::new();
     let mut binary = 0;
     for rel in files.into_iter() {
@@ -270,12 +358,18 @@ pub fn _repo_map(root: Path, prefix: String) -> String {
             lines_by_file.insert(rel, n);
         }
     }
-    let mut total_lines = lines_by_file.values().into_iter().sum::<i64>();
+    let mut total_lines = lines_by_file
+        .values()
+        .cloned()
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .sum::<i64>();
     let mut out = vec![format!(
         "{}files: {} ({} text, {} binary/other), total lines: {}",
         prefix,
-        (files.len() as i64),
-        (lines_by_file.len() as i64),
+        ((files).len() as i64),
+        ((lines_by_file).len() as i64),
         binary,
         total_lines
     )];
@@ -286,27 +380,44 @@ pub fn _repo_map(root: Path, prefix: String) -> String {
         } else {
             "(root)"
         };
-        let mut d = dirs.setdefault(top, vec![0, 0]);
-        d[0 as usize] += 1;
-        d[1 as usize] += lines_by_file.get(&rel).cloned().unwrap_or(0);
+        let mut d = dirs.entry(top).or_insert(vec![0, 0]).clone();
+        __xlate_index(&d, 0 as i64) += 1;
+        __xlate_index(&d, 1 as i64) += lines_by_file.get(&rel).cloned().unwrap_or(0);
     }
-    if dirs {
+    if !(dirs).is_empty() {
         out.push("by directory (files / lines):".to_string());
-        for (name, (fc, lc)) in {
-            let mut __v = dirs.items().clone();
-            __v.sort();
-            __v
-        }[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-        {
+        for (name, (fc, lc)) in __xlate_slice_vec(
+            &{
+                let mut __v = dirs
+                    .iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<_>>()
+                    .clone();
+                __v.sort();
+                __v
+            },
+            None,
+            Some(12 as i64),
+            None,
+        ) {
             out.push(format!("  {}: {} / {}", name, fc, lc));
         }
     }
-    let mut largest = {
-        let mut __v = lines_by_file.items().clone();
-        __v.sort();
-        __v
-    }[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
-    if largest {
+    let mut largest = __xlate_slice_vec(
+        &{
+            let mut __v = lines_by_file
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<_>>()
+                .clone();
+            __v.sort();
+            __v
+        },
+        None,
+        Some(12 as i64),
+        None,
+    );
+    if !(largest).is_empty() {
         out.push("largest files (lines):".to_string());
         for (rel, n) in largest {
             out.push(todo!(
@@ -315,7 +426,7 @@ pub fn _repo_map(root: Path, prefix: String) -> String {
         }
     }
     let mut detected = _detect_commands(root, set(files));
-    if !detected.is_empty() {
+    if !(detected).is_empty() {
         out.push("detected commands / entry points:".to_string());
         out.extend(detected.iter().cloned().map(|d| format!("  {}", d)));
     }

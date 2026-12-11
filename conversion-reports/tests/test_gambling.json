@@ -2,9 +2,9 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 18,
- "partial": 8,
+ "total": 54,
+ "full": 16,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_gambling.py:17:0",
@@ -179,12 +179,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gambling.py:21:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
   }
  ],
  "partial_notes": [
@@ -223,6 +217,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gambling.py:21:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

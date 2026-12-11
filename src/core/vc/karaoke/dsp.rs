@@ -193,13 +193,12 @@ pub use crate::core::vc::karaoke::common::CHANNELS;
 
 pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     let mut audio_16bit = np.frombuffer(pcm_data);
-    if (audio_16bit.len() as i64) == 0 {
-        return todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1");
+    if ((audio_16bit).len() as i64) == 0 {
+        return Vec::<u8>::new();
     }
     let mut audio_stereo = audio_16bit.reshape(-1, CHANNELS);
     let mut audio_mono = audio_stereo.mean();
-    let mut audio_16k = audio_mono[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-        .astype(np.int16);
+    let mut audio_16k = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").astype(np.int16);
     audio_16k.tobytes()
 }
 

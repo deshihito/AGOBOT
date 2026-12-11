@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 39,
- "full": 23,
+ "full": 24,
  "partial": 1,
  "unsupported": [
   {
@@ -61,22 +61,16 @@
    "reason": "module function `hashlib.sha256` has no rule"
   },
   {
-   "src": "core/game/sudoku/sudoku.py:129:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
-  },
-  {
    "src": "core/game/sudoku/sudoku.py:129:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `hexdigest` has no rule"
   },
   {
-   "src": "core/game/sudoku/sudoku.py:129:79",
+   "src": "core/game/sudoku/sudoku.py:129:15",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/game/sudoku/sudoku.py:132:0",

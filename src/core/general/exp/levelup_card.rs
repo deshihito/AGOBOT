@@ -128,13 +128,13 @@ pub fn theme_label(theme: Option<String>) -> String {
 pub fn next_theme(current: Option<String>) -> String {
     let mut keys = THEMES.into_iter().collect::<Vec<_>>();
     if !keys.contains(&current) {
-        return if (keys.len() as i64) > 1 {
+        return if ((keys).len() as i64) > 1 {
             keys[1 as usize]
         } else {
             DEFAULT_THEME
         };
     }
-    keys[__pymod(keys.index(current) + 1, (keys.len() as i64))]
+    keys[__pymod(keys.index(current) + 1, ((keys).len() as i64))]
 }
 
 pub fn get_theme(user_id: i64) -> String {
@@ -155,7 +155,11 @@ pub async fn set_theme(user_id: i64, theme: String) -> String {
     if theme.as_str() == DEFAULT_THEME {
         (_store.delete(format!("{}", user_id))).await;
     } else {
-        (_store.set(format!("{}", user_id), HashMap::from([("theme", theme)]))).await;
+        (_store.set(
+            format!("{}", user_id),
+            HashMap::from([("theme".to_string(), theme)]),
+        ))
+        .await;
     }
     theme
 }

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 30,
- "full": 17,
+ "full": 18,
  "partial": 1,
  "unsupported": [
   {
@@ -31,22 +31,16 @@
    "reason": "module function `hashlib.md5` has no rule"
   },
   {
-   "src": "core/vc/globalvc/themes.py:379:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
-  },
-  {
    "src": "core/vc/globalvc/themes.py:379:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `digest` has no rule"
   },
   {
-   "src": "core/vc/globalvc/themes.py:380:33",
+   "src": "core/vc/globalvc/themes.py:380:26",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/globalvc/themes.py:380:11",

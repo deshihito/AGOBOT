@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_suggestions.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 21,
- "partial": 5,
+ "total": 36,
+ "full": 16,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_server_assist_suggestions.py:7:0",
@@ -79,18 +79,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_server_assist_suggestions.py:11:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:13:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_suggestions.py:184:4",
    "node": "Call",
    "rule": null,
@@ -115,9 +103,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_suggestions.py:13:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -2,9 +2,9 @@
  "source": "tests/test_bot_status_snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 61,
- "full": 41,
- "partial": 6,
+ "total": 56,
+ "full": 36,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_bot_status_snapshot.py:12:0",
@@ -47,18 +47,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:14:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:16:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
   },
   {
    "src": "tests/test_bot_status_snapshot.py:21:6",
@@ -115,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bot_status_snapshot.py:16:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

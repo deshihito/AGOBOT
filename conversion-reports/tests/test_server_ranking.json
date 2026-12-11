@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 24,
- "full": 9,
+ "full": 10,
  "partial": 1,
  "unsupported": [
   {
@@ -79,12 +79,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_server_ranking.py:18:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `date` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_server_ranking.py:303:4",
    "node": "Call",
    "rule": null,
@@ -101,5 +95,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

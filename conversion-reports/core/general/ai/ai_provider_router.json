@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 243,
- "full": 198,
- "partial": 15,
+ "total": 248,
+ "full": 205,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/general/ai/ai_provider_router.py:6:0",
@@ -127,24 +127,6 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:208:20",
-   "node": "SetComp",
-   "rule": null,
-   "reason": "expression SetComp is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:220:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `removeprefix` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:223:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
    "src": "core/general/ai/ai_provider_router.py:228:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -241,6 +223,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:208:20",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

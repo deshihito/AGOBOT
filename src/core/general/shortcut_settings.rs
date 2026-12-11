@@ -118,12 +118,14 @@ pub const MAX_SHORTCUTS: i64 = 10;
 // UNIMPLEMENTED: function `_validate_params` has unannotated parameter(s): action, params (core/general/shortcut_settings.py:43:0)
 
 pub fn validate_trigger(trigger: String) -> String {
-    trigger = (if !trigger.is_empty() || !"".is_empty() {
-        "True"
-    } else {
-        "False"
+    trigger = format!("{}", {
+        let __v = (trigger).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
     })
-    .to_string()
     .trim()
     .to_string()
     .split_whitespace()

@@ -199,6 +199,8 @@ pub const RMS_SILENCE_THRESHOLD: i64 = 350;
 
 pub const MODEL_PATH: &str = "model";
 
+pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];
+
 // UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/karaoke/common.py:46:0)
 
 // UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/karaoke/common.py:47:0)
@@ -257,7 +259,6 @@ pub fn main() {
             }
         }
         let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_karaoke"));
-        let mut OPUS_SILENCE = todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1");
         let mut we = _partial(_shared_we);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

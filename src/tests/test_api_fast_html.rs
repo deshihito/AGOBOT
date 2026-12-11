@@ -41,6 +41,6 @@ pub const _KEY: &str = "test-key";
 // UNIMPLEMENTED: class FastHtmlEndpointsRemovedTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_api_fast_html.py:70:0)
 
 pub fn main() {
-    let mut AUTH = HashMap::from([("Authorization", format!("Bearer {}", _KEY))]);
+    let mut AUTH = HashMap::from([("Authorization".to_string(), format!("Bearer {}", _KEY))]);
     unittest.main();
 }

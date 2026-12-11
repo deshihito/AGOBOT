@@ -224,14 +224,22 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 pub const HISTORY_TOP_PER_USER: i64 = 25;
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("MUSIC_HISTORY_DATA_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"MUSIC_HISTORY_DATA_PATH").ok() || _DEFAULT_PATH)
 }
 
 pub fn track_key(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {
-    if b62_id.is_some() {
+    if (b62_id).is_some() {
         return format!("att:{}", b62_id);
     }
-    let mut text = source_input.is_some() || !"".is_empty().strip();
+    let mut text = {
+        let __v = (source_input).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .strip();
     if text {
         return format!("src:{}", text);
     }
@@ -239,10 +247,18 @@ pub fn track_key(source_input: Option<String>, b62_id: Option<String>, is_yt: bo
 }
 
 pub fn source_kind(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {
-    if b62_id.is_some() {
+    if (b62_id).is_some() {
         return "file".to_string();
     }
-    let mut text = source_input.is_some() || !"".is_empty().lower();
+    let mut text = {
+        let __v = (source_input).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .lower();
     if text.contains(&"soundcloud.com") {
         return "soundcloud".to_string();
     }

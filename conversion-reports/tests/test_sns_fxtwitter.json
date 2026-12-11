@@ -2,9 +2,9 @@
  "source": "tests/test_sns_fxtwitter.py",
  "from": "python",
  "to": "rust",
- "total": 211,
- "full": 175,
- "partial": 6,
+ "total": 206,
+ "full": 170,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_sns_fxtwitter.py:7:0",
@@ -89,18 +89,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_sns_fxtwitter.py:9:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_sns_fxtwitter.py:11:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:86:8",
@@ -205,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sns_fxtwitter.py:11:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:131:14",

@@ -2,9 +2,9 @@
  "source": "core/game/koikoi/koikoi.py",
  "from": "python",
  "to": "rust",
- "total": 302,
- "full": 294,
- "partial": 1,
+ "total": 316,
+ "full": 306,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/game/koikoi/koikoi.py:55:0",
@@ -43,10 +43,16 @@
    "reason": "function `cpu_decide` has unannotated parameter(s): player"
   },
   {
-   "src": "core/game/koikoi/koikoi.py:42:8",
-   "node": "DictComp",
+   "src": "core/game/koikoi/koikoi.py:43:32",
+   "node": "Call",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/koikoi/koikoi.py:43:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -55,9 +61,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/koikoi/koikoi.py:42:8",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

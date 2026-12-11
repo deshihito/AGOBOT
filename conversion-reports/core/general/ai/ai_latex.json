@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_latex.py",
  "from": "python",
  "to": "rust",
- "total": 1035,
- "full": 926,
- "partial": 21,
+ "total": 1070,
+ "full": 962,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/general/ai/ai_latex.py:46:0",
@@ -95,12 +95,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `re.fullmatch` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:230:20",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/general/ai/ai_latex.py:237:0",
@@ -217,10 +211,16 @@
    "reason": "method `start` has no rule"
   },
   {
-   "src": "core/general/ai/ai_latex.py:300:37",
-   "node": "Slice",
+   "src": "core/general/ai/ai_latex.py:300:41",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:300:29",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/ai/ai_latex.py:301:19",
@@ -283,10 +283,10 @@
    "reason": "method `end` has no rule"
   },
   {
-   "src": "core/general/ai/ai_latex.py:306:33",
+   "src": "core/general/ai/ai_latex.py:306:25",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/ai/ai_latex.py:310:15",
@@ -421,12 +421,6 @@
    "reason": "method `save` has no rule"
   },
   {
-   "src": "core/general/ai/ai_latex.py:368:31",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/general/ai/ai_latex.py:375:4",
    "node": "Try",
    "rule": "py-try-await",
@@ -467,12 +461,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:205:9",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/general/ai/ai_latex.py:211:7",
@@ -625,6 +613,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:205:9",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "tests/test_miq_formats.py",
  "from": "python",
  "to": "rust",
- "total": 96,
- "full": 43,
- "partial": 14,
+ "total": 91,
+ "full": 38,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:18:0",
@@ -211,18 +211,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_miq_formats.py:22:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:24:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:589:46",
    "node": "MethodCall",
    "rule": null,
@@ -295,6 +283,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_miq_formats.py:24:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

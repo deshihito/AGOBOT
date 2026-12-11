@@ -47,7 +47,17 @@ pub const LOUPE: &str = "<:loupe:1563559480069853245>";
 pub const CROCK: &str = "<:crock:1561710960387956757>";
 
 pub fn strip_leading_clock(text: String) -> String {
-    text.removeprefix(CROCK).lstrip("⏰").strip()
+    {
+        let __chars = "⏰";
+        {
+            let __s = &text;
+            __s.strip_prefix(&CROCK).unwrap_or(__s).to_string()
+        }
+        .trim_start_matches(|__c: char| __chars.contains(__c))
+        .to_string()
+    }
+    .trim()
+    .to_string()
 }
 
 pub const MUSIC: &str = "<:music:1561710964238450809>";

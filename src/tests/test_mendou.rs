@@ -14,6 +14,6 @@ pub use crate::core::game::mendou::mendou::KINDS;
 // UNIMPLEMENTED: class MendouPanelTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_mendou.py:128:0)
 
 pub fn main() {
-    let mut DECK_SIZE = (KINDS.len() as i64) * COPIES;
+    let mut DECK_SIZE = ((KINDS).len() as i64) * COPIES;
     unittest.main();
 }

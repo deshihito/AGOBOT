@@ -76,7 +76,7 @@ pub use crate::core::help::help::command_catalog::permission_label;
 pub use crate::core::support::emojis::FAILED;
 
 pub fn new_error_id() -> String {
-    uuid.uuid4().hex[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
 }
 
 // UNIMPLEMENTED: function `_permissions_text` has unannotated parameter(s): names (core/support/errorhandler/cog.py:30:0)
@@ -102,7 +102,7 @@ pub fn is_unknown_interaction(error: Exception) -> bool {
 // UNIMPLEMENTED: function `prefix_usage` has unannotated parameter(s): command (core/support/errorhandler/cog.py:53:0)
 
 pub fn _with_usage(text: String, usage: Option<String>) -> String {
-    if usage.is_some() {
+    if (usage).is_some() {
         format!("{}\n使い方: `{}`", text, usage)
     } else {
         text

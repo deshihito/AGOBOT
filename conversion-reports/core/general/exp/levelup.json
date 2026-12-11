@@ -2,8 +2,8 @@
  "source": "core/general/exp/levelup.py",
  "from": "python",
  "to": "rust",
- "total": 296,
- "full": 266,
+ "total": 294,
+ "full": 264,
  "partial": 8,
  "unsupported": [
   {

@@ -2,9 +2,9 @@
  "source": "scripts/export_jinrou_roles.py",
  "from": "python",
  "to": "rust",
- "total": 190,
- "full": 151,
- "partial": 15,
+ "total": 188,
+ "full": 150,
+ "partial": 16,
  "unsupported": [
   {
    "src": "scripts/export_jinrou_roles.py:13:0",
@@ -133,22 +133,10 @@
    "reason": "method `write_text` has no rule"
   },
   {
-   "src": "scripts/export_jinrou_roles.py:19:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "scripts/export_jinrou_roles.py:52:11",
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:121:27",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -187,6 +175,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:19:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

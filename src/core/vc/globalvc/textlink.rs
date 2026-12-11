@@ -233,16 +233,14 @@ pub fn _persist_text_links() {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<()> {
                 let mut store = crate::core::vc::voice_restore::get_store();
-                store.set_section(
-                    "gvc_text_links",
-                    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1"),
-                );
+                store.set_section("gvc_text_links", serde_json::Value::Object(__data_ROOM_TEXT_LINKS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (name, links) = __comp_item.clone(); if !(links).is_empty() { Some((name, serde_json::json!({ "links": links.iter().map(|link| _text_link_to_dict(*link)).collect::<Vec<_>>() }))) } else { None } }).collect::<serde_json::Map<_, _>>()));
                 store.flush();
                 None
-            }));
+            },
+        ));
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {

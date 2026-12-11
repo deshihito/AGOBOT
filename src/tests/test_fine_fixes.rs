@@ -87,9 +87,9 @@ pub use crate::core::general::common::GENERAL_ACTIONS;
 // UNIMPLEMENTED: class PanelV2Test: inheritance from unittest.TestCase is not supported in v1 (tests/test_fine_fixes.py:507:0)
 
 pub fn main() {
-    sys.path.insert(
-        0,
-        format!(
+    {
+        let _ = 0;
+        let _ = format!(
             "{}",
             std::env::current_exe()
                 .unwrap()
@@ -99,8 +99,8 @@ pub fn main() {
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
-        ),
-    );
+        );
+    };
     let mut T0 = datetime(2026, 1, 1, 9, 0);
     unittest.main();
 }

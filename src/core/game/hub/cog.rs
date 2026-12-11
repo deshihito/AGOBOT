@@ -257,8 +257,10 @@ pub const JANKEN_WAGER_CHOICES: (i64, i64, i64, i64, i64) = (0, 10, 50, 100, 500
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.game.hub.cog");
-    let mut RANKED_GAMES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut RANKED_GAMES =
+        std::collections::HashSet::from(["ngword".to_string(), "shiritori".to_string()]);
     let mut GAME_GENRE_BY_GAME =
         todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
-    let mut ENDABLE_GAMES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut ENDABLE_GAMES =
+        std::collections::HashSet::from(["jinrou".to_string(), "uno".to_string()]);
 }

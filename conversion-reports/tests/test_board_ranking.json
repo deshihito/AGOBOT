@@ -2,9 +2,9 @@
  "source": "tests/test_board_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 40,
- "full": 23,
- "partial": 5,
+ "total": 38,
+ "full": 21,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_board_ranking.py:8:0",
@@ -67,12 +67,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_board_ranking.py:13:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_board_ranking.py:110:4",
    "node": "Call",
    "rule": null,
@@ -97,6 +91,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `fresh_ranking` inferred as `PartyRanking`"
+  },
+  {
+   "src": "tests/test_board_ranking.py:13:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

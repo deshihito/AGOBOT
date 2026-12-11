@@ -120,7 +120,10 @@ pub fn _tier_rows() -> Vec<PanelRow> {
     for (tier_id, tier) in workshop_core.MACHINE_TIERS.iter() {
         let mut materials = tier["production"]
             .into_iter()
-            .map(|item_id, _w| items_core.ITEM_DEFS[item_id]["name"])
+            .filter_map(|__comp_item| {
+                let (item_id, _w) = __comp_item.clone();
+                Some(items_core.ITEM_DEFS[item_id]["name"])
+            })
             .join("・");
         rows.push(PanelRow::new(
             tier["name"],
@@ -141,7 +144,7 @@ pub fn _tier_lines() -> Vec<String> {
                 (*row).sub
             )
         })
-        .collect()
+        .collect::<Vec<_>>()
 }
 
 // UNIMPLEMENTED: function `workshop_panel_content` has unannotated parameter(s): cog (core/general/workshop/cog.py:86:0)

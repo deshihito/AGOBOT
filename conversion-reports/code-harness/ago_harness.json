@@ -2,27 +2,15 @@
  "source": "code-harness/ago_harness.py",
  "from": "python",
  "to": "rust",
- "total": 18,
- "full": 11,
- "partial": 3,
+ "total": 13,
+ "full": 6,
+ "partial": 5,
  "unsupported": [
   {
    "src": "code-harness/ago_harness.py:8:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `harness.cli` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/ago_harness.py:6:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "code-harness/ago_harness.py:6:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
   },
   {
    "src": "code-harness/ago_harness.py:11:21",
@@ -43,6 +31,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/ago_harness.py:6:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 448,
- "full": 350,
- "partial": 37,
+ "total": 454,
+ "full": 354,
+ "partial": 42,
  "unsupported": [
   {
    "src": "scripts/sync_locales.py:9:0",
@@ -49,12 +49,6 @@
    "reason": "method `read_text` has no rule"
   },
   {
-   "src": "scripts/sync_locales.py:48:11",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
-  },
-  {
    "src": "scripts/sync_locales.py:52:4",
    "node": "Call",
    "rule": null,
@@ -77,12 +71,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "scripts/sync_locales.py:54:48",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "scripts/sync_locales.py:54:4",
@@ -361,12 +349,6 @@
    "reason": "except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "scripts/sync_locales.py:20:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "scripts/sync_locales.py:24:11",
    "node": "Call",
    "rule": null,
@@ -435,6 +417,18 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "scripts/sync_locales.py:48:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "scripts/sync_locales.py:54:48",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "scripts/sync_locales.py:62:14",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -487,6 +481,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "scripts/sync_locales.py:20:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

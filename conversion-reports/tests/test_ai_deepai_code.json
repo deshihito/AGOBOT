@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 77,
- "full": 56,
+ "full": 57,
  "partial": 6,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:21:38",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
   },
   {
    "src": "tests/test_ai_deepai_code.py:21:23",

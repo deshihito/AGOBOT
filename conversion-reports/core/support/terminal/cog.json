@@ -2,9 +2,9 @@
  "source": "core/support/terminal/cog.py",
  "from": "python",
  "to": "rust",
- "total": 19,
- "full": 6,
- "partial": 2,
+ "total": 18,
+ "full": 5,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/terminal/cog.py:3:0",
@@ -59,18 +59,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `setup` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/support/terminal/cog.py:7:19",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
-   "src": "core/support/terminal/cog.py:11:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `expanduser` has no rule"
   }
  ],
  "partial_notes": [
@@ -85,9 +73,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/terminal/cog.py:7:19",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

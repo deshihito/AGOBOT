@@ -158,8 +158,7 @@ pub fn _start_run(
     profile_name: String,
     mode: String,
 ) -> String {
-    let mut run_id =
-        uuid.uuid4().hex[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+    let mut run_id = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
     let mut state =
         serde_json::json!({ "id": run_id, "status": "running", "log": vec![], "result": () });
     // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/ui.py:27:4)
@@ -180,9 +179,14 @@ pub fn _start_run(
                     let mut profile = cfg.profile(profile_name) || cfg.main;
                     let mut runner = AgentRunner(cfg, project);
                     let mut result = runner.run(task, profile);
-                    state["result"] = serde_json::json!(todo!(
-                        "UNIMPLEMENTED: expression DictComp is not supported in v1"
-                    ));
+                    state["result"] = serde_json::json!(result
+                        .items()
+                        .into_iter()
+                        .filter_map(|__comp_item| {
+                            let (k, v) = __comp_item.clone();
+                            Some((k, v))
+                        })
+                        .collect::<std::collections::HashMap<_, _>>());
                     state["status"] = serde_json::json!("done");
                     None
                 }));
@@ -202,7 +206,7 @@ pub fn _start_run(
                                     let exc: String = __exc.msg.clone();
                                     state["status"] = serde_json::json!("failed");
                                     state["result"] = serde_json::json!(HashMap::from([(
-                                        "error",
+                                        "error".to_string(),
                                         format!("{}: {}", r#type(exc).__name__, exc)
                                     )]));
                                     None

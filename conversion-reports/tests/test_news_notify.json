@@ -2,9 +2,9 @@
  "source": "tests/test_news_notify.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 24,
- "partial": 6,
+ "total": 54,
+ "full": 22,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_news_notify.py:12:0",
@@ -151,12 +151,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_news_notify.py:15:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_news_notify.py:199:4",
    "node": "Call",
    "rule": null,
@@ -187,6 +181,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_news_notify.py:15:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

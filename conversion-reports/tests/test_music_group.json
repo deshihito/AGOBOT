@@ -2,9 +2,9 @@
  "source": "tests/test_music_group.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 64,
- "partial": 8,
+ "total": 91,
+ "full": 60,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_music_group.py:22:0",
@@ -127,18 +127,6 @@
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "tests/test_music_group.py:33:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_music_group.py:36:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_music_group.py:453:4",
    "node": "Call",
    "rule": null,
@@ -171,6 +159,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_music_group.py:33:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_music_group.py:35:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -181,6 +175,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_music_group.py:36:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

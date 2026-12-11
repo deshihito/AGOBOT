@@ -2,9 +2,9 @@
  "source": "tests/test_ads_partner_serving.py",
  "from": "python",
  "to": "rust",
- "total": 126,
- "full": 93,
- "partial": 9,
+ "total": 110,
+ "full": 79,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_ads_partner_serving.py:13:0",
@@ -85,18 +85,6 @@
    "reason": "inheritance from AdsStateMixin, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_ads_partner_serving.py:22:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:25:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_ads_partner_serving.py:29:6",
    "node": "Call",
    "rule": null,
@@ -109,16 +97,10 @@
    "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_ads_partner_serving.py:30:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:30:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+   "src": "tests/test_ads_partner_serving.py:30:10",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
    "src": "tests/test_ads_partner_serving.py:30:9",
@@ -127,16 +109,10 @@
    "reason": "method `isoformat` has no rule"
   },
   {
-   "src": "tests/test_ads_partner_serving.py:31:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:31:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+   "src": "tests/test_ads_partner_serving.py:31:8",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
    "src": "tests/test_ads_partner_serving.py:31:7",
@@ -183,6 +159,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_ads_partner_serving.py:22:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_ads_partner_serving.py:24:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -193,6 +175,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:25:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

@@ -179,14 +179,7 @@ impl __XlateLogger {
 
 pub const _SPEAKER_KEYS: (&str, &str, &str, &str) = ("studio", "theater", "pa", "small");
 
-pub fn load_speakers() -> bool {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/vc/music/measured.py:28:4)
-    if _speaker_cache.is_some() {
-        return _speaker_cache || ();
-    }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope (core/vc/music/measured.py:31:4)
-    _speaker_cache || ()
-}
+// UNIMPLEMENTED: return type of `load_speakers` cannot be determined uniquely from its return statements (core/vc/music/measured.py:26:0)
 
 pub fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {
     let mut T = 293.15;

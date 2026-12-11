@@ -88,6 +88,8 @@ pub const SAMPLE_WIDTH: i64 = 2;
 
 pub const CHUNK_DURATION: f64 = 0.02;
 
+pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];
+
 pub const DEFAULT_TARGET_BUFFER_MS: f64 = 20.0;
 
 pub const DEFAULT_MAX_BUFFER_MS: f64 = 40.0;
@@ -103,6 +105,5 @@ pub fn main() {
     let mut FRAME_SIZE = CHANNELS * SAMPLE_WIDTH;
     let mut BYTES_PER_SECOND = SAMPLE_RATE * FRAME_SIZE;
     let mut CHUNK_BYTES = (CHUNK_DURATION * (BYTES_PER_SECOND as f64) as i64);
-    let mut OPUS_SILENCE = todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1");
     let mut we = _partial(_shared_we);
 }

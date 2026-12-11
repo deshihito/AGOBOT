@@ -2,8 +2,8 @@
  "source": "core/general/market/worldbox_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 105,
- "full": 91,
+ "total": 107,
+ "full": 95,
  "partial": 4,
  "unsupported": [
   {
@@ -41,18 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/market/worldbox_bridge.py:30:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/market/worldbox_bridge.py:30:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/market/worldbox_bridge.py:37:11",

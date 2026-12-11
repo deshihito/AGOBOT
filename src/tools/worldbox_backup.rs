@@ -99,9 +99,9 @@ pub const NAMESPACES: &[&str] = &[
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/worldbox_backup.py:84:0)
 
 pub fn main() {
-    sys.path.insert(
-        0,
-        format!(
+    {
+        let _ = 0;
+        let _ = format!(
             "{}",
             std::env::current_exe()
                 .unwrap()
@@ -111,8 +111,8 @@ pub fn main() {
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
-        ),
-    );
+        );
+    };
     let mut parser = argparse.ArgumentParser();
     let mut sub = parser.add_subparsers();
     let mut p_dump = sub.add_parser("dump");
@@ -131,11 +131,11 @@ pub fn main() {
         let mut total = data
             .values()
             .into_iter()
-            .map(|v| (v.len() as i64))
+            .map(|v| ((v).len() as i64))
             .sum::<i64>();
         println!(
             "dump: {} namespaces, {} keys -> {}",
-            (data.len() as i64),
+            ((data).len() as i64),
             total,
             args.out
         );
@@ -150,7 +150,7 @@ pub fn main() {
         println!(
             "{}: {} namespaces, {} keys",
             mode,
-            (counts.len() as i64),
+            ((counts).len() as i64),
             total
         );
     }

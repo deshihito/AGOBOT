@@ -189,10 +189,10 @@ pub use crate::core::support::emojis::MUSIC;
 
 // UNIMPLEMENTED: project import `core.vc.karaoke.common` has unresolved symbol(s): * (core/vc/karaoke/sink.py:29:0)
 
+pub use crate::core::vc::karaoke::common::OPUS_SILENCE;
 pub use crate::core::vc::karaoke::common::RMS_SILENCE_THRESHOLD;
 pub use crate::core::vc::karaoke::common::SILENCE_THRESHOLD_SEC;
 pub use crate::core::vc::karaoke::common::VOSK_SAMPLE_RATE;
-// UNIMPLEMENTED: project import `core.vc.karaoke.common` has unresolved symbol(s): OPUS_SILENCE (core/vc/karaoke/sink.py:30:0)
 
 pub use crate::core::vc::karaoke::dsp::resample_48k_to_16k;
 

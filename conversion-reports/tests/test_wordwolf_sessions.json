@@ -2,9 +2,9 @@
  "source": "tests/test_wordwolf_sessions.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 36,
- "partial": 9,
+ "total": 48,
+ "full": 32,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_wordwolf_sessions.py:10:0",
@@ -31,18 +31,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_wordwolf_sessions.py:16:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_wordwolf_sessions.py:18:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_wordwolf_sessions.py:96:4",
    "node": "Call",
    "rule": null,
@@ -67,6 +55,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:16:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:18:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

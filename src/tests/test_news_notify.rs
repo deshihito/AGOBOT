@@ -84,9 +84,9 @@ pub const ATOM_SAMPLE: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed
 // UNIMPLEMENTED: class PollSendFailureRetryTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_news_notify.py:495:0)
 
 pub fn main() {
-    sys.path.insert(
-        0,
-        std::path::PathBuf::from(
+    {
+        let _ = 0;
+        let _ = std::path::PathBuf::from(
             &std::path::Path::new(&std::path::PathBuf::from(file!()))
                 .parent()
                 .map(|__s| __s.to_string_lossy().into_owned())
@@ -94,7 +94,7 @@ pub fn main() {
         )
         .join(&"..")
         .to_string_lossy()
-        .into_owned(),
-    );
+        .into_owned();
+    };
     unittest.main();
 }

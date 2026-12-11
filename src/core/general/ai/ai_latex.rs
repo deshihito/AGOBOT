@@ -130,14 +130,97 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    __chars[__i as usize].to_string()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -522,7 +605,7 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
             format!("{}", "日本語など描画できない文字を含む"),
         );
     }
-    if (s.chars().count() as i64) > MAX_FORMULA_CHARS {
+    if ((s).chars().count() as i64) > MAX_FORMULA_CHARS {
         __xlate_raise("LatexRenderError", format!("{}", "式が長すぎる"));
     }
     for (pattern, repl) in _PREPARE_SUBS {
@@ -544,12 +627,16 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
         .split(s)
         .into_iter()
         .map(|r| r.strip())
-        .collect();
-    rows = rows.into_iter().filter(|r| r).map(|r| r).collect();
+        .collect::<Vec<_>>();
+    rows = rows
+        .into_iter()
+        .filter(|r| r)
+        .map(|r| r)
+        .collect::<Vec<_>>();
     if !(rows) {
         __xlate_raise("LatexRenderError", format!("{}", "空の式"));
     }
-    if (rows.len() as i64) > MAX_FORMULA_ROWS {
+    if ((rows).len() as i64) > MAX_FORMULA_ROWS {
         __xlate_raise("LatexRenderError", format!("{}", "行数が多すぎる"));
     }
     rows
@@ -781,25 +868,26 @@ pub fn _paren(text: String) -> String {
 pub fn _script(kind: String, body: String) -> String {
     body = body.trim().to_string();
     if body.starts_with(&"{") && body.ends_with(&"}") {
-        body = __xlate_str_index(
-            &body,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-        );
+        body = __xlate_slice_str(&body, Some(1 as i64), Some(-1 as i64), None);
     }
     let mut table = if kind.as_str() == "^" { _SUP } else { _SUB };
-    if !body.is_empty()
-        && body
-            .chars()
-            .map(|__c| __c.to_string())
-            .all(|ch| table.contains(&*ch))
-    {
+    if {
+        let __v = (body).clone();
+        if !__v.is_empty() {
+            body.chars()
+                .map(|__c| __c.to_string())
+                .all(|ch| table.contains(&*ch))
+        } else {
+            __v
+        }
+    } {
         return body
             .chars()
             .map(|__c| __c.to_string())
             .map(|ch| table[ch])
             .join("");
     }
-    if (body.chars().count() as i64) == 1 {
+    if ((body).chars().count() as i64) == 1 {
         format!("{}{}", kind, body)
     } else {
         format!("{}({})", kind, body)
@@ -866,7 +954,7 @@ pub fn to_unicode(src: String) -> Option<String> {
         .into_owned()
         .trim()
         .to_string();
-    Some(if !s.is_empty() {
+    Some(if !(s).is_empty() {
         regex::Regex::new(&"([*_~|`])")
             .unwrap()
             .replace_all(&s, "\\\\\\1".as_str())
@@ -901,21 +989,20 @@ pub async fn _process(answer: String) -> LatexResult {
         let mut pos = 0;
         for m in _MATH_RE.finditer(segment) {
             if m.start() > pos {
-                parts
-                    .push(segment[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]);
+                parts.push(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
             }
             let mut body = m.group("d1")
                 || m.group("d2")
                 || m.group("d3")
                 || m.group("i1")
                 || m.group("i2")
-                || !"".is_empty();
+                || !("").is_empty();
             let mut display = m.group("d1") || m.group("d2") || m.group("d3");
             parts.push(_Formula::new(body.strip(), display, "".to_string()));
             pos = m.end();
         }
-        if pos < (segment.len() as i64) {
-            parts.push(segment[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]);
+        if pos < ((segment).len() as i64) {
+            parts.push(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
         }
     }
     let mut images: Vec<MathImage> = vec![];
@@ -939,7 +1026,7 @@ pub async fn _process(answer: String) -> LatexResult {
 // UNIMPLEMENTED: function `_resolve` has unannotated parameter(s): formula (core/general/ai/ai_latex.py:319:0)
 
 pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
-    if (images.len() as i64) == 1 {
+    if ((images).len() as i64) == 1 {
         return (
             __xlate_index(&images, 0 as i64).data,
             __xlate_index(&images, 0 as i64).alt,
@@ -952,14 +1039,14 @@ pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
     let mut rows = images
         .iter()
         .map(|img| Image.open(io.BytesIO((*img).data)).convert("RGB"))
-        .collect();
+        .collect::<Vec<_>>();
     let mut labels = images
         .iter()
         .map(|img| format!("({})", (*img).number))
-        .collect();
+        .collect::<Vec<_>>();
     let mut label_w = (max(labels.iter().cloned().map(|t| font.getlength(t))) as i64) + 16;
     let mut width = label_w + max(rows.into_iter().map(|r| r.width));
-    let mut height = rows.into_iter().map(|r| r.height).sum::<i64>() + (rows.len() as i64) - 1;
+    let mut height = rows.into_iter().map(|r| r.height).sum::<i64>() + ((rows).len() as i64) - 1;
     let mut canvas = Image.new("RGB", (width, height), BG_COLOR);
     let mut draw = ImageDraw.Draw(canvas);
     let mut y = 0;
@@ -974,7 +1061,7 @@ pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
         );
         draw.text((8, y + __floordiv(row.height, 2)), label);
         y += row.height;
-        if i < (rows.len() as i64) - 1 {
+        if i < ((rows).len() as i64) - 1 {
             draw.line(vec![(0, y), (width, y)]);
             y += 1;
         }
@@ -988,15 +1075,12 @@ pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
         .join("\n");
     (
         buf.getvalue(),
-        __xlate_str_index(
-            &alt,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-        ),
+        __xlate_slice_str(&alt, None, Some(1000 as i64), None),
     )
 }
 
 pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
-    if !(!images.is_empty()) {
+    if !(!(images).is_empty()) {
         return None;
     }
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_latex.py:375:4)
@@ -1014,7 +1098,39 @@ pub fn main() {
         let mut _TEXT_RE = re.compile("\\\\text\\{([^{}]*)\\}");
         let mut _ROW_SPLIT_RE = re.compile("\\\\\\\\(?:\\[[^\\]]*\\])?");
         let mut _RENDER_LOCK = __XlateLock::new();
-        let mut _FUNCS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+        let mut _FUNCS = std::collections::HashSet::from([
+            "sin".to_string(),
+            "cos".to_string(),
+            "tan".to_string(),
+            "cot".to_string(),
+            "sec".to_string(),
+            "csc".to_string(),
+            "arcsin".to_string(),
+            "arccos".to_string(),
+            "arctan".to_string(),
+            "sinh".to_string(),
+            "cosh".to_string(),
+            "tanh".to_string(),
+            "log".to_string(),
+            "ln".to_string(),
+            "lg".to_string(),
+            "exp".to_string(),
+            "lim".to_string(),
+            "limsup".to_string(),
+            "liminf".to_string(),
+            "max".to_string(),
+            "min".to_string(),
+            "sup".to_string(),
+            "inf".to_string(),
+            "det".to_string(),
+            "gcd".to_string(),
+            "arg".to_string(),
+            "deg".to_string(),
+            "dim".to_string(),
+            "ker".to_string(),
+            "Pr".to_string(),
+            "mod".to_string(),
+        ]);
         let mut _SUP = dict(zip("0123456789+-=()ni", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ"));
         let mut _SUB = dict(zip(
             "0123456789+-=()aehijklmnoprstuvx",

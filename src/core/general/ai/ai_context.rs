@@ -98,22 +98,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
-    let len = xs.len() as i64;
-    let i = if idx < 0 { len + idx } else { idx };
-    if i < 0 || i >= len {
-        __xlate_raise("IndexError", "list index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    xs[i as usize].clone()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -162,6 +237,175 @@ impl __XlateLogger {
     }
     fn critical(&self, msg: impl AsRef<str>) {
         self.emit(50, msg);
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateTimedelta {
+    total_us: i128,
+}
+impl __XlateTimedelta {
+    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+        Self {
+            total_us: (days as i128) * 86_400_000_000
+                + (seconds as i128) * 1_000_000
+                + (microseconds as i128),
+        }
+    }
+    fn from_parts(
+        days: i64,
+        seconds: i64,
+        microseconds: i64,
+        milliseconds: i64,
+        minutes: i64,
+        hours: i64,
+        weeks: i64,
+    ) -> Self {
+        Self {
+            total_us: (weeks as i128) * 604_800_000_000
+                + (days as i128) * 86_400_000_000
+                + (hours as i128) * 3_600_000_000
+                + (minutes as i128) * 60_000_000
+                + (seconds as i128) * 1_000_000
+                + (milliseconds as i128) * 1_000
+                + (microseconds as i128),
+        }
+    }
+    fn total_seconds(&self) -> f64 {
+        (self.total_us as f64) / 1_000_000.0
+    }
+    fn days(&self) -> i64 {
+        self.total_us.div_euclid(86_400_000_000) as i64
+    }
+}
+impl std::ops::Add for __XlateTimedelta {
+    type Output = Self;
+    fn add(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us + rhs.total_us,
+        }
+    }
+}
+impl std::ops::Sub for __XlateTimedelta {
+    type Output = Self;
+    fn sub(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us - rhs.total_us,
+        }
+    }
+}
+impl std::ops::Neg for __XlateTimedelta {
+    type Output = Self;
+    fn neg(self) -> Self {
+        Self {
+            total_us: -self.total_us,
+        }
+    }
+}
+impl std::fmt::Display for __XlateTimedelta {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let d = self.total_us.div_euclid(86_400_000_000);
+        let rem = self.total_us.rem_euclid(86_400_000_000);
+        let secs = rem / 1_000_000;
+        let us = rem % 1_000_000;
+        let hh = secs / 3600;
+        let mm = (secs % 3600) / 60;
+        let ss = secs % 60;
+        if d != 0 {
+            let unit = if d == 1 || d == -1 { "day" } else { "days" };
+            if us != 0 {
+                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
+            } else {
+                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
+            }
+        } else if us != 0 {
+            write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
+        } else {
+            write!(f, "{}:{:02}:{:02}", hh, mm, ss)
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDate {
+    year: i64,
+    month: i64,
+    day: i64,
+}
+impl __XlateDate {
+    fn new(year: i64, month: i64, day: i64) -> Self {
+        if year < 1 || year > 9999 || month < 1 || month > 12 {
+            __xlate_raise("ValueError", "date out of range".to_string());
+        }
+        let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        let dim = match month {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 => {
+                if leap {
+                    29
+                } else {
+                    28
+                }
+            }
+            _ => 0,
+        };
+        if day < 1 || day > dim {
+            __xlate_raise("ValueError", "day is out of range for month".to_string());
+        }
+        Self { year, month, day }
+    }
+    fn isoformat(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn to_ordinal(&self) -> i64 {
+        let y = self.year - if self.month <= 2 { 1 } else { 0 };
+        let era = y.div_euclid(400);
+        let yoe = y - era * 400;
+        let doy = (153 * (self.month + if self.month > 2 { -3 } else { 9 }) + 2) / 5 + self.day - 1;
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        era * 146097 + doe - 305
+    }
+    fn from_ordinal(ord: i64) -> Self {
+        if ord < 1 || ord > 3652059 {
+            __xlate_raise("OverflowError", "date value out of range".to_string());
+        }
+        let z = ord + 305;
+        let era = z.div_euclid(146097);
+        let doe = z - era * 146097;
+        let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+        let y = yoe + era * 400;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let d = doy - (153 * mp + 2) / 5 + 1;
+        let m = mp + if mp < 10 { 3 } else { -9 };
+        let y = y + if m <= 2 { 1 } else { 0 };
+        Self {
+            year: y,
+            month: m,
+            day: d,
+        }
+    }
+}
+impl std::ops::Sub<__XlateDate> for __XlateDate {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
+        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
+    }
+}
+impl std::fmt::Display for __XlateDate {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
 }
 
@@ -362,8 +606,7 @@ impl ContextResult {
         let mut lines: Vec<String> = Vec::new();
         for link in self.links {
             let mut host = urlsplit(link.final_url || link.url).netloc;
-            let mut label =
-                link.title || host[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+            let mut label = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
             lines.push(if !(link.error) {
                 format!("{} {}（{}）", SUCCESS, label, host)
             } else {
@@ -398,7 +641,14 @@ pub fn parse_options(prompt: String) -> ContextOptions {
 
 pub fn extract_urls(text: String) -> Vec<String> {
     let mut urls: Vec<String> = vec![];
-    for raw in _URL_RE.findall(!text.is_empty() || !"".is_empty()) {
+    for raw in _URL_RE.findall({
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }) {
         let mut url = raw.rstrip(_TRAILING);
         if url && !urls.contains(&url) {
             urls.push(url);
@@ -420,7 +670,9 @@ pub fn _is_public_ip(value: String) -> bool {
 
 pub fn _check_url(url: String) {
     let mut parts = urlsplit(url);
-    if !todo!("UNIMPLEMENTED: expression Set is not supported in v1").contains(&parts.scheme) {
+    if !std::collections::HashSet::from(["http".to_string(), "https".to_string()])
+        .contains(&parts.scheme)
+    {
         __xlate_raise(
             "LinkFetchError",
             format!("{}", "http/https以外のリンクは読み込めません。"),
@@ -594,11 +846,11 @@ pub fn _html_to_text(html: String) -> (String, String) {
     }
     let mut root = soup.find("main") || soup.find("article") || soup.body || soup;
     let mut text = _normalize(root.get_text("\n"));
-    if (text.chars().count() as i64) < 200 && soup.body.is_some() && root != soup.body {
+    if ((text).chars().count() as i64) < 200 && soup.body.is_some() && root != soup.body {
         text = _normalize(soup.body.get_text("\n"));
     }
-    if !description.is_empty() && !text.contains(&description) {
-        text = if !text.is_empty() {
+    if description && !text.contains(&description) {
+        text = if !(text).is_empty() {
             format!("{}\n\n{}", description, text)
         } else {
             description
@@ -628,11 +880,12 @@ pub fn _normalize(text: String) -> String {
 pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
     let mut candidates = vec![header_charset];
     let mut meta = re.search(
-        todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1"),
-        __xlate_index(
-            &body,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-        ),
+        vec![
+            99u8, 104u8, 97u8, 114u8, 115u8, 101u8, 116u8, 92u8, 115u8, 42u8, 61u8, 92u8, 115u8,
+            42u8, 91u8, 92u8, 34u8, 39u8, 93u8, 63u8, 40u8, 91u8, 92u8, 119u8, 45u8, 93u8, 43u8,
+            41u8,
+        ],
+        __xlate_slice_vec(&body, None, Some(2048 as i64), None),
         re.IGNORECASE,
     );
     if meta {
@@ -644,7 +897,7 @@ pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
         "euc-jp".to_string(),
     ];
     for enc in candidates {
-        if !(enc.is_some()) {
+        if !((enc).is_some()) {
             continue;
         }
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/ai_context.py:229:8)
@@ -668,7 +921,7 @@ pub fn _pdf_text(data: Vec<u8>) -> String {
                     PdfReader(BytesIO(data))
                         .pages
                         .into_iter()
-                        .map(|page| page.extract_text() || !"".is_empty())
+                        .map(|page| page.extract_text() || !("").is_empty())
                         .join("\n"),
                 ));
                 None
@@ -721,7 +974,7 @@ pub fn _pdf_text(data: Vec<u8>) -> String {
 }
 
 pub async fn fetch_links(urls: Vec<String>) -> Vec<LinkResult> {
-    if !(!urls.is_empty()) {
+    if !(!(urls).is_empty()) {
         return vec![];
     }
     let mut connector = aiohttp.TCPConnector();
@@ -731,15 +984,12 @@ pub async fn fetch_links(urls: Vec<String>) -> Vec<LinkResult> {
 
 pub fn _clip(text: String, limit: i64) -> String {
     text = text.trim().to_string();
-    if (text.chars().count() as i64) <= limit {
+    if ((text).chars().count() as i64) <= limit {
         text
     } else {
         format!(
             "{}{}",
-            __xlate_str_index(
-                &text,
-                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64
-            ),
+            __xlate_slice_str(&text, None, Some(limit - 1 as i64), None),
             "…"
         )
     }
@@ -766,9 +1016,16 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.general.ai.ai_context");
         let mut MAX_FETCH_BYTES = 2 * 1024 * 1024;
-        let mut ALLOWED_PORTS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
-        let mut JST = timezone(timedelta());
-        let mut TEXT_TYPES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+        let mut ALLOWED_PORTS = std::collections::HashSet::from([(), 80, 443]);
+        let mut JST = timezone(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
+        let mut TEXT_TYPES = std::collections::HashSet::from([
+            "application/json".to_string(),
+            "application/ld+json".to_string(),
+            "application/xml".to_string(),
+            "application/xhtml+xml".to_string(),
+            "application/rss+xml".to_string(),
+            "application/atom+xml".to_string(),
+        ]);
         let mut _URL_RE = re.compile("https?://[^\\s<>\\\"'「」『』【】（）()]+", re.IGNORECASE);
         let mut _HISTORY_RE = re.compile("(?<!\\S)--history(?:=(\\d{1,3}))?(?!\\S)", re.IGNORECASE);
         let mut _NOLINK_RE = re.compile("(?<!\\S)--nolink(?!\\S)", re.IGNORECASE);

@@ -115,6 +115,98 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     }
     __chars[__i as usize].to_string()
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -230,12 +322,8 @@ pub fn rank(card: String) -> String {
     if card.as_str() == JOKER {
         JOKER
     } else {
-        __xlate_str_index(
-            &card,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-        )
+        __xlate_slice_str(&card, Some(1 as i64), None, None)
     }
-    .to_string()
 }
 
 pub fn strength(r: String, revolution: bool) -> i64 {
@@ -244,7 +332,7 @@ pub fn strength(r: String, revolution: bool) -> i64 {
     }
     let mut i = ORDER.index(r);
     if revolution {
-        (ORDER.len() as i64) - 1 - i
+        ((ORDER).len() as i64) - 1 - i
     } else {
         i
     }
@@ -270,10 +358,7 @@ pub fn card_label(card: String) -> String {
             .find(|(__k, _)| *__k == __xlate_str_index(&card, 0 as i64).as_str())
             .map(|(_, __v)| *__v)
             .unwrap_or(__xlate_str_index(&card, 0 as i64)),
-        __xlate_str_index(
-            &card,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64
-        )
+        __xlate_slice_str(&card, Some(1 as i64), None, None)
     )
 }
 

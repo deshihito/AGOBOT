@@ -13,7 +13,7 @@ pub fn _words() -> Vec<String> {
         .collect::<Vec<i64>>()
         .into_iter()
         .map(|i| format!("word{}", i))
-        .collect()
+        .collect::<Vec<_>>()
 }
 
 pub fn _key() -> Vec<String> {

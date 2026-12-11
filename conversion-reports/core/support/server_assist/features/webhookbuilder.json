@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 122,
- "full": 88,
+ "full": 89,
  "partial": 7,
  "unsupported": [
   {
@@ -55,10 +55,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/webhookbuilder.py:53:55",
+   "src": "core/support/server_assist/features/webhookbuilder.py:53:44",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:53:69",
@@ -67,10 +67,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/webhookbuilder.py:53:80",
+   "src": "core/support/server_assist/features/webhookbuilder.py:53:69",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:54:42",
@@ -79,10 +79,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/webhookbuilder.py:54:53",
+   "src": "core/support/server_assist/features/webhookbuilder.py:54:42",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:54:67",
@@ -91,16 +91,10 @@
    "reason": "method `group` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/webhookbuilder.py:54:78",
+   "src": "core/support/server_assist/features/webhookbuilder.py:54:67",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/webhookbuilder.py:57:16",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:61:11",
@@ -115,10 +109,10 @@
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/webhookbuilder.py:63:20",
+   "src": "core/support/server_assist/features/webhookbuilder.py:63:15",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:67:0",

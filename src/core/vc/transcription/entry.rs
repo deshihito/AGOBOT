@@ -207,6 +207,7 @@ pub use crate::core::vc::transcription::common::MIN_VOICE_BAND_RATIO;
 pub use crate::core::vc::transcription::common::MIN_VOICE_RATIO;
 pub use crate::core::vc::transcription::common::MIN_VOICE_RMS;
 pub use crate::core::vc::transcription::common::ONSET_FRAMES;
+pub use crate::core::vc::transcription::common::OPUS_SILENCE;
 pub use crate::core::vc::transcription::common::PRE_ROLL_SEC;
 pub use crate::core::vc::transcription::common::SAMPLE_WIDTH;
 pub use crate::core::vc::transcription::common::SILENCE_THRESHOLD_SEC;
@@ -216,7 +217,7 @@ pub use crate::core::vc::transcription::common::TRANSCRIPTION_SAMPLE_RATE;
 pub use crate::core::vc::transcription::common::VAD_AGGRESSIVENESS;
 pub use crate::core::vc::transcription::common::VOICE_BAND_HZ;
 pub use crate::core::vc::transcription::common::VOICE_SNR_RATIO;
-// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger, FRAME_SIZE, DEBUG_DUMP_DIR, BYTES_PER_FRAME, OPUS_SILENCE, _partial, _shared_we, we (core/vc/transcription/entry.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger, FRAME_SIZE, DEBUG_DUMP_DIR, BYTES_PER_FRAME, _partial, _shared_we, we (core/vc/transcription/entry.py:30:0)
 
 pub use crate::core::vc::transcription::dsp::_frame_features;
 pub use crate::core::vc::transcription::dsp::resample_48k_to_16k;

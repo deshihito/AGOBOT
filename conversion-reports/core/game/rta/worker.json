@@ -2,8 +2,8 @@
  "source": "core/game/rta/worker.py",
  "from": "python",
  "to": "rust",
- "total": 310,
- "full": 245,
+ "total": 306,
+ "full": 241,
  "partial": 11,
  "unsupported": [
   {

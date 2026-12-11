@@ -125,10 +125,10 @@ pub use crate::core::support::emojis::VOL;
 
 // UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/spatial.py:36:0)
 
-pub use crate::core::vc::music::hrtf::load_hrtf_tables;
+// UNIMPLEMENTED: project import `core.vc.music.hrtf` has unresolved symbol(s): load_hrtf_tables (core/vc/music/spatial.py:38:0)
 
 pub use crate::core::vc::music::measured::air_absorption_gain;
-pub use crate::core::vc::music::measured::load_speakers;
+// UNIMPLEMENTED: project import `core.vc.music.measured` has unresolved symbol(s): load_speakers (core/vc/music/spatial.py:39:0)
 
 // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/spatial.py:40:0)
 

@@ -183,12 +183,18 @@ pub const PREFIX: &str = "deepaicode::";
 pub const DEFAULT_MODEL: &str = "muse-ember";
 
 pub fn configured_default_model() -> String {
-    !std::env::var(&"DEEPAI_DEFAULT_MODEL")
-        .unwrap_or_else(|_| DEFAULT_MODEL.to_string())
-        .trim()
-        .to_string()
-        .is_empty()
-        || !DEFAULT_MODEL.is_empty()
+    {
+        let __v = (std::env::var(&"DEEPAI_DEFAULT_MODEL")
+            .unwrap_or_else(|_| DEFAULT_MODEL.to_string())
+            .trim()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            DEFAULT_MODEL
+        }
+    }
 }
 
 pub fn default_prefixed_model() -> String {
@@ -214,26 +220,41 @@ pub const _SYSTEM_FALLBACK: &str =
 // UNIMPLEMENTED: class DeepAICodeBusy: inheritance from DeepAICodeError is not supported in v1 (core/general/ai/ai_deepai_code.py:71:0)
 
 pub fn api_key() -> String {
-    !std::env::var(&"DEEPAI_CODE_API_KEY")
-        .unwrap_or_else(|_| "".to_string())
-        .trim()
-        .to_string()
-        .is_empty()
-        || !std::env::var(&"DEEPAI_API_KEY")
+    {
+        let __v = (std::env::var(&"DEEPAI_CODE_API_KEY")
             .unwrap_or_else(|_| "".to_string())
             .trim()
-            .to_string()
-            .is_empty()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            std::env::var(&"DEEPAI_API_KEY")
+                .unwrap_or_else(|_| "".to_string())
+                .trim()
+                .to_string()
+        }
+    }
 }
 
 pub fn _base_url() -> String {
-    !std::env::var(&"DEEPAI_CODE_BASE_URL")
-        .unwrap_or_else(|_| BASE_URL.to_string())
-        .trim()
-        .to_string()
-        .rstrip("/")
-        .is_empty()
-        || !BASE_URL.is_empty()
+    {
+        let __v = ({
+            let __chars = "/";
+            std::env::var(&"DEEPAI_CODE_BASE_URL")
+                .unwrap_or_else(|_| BASE_URL.to_string())
+                .trim()
+                .to_string()
+                .trim_end_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        })
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            BASE_URL
+        }
+    }
 }
 
 pub fn _raw_machine_id() -> String {
@@ -253,10 +274,10 @@ pub fn machine_fingerprint() -> String {
         .collect::<Vec<String>>()
         .join("")
         .to_lowercase();
-    if !(!raw.is_empty()) {
+    if !(!(raw).is_empty()) {
         return "".to_string();
     }
-    hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    hashlib.sha256(raw.as_bytes().to_vec()).hexdigest()
 }
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_deepai_code.py:114:0)
@@ -283,7 +304,7 @@ pub fn _retry_after(value: Option<String>) -> f64 {
 // UNIMPLEMENTED: function fetch_models: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_deepai_code.py:275:0)
 
 pub async fn model_choices() -> Vec<HashMap<String, String>> {
-    if !(!api_key().is_empty()) {
+    if !(!(api_key()).is_empty()) {
         return vec![];
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `DeepAICodeError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/ai/ai_deepai_code.py:296:4)
@@ -291,25 +312,44 @@ pub async fn model_choices() -> Vec<HashMap<String, String>> {
         .into_iter()
         .map(|model| {
             HashMap::from([
-                ("id", format!("{}{}", PREFIX, model["id"])),
-                ("name", format!("DeepAI Code · {}", model["name"])),
+                ("id".to_string(), format!("{}{}", PREFIX, model["id"])),
+                (
+                    "name".to_string(),
+                    format!("DeepAI Code · {}", model["name"]),
+                ),
             ])
         })
-        .collect()
+        .collect::<Vec<_>>()
 }
 
 pub fn model_name(model_id: Option<String>) -> String {
-    let mut bare = model_id.is_some() || !"".is_empty().removeprefix(PREFIX);
+    let mut bare = {
+        let __v = (model_id).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .removeprefix(PREFIX);
     for model in _models_cache {
         if model["id"] == bare {
             return format!("{}", model["name"]);
         }
     }
-    bare || !"DeepAI Code".is_empty()
+    bare || !("DeepAI Code").is_empty()
 }
 
 pub fn supports_images(model_id: String) -> bool {
-    let mut bare = !model_id.is_empty() || !"".is_empty().removeprefix(PREFIX);
+    let mut bare = {
+        let __v = (model_id).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .removeprefix(PREFIX);
     _models_cache
         .into_iter()
         .any(|model| *model["id"] == bare && *model.get("supports_images"))

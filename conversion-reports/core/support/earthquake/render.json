@@ -2,8 +2,8 @@
  "source": "core/support/earthquake/render.py",
  "from": "python",
  "to": "rust",
- "total": 126,
- "full": 119,
+ "total": 128,
+ "full": 122,
  "partial": 1,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group_points` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/render.py:62:20",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/support/earthquake/render.py:66:0",

@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_language.py",
  "from": "python",
  "to": "rust",
- "total": 59,
- "full": 35,
- "partial": 8,
+ "total": 55,
+ "full": 31,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_gvc_language.py:14:0",
@@ -85,18 +85,6 @@
    "reason": "inheritance from StoreResetCase is not supported in v1"
   },
   {
-   "src": "tests/test_gvc_language.py:20:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_language.py:23:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_gvc_language.py:273:4",
    "node": "Call",
    "rule": null,
@@ -129,6 +117,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_gvc_language.py:20:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_gvc_language.py:22:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -139,6 +133,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_gvc_language.py:23:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

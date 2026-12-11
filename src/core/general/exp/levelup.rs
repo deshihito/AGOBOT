@@ -137,7 +137,7 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
             pick = (path, cjk);
             break;
         }
-        if pick[0 as usize] {
+        if (pick).0 {
             break;
         }
     }
@@ -161,7 +161,7 @@ pub fn _levelup_pick_display_font() -> Option<String> {
         break;
     }
     if chosen.is_none() {
-        chosen = _levelup_pick_font()[0 as usize];
+        chosen = (_levelup_pick_font()).0;
     }
     let mut _LEVELUP_DISPLAY_PICK = chosen;
     chosen
@@ -175,12 +175,14 @@ pub fn _levelup_pick_display_font() -> Option<String> {
 
 pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
     let mut out = vec![];
-    for ch in (if !name.is_empty() || !"".is_empty() {
-        "True"
-    } else {
-        "False"
+    for ch in format!("{}", {
+        let __v = (name).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
     })
-    .to_string()
     .chars()
     .map(|__c| __c.to_string())
     {
@@ -205,20 +207,26 @@ pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
 
 pub fn levelup_xp_info(chat_exp: i64, vc_exp: i64) -> (f64, i64, i64) {
     let (_, mut ccur, mut cneed) = level_from_exp(
-        (if (chat_exp != 0) || (0 != 0) {
-            1i64
-        } else {
-            0i64
-        }),
+        ({
+            let __v = (chat_exp).clone();
+            if (__v != 0) {
+                __v
+            } else {
+                0
+            }
+        } as i64),
         CHAT_EXP_BASE,
         CHAT_EXP_RATIO,
     );
     let (_, mut vcur, mut vneed) = level_from_exp(
-        (if (vc_exp != 0) || (0 != 0) {
-            1i64
-        } else {
-            0i64
-        }),
+        ({
+            let __v = (vc_exp).clone();
+            if (__v != 0) {
+                __v
+            } else {
+                0
+            }
+        } as i64),
         VC_EXP_BASE,
         VC_EXP_RATIO,
     );
@@ -257,7 +265,14 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let (mut LEVELUP_CARD_W, mut LEVELUP_CARD_H) = (1000, 360);
         let mut _LEVELUP_CJK_FONTS = (
-            std::env::var(&"LEVELUP_FONT_PATH").ok().is_some() || !"".is_empty(),
+            {
+                let __v = (std::env::var(&"LEVELUP_FONT_PATH").ok()).clone();
+                if __v.is_some() {
+                    __v
+                } else {
+                    ""
+                }
+            },
             format!(
                 "{}",
                 __truediv(
@@ -285,7 +300,14 @@ pub fn main() {
             "/usr/share/fonts/truetype/takao-gothic/TakaoPGothic.ttf",
         );
         let mut _LEVELUP_DISPLAY_FONTS = (
-            std::env::var(&"LEVELUP_DISPLAY_FONT_PATH").ok().is_some() || !"".is_empty(),
+            {
+                let __v = (std::env::var(&"LEVELUP_DISPLAY_FONT_PATH").ok()).clone();
+                if __v.is_some() {
+                    __v
+                } else {
+                    ""
+                }
+            },
             format!(
                 "{}",
                 __truediv(

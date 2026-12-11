@@ -2,9 +2,9 @@
  "source": "core/support/command_control.py",
  "from": "python",
  "to": "rust",
- "total": 94,
- "full": 71,
- "partial": 9,
+ "total": 97,
+ "full": 74,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/support/command_control.py:73:0",
@@ -79,12 +79,6 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/command_control.py:42:28",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "core/support/command_control.py:163:19",
    "node": "Call",
    "rule": "py-call-default",
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/command_control.py:42:28",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/command_control.py:55:29",

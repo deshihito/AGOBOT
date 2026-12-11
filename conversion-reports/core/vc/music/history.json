@@ -2,21 +2,15 @@
  "source": "core/vc/music/history.py",
  "from": "python",
  "to": "rust",
- "total": 131,
- "full": 110,
- "partial": 8,
+ "total": 129,
+ "full": 108,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/music/history.py:17:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/history.py:47:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/vc/music/history.py:58:11",
@@ -127,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/history.py:47:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

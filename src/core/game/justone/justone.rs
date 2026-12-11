@@ -178,12 +178,14 @@ pub fn normalize(text: String) -> String {
     unicodedata
         .normalize(
             "NFKC",
-            (if !text.is_empty() || !"".is_empty() {
-                "True"
-            } else {
-                "False"
-            })
-            .to_string(),
+            format!("{}", {
+                let __v = (text).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    ""
+                }
+            }),
         )
         .replace(" ", "")
         .replace("　", "")

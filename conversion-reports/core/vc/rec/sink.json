@@ -82,7 +82,7 @@
    "src": "core/vc/rec/sink.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.rec.common` has unresolved symbol(s): BYTES_PER_SECOND, FRAME_SIZE, OPUS_SILENCE, RESYNC_THRESHOLD_BYTES"
+   "reason": "project import `core.vc.rec.common` has unresolved symbol(s): BYTES_PER_SECOND, FRAME_SIZE, RESYNC_THRESHOLD_BYTES"
   },
   {
    "src": "core/vc/rec/sink.py:32:0",

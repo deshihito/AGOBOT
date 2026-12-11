@@ -99,6 +99,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -205,7 +297,7 @@ pub fn role_id(role: String, use_slug: Option<bool>) -> String {
     } else {
         use_slug
     } {
-        if __data_ROLE_IDS().get(role) {
+        if (__data_ROLE_IDS().get(&role).cloned()).is_some() {
             return __data_ROLE_IDS()
                 .get(&role)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", role)))
@@ -216,7 +308,7 @@ pub fn role_id(role: String, use_slug: Option<bool>) -> String {
 }
 
 pub fn role_url(role: Option<String>) -> String {
-    if role.is_some() {
+    if (role).is_some() {
         format!("{}/{}", ROLE_GUIDE_BASE_URL, role_id(role, ()))
     } else {
         ROLE_GUIDE_BASE_URL
@@ -224,7 +316,7 @@ pub fn role_url(role: Option<String>) -> String {
 }
 
 pub fn team_of(role: String) -> String {
-    __data__roles().get(&role).cloned().unwrap_or(("不明", ""))[0 as usize]
+    (__data__roles().get(&role).cloned().unwrap_or(("不明", ""))).0
 }
 
 pub fn win_condition(role: String) -> String {
@@ -272,12 +364,13 @@ pub fn guide_text(role: String) -> String {
     guide_fields(role)
         .iter()
         .cloned()
-        .map(|name, value| {
-            format!(
+        .filter_map(|__comp_item| {
+            let (name, value) = __comp_item.clone();
+            Some(format!(
                 "🔰 {}: {}",
                 name,
-                value[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-            )
+                __xlate_slice_str(&value, None, Some(3900 as i64), None)
+            ))
         })
         .join("\n")
 }
@@ -289,7 +382,7 @@ pub fn phase_text(phase: String, role: Option<String>) -> (String, String) {
         .map(|(_, __v)| *__v)
         .unwrap_or(("❓ このフェーズ", "画面の案内に従ってください。"));
     let mut lines = vec![body];
-    if role.is_some() {
+    if (role).is_some() {
         let mut heading = if phase.as_str() == "night" {
             format!("あなた（{}）の今夜やること", role)
         } else {
@@ -311,9 +404,13 @@ pub fn phase_text(phase: String, role: Option<String>) -> (String, String) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut WOLF_SIDE = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
+        let mut WOLF_SIDE = frozenset(std::collections::HashSet::from([
+            "人狼".to_string(),
+            "デカ狼".to_string(),
+            "狂人".to_string(),
+            "狂信者".to_string(),
+            "ヤンデレ".to_string(),
+        ]));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -105,6 +105,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -180,7 +272,7 @@ pub const SITE_URL: &str = "https://www.gdeltproject.org/";
 pub fn __data_TOPICS() -> &'static HashMap<String, (String, String)> {
     static DATA: std::sync::OnceLock<HashMap<String, (String, String)>> =
         std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([("top", ("日本のニュース", "sourcecountry:JA sourcelang:japanese")), ("politics", ("政治", "(politics OR government OR election OR parliament OR diplomacy) sourcelang:japanese")), ("business", ("経済", "(economy OR market OR stocks OR trade OR inflation) sourcelang:japanese")), ("world", ("国際", "(summit OR \"foreign minister\" OR ukraine OR \"middle east\" OR nato OR \"un security council\") sourcelang:japanese")), ("sports", ("スポーツ", "(baseball OR soccer OR olympics OR \"world cup\" OR tennis) sourcelang:japanese")), ("disaster", ("防災", "(earthquake OR typhoon OR tsunami OR flood OR evacuation) sourcecountry:JA sourcelang:japanese"))]))
+    DATA.get_or_init(|| HashMap::from([("top".to_string(), ("日本のニュース", "sourcecountry:JA sourcelang:japanese")), ("politics".to_string(), ("政治", "(politics OR government OR election OR parliament OR diplomacy) sourcelang:japanese")), ("business".to_string(), ("経済", "(economy OR market OR stocks OR trade OR inflation) sourcelang:japanese")), ("world".to_string(), ("国際", "(summit OR \"foreign minister\" OR ukraine OR \"middle east\" OR nato OR \"un security council\") sourcelang:japanese")), ("sports".to_string(), ("スポーツ", "(baseball OR soccer OR olympics OR \"world cup\" OR tennis) sourcelang:japanese")), ("disaster".to_string(), ("防災", "(earthquake OR typhoon OR tsunami OR flood OR evacuation) sourcecountry:JA sourcelang:japanese"))]))
 }
 
 // UNIMPLEMENTED: class RateLimited: inheritance from Exception is not supported in v1 (core/general/news/feeds.py:54:0)
@@ -226,28 +318,18 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
         if !(entry.is_object()) {
             continue;
         }
-        let mut title = (if entry.get("title") || !"".is_empty() {
-            "True"
-        } else {
-            "False"
-        })
-        .to_string()
-        .trim()
-        .to_string();
-        let mut link = (if entry.get("url") || !"".is_empty() {
-            "True"
-        } else {
-            "False"
-        })
-        .to_string()
-        .trim()
-        .to_string();
-        if !(!title.is_empty()) || !(!link.is_empty()) || seen_links.contains(&link) {
+        let mut title = format!("{}", entry.get("title") || !("").is_empty())
+            .trim()
+            .to_string();
+        let mut link = format!("{}", entry.get("url") || !("").is_empty())
+            .trim()
+            .to_string();
+        if !(!(title).is_empty()) || !(!(link).is_empty()) || seen_links.contains(&link) {
             continue;
         }
         seen_links.add(link);
         items.push(NewsItem::new());
-        if (items.len() as i64) >= limit {
+        if ((items).len() as i64) >= limit {
             break;
         }
     }
@@ -261,7 +343,7 @@ pub fn select_new(
     seen_links: Vec<String>,
     cap: i64,
 ) -> (Vec<NewsItem>, bool) {
-    if !(!seen_links.is_empty()) {
+    if !(!(seen_links).is_empty()) {
         return (vec![], true);
     }
     let mut seen = set(seen_links);
@@ -269,10 +351,10 @@ pub fn select_new(
         .iter()
         .filter(|item| !seen.contains(&(**item).link))
         .map(|item| *item)
-        .collect();
+        .collect::<Vec<_>>();
     fresh.reverse();
-    if (fresh.len() as i64) > cap {
-        fresh = fresh[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+    if ((fresh).len() as i64) > cap {
+        fresh = __xlate_slice_vec(&fresh, Some(-cap as i64), None, None);
     }
     (fresh, false)
 }
@@ -295,24 +377,37 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
             let mut title = _child_text(entry, format!("{}title", ATOM_NS));
             let mut link = "";
             for link_elem in entry.findall(format!("{}link", ATOM_NS)) {
-                let mut rel = link_elem.get("rel") || !"alternate".is_empty();
+                let mut rel = link_elem.get("rel") || !("alternate").is_empty();
                 if rel == "alternate" && link_elem.get("href") {
                     link = link_elem.get("href", "").strip();
                     break;
                 }
             }
-            if !(!link.is_empty()) {
+            if !(!(link).is_empty()) {
                 let mut first = entry.find(format!("{}link", ATOM_NS));
                 if first.is_some() {
-                    link = first.get("href") || !"".is_empty().strip();
+                    link = first.get("href") || !("").is_empty().strip();
                 }
             }
-            let mut published = !_child_text(entry, format!("{}published", ATOM_NS)).is_empty()
-                || !_child_text(entry, format!("{}updated", ATOM_NS)).is_empty();
-            if !title.is_empty() && !link.is_empty() {
+            let mut published = {
+                let __v = (_child_text(entry, format!("{}published", ATOM_NS))).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    _child_text(entry, format!("{}updated", ATOM_NS))
+                }
+            };
+            if {
+                let __v = (title).clone();
+                if !__v.is_empty() {
+                    link
+                } else {
+                    __v
+                }
+            } {
                 items.push(NewsItem::new());
             }
-            if (items.len() as i64) >= limit {
+            if ((items).len() as i64) >= limit {
                 break;
             }
         }
@@ -325,17 +420,26 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
     for entry in channel.findall("item") {
         let mut title = _child_text(entry, "title".to_string());
         let mut link = _child_text(entry, "link".to_string());
-        if !(!link.is_empty()) {
+        if !(!(link).is_empty()) {
             let mut guid = entry.find("guid");
             if guid.is_some() && guid.get("isPermaLink") != "false" {
-                link = guid.text || !"".is_empty().strip();
+                link = guid.text || !("").is_empty().strip();
             }
         }
         let mut published = _child_text(entry, "pubDate".to_string());
-        if !title.is_empty() && !link.is_empty() {
+        if !({
+            let __v = (title).clone();
+            if !__v.is_empty() {
+                link
+            } else {
+                __v
+            }
+        })
+        .is_empty()
+        {
             items.push(NewsItem::new());
         }
-        if (items.len() as i64) >= limit {
+        if ((items).len() as i64) >= limit {
             break;
         }
     }
@@ -343,13 +447,13 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
         .iter()
         .filter(|item| (**item).published.is_some())
         .map(|item| *item)
-        .collect();
+        .collect::<Vec<_>>();
     let mut undated = items
         .iter()
         .filter(|item| (**item).published.is_none())
         .map(|item| *item)
-        .collect();
-    dated.sort();
+        .collect::<Vec<_>>();
+    dated.sort_by_cached_key(|item| std::cmp::Reverse((*item).published));
     dated + undated
 }
 

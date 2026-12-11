@@ -2,9 +2,9 @@
  "source": "tests/test_shogi_self_drawn.py",
  "from": "python",
  "to": "rust",
- "total": 45,
- "full": 29,
- "partial": 7,
+ "total": 41,
+ "full": 25,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_shogi_self_drawn.py:11:0",
@@ -43,18 +43,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_shogi_self_drawn.py:16:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_shogi_self_drawn.py:19:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_shogi_self_drawn.py:75:4",
    "node": "Call",
    "rule": null,
@@ -81,6 +69,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_shogi_self_drawn.py:16:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_shogi_self_drawn.py:18:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -91,6 +85,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:19:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

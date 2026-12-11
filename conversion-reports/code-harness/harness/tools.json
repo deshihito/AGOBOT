@@ -2,9 +2,9 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 182,
- "full": 135,
- "partial": 7,
+ "total": 196,
+ "full": 151,
+ "partial": 9,
  "unsupported": [
   {
    "src": "code-harness/harness/tools.py:14:0",
@@ -49,12 +49,6 @@
    "reason": "method `search` has no rule"
   },
   {
-   "src": "code-harness/harness/tools.py:50:16",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "code-harness/harness/tools.py:53:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -97,6 +91,12 @@
    "reason": "method `get` has no rule"
   },
   {
+   "src": "code-harness/harness/tools.py:385:12",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+  },
+  {
    "src": "code-harness/harness/tools.py:386:11",
    "node": "MethodCall",
    "rule": null,
@@ -115,28 +115,16 @@
    "reason": "module function `base64.urlsafe_b64decode` has no rule"
   },
   {
-   "src": "code-harness/harness/tools.py:388:45",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "code-harness/harness/tools.py:388:43",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "code-harness/harness/tools.py:388:65",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/tools.py:388:63",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/tools.py:389:19",
@@ -229,18 +217,6 @@
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "code-harness/harness/tools.py:33:17",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
-   "src": "code-harness/harness/tools.py:36:12",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "code-harness/harness/tools.py:461:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -277,6 +253,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/tools.py:33:17",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/tools.py:36:12",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

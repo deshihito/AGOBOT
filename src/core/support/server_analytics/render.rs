@@ -124,14 +124,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    __chars[__i as usize].to_string()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Debug, Default)]
 struct __XlateStringIO {
@@ -320,76 +403,7 @@ pub const WEEKDAY_LABELS: &[&str] = &["月", "火", "水", "木", "金", "土", 
 
 pub const _EMOJI_FONT_SIZE: i64 = 109;
 
-pub fn _emoji_font() -> bool {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_analytics/render.py:48:4)
-    if _emoji_font_cache.is_none() {
-        let mut _emoji_font_cache = false;
-        // project import `core.support` resolved via crate::
-        let mut path = __truediv(
-            (__truediv(
-                (__truediv(
-                    (crate::core::support::data_paths::repo_root() as f64),
-                    ("assets" as f64),
-                ) as f64),
-                ("fonts" as f64),
-            ) as f64),
-            ("NotoColorEmoji.ttf" as f64),
-        );
-        if path.is_file() {
-            {
-                __xlate_install_exc_hook();
-                let mut __try_ret_1: Option<bool> = None;
-                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_0 =
-                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                        _emoji_font_cache =
-                            ImageFont.truetype(format!("{}", path), _EMOJI_FONT_SIZE);
-                        None
-                    }));
-                match __try_res_0 {
-                    Ok(__r) => {
-                        if __r.is_some() {
-                            __try_ret_1 = __r;
-                        } else {
-                        }
-                    }
-                    Err(__payload) => {
-                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                            let __exc = __exc.clone();
-                            if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_3 = std::panic::catch_unwind(
-                                    std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                        _emoji_font_cache = false;
-                                        None
-                                    }),
-                                );
-                                match __h_res_3 {
-                                    Ok(__hr) => {
-                                        __try_ret_1 = __hr;
-                                    }
-                                    Err(__hp) => {
-                                        __try_pend_2 = Some(__hp);
-                                    }
-                                }
-                            } else {
-                                __try_pend_2 = Some(__payload);
-                            }
-                        } else {
-                            __try_pend_2 = Some(__payload);
-                        }
-                    }
-                }
-                if let Some(__p) = __try_pend_2 {
-                    std::panic::resume_unwind(__p);
-                }
-                if let Some(__v) = __try_ret_1 {
-                    return __v;
-                }
-            }
-        }
-    }
-    _emoji_font_cache || ()
-}
+// UNIMPLEMENTED: return type of `_emoji_font` cannot be determined uniquely from its return statements (core/support/server_analytics/render.py:46:0)
 
 // UNIMPLEMENTED: function `_draw_emoji_key` has unannotated parameter(s): img, draw (core/support/server_analytics/render.py:63:0)
 
@@ -496,15 +510,12 @@ impl HeatmapImage {
 // UNIMPLEMENTED: function `_period_text` has unannotated parameter(s): start, end (core/support/server_analytics/render.py:111:0)
 
 pub fn _started_text(started_at: String) -> String {
-    if !(!started_at.is_empty()) {
+    if !(!(started_at).is_empty()) {
         return "".to_string();
     }
     format!(
         "収集開始 {}",
-        __xlate_str_index(
-            &started_at,
-            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64
-        )
+        __xlate_slice_str(&started_at, None, Some(10 as i64), None)
     )
 }
 
@@ -551,7 +562,7 @@ pub fn _overview_version(data: OverviewImage) -> String {
         ))
         .encode("utf-8", "ignore"),
     );
-    h.hexdigest()[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
 }
 
 pub fn _draw_overview(data: OverviewImage) -> Vec<u8> {
@@ -615,7 +626,7 @@ pub fn _heatmap_version(data: HeatmapImage) -> String {
         ))
         .encode("utf-8", "ignore"),
     );
-    h.hexdigest()[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
 }
 
 // UNIMPLEMENTED: return type of `_heat_color` cannot be determined uniquely from its return statements (core/support/server_analytics/render.py:333:0)
@@ -643,12 +654,11 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
         subtexts,
     );
     let mut matrix = data.matrix
-        || !(0..7)
+        || (0..7)
             .collect::<Vec<i64>>()
             .into_iter()
             .map(|_| vec![0] * 24)
-            .collect()
-            .is_empty();
+            .collect::<Vec<_>>();
     let mut peak = max(matrix.into_iter().map(|row| if row { max(row) } else { 0 })) || (0 != 0);
     let mut grid_x0 = MARGIN + label_w;
     let mut axis_font = _font(20);
@@ -668,13 +678,13 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
         let mut cy = grid_top + weekday * cell_h;
         let mut label = WEEKDAY_LABELS[weekday as usize];
         draw.text((MARGIN + 6, cy + __floordiv(cell_h, 2) - 13), label);
-        let mut row = if weekday < (matrix.len() as i64) {
+        let mut row = if weekday < ((matrix).len() as i64) {
             matrix[weekday as usize]
         } else {
             vec![0] * 24
         };
         for hour in 0..24 {
-            let mut value = if hour < (row.len() as i64) {
+            let mut value = if hour < ((row).len() as i64) {
                 row[hour as usize]
             } else {
                 0

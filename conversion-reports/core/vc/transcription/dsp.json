@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 214,
- "full": 154,
+ "full": 155,
  "partial": 7,
  "unsupported": [
   {
@@ -121,10 +121,10 @@
    "reason": "module function `np.frombuffer` has no rule"
   },
   {
-   "src": "core/vc/transcription/dsp.py:67:13",
+   "src": "core/vc/transcription/dsp.py:67:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/transcription/dsp.py:67:11",
@@ -211,16 +211,10 @@
    "reason": "module function `np.frombuffer` has no rule"
   },
   {
-   "src": "core/vc/transcription/dsp.py:91:15",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
-  },
-  {
-   "src": "core/vc/transcription/dsp.py:94:23",
+   "src": "core/vc/transcription/dsp.py:94:11",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/transcription/dsp.py:94:11",
@@ -271,10 +265,10 @@
    "reason": "module function `np.convolve` has no rule"
   },
   {
-   "src": "core/vc/transcription/dsp.py:100:62",
+   "src": "core/vc/transcription/dsp.py:100:20",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/transcription/dsp.py:102:16",

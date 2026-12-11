@@ -118,6 +118,8 @@ pub const SAMPLE_WIDTH: i64 = 2;
 
 pub const STATUS_UPDATE_INTERVAL: f64 = 5.0;
 
+pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];
+
 // UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/rec/common.py:68:0)
 
 pub const NOTE_NAMES_SHARP: &[&str] = &[
@@ -135,6 +137,5 @@ pub fn main() {
     let mut MIN_SAVE_BYTES = (0.2 * (BYTES_PER_SECOND as f64) as i64);
     let mut RECORD_LIMIT_SECONDS = 30 * 60;
     let mut RESYNC_THRESHOLD_BYTES = 5 * BYTES_PER_SECOND;
-    let mut OPUS_SILENCE = todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1");
     patch_voice_recv_client();
 }

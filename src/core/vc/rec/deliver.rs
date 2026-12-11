@@ -410,12 +410,7 @@ impl DeliverMixin {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/rec/deliver.py:148:8)
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/rec/deliver.py:163:8)
         if proc.returncode != 0 || !(stdout) {
-            logger.warning(
-                "[REC] ffmpeg 変換失敗 (rc=%s): %s",
-                proc.returncode,
-                stderr.decode("utf-8")
-                    [todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
-            );
+            logger.warning("[REC] ffmpeg 変換失敗 (rc=%s): %s", proc.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
             return None;
         }
         self._ffmpeg_available = true;

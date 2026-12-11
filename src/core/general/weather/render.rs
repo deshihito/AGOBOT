@@ -254,12 +254,14 @@ pub fn _clean_weather_text(text: String) -> String {
     let mut cleaned = regex::Regex::new(&"[\\u3000\\s]+")
         .unwrap()
         .replace_all(
-            &(if !text.is_empty() || !"".is_empty() {
-                "True"
-            } else {
-                "False"
-            })
-            .to_string(),
+            &format!("{}", {
+                let __v = (text).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    ""
+                }
+            }),
             " ".as_str(),
         )
         .into_owned()

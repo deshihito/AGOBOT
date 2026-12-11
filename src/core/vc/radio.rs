@@ -161,6 +161,8 @@ impl RadioState {
 pub fn main() {
     let mut logger = __XlateLogger::new("core.vc.radio");
     // UNIMPLEMENTED: annotated assignment `STATIONS` has an unsupported type annotation (core/vc/radio.py:52:0)
-    let mut STATION_BY_ID: HashMap<String, Station> =
-        todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+    let mut STATION_BY_ID: HashMap<String, Station> = STATIONS
+        .into_iter()
+        .map(|s| (s.id, s))
+        .collect::<std::collections::HashMap<_, _>>();
 }

@@ -2,8 +2,8 @@
  "source": "core/support/allstats/cog.py",
  "from": "python",
  "to": "rust",
- "total": 29,
- "full": 16,
+ "total": 31,
+ "full": 19,
  "partial": 4,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `is_all_stats_allowed` has unannotated parameter(s): ctx"
-  },
-  {
-   "src": "core/support/allstats/cog.py:27:17",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/support/allstats/cog.py:30:0",

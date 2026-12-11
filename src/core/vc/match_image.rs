@@ -397,7 +397,7 @@ pub fn render_match_card(
         let mut icon_img = _circle_icon(
             icon,
             if name {
-                name[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+                todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
             } else {
                 "?"
             },
@@ -411,20 +411,20 @@ pub fn render_match_card(
         );
         let mut name_font = _fit_font(
             draw,
-            name || !"サーバー".is_empty(),
+            name || !("サーバー").is_empty(),
             "MPLUSRounded1c-Regular.ttf".to_string(),
             30,
             16,
             360,
         );
-        bbox = draw.textbbox((0, 0), name || !"サーバー".is_empty());
+        bbox = draw.textbbox((0, 0), name || !("サーバー").is_empty());
         draw.text(
             (
                 cx - __truediv((bbox[2 as usize] - bbox[0 as usize] as f64), 2.0)
                     - bbox[0 as usize],
                 cy + __floordiv(icon_size, 2) + 14,
             ),
-            name || !"サーバー".is_empty(),
+            name || !("サーバー").is_empty(),
         );
         if count.is_some() {
             let mut count_text = format!("{}人が参加中", count);

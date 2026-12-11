@@ -86,7 +86,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn default_path() -> Path {
-    std::path::PathBuf::from(os.environ.get("GAME_RECORDS_PATH") || _DEFAULT_PATH)
+    std::path::PathBuf::from(std::env::var(&"GAME_RECORDS_PATH").ok() || _DEFAULT_PATH)
 }
 
 pub fn flash_setting_key(count: i64, digits: i64, interval: f64) -> String {

@@ -2,9 +2,9 @@
  "source": "core/general/circulation/worldbox_economy.py",
  "from": "python",
  "to": "rust",
- "total": 90,
- "full": 70,
- "partial": 4,
+ "total": 120,
+ "full": 100,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/general/circulation/worldbox_economy.py:56:0",
@@ -61,22 +61,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/circulation/worldbox_economy.py:100:25",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "core/general/circulation/worldbox_economy.py:102:17",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/circulation/worldbox_economy.py:102:27",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/general/circulation/worldbox_economy.py:107:11",
@@ -85,22 +73,10 @@
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/circulation/worldbox_economy.py:107:21",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
    "src": "core/general/circulation/worldbox_economy.py:139:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/circulation/worldbox_economy.py:139:31",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -127,6 +103,30 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:100:25",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:102:27",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:107:21",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:139:31",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -238,5 +238,5 @@ pub use crate::core::general::shortcuts::ShortcutsMixin;
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.general"));
     let mut SHORTCUT_ROOTS = action_registry.build_shortcut_roots();
-    let mut RTA_BOARD_PRESETS = serde_json::json!({ "bump_leaderboard": serde_json::json!({  }), "up_leaderboard": serde_json::json!({  }), "bump_global_leaderboard": HashMap::from([("scope", "global")]), "up_global_leaderboard": HashMap::from([("scope", "global")]), "bump_slowest": HashMap::from([("slowest", true)]), "up_slowest": HashMap::from([("slowest", true)]), "bump_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }), "up_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }) });
+    let mut RTA_BOARD_PRESETS = serde_json::json!({ "bump_leaderboard": serde_json::json!({  }), "up_leaderboard": serde_json::json!({  }), "bump_global_leaderboard": HashMap::from([("scope".to_string(), "global")]), "up_global_leaderboard": HashMap::from([("scope".to_string(), "global")]), "bump_slowest": HashMap::from([("slowest".to_string(), true)]), "up_slowest": HashMap::from([("slowest".to_string(), true)]), "bump_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }), "up_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }) });
 }

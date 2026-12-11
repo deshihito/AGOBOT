@@ -189,15 +189,19 @@ pub const DEFAULT_LIMIT: i64 = 1000;
 // UNIMPLEMENTED: class RPCRequest: inheritance from BaseModel is not supported in v1 (api/app.py:93:0)
 
 pub fn _unauthorized(authorization: Option<String>) {
-    let mut expected = os.environ.get("BOT_API_KEY", "");
-    let mut provided = authorization.is_some() || !"".is_empty();
-    if !(expected)
-        || !(provided.startswith("Bearer "))
-        || !(hmac.compare_digest(
-            provided[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
-            expected,
-        ))
-    {
+    let mut expected = {
+        let __d = "".to_string();
+        std::env::var(&"BOT_API_KEY").unwrap_or(__d)
+    };
+    let mut provided = {
+        let __v = (authorization).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    };
+    if !(expected) || !(provided.startswith("Bearer ")) || !(hmac.compare_digest(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), expected)) {
         __xlate_raise("HTTPException", String::new());
     }
 }
@@ -234,8 +238,16 @@ pub fn __data__primary_key_cache() -> &'static HashMap<String, (f64, Vec<String>
 
 // UNIMPLEMENTED: decorator `@asynccontextmanager` is unsupported by default (api/app.py:310:0)
 pub async fn lifespan(app: FastAPI) {
-    let mut dsn = os.environ.get("DATABASE_URL", "").strip();
-    let mut api_key = os.environ.get("BOT_API_KEY", "").strip();
+    let mut dsn = {
+        let __d = "".to_string();
+        std::env::var(&"DATABASE_URL").unwrap_or(__d)
+    }
+    .strip();
+    let mut api_key = {
+        let __d = "".to_string();
+        std::env::var(&"BOT_API_KEY").unwrap_or(__d)
+    }
+    .strip();
     if !(dsn) || !(api_key) {
         __xlate_raise(
             "RuntimeError",
@@ -362,16 +374,50 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut log = __XlateLogger::new("api.app");
-        let mut TABLES = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
-        let mut RPC_ARGUMENTS = serde_json::json!({ "transfer_coins": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "record_bump_rta_best": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "record_bump_rta_worst": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "get_bump_rta_global_ranking": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "get_bump_rta_global_slowest_ranking": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "get_bump_rta_global_combined_ranking": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "get_bump_rta_global_combined_slowest_ranking": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "get_bump_rta_record_ranks": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "party_game_record_win": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "economy_pool_seed": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "economy_pool_pay_house": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "economy_pool_refund_house": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "economy_pool_add_loss": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "economy_pool_pay": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")), "economy_pool_refund": frozenset(todo!("UNIMPLEMENTED: expression Set is not supported in v1")) });
-        let mut RPC_SCALAR_RESULTS = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
-        let mut FILTER_OPERATORS = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
+        let mut TABLES = frozenset(std::collections::HashSet::from([
+            "bot_kv".to_string(),
+            "users".to_string(),
+            "transaction_history".to_string(),
+            "bump_rta_settings".to_string(),
+            "bump_rta_records".to_string(),
+            "bump_rta_worst_records".to_string(),
+            "bump_rta_events".to_string(),
+            "bump_rta_pending".to_string(),
+            "bump_rta_reminders".to_string(),
+            "jinrou_ratings".to_string(),
+            "fujo_users".to_string(),
+            "fujo_activities".to_string(),
+            "playlists".to_string(),
+            "user_music_playlists".to_string(),
+            "party_game_ranking".to_string(),
+            "party_game_monthly_ranking".to_string(),
+            "luna_ai_memories".to_string(),
+            "luna_ai_turns".to_string(),
+            "lll_profiles".to_string(),
+            "lll_battles".to_string(),
+            "economy_pool_state".to_string(),
+        ]));
+        let mut RPC_ARGUMENTS = serde_json::json!({ "transfer_coins": frozenset(std::collections::HashSet::from(["p_sender_id".to_string(), "p_receiver_id".to_string(), "p_amount".to_string(), "p_new_user_balance".to_string()])), "record_bump_rta_best": frozenset(std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string(), "p_completed_at".to_string()])), "record_bump_rta_worst": frozenset(std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string(), "p_completed_at".to_string()])), "get_bump_rta_global_ranking": frozenset(std::collections::HashSet::from(["p_event_type".to_string(), "p_limit".to_string()])), "get_bump_rta_global_slowest_ranking": frozenset(std::collections::HashSet::from(["p_event_type".to_string(), "p_limit".to_string()])), "get_bump_rta_global_combined_ranking": frozenset(std::collections::HashSet::from(["p_limit".to_string()])), "get_bump_rta_global_combined_slowest_ranking": frozenset(std::collections::HashSet::from(["p_limit".to_string()])), "get_bump_rta_record_ranks": frozenset(std::collections::HashSet::from(["p_guild_id".to_string(), "p_event_type".to_string(), "p_elapsed_ms".to_string()])), "party_game_record_win": frozenset(std::collections::HashSet::from(["p_guild_id".to_string(), "p_user_id".to_string(), "p_game".to_string()])), "economy_pool_seed": frozenset(std::collections::HashSet::from(["p_pool".to_string(), "p_treasury".to_string(), "p_total_recycled".to_string(), "p_total_paid".to_string(), "p_total_released".to_string(), "p_total_boosted".to_string(), "p_lottery_boost_pending".to_string(), "p_total_house_paid".to_string(), "p_last_release_date".to_string()])), "economy_pool_pay_house": frozenset(std::collections::HashSet::from(["p_amount".to_string()])), "economy_pool_refund_house": frozenset(std::collections::HashSet::from(["p_pool_part".to_string(), "p_treasury_part".to_string()])), "economy_pool_add_loss": frozenset(std::collections::HashSet::from(["p_amount".to_string()])), "economy_pool_pay": frozenset(std::collections::HashSet::from(["p_amount".to_string()])), "economy_pool_refund": frozenset(std::collections::HashSet::from(["p_amount".to_string()])) });
+        let mut RPC_SCALAR_RESULTS = frozenset(std::collections::HashSet::from([
+            "transfer_coins".to_string(),
+            "party_game_record_win".to_string(),
+            "economy_pool_refund_house".to_string(),
+            "economy_pool_pay".to_string(),
+            "economy_pool_refund".to_string(),
+        ]));
+        let mut FILTER_OPERATORS = frozenset(std::collections::HashSet::from([
+            "eq".to_string(),
+            "neq".to_string(),
+            "gt".to_string(),
+            "gte".to_string(),
+            "lt".to_string(),
+            "lte".to_string(),
+            "like".to_string(),
+            "ilike".to_string(),
+            "contains".to_string(),
+            "is".to_string(),
+            "in".to_string(),
+        ]));
         let mut app = FastAPI();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

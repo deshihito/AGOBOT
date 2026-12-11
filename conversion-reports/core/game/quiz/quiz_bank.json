@@ -2,9 +2,9 @@
  "source": "core/game/quiz/quiz_bank.py",
  "from": "python",
  "to": "rust",
- "total": 453,
- "full": 449,
- "partial": 1,
+ "total": 458,
+ "full": 454,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/game/quiz/quiz_bank.py:65:4",
@@ -17,12 +17,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from QuizSource is not supported in v1"
-  },
-  {
-   "src": "core/game/quiz/quiz_bank.py:59:20",
-   "node": "SetComp",
-   "rule": null,
-   "reason": "expression SetComp is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -31,6 +25,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/quiz/quiz_bank.py:59:20",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

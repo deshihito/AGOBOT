@@ -94,14 +94,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
     }
-    __chars[__i as usize].to_string()
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
@@ -349,7 +432,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
     DATA.get_or_init(|| {
         HashMap::from([
             (
-                "ja",
+                "ja".to_string(),
                 (
                     "日本語・日替わりテーマ",
                     "毎日テーマが変わる常設ルームです。テーマに沿って雑談しましょう。",
@@ -358,7 +441,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
                 ),
             ),
             (
-                "en",
+                "en".to_string(),
                 (
                     "English - Daily Theme",
                     "A permanent room with a new theme every day.",
@@ -367,7 +450,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
                 ),
             ),
             (
-                "zh",
+                "zh".to_string(),
                 (
                     "中文 - 每日主题",
                     "每天更换主题的常设房间。",
@@ -376,7 +459,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
                 ),
             ),
             (
-                "ko",
+                "ko".to_string(),
                 (
                     "한국어 - 오늘의 테마",
                     "매일 테마가 바뀌는 상설 방입니다.",
@@ -385,7 +468,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
                 ),
             ),
             (
-                "id",
+                "id".to_string(),
                 (
                     "Bahasa Indonesia - Tema Harian",
                     "Ruang permanen dengan tema baru setiap hari.",
@@ -394,7 +477,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
                 ),
             ),
             (
-                "th",
+                "th".to_string(),
                 (
                     "ไทย - ธีมประจำวัน",
                     "ห้องถาวรที่เปลี่ยนธีมทุกวัน",
@@ -403,7 +486,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
                 ),
             ),
             (
-                "ar",
+                "ar".to_string(),
                 (
                     "العربية - موضوع اليوم",
                     "غرفة دائمة بموضوع جديد كل يوم.",
@@ -412,7 +495,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
                 ),
             ),
             (
-                "hi",
+                "hi".to_string(),
                 (
                     "हिन्दी - दैनिक थीम",
                     "हर दिन नई थीम वाला स्थायी रूम।",
@@ -454,7 +537,7 @@ pub fn ensure_official_rooms() -> Vec<String> {
             created.push(name);
         }
     }
-    if !created.is_empty() {
+    if !(created).is_empty() {
         _persist_rooms();
         logger.info(
             "グローバルVC: 公式の常設ルームを作成しました: %s",
@@ -476,7 +559,18 @@ pub fn _persist_rooms() {
                 let mut store = crate::core::vc::voice_restore::get_store();
                 store.set_section(
                     "gvc_rooms",
-                    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1"),
+                    serde_json::Value::Object(
+                        __data_ROOMS()
+                            .iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<_>>()
+                            .iter()
+                            .filter_map(|__comp_item| {
+                                let (name, room) = __comp_item.clone();
+                                Some((name, serde_json::json!(_room_to_dict(room))))
+                            })
+                            .collect::<serde_json::Map<_, _>>(),
+                    ),
                 );
                 store.flush();
                 None
@@ -595,14 +689,14 @@ pub fn _clear_join(guild_id: i64) {
 // UNIMPLEMENTED: function _room_members: return type annotation has no Rust equivalent in v1 (core/vc/globalvc/rooms.py:215:0)
 
 pub fn _room_user_count(room_name: String) -> i64 {
-    (_room_members(room_name).len() as i64)
+    ((_room_members(room_name)).len() as i64)
 }
 
 // UNIMPLEMENTED: function `_remove_vc_from_rooms` has unannotated parameter(s): vc (core/vc/globalvc/rooms.py:237:0)
 
 pub fn _prune_dead_clients(room_name: Option<String>) {
     let mut now = __xlate_monotonic();
-    let mut names = if room_name.is_some() {
+    let mut names = if (room_name).is_some() {
         vec![room_name]
     } else {
         GLOBAL_ROOMS.into_iter().collect::<Vec<_>>()
@@ -696,14 +790,17 @@ pub fn _safe_webhook_username(name: String) -> String {
             })
             .into_owned();
     }
-    !__xlate_str_index(
-        &name,
-        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
-    )
-    .trim()
-    .to_string()
-    .is_empty()
-        || !"unknown".is_empty()
+    {
+        let __v = (__xlate_slice_str(&name, None, Some(80 as i64), None)
+            .trim()
+            .to_string())
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "unknown"
+        }
+    }
 }
 
 // UNIMPLEMENTED: function `_can_delete_room` has unannotated parameter(s): user, guild (core/vc/globalvc/rooms.py:313:0)

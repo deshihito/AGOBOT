@@ -186,7 +186,14 @@ pub fn translate_text(value: String, locale: String) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FLAG_TO_LOCALE = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        let mut FLAG_TO_LOCALE = LOCALE_FLAGS
+            .items()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (locale, flag) = __comp_item.clone();
+                Some((flag, locale))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
         let mut _REPO_ROOT = crate::core::support::data_paths::repo_root();
         let mut _KEY_CATALOG_DIR = __truediv((_REPO_ROOT as f64), ("locales" as f64));
         for _locale in SUPPORTED_LOCALES.into_iter() {
@@ -194,7 +201,14 @@ pub fn main() {
             if _data.is_object() {
                 __data__KEY_CATALOGS().insert(
                     _locale,
-                    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1"),
+                    _data
+                        .items()
+                        .into_iter()
+                        .filter_map(|__comp_item| {
+                            let (k, v) = __comp_item.clone();
+                            Some((format!("{}", k), format!("{}", v)))
+                        })
+                        .collect::<std::collections::HashMap<_, _>>(),
                 );
             }
         }
@@ -210,8 +224,14 @@ pub fn main() {
             let mut __v = _ENGLISH_CATALOG
                 .items()
                 .into_iter()
-                .filter(|source, target| source && target && source != target)
-                .map(|source, target| (source, target))
+                .filter_map(|__comp_item| {
+                    let (source, target) = __comp_item.clone();
+                    if source && target && source != target {
+                        Some((source, target))
+                    } else {
+                        None
+                    }
+                })
                 .clone();
             __v.sort();
             __v

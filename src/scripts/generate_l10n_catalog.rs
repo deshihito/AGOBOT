@@ -138,7 +138,7 @@ pub fn main() {
                     {
                         continue;
                     }
-                    if (value.len() as i64) > 500
+                    if ((value).len() as i64) > 500
                         || value.startswith((
                             "http://", "https://", "SELECT ", "INSERT ", "UPDATE ", "CREATE ",
                             "ALTER ",
@@ -154,7 +154,7 @@ pub fn main() {
                     if !(locations.is_array()) {
                         __xlate_raise("AssertionError", String::new());
                     }
-                    if (locations.len() as i64) < 5 {
+                    if ((locations).len() as i64) < 5 {
                         locations.push(format!("{}:{}", path.relative_to(ROOT), node.lineno));
                     }
                 }
@@ -166,7 +166,11 @@ pub fn main() {
             serde_json::to_string(&values.values().into_iter().collect::<Vec<_>>()).unwrap(),
             "\n"
         ));
-        println!("wrote {} source strings to {}", (values.len() as i64), OUT);
+        println!(
+            "wrote {} source strings to {}",
+            ((values).len() as i64),
+            OUT
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

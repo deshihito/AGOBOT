@@ -2,9 +2,9 @@
  "source": "core/game/gambling/gambling.py",
  "from": "python",
  "to": "rust",
- "total": 202,
- "full": 180,
- "partial": 10,
+ "total": 200,
+ "full": 178,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/gambling/gambling.py:42:0",
@@ -61,12 +61,6 @@
    "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
-   "src": "core/game/gambling/gambling.py:291:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/game/gambling/gambling.py:294:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:291:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

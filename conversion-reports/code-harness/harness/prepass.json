@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 265,
- "full": 217,
- "partial": 16,
+ "full": 223,
+ "partial": 19,
  "unsupported": [
   {
    "src": "code-harness/harness/prepass.py:20:0",
@@ -79,34 +79,16 @@
    "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
   },
   {
-   "src": "code-harness/harness/prepass.py:62:7",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:62:23",
+   "src": "code-harness/harness/prepass.py:62:18",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:66:22",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/prepass.py:66:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `count` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:66:51",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
   },
   {
    "src": "code-harness/harness/prepass.py:66:37",
@@ -121,22 +103,10 @@
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "code-harness/harness/prepass.py:83:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
    "src": "code-harness/harness/prepass.py:91:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:92:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
   },
   {
    "src": "code-harness/harness/prepass.py:97:30",
@@ -145,34 +115,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "code-harness/harness/prepass.py:97:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:97:77",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "code-harness/harness/prepass.py:100:14",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:100:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:100:67",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "code-harness/harness/prepass.py:104:23",
@@ -261,6 +207,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "code-harness/harness/prepass.py:83:22",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "code-harness/harness/prepass.py:89:33",
    "node": "DictLit",
    "rule": "py-dict",
@@ -273,10 +225,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "code-harness/harness/prepass.py:97:37",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "code-harness/harness/prepass.py:97:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:100:21",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "code-harness/harness/prepass.py:103:8",

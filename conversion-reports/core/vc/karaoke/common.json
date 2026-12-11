@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 51,
- "full": 27,
+ "full": 28,
  "partial": 7,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `vosk` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/karaoke/common.py:43:15",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
   },
   {
    "src": "core/vc/karaoke/common.py:49:5",

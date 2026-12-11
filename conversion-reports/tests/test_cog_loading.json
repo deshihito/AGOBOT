@@ -2,9 +2,9 @@
  "source": "tests/test_cog_loading.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 47,
- "partial": 10,
+ "total": 61,
+ "full": 42,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_cog_loading.py:7:0",
@@ -31,34 +31,10 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "tests/test_cog_loading.py:37:21",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "tests/test_cog_loading.py:43:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_cog_loading.py:12:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "tests/test_cog_loading.py:14:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_cog_loading.py:23:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
   },
   {
    "src": "tests/test_cog_loading.py:91:4",
@@ -93,6 +69,12 @@
    "reason": "return type of `_cog_modules` inferred as `Vec<String>`"
   },
   {
+   "src": "tests/test_cog_loading.py:14:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_cog_loading.py:17:19",
    "node": "DictLit",
    "rule": "py-dict",
@@ -103,6 +85,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_cog_loading.py:23:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

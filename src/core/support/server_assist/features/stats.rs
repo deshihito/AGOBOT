@@ -107,7 +107,20 @@ pub fn _last_renames_by_channel(guild_id: i64) -> HashMap<i64, f64> {
 }
 
 pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64) {
-    let mut pruned = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+    let mut pruned = renames
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (channel_id, ts) = __comp_item.clone();
+            if ts > now - 86400.0 {
+                Some((format!("{}", channel_id), ts))
+            } else {
+                None
+            }
+        })
+        .collect::<std::collections::HashMap<_, _>>();
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/stats.py:100:4)
 }
 

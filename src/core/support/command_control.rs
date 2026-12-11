@@ -247,18 +247,20 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.command_control");
-        let mut SELF_ACTION_IDS = frozenset(todo!(
-            "UNIMPLEMENTED: expression Set is not supported in v1"
-        ));
+        let mut SELF_ACTION_IDS = frozenset(std::collections::HashSet::from([
+            SELF_ACTION_ID.to_string(),
+            "support:bot_fixer_bots".to_string(),
+            "support:bot_fixer_rates".to_string(),
+        ]));
         let mut MESSAGE_ONLY_ACTION_LABELS = HashMap::from([
-            (IMAKITA_ACTION_ID, "今北産業"),
-            (COMMENTGACHA_ACTION_ID, "コメントガチャ"),
+            (IMAKITA_ACTION_ID.to_string(), "今北産業"),
+            (COMMENTGACHA_ACTION_ID.to_string(), "コメントガチャ"),
         ]);
         let mut MODES = (MODE_OFF, MODE_DENY, MODE_ALLOW);
         let mut MODE_LABELS = HashMap::from([
-            (MODE_OFF, "制限なし"),
-            (MODE_DENY, "禁止リスト"),
-            (MODE_ALLOW, "許可リストのみ"),
+            (MODE_OFF.to_string(), "制限なし"),
+            (MODE_DENY.to_string(), "禁止リスト"),
+            (MODE_ALLOW.to_string(), "許可リストのみ"),
         ]);
         let mut RATE_MAX_WINDOW_SECONDS = 7 * 24 * 60 * 60;
         let mut _DEFAULT_COUNTER = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");

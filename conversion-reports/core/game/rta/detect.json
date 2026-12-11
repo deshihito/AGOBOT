@@ -2,8 +2,8 @@
  "source": "core/game/rta/detect.py",
  "from": "python",
  "to": "rust",
- "total": 29,
- "full": 4,
+ "total": 31,
+ "full": 8,
  "partial": 7,
  "unsupported": [
   {
@@ -101,18 +101,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/rta/detect.py:24:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/rta/detect.py:24:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

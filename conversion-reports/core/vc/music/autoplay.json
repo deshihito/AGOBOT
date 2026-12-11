@@ -2,9 +2,9 @@
  "source": "core/vc/music/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 332,
- "full": 241,
- "partial": 13,
+ "total": 354,
+ "full": 260,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/vc/music/autoplay.py:1:0",
@@ -337,10 +337,10 @@
    "reason": "method `maybe_flush` has no rule"
   },
   {
-   "src": "core/vc/music/autoplay.py:218:20",
-   "node": "DictComp",
+   "src": "core/vc/music/autoplay.py:218:27",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "method `user_tracks` has no rule"
   },
   {
    "src": "core/vc/music/autoplay.py:219:24",
@@ -361,10 +361,16 @@
    "reason": "method `_autoplay_exclude_keys` has no rule"
   },
   {
-   "src": "core/vc/music/autoplay.py:222:23",
-   "node": "DictComp",
+   "src": "core/vc/music/autoplay.py:223:19",
+   "node": "Call",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:223:55",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/autoplay.py:228:21",
@@ -553,6 +559,18 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:218:20",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:222:23",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

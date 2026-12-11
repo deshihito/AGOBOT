@@ -293,10 +293,10 @@ impl HarnessConfig {
 }
 
 pub fn config_path(explicit: Option<String>) -> Path {
-    if explicit.is_some() {
+    if (explicit).is_some() {
         return std::path::PathBuf::from(explicit);
     }
-    let mut env = os.environ.get("AGO_HARNESS_CONFIG");
+    let mut env = std::env::var(&"AGO_HARNESS_CONFIG").ok();
     if env {
         return std::path::PathBuf::from(env);
     }

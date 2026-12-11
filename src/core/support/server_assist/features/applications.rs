@@ -128,10 +128,10 @@ pub fn _store() -> KVStore {
 pub fn _status_label(status: String) -> String {
     __str_of(&__get_or(
         &HashMap::from([
-            ("pending", "審査中"),
-            ("accepted", "承認"),
-            ("denied", "不承認"),
-            ("on_hold", "保留"),
+            ("pending".to_string(), "審査中"),
+            ("accepted".to_string(), "承認"),
+            ("denied".to_string(), "不承認"),
+            ("on_hold".to_string(), "保留"),
         ]),
         status,
         serde_json::json!(status),
@@ -166,7 +166,11 @@ pub fn _status_label(status: String) -> String {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.applications");
-    let mut DECIDED = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut DECIDED = std::collections::HashSet::from([
+        "accepted".to_string(),
+        "denied".to_string(),
+        "on_hold".to_string(),
+    ]);
     let mut FEATURE = Feature::new();
     let mut _entries: Option<KVStore> = ();
     // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/applications.py:33:0)

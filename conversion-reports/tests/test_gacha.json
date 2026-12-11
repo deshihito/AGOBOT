@@ -2,9 +2,9 @@
  "source": "tests/test_gacha.py",
  "from": "python",
  "to": "rust",
- "total": 32,
- "full": 15,
- "partial": 7,
+ "total": 30,
+ "full": 13,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_gacha.py:15:0",
@@ -55,12 +55,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_gacha.py:18:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
    "src": "tests/test_gacha.py:202:4",
    "node": "Call",
    "rule": null,
@@ -97,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gacha.py:18:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
   }
  ],
  "llm_filled": 0,

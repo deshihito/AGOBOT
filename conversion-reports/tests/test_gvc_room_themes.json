@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_room_themes.py",
  "from": "python",
  "to": "rust",
- "total": 88,
- "full": 61,
- "partial": 9,
+ "total": 84,
+ "full": 57,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_gvc_room_themes.py:13:0",
@@ -73,18 +73,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:19:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:22:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:31:7",
    "node": "Call",
    "rule": null,
@@ -147,6 +135,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_gvc_room_themes.py:19:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
    "src": "tests/test_gvc_room_themes.py:21:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -157,6 +151,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:22:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

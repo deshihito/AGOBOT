@@ -33,9 +33,9 @@
 // UNIMPLEMENTED: class CommissionBoostTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_craft.py:158:0)
 
 pub fn main() {
-    sys.path.insert(
-        0,
-        format!(
+    {
+        let _ = 0;
+        let _ = format!(
             "{}",
             std::env::current_exe()
                 .unwrap()
@@ -45,7 +45,7 @@ pub fn main() {
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
-        ),
-    );
+        );
+    };
     unittest.main();
 }

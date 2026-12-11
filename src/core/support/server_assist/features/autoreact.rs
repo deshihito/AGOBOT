@@ -95,7 +95,7 @@ pub fn _remember(message_id: i64) -> bool {
         return false;
     }
     // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/autoreact.py:68:4)
-    while (_seen.len() as i64) > SEEN_LIMIT {
+    while ((_seen).len() as i64) > SEEN_LIMIT {
         _seen.popitem();
     }
     true

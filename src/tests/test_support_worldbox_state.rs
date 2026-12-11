@@ -184,7 +184,7 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
     if !(!namespaces.contains(&"worldbox_war")) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !((namespaces.len() as i64) == (set(namespaces).len() as i64)) {
+    if !(((namespaces).len() as i64) == ((set(namespaces)).len() as i64)) {
         __xlate_raise("AssertionError", String::new());
     }
     if !(namespaces == {

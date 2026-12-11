@@ -198,13 +198,23 @@ pub const DEFAULT_BASE_URL: &str = "https://api.sarashina.ai/v1";
 pub const TTS_MAX_CHARS: i64 = 1000;
 
 pub fn _base_url() -> String {
-    !std::env::var(&"SARASHINA_BASE_URL")
-        .unwrap_or_else(|_| DEFAULT_BASE_URL.to_string())
-        .trim()
-        .to_string()
-        .rstrip("/")
-        .is_empty()
-        || !DEFAULT_BASE_URL.is_empty()
+    {
+        let __v = ({
+            let __chars = "/";
+            std::env::var(&"SARASHINA_BASE_URL")
+                .unwrap_or_else(|_| DEFAULT_BASE_URL.to_string())
+                .trim()
+                .to_string()
+                .trim_end_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        })
+        .clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            DEFAULT_BASE_URL
+        }
+    }
 }
 
 // UNIMPLEMENTED: class SarashinaHTTPError: inheritance from RuntimeError is not supported in v1 (core/general/ai/sarashina.py:49:0)
@@ -248,7 +258,7 @@ pub fn api_keys() -> Vec<String> {
 
 pub fn api_key() -> Option<String> {
     let mut keys = api_keys();
-    Some(if !keys.is_empty() {
+    Some(if !(keys).is_empty() {
         __xlate_index(&keys, 0 as i64)
     } else {
         ()
@@ -256,7 +266,7 @@ pub fn api_key() -> Option<String> {
 }
 
 pub fn _retry_after_seconds(retry_after: Option<String>) -> f64 {
-    if retry_after.is_some() {
+    if (retry_after).is_some() {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (core/general/ai/sarashina.py:91:8)
         return std::cmp::min(std::cmp::max(value, 0.0), MAX_KEY_COOLDOWN_SECONDS);
     }
@@ -270,16 +280,22 @@ pub fn _mark_key_cooldown(key: String, retry_after: Option<String>) {
 
 pub fn _key_attempt_order() -> Vec<(i64, String)> {
     let mut keys = api_keys();
-    if !(!keys.is_empty()) {
+    if !(!(keys).is_empty()) {
         return vec![];
     }
     let mut now = __xlate_monotonic();
     let mut indexed = enumerate(keys).into_iter().collect::<Vec<_>>();
     let mut available = indexed
         .into_iter()
-        .filter(|i, k| __data__key_cooldown_until().get(&k).cloned().unwrap_or(0.0) <= now)
-        .map(|i, k| (i, k))
-        .collect();
+        .filter_map(|__comp_item| {
+            let (i, k) = __comp_item.clone();
+            if __data__key_cooldown_until().get(&k).cloned().unwrap_or(0.0) <= now {
+                Some((i, k))
+            } else {
+                None
+            }
+        })
+        .collect::<Vec<_>>();
     if available {
         return available;
     }
@@ -294,11 +310,11 @@ pub fn _note_key_429(
     retry_after: Option<String>,
 ) {
     _mark_key_cooldown(key, retry_after);
-    if pos + 1 < (order.len() as i64) {
+    if pos + 1 < ((order).len() as i64) {
         logger.warning(
             "Sarashina APIキー #%d が HTTP 429 のため、キー #%d へ切り替えます",
             index,
-            __xlate_index(&order, pos + 1 as i64)[0 as usize],
+            (__xlate_index(&order, pos + 1 as i64)).0,
         );
     } else {
         logger.warning(
@@ -320,18 +336,30 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.general.ai.sarashina");
-        let mut TRANSCRIPTION_MODEL = !std::env::var(&"SARASHINA_ASR_MODEL")
-            .unwrap_or_else(|_| "sarashina3.2-asr".to_string())
-            .trim()
-            .to_string()
-            .is_empty()
-            || !"sarashina3.2-asr".is_empty();
-        let mut TTS_MODEL = !std::env::var(&"SARASHINA_TTS_MODEL")
-            .unwrap_or_else(|_| "sarashina3.2-tts".to_string())
-            .trim()
-            .to_string()
-            .is_empty()
-            || !"sarashina3.2-tts".is_empty();
+        let mut TRANSCRIPTION_MODEL = {
+            let __v = (std::env::var(&"SARASHINA_ASR_MODEL")
+                .unwrap_or_else(|_| "sarashina3.2-asr".to_string())
+                .trim()
+                .to_string())
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "sarashina3.2-asr"
+            }
+        };
+        let mut TTS_MODEL = {
+            let __v = (std::env::var(&"SARASHINA_TTS_MODEL")
+                .unwrap_or_else(|_| "sarashina3.2-tts".to_string())
+                .trim()
+                .to_string())
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "sarashina3.2-tts"
+            }
+        };
         // UNIMPLEMENTED: annotated assignment `VOICES` has an unsupported type annotation (core/general/ai/sarashina.py:30:0)
         let mut DEFAULT_VOICE = VOICES[0 as usize];
     })) {

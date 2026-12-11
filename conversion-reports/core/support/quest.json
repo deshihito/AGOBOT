@@ -2,9 +2,9 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 477,
- "full": 382,
- "partial": 5,
+ "total": 479,
+ "full": 393,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/quest.py:5:0",
@@ -109,22 +109,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/quest.py:101:35",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/support/quest.py:111:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `urlparse` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/quest.py:111:42",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/support/quest.py:114:0",
@@ -157,12 +145,6 @@
    "reason": "function `_quest_from_discord` has unannotated parameter(s): row"
   },
   {
-   "src": "core/support/quest.py:184:29",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
-  },
-  {
    "src": "core/support/quest.py:184:11",
    "node": "MethodCall",
    "rule": null,
@@ -175,22 +157,10 @@
    "reason": "method `lstrip` has no rule"
   },
   {
-   "src": "core/support/quest.py:185:21",
+   "src": "core/support/quest.py:185:7",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "core/support/quest.py:185:29",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
-  },
-  {
-   "src": "core/support/quest.py:185:35",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/quest.py:186:8",
@@ -229,12 +199,6 @@
    "reason": "unknown function `isinstance` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/quest.py:226:43",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/support/quest.py:227:30",
    "node": "MethodCall",
    "rule": null,
@@ -253,12 +217,6 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/quest.py:227:106",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/support/quest.py:228:40",
    "node": "MethodCall",
    "rule": null,
@@ -271,34 +229,16 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/quest.py:229:64",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/support/quest.py:230:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/quest.py:230:74",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "core/support/quest.py:231:29",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/quest.py:231:60",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/support/quest.py:232:51",
@@ -319,10 +259,10 @@
    "reason": "unknown function `next` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/quest.py:238:42",
+   "src": "core/support/quest.py:238:29",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/quest.py:242:4",
@@ -331,10 +271,10 @@
    "reason": "except handler for unmodeled exception `SnsError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/quest.py:248:20",
+   "src": "core/support/quest.py:248:15",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/quest.py:249:19",
@@ -343,10 +283,10 @@
    "reason": "method `splitlines` has no rule"
   },
   {
-   "src": "core/support/quest.py:249:52",
+   "src": "core/support/quest.py:249:18",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/quest.py:256:0",
@@ -559,6 +499,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/quest.py:111:42",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/quest.py:209:8",

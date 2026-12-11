@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 52,
- "full": 36,
+ "full": 37,
  "partial": 3,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
-  },
-  {
-   "src": "core/vc/voicechanger/common.py:32:15",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
   },
   {
    "src": "core/vc/voicechanger/common.py:42:5",

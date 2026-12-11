@@ -189,10 +189,11 @@ impl __XlateLogger {
 pub use crate::core::vc::karaoke::common::CHANNELS;
 pub use crate::core::vc::karaoke::common::DISCORD_SAMPLE_RATE;
 pub use crate::core::vc::karaoke::common::MODEL_PATH;
+pub use crate::core::vc::karaoke::common::OPUS_SILENCE;
 pub use crate::core::vc::karaoke::common::RMS_SILENCE_THRESHOLD;
 pub use crate::core::vc::karaoke::common::SILENCE_THRESHOLD_SEC;
 pub use crate::core::vc::karaoke::common::VOSK_SAMPLE_RATE;
-// UNIMPLEMENTED: project import `core.vc.karaoke.common` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, ensure_model, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, FAILED, MUSIC, logger, OPUS_SILENCE, _partial, _shared_we, we (core/vc/karaoke/entry.py:28:0)
+// UNIMPLEMENTED: project import `core.vc.karaoke.common` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, ensure_model, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, FAILED, MUSIC, logger, _partial, _shared_we, we (core/vc/karaoke/entry.py:28:0)
 
 pub use crate::core::vc::karaoke::dsp::clean_text;
 pub use crate::core::vc::karaoke::dsp::resample_48k_to_16k;

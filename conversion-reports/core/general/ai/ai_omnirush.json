@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_omnirush.py",
  "from": "python",
  "to": "rust",
- "total": 212,
- "full": 174,
- "partial": 14,
+ "total": 215,
+ "full": 177,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/general/ai/ai_omnirush.py:8:0",
@@ -35,24 +35,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from OmniRushError is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:57:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `expanduser` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:57:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `expanduser` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:57:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abspath` has no rule"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:58:40",
@@ -139,10 +121,10 @@
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "core/general/ai/ai_omnirush.py:27:14",
-   "node": "DictComp",
+   "src": "core/general/ai/ai_omnirush.py:27:27",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "reason": "method `split` has no rule"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:34:16",
@@ -193,6 +175,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:27:14",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

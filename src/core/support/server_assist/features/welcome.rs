@@ -511,12 +511,14 @@ pub fn _pick_card_font_path() -> Option<String> {
 
 pub fn _card_safe_name(name: String) -> String {
     let mut out = vec![];
-    for ch in (if !name.is_empty() || !"".is_empty() {
-        "True"
-    } else {
-        "False"
+    for ch in format!("{}", {
+        let __v = (name).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
     })
-    .to_string()
     .chars()
     .map(|__c| __c.to_string())
     {
@@ -533,7 +535,14 @@ pub fn _card_safe_name(name: String) -> String {
         }
         out.push(ch);
     }
-    !out.join("").trim().to_string().is_empty() || !"メンバー".is_empty()
+    {
+        let __v = (out.join("").trim().to_string()).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "メンバー"
+        }
+    }
 }
 
 pub fn render_welcome_card(
@@ -584,7 +593,7 @@ pub fn render_welcome_card(
     let (mut acx, mut acy) = (ax + __floordiv(D, 2), ay + __floordiv(D, 2));
     d.ellipse(vec![acx - R, acy - R, acx + R, acy + R]);
     let mut avatar = ();
-    if avatar_bytes.is_some() {
+    if (avatar_bytes).is_some() {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_10: Option<Vec<u8>> = None;

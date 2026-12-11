@@ -2,9 +2,9 @@
  "source": "core/game/hub/game_restore.py",
  "from": "python",
  "to": "rust",
- "total": 110,
- "full": 81,
- "partial": 9,
+ "total": 108,
+ "full": 79,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/hub/game_restore.py:50:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "import `types` has runtime use (types) and is not erased"
-  },
-  {
-   "src": "core/game/hub/game_restore.py:81:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/hub/game_restore.py:84:0",
@@ -163,6 +157,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_restore.py:81:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   }
  ],
  "llm_filled": 0,

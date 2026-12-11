@@ -50,7 +50,10 @@ pub use crate::core::channel_safety::HIDDEN_CHANNEL_NAME;
 pub fn main() {
     let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
     if !sys.path.contains(&format!("{}", ROOT)) {
-        sys.path.insert(0, format!("{}", ROOT));
+        {
+            let _ = 0;
+            let _ = format!("{}", ROOT);
+        };
     }
     let mut ALL_PERMS = todo!("UNIMPLEMENTED: `types.SimpleNamespace()` has no Rust equivalent");
     unittest.main();

@@ -56,7 +56,7 @@ pub fn _machine_fingerprint() -> String {
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (code-harness/harness/deepai.py:53:8)
         if value {
             return hashlib
-                .sha256(value.split().join("").to_lowercase().encode())
+                .sha256(value.split().join("").to_lowercase().as_bytes().to_vec())
                 .hexdigest();
         }
     }

@@ -2,9 +2,9 @@
  "source": "scripts/translate_l10n_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 101,
- "full": 82,
- "partial": 5,
+ "total": 114,
+ "full": 95,
+ "partial": 7,
  "unsupported": [
   {
    "src": "scripts/translate_l10n_catalog.py:3:0",
@@ -61,22 +61,10 @@
    "reason": "unknown function `range` (no rule; not defined in this module)"
   },
   {
-   "src": "scripts/translate_l10n_catalog.py:77:17",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
    "src": "scripts/translate_l10n_catalog.py:79:0",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:86:10",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
   },
   {
    "src": "scripts/translate_l10n_catalog.py:87:0",
@@ -103,6 +91,18 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "scripts/translate_l10n_catalog.py:77:11",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "scripts/translate_l10n_catalog.py:86:10",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

@@ -281,9 +281,13 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         load_dotenv();
         let mut TOKEN = std::env::var(&"TOKEN").ok();
-        let mut BOT_API_BASE_URL = std::env::var(&"BOT_API_BASE_URL")
-            .unwrap_or_else(|_| "".to_string())
-            .rstrip("/");
+        let mut BOT_API_BASE_URL = {
+            let __chars = "/";
+            std::env::var(&"BOT_API_BASE_URL")
+                .unwrap_or_else(|_| "".to_string())
+                .trim_end_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        };
         let mut db_api = crate::core::support::api_client::get_client();
         if db_api.is_none() {
             println!(
@@ -296,9 +300,13 @@ pub fn main() {
         let mut BOT_ADMIN_IDS = _parse_bot_admin_ids(
             std::env::var(&"BOT_ADMIN_IDS").unwrap_or_else(|_| "".to_string()),
         );
-        let mut LIBRETRANSLATE_URL = std::env::var(&"LIBRETRANSLATE_URL")
-            .unwrap_or_else(|_| "http://127.0.0.1:18080".to_string())
-            .rstrip("/");
+        let mut LIBRETRANSLATE_URL = {
+            let __chars = "/";
+            std::env::var(&"LIBRETRANSLATE_URL")
+                .unwrap_or_else(|_| "http://127.0.0.1:18080".to_string())
+                .trim_end_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        };
         let mut LIBRETRANSLATE_API_KEY =
             std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string());
         let mut JST = datetime.timezone(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));

@@ -73,7 +73,15 @@ impl __XlateLogger {
 // project import `core.general.ai` resolved via crate::
 
 pub fn _resolve_preferred(saved: Option<String>) -> String {
-    let mut preferred = saved.is_some() || !"".is_empty().strip();
+    let mut preferred = {
+        let __v = (saved).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .strip();
     if !(preferred) {
         return crate::core::general::ai::ai_deepai_code::default_prefixed_model();
     }
@@ -100,7 +108,14 @@ pub const HISTORY_JUDGE_TIMEOUT: i64 = 30;
 // UNIMPLEMENTED: function `_as_bool` has unannotated parameter(s): value (core/general/ai/cog.py:121:0)
 
 pub fn _parse_history_decision(text: String) -> i64 {
-    let mut raw = !text.is_empty() || !"".is_empty();
+    let mut raw = {
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ""
+        }
+    };
     let mut data = _first_json_object(raw);
     if data.is_some() {
         if _as_bool(data.get("history")) != true {

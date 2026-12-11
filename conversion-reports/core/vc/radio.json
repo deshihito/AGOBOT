@@ -2,9 +2,9 @@
  "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 32,
- "partial": 3,
+ "total": 61,
+ "full": 37,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/vc/radio.py:21:0",
@@ -125,12 +125,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `STATIONS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/vc/radio.py:66:36",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -151,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/radio.py:66:36",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

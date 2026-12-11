@@ -1,5 +1,9 @@
 //! MIQ（引用画像）の中核：フォント解決・絵文字フォールバック・基本描画・設定保存。元 cogs/general.py から分割。
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -109,6 +113,98 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     }
     __chars[__i as usize].to_string()
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     START
@@ -124,6 +220,100 @@ fn __xlate_time_sleep(secs: f64) {
         );
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
+fn __xlate_normpath(__p: &str) -> String {
+    if __p.is_empty() {
+        return ".".to_string();
+    }
+    let __absolute = __p.starts_with('/');
+    let mut __parts: Vec<&str> = Vec::new();
+    for __part in __p.split('/') {
+        match __part {
+            "" | "." => {}
+            ".." => {
+                if __parts.last().is_some_and(|__x| *__x != "..") {
+                    __parts.pop();
+                } else if !__absolute {
+                    __parts.push("..");
+                }
+            }
+            _ => __parts.push(__part),
+        }
+    }
+    let mut __out = if __absolute {
+        format!("/{}", __parts.join("/"))
+    } else if __parts.is_empty() {
+        ".".to_string()
+    } else {
+        __parts.join("/")
+    };
+    if __out.is_empty() {
+        __out = "/".to_string();
+    }
+    __out
+}
+fn __xlate_abspath(__p: &str) -> String {
+    if __p.starts_with('/') {
+        return __xlate_normpath(__p);
+    }
+    let __cwd = std::env::current_dir()
+        .map(|__d| __d.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
+}
+fn __xlate_expanduser(__p: &str) -> String {
+    if __p == "~" || __p.starts_with("~/") {
+        if let Ok(__home) = std::env::var("HOME") {
+            if !__home.is_empty() {
+                return format!("{}{}", __home.trim_end_matches('/'), &__p[1..]);
+            }
+        }
+    }
+    __p.to_string()
+}
+fn __xlate_expandvars(__p: &str) -> String {
+    let mut __out = String::new();
+    let __bytes: Vec<char> = __p.chars().collect();
+    let mut __i = 0usize;
+    while __i < __bytes.len() {
+        if __bytes[__i] == '$' && __i + 1 < __bytes.len() {
+            if __bytes[__i + 1] == '{' {
+                if let Some(__end) = __bytes[__i + 2..].iter().position(|__c| *__c == '}') {
+                    let __name: String = __bytes[__i + 2..__i + 2 + __end].iter().collect();
+                    match std::env::var(&__name) {
+                        Ok(__v) => __out.push_str(&__v),
+                        Err(_) => {
+                            __out.push_str("${");
+                            __out.push_str(&__name);
+                            __out.push('}');
+                        }
+                    }
+                    __i += 2 + __end + 1;
+                    continue;
+                }
+            } else if __bytes[__i + 1].is_ascii_alphabetic() || __bytes[__i + 1] == '_' {
+                let mut __j = __i + 1;
+                while __j < __bytes.len()
+                    && (__bytes[__j].is_ascii_alphanumeric() || __bytes[__j] == '_')
+                {
+                    __j += 1;
+                }
+                let __name: String = __bytes[__i + 1..__j].iter().collect();
+                match std::env::var(&__name) {
+                    Ok(__v) => __out.push_str(&__v),
+                    Err(_) => {
+                        __out.push('$');
+                        __out.push_str(&__name);
+                    }
+                }
+                __i = __j;
+                continue;
+            }
+        }
+        __out.push(__bytes[__i]);
+        __i += 1;
+    }
+    __out
 }
 
 // from __future__ import annotations (compile-time only)
@@ -351,13 +541,23 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
         if !(_font_covers_japanese(path)) {
             continue;
         }
-        let mut key = !regex::Regex::new(&"[^a-z0-9]+")
-            .unwrap()
-            .replace_all(&entry.stem.lower(), "_".as_str())
-            .into_owned()
-            .strip("_")
-            .is_empty()
-            || !"asset".is_empty();
+        let mut key = {
+            let __v = ({
+                let __chars = "_";
+                regex::Regex::new(&"[^a-z0-9]+")
+                    .unwrap()
+                    .replace_all(&entry.stem.lower(), "_".as_str())
+                    .into_owned()
+                    .trim_matches(|__c: char| __chars.contains(__c))
+                    .to_string()
+            })
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "asset"
+            }
+        };
         discovered.push((key, entry.stem, path));
     }
     discovered
@@ -383,8 +583,24 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
             break;
         }
     }
-    let mut _seen_paths = todo!("UNIMPLEMENTED: expression SetComp is not supported in v1");
-    let mut _seen_keys = todo!("UNIMPLEMENTED: expression SetComp is not supported in v1");
+    let mut _seen_paths = found
+        .iter()
+        .filter_map(|__comp_item| {
+            let (_k, _l, path) = __comp_item.clone();
+            if (path).is_some() {
+                Some(path)
+            } else {
+                None
+            }
+        })
+        .collect::<std::collections::HashSet<_>>();
+    let mut _seen_keys = found
+        .iter()
+        .filter_map(|__comp_item| {
+            let (key, _l, _p) = __comp_item.clone();
+            Some(key)
+        })
+        .collect::<std::collections::HashSet<_>>();
     for (key, label, path) in _miq_discover_asset_fonts() {
         if _seen_paths.contains(&path) || _seen_keys.contains(&key) {
             continue;
@@ -393,7 +609,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         _seen_paths.add(path);
         _seen_keys.add(key);
     }
-    if !(!found.is_empty()) {
+    if !(!(found).is_empty()) {
         let mut repo = _MIQ_REPO_FONT;
         if repo && std::path::Path::new(&repo).exists() {
             {
@@ -453,8 +669,8 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
             }
         }
     }
-    if !(!found.is_empty()) {
-        found.push(("default", "Default", _levelup_pick_font()[0 as usize]));
+    if !(!(found).is_empty()) {
+        found.push(("default", "Default", (_levelup_pick_font()).0));
     }
     let mut _MIQ_FONTS_CACHE = found;
     found
@@ -495,7 +711,14 @@ pub fn _miq_emoji_font_path() -> Option<String> {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/miq/miq.py:304:12)
         }
     }
-    Some(!_MIQ_EMOJI_PATH_CACHE.is_empty() || ())
+    Some({
+        let __v = (_MIQ_EMOJI_PATH_CACHE).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ()
+        }
+    })
 }
 
 // UNIMPLEMENTED: return type of `_miq_font_cmap` cannot be determined uniquely from its return statements (core/general/miq/miq.py:316:0)
@@ -511,7 +734,7 @@ pub fn _miq_font_has_char(path: String, ch: String) -> bool {
 pub fn _miq_split_units(text: String) -> Vec<String> {
     let mut units: Vec<String> = vec![];
     let mut i = 0;
-    let mut n = (text.chars().count() as i64);
+    let mut n = ((text).chars().count() as i64);
     while i < n {
         let mut unit = __xlate_str_index(&text, i as i64);
         i += 1;
@@ -561,11 +784,11 @@ pub fn _miq_unit_bases(unit: String) -> String {
 }
 
 pub fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
-    if !(emoji_path.is_some()) {
+    if !((emoji_path).is_some()) {
         return false;
     }
     let mut bases = _miq_unit_bases(unit);
-    if !(!bases.is_empty()) {
+    if !(!(bases).is_empty()) {
         return false;
     }
     let mut o = ord(__xlate_str_index(&bases, 0 as i64));
@@ -661,7 +884,7 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:641:0)
 
 pub fn _miq_display_text(text: Option<String>) -> String {
-    if !(text.is_some()) {
+    if !((text).is_some()) {
         return "".to_string();
     }
     let mut out: Vec<String> = Vec::new();
@@ -677,7 +900,14 @@ pub fn _miq_display_text(text: Option<String>) -> String {
 }
 
 pub fn _miq_clean_text(text: Option<String>) -> String {
-    text = _MIQ_CUSTOM_EMOJI.sub("", text.is_some() || !"".is_empty());
+    text = _MIQ_CUSTOM_EMOJI.sub("", {
+        let __v = (text).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    });
     {
         __xlate_install_exc_hook();
         let mut __try_ret_19: Option<String> = None;
@@ -746,15 +976,12 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
         .into_owned()
         .trim()
         .to_string();
-    if (cleaned.chars().count() as i64) > MIQ_MAX_CHARS {
+    if ((cleaned).chars().count() as i64) > MIQ_MAX_CHARS {
         cleaned = format!(
             "{}{}",
-            __xlate_str_index(
-                &cleaned,
-                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64
-            )
-            .trim_end()
-            .to_string(),
+            __xlate_slice_str(&cleaned, None, Some(MIQ_MAX_CHARS - 1 as i64), None)
+                .trim_end()
+                .to_string(),
             "…"
         );
     }
@@ -821,8 +1048,20 @@ impl MiqMixin {
             return false;
         }
         // UNIMPLEMENTED: assignment target is unsupported (core/general/miq/miq.py:1138:8)
-        if (self._miq_last.len() as i64) > 500 {
-            self._miq_last = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        if ((self._miq_last).len() as i64) > 500 {
+            self._miq_last = self
+                ._miq_last
+                .items()
+                .into_iter()
+                .filter_map(|__comp_item| {
+                    let (k, v) = __comp_item.clone();
+                    if now - v < 60.0 {
+                        Some((k, v))
+                    } else {
+                        None
+                    }
+                })
+                .collect::<std::collections::HashMap<_, _>>();
         }
         true
     }
@@ -860,7 +1099,14 @@ pub fn main() {
                 "mplus",
                 "M PLUS Rounded 1c",
                 (
-                    std::env::var(&"MIQ_FONT_MPLUS").ok().is_some() || !"".is_empty(),
+                    {
+                        let __v = (std::env::var(&"MIQ_FONT_MPLUS").ok()).clone();
+                        if __v.is_some() {
+                            __v
+                        } else {
+                            ""
+                        }
+                    },
                     _miq_af("MPLUSRounded1c-Medium.ttf".to_string()),
                     _miq_af("MPLUSRounded1c-Regular.ttf".to_string()),
                     _miq_af("MPLUSRounded1c-Bold.ttf".to_string()),
@@ -869,18 +1115,24 @@ pub fn main() {
                     "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Regular.ttf",
                     "/usr/share/fonts/truetype/google-fonts/MPLUSRounded1c-Medium.ttf",
                     "C:/Windows/Fonts/MPLUSRounded1c-Medium.ttf",
-                    os.path.expandvars(
-                        "%LOCALAPPDATA%/Microsoft/Windows/Fonts/MPLUSRounded1c-Medium.ttf",
+                    __xlate_expandvars(
+                        &"%LOCALAPPDATA%/Microsoft/Windows/Fonts/MPLUSRounded1c-Medium.ttf",
                     ),
-                    os.path
-                        .expanduser("~/.local/share/fonts/MPLUSRounded1c-Medium.ttf"),
+                    __xlate_expanduser(&"~/.local/share/fonts/MPLUSRounded1c-Medium.ttf"),
                 ),
             ),
             (
                 "notosans",
                 "Noto Sans JP",
                 (
-                    std::env::var(&"MIQ_FONT_NOTOSANS").ok().is_some() || !"".is_empty(),
+                    {
+                        let __v = (std::env::var(&"MIQ_FONT_NOTOSANS").ok()).clone();
+                        if __v.is_some() {
+                            __v
+                        } else {
+                            ""
+                        }
+                    },
                     _miq_af("NotoSansJP-Regular.ttf".to_string()),
                     _miq_af("NotoSansJP-Medium.ttf".to_string()),
                     _miq_af("NotoSansJP[wght].ttf".to_string()),
@@ -895,7 +1147,14 @@ pub fn main() {
                 "notoserif",
                 "Noto Serif JP",
                 (
-                    std::env::var(&"MIQ_FONT_NOTOSERIF").ok().is_some() || !"".is_empty(),
+                    {
+                        let __v = (std::env::var(&"MIQ_FONT_NOTOSERIF").ok()).clone();
+                        if __v.is_some() {
+                            __v
+                        } else {
+                            ""
+                        }
+                    },
                     _miq_af("NotoSerifJP-Regular.ttf".to_string()),
                     _miq_af("NotoSerifJP-Medium.ttf".to_string()),
                     _miq_af("NotoSerifJP[wght].ttf".to_string()),
@@ -928,7 +1187,14 @@ pub fn main() {
                 "hachi",
                 "Hachi Maru Pop (リポジトリ同梱)",
                 (
-                    std::env::var(&"MIQ_FONT_HACHI").ok().is_some() || !"".is_empty(),
+                    {
+                        let __v = (std::env::var(&"MIQ_FONT_HACHI").ok()).clone();
+                        if __v.is_some() {
+                            __v
+                        } else {
+                            ""
+                        }
+                    },
                     _MIQ_REPO_FONT,
                 ),
             ),
@@ -942,13 +1208,17 @@ pub fn main() {
             "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；",
         );
         let mut _MIQ_CUSTOM_EMOJI_TOKEN = re.compile("<(a?):(\\w+):(\\d+)>");
-        let mut MIQ_FILE = std::path::PathBuf::from(
-            std::env::var(&"MIQ_DATA_PATH").ok().is_some()
-                || __truediv(
+        let mut MIQ_FILE = std::path::PathBuf::from({
+            let __v = (std::env::var(&"MIQ_DATA_PATH").ok()).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                __truediv(
                     (__truediv((_MIQ_REPO_ROOT as f64), ("data" as f64)) as f64),
                     ("miq.json" as f64),
-                ),
-        );
+                )
+            }
+        });
         let mut _MIQ_STRAY_FILE = __truediv(
             (__truediv(
                 (std::env::current_exe().unwrap().parents[2 as usize] as f64),

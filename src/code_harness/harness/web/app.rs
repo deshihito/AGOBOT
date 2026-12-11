@@ -169,7 +169,12 @@ pub fn _env_int(name: String, default: i64) -> i64 {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                return Some((os.environ.get(name, default) as i64));
+                return Some(
+                    ({
+                        let __d = default.to_string();
+                        std::env::var(&name).unwrap_or(__d)
+                    } as i64),
+                );
                 None
             }));
         match __try_res_0 {
@@ -233,18 +238,18 @@ pub fn serve(port: i64) {
     );
     println!(
         "Discord login: {} / GitHub: {} / dev login: {} / fake model: {}",
-        if os.environ.get("DISCORD_CLIENT_ID") {
+        if std::env::var(&"DISCORD_CLIENT_ID").ok() {
             "configured"
         } else {
             "NOT configured"
         },
-        if os.environ.get("GITHUB_CLIENT_ID") {
+        if std::env::var(&"GITHUB_CLIENT_ID").ok() {
             "configured"
         } else {
             "NOT configured"
         },
         if app.dev_login { "ON" } else { "off" },
-        if os.environ.get("AGO_HARNESS_FAKE_MODEL") {
+        if std::env::var(&"AGO_HARNESS_FAKE_MODEL").ok() {
             "ON"
         } else {
             "off"

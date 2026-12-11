@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 74,
- "full": 44,
+ "full": 45,
  "partial": 8,
  "unsupported": [
   {
@@ -91,12 +91,6 @@
    "reason": "module function `np.frombuffer` has no rule"
   },
   {
-   "src": "core/vc/karaoke/dsp.py:41:15",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
-  },
-  {
    "src": "core/vc/karaoke/dsp.py:42:19",
    "node": "MethodCall",
    "rule": null,
@@ -115,10 +109,10 @@
    "reason": "method `mean` has no rule"
   },
   {
-   "src": "core/vc/karaoke/dsp.py:44:27",
+   "src": "core/vc/karaoke/dsp.py:44:16",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/karaoke/dsp.py:44:16",

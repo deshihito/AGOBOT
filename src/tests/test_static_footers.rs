@@ -138,7 +138,7 @@ pub use crate::core::game::hub::game_guides::GAME_ORDER;
 pub const BOOK_LEGEND: &str = "はガイド（くわしい説明）があるコマンドです";
 
 pub fn _catalog() -> Value {
-    serde_json::json!({ "categories": vec![HashMap::from([("id", "general"), ("label", "一般"), ("description", "日常機能"), ("guide", "")])], "commands": vec![serde_json::json!({ "name": "general", "kind": "slash", "hidden": false, "category": "general", "usage": "/general", "summary": "一般機能の操作パネルを表示します", "guide": "ガイド本文", "permissions": vec![], "options": vec![], "aliases": vec![], "guild_only": false })] })
+    serde_json::json!({ "categories": vec![HashMap::from([("id".to_string(), "general"), ("label".to_string(), "一般"), ("description".to_string(), "日常機能"), ("guide".to_string(), "")])], "commands": vec![serde_json::json!({ "name": "general", "kind": "slash", "hidden": false, "category": "general", "usage": "/general", "summary": "一般機能の操作パネルを表示します", "guide": "ガイド本文", "permissions": vec![], "options": vec![], "aliases": vec![], "guild_only": false })] })
 }
 
 // UNIMPLEMENTED: class HelpFooterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_static_footers.py:49:0)
@@ -152,14 +152,19 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
         if !sys.path.contains(&format!("{}", ROOT)) {
-            sys.path.insert(0, format!("{}", ROOT));
+            {
+                let _ = 0;
+                let _ = format!("{}", ROOT);
+            };
         }
         if !sys
             .path
             .contains(&format!("{}", __truediv((ROOT as f64), ("tests" as f64))))
         {
-            sys.path
-                .insert(0, format!("{}", __truediv((ROOT as f64), ("tests" as f64))));
+            {
+                let _ = 0;
+                let _ = format!("{}", __truediv((ROOT as f64), ("tests" as f64)));
+            };
         }
         unittest.main();
     })) {

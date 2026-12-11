@@ -163,10 +163,10 @@
    "reason": "method `decode` has no rule"
   },
   {
-   "src": "core/vc/rec/deliver.py:173:56",
+   "src": "core/vc/rec/deliver.py:173:16",
    "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/vc/rec/deliver.py:170:12",

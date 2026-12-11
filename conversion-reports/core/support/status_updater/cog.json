@@ -2,8 +2,8 @@
  "source": "core/support/status_updater/cog.py",
  "from": "python",
  "to": "rust",
- "total": 85,
- "full": 73,
+ "total": 87,
+ "full": 76,
  "partial": 2,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setLevel` has no rule"
-  },
-  {
-   "src": "core/support/status_updater/cog.py:96:48",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
   },
   {
    "src": "core/support/status_updater/cog.py:99:0",

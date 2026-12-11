@@ -199,8 +199,15 @@ impl PlantStatus {
 // UNIMPLEMENTED: function `format_duration` has unannotated parameter(s): seconds (core/general/garden/garden.py:389:0)
 
 pub fn default_path() -> Path {
-    let mut r#override =
-        std::env::var(&"GARDEN_DATA_PATH").ok().is_some() || !"".is_empty().strip();
+    let mut r#override = {
+        let __v = (std::env::var(&"GARDEN_DATA_PATH").ok()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            ""
+        }
+    }
+    .strip();
     if r#override {
         return std::path::PathBuf::from(r#override);
     }
@@ -208,7 +215,10 @@ pub fn default_path() -> Path {
 }
 
 pub fn _empty_records() -> HashMap<String, i64> {
-    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1")
+    _RECORD_KEYS
+        .into_iter()
+        .map(|key| (key, 0))
+        .collect::<std::collections::HashMap<_, _>>()
 }
 
 // UNIMPLEMENTED: function _empty_user: return type annotation has no Rust equivalent in v1 (core/general/garden/garden.py:421:0)
@@ -229,10 +239,10 @@ pub fn main() {
     // UNIMPLEMENTED: annotated assignment `SPECIES` has an unsupported type annotation (core/general/garden/garden.py:57:0)
     // UNIMPLEMENTED: annotated assignment `_STAGE_THRESHOLDS` has an unsupported type annotation (core/general/garden/garden.py:78:0)
     let mut _STAGE_LABELS = HashMap::from([
-        (STAGE_SEED, "種"),
-        (STAGE_SPROUT, "芽"),
-        (STAGE_GROWING, "成長中"),
-        (STAGE_MATURE, "成熟"),
+        (STAGE_SEED.to_string(), "種"),
+        (STAGE_SPROUT.to_string(), "芽"),
+        (STAGE_GROWING.to_string(), "成長中"),
+        (STAGE_MATURE.to_string(), "成熟"),
     ]);
     // UNIMPLEMENTED: annotated assignment `BONSAI_TRAITS` has an unsupported type annotation (core/general/garden/garden.py:91:0)
     // UNIMPLEMENTED: annotated assignment `BONSAI_FORM_BANDS` has an unsupported type annotation (core/general/garden/garden.py:94:0)

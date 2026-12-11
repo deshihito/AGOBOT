@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 49,
- "full": 34,
+ "full": 35,
  "partial": 2,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/voice_recv_patch.py:83:22",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
   },
   {
    "src": "core/vc/voice_recv_patch.py:84:0",

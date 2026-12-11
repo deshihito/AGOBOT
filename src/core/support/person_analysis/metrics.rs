@@ -13,6 +13,108 @@
 
 use std::collections::HashMap;
 
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -72,15 +174,20 @@ pub fn out_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
         .cloned()
         .unwrap_or(serde_json::json!({}))
         .values()
-        .into_iter()
+        .cloned()
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
         .sum::<i64>()
 }
 
 pub fn in_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
     edges
         .values()
-        .into_iter()
-        .map(|outs| outs.get(user_id, 0))
+        .cloned()
+        .collect::<Vec<_>>()
+        .iter()
+        .map(|outs| outs.get(&user_id).cloned().unwrap_or(0))
         .sum::<i64>()
 }
 
@@ -131,7 +238,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
         for user_id in group {
-            result.insert(user_id, (format!("C{}", index), (group.len() as i64)));
+            result.insert(user_id, (format!("C{}", index), ((group).len() as i64)));
         }
     }
     result
@@ -150,7 +257,7 @@ pub fn top_partners(
         .iter()
     {
         if other != user_id {
-            // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:153:12)
+            partners.entry(other).or_insert(vec![0, 0]).clone()[0 as usize] = sent;
         }
     }
     for (other, outs) in edges.iter() {
@@ -159,29 +266,48 @@ pub fn top_partners(
         }
         let mut received = outs.get(user_id, 0);
         if received {
-            // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:159:12)
+            partners.entry(other).or_insert(vec![0, 0]).clone()[1 as usize] = received;
         }
     }
     let mut rows = partners
-        .items()
-        .into_iter()
-        .map(|other, counts| (other, counts[0 as usize], counts[1 as usize]))
-        .collect();
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (other, counts) = __comp_item.clone();
+            Some((
+                other,
+                __xlate_index(&counts, 0 as i64),
+                __xlate_index(&counts, 1 as i64),
+            ))
+        })
+        .collect::<Vec<_>>();
     rows.sort();
-    rows[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
 }
 
 pub fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
-    let mut indexed = enumerate(hist.is_some() || !vec![].is_empty())
-        .into_iter()
-        .filter(|hour, count| count > 0)
-        .map(|hour, count| (count, hour))
-        .collect();
+    let mut indexed = enumerate({
+        let __v = (hist).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            vec![]
+        }
+    })
+    .into_iter()
+    .filter_map(|__comp_item| {
+        let (hour, count) = __comp_item.clone();
+        if count > 0 {
+            Some((count, hour))
+        } else {
+            None
+        }
+    })
+    .collect::<Vec<_>>();
     indexed.sort();
-    indexed[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
-        .into_iter()
-        .map(|_count, hour| hour)
-        .collect()
+    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().filter_map(|__comp_item| { let (_count, hour) = __comp_item.clone(); Some(hour) }).collect::<Vec<_>>()
 }
 
 #[derive(Clone, Debug, PartialEq)]

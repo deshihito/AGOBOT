@@ -141,7 +141,7 @@ pub fn _b64url_decode(text: String) -> Vec<u8> {
     base64.urlsafe_b64decode(format!(
         "{}{}",
         text,
-        "=" * __pymod(-(text.chars().count() as i64), 4)
+        "=" * __pymod(-((text).chars().count() as i64), 4)
     ))
 }
 
@@ -175,7 +175,10 @@ pub fn _verify_token(token: String, key: Vec<u8>) -> Value {
 pub struct _PinnedKey {}
 impl _PinnedKey {
     pub fn setUp(&self) {
-        self._env = patch.dict(os.environ, HashMap::from([("BOT_API_KEY", "test-key")]));
+        self._env = patch.dict(
+            os.environ,
+            HashMap::from([("BOT_API_KEY".to_string(), "test-key")]),
+        );
         self._env.start();
         self.addCleanup(self._env.stop);
     }
@@ -208,7 +211,17 @@ impl _PinnedKey {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        os.environ.setdefault("BOT_API_KEY", "test-key");
+        {
+            let __k = "BOT_API_KEY".to_string();
+            let __d = "test-key".to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => __v,
+                Err(_) => {
+                    std::env::set_var(&__k, &__d);
+                    __d
+                }
+            }
+        };
         let mut CDN_URL = format!("{}{}", "https://cdn.discordapp.com/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd1234ef56&is=67345abc1234ef56&hm=", "a" * 64);
         let mut MEDIA_URL = format!("{}{}", "https://media.discordapp.net/attachments/1234567890123456789/1234567890123456789/page.html?ex=6735abcd&is=67345abc&hm=", "b" * 64);
         unittest.main();

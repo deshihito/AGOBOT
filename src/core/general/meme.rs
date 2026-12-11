@@ -153,8 +153,8 @@ pub fn _meme_font_path() -> Option<String> {
             }
         }
     }
-    Some(if !fonts.is_empty() {
-        __xlate_index(&fonts, 0 as i64)[2 as usize]
+    Some(if !(fonts).is_empty() {
+        (__xlate_index(&fonts, 0 as i64)).2
     } else {
         ()
     })
@@ -179,8 +179,14 @@ impl MemeMixin {
                 _miq_available_fonts()
                     .iter()
                     .cloned()
-                    .filter(|k, _label, p| k == prefs["font"])
-                    .map(|k, _label, p| p),
+                    .filter_map(|__comp_item| {
+                        let (k, _label, p) = __comp_item.clone();
+                        if k == prefs["font"] {
+                            Some(p)
+                        } else {
+                            None
+                        }
+                    }),
                 (),
             );
             if path {

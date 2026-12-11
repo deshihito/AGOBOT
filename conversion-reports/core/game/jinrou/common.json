@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/common.py",
  "from": "python",
  "to": "rust",
- "total": 239,
- "full": 225,
- "partial": 6,
+ "total": 250,
+ "full": 236,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/jinrou/common.py:9:0",
@@ -35,18 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_is_wolf_side` has unannotated parameter(s): game, p_id"
-  },
-  {
-   "src": "core/game/jinrou/common.py:45:21",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
-   "src": "core/game/jinrou/common.py:46:21",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
   },
   {
    "src": "core/game/jinrou/common.py:108:0",
@@ -91,6 +79,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/common.py:45:21",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/jinrou/common.py:46:21",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
