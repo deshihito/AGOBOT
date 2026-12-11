@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/__init__.py",
  "from": "python",
  "to": "rust",
- "total": 98,
- "full": 75,
- "partial": 4,
+ "total": 97,
+ "full": 72,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/server_assist/__init__.py:9:0",
@@ -79,12 +79,6 @@
    "reason": "function `format_template` has unannotated parameter(s): member, guild"
   },
   {
-   "src": "core/support/server_assist/__init__.py:147:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
    "src": "core/support/server_assist/__init__.py:151:4",
    "node": "Try",
    "rule": "py-try-var-escape",
@@ -133,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:142:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/__init__.py:159:4",

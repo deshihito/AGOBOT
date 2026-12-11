@@ -228,6 +228,12 @@ impl _Query {
 
 // UNIMPLEMENTED: class APIClient: field `base_url` has no usable type annotation (from the __init__ parameter) (core/support/api_client.py:157:0)
 
+pub fn __global__client() -> &'static std::sync::Mutex<Option<APIClient>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<APIClient>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub const _client_ready: bool = false;
 
 pub fn create_client_from_env(env: Option<HashMap<String, String>>) -> Option<APIClient> {
@@ -242,12 +248,10 @@ pub fn create_client_from_env(env: Option<HashMap<String, String>>) -> Option<AP
 }
 
 pub fn get_client() -> Option<APIClient> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/api_client.py:220:4)
     // UNIMPLEMENTED: `with` context manager is unsupported (core/support/api_client.py:221:4)
 }
 
 pub fn _reset_for_tests() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/api_client.py:229:4)
     // UNIMPLEMENTED: `with` context manager is unsupported (core/support/api_client.py:230:4)
 }
 
@@ -255,7 +259,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _lock = __XlateLock::new();
-        let mut _client: Option<APIClient> = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

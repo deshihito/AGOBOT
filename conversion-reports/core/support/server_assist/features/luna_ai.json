@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 856,
- "full": 696,
- "partial": 44,
+ "total": 855,
+ "full": 694,
+ "partial": 46,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/luna_ai.py:44:0",
@@ -63,8 +63,8 @@
   {
    "src": "core/support/server_assist/features/luna_ai.py:318:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:324:19",
@@ -583,12 +583,6 @@
    "reason": "function `_generate_and_send` has unannotated parameter(s): runtime, batch"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1783:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:1785:8",
    "node": "Try",
    "rule": "py-try-var-escape",
@@ -835,6 +829,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1778:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1852:0",

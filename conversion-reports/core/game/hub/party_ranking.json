@@ -27,8 +27,8 @@
   {
    "src": "core/game/hub/party_ranking.py:183:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/game/hub/party_ranking.py:185:18",

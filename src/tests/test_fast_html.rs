@@ -7,6 +7,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());

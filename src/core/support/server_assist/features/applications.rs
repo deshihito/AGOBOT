@@ -90,14 +90,19 @@ pub const KEY: &str = "applications";
 
 pub const APPLY_COOLDOWN: f64 = 30.0;
 
+pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn __data__last_apply() -> &'static HashMap<(i64, i64), f64> {
     static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
 pub fn reset_cache() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/applications.py:41:4)
-    let mut _entries = ();
+    *__global__entries().lock().unwrap() = None;
     let mut _cache = ();
     _review_locks.clear();
     _dm_locks.clear();
@@ -112,11 +117,10 @@ pub fn reset_cache() {
 // UNIMPLEMENTED: function _apply_lock: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/applications.py:58:0)
 
 pub fn _store() -> KVStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/applications.py:63:4)
-    if _entries.is_none() {
-        let mut _entries = KVStore("server_assist_applications");
+    if __global__entries().lock().unwrap().clone().is_none() {
+        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_applications"));
     }
-    _entries
+    __global__entries().lock().unwrap().clone().unwrap()
 }
 
 // UNIMPLEMENTED: function _cache_data: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/applications.py:69:0)
@@ -178,7 +182,6 @@ pub fn main() {
         150,
         __name__,
     );
-    let mut _entries: Option<KVStore> = ();
     // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/applications.py:33:0)
     // UNIMPLEMENTED: annotated assignment `_review_locks` has an unsupported type annotation (core/support/server_assist/features/applications.py:34:0)
     // UNIMPLEMENTED: annotated assignment `_dm_locks` has an unsupported type annotation (core/support/server_assist/features/applications.py:35:0)

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/warnings.py",
  "from": "python",
  "to": "rust",
- "total": 102,
- "full": 64,
- "partial": 7,
+ "total": 101,
+ "full": 60,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/warnings.py:11:0",
@@ -39,20 +39,14 @@
   {
    "src": "core/support/server_assist/features/warnings.py:40:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:43:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:48:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:50:19",
@@ -223,6 +217,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:33:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:36:0",

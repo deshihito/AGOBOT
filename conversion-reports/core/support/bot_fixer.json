@@ -2,9 +2,9 @@
  "source": "core/support/bot_fixer.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 30,
- "partial": 1,
+ "total": 55,
+ "full": 27,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/bot_fixer.py:10:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, MODE_LABELS, MODES, SELF_ACTION_IDS"
-  },
-  {
-   "src": "core/support/bot_fixer.py:34:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/support/bot_fixer.py:36:56",
@@ -158,6 +152,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/support/bot_fixer.py:30:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
   {
    "src": "core/support/bot_fixer.py:36:23",
    "node": "DictComp",

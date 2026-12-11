@@ -76,26 +76,35 @@ pub const KEY: &str = "stickyroles";
 
 pub const MAX_ROLES: i64 = 25;
 
+pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn __global__cache() -> &'static std::sync::Mutex<Option<HashMap<String, Vec<i64>>>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<HashMap<String, Vec<i64>>>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn reset_cache() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/stickyroles.py:33:4)
-    let mut _entries = ();
-    let mut _cache = ();
+    *__global__entries().lock().unwrap() = None;
+    *__global__cache().lock().unwrap() = None;
 }
 
 pub fn _store() -> KVStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/stickyroles.py:39:4)
-    if _entries.is_none() {
-        let mut _entries = KVStore("server_assist_stickyroles");
+    if __global__entries().lock().unwrap().clone().is_none() {
+        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_stickyroles"));
     }
-    _entries
+    __global__entries().lock().unwrap().clone().unwrap()
 }
 
 pub async fn _cache_data() -> HashMap<String, Vec<i64>> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/stickyroles.py:46:4)
-    if _cache.is_none() {
-        let mut _cache = dict((_store().load_all()).await);
+    if __global__cache().lock().unwrap().clone().is_none() {
+        *__global__cache().lock().unwrap() = Some(dict((_store().load_all()).await));
     }
-    _cache
+    __global__cache().lock().unwrap().clone().unwrap()
 }
 
 pub fn _key(guild_id: i64, user_id: i64) -> String {
@@ -123,6 +132,4 @@ pub fn main() {
         130,
         __name__,
     );
-    let mut _entries: Option<KVStore> = ();
-    let mut _cache: Option<HashMap<String, Vec<i64>>> = ();
 }

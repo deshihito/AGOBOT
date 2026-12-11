@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1108,
- "full": 984,
- "partial": 28,
+ "total": 1107,
+ "full": 981,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:8:0",
@@ -85,12 +85,6 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/general/miq/miq.py:215:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
    "src": "core/general/miq/miq.py:218:4",
    "node": "Import",
    "rule": "py-import-external",
@@ -141,8 +135,8 @@
   {
    "src": "core/general/miq/miq.py:296:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/general/miq/miq.py:302:36",
@@ -584,6 +578,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/miq/miq.py:150:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
   {
    "src": "core/general/miq/miq.py:191:4",
    "node": "For",

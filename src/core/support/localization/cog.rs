@@ -79,7 +79,6 @@ pub use crate::core::support::guild_settings::get_store;
 pub const _PATCHED: bool = false;
 
 pub fn install_discord_localization() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/localization/cog.py:21:4)
     if _PATCHED {
         return;
     }

@@ -2,9 +2,9 @@
  "source": "core/support/api_client.py",
  "from": "python",
  "to": "rust",
- "total": 117,
- "full": 74,
- "partial": 6,
+ "total": 116,
+ "full": 72,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/api_client.py:10:0",
@@ -207,8 +207,8 @@
   {
    "src": "core/support/api_client.py:220:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/api_client.py:221:4",
@@ -219,8 +219,8 @@
   {
    "src": "core/support/api_client.py:229:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/api_client.py:230:4",
@@ -265,6 +265,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/api_client.py:205:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/support/usage_stats/usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 142,
- "full": 111,
- "partial": 12,
+ "total": 141,
+ "full": 108,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/support/usage_stats/usage_stats.py:21:0",
@@ -53,12 +53,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `format_top_lines` has unannotated parameter(s): label_for"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:255:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:257:25",
@@ -175,6 +169,12 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:251:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 116,
- "full": 66,
- "partial": 15,
+ "total": 115,
+ "full": 62,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:12:0",
@@ -39,20 +39,14 @@
   {
    "src": "core/support/server_assist/features/events.py:45:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/events.py:48:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:55:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/events.py:57:19",
@@ -253,6 +247,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:36:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/events.py:39:0",

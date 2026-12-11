@@ -2,9 +2,9 @@
  "source": "core/general/exp/levelup.py",
  "from": "python",
  "to": "rust",
- "total": 1159,
- "full": 1047,
- "partial": 9,
+ "total": 1158,
+ "full": 1044,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/general/exp/levelup.py:5:0",
@@ -25,12 +25,6 @@
    "reason": "function `get_levelup_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "core/general/exp/levelup.py:100:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
    "src": "core/general/exp/levelup.py:103:4",
    "node": "Import",
    "rule": "py-import-external",
@@ -45,8 +39,8 @@
   {
    "src": "core/general/exp/levelup.py:129:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/general/exp/levelup.py:132:4",
@@ -626,6 +620,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/exp/levelup.py:94:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
   {
    "src": "core/general/exp/levelup.py:106:4",
    "node": "For",

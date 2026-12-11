@@ -217,12 +217,17 @@ pub fn expected_score(rating_a: f64, rating_b: f64) -> f64 {
 
 // UNIMPLEMENTED: class EloStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/game/hub/elo.py:72:0)
 
+pub fn __global__shared() -> &'static std::sync::Mutex<Option<EloStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<EloStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn shared() -> EloStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/elo.py:157:4)
-    if _shared.is_none() {
-        let mut _shared = EloStore::new(());
+    if __global__shared().lock().unwrap().clone().is_none() {
+        *__global__shared().lock().unwrap() = Some(EloStore::new(()));
     }
-    _shared
+    __global__shared().lock().unwrap().clone().unwrap()
 }
 
 // UNIMPLEMENTED: function `record_match_safely` has unannotated parameter(s): guild_id, winner_id, loser_id (core/game/hub/elo.py:163:0)
@@ -251,7 +256,6 @@ pub fn main() {
                 .join("elo.py"),
             "elo_ratings.json",
         );
-        let mut _shared: Option<EloStore> = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

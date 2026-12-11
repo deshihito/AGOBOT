@@ -525,7 +525,6 @@ pub fn _font_covers_japanese(path: String) -> bool {
 }
 
 pub fn _pick_card_font_path() -> Option<String> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/welcome.py:104:4)
     if _CARD_FONT_PATH != false {
         return Some(_CARD_FONT_PATH);
     }

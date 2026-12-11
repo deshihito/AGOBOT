@@ -2,7 +2,7 @@
  "source": "core/general/ai/sarashina.py",
  "from": "python",
  "to": "rust",
- "total": 340,
+ "total": 339,
  "full": 302,
  "partial": 15,
  "unsupported": [
@@ -41,12 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `enumerate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/ai/sarashina.py:117:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/ai/sarashina.py:117:12",

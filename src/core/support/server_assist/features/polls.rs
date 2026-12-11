@@ -243,6 +243,12 @@ pub const VOTE_COOLDOWN: f64 = 2.0;
 
 pub const REFRESH_COOLDOWN: f64 = 2.0;
 
+pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn __data__last_create() -> &'static HashMap<(i64, i64), f64> {
     static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
@@ -259,8 +265,7 @@ pub fn __data__last_refresh() -> &'static HashMap<i64, f64> {
 }
 
 pub fn reset_cache() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/polls.py:44:4)
-    let mut _entries = ();
+    *__global__entries().lock().unwrap() = None;
     let mut _cache = ();
     _locks.clear();
     __data__last_create().clear();
@@ -269,11 +274,10 @@ pub fn reset_cache() {
 }
 
 pub fn _store() -> KVStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/polls.py:54:4)
-    if _entries.is_none() {
-        let mut _entries = KVStore("server_assist_polls");
+    if __global__entries().lock().unwrap().clone().is_none() {
+        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_polls"));
     }
-    _entries
+    __global__entries().lock().unwrap().clone().unwrap()
 }
 
 // UNIMPLEMENTED: function _cache_data: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/polls.py:60:0)
@@ -344,7 +348,6 @@ pub fn main() {
             70,
             __name__,
         );
-        let mut _entries: Option<KVStore> = ();
         // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/polls.py:36:0)
         // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/polls.py:37:0)
     })) {

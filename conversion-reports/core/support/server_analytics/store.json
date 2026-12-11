@@ -2,9 +2,9 @@
  "source": "core/support/server_analytics/store.py",
  "from": "python",
  "to": "rust",
- "total": 111,
- "full": 79,
- "partial": 13,
+ "total": 110,
+ "full": 75,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/support/server_analytics/store.py:22:0",
@@ -91,22 +91,10 @@
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
   },
   {
-   "src": "core/support/server_analytics/store.py:392:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
    "src": "core/support/server_analytics/store.py:394:25",
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:400:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/support/server_analytics/store.py:408:8",
@@ -181,6 +169,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:388:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_analytics/store.py:58:19",

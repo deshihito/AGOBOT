@@ -825,12 +825,17 @@ pub fn default_path() -> PathBuf {
 
 // UNIMPLEMENTED: class ClanStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/clan/clan.py:212:0)
 
+pub fn __global__shared_store() -> &'static std::sync::Mutex<Option<ClanStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<ClanStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn shared_store() -> ClanStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/clan/clan.py:576:4)
-    if _shared_store.is_none() {
+    if __global__shared_store().lock().unwrap().clone().is_none() {
         // UNIMPLEMENTED: `with` context manager is unsupported (core/game/clan/clan.py:578:8)
     }
-    _shared_store
+    __global__shared_store().lock().unwrap().clone().unwrap()
 }
 
 pub fn award_points(user_id: String, points: i64, activity: Option<String>) {
@@ -904,7 +909,6 @@ pub fn main() {
             .to_path_buf()
             .join("data")
             .join("clans.json");
-        let mut _shared_store: Option<ClanStore> = ();
         let mut _shared_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

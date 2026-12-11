@@ -2,9 +2,9 @@
  "source": "core/game/hub/game_records.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 47,
- "partial": 10,
+ "total": 90,
+ "full": 44,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/hub/game_records.py:16:0",
@@ -83,12 +83,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `format_guess_stats` has unannotated parameter(s): entry"
-  },
-  {
-   "src": "core/game/hub/game_records.py:601:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/game/hub/game_records.py:603:18",
@@ -253,6 +247,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/hub/game_records.py:597:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/vc/voice_restore.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 36,
- "partial": 8,
+ "total": 50,
+ "full": 34,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/vc/voice_restore.py:31:0",
@@ -23,12 +23,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/vc/voice_restore.py:188:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/vc/voice_restore.py:189:4",
@@ -91,6 +85,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/vc/voice_restore.py:183:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

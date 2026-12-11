@@ -33,8 +33,8 @@
   {
    "src": "core/support/localization/cog.py:21:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/localization/cog.py:27:4",

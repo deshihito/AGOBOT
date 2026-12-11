@@ -307,7 +307,6 @@ pub const MIQ_AGO_RARE_RATE: f64 = 0.02;
 // UNIMPLEMENTED: function `_miq_line_avatar_image` has unannotated parameter(s): entry (core/general/miq/miq_line.py:183:0)
 
 pub fn _miq_unicode_emoji_supported() -> bool {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/miq/miq_line.py:206:4)
     if _MIQ_UNICODE_EMOJI_SUPPORTED.is_some() {
         return _MIQ_UNICODE_EMOJI_SUPPORTED;
     }

@@ -89,20 +89,23 @@ pub fn _now_iso() -> String {
 
 // UNIMPLEMENTED: class GuildRegistry: field `kv` has no usable type annotation (from the __init__ parameter) (core/support/guild_registry.py:127:0)
 
+pub fn __global__registry() -> &'static std::sync::Mutex<Option<GuildRegistry>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<GuildRegistry>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn get_registry() -> GuildRegistry {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/guild_registry.py:198:4)
-    if _registry.is_none() {
-        let mut _registry = GuildRegistry::new((), ());
+    if __global__registry().lock().unwrap().clone().is_none() {
+        *__global__registry().lock().unwrap() = Some(GuildRegistry::new((), ()));
     }
-    _registry
+    __global__registry().lock().unwrap().clone().unwrap()
 }
 
 pub fn set_registry(registry: Option<GuildRegistry>) {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/guild_registry.py:206:4)
-    let mut _registry = registry;
+    *__global__registry().lock().unwrap() = registry;
 }
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.guild_registry");
-    let mut _registry: Option<GuildRegistry> = ();
 }

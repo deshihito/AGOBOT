@@ -287,8 +287,13 @@ pub fn default_path() -> PathBuf {
 
 // UNIMPLEMENTED: class GameRestoreStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/hub/game_restore.py:88:0)
 
+pub fn __global__store() -> &'static std::sync::Mutex<Option<GameRestoreStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<GameRestoreStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn get_store() -> GameRestoreStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/game_restore.py:202:4)
     // UNIMPLEMENTED: `with` context manager is unsupported (core/game/hub/game_restore.py:203:4)
 }
 
@@ -432,7 +437,6 @@ pub fn main() {
                 .join("game_restore.py"),
             "game_restore.json",
         );
-        let mut _store: Option<GameRestoreStore> = ();
         let mut _store_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

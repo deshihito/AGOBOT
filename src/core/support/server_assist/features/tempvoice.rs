@@ -94,6 +94,12 @@ pub const KEY: &str = "tempvoice";
 
 pub const DEFAULT_TEMPLATE: &str = "{user}のVC";
 
+pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub const _CHANNEL_EDIT_WINDOW_SECONDS: i64 = 600;
 
 pub const _CHANNEL_EDIT_MAX_PER_WINDOW: i64 = 2;
@@ -123,17 +129,15 @@ pub fn _claim_channel_edit(channel_id: i64) -> bool {
 }
 
 pub fn reset_cache() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/tempvoice.py:55:4)
-    let mut _entries = ();
+    *__global__entries().lock().unwrap() = None;
     let mut _cache = ();
 }
 
 pub fn _entry_store() -> KVStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/tempvoice.py:61:4)
-    if _entries.is_none() {
-        let mut _entries = KVStore("server_assist_tempvoice");
+    if __global__entries().lock().unwrap().clone().is_none() {
+        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_tempvoice"));
     }
-    _entries
+    __global__entries().lock().unwrap().clone().unwrap()
 }
 
 // UNIMPLEMENTED: function _entries_cache: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/tempvoice.py:67:0)
@@ -191,6 +195,5 @@ pub fn main() {
         50,
         __name__,
     );
-    let mut _entries: Option<KVStore> = ();
     // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/tempvoice.py:30:0)
 }

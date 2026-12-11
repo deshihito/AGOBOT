@@ -285,8 +285,13 @@ pub fn source_kind(source_input: Option<String>, b62_id: Option<String>, is_yt: 
 
 // UNIMPLEMENTED: class MusicHistoryStore: inheritance from DirtyFlushMixin is not supported in v1 (core/vc/music/history.py:82:0)
 
+pub fn __global__store() -> &'static std::sync::Mutex<Option<MusicHistoryStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<MusicHistoryStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn get_store() -> MusicHistoryStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/vc/music/history.py:283:4)
     // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/music/history.py:284:4)
 }
 
@@ -304,7 +309,6 @@ pub fn main() {
         let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("music_history.json".to_string());
-        let mut _store: Option<MusicHistoryStore> = ();
         let mut _store_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

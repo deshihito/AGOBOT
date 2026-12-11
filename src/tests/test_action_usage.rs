@@ -3,6 +3,8 @@
 //! 集計はギルド×ユーザの個人単位のみ（仕様書 D-2）。保存先は guild_settings
 //! ストアの "action_usage" セクションを模した MemoryStore を使う。
 
+use serde_json::Value;
+
 // UNIMPLEMENTED: import `copy` has no Rust mapping (tests/test_action_usage.py:6:0)
 
 // UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_action_usage.py:7:0)

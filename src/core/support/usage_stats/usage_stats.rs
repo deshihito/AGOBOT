@@ -754,12 +754,17 @@ pub fn share_percent(count: i64, total: i64) -> f64 {
 
 // UNIMPLEMENTED: function `format_top_lines` has unannotated parameter(s): label_for (core/support/usage_stats/usage_stats.py:226:0)
 
+pub fn __global__default_store() -> &'static std::sync::Mutex<Option<UsageStatsStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<UsageStatsStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn get_store() -> UsageStatsStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/usage_stats/usage_stats.py:255:4)
-    if _default_store.is_none() {
-        let mut _default_store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    if __global__default_store().lock().unwrap().clone().is_none() {
+        *__global__default_store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    _default_store
+    __global__default_store().lock().unwrap().clone().unwrap()
 }
 
 pub fn record_command_safely(name: String) {
@@ -990,7 +995,6 @@ pub fn main() {
                 .join("usage_stats.py"),
             "usage_stats.json",
         );
-        let mut _default_store: Option<UsageStatsStore> = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -72,18 +72,22 @@ pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
 pub const KEY: &str = "suggestions";
 
+pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn reset_cache() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/suggestions.py:32:4)
-    let mut _entries = ();
+    *__global__entries().lock().unwrap() = None;
     let mut _cache = ();
 }
 
 pub fn _entry_store() -> KVStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/suggestions.py:38:4)
-    if _entries.is_none() {
-        let mut _entries = KVStore("server_assist_suggestions");
+    if __global__entries().lock().unwrap().clone().is_none() {
+        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_suggestions"));
     }
-    _entries
+    __global__entries().lock().unwrap().clone().unwrap()
 }
 
 // UNIMPLEMENTED: function _entries_cache: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/suggestions.py:44:0)
@@ -123,6 +127,5 @@ pub fn main() {
         60,
         __name__,
     );
-    let mut _entries: Option<KVStore> = ();
     // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/suggestions.py:28:0)
 }

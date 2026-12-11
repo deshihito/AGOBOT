@@ -2,9 +2,9 @@
  "source": "core/game/trpg/store.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 19,
- "partial": 7,
+ "total": 30,
+ "full": 17,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/trpg/store.py:9:0",
@@ -17,12 +17,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/game/trpg/store.py:83:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/game/trpg/store.py:84:4",
@@ -73,6 +67,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/trpg/store.py:78:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

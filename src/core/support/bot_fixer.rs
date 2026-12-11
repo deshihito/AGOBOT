@@ -28,17 +28,28 @@ pub use crate::core::support::command_control::SELF_ACTION_ID;
 
 pub const PAGE_SIZE: i64 = 25;
 
+pub fn __global__label_cache() -> &'static std::sync::Mutex<Option<HashMap<String, String>>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<HashMap<String, String>>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn _action_labels() -> HashMap<String, String> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/bot_fixer.py:34:4)
-    if _label_cache.is_none() {
-        let mut _label_cache = crate::core::general::action_registry::default_registry()
-            .all()
-            .into_iter()
-            .map(|spec| (spec.id, spec.label))
-            .collect::<std::collections::HashMap<_, _>>();
-        _label_cache.update(MESSAGE_ONLY_ACTION_LABELS);
+    if __global__label_cache().lock().unwrap().clone().is_none() {
+        *__global__label_cache().lock().unwrap() = Some(
+            crate::core::general::action_registry::default_registry()
+                .all()
+                .into_iter()
+                .map(|spec| (spec.id, spec.label))
+                .collect::<std::collections::HashMap<_, _>>(),
+        );
+        __global__label_cache()
+            .lock()
+            .unwrap()
+            .clone()
+            .update(MESSAGE_ONLY_ACTION_LABELS);
     }
-    _label_cache
+    __global__label_cache().lock().unwrap().clone().unwrap()
 }
 
 // UNIMPLEMENTED: function _message_only_specs: return type annotation has no Rust equivalent in v1 (core/support/bot_fixer.py:43:0)
@@ -82,5 +93,4 @@ impl BotFixerSupportMixin {
 
 pub fn main() {
     let mut ROOTS = crate::core::general::action_registry::ROOT_ORDER;
-    let mut _label_cache: Option<HashMap<String, String>> = ();
 }

@@ -156,10 +156,20 @@ pub fn section(key: String) -> String {
 
 // UNIMPLEMENTED: function `format_template` has unannotated parameter(s): member, guild (core/support/server_assist/__init__.py:122:0)
 
+pub fn __global__features() -> &'static std::sync::Mutex<Option<Vec<Feature>>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Vec<Feature>>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn discover_features(refresh: bool) -> Vec<Feature> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/__init__.py:147:4)
-    if _features.is_some() && !(refresh) {
-        return _features.into_iter().collect::<Vec<_>>();
+    if __global__features().lock().unwrap().clone().is_some() && !(refresh) {
+        return __global__features()
+            .lock()
+            .unwrap()
+            .clone()
+            .into_iter()
+            .collect::<Vec<_>>();
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_features, package) escape into enclosing scope (core/support/server_assist/__init__.py:151:4)
     let mut found: Vec<Feature> = vec![];
@@ -174,12 +184,17 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
         let mut module_name = format!("{}.{}", FEATURE_PACKAGE, info.name);
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/__init__.py:163:8)
     }
-    let mut _features = {
+    *__global__features().lock().unwrap() = Some({
         let mut __v = found.clone();
         __v.sort();
         __v
-    };
-    _features.iter().cloned().collect::<Vec<_>>()
+    });
+    __global__features()
+        .lock()
+        .unwrap()
+        .clone()
+        .into_iter()
+        .collect::<Vec<_>>()
 }
 
 pub fn find_feature(key: String) -> Option<Feature> {
@@ -193,5 +208,4 @@ pub fn find_feature(key: String) -> Option<Feature> {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist");
-    let mut _features: Option<Vec<Feature>> = ();
 }

@@ -2,9 +2,9 @@
  "source": "core/game/hub/prison.py",
  "from": "python",
  "to": "rust",
- "total": 138,
- "full": 117,
- "partial": 12,
+ "total": 137,
+ "full": 115,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/hub/prison.py:31:0",
@@ -35,12 +35,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/game/hub/prison.py:334:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/game/hub/prison.py:336:8",
@@ -115,6 +109,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/hub/prison.py:328:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

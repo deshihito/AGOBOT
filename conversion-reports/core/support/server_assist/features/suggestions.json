@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/suggestions.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 32,
- "partial": 1,
+ "total": 55,
+ "full": 28,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/suggestions.py:7:0",
@@ -39,14 +39,8 @@
   {
    "src": "core/support/server_assist/features/suggestions.py:32:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:38:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:40:19",
@@ -151,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:27:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

@@ -1066,7 +1066,6 @@ pub fn _authorized(expected_path: String) -> bool {
     if !(signature == expected) {
         return false;
     }
-    // UNIMPLEMENTED: statement Global is not supported in v1 (keep_alive.py:159:4)
     let mut now = __xlate_monotonic();
     // UNIMPLEMENTED: `with` context manager is unsupported (keep_alive.py:161:4)
     true

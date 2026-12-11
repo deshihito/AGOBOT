@@ -69,8 +69,8 @@
   {
    "src": "core/support/auto_defer.py:157:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/auto_defer.py:163:4",

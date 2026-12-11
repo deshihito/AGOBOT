@@ -542,12 +542,17 @@ pub fn default_path() -> PathBuf {
 
 // UNIMPLEMENTED: class PrisonStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/hub/prison.py:122:0)
 
+pub fn __global__shared_store() -> &'static std::sync::Mutex<Option<PrisonStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<PrisonStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn shared_store() -> PrisonStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/prison.py:334:4)
-    if _shared_store.is_none() {
+    if __global__shared_store().lock().unwrap().clone().is_none() {
         // UNIMPLEMENTED: `with` context manager is unsupported (core/game/hub/prison.py:336:8)
     }
-    _shared_store
+    __global__shared_store().lock().unwrap().clone().unwrap()
 }
 
 pub fn format_remaining(seconds: f64) -> String {
@@ -608,7 +613,6 @@ pub fn main() {
                 .join("prison.py"),
             "prison.json",
         );
-        let mut _shared_store: Option<PrisonStore> = ();
         let mut _shared_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

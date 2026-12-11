@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/starboard.py",
  "from": "python",
  "to": "rust",
- "total": 87,
- "full": 53,
- "partial": 2,
+ "total": 86,
+ "full": 49,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/starboard.py:8:0",
@@ -45,20 +45,14 @@
   {
    "src": "core/support/server_assist/features/starboard.py:40:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:44:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/starboard.py:48:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:50:19",
@@ -211,6 +205,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:32:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

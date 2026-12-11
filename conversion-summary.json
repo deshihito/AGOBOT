@@ -2,25 +2,23 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "a9e97e43d3c44fd6688efcf626c7b0c9c93c8c26",
+ "engine_commit": "b81ee051a3540cc67875e1cb92d0a549f528a450",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 80229,
- "full": 62525,
- "partial": 5133,
- "converted_nodes": 67658,
- "unsupported": 12571,
- "node_coverage_percent": 84.33,
+ "total_nodes": 80191,
+ "full": 62422,
+ "partial": 5239,
+ "converted_nodes": 67661,
+ "unsupported": 12530,
+ "node_coverage_percent": 84.37,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
   "zip = { version = \"2\", default-features = false, features = [\"deflate\"] }"
  ],
- "rustfmt_ok": 928,
- "rustfmt_fail": 1,
- "rustfmt_failures": [
-  "src/core/game/codenames/mod.rs"
- ],
+ "rustfmt_ok": 929,
+ "rustfmt_fail": 0,
+ "rustfmt_failures": [],
  "unsupported_by_node": [
   [
    "Import",
@@ -40,7 +38,7 @@
   ],
   [
    "Call",
-   1678
+   1673
   ],
   [
    "AnnAssign",
@@ -63,10 +61,6 @@
    55
   ],
   [
-   "Global",
-   55
-  ],
-  [
    "Decorator",
    46
   ],
@@ -77,6 +71,10 @@
   [
    "Starred",
    37
+  ],
+  [
+   "Global",
+   19
   ],
   [
    "AsyncWith",
@@ -134,7 +132,7 @@
  "unsupported_by_reason": [
   [
    "keyword arguments are not supported",
-   718
+   713
   ],
   [
    "inheritance from unittest.TestCase is not supported in v1",
@@ -241,10 +239,6 @@
    60
   ],
   [
-   "statement Global is not supported in v1",
-   55
-  ],
-  [
    "inheritance from GamePanelView is not supported in v1",
    53
   ],
@@ -291,6 +285,10 @@
   [
    "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)",
    36
+  ],
+  [
+   "import `aiohttp` has no Rust mapping",
+   35
   ]
  ],
  "worst_files": [
@@ -317,38 +315,38 @@
   },
   {
    "file": "core/support/sns.py",
-   "total": 849,
+   "total": 848,
    "full": 702,
    "partial": 21,
-   "unsupported": 126
+   "unsupported": 125
   },
   {
    "file": "core/support/server_assist/features/luna_ai.py",
-   "total": 856,
-   "full": 696,
-   "partial": 44,
-   "unsupported": 116
+   "total": 855,
+   "full": 694,
+   "partial": 46,
+   "unsupported": 115
   },
   {
    "file": "core/general/exp/levelup.py",
-   "total": 1159,
-   "full": 1047,
-   "partial": 9,
-   "unsupported": 103
+   "total": 1158,
+   "full": 1044,
+   "partial": 12,
+   "unsupported": 102
   },
   {
    "file": "core/game/hub/board_image.py",
-   "total": 1047,
+   "total": 1046,
    "full": 944,
    "partial": 7,
-   "unsupported": 96
+   "unsupported": 95
   },
   {
    "file": "core/general/miq/miq.py",
-   "total": 1108,
-   "full": 984,
-   "partial": 28,
-   "unsupported": 96
+   "total": 1107,
+   "full": 981,
+   "partial": 31,
+   "unsupported": 95
   },
   {
    "file": "core/support/quest.py",

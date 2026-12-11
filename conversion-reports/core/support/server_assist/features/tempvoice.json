@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 111,
- "full": 74,
- "partial": 5,
+ "total": 110,
+ "full": 70,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/tempvoice.py:8:0",
@@ -39,14 +39,8 @@
   {
    "src": "core/support/server_assist/features/tempvoice.py:55:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:61:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:63:19",
@@ -211,6 +205,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:29:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:36:0",

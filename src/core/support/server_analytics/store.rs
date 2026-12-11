@@ -802,17 +802,21 @@ pub fn extract_emojis(content: Option<String>) -> Vec<String> {
 
 // UNIMPLEMENTED: class ServerAnalyticsStore: inheritance from DirtyFlushMixin is not supported in v1 (core/support/server_analytics/store.py:228:0)
 
+pub fn __global__default_store() -> &'static std::sync::Mutex<Option<ServerAnalyticsStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<ServerAnalyticsStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn get_store() -> ServerAnalyticsStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_analytics/store.py:392:4)
-    if _default_store.is_none() {
-        let mut _default_store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    if __global__default_store().lock().unwrap().clone().is_none() {
+        *__global__default_store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    _default_store
+    __global__default_store().lock().unwrap().clone().unwrap()
 }
 
 pub fn set_store(store: Option<ServerAnalyticsStore>) {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_analytics/store.py:400:4)
-    let mut _default_store = store;
+    *__global__default_store().lock().unwrap() = store;
 }
 
 pub fn flush_safely() {
@@ -878,7 +882,6 @@ pub fn main() {
         let mut _CUSTOM_EMOJI_RE = __XlatePattern::new(&"<a?:([A-Za-z0-9_]+):\\d+>");
         let mut _UNICODE_EMOJI_RE =
             __XlatePattern::new(&"[🌀-🗿😀-🙏🚀-🛿🜀-🝿🞀-🟿🠀-🣿🤀-🧿🨀-🫿☀-⛿✀-➿🇦-🇿]");
-        let mut _default_store: Option<ServerAnalyticsStore> = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

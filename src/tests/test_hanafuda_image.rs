@@ -7,6 +7,8 @@
 //! - 秘匿: 公開盤面の行構成は場札と取り札だけから作られ、手札は混入しない。
 //!   手札画像は「自分の手札＋場の月の集合」だけに依存する。
 
+use serde_json::Value;
+
 // UNIMPLEMENTED: import `inspect` has no Rust mapping (tests/test_hanafuda_image.py:12:0)
 
 // import io (mapped)

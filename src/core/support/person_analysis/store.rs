@@ -621,17 +621,21 @@ pub fn default_path() -> PathBuf {
 
 // UNIMPLEMENTED: class PersonGraphStore: inheritance from DirtyFlushMixin is not supported in v1 (core/support/person_analysis/store.py:115:0)
 
+pub fn __global__default_store() -> &'static std::sync::Mutex<Option<PersonGraphStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<PersonGraphStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn get_store() -> PersonGraphStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/person_analysis/store.py:203:4)
-    if _default_store.is_none() {
-        let mut _default_store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    if __global__default_store().lock().unwrap().clone().is_none() {
+        *__global__default_store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    _default_store
+    __global__default_store().lock().unwrap().clone().unwrap()
 }
 
 pub fn set_store(store: Option<PersonGraphStore>) {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/person_analysis/store.py:211:4)
-    let mut _default_store = store;
+    *__global__default_store().lock().unwrap() = store;
 }
 
 pub fn flush_safely() {
@@ -694,7 +698,6 @@ pub fn main() {
             __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("person_analysis.json".to_string());
-        let mut _default_store: Option<PersonGraphStore> = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

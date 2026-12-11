@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 270,
- "full": 234,
- "partial": 14,
+ "total": 269,
+ "full": 232,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/ai/ai_deepai_code.py:26:0",
@@ -169,6 +169,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:55:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:93:4",

@@ -389,12 +389,17 @@ pub fn flash_setting_key(count: i64, digits: i64, interval: f64) -> String {
 
 // UNIMPLEMENTED: function `format_guess_stats` has unannotated parameter(s): entry (core/game/hub/game_records.py:585:0)
 
+pub fn __global__shared() -> &'static std::sync::Mutex<Option<GameRecordsStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<GameRecordsStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn shared() -> GameRecordsStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/game_records.py:601:4)
-    if _shared.is_none() {
-        let mut _shared = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    if __global__shared().lock().unwrap().clone().is_none() {
+        *__global__shared().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    _shared
+    __global__shared().lock().unwrap().clone().unwrap()
 }
 
 // UNIMPLEMENTED: function `record_flash_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:607:0)
@@ -449,5 +454,4 @@ pub fn main() {
             .join("game_records.py"),
         "game_records.json",
     );
-    let mut _shared: Option<GameRecordsStore> = ();
 }

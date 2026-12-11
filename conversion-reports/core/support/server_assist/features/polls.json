@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/polls.py",
  "from": "python",
  "to": "rust",
- "total": 128,
- "full": 86,
- "partial": 9,
+ "total": 127,
+ "full": 82,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/polls.py:9:0",
@@ -39,20 +39,14 @@
   {
    "src": "core/support/server_assist/features/polls.py:44:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/polls.py:47:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/polls.py:54:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/polls.py:56:19",
@@ -223,6 +217,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:35:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/support/server_assist/features/polls.py:38:0",

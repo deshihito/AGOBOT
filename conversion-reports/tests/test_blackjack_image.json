@@ -2,7 +2,7 @@
  "source": "tests/test_blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 52,
+ "total": 51,
  "full": 30,
  "partial": 8,
  "unsupported": [
@@ -35,12 +35,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:74:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_blackjack_image.py:78:4",

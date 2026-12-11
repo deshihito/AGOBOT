@@ -45,8 +45,8 @@
   {
    "src": "core/support/server_assist/features/welcome.py:104:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:107:4",

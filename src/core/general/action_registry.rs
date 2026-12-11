@@ -797,12 +797,27 @@ pub fn default_action_specs() -> Vec<ActionSpec> {
     specs
 }
 
+pub fn __global__default_registry() -> &'static std::sync::Mutex<Option<ActionRegistry>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<ActionRegistry>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn default_registry() -> ActionRegistry {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/action_registry.py:670:4)
-    if _default_registry.is_none() {
-        let mut _default_registry = ActionRegistry::new(default_action_specs());
+    if __global__default_registry()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_none()
+    {
+        *__global__default_registry().lock().unwrap() =
+            Some(ActionRegistry::new(default_action_specs()));
     }
-    _default_registry
+    __global__default_registry()
+        .lock()
+        .unwrap()
+        .clone()
+        .unwrap()
 }
 
 // UNIMPLEMENTED: function `build_shortcut_roots` has unannotated parameter(s): specs (core/general/action_registry.py:676:0)
@@ -1004,7 +1019,6 @@ pub fn main() {
         .collect::<std::collections::HashSet<_>>();
         // UNIMPLEMENTED: annotated assignment `_CHANGER_PARAMS` has an unsupported type annotation (core/general/action_registry.py:495:0)
         // UNIMPLEMENTED: annotated assignment `VC_ACTION_PARAMS` has an unsupported type annotation (core/general/action_registry.py:504:0)
-        let mut _default_registry: Option<ActionRegistry> = ();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

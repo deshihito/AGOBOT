@@ -86,25 +86,29 @@ pub const MAX_WARNINGS: i64 = 100;
 
 pub const WARN_COOLDOWN: f64 = 3.0;
 
+pub fn __global__entries() -> &'static std::sync::Mutex<Option<KVStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<KVStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn __data__last_warn() -> &'static HashMap<(i64, i64, i64), f64> {
     static DATA: std::sync::OnceLock<HashMap<(i64, i64, i64), f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
 pub fn reset_cache() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/warnings.py:40:4)
-    let mut _entries = ();
+    *__global__entries().lock().unwrap() = None;
     let mut _cache = ();
     _locks.clear();
     __data__last_warn().clear();
 }
 
 pub fn _store() -> KVStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/warnings.py:48:4)
-    if _entries.is_none() {
-        let mut _entries = KVStore("server_assist_warnings");
+    if __global__entries().lock().unwrap().clone().is_none() {
+        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_warnings"));
     }
-    _entries
+    __global__entries().lock().unwrap().clone().unwrap()
 }
 
 // UNIMPLEMENTED: function _cache_data: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/warnings.py:54:0)
@@ -171,7 +175,6 @@ pub fn main() {
         100,
         __name__,
     );
-    let mut _entries: Option<KVStore> = ();
     // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/warnings.py:34:0)
     // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/warnings.py:35:0)
 }

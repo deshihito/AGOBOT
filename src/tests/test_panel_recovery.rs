@@ -7,6 +7,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 // import asyncio (mapped)
 
 // UNIMPLEMENTED: import `importlib` has no Rust mapping (tests/test_panel_recovery.py:10:0)

@@ -2,9 +2,9 @@
  "source": "core/support/guild_registry.py",
  "from": "python",
  "to": "rust",
- "total": 45,
- "full": 34,
- "partial": 2,
+ "total": 44,
+ "full": 30,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/guild_registry.py:22:0",
@@ -47,18 +47,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `kv` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/support/guild_registry.py:198:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
-   "src": "core/support/guild_registry.py:206:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -73,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/guild_registry.py:194:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

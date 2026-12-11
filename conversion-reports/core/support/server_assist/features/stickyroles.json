@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/stickyroles.py",
  "from": "python",
  "to": "rust",
- "total": 69,
- "full": 51,
- "partial": 1,
+ "total": 67,
+ "full": 43,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/stickyroles.py:7:0",
@@ -37,28 +37,10 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "core/support/server_assist/features/stickyroles.py:33:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/stickyroles.py:39:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
    "src": "core/support/server_assist/features/stickyroles.py:41:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/stickyroles.py:46:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/stickyroles.py:48:17",
@@ -115,6 +97,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:28:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:29:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

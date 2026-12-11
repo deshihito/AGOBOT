@@ -702,10 +702,24 @@ pub const _LEVELUP_LATIN_FONTS: (&str, &str, &str, &str) = (
     "/System/Library/Fonts/Helvetica.ttc",
 );
 
+pub fn __global__LEVELUP_FONT_PICK() -> &'static std::sync::Mutex<Option<(Option<String>, bool)>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<(Option<String>, bool)>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn _levelup_pick_font() -> (Option<String>, bool) {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/exp/levelup.py:100:4)
-    if _LEVELUP_FONT_PICK.is_some() {
-        return _LEVELUP_FONT_PICK;
+    if __global__LEVELUP_FONT_PICK()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_some()
+    {
+        return __global__LEVELUP_FONT_PICK()
+            .lock()
+            .unwrap()
+            .clone()
+            .unwrap();
     }
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/exp/levelup.py:103:4)
     let mut pick: (Option<String>, bool) = ((), false);
@@ -722,12 +736,11 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
             break;
         }
     }
-    let mut _LEVELUP_FONT_PICK = pick;
+    *__global__LEVELUP_FONT_PICK().lock().unwrap() = Some(pick);
     pick
 }
 
 pub fn _levelup_pick_display_font() -> Option<String> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/exp/levelup.py:129:4)
     if _LEVELUP_DISPLAY_PICK != false {
         return Some(_LEVELUP_DISPLAY_PICK);
     }
@@ -1207,7 +1220,6 @@ pub fn main() {
             "C:/Windows/Fonts/ariblk.ttf",
             "C:/Windows/Fonts/arialbd.ttf",
         );
-        let mut _LEVELUP_FONT_PICK: Option<(Option<String>, bool)> = ();
         // UNIMPLEMENTED: annotated assignment `_LEVELUP_DISPLAY_PICK` has an unsupported type annotation (core/general/exp/levelup.py:95:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

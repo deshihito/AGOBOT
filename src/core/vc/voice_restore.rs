@@ -245,8 +245,13 @@ pub fn default_path() -> PathBuf {
 
 // UNIMPLEMENTED: class VoiceRestoreStore: inheritance from DirtyFlushMixin is not supported in v1 (core/vc/voice_restore.py:64:0)
 
+pub fn __global__store() -> &'static std::sync::Mutex<Option<VoiceRestoreStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<VoiceRestoreStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn get_store() -> VoiceRestoreStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/vc/voice_restore.py:188:4)
     // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/voice_restore.py:189:4)
 }
 
@@ -260,7 +265,6 @@ pub fn main() {
             crate::core::support::data_paths::data_path("voice_restore.json".to_string());
         let mut _STRAY_PATH =
             data_paths.stray_path(std::path::PathBuf::from(file!()), "voice_restore.json");
-        let mut _store: Option<VoiceRestoreStore> = ();
         let mut _store_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

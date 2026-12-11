@@ -119,7 +119,6 @@ pub const _installed: bool = false;
 // UNIMPLEMENTED: function `_modal_scheduled_task_with_auto_defer` has unannotated parameter(s): self, interaction, components, namespace (core/support/auto_defer.py:138:0)
 
 pub fn install_auto_defer() -> bool {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/auto_defer.py:157:4)
     if _installed {
         return false;
     }

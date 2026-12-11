@@ -133,6 +133,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     START
@@ -258,6 +266,16 @@ impl Creative {
     }
 }
 
+pub fn __global__partner_creatives() -> &'static std::sync::Mutex<Vec<Creative>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Vec<Creative>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(vec![]))
+}
+
+pub fn __global__partner_loaded_at() -> &'static std::sync::Mutex<Option<f64>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<f64>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 // UNIMPLEMENTED: function _get_kv: return type annotation has no Rust equivalent in v1 (core/ads.py:89:0)
 
 // UNIMPLEMENTED: function `set_kv_factory` has unannotated parameter(s): factory (core/ads.py:98:0)
@@ -265,21 +283,37 @@ impl Creative {
 // UNIMPLEMENTED: function `partner_creatives_from_records` has unannotated parameter(s): records (core/ads.py:104:0)
 
 pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/ads.py:147:4)
     let mut now_mono = __xlate_monotonic();
-    if !(force) && _partner_loaded_at.is_some() && now_mono - _partner_loaded_at < CACHE_TTL_SECONDS
+    if !(force)
+        && __global__partner_loaded_at()
+            .lock()
+            .unwrap()
+            .clone()
+            .is_some()
+        && now_mono - __global__partner_loaded_at().lock().unwrap().clone() < CACHE_TTL_SECONDS
     {
-        return _partner_creatives.into_iter().collect::<Vec<_>>();
+        return __global__partner_creatives()
+            .lock()
+            .unwrap()
+            .clone()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
     }
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/ads.py:155:4)
-    let mut _partner_creatives = creatives;
-    let mut _partner_loaded_at = now_mono;
+    *__global__partner_creatives().lock().unwrap() = creatives;
+    *__global__partner_loaded_at().lock().unwrap() = Some(now_mono);
     creatives.into_iter().collect::<Vec<_>>()
 }
 
 pub fn _schedule_refresh() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/ads.py:174:4)
-    if _partner_loaded_at.is_some() && __xlate_monotonic() - _partner_loaded_at < CACHE_TTL_SECONDS
+    if __global__partner_loaded_at()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_some()
+        && __xlate_monotonic() - __global__partner_loaded_at().lock().unwrap().clone()
+            < CACHE_TTL_SECONDS
     {
         return;
     }
@@ -307,22 +341,23 @@ pub fn _pick_house() -> Option<Creative> {
 
 pub fn pick_creative() -> Option<Creative> {
     _schedule_refresh();
-    let mut partners = _partner_creatives;
-    if partners {
+    let mut partners = __global__partner_creatives().lock().unwrap().clone();
+    if !(partners).is_empty() {
         let mut slot = _slot_counter
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         if __pymod(slot, HOUSE_SLOT_INTERVAL) != 0 {
-            return Some(
-                partners[__pymod(
+            return Some(__xlate_index(
+                &partners,
+                __pymod(
                     _partner_counter
                         .into_iter()
                         .next()
                         .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())),
                     ((partners).len() as i64),
-                )],
-            );
+                ) as i64,
+            ));
         }
     }
     _pick_house()
@@ -358,8 +393,6 @@ pub fn main() {
         let mut _slot_counter = itertools.count();
         let mut _house_counter = itertools.count();
         let mut _partner_counter = itertools.count();
-        let mut _partner_creatives: Vec<Creative> = vec![];
-        let mut _partner_loaded_at: Option<f64> = ();
         // UNIMPLEMENTED: annotated assignment `_partner_refresh_task` has an unsupported type annotation (core/ads.py:83:0)
         // UNIMPLEMENTED: annotated assignment `_kv_factory` has an unsupported type annotation (core/ads.py:86:0)
     })) {

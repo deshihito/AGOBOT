@@ -2,9 +2,9 @@
  "source": "core/general/money_panel/daily_bonus.py",
  "from": "python",
  "to": "rust",
- "total": 64,
- "full": 46,
- "partial": 11,
+ "total": 63,
+ "full": 44,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/money_panel/daily_bonus.py:13:0",
@@ -35,12 +35,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `path` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/general/money_panel/daily_bonus.py:154:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
   },
   {
    "src": "core/general/money_panel/daily_bonus.py:156:8",
@@ -97,6 +91,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:148:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

@@ -2,7 +2,7 @@
  "source": "core/general/ai/ai_omnirush.py",
  "from": "python",
  "to": "rust",
- "total": 493,
+ "total": 492,
  "full": 430,
  "partial": 23,
  "unsupported": [
@@ -131,12 +131,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `os.access` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:160:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:160:26",

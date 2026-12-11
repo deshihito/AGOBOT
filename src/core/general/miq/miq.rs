@@ -780,6 +780,14 @@ pub const MIQ_THEMES: &[(&str, (&str, &str, (i64, i64, i64), (i64, i64, i64)))] 
     ),
 ];
 
+pub fn __global__MIQ_FONTS_CACHE(
+) -> &'static std::sync::Mutex<Option<Vec<(String, String, Option<String>)>>> {
+    static DATA: std::sync::OnceLock<
+        std::sync::Mutex<Option<Vec<(String, String, Option<String>)>>>,
+    > = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub const _MIQ_JP_PROBE: &str = "あア漢字かなカナ、。ー";
 
 pub fn _font_covers_japanese(path: String) -> bool {
@@ -930,9 +938,13 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
 }
 
 pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/miq/miq.py:215:4)
-    if _MIQ_FONTS_CACHE.is_some() {
-        return _MIQ_FONTS_CACHE;
+    if __global__MIQ_FONTS_CACHE()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_some()
+    {
+        return __global__MIQ_FONTS_CACHE().lock().unwrap().clone().unwrap();
     }
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq.py:218:4)
     let mut found: Vec<(String, String, Option<String>)> = vec![];
@@ -1038,7 +1050,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
     if !(!(found).is_empty()) {
         found.push(("default", "Default", (_levelup_pick_font()).0));
     }
-    let mut _MIQ_FONTS_CACHE = found;
+    *__global__MIQ_FONTS_CACHE().lock().unwrap() = Some(found);
     found
 }
 
@@ -1061,7 +1073,6 @@ pub const _MIQ_SYMBOL_PATHS: (&str, &str, &str, &str) = (
 );
 
 pub fn _miq_emoji_font_path() -> Option<String> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/miq/miq.py:296:4)
     if _MIQ_EMOJI_PATH_CACHE.is_some() {
         return Some(_MIQ_EMOJI_PATH_CACHE);
     }
@@ -1586,7 +1597,6 @@ pub fn main() {
                 ),
             ),
         );
-        let mut _MIQ_FONTS_CACHE: Option<Vec<(String, String, Option<String>)>> = ();
         // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_CMAP_CACHE` has an unsupported type annotation (core/general/miq/miq.py:290:0)
         // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_OBJ_CACHE` has an unsupported type annotation (core/general/miq/miq.py:291:0)
         let mut _MIQ_EMOJI_PATH_CACHE = ();

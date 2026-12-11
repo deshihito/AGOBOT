@@ -1294,7 +1294,6 @@ pub fn _sarashina_config() -> (Vec<String>, String) {
 pub const _sarashina_key_cursor: i64 = 0;
 
 pub fn _sarashina_key_order() -> Vec<(i64, String)> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/luna_ai.py:318:4)
     let mut keys = _sarashina_api_keys();
     if !(!(keys).is_empty()) {
         return vec![];
@@ -1713,12 +1712,22 @@ pub const LOADING_TEXT: &str = "返信を生成中です...";
 
 // UNIMPLEMENTED: function `_generate_and_send` has unannotated parameter(s): runtime, batch (core/support/server_assist/features/luna_ai.py:1671:0)
 
+pub fn __global__icon_bytes_cache() -> &'static std::sync::Mutex<Option<Vec<u8>>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Vec<u8>>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn icon_bytes() -> Option<Vec<u8>> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/luna_ai.py:1783:4)
-    if _icon_bytes_cache.is_none() {
+    if __global__icon_bytes_cache()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_none()
+    {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_icon_bytes_cache) escape into enclosing scope (core/support/server_assist/features/luna_ai.py:1785:8)
     }
-    Some(_icon_bytes_cache)
+    __global__icon_bytes_cache().lock().unwrap().clone()
 }
 
 pub fn icon_url() -> Option<String> {
@@ -1815,7 +1824,6 @@ pub fn main() {
         let mut _NAME_BRACKET_RE =
             __XlatePattern::new(&"[\\[\\]{}()<>（）【】「」『』〈〉《》:：]");
         // UNIMPLEMENTED: annotated assignment `_runtimes` has an unsupported type annotation (core/support/server_assist/features/luna_ai.py:1353:0)
-        let mut _icon_bytes_cache: Option<Vec<u8>> = ();
         // UNIMPLEMENTED: annotated assignment `_webhook_cache` has an unsupported type annotation (core/support/server_assist/features/luna_ai.py:1811:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

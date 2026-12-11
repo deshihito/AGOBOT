@@ -2,9 +2,9 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 817,
- "full": 750,
- "partial": 38,
+ "total": 816,
+ "full": 747,
+ "partial": 41,
  "unsupported": [
   {
    "src": "core/general/action_registry.py:183:4",
@@ -157,12 +157,6 @@
    "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
-   "src": "core/general/action_registry.py:670:4",
-   "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
-  },
-  {
    "src": "core/general/action_registry.py:676:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -301,6 +295,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:665:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/general/action_registry.py:29:14",

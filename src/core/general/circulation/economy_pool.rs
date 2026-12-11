@@ -270,12 +270,17 @@ pub fn default_path() -> PathBuf {
 
 // UNIMPLEMENTED: class EconomyPoolStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/circulation/economy_pool.py:118:0)
 
+pub fn __global__shared_store() -> &'static std::sync::Mutex<Option<EconomyPoolStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<EconomyPoolStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn shared_store() -> EconomyPoolStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/circulation/economy_pool.py:599:4)
-    if _shared_store.is_none() {
+    if __global__shared_store().lock().unwrap().clone().is_none() {
         // UNIMPLEMENTED: `with` context manager is unsupported (core/general/circulation/economy_pool.py:601:8)
     }
-    _shared_store
+    __global__shared_store().lock().unwrap().clone().unwrap()
 }
 
 pub fn main() {
@@ -296,7 +301,6 @@ pub fn main() {
                 .join("economy_pool.py"),
             "economy_pool.json",
         );
-        let mut _shared_store: Option<EconomyPoolStore> = ();
         let mut _shared_lock = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

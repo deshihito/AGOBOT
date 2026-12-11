@@ -3,6 +3,8 @@
 //! 予報のパースは気象庁の実レスポンスを保存したフィクスチャで検証し、
 //! 実APIには依存しない。取得は差し替え可能な fetcher 経由。
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());

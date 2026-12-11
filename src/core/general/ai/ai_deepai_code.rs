@@ -687,6 +687,11 @@ pub const LANE_CANDIDATES: (&str, &str, &str, &str, &str, &str, &str) =
 pub const _SYSTEM_FALLBACK: &str =
     "あなたはDiscord上の親切なアシスタントです。日本語で簡潔かつ正確に回答してください。";
 
+pub fn __global__lane_version() -> &'static std::sync::Mutex<Option<String>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<String>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 #[derive(Clone, Debug)]
 pub struct DeepAICodeError {
     pub message: String,
@@ -929,7 +934,6 @@ pub fn main() {
             .iter()
             .map(|__b| format!("{:02x}", __b))
             .collect::<String>();
-        let mut _lane_version: Option<String> = ();
         // UNIMPLEMENTED: annotated assignment `_models_cache` has an unsupported type annotation (core/general/ai/ai_deepai_code.py:56:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

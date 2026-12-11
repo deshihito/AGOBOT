@@ -178,17 +178,21 @@ pub const RELOAD_INTERVAL: f64 = 60.0;
 
 // UNIMPLEMENTED: class GuildSettings: field `kv` has no usable type annotation (from the __init__ parameter) (core/support/guild_settings.py:35:0)
 
+pub fn __global__store() -> &'static std::sync::Mutex<Option<GuildSettings>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<GuildSettings>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn get_store() -> GuildSettings {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/guild_settings.py:147:4)
-    if _store.is_none() {
-        let mut _store = GuildSettings::new(());
+    if __global__store().lock().unwrap().clone().is_none() {
+        *__global__store().lock().unwrap() = Some(GuildSettings::new(()));
     }
-    _store
+    __global__store().lock().unwrap().clone().unwrap()
 }
 
 pub fn set_store(store: Option<GuildSettings>) {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/guild_settings.py:155:4)
-    let mut _store = store;
+    *__global__store().lock().unwrap() = store;
 }
 
 pub const AUTOPLAY_SECTION: &str = "autoplay";
@@ -234,7 +238,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.guild_settings");
-        let mut _store: Option<GuildSettings> = ();
         // UNIMPLEMENTED: annotated assignment `WEATHER_DEFAULTS` has an unsupported type annotation (core/support/guild_settings.py:181:0)
         // UNIMPLEMENTED: annotated assignment `NEWS_DEFAULTS` has an unsupported type annotation (core/support/guild_settings.py:233:0)
     })) {

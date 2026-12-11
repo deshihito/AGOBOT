@@ -245,19 +245,23 @@ pub fn _default_path() -> PathBuf {
 
 // UNIMPLEMENTED: class DailyBonusStore: field `path` has no usable type annotation (from the __init__ parameter) (core/general/money_panel/daily_bonus.py:66:0)
 
+pub fn __global__SHARED_STORE() -> &'static std::sync::Mutex<Option<DailyBonusStore>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<DailyBonusStore>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(None))
+}
+
 pub fn shared_store() -> DailyBonusStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/money_panel/daily_bonus.py:154:4)
-    if _SHARED_STORE.is_none() {
+    if __global__SHARED_STORE().lock().unwrap().clone().is_none() {
         // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:156:8)
     }
-    _SHARED_STORE
+    __global__SHARED_STORE().lock().unwrap().clone().unwrap()
 }
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.general.money_panel.daily_bonus");
-        let mut _SHARED_STORE: Option<DailyBonusStore> = ();
         let mut _SHARED_LOCK = __XlateLock::new();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

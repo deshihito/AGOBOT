@@ -93,8 +93,8 @@
   {
    "src": "keep_alive.py:159:4",
    "node": "Global",
-   "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "rule": "py-global",
+   "reason": "global variable has no statically known type/initial value"
   },
   {
    "src": "keep_alive.py:161:4",
