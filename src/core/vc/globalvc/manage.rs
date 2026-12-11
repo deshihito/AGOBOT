@@ -231,7 +231,7 @@ impl ManageMixin {
     // UNIMPLEMENTED: return type of `_text_chat_toggle_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:189:4)
     // UNIMPLEMENTED: return type of `_room_info_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:208:4)
     // UNIMPLEMENTED: return type of `_lang_setting_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:251:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/globalvc/manage.py:293:4)
+    pub const MEMBERS_BOARD_MAX: i64 = 60;
     // UNIMPLEMENTED: return type of `_members_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:295:4)
     // UNIMPLEMENTED: return type of `_room_delete_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:342:4)
     // UNIMPLEMENTED: return type of `_global_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:378:4)

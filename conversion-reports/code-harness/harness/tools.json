@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 181,
- "full": 136,
- "partial": 14,
+ "full": 137,
+ "partial": 16,
  "unsupported": [
   {
    "src": "code-harness/harness/tools.py:14:0",
@@ -103,18 +103,6 @@
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "code-harness/harness/tools.py:387:12",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `base64` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/harness/tools.py:388:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `base64.urlsafe_b64decode` has no rule"
-  },
-  {
    "src": "code-harness/harness/tools.py:388:43",
    "node": "Slice",
    "rule": "py-slice",
@@ -137,12 +125,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `decode` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:390:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
   },
   {
    "src": "code-harness/harness/tools.py:397:0",
@@ -223,6 +205,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/tools.py:387:12",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/tools.py:388:18",
+   "node": "Call",
+   "rule": "py-stdlib-base64",
+   "reason": "invalid base64 input is not rejected like CPython"
   },
   {
    "src": "code-harness/harness/tools.py:27:4",

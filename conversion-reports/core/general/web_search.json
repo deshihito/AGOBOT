@@ -2,16 +2,10 @@
  "source": "core/general/web_search.py",
  "from": "python",
  "to": "rust",
- "total": 269,
- "full": 216,
- "partial": 8,
+ "total": 271,
+ "full": 220,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "core/general/web_search.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `base64` has no Rust mapping"
-  },
   {
    "src": "core/general/web_search.py:6:0",
    "node": "Import",
@@ -169,24 +163,6 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/general/web_search.py:95:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `base64.urlsafe_b64decode` has no rule"
-  },
-  {
-   "src": "core/general/web_search.py:95:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decode` has no rule"
-  },
-  {
-   "src": "core/general/web_search.py:96:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
    "src": "core/general/web_search.py:103:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -285,6 +261,12 @@
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/web_search.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/general/web_search.py:7:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -301,6 +283,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/web_search.py:95:22",
+   "node": "Call",
+   "rule": "py-stdlib-base64",
+   "reason": "invalid base64 input is not rejected like CPython"
   },
   {
    "src": "core/general/web_search.py:203:4",

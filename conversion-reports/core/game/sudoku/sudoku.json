@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 39,
- "full": 24,
- "partial": 1,
+ "full": 27,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "core/game/sudoku/sudoku.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
   {
    "src": "core/game/sudoku/sudoku.py:24:0",
    "node": "Function",
@@ -55,24 +49,6 @@
    "reason": "unknown function `int` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/sudoku/sudoku.py:129:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
-   "src": "core/game/sudoku/sudoku.py:129:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
-  },
-  {
-   "src": "core/game/sudoku/sudoku.py:129:15",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
    "src": "core/game/sudoku/sudoku.py:132:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -93,6 +69,12 @@
  ],
  "partial_notes": [
   {
+   "src": "core/game/sudoku/sudoku.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/game/sudoku/sudoku.py:13:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -101,5 +83,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

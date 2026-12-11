@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 77,
- "full": 57,
- "partial": 6,
+ "full": 59,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_ai_deepai_code.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
   {
    "src": "tests/test_ai_deepai_code.py:9:0",
    "node": "Import",
@@ -73,18 +67,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:21:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:21:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:376:4",
    "node": "Call",
    "rule": null,
@@ -92,6 +74,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "tests/test_ai_deepai_code.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "tests/test_ai_deepai_code.py:10:0",
    "node": "Import",

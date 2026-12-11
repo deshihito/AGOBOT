@@ -2,9 +2,9 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 845,
- "full": 694,
- "partial": 21,
+ "total": 846,
+ "full": 695,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/support/sns.py:5:0",
@@ -98,21 +98,15 @@
   },
   {
    "src": "core/support/sns.py:163:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `kind` without a value is unsupported"
   },
   {
    "src": "core/support/sns.py:164:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/support/sns.py:165:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `url` without a value is unsupported"
   },
   {
    "src": "core/support/sns.py:181:4",
@@ -793,6 +787,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/sns.py:165:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/support/sns.py:216:4",

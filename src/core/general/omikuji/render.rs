@@ -524,13 +524,13 @@ pub const CANVAS_H: i64 = 1980;
 
 pub struct _Theme {}
 impl _Theme {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:40:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:41:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:42:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:43:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:44:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:45:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:46:4)
+    // UNIMPLEMENTED: class variable `paper` without a value is unsupported (core/general/omikuji/render.py:40:4)
+    // UNIMPLEMENTED: class variable `ink` without a value is unsupported (core/general/omikuji/render.py:41:4)
+    // UNIMPLEMENTED: class variable `accent` without a value is unsupported (core/general/omikuji/render.py:42:4)
+    // UNIMPLEMENTED: class variable `watermark_tint` without a value is unsupported (core/general/omikuji/render.py:43:4)
+    // UNIMPLEMENTED: class variable `header` without a value is unsupported (core/general/omikuji/render.py:44:4)
+    // UNIMPLEMENTED: class variable `frame_outer_w` without a value is unsupported (core/general/omikuji/render.py:45:4)
+    // UNIMPLEMENTED: class variable `frame_inner_w` without a value is unsupported (core/general/omikuji/render.py:46:4)
 }
 
 pub fn _rainbow_color(phase: f64) -> (i64, i64, i64) {

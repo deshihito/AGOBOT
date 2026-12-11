@@ -80,11 +80,11 @@ pub const FEATURE_PACKAGE: &str = "core.support.server_assist.features";
 
 pub struct Feature {}
 impl Feature {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:28:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:29:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:30:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:31:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:32:4)
+    // UNIMPLEMENTED: class variable `key` without a value is unsupported (core/support/server_assist/__init__.py:28:4)
+    // UNIMPLEMENTED: class variable `label` without a value is unsupported (core/support/server_assist/__init__.py:29:4)
+    // UNIMPLEMENTED: class variable `description` without a value is unsupported (core/support/server_assist/__init__.py:30:4)
+    pub const order: i64 = 100;
+    pub const module_name: &'static str = "";
     // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/__init__.py:34:4)
 }
 
@@ -112,7 +112,7 @@ pub fn section(key: String) -> String {
 
 pub fn find_feature(key: String) -> Option<Feature> {
     for feature in todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") {
-        if feature.key == key {
+        if Feature::__classvar_key() == key {
             return Some(feature);
         }
     }

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 120,
  "full": 100,
- "partial": 12,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "core/general/circulation/worldbox_economy.py:56:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `uuid` has no Rust mapping"
-  },
   {
    "src": "core/general/circulation/worldbox_economy.py:70:0",
    "node": "Function",
@@ -79,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:56:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/general/circulation/worldbox_economy.py:100:15",

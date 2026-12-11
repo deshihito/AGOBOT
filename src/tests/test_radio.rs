@@ -47,9 +47,9 @@ pub use crate::core::vc::voice_session::VoiceSession;
 
 pub struct FakeUser {}
 impl FakeUser {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_radio.py:145:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_radio.py:146:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_radio.py:147:4)
+    pub const id: i64 = 99;
+    pub const display_name: &'static str = "テスト";
+    pub const name: &'static str = "テスト";
 }
 
 // UNIMPLEMENTED: class IdleExemptTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_radio.py:150:0)

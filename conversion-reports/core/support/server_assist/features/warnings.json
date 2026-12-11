@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 98,
  "full": 59,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "core/support/server_assist/features/warnings.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `uuid` has no Rust mapping"
-  },
   {
    "src": "core/support/server_assist/features/warnings.py:11:0",
    "node": "Import",
@@ -229,6 +223,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:36:0",

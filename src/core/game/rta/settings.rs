@@ -97,7 +97,7 @@ pub const RTA_BOARD_ACCENT: (i64, i64, i64) = (37, 99, 235);
 
 pub struct SettingsMixin {}
 impl SettingsMixin {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/rta/settings.py:36:4)
+    pub const SETTINGS_CACHE_TTL_SECONDS: f64 = 60.0;
     // UNIMPLEMENTED: function `_call` has unannotated parameter(s): fn (core/game/rta/settings.py:38:4)
     // UNIMPLEMENTED: function `_cache_get` has unannotated parameter(s): cache, gid (core/game/rta/settings.py:44:4)
     // UNIMPLEMENTED: function `_cache_put` has unannotated parameter(s): cache, gid, value (core/game/rta/settings.py:56:4)

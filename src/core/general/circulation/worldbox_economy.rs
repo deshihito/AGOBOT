@@ -108,7 +108,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/general/circulation/worldbox_economy.py:56:0)
+// import uuid (mapped)
 
 // typing import (Any, Awaitable, Callable, Optional) (erased)
 

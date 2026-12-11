@@ -26,39 +26,39 @@
   },
   {
    "src": "core/game/seizon/analysis.py:65:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `averages` without a value is unsupported"
   },
   {
    "src": "core/game/seizon/analysis.py:66:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `days` without a value is unsupported"
   },
   {
    "src": "core/game/seizon/analysis.py:67:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `total` without a value is unsupported"
   },
   {
    "src": "core/game/seizon/analysis.py:68:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `peak_hour` without a value is unsupported"
   },
   {
    "src": "core/game/seizon/analysis.py:69:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `window_start` without a value is unsupported"
   },
   {
    "src": "core/game/seizon/analysis.py:70:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `window_end` without a value is unsupported"
   },
   {
    "src": "core/game/seizon/analysis.py:73:0",

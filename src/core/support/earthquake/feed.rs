@@ -638,27 +638,30 @@ pub fn tsunami_text(value: Option<String>) -> String {
 
 pub struct QuakePoint {}
 impl QuakePoint {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:120:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:121:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:122:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:123:4)
+    // UNIMPLEMENTED: class variable `pref` without a value is unsupported (core/support/earthquake/feed.py:120:4)
+    // UNIMPLEMENTED: class variable `addr` without a value is unsupported (core/support/earthquake/feed.py:121:4)
+    // UNIMPLEMENTED: class variable `scale` without a value is unsupported (core/support/earthquake/feed.py:122:4)
+    // UNIMPLEMENTED: class variable `is_area` without a value is unsupported (core/support/earthquake/feed.py:123:4)
 }
 
 pub struct QuakeEvent {}
 impl QuakeEvent {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:130:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:131:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:132:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:133:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:134:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:135:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:136:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:137:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:138:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/earthquake/feed.py:139:4)
+    // UNIMPLEMENTED: class variable `key` without a value is unsupported (core/support/earthquake/feed.py:130:4)
+    // UNIMPLEMENTED: class variable `occurred_at` without a value is unsupported (core/support/earthquake/feed.py:131:4)
+    // UNIMPLEMENTED: class variable `issue_time` without a value is unsupported (core/support/earthquake/feed.py:132:4)
+    // UNIMPLEMENTED: class variable `issue_type` without a value is unsupported (core/support/earthquake/feed.py:133:4)
+    // UNIMPLEMENTED: class variable `hypocenter_name` without a value is unsupported (core/support/earthquake/feed.py:134:4)
+    // UNIMPLEMENTED: class variable `magnitude` without a value is unsupported (core/support/earthquake/feed.py:135:4)
+    // UNIMPLEMENTED: class variable `depth_km` without a value is unsupported (core/support/earthquake/feed.py:136:4)
+    // UNIMPLEMENTED: class variable `max_scale` without a value is unsupported (core/support/earthquake/feed.py:137:4)
+    // UNIMPLEMENTED: class variable `domestic_tsunami` without a value is unsupported (core/support/earthquake/feed.py:138:4)
+    fn __classvar_points() -> Vec<QuakePoint> {
+        static DATA: std::sync::OnceLock<Vec<QuakePoint>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| field()).clone()
+    }
     pub fn level(&self) -> i64 {
         __data_REPORT_LEVELS()
-            .get(&self.issue_type)
+            .get(&QuakeEvent::__classvar_issue_type())
             .cloned()
             .unwrap_or(0)
     }
@@ -673,19 +676,19 @@ impl QuakeEvent {
 pub fn best_reports(events: Vec<QuakeEvent>) -> HashMap<String, QuakeEvent> {
     let mut best: HashMap<String, QuakeEvent> = HashMap::new();
     for event in events {
-        let mut current = best.get(&event.key).cloned();
+        let mut current = best.get(&QuakeEvent::__classvar_key()).cloned();
         if current.is_none() {
-            best.insert(event.key, event);
+            best.insert(QuakeEvent::__classvar_key(), event);
             continue;
         }
         if event.level() > current.level {
-            best.insert(event.key, event);
+            best.insert(QuakeEvent::__classvar_key(), event);
         } else if event.level() == current.level {
-            if event.issue_time
+            if QuakeEvent::__classvar_issue_time()
                 || datetime.min.replace() >= current.issue_time
                 || datetime.min.replace()
             {
-                best.insert(event.key, event);
+                best.insert(QuakeEvent::__classvar_key(), event);
             }
         }
     }

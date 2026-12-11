@@ -8,7 +8,7 @@
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `secrets` has no Rust mapping (code-harness/harness/web/gateway.py:10:0)
+// import secrets (mapped)
 
 // import threading (mapped)
 

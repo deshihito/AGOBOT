@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 46,
  "full": 35,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "core/general/circulation/worldbox_chat.py:21:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `uuid` has no Rust mapping"
-  },
   {
    "src": "core/general/circulation/worldbox_chat.py:47:0",
    "node": "Function",
@@ -67,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/worldbox_chat.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/general/circulation/worldbox_chat.py:34:17",

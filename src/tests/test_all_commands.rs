@@ -211,7 +211,7 @@ impl FakeQuery {
     // UNIMPLEMENTED: function `in_` has unannotated parameter(s): c, values (tests/test_all_commands.py:134:4)
     // UNIMPLEMENTED: function `is_` has unannotated parameter(s): c, v (tests/test_all_commands.py:135:4)
     // UNIMPLEMENTED: function `like` has unannotated parameter(s): c, v (tests/test_all_commands.py:136:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:137:4)
+    // UNIMPLEMENTED: class variable `ilike` has no determinable type (tests/test_all_commands.py:137:4)
     pub fn not_(&self) -> FakeQuery {
         self.negate = true;
         self
@@ -223,7 +223,7 @@ impl FakeQuery {
         self._single = true;
         self
     }
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:159:4)
+    // UNIMPLEMENTED: class variable `maybe_single` has no determinable type (tests/test_all_commands.py:159:4)
     // UNIMPLEMENTED: function `_match` has unannotated parameter(s): row (tests/test_all_commands.py:161:4)
     pub fn execute(&self) -> FakeResponse {
         let mut rows = self.db.tables.setdefault(self.table, vec![]);
@@ -312,7 +312,7 @@ impl FakeDBAPI {
         Self {}
     }
     // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_all_commands.py:207:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:210:4)
+    // UNIMPLEMENTED: class variable `from_` has no determinable type (tests/test_all_commands.py:210:4)
     // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:212:4)
 }
 
@@ -342,15 +342,15 @@ impl AsyncCM {
 
 pub struct _FailedProcess {}
 impl _FailedProcess {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:383:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:384:4)
+    pub const returncode: i64 = 1;
+    pub const pid: i64 = 0;
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:385:4)
     // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:387:4)
     pub async fn wait(&self) -> i64 {
         1
     }
     pub fn kill(&self) {}
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:396:4)
+    // UNIMPLEMENTED: class variable `terminate` has no determinable type (tests/test_all_commands.py:396:4)
 }
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:399:0)

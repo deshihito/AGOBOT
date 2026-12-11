@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 66,
  "full": 55,
- "partial": 4,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/general/ai/ai_input.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `base64` has no Rust mapping"
-  },
   {
    "src": "core/general/ai/ai_input.py:6:0",
    "node": "Import",
@@ -50,6 +44,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/ai/ai_input.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/general/ai/ai_input.py:5:0",
    "node": "Import",

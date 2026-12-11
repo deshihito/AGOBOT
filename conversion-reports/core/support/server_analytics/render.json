@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 633,
- "full": 549,
- "partial": 16,
+ "full": 557,
+ "partial": 17,
  "unsupported": [
-  {
-   "src": "core/support/server_analytics/render.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
   {
    "src": "core/support/server_analytics/render.py:19:0",
    "node": "Import",
@@ -97,12 +91,6 @@
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_analytics/render.py:143:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hashlib.sha1` has no rule"
-  },
-  {
    "src": "core/support/server_analytics/render.py:150:21",
    "node": "MethodCall",
    "rule": null,
@@ -125,24 +113,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `encode` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:144:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:154:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:154:11",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_analytics/render.py:160:10",
@@ -235,34 +205,10 @@
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_analytics/render.py:325:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hashlib.sha1` has no rule"
-  },
-  {
    "src": "core/support/server_analytics/render.py:326:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `encode` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:326:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:330:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:330:11",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_analytics/render.py:333:0",
@@ -416,6 +362,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/support/server_analytics/render.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/support/server_analytics/render.py:16:0",
    "node": "Import",

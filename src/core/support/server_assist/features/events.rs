@@ -472,7 +472,7 @@ impl __XlatePattern {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/support/server_assist/features/events.py:8:0)
+// import uuid (mapped)
 
 // import datetime (mapped)
 

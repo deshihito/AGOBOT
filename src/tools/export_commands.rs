@@ -166,8 +166,11 @@ impl OfflineDBAPI {
 
 pub struct _Result {}
 impl _Result {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tools/export_commands.py:56:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tools/export_commands.py:57:4)
+    fn __classvar_data() -> Vec<String> {
+        static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| vec![]).clone()
+    }
+    pub const count: i64 = 0;
 }
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/export_commands.py:60:0)

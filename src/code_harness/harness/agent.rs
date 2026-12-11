@@ -483,7 +483,7 @@ impl __XlatePattern {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (code-harness/harness/agent.py:8:0)
+// import uuid (mapped)
 
 // UNIMPLEMENTED: import `concurrent.futures` has no Rust mapping (code-harness/harness/agent.py:9:0)
 

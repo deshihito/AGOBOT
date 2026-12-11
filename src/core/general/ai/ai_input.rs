@@ -2,7 +2,7 @@
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `base64` has no Rust mapping (core/general/ai/ai_input.py:4:0)
+// import base64 (mapped)
 
 // import io (mapped)
 

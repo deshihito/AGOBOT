@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 114,
  "full": 62,
- "partial": 14,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "core/support/server_assist/features/events.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `uuid` has no Rust mapping"
-  },
   {
    "src": "core/support/server_assist/features/events.py:12:0",
    "node": "Import",
@@ -259,6 +253,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/support/server_assist/features/events.py:9:0",

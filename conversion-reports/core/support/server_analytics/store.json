@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 113,
- "full": 79,
+ "full": 80,
  "partial": 13,
  "unsupported": [
   {
@@ -107,12 +107,6 @@
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:406:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
   },
   {
    "src": "core/support/server_analytics/store.py:408:8",

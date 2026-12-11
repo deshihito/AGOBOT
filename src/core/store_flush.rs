@@ -32,20 +32,29 @@ fn __xlate_time_sleep(secs: f64) {
 
 pub struct DirtyFlushMixin {}
 impl DirtyFlushMixin {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/store_flush.py:21:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/store_flush.py:22:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/store_flush.py:23:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/store_flush.py:24:4)
+    // UNIMPLEMENTED: class variable `_dirty` without a value is unsupported (core/store_flush.py:21:4)
+    // UNIMPLEMENTED: class variable `_last_flush` without a value is unsupported (core/store_flush.py:22:4)
+    // UNIMPLEMENTED: class variable `_flush_every` without a value is unsupported (core/store_flush.py:23:4)
+    // UNIMPLEMENTED: class variable `_flush_interval` without a value is unsupported (core/store_flush.py:24:4)
     pub fn _mark_dirty(&self) {
-        self._dirty += 1;
-        if self._dirty >= self._flush_every
-            || __xlate_monotonic() - self._last_flush >= self._flush_interval
+        DirtyFlushMixin::_dirty += 1;
+        if DirtyFlushMixin::_dirty >= DirtyFlushMixin::_flush_every
+            || __xlate_monotonic() - DirtyFlushMixin::_last_flush
+                >= DirtyFlushMixin::_flush_interval
         {
             self.flush();
         }
     }
     pub fn maybe_flush(&self) {
-        if self._dirty && __xlate_monotonic() - self._last_flush >= self._flush_interval {
+        if {
+            let __v = (DirtyFlushMixin::_dirty).clone();
+            if (__v != 0) {
+                __xlate_monotonic() - DirtyFlushMixin::_last_flush
+                    >= DirtyFlushMixin::_flush_interval
+            } else {
+                __v
+            }
+        } {
             self.flush();
         }
     }

@@ -2,141 +2,69 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 729,
- "full": 649,
- "partial": 32,
+ "total": 741,
+ "full": 666,
+ "partial": 39,
  "unsupported": [
   {
    "src": "core/general/action_registry.py:179:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `name` without a value is unsupported"
   },
   {
    "src": "core/general/action_registry.py:180:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `label` without a value is unsupported"
   },
   {
    "src": "core/general/action_registry.py:181:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:182:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:183:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:184:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:185:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:186:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:187:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `type` without a value is unsupported"
   },
   {
    "src": "core/general/action_registry.py:215:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `id` without a value is unsupported"
   },
   {
    "src": "core/general/action_registry.py:216:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `root` without a value is unsupported"
   },
   {
    "src": "core/general/action_registry.py:217:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `value` without a value is unsupported"
   },
   {
    "src": "core/general/action_registry.py:218:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `label` without a value is unsupported"
   },
   {
    "src": "core/general/action_registry.py:219:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `genre` without a value is unsupported"
   },
   {
    "src": "core/general/action_registry.py:220:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:221:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:222:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:223:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:224:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:225:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `genre_label` without a value is unsupported"
   },
   {
    "src": "core/general/action_registry.py:226:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/general/action_registry.py:227:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `surfaces` has no determinable type"
   },
   {
    "src": "core/general/action_registry.py:244:0",
@@ -303,6 +231,30 @@
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/action_registry.py:183:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/general/action_registry.py:184:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/general/action_registry.py:185:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/general/action_registry.py:186:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
    "src": "core/general/action_registry.py:192:17",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -319,6 +271,24 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:222:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/general/action_registry.py:223:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/general/action_registry.py:224:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/general/action_registry.py:234:18",

@@ -279,7 +279,7 @@ impl __XlatePattern {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `secrets` has no Rust mapping (code-harness/harness/web/app.py:27:0)
+// import secrets (mapped)
 
 // UNIMPLEMENTED: import `shutil` has no Rust mapping (code-harness/harness/web/app.py:28:0)
 

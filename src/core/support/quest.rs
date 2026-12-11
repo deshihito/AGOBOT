@@ -593,16 +593,29 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
 
 pub struct QuestRegion {}
 impl QuestRegion {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/quest.py:56:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/quest.py:57:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/quest.py:58:4)
+    fn __classvar_include() -> HashSet<String> {
+        static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::collections::HashSet::new())
+            .clone()
+    }
+    fn __classvar_exclude() -> HashSet<String> {
+        static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::collections::HashSet::new())
+            .clone()
+    }
+    pub const is_global: bool = false;
     pub fn available_in(&self, countries: HashSet<String>) -> bool {
-        if !(self.include) && !(self.exclude) && !(self.is_global) {
+        if !(!(QuestRegion::__classvar_include()).is_empty())
+            && !(!(QuestRegion::__classvar_exclude()).is_empty())
+            && !(QuestRegion::is_global)
+        {
             return true;
         }
-        countries
-            .iter()
-            .any(|c| !self.exclude.contains(&*c) && (!(self.include) || self.include.contains(&*c)))
+        countries.iter().any(|c| {
+            !QuestRegion::__classvar_exclude().contains(&*c)
+                && (!(!(QuestRegion::__classvar_include()).is_empty())
+                    || QuestRegion::__classvar_include().contains(&*c))
+        })
     }
 }
 

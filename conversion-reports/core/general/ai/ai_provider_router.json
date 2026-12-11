@@ -20,45 +20,45 @@
   },
   {
    "src": "core/general/ai/ai_provider_router.py:44:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `name` without a value is unsupported"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:45:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `model` without a value is unsupported"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:46:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `base_url` without a value is unsupported"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:47:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `api_key` without a value is unsupported"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:52:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `text` without a value is unsupported"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:53:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `provider` without a value is unsupported"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:54:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `model` without a value is unsupported"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:57:0",

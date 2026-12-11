@@ -3,27 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 394,
- "full": 302,
- "partial": 26,
+ "full": 306,
+ "partial": 30,
  "unsupported": [
-  {
-   "src": "activity_media_worker.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
-  {
-   "src": "activity_media_worker.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hmac` has no Rust mapping"
-  },
-  {
-   "src": "activity_media_worker.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `secrets` has no Rust mapping"
-  },
   {
    "src": "activity_media_worker.py:15:0",
    "node": "Import",
@@ -79,12 +61,6 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "activity_media_worker.py:90:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
    "src": "activity_media_worker.py:90:31",
    "node": "Call",
    "rule": null,
@@ -97,34 +73,10 @@
    "reason": "method `get_data` has no rule"
   },
   {
-   "src": "activity_media_worker.py:90:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:92:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hmac.new` has no rule"
-  },
-  {
    "src": "activity_media_worker.py:92:24",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `encode` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:92:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:93:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hmac.compare_digest` has no rule"
   },
   {
    "src": "activity_media_worker.py:96:4",
@@ -405,6 +357,18 @@
  ],
  "partial_notes": [
   {
+   "src": "activity_media_worker.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "activity_media_worker.py:11:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -421,6 +385,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
   },
   {
    "src": "activity_media_worker.py:16:0",
@@ -517,6 +487,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "activity_media_worker.py:93:11",
+   "node": "Call",
+   "rule": "py-stdlib-hmac",
+   "reason": "compare_digest modelled as equality (timing differs)"
   },
   {
    "src": "activity_media_worker.py:276:12",

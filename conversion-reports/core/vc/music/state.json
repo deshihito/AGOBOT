@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 164,
- "full": 93,
+ "full": 96,
  "partial": 15,
  "unsupported": [
   {
@@ -163,12 +163,6 @@
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "core/vc/music/state.py:111:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_state` has no rule"
-  },
-  {
    "src": "core/vc/music/state.py:113:19",
    "node": "MethodCall",
    "rule": null,
@@ -301,12 +295,6 @@
    "reason": "function `_acquire_music` has unannotated parameter(s): guild, channel, user, text_channel"
   },
   {
-   "src": "core/vc/music/state.py:157:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_state` has no rule"
-  },
-  {
    "src": "core/vc/music/state.py:158:15",
    "node": "MethodCall",
    "rule": null,
@@ -317,12 +305,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `done` has no rule"
-  },
-  {
-   "src": "core/vc/music/state.py:161:53",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_progress_loop` has no rule"
   },
   {
    "src": "core/vc/music/state.py:161:33",

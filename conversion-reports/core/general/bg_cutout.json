@@ -3,33 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 141,
- "full": 108,
- "partial": 2,
+ "full": 109,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "core/general/bg_cutout.py:20:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `base64` has no Rust mapping"
-  },
-  {
-   "src": "core/general/bg_cutout.py:21:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
-  {
-   "src": "core/general/bg_cutout.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hmac` has no Rust mapping"
-  },
-  {
-   "src": "core/general/bg_cutout.py:23:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `secrets` has no Rust mapping"
-  },
   {
    "src": "core/general/bg_cutout.py:25:0",
    "node": "Import",
@@ -68,12 +44,6 @@
   },
   {
    "src": "core/general/bg_cutout.py:90:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `base64.urlsafe_b64encode` has no rule"
-  },
-  {
-   "src": "core/general/bg_cutout.py:90:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rstrip` has no rule"
@@ -83,12 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `decode` has no rule"
-  },
-  {
-   "src": "core/general/bg_cutout.py:94:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `base64.urlsafe_b64decode` has no rule"
   },
   {
    "src": "core/general/bg_cutout.py:98:10",
@@ -193,7 +157,38 @@
    "reason": "method `rstrip` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/bg_cutout.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:94:11",
+   "node": "Call",
+   "rule": "py-stdlib-base64",
+   "reason": "invalid base64 input is not rejected like CPython"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

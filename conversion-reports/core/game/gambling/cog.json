@@ -2,9 +2,9 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 304,
- "full": 250,
- "partial": 5,
+ "total": 308,
+ "full": 257,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/gambling/cog.py:36:0",
@@ -61,40 +61,16 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/game/gambling/cog.py:148:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/game/gambling/cog.py:149:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
    "src": "core/game/gambling/cog.py:150:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `cog` without a value is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:151:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/game/gambling/cog.py:153:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/game/gambling/cog.py:154:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `user_id` without a value is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:156:4",
@@ -113,24 +89,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function embed: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/gambling/cog.py:180:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_sync_buttons` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:183:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_prepare_files` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:184:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `panel_files` has no rule"
   },
   {
    "src": "core/game/gambling/cog.py:185:20",
@@ -325,6 +283,30 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/cog.py:148:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/gambling/cog.py:149:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/gambling/cog.py:153:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/gambling/cog.py:154:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/game/gambling/cog.py:218:8",

@@ -68,7 +68,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/support/server_assist/features/applications.py:7:0)
+// import uuid (mapped)
 
 // typing import (Any) (erased)
 

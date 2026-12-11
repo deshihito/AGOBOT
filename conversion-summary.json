@@ -2,27 +2,32 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "e94b1e7a407f12595551d42a848c1ea92e1e5553",
+ "engine_commit": "2d7212fb07bfd8122c590f2aaa2a70006bd66ea4",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 66745,
- "full": 49914,
- "partial": 4584,
- "converted_nodes": 54498,
- "unsupported": 12247,
- "node_coverage_percent": 81.65,
+ "total_nodes": 66836,
+ "full": 50096,
+ "partial": 4699,
+ "converted_nodes": 54795,
+ "unsupported": 12041,
+ "node_coverage_percent": 81.98,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
   "zip = { version = \"2\", default-features = false, features = [\"deflate\"] }"
  ],
- "rustfmt_ok": 929,
- "rustfmt_fail": 0,
- "rustfmt_failures": [],
+ "rustfmt_ok": 925,
+ "rustfmt_fail": 4,
+ "rustfmt_failures": [
+  "src/core/general/action_registry.rs",
+  "src/core/general/mod.rs",
+  "src/core/mod.rs",
+  "src/lib.rs"
+ ],
  "unsupported_by_node": [
   [
    "Import",
-   3648
+   3584
   ],
   [
    "Function",
@@ -34,15 +39,15 @@
   ],
   [
    "MethodCall",
-   1363
+   1315
   ],
   [
    "Call",
-   1335
+   1312
   ],
   [
-   "Stmt",
-   200
+   "Assign",
+   175
   ],
   [
    "AnnAssign",
@@ -54,7 +59,7 @@
   ],
   [
    "Slice",
-   63
+   59
   ],
   [
    "Global",
@@ -66,10 +71,6 @@
   ],
   [
    "Decorator",
-   44
-  ],
-  [
-   "Assign",
    44
   ],
   [
@@ -109,6 +110,10 @@
    2
   ],
   [
+   "Stmt",
+   2
+  ],
+  [
    "GeneratorExp",
    1
   ],
@@ -136,7 +141,7 @@
   ],
   [
    "keyword arguments are not supported",
-   566
+   568
   ],
   [
    "import `discord` has no Rust mapping",
@@ -161,10 +166,6 @@
   [
    "import `discord.ext` has no Rust mapping",
    266
-  ],
-  [
-   "class-level statements other than methods are not supported in v1",
-   200
   ],
   [
    "import `unittest.mock` has no Rust mapping",
@@ -228,7 +229,7 @@
   ],
   [
    "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   63
+   59
   ],
   [
    "statement Global is not supported in v1",
@@ -289,6 +290,10 @@
   [
    "method `group` has no rule",
    31
+  ],
+  [
+   "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)",
+   30
   ]
  ],
  "worst_files": [
@@ -301,17 +306,17 @@
   },
   {
    "file": "core/support/sns.py",
-   "total": 845,
-   "full": 694,
-   "partial": 21,
-   "unsupported": 130
+   "total": 846,
+   "full": 695,
+   "partial": 22,
+   "unsupported": 129
   },
   {
    "file": "core/support/server_assist/features/luna_ai.py",
    "total": 815,
    "full": 647,
-   "partial": 41,
-   "unsupported": 127
+   "partial": 44,
+   "unsupported": 124
   },
   {
    "file": "core/general/miq/miq.py",
@@ -321,13 +326,6 @@
    "unsupported": 94
   },
   {
-   "file": "keep_alive.py",
-   "total": 465,
-   "full": 356,
-   "partial": 27,
-   "unsupported": 82
-  },
-  {
    "file": "tests/test_worldbox_chat.py",
    "total": 510,
    "full": 426,
@@ -335,24 +333,10 @@
    "unsupported": 80
   },
   {
-   "file": "core/vc/music/autoplay.py",
-   "total": 353,
-   "full": 259,
-   "partial": 16,
-   "unsupported": 78
-  },
-  {
    "file": "code-harness/harness/cli.py",
    "total": 192,
    "full": 112,
    "partial": 3,
-   "unsupported": 77
-  },
-  {
-   "file": "core/support/quest.py",
-   "total": 697,
-   "full": 603,
-   "partial": 17,
    "unsupported": 77
   },
   {
@@ -363,6 +347,27 @@
    "unsupported": 75
   },
   {
+   "file": "core/support/quest.py",
+   "total": 700,
+   "full": 605,
+   "partial": 21,
+   "unsupported": 74
+  },
+  {
+   "file": "core/vc/music/autoplay.py",
+   "total": 353,
+   "full": 263,
+   "partial": 16,
+   "unsupported": 74
+  },
+  {
+   "file": "keep_alive.py",
+   "total": 465,
+   "full": 360,
+   "partial": 31,
+   "unsupported": 74
+  },
+  {
    "file": "core/general/ai/ai_latex.py",
    "total": 1058,
    "full": 953,
@@ -371,24 +376,10 @@
   },
   {
    "file": "tests/test_all_commands.py",
-   "total": 415,
-   "full": 309,
+   "total": 417,
+   "full": 314,
    "partial": 36,
-   "unsupported": 70
-  },
-  {
-   "file": "core/support/server_analytics/render.py",
-   "total": 633,
-   "full": 549,
-   "partial": 16,
-   "unsupported": 68
-  },
-  {
-   "file": "activity_media_worker.py",
-   "total": 394,
-   "full": 302,
-   "partial": 26,
-   "unsupported": 66
+   "unsupported": 67
   },
   {
    "file": "core/general/ai/ai_context.py",
@@ -412,18 +403,25 @@
    "unsupported": 60
   },
   {
+   "file": "core/support/server_analytics/render.py",
+   "total": 633,
+   "full": 557,
+   "partial": 17,
+   "unsupported": 59
+  },
+  {
+   "file": "activity_media_worker.py",
+   "total": 394,
+   "full": 306,
+   "partial": 30,
+   "unsupported": 58
+  },
+  {
    "file": "core/vc/common.py",
    "total": 500,
    "full": 428,
    "partial": 15,
    "unsupported": 57
-  },
-  {
-   "file": "core/vc/music/state.py",
-   "total": 164,
-   "full": 93,
-   "partial": 15,
-   "unsupported": 56
   },
   {
    "file": "scripts/sync_locales.py",
@@ -435,9 +433,16 @@
   {
    "file": "core/game/rta/worker.py",
    "total": 306,
-   "full": 241,
+   "full": 242,
    "partial": 11,
-   "unsupported": 54
+   "unsupported": 53
+  },
+  {
+   "file": "core/vc/music/state.py",
+   "total": 164,
+   "full": 96,
+   "partial": 15,
+   "unsupported": 53
   },
   {
    "file": "core/vc/transcription/dsp.py",
@@ -454,31 +459,17 @@
    "unsupported": 50
   },
   {
-   "file": "tests/test_luna_ai.py",
-   "total": 96,
-   "full": 35,
-   "partial": 11,
-   "unsupported": 50
-  },
-  {
-   "file": "core/game/gambling/cog.py",
-   "total": 304,
-   "full": 250,
-   "partial": 5,
-   "unsupported": 49
-  },
-  {
-   "file": "core/general/action_registry.py",
-   "total": 729,
-   "full": 649,
-   "partial": 32,
-   "unsupported": 48
-  },
-  {
    "file": "core/vc/music/common.py",
    "total": 361,
    "full": 294,
    "partial": 19,
+   "unsupported": 48
+  },
+  {
+   "file": "tests/test_luna_ai.py",
+   "total": 98,
+   "full": 37,
+   "partial": 13,
    "unsupported": 48
   },
   {
@@ -489,18 +480,32 @@
    "unsupported": 47
   },
   {
-   "file": "core/vc/music/restore.py",
-   "total": 138,
-   "full": 78,
-   "partial": 14,
-   "unsupported": 46
+   "file": "core/vc/globalvc/rooms.py",
+   "total": 342,
+   "full": 276,
+   "partial": 21,
+   "unsupported": 45
   },
   {
-   "file": "core/general/web_search.py",
-   "total": 269,
-   "full": 216,
-   "partial": 8,
-   "unsupported": 45
+   "file": "core/general/garden/garden.py",
+   "total": 207,
+   "full": 148,
+   "partial": 15,
+   "unsupported": 44
+  },
+  {
+   "file": "core/vc/music/restore.py",
+   "total": 138,
+   "full": 81,
+   "partial": 14,
+   "unsupported": 43
+  },
+  {
+   "file": "api/app.py",
+   "total": 289,
+   "full": 195,
+   "partial": 52,
+   "unsupported": 42
   }
  ]
 }

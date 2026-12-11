@@ -144,7 +144,7 @@ impl __XlateLock {
 
 // import threading (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/support/api_client.py:14:0)
+// import uuid (mapped)
 
 // import dataclasses (mapped)
 

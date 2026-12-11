@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 61,
  "full": 32,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/zeta/store.py:1:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/zeta/store.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `uuid` has no Rust mapping"
   },
   {
    "src": "core/game/zeta/store.py:8:0",
@@ -157,6 +151,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/store.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/game/zeta/store.py:7:0",

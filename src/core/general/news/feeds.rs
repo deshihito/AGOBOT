@@ -287,10 +287,10 @@ pub const TIMESPAN: &str = "24h";
 
 pub struct NewsItem {}
 impl NewsItem {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/news/feeds.py:70:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/news/feeds.py:71:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/news/feeds.py:72:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/news/feeds.py:73:4)
+    // UNIMPLEMENTED: class variable `feed_key` without a value is unsupported (core/general/news/feeds.py:70:4)
+    // UNIMPLEMENTED: class variable `title` without a value is unsupported (core/general/news/feeds.py:71:4)
+    // UNIMPLEMENTED: class variable `link` without a value is unsupported (core/general/news/feeds.py:72:4)
+    // UNIMPLEMENTED: class variable `published` without a value is unsupported (core/general/news/feeds.py:73:4)
 }
 
 pub fn build_url(topic_key: String) -> String {
@@ -356,7 +356,7 @@ pub fn select_new(
         .collect::<std::collections::HashSet<_>>();
     let mut fresh = items
         .iter()
-        .filter(|item| !seen.contains(&(**item).link))
+        .filter(|item| !seen.contains(&NewsItem::__classvar_link()))
         .map(|item| *item)
         .collect::<Vec<_>>();
     fresh.reverse();
@@ -452,15 +452,15 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
     }
     let mut dated = items
         .iter()
-        .filter(|item| (**item).published.is_some())
+        .filter(|item| NewsItem::__classvar_published().is_some())
         .map(|item| *item)
         .collect::<Vec<_>>();
     let mut undated = items
         .iter()
-        .filter(|item| (**item).published.is_none())
+        .filter(|item| NewsItem::__classvar_published().is_none())
         .map(|item| *item)
         .collect::<Vec<_>>();
-    dated.sort_by_cached_key(|item| std::cmp::Reverse((*item).published));
+    dated.sort_by_cached_key(|item| std::cmp::Reverse(NewsItem::__classvar_published()));
     dated + undated
 }
 

@@ -2,8 +2,8 @@
  "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total": 415,
- "full": 309,
+ "total": 417,
+ "full": 314,
  "partial": 36,
  "unsupported": [
   {
@@ -164,9 +164,9 @@
   },
   {
    "src": "tests/test_all_commands.py:137:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `ilike` has no determinable type"
   },
   {
    "src": "tests/test_all_commands.py:144:4",
@@ -188,9 +188,9 @@
   },
   {
    "src": "tests/test_all_commands.py:159:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `maybe_single` has no determinable type"
   },
   {
    "src": "tests/test_all_commands.py:161:4",
@@ -253,12 +253,6 @@
    "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_all_commands.py:183:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_match` has no rule"
-  },
-  {
    "src": "tests/test_all_commands.py:186:16",
    "node": "MethodCall",
    "rule": null,
@@ -314,9 +308,9 @@
   },
   {
    "src": "tests/test_all_commands.py:210:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `from_` has no determinable type"
   },
   {
    "src": "tests/test_all_commands.py:212:4",
@@ -379,18 +373,6 @@
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "tests/test_all_commands.py:383:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "tests/test_all_commands.py:384:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
    "src": "tests/test_all_commands.py:385:4",
    "node": "Stmt",
    "rule": null,
@@ -404,9 +386,9 @@
   },
   {
    "src": "tests/test_all_commands.py:396:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `terminate` has no determinable type"
   },
   {
    "src": "tests/test_all_commands.py:399:0",

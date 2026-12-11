@@ -2,8 +2,8 @@
  "source": "tests/test_vc_hub_panel_fallback.py",
  "from": "python",
  "to": "rust",
- "total": 53,
- "full": 31,
+ "total": 55,
+ "full": 35,
  "partial": 9,
  "unsupported": [
   {
@@ -35,18 +35,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:29:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:30:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:33:0",

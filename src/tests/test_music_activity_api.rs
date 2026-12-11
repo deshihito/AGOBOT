@@ -95,9 +95,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `hashlib` has no Rust mapping (tests/test_music_activity_api.py:2:0)
+// import hashlib (mapped)
 
-// UNIMPLEMENTED: import `hmac` has no Rust mapping (tests/test_music_activity_api.py:3:0)
+// import hmac (mapped)
 
 // UNIMPLEMENTED: import `importlib` has no Rust mapping (tests/test_music_activity_api.py:4:0)
 
@@ -105,7 +105,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `secrets` has no Rust mapping (tests/test_music_activity_api.py:7:0)
+// import secrets (mapped)
 
 // import sys (mapped)
 

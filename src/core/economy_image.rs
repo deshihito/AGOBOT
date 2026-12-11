@@ -12,7 +12,7 @@
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/economy_image.py:16:0)
+// import hashlib (mapped)
 
 // import io (mapped)
 
@@ -54,19 +54,25 @@ pub const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
 
 pub struct PanelRow {}
 impl PanelRow {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:47:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:48:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:49:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:50:4)
+    // UNIMPLEMENTED: class variable `label` without a value is unsupported (core/economy_image.py:47:4)
+    pub const value: &'static str = "";
+    pub const sub: &'static str = "";
+    fn __classvar_bar() -> Option<f64> {
+        static DATA: std::sync::OnceLock<Option<f64>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
 }
 
 pub struct PanelHero {}
 impl PanelHero {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:57:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:58:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:59:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:60:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:61:4)
+    // UNIMPLEMENTED: class variable `label` without a value is unsupported (core/economy_image.py:57:4)
+    // UNIMPLEMENTED: class variable `value` without a value is unsupported (core/economy_image.py:58:4)
+    pub const sub: &'static str = "";
+    fn __classvar_user_id() -> Option<i64> {
+        static DATA: std::sync::OnceLock<Option<i64>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    pub const name: &'static str = "";
 }
 
 // UNIMPLEMENTED: function `_wrap` has unannotated parameter(s): draw, font (core/economy_image.py:67:0)

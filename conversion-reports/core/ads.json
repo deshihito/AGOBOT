@@ -14,21 +14,21 @@
   },
   {
    "src": "core/ads.py:56:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `name` without a value is unsupported"
   },
   {
    "src": "core/ads.py:57:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `text` without a value is unsupported"
   },
   {
    "src": "core/ads.py:58:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `url` without a value is unsupported"
   },
   {
    "src": "core/ads.py:89:0",

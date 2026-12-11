@@ -246,7 +246,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/game/zeta/common.py:6:0)
+// import uuid (mapped)
 
 // import pathlib (mapped)
 

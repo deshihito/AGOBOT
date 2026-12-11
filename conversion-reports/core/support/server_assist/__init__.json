@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/__init__.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 29,
+ "total": 53,
+ "full": 33,
  "partial": 3,
  "unsupported": [
   {
@@ -26,33 +26,21 @@
   },
   {
    "src": "core/support/server_assist/__init__.py:28:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `key` without a value is unsupported"
   },
   {
    "src": "core/support/server_assist/__init__.py:29:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `label` without a value is unsupported"
   },
   {
    "src": "core/support/server_assist/__init__.py:30:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:31:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:32:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `description` without a value is unsupported"
   },
   {
    "src": "core/support/server_assist/__init__.py:34:4",

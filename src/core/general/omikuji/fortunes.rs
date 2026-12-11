@@ -1237,12 +1237,12 @@ pub fn __data_ITEM_FORTUNES() -> &'static HashMap<String, HashMap<String, Vec<St
 
 pub struct Fortune {}
 impl Fortune {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:339:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:340:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:341:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:342:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:343:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:345:4)
+    // UNIMPLEMENTED: class variable `number` without a value is unsupported (core/general/omikuji/fortunes.py:339:4)
+    // UNIMPLEMENTED: class variable `rank` without a value is unsupported (core/general/omikuji/fortunes.py:340:4)
+    // UNIMPLEMENTED: class variable `waka` without a value is unsupported (core/general/omikuji/fortunes.py:341:4)
+    // UNIMPLEMENTED: class variable `summary` without a value is unsupported (core/general/omikuji/fortunes.py:342:4)
+    // UNIMPLEMENTED: class variable `items` without a value is unsupported (core/general/omikuji/fortunes.py:343:4)
+    pub const format: &'static str = "normal";
     // UNIMPLEMENTED: function to_dict: return type annotation has no Rust equivalent in v1 (core/general/omikuji/fortunes.py:347:4)
     // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): raw (core/general/omikuji/fortunes.py:358:4)
 }

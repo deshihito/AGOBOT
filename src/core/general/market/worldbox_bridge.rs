@@ -481,7 +481,7 @@ impl __XlatePattern {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `secrets` has no Rust mapping (core/general/market/worldbox_bridge.py:23:0)
+// import secrets (mapped)
 
 // import time (mapped)
 

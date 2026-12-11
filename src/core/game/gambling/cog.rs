@@ -622,12 +622,24 @@ pub async fn _fetch_balance(cog: GamblingCog, user_id: i64) -> Option<i64> {
 
 pub struct _SessionPanel {}
 impl _SessionPanel {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:148:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:149:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:150:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:151:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:153:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:154:4)
+    fn __classvar_message() -> () {
+        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    fn __classvar_last_result() -> Option<String> {
+        static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    // UNIMPLEMENTED: class variable `cog` without a value is unsupported (core/game/gambling/cog.py:150:4)
+    // UNIMPLEMENTED: class variable `user_id` without a value is unsupported (core/game/gambling/cog.py:151:4)
+    fn __classvar__v2() -> () {
+        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    fn __classvar__last_balance() -> Option<i64> {
+        static DATA: std::sync::OnceLock<Option<i64>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
     // UNIMPLEMENTED: function _build_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:156:4)
     // UNIMPLEMENTED: function panel_files: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:159:4)
     pub async fn _prepare_files(&self) {
@@ -638,11 +650,12 @@ impl _SessionPanel {
     }
     // UNIMPLEMENTED: function embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:173:4)
     pub async fn refresh_message(&self) {
-        if self.message.is_none() {
+        if _SessionPanel::__classvar_message().is_none() {
             return;
         }
         self._sync_buttons();
-        let mut balance = (_fetch_balance(self.cog, self.user_id)).await;
+        let mut balance =
+            (_fetch_balance(_SessionPanel::__classvar_cog(), _SessionPanel::user_id)).await;
         self._last_balance = balance;
         (self._prepare_files()).await;
         let mut files = self.panel_files();
@@ -656,7 +669,7 @@ impl _SessionPanel {
                 child.disabled = true;
             }
         }
-        if self.message.is_some() {
+        if _SessionPanel::__classvar_message().is_some() {
             let mut container = getattr(self, "_v2", ());
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/gambling/cog.py:223:12)
         }

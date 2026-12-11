@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 202,
- "full": 168,
- "partial": 15,
+ "full": 171,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/game/clan/clan.py:23:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/game/clan/clan.py:27:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `secrets` has no Rust mapping"
   },
   {
    "src": "core/game/clan/clan.py:30:0",
@@ -29,18 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
-  {
-   "src": "core/game/clan/clan.py:115:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `secrets.token_hex` has no rule"
-  },
-  {
-   "src": "core/game/clan/clan.py:115:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `upper` has no rule"
   },
   {
    "src": "core/game/clan/clan.py:118:0",
@@ -109,12 +91,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "core/game/clan/clan.py:588:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_points` has no rule"
-  },
-  {
    "src": "core/game/clan/clan.py:590:8",
    "node": "MethodCall",
    "rule": null,
@@ -139,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/clan.py:27:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/game/clan/clan.py:28:0",

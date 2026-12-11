@@ -38,27 +38,27 @@
   },
   {
    "src": "core/general/news/feeds.py:70:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `feed_key` without a value is unsupported"
   },
   {
    "src": "core/general/news/feeds.py:71:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `title` without a value is unsupported"
   },
   {
    "src": "core/general/news/feeds.py:72:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `link` without a value is unsupported"
   },
   {
    "src": "core/general/news/feeds.py:73:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `published` without a value is unsupported"
   },
   {
    "src": "core/general/news/feeds.py:86:24",

@@ -3,32 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 465,
- "full": 356,
- "partial": 27,
+ "full": 360,
+ "partial": 31,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `concurrent.futures` has no Rust mapping"
-  },
-  {
-   "src": "keep_alive.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
-  {
-   "src": "keep_alive.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hmac` has no Rust mapping"
-  },
-  {
-   "src": "keep_alive.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `secrets` has no Rust mapping"
   },
   {
    "src": "keep_alive.py:14:0",
@@ -97,12 +79,6 @@
    "reason": "variable(s) assigned inside `try`/`except` (signed_at) escape into enclosing scope"
   },
   {
-   "src": "keep_alive.py:153:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
    "src": "keep_alive.py:153:31",
    "node": "Call",
    "rule": null,
@@ -113,30 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get_data` has no rule"
-  },
-  {
-   "src": "keep_alive.py:153:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
-  },
-  {
-   "src": "keep_alive.py:155:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hmac.new` has no rule"
-  },
-  {
-   "src": "keep_alive.py:155:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
-  },
-  {
-   "src": "keep_alive.py:156:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `secrets.compare_digest` has no rule"
   },
   {
    "src": "keep_alive.py:159:4",
@@ -513,6 +465,18 @@
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "keep_alive.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "keep_alive.py:9:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -535,6 +499,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
   },
   {
    "src": "keep_alive.py:15:0",
@@ -625,6 +595,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "keep_alive.py:156:11",
+   "node": "Call",
+   "rule": "py-stdlib-secrets",
+   "reason": "compare_digest modelled as equality (timing differs)"
   },
   {
    "src": "keep_alive.py:550:12",

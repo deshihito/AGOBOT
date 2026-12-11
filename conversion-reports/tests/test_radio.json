@@ -2,8 +2,8 @@
  "source": "tests/test_radio.py",
  "from": "python",
  "to": "rust",
- "total": 37,
- "full": 11,
+ "total": 40,
+ "full": 17,
  "partial": 7,
  "unsupported": [
   {
@@ -77,24 +77,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_radio.py:145:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "tests/test_radio.py:146:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "tests/test_radio.py:147:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
   },
   {
    "src": "tests/test_radio.py:150:0",

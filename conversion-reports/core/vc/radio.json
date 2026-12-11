@@ -38,27 +38,27 @@
   },
   {
    "src": "core/vc/radio.py:45:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `id` without a value is unsupported"
   },
   {
    "src": "core/vc/radio.py:46:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `name` without a value is unsupported"
   },
   {
    "src": "core/vc/radio.py:47:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `desc` without a value is unsupported"
   },
   {
    "src": "core/vc/radio.py:48:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `url` without a value is unsupported"
   },
   {
    "src": "core/vc/radio.py:70:0",

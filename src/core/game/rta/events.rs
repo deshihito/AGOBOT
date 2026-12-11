@@ -91,7 +91,7 @@ pub use crate::core::game::rta::common::DISOKU_BOT_ID;
 
 pub struct EventsMixin {}
 impl EventsMixin {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/rta/events.py:29:4)
+    pub const _combined_write_disabled: bool = false;
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/game/rta/events.py:32:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/rta/events.py:32:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/game/rta/events.py:41:4)

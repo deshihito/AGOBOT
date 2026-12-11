@@ -2,8 +2,8 @@
  "source": "core/game/rta/settings.py",
  "from": "python",
  "to": "rust",
- "total": 59,
- "full": 24,
+ "total": 60,
+ "full": 26,
  "partial": 8,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
-  },
-  {
-   "src": "core/game/rta/settings.py:36:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
   },
   {
    "src": "core/game/rta/settings.py:38:4",

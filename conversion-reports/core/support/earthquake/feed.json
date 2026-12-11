@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total": 264,
+ "total": 266,
  "full": 224,
- "partial": 12,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/earthquake/feed.py:104:0",
@@ -14,87 +14,93 @@
   },
   {
    "src": "core/support/earthquake/feed.py:120:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `pref` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:121:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `addr` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:122:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `scale` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:123:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `is_area` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:130:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `key` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:131:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `occurred_at` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:132:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `issue_time` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:133:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `issue_type` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:134:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `hypocenter_name` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:135:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `magnitude` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:136:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `depth_km` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:137:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `max_scale` without a value is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:138:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `domestic_tsunami` without a value is unsupported"
   },
   {
-   "src": "core/support/earthquake/feed.py:139:4",
-   "node": "Stmt",
+   "src": "core/support/earthquake/feed.py:139:37",
+   "node": "Call",
    "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:139:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `field` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/earthquake/feed.py:146:0",
@@ -235,6 +241,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:139:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/support/earthquake/feed.py:216:34",

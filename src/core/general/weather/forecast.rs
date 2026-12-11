@@ -451,34 +451,40 @@ pub const USER_AGENT: &str = "AGOBOT/1.0 (+https://agobot.app; weather)";
 
 pub struct DayForecast {}
 impl DayForecast {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:40:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:41:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:42:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:43:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:44:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:45:4)
+    // UNIMPLEMENTED: class variable `date` without a value is unsupported (core/general/weather/forecast.py:40:4)
+    // UNIMPLEMENTED: class variable `weather_code` without a value is unsupported (core/general/weather/forecast.py:41:4)
+    // UNIMPLEMENTED: class variable `weather_text` without a value is unsupported (core/general/weather/forecast.py:42:4)
+    // UNIMPLEMENTED: class variable `pop` without a value is unsupported (core/general/weather/forecast.py:43:4)
+    // UNIMPLEMENTED: class variable `temp_min` without a value is unsupported (core/general/weather/forecast.py:44:4)
+    // UNIMPLEMENTED: class variable `temp_max` without a value is unsupported (core/general/weather/forecast.py:45:4)
 }
 
 pub struct WeeklyDay {}
 impl WeeklyDay {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:52:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:53:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:54:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:55:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:56:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:57:4)
+    // UNIMPLEMENTED: class variable `date` without a value is unsupported (core/general/weather/forecast.py:52:4)
+    // UNIMPLEMENTED: class variable `weather_code` without a value is unsupported (core/general/weather/forecast.py:53:4)
+    // UNIMPLEMENTED: class variable `pop` without a value is unsupported (core/general/weather/forecast.py:54:4)
+    // UNIMPLEMENTED: class variable `temp_min` without a value is unsupported (core/general/weather/forecast.py:55:4)
+    // UNIMPLEMENTED: class variable `temp_max` without a value is unsupported (core/general/weather/forecast.py:56:4)
+    pub const reliability: &'static str = "";
 }
 
 pub struct AreaForecast {}
 impl AreaForecast {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:64:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:65:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:66:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:67:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:68:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:69:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:70:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:71:4)
+    // UNIMPLEMENTED: class variable `office_code` without a value is unsupported (core/general/weather/forecast.py:64:4)
+    // UNIMPLEMENTED: class variable `area_name` without a value is unsupported (core/general/weather/forecast.py:65:4)
+    // UNIMPLEMENTED: class variable `point_name` without a value is unsupported (core/general/weather/forecast.py:66:4)
+    // UNIMPLEMENTED: class variable `publishing_office` without a value is unsupported (core/general/weather/forecast.py:67:4)
+    // UNIMPLEMENTED: class variable `report_datetime` without a value is unsupported (core/general/weather/forecast.py:68:4)
+    // UNIMPLEMENTED: class variable `fetched_at` without a value is unsupported (core/general/weather/forecast.py:69:4)
+    fn __classvar_days() -> Vec<DayForecast> {
+        static DATA: std::sync::OnceLock<Vec<DayForecast>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    fn __classvar_weekly() -> Vec<WeeklyDay> {
+        static DATA: std::sync::OnceLock<Vec<WeeklyDay>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
 }
 
 pub fn weather_kind(weather_code: Option<String>) -> String {

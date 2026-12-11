@@ -825,9 +825,12 @@ pub fn _sns_github_token() -> String {
 
 pub struct SnsMedia {}
 impl SnsMedia {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/sns.py:163:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/sns.py:164:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/sns.py:165:4)
+    // UNIMPLEMENTED: class variable `kind` without a value is unsupported (core/support/sns.py:163:4)
+    // UNIMPLEMENTED: class variable `url` without a value is unsupported (core/support/sns.py:164:4)
+    fn __classvar_thumbnail() -> Option<String> {
+        static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]

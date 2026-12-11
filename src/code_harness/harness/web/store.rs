@@ -8,7 +8,7 @@
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `secrets` has no Rust mapping (code-harness/harness/web/store.py:10:0)
+// import secrets (mapped)
 
 // UNIMPLEMENTED: import `sqlite3` has no Rust mapping (code-harness/harness/web/store.py:11:0)
 

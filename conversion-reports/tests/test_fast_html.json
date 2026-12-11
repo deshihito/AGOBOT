@@ -3,27 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 114,
- "full": 76,
- "partial": 8,
+ "full": 78,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "tests/test_fast_html.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `base64` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_fast_html.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_fast_html.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hmac` has no Rust mapping"
-  },
   {
    "src": "tests/test_fast_html.py:16:0",
    "node": "Import",
@@ -43,34 +25,10 @@
    "reason": "project import `core.general.fast_html` has unresolved symbol(s): FAST_HTML_MAX_BYTES, FAST_HTML_TTL_SECONDS, FastHtmlResultView, _fast_html_attachment, create_fast_html_token, fast_html_attachment_error, fast_html_cdn_url_ok"
   },
   {
-   "src": "tests/test_fast_html.py:47:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `base64.urlsafe_b64decode` has no rule"
-  },
-  {
-   "src": "tests/test_fast_html.py:56:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hmac.new` has no rule"
-  },
-  {
    "src": "tests/test_fast_html.py:57:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `encode` has no rule"
-  },
-  {
-   "src": "tests/test_fast_html.py:56:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `digest` has no rule"
-  },
-  {
-   "src": "tests/test_fast_html.py:59:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hmac.compare_digest` has no rule"
   },
   {
    "src": "tests/test_fast_html.py:64:0",
@@ -195,6 +153,24 @@
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_fast_html.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_fast_html.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_fast_html.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "tests/test_fast_html.py:13:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -213,10 +189,22 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_fast_html.py:47:11",
+   "node": "Call",
+   "rule": "py-stdlib-base64",
+   "reason": "invalid base64 input is not rejected like CPython"
+  },
+  {
    "src": "tests/test_fast_html.py:50:0",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_verify_token` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_fast_html.py:59:11",
+   "node": "Call",
+   "rule": "py-stdlib-hmac",
+   "reason": "compare_digest modelled as equality (timing differs)"
   },
   {
    "src": "tests/test_fast_html.py:117:43",

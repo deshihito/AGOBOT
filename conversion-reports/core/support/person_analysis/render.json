@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 73,
  "full": 56,
- "partial": 2,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "core/support/person_analysis/render.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
   {
    "src": "core/support/person_analysis/render.py:21:0",
    "node": "Import",
@@ -98,6 +92,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/support/person_analysis/render.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/support/person_analysis/render.py:18:0",
    "node": "Import",

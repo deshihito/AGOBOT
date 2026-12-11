@@ -2,9 +2,9 @@
  "source": "tests/test_api_server.py",
  "from": "python",
  "to": "rust",
- "total": 19,
- "full": 4,
- "partial": 0,
+ "total": 21,
+ "full": 6,
+ "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_api_server.py:1:0",
@@ -41,18 +41,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `connection` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_api_server.py:40:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "tests/test_api_server.py:41:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
   },
   {
    "src": "tests/test_api_server.py:44:4",
@@ -97,7 +85,20 @@
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_api_server.py:40:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_api_server.py:41:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

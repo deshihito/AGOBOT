@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 78,
  "full": 60,
- "partial": 1,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "core/support/errorhandler/cog.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `uuid` has no Rust mapping"
-  },
   {
    "src": "core/support/errorhandler/cog.py:16:0",
    "node": "Import",
@@ -29,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/support/errorhandler/cog.py:27:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `uuid.uuid4` has no rule"
   },
   {
    "src": "core/support/errorhandler/cog.py:27:11",
@@ -115,6 +103,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:27:11",
+   "node": "Call",
+   "rule": "py-stdlib-uuid",
+   "reason": "UUID modelled as its canonical string form"
   }
  ],
  "llm_filled": 0,

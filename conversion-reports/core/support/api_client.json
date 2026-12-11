@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 120,
- "full": 74,
- "partial": 5,
+ "full": 75,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/api_client.py:10:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `decimal` has no Rust mapping"
-  },
-  {
-   "src": "core/support/api_client.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `uuid` has no Rust mapping"
   },
   {
    "src": "core/support/api_client.py:18:0",
@@ -175,12 +169,6 @@
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "core/support/api_client.py:144:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_execute` has no rule"
-  },
-  {
    "src": "core/support/api_client.py:147:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -277,6 +265,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/api_client.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/support/api_client.py:15:0",

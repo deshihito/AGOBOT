@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 254,
- "full": 215,
+ "full": 217,
  "partial": 5,
  "unsupported": [
   {
@@ -127,12 +127,6 @@
    "reason": "function _generate_moves: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/shogi/shogi_engine.py:170:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_promotable` has no rule"
-  },
-  {
    "src": "core/game/shogi/shogi_engine.py:184:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -167,12 +161,6 @@
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
    "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "core/game/shogi/shogi_engine.py:302:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_square_attacked` has no rule"
   },
   {
    "src": "core/game/shogi/shogi_engine.py:304:4",

@@ -20,45 +20,45 @@
   },
   {
    "src": "core/general/omikuji/render.py:40:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `paper` without a value is unsupported"
   },
   {
    "src": "core/general/omikuji/render.py:41:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `ink` without a value is unsupported"
   },
   {
    "src": "core/general/omikuji/render.py:42:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `accent` without a value is unsupported"
   },
   {
    "src": "core/general/omikuji/render.py:43:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `watermark_tint` without a value is unsupported"
   },
   {
    "src": "core/general/omikuji/render.py:44:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `header` without a value is unsupported"
   },
   {
    "src": "core/general/omikuji/render.py:45:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `frame_outer_w` without a value is unsupported"
   },
   {
    "src": "core/general/omikuji/render.py:46:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `frame_inner_w` without a value is unsupported"
   },
   {
    "src": "core/general/omikuji/render.py:51:14",

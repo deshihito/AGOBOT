@@ -24,14 +24,17 @@
 
 pub struct PanelWarp {}
 impl PanelWarp {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:29:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:30:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:31:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:32:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:33:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:34:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:35:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:36:4)
+    // UNIMPLEMENTED: class variable `from_root` without a value is unsupported (core/panel_warps.py:29:4)
+    // UNIMPLEMENTED: class variable `from_genre` without a value is unsupported (core/panel_warps.py:30:4)
+    // UNIMPLEMENTED: class variable `to_root` without a value is unsupported (core/panel_warps.py:31:4)
+    // UNIMPLEMENTED: class variable `to_genre` without a value is unsupported (core/panel_warps.py:32:4)
+    // UNIMPLEMENTED: class variable `label` without a value is unsupported (core/panel_warps.py:33:4)
+    pub const landing: &'static str = "panel";
+    pub const scope: &'static str = "genre";
+    fn __classvar_anchor() -> Option<String> {
+        static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
 }
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/panel_warps.py:76:0)

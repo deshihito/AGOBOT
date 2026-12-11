@@ -207,7 +207,7 @@ impl __XlatePattern {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/support/server_assist/features/timed.py:8:0)
+// import uuid (mapped)
 
 // import datetime (mapped)
 

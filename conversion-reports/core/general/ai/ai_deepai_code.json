@@ -3,21 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 245,
- "full": 201,
- "partial": 12,
+ "full": 204,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "core/general/ai/ai_deepai_code.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:23:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `secrets` has no Rust mapping"
-  },
   {
    "src": "core/general/ai/ai_deepai_code.py:26:0",
    "node": "Import",
@@ -53,18 +41,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:111:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:111:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:114:0",
@@ -187,12 +163,6 @@
    "reason": "module function `aiohttp.ClientTimeout` has no rule"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:54:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `secrets.token_hex` has no rule"
-  },
-  {
    "src": "core/general/ai/ai_deepai_code.py:56:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -200,6 +170,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/ai/ai_deepai_code.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/general/ai/ai_deepai_code.py:20:0",
    "node": "Import",
@@ -217,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:93:4",

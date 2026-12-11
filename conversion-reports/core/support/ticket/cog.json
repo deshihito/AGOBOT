@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 79,
  "full": 44,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "core/support/ticket/cog.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `uuid` has no Rust mapping"
-  },
   {
    "src": "core/support/ticket/cog.py:11:0",
    "node": "Import",
@@ -205,6 +199,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/ticket/cog.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/support/ticket/cog.py:8:0",

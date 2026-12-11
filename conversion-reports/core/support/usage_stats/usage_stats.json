@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 138,
- "full": 101,
+ "full": 105,
  "partial": 12,
  "unsupported": [
   {
@@ -73,12 +73,6 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:264:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
    "src": "core/support/usage_stats/usage_stats.py:266:8",
    "node": "Call",
    "rule": null,
@@ -89,12 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `debug` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:272:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_action` has no rule"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:274:8",
@@ -109,12 +97,6 @@
    "reason": "method `debug` has no rule"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:279:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
    "src": "core/support/usage_stats/usage_stats.py:281:8",
    "node": "Call",
    "rule": null,
@@ -125,12 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `debug` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:286:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset` has no rule"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:288:8",

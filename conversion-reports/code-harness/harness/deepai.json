@@ -3,21 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 54,
- "full": 33,
- "partial": 6,
+ "full": 35,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "code-harness/harness/deepai.py:21:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:24:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `secrets` has no Rust mapping"
-  },
   {
    "src": "code-harness/harness/deepai.py:27:0",
    "node": "Import",
@@ -55,22 +43,10 @@
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "code-harness/harness/deepai.py:58:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
    "src": "code-harness/harness/deepai.py:58:42",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:58:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
   },
   {
    "src": "code-harness/harness/deepai.py:62:0",
@@ -99,6 +75,12 @@
  ],
  "partial_notes": [
   {
+   "src": "code-harness/harness/deepai.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "code-harness/harness/deepai.py:22:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -109,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
   },
   {
    "src": "code-harness/harness/deepai.py:25:0",

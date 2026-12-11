@@ -2,16 +2,10 @@
  "source": "core/economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 70,
- "full": 43,
- "partial": 2,
+ "total": 76,
+ "full": 53,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/economy_image.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
   {
    "src": "core/economy_image.py:20:0",
    "node": "Import",
@@ -38,57 +32,21 @@
   },
   {
    "src": "core/economy_image.py:47:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/economy_image.py:48:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/economy_image.py:49:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/economy_image.py:50:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `label` without a value is unsupported"
   },
   {
    "src": "core/economy_image.py:57:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `label` without a value is unsupported"
   },
   {
    "src": "core/economy_image.py:58:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/economy_image.py:59:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/economy_image.py:60:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/economy_image.py:61:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `value` without a value is unsupported"
   },
   {
    "src": "core/economy_image.py:67:0",
@@ -159,6 +117,12 @@
  ],
  "partial_notes": [
   {
+   "src": "core/economy_image.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/economy_image.py:17:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -169,6 +133,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/economy_image.py:50:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/economy_image.py:60:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   }
  ],
  "llm_filled": 0,

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 140,
- "full": 109,
+ "full": 110,
  "partial": 7,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/workshop/cog.py:146:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_item_store` has no rule"
   },
   {
    "src": "core/general/workshop/cog.py:147:16",

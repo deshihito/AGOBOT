@@ -114,7 +114,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/leaderboard_image.py:17:0)
+// import hashlib (mapped)
 
 // import io (mapped)
 
@@ -168,11 +168,17 @@ pub const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
 
 pub struct BoardRow {}
 impl BoardRow {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:51:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:52:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:53:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:54:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:55:4)
+    // UNIMPLEMENTED: class variable `name` without a value is unsupported (core/leaderboard_image.py:51:4)
+    // UNIMPLEMENTED: class variable `value` without a value is unsupported (core/leaderboard_image.py:52:4)
+    fn __classvar_user_id() -> Option<i64> {
+        static DATA: std::sync::OnceLock<Option<i64>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    pub const sub: &'static str = "";
+    fn __classvar_bar() -> Option<f64> {
+        static DATA: std::sync::OnceLock<Option<f64>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
 }
 
 // UNIMPLEMENTED: function `fmt_int` has unannotated parameter(s): value (core/leaderboard_image.py:58:0)

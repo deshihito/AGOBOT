@@ -8,21 +8,21 @@
  "unsupported": [
   {
    "src": "core/general/ai/coder_service.py:36:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `text` without a value is unsupported"
   },
   {
    "src": "core/general/ai/coder_service.py:37:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `provider` without a value is unsupported"
   },
   {
    "src": "core/general/ai/coder_service.py:38:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `model` without a value is unsupported"
   },
   {
    "src": "core/general/ai/coder_service.py:79:12",

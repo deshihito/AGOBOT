@@ -92,7 +92,19 @@ pub use crate::core::game::jinrou::common::uranai_color;
 
 pub struct AutoplayMixin {}
 impl AutoplayMixin {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/jinrou/autoplay.py:27:4)
+    fn __classvar_AUTOPLAY_NIGHT_ROLES() -> (String, String, String, String) {
+        static DATA: std::sync::OnceLock<(String, String, String, String)> =
+            std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            (
+                "占い師".to_string(),
+                "騎士".to_string(),
+                "罠師".to_string(),
+                "マサイ族".to_string(),
+            )
+        })
+        .clone()
+    }
     // UNIMPLEMENTED: function `_member_name` has unannotated parameter(s): game, p_id (core/game/jinrou/autoplay.py:30:4)
     // UNIMPLEMENTED: function `_autoplay_state` has unannotated parameter(s): game, p_id (core/game/jinrou/autoplay.py:40:4)
     // UNIMPLEMENTED: function `_autoplay_pick_target` has unannotated parameter(s): game, p_id, phase, legal_ids, instructions, describe_verb, fallback (core/game/jinrou/autoplay.py:46:4)

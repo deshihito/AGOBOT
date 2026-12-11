@@ -347,17 +347,17 @@ pub fn __data__cooldown_until() -> &'static HashMap<String, f64> {
 
 pub struct Route {}
 impl Route {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:44:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:45:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:46:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:47:4)
+    // UNIMPLEMENTED: class variable `name` without a value is unsupported (core/general/ai/ai_provider_router.py:44:4)
+    // UNIMPLEMENTED: class variable `model` without a value is unsupported (core/general/ai/ai_provider_router.py:45:4)
+    // UNIMPLEMENTED: class variable `base_url` without a value is unsupported (core/general/ai/ai_provider_router.py:46:4)
+    // UNIMPLEMENTED: class variable `api_key` without a value is unsupported (core/general/ai/ai_provider_router.py:47:4)
 }
 
 pub struct Answer {}
 impl Answer {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:52:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:53:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:54:4)
+    // UNIMPLEMENTED: class variable `text` without a value is unsupported (core/general/ai/ai_provider_router.py:52:4)
+    // UNIMPLEMENTED: class variable `provider` without a value is unsupported (core/general/ai/ai_provider_router.py:53:4)
+    // UNIMPLEMENTED: class variable `model` without a value is unsupported (core/general/ai/ai_provider_router.py:54:4)
 }
 
 // UNIMPLEMENTED: class ProviderHTTPError: inheritance from RuntimeError is not supported in v1 (core/general/ai/ai_provider_router.py:57:0)

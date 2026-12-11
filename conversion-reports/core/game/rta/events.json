@@ -2,8 +2,8 @@
  "source": "core/game/rta/events.py",
  "from": "python",
  "to": "rust",
- "total": 33,
- "full": 6,
+ "total": 34,
+ "full": 8,
  "partial": 7,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _has_rich_content, _parse_dt, _rank_line, _snowflake_ts"
-  },
-  {
-   "src": "core/game/rta/events.py:29:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
   },
   {
    "src": "core/game/rta/events.py:32:4",

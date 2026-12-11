@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 10,
  "full": 4,
- "partial": 3,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "code-harness/harness/web/store.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `secrets` has no Rust mapping"
-  },
   {
    "src": "code-harness/harness/web/store.py:11:0",
    "node": "Import",
@@ -31,6 +25,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
   },
   {
    "src": "code-harness/harness/web/store.py:12:0",

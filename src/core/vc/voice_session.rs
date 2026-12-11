@@ -299,33 +299,54 @@ pub fn stop_hint(feature: String) -> String {
 
 pub struct VoiceLease {}
 impl VoiceLease {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:104:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:105:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:106:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:107:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:108:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:109:4)
+    // UNIMPLEMENTED: class variable `feature` without a value is unsupported (core/vc/voice_session.py:104:4)
+    // UNIMPLEMENTED: class variable `user_id` without a value is unsupported (core/vc/voice_session.py:105:4)
+    // UNIMPLEMENTED: class variable `user_name` without a value is unsupported (core/vc/voice_session.py:106:4)
+    // UNIMPLEMENTED: class variable `started_at` without a value is unsupported (core/vc/voice_session.py:107:4)
+    fn __classvar_cleanup() -> Option<Cleanup> {
+        static DATA: std::sync::OnceLock<Option<Cleanup>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    fn __classvar_text_channel() -> () {
+        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
 }
 
 pub struct VoiceSession {}
 impl VoiceSession {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:114:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:115:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:116:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:117:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:118:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:119:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:120:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:121:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:122:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:123:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:125:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:126:4)
+    // UNIMPLEMENTED: class variable `guild` without a value is unsupported (core/vc/voice_session.py:114:4)
+    // UNIMPLEMENTED: class variable `feature` without a value is unsupported (core/vc/voice_session.py:115:4)
+    // UNIMPLEMENTED: class variable `user_id` without a value is unsupported (core/vc/voice_session.py:116:4)
+    // UNIMPLEMENTED: class variable `user_name` without a value is unsupported (core/vc/voice_session.py:117:4)
+    // UNIMPLEMENTED: class variable `channel_id` without a value is unsupported (core/vc/voice_session.py:118:4)
+    // UNIMPLEMENTED: class variable `started_at` without a value is unsupported (core/vc/voice_session.py:119:4)
+    fn __classvar_cleanup() -> Option<Cleanup> {
+        static DATA: std::sync::OnceLock<Option<Cleanup>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    fn __classvar_text_channel() -> () {
+        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    fn __classvar_vc() -> () {
+        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    fn __classvar_idle_task() -> () {
+        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    pub const idle_exempt: bool = false;
+    fn __classvar_shared_leases() -> HashMap<String, VoiceLease> {
+        static DATA: std::sync::OnceLock<HashMap<String, VoiceLease>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| dataclasses.field()).clone()
+    }
     pub fn guild_id(&self) -> i64 {
-        self.guild.id
+        VoiceSession::__classvar_guild().id
     }
     pub fn label(&self) -> String {
-        feature_label(self.feature)
+        feature_label(VoiceSession::__classvar_feature())
     }
 }
 

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 121,
  "full": 92,
- "partial": 7,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "code-harness/harness/ui.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `uuid` has no Rust mapping"
-  },
   {
    "src": "code-harness/harness/ui.py:12:0",
    "node": "Import",
@@ -29,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `deepai` has unresolved symbol(s): DeepAIClient, DeepAIError"
-  },
-  {
-   "src": "code-harness/harness/ui.py:25:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `uuid.uuid4` has no rule"
   },
   {
    "src": "code-harness/harness/ui.py:25:13",
@@ -153,10 +141,22 @@
    "reason": "Python `threading` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "code-harness/harness/ui.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "code-harness/harness/ui.py:13:0",
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/ui.py:25:13",
+   "node": "Call",
+   "rule": "py-stdlib-uuid",
+   "reason": "UUID modelled as its canonical string form"
   },
   {
    "src": "code-harness/harness/ui.py:38:30",

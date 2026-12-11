@@ -223,9 +223,15 @@ pub const RATE_MAX_COUNT: i64 = 1000;
 
 pub struct Verdict {}
 impl Verdict {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/command_control.py:168:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/command_control.py:169:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/command_control.py:170:4)
+    // UNIMPLEMENTED: class variable `allowed` without a value is unsupported (core/support/command_control.py:168:4)
+    fn __classvar_reason() -> Option<String> {
+        static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    fn __classvar_retry_after() -> Option<f64> {
+        static DATA: std::sync::OnceLock<Option<f64>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
 }
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/command_control.py:173:0)

@@ -54,7 +54,7 @@ fn __xlate_fmt_f64(__v: f64) -> String {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/support/person_analysis/render.py:17:0)
+// import hashlib (mapped)
 
 // import io (mapped)
 

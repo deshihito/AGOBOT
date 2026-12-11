@@ -3,27 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 99,
- "full": 72,
- "partial": 7,
+ "full": 73,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "core/general/fast_html.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `base64` has no Rust mapping"
-  },
-  {
-   "src": "core/general/fast_html.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
-  {
-   "src": "core/general/fast_html.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hmac` has no Rust mapping"
-  },
   {
    "src": "core/general/fast_html.py:24:0",
    "node": "Import",
@@ -59,12 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `fast_html_cdn_url_ok` has unannotated parameter(s): url"
-  },
-  {
-   "src": "core/general/fast_html.py:94:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `base64.urlsafe_b64encode` has no rule"
   },
   {
    "src": "core/general/fast_html.py:94:11",
@@ -133,6 +109,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/fast_html.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/fast_html.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/fast_html.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/general/fast_html.py:19:0",

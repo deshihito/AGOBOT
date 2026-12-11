@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 108,
- "full": 79,
+ "full": 81,
  "partial": 10,
  "unsupported": [
   {
@@ -55,12 +55,6 @@
    "reason": "function `save_session` has unannotated parameter(s): state"
   },
   {
-   "src": "core/game/hub/game_restore.py:246:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_entry` has no rule"
-  },
-  {
    "src": "core/game/hub/game_restore.py:247:8",
    "node": "MethodCall",
    "rule": null,
@@ -83,12 +77,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function session_entries: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/hub/game_restore.py:277:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
   },
   {
    "src": "core/game/hub/game_restore.py:279:8",

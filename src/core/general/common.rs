@@ -56,7 +56,7 @@ impl __XlateLogger {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/general/common.py:6:0)
+// import hashlib (mapped)
 
 // import io (mapped)
 

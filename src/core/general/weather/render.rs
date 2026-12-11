@@ -254,7 +254,7 @@ impl __XlatePattern {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/general/weather/render.py:16:0)
+// import hashlib (mapped)
 
 // import io (mapped)
 

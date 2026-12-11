@@ -114,7 +114,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `base64` has no Rust mapping (tests/test_bg_cutout.py:12:0)
+// import base64 (mapped)
 
 // import io (mapped)
 

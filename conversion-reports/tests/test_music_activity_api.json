@@ -4,31 +4,13 @@
  "to": "rust",
  "total": 52,
  "full": 28,
- "partial": 6,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_music_activity_api.py:2:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hmac` has no Rust mapping"
-  },
   {
    "src": "tests/test_music_activity_api.py:4:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `importlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `secrets` has no Rust mapping"
   },
   {
    "src": "tests/test_music_activity_api.py:11:0",
@@ -123,6 +105,18 @@
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_music_activity_api.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_music_activity_api.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "tests/test_music_activity_api.py:5:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -133,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_music_activity_api.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
   },
   {
    "src": "tests/test_music_activity_api.py:8:0",

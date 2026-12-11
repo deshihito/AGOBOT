@@ -12,8 +12,14 @@
 
 pub struct _FakeConnection {}
 impl _FakeConnection {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_api_server.py:40:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_api_server.py:41:4)
+    fn __classvar_last_statement() -> () {
+        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
+    fn __classvar_last_params() -> () {
+        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| ()).clone()
+    }
     // UNIMPLEMENTED: decorator `@contextmanager` is unsupported by default (tests/test_api_server.py:44:4)
     pub fn transaction(&self) {
         // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_api_server.py:45:8)

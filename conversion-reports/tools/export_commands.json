@@ -2,9 +2,9 @@
  "source": "tools/export_commands.py",
  "from": "python",
  "to": "rust",
- "total": 82,
- "full": 52,
- "partial": 14,
+ "total": 84,
+ "full": 55,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tools/export_commands.py:13:0",
@@ -47,18 +47,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "tools/export_commands.py:56:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "tools/export_commands.py:57:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
   },
   {
    "src": "tools/export_commands.py:60:0",
@@ -151,6 +139,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `execute` inferred as `_Result`"
+  },
+  {
+   "src": "tools/export_commands.py:56:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "tools/export_commands.py:71:4",

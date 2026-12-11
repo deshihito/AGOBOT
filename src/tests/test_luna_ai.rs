@@ -199,8 +199,14 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 pub struct FakeSarashinaSession {}
 impl FakeSarashinaSession {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_luna_ai.py:1104:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_luna_ai.py:1105:4)
+    fn __classvar_responses() -> Vec<String> {
+        static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| vec![]).clone()
+    }
+    fn __classvar_captured() -> Vec<String> {
+        static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| vec![]).clone()
+    }
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): timeout (tests/test_luna_ai.py:1107:4)
     pub async fn __aenter__(&self) -> FakeSarashinaSession {
         self

@@ -32,7 +32,7 @@ impl Piece {
     }
     // UNIMPLEMENTED: return type of `__str__` cannot be determined uniquely from its return statements (core/game/shogi/shogi_engine.py:44:4)
     pub fn is_promotable(&self) -> bool {
-        !(PieceType.GOLD, PieceType.KING).contains(&self.r#type)
+        !(PieceType::GOLD, PieceType::KING).contains(&self.r#type)
     }
 }
 
@@ -48,15 +48,15 @@ impl ShogiGame {
     }
     pub fn _setup_initial(&self) {
         let mut sente_back = vec![
-            PieceType.LANCE,
-            PieceType.KNIGHT,
-            PieceType.SILVER,
-            PieceType.GOLD,
-            PieceType.KING,
-            PieceType.GOLD,
-            PieceType.SILVER,
-            PieceType.KNIGHT,
-            PieceType.LANCE,
+            PieceType::LANCE,
+            PieceType::KNIGHT,
+            PieceType::SILVER,
+            PieceType::GOLD,
+            PieceType::KING,
+            PieceType::GOLD,
+            PieceType::SILVER,
+            PieceType::KNIGHT,
+            PieceType::LANCE,
         ];
         for (f, pt) in sente_back
             .into_iter()
@@ -71,15 +71,15 @@ impl ShogiGame {
             // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:87:12)
         }
         let mut gote_back = vec![
-            PieceType.LANCE,
-            PieceType.KNIGHT,
-            PieceType.SILVER,
-            PieceType.GOLD,
-            PieceType.KING,
-            PieceType.GOLD,
-            PieceType.SILVER,
-            PieceType.KNIGHT,
-            PieceType.LANCE,
+            PieceType::LANCE,
+            PieceType::KNIGHT,
+            PieceType::SILVER,
+            PieceType::GOLD,
+            PieceType::KING,
+            PieceType::GOLD,
+            PieceType::SILVER,
+            PieceType::KNIGHT,
+            PieceType::LANCE,
         ];
         for (f, pt) in gote_back
             .into_iter()
@@ -99,7 +99,7 @@ impl ShogiGame {
         if !(piece.is_promotable()) || piece.promoted {
             return false;
         }
-        let mut zone = if piece.color == Color.SENTE {
+        let mut zone = if piece.color == Color::SENTE {
             (0..3).collect::<Vec<i64>>()
         } else {
             (6..9).collect::<Vec<i64>>()
@@ -109,7 +109,7 @@ impl ShogiGame {
     pub fn is_nifu(&self, color: Color, file: i64) -> bool {
         for r in 0..9 {
             let mut p = self.board[r as usize][file as usize];
-            if p && p.color == color && p.r#type == PieceType.PAWN && !(p.promoted) {
+            if p && p.color == color && p.r#type == PieceType::PAWN && !(p.promoted) {
                 return true;
             }
         }
@@ -129,10 +129,10 @@ impl ShogiGame {
         king.is_some()
             && self.is_square_attacked(
                 king,
-                if color == Color.SENTE {
-                    Color.GOTE
+                if color == Color::SENTE {
+                    Color::GOTE
                 } else {
-                    Color.SENTE
+                    Color::SENTE
                 },
             )
     }
@@ -146,11 +146,11 @@ impl ShogiGame {
 
 pub fn main() {
     let mut PROMOTED = HashMap::from([
-        (PieceType.PAWN, "と"),
-        (PieceType.LANCE, "成香"),
-        (PieceType.KNIGHT, "成桂"),
-        (PieceType.SILVER, "成銀"),
-        (PieceType.BISHOP, "馬"),
-        (PieceType.ROOK, "龍"),
+        (PieceType::PAWN, "と"),
+        (PieceType::LANCE, "成香"),
+        (PieceType::KNIGHT, "成桂"),
+        (PieceType::SILVER, "成銀"),
+        (PieceType::BISHOP, "馬"),
+        (PieceType::ROOK, "龍"),
     ]);
 }

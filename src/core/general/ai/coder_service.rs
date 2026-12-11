@@ -550,9 +550,9 @@ pub const TASK_PREAMBLE: &str = "あなたはAGO Coderです。次の質問に�
 
 pub struct CoderReply {}
 impl CoderReply {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/coder_service.py:36:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/coder_service.py:37:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/coder_service.py:38:4)
+    // UNIMPLEMENTED: class variable `text` without a value is unsupported (core/general/ai/coder_service.py:36:4)
+    // UNIMPLEMENTED: class variable `provider` without a value is unsupported (core/general/ai/coder_service.py:37:4)
+    // UNIMPLEMENTED: class variable `model` without a value is unsupported (core/general/ai/coder_service.py:38:4)
 }
 
 pub fn _timeout_seconds() -> f64 {

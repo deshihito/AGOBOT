@@ -218,7 +218,7 @@ impl __XlatePattern {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/general/circulation/worldbox_chat.py:21:0)
+// import uuid (mapped)
 
 // typing import (Any, Awaitable, Callable) (erased)
 

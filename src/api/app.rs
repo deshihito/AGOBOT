@@ -152,7 +152,7 @@ impl __XlateLogger {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `hmac` has no Rust mapping (api/app.py:4:0)
+// import hmac (mapped)
 
 // import json (mapped)
 
@@ -205,7 +205,7 @@ pub fn _unauthorized(authorization: Option<String>) {
             ""
         }
     };
-    if !(expected) || !(provided.startswith("Bearer ")) || !(hmac.compare_digest(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), expected)) {
+    if !(expected) || !(provided.startswith("Bearer ")) || !((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == expected)) {
         __xlate_raise("HTTPException", String::new());
     }
 }

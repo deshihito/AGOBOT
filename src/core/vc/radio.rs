@@ -102,10 +102,10 @@ pub const FFMPEG_BEFORE_OPTIONS: &str = "-reconnect 1 -reconnect_streamed 1 -rec
 
 pub struct Station {}
 impl Station {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/radio.py:45:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/radio.py:46:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/radio.py:47:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/radio.py:48:4)
+    // UNIMPLEMENTED: class variable `id` without a value is unsupported (core/vc/radio.py:45:4)
+    // UNIMPLEMENTED: class variable `name` without a value is unsupported (core/vc/radio.py:46:4)
+    // UNIMPLEMENTED: class variable `desc` without a value is unsupported (core/vc/radio.py:47:4)
+    // UNIMPLEMENTED: class variable `url` without a value is unsupported (core/vc/radio.py:48:4)
 }
 
 pub const DEFAULT_STATION: &str = "groovesalad";
@@ -200,6 +200,6 @@ pub fn main() {
     );
     let mut STATION_BY_ID: HashMap<String, Station> = STATIONS
         .iter()
-        .map(|s| ((*s).id, *s))
+        .map(|s| (Station::__classvar_id(), *s))
         .collect::<std::collections::HashMap<_, _>>();
 }

@@ -313,12 +313,12 @@ pub const _BAR_PEAK: (i64, i64, i64) = (241, 196, 15);
 
 pub struct HourlyProfile {}
 impl HourlyProfile {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:65:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:66:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:67:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:68:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:69:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:70:4)
+    // UNIMPLEMENTED: class variable `averages` without a value is unsupported (core/game/seizon/analysis.py:65:4)
+    // UNIMPLEMENTED: class variable `days` without a value is unsupported (core/game/seizon/analysis.py:66:4)
+    // UNIMPLEMENTED: class variable `total` without a value is unsupported (core/game/seizon/analysis.py:67:4)
+    // UNIMPLEMENTED: class variable `peak_hour` without a value is unsupported (core/game/seizon/analysis.py:68:4)
+    // UNIMPLEMENTED: class variable `window_start` without a value is unsupported (core/game/seizon/analysis.py:69:4)
+    // UNIMPLEMENTED: class variable `window_end` without a value is unsupported (core/game/seizon/analysis.py:70:4)
 }
 
 // UNIMPLEMENTED: function `average_hourly_profile` has unannotated parameter(s): records, now (core/game/seizon/analysis.py:73:0)

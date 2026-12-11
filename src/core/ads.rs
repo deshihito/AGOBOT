@@ -225,9 +225,9 @@ pub const HOUSE_SLOT_INTERVAL: i64 = 4;
 
 pub struct Creative {}
 impl Creative {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/ads.py:56:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/ads.py:57:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/ads.py:58:4)
+    // UNIMPLEMENTED: class variable `name` without a value is unsupported (core/ads.py:56:4)
+    // UNIMPLEMENTED: class variable `text` without a value is unsupported (core/ads.py:57:4)
+    // UNIMPLEMENTED: class variable `url` without a value is unsupported (core/ads.py:58:4)
 }
 
 // UNIMPLEMENTED: function _get_kv: return type annotation has no Rust equivalent in v1 (core/ads.py:89:0)

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 305,
  "full": 285,
- "partial": 13,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "core/general/common.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
   {
    "src": "core/general/common.py:18:0",
    "node": "Import",
@@ -55,6 +49,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/common.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/general/common.py:7:0",

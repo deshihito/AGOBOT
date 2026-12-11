@@ -1,8 +1,8 @@
 // UNIMPLEMENTED: import `concurrent.futures` has no Rust mapping (tests/test_coder_endpoint.py:1:0)
 
-// UNIMPLEMENTED: import `hashlib` has no Rust mapping (tests/test_coder_endpoint.py:2:0)
+// import hashlib (mapped)
 
-// UNIMPLEMENTED: import `hmac` has no Rust mapping (tests/test_coder_endpoint.py:3:0)
+// import hmac (mapped)
 
 // import json (mapped)
 
@@ -16,7 +16,7 @@ pub use crate::core::general::ai::coder_service::CoderReply;
 
 pub struct ReadyBot {}
 impl ReadyBot {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_coder_endpoint.py:13:4)
+    // UNIMPLEMENTED: class variable `coder_loop` has no determinable type (tests/test_coder_endpoint.py:13:4)
     pub fn is_ready(&self) -> bool {
         true
     }

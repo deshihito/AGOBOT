@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 50,
  "full": 23,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_bg_cutout.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `base64` has no Rust mapping"
-  },
   {
    "src": "tests/test_bg_cutout.py:17:0",
    "node": "Import",
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bg_cutout.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
   },
   {
    "src": "tests/test_bg_cutout.py:13:0",

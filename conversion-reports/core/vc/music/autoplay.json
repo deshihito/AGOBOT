@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 353,
- "full": 259,
+ "full": 263,
  "partial": 16,
  "unsupported": [
   {
@@ -283,12 +283,6 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/vc/music/autoplay.py:202:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_notify_autoplay_capped` has no rule"
-  },
-  {
    "src": "core/vc/music/autoplay.py:204:16",
    "node": "MethodCall",
    "rule": null,
@@ -343,22 +337,10 @@
    "reason": "method `user_tracks` has no rule"
   },
   {
-   "src": "core/vc/music/autoplay.py:219:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_fetch_related_tracks` has no rule"
-  },
-  {
    "src": "core/vc/music/autoplay.py:220:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `all_tracks` has no rule"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:221:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_autoplay_exclude_keys` has no rule"
   },
   {
    "src": "core/vc/music/autoplay.py:223:19",
@@ -383,12 +365,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `select_autoplay_candidate` has no rule"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:239:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_candidate_to_queue_track` has no rule"
   },
   {
    "src": "core/vc/music/autoplay.py:242:28",

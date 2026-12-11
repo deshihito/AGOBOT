@@ -128,93 +128,93 @@
   },
   {
    "src": "core/general/garden/garden.py:348:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `species` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:349:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `species_name` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:350:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `stage` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:351:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `stage_label` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:352:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `seconds_to_next_stage` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:353:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `can_water` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:354:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `water_cooldown_left` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:355:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `fruit_ready` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:356:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `fruit_in_seconds` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:357:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `form_points` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:358:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `form_band` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:359:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `points_to_next_band` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:360:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `can_prune` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:361:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `prune_cooldown_left` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:362:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `trait` without a value is unsupported"
   },
   {
    "src": "core/general/garden/garden.py:365:0",

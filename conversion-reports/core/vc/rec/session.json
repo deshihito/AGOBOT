@@ -2,9 +2,9 @@
  "source": "core/vc/rec/session.py",
  "from": "python",
  "to": "rust",
- "total": 70,
- "full": 33,
- "partial": 9,
+ "total": 87,
+ "full": 50,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/vc/rec/session.py:9:0",
@@ -127,12 +127,6 @@
    "reason": "return type of `stop_command` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/vc/rec/session.py:171:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
    "src": "core/vc/rec/session.py:182:18",
    "node": "MethodCall",
    "rule": null,
@@ -229,6 +223,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/session.py:171:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   }
  ],
  "llm_filled": 0,

@@ -130,8 +130,8 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 pub struct _Resp {}
 impl _Resp {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_vc_hub_panel_fallback.py:29:4)
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_vc_hub_panel_fallback.py:30:4)
+    pub const status: i64 = 404;
+    pub const reason: &'static str = "Not Found";
 }
 
 // UNIMPLEMENTED: function `not_found` has unannotated parameter(s): code (tests/test_vc_hub_panel_fallback.py:33:0)

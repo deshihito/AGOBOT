@@ -2,57 +2,39 @@
  "source": "core/panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 111,
- "full": 89,
- "partial": 1,
+ "total": 114,
+ "full": 94,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/panel_warps.py:29:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `from_root` without a value is unsupported"
   },
   {
    "src": "core/panel_warps.py:30:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `from_genre` without a value is unsupported"
   },
   {
    "src": "core/panel_warps.py:31:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `to_root` without a value is unsupported"
   },
   {
    "src": "core/panel_warps.py:32:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `to_genre` without a value is unsupported"
   },
   {
    "src": "core/panel_warps.py:33:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/panel_warps.py:34:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/panel_warps.py:35:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/panel_warps.py:36:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `label` without a value is unsupported"
   },
   {
    "src": "core/panel_warps.py:76:0",
@@ -139,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/panel_warps.py:36:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   }
  ],
  "llm_filled": 0,

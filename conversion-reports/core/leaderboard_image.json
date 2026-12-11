@@ -2,16 +2,10 @@
  "source": "core/leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 214,
- "full": 176,
- "partial": 2,
+ "total": 217,
+ "full": 180,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/leaderboard_image.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `hashlib` has no Rust mapping"
-  },
   {
    "src": "core/leaderboard_image.py:19:0",
    "node": "Import",
@@ -32,33 +26,15 @@
   },
   {
    "src": "core/leaderboard_image.py:51:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `name` without a value is unsupported"
   },
   {
    "src": "core/leaderboard_image.py:52:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/leaderboard_image.py:53:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/leaderboard_image.py:54:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "core/leaderboard_image.py:55:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `value` without a value is unsupported"
   },
   {
    "src": "core/leaderboard_image.py:58:0",
@@ -225,6 +201,12 @@
  ],
  "partial_notes": [
   {
+   "src": "core/leaderboard_image.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/leaderboard_image.py:18:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -235,6 +217,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/leaderboard_image.py:53:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/leaderboard_image.py:55:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   }
  ],
  "llm_filled": 0,

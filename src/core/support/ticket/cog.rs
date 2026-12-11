@@ -60,7 +60,7 @@ impl __XlateLogger {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/support/ticket/cog.py:7:0)
+// import uuid (mapped)
 
 // import datetime (mapped)
 

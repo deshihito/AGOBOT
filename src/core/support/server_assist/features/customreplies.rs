@@ -545,7 +545,7 @@ fn __xlate_casefold(__s: &str) -> String {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/support/server_assist/features/customreplies.py:7:0)
+// import uuid (mapped)
 
 // typing import (Any) (erased)
 
