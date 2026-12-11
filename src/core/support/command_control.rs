@@ -81,6 +81,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -100,6 +102,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -258,7 +261,7 @@ pub fn main() {
             (MODE_ALLOW, "許可リストのみ"),
         ]);
         let mut RATE_MAX_WINDOW_SECONDS = 7 * 24 * 60 * 60;
-        let mut _DEFAULT_COUNTER = RateCounter::new();
+        let mut _DEFAULT_COUNTER = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

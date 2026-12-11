@@ -2,8 +2,8 @@
  "source": "core/vc/transcription/dsp.py",
  "from": "python",
  "to": "rust",
- "total": 215,
- "full": 157,
+ "total": 214,
+ "full": 154,
  "partial": 7,
  "unsupported": [
   {
@@ -277,6 +277,12 @@
    "reason": "expression Slice is not supported in v1"
   },
   {
+   "src": "core/vc/transcription/dsp.py:102:16",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
    "src": "core/vc/transcription/dsp.py:105:17",
    "node": "Call",
    "rule": null,
@@ -311,6 +317,12 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `scipy.signal` has no Rust mapping"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:46:12",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

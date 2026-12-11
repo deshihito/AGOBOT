@@ -105,9 +105,27 @@ pub fn d1_endpoint() -> String {
     std::env::var(&"D1_ENDPOINT").ok().is_some() || !DEFAULT_D1_ENDPOINT.is_empty()
 }
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct AutoplayResult {
     pub source: String,
     pub notice: String,
+}
+impl std::fmt::Display for AutoplayResult {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "AutoplayResult(")?;
+        write!(
+            __f,
+            "source='{}'",
+            self.source.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "notice='{}'",
+            self.notice.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
 }
 impl AutoplayResult {
     pub fn new(source: String, notice: String) -> Self {

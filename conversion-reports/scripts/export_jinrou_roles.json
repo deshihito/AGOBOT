@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 190,
- "full": 153,
+ "full": 151,
  "partial": 15,
  "unsupported": [
   {
@@ -79,6 +79,12 @@
    "reason": "function `render_ts` has unannotated parameter(s): roles"
   },
   {
+   "src": "scripts/export_jinrou_roles.py:102:12",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
    "src": "scripts/export_jinrou_roles.py:105:56",
    "node": "MethodCall",
    "rule": null,
@@ -131,6 +137,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:52:11",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "scripts/export_jinrou_roles.py:121:27",

@@ -70,6 +70,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -89,6 +91,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -354,18 +357,7 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
         if VC_FORM_ACTION_VALUES.contains(&value) {
             // UNIMPLEMENTED: assignment target is unsupported (core/general/action_registry.py:576:12)
         }
-        specs.push(make_action(
-            "vc".to_string(),
-            value,
-            label,
-            "vc".to_string(),
-            ROOT_LABELS
-                .iter()
-                .find(|(__k, _)| *__k == "vc")
-                .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "vc")))
-                .to_string(),
-        ));
+        specs.push(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
     specs
 }

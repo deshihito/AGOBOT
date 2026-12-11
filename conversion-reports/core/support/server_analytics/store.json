@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 115,
- "full": 80,
+ "full": 79,
  "partial": 10,
  "unsupported": [
   {
@@ -101,6 +101,12 @@
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "core/support/server_analytics/store.py:394:25",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/server_analytics/store.py:400:4",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 51,
- "full": 30,
+ "full": 29,
  "partial": 3,
  "unsupported": [
   {
@@ -113,6 +113,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/server_assist/__init__.py:179:19",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

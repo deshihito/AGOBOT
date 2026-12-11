@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 137,
- "full": 111,
+ "full": 110,
  "partial": 4,
  "unsupported": [
   {
@@ -71,6 +71,12 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope"
+  },
+  {
+   "src": "core/ads.py:186:45",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/ads.py:186:28",

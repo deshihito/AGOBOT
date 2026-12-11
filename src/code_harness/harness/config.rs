@@ -61,6 +61,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -80,6 +82,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -139,6 +142,7 @@ pub const REVIEW_PROTOCOL: &str = "Structured review protocol:\n- The harness al
 pub const _OLD_REVIEWER_EXTRA: &str =
     "Review only. Do not edit files. Point out defects with file and line references.";
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct AgentProfile {
     pub name: String,
     pub role: String,
@@ -146,6 +150,45 @@ pub struct AgentProfile {
     pub enabled: bool,
     pub max_steps: i64,
     pub system_prompt_extra: String,
+}
+impl std::fmt::Display for AgentProfile {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "AgentProfile(")?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "role='{}'",
+            self.role.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "model='{}'",
+            self.model.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "enabled={}",
+            if self.enabled { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "max_steps={}", self.max_steps)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "system_prompt_extra='{}'",
+            self.system_prompt_extra
+                .replace('\\', "\\\\")
+                .replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
 }
 impl AgentProfile {
     pub fn new(
@@ -170,12 +213,36 @@ impl AgentProfile {
     // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): cls, d (code-harness/harness/config.py:47:4)
 }
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct GlobalSettings {
     pub parallelism: i64,
     pub web_search_enabled: bool,
     pub same_error_limit: i64,
     pub bad_tool_call_limit: i64,
     pub command_timeout: i64,
+}
+impl std::fmt::Display for GlobalSettings {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "GlobalSettings(")?;
+        write!(__f, "parallelism={}", self.parallelism)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "web_search_enabled={}",
+            if self.web_search_enabled {
+                "True"
+            } else {
+                "False"
+            }
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "same_error_limit={}", self.same_error_limit)?;
+        write!(__f, ", ")?;
+        write!(__f, "bad_tool_call_limit={}", self.bad_tool_call_limit)?;
+        write!(__f, ", ")?;
+        write!(__f, "command_timeout={}", self.command_timeout)?;
+        write!(__f, ")")
+    }
 }
 impl GlobalSettings {
     pub fn new(
@@ -195,7 +262,14 @@ impl GlobalSettings {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct HarnessConfig {}
+impl std::fmt::Display for HarnessConfig {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "HarnessConfig(")?;
+        write!(__f, ")")
+    }
+}
 impl HarnessConfig {
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:63:4)
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:65:4)

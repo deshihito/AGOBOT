@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 78,
- "full": 66,
+ "full": 65,
  "partial": 4,
  "unsupported": [
   {
@@ -41,6 +41,12 @@
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:185:18",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/game/hub/party_ranking.py:32:11",

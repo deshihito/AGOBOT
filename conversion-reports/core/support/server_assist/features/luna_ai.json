@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 767,
- "full": 598,
+ "total": 766,
+ "full": 596,
  "partial": 28,
  "unsupported": [
   {
@@ -485,6 +485,12 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1230:11",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1240:0",

@@ -2,8 +2,8 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 410,
- "full": 334,
+ "total": 403,
+ "full": 326,
  "partial": 4,
  "unsupported": [
   {
@@ -263,6 +263,12 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/general/action_registry.py:577:21",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/general/action_registry.py:581:0",

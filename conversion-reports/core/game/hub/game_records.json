@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 87,
- "full": 43,
+ "full": 42,
  "partial": 9,
  "unsupported": [
   {
@@ -101,6 +101,12 @@
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "core/game/hub/game_records.py:603:18",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/game/hub/game_records.py:607:0",

@@ -50,6 +50,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -69,6 +71,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -300,6 +303,7 @@ impl SnsMedia {
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/sns.py:165:4)
 }
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct SnsItem {
     pub id: String,
     pub title: String,
@@ -311,6 +315,47 @@ pub struct SnsItem {
     pub views: Option<i64>,
     pub likes: Option<i64>,
     pub reposts: Option<i64>,
+}
+impl std::fmt::Display for SnsItem {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "SnsItem(")?;
+        write!(
+            __f,
+            "id='{}'",
+            self.id.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "title='{}'",
+            self.title.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "url='{}'",
+            self.url.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "author='{}'",
+            self.author.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "published={:?}", self.published)?;
+        write!(__f, ", ")?;
+        write!(__f, "thumbnail={:?}", self.thumbnail)?;
+        write!(__f, ", ")?;
+        write!(__f, "live={}", if self.live { "True" } else { "False" })?;
+        write!(__f, ", ")?;
+        write!(__f, "views={:?}", self.views)?;
+        write!(__f, ", ")?;
+        write!(__f, "likes={:?}", self.likes)?;
+        write!(__f, ", ")?;
+        write!(__f, "reposts={:?}", self.reposts)?;
+        write!(__f, ")")
+    }
 }
 impl SnsItem {
     pub fn new(

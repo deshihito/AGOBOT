@@ -10,12 +10,28 @@
 
 // import datetime (mapped)
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct Overview {
     pub total_messages: i64,
     pub active_users: i64,
     pub voice_seconds: i64,
     pub new_members: i64,
     pub recorded_days: i64,
+}
+impl std::fmt::Display for Overview {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "Overview(")?;
+        write!(__f, "total_messages={}", self.total_messages)?;
+        write!(__f, ", ")?;
+        write!(__f, "active_users={}", self.active_users)?;
+        write!(__f, ", ")?;
+        write!(__f, "voice_seconds={}", self.voice_seconds)?;
+        write!(__f, ", ")?;
+        write!(__f, "new_members={}", self.new_members)?;
+        write!(__f, ", ")?;
+        write!(__f, "recorded_days={}", self.recorded_days)?;
+        write!(__f, ")")
+    }
 }
 impl Overview {
     pub fn new(

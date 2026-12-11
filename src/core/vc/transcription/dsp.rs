@@ -65,6 +65,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -84,6 +86,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -260,7 +263,7 @@ pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
         let mut audio_16k = np.convolve(mono, _LPF_TAPS)
             [todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
     }
-    let mut audio_16k = _highpass(audio_16k);
+    let mut audio_16k = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     let mut peak = if audio_16k.size {
         (np.max(np.abs(audio_16k)) as f64)
     } else {
@@ -329,7 +332,7 @@ pub fn main() {
         }
         let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_transcription"));
         patch_voice_recv_client();
-        let mut _LPF_TAPS = _lowpass_taps();
+        let mut _LPF_TAPS = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

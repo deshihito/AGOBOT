@@ -86,6 +86,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -105,6 +107,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -623,7 +626,7 @@ pub async fn _fetch_web_search_text(prompt_text: String) -> String {
         return "".to_string();
     }
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:1224:4)
-    _search_blocks(results)
+    todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
 }
 
 pub const _ZWSP: &str = "​";
@@ -638,12 +641,28 @@ pub const CONTEXT_GUARD: &str = "【取り扱い注意】この後に続く会�
 
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/luna_ai.py:1299:0)
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct _Runtime {
     pub guild_id: i64,
     pub last_message_at: Option<f64>,
     pub last_turn_at: Option<f64>,
     pub last_reply_at: Option<f64>,
     pub seeded: bool,
+}
+impl std::fmt::Display for _Runtime {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "_Runtime(")?;
+        write!(__f, "guild_id={}", self.guild_id)?;
+        write!(__f, ", ")?;
+        write!(__f, "last_message_at={:?}", self.last_message_at)?;
+        write!(__f, ", ")?;
+        write!(__f, "last_turn_at={:?}", self.last_turn_at)?;
+        write!(__f, ", ")?;
+        write!(__f, "last_reply_at={:?}", self.last_reply_at)?;
+        write!(__f, ", ")?;
+        write!(__f, "seeded={}", if self.seeded { "True" } else { "False" })?;
+        write!(__f, ")")
+    }
 }
 impl _Runtime {
     pub fn new(

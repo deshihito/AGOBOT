@@ -2,8 +2,8 @@
  "source": "core/support/person_analysis/metrics.py",
  "from": "python",
  "to": "rust",
- "total": 248,
- "full": 194,
+ "total": 246,
+ "full": 190,
  "partial": 15,
  "unsupported": [
   {
@@ -233,6 +233,18 @@
    "node": "AnnAssign",
    "rule": "py-dataclass-field",
    "reason": "dataclass field with non-literal default or unsupported annotation"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:189:12",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:190:17",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/person_analysis/metrics.py:193:11",

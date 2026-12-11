@@ -2,7 +2,7 @@
  "source": "core/game/shogi/shogi_engine.py",
  "from": "python",
  "to": "rust",
- "total": 253,
+ "total": 254,
  "full": 215,
  "partial": 4,
  "unsupported": [
@@ -29,6 +29,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from enum.Enum is not supported in v1"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:39:0",
+   "node": "Class",
+   "rule": "py-dataclass-dunder",
+   "reason": "dataclass with custom __str__/__repr__ cannot emit default Display"
   },
   {
    "src": "core/game/shogi/shogi_engine.py:44:4",

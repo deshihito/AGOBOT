@@ -111,7 +111,7 @@ pub fn section(key: String) -> String {
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/__init__.py:145:0)
 
 pub fn find_feature(key: String) -> Option<Feature> {
-    for feature in discover_features() {
+    for feature in todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") {
         if feature.key == key {
             return Some(feature);
         }

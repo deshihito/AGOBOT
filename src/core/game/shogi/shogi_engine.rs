@@ -16,6 +16,7 @@ use std::collections::HashMap;
 
 // UNIMPLEMENTED: class PieceType: inheritance from enum.Enum is not supported in v1 (core/game/shogi/shogi_engine.py:14:0)
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct Piece {
     pub r#type: PieceType,
     pub color: Color,

@@ -76,6 +76,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -95,6 +97,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -119,42 +122,81 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 }
 #[derive(Clone, Debug, Default)]
 struct __XlateStringIO {
-    buf: String,
+    buf: Vec<char>,
     pos: usize,
 }
 impl __XlateStringIO {
     fn new(init: impl AsRef<str>) -> Self {
         Self {
-            buf: init.as_ref().to_string(),
+            buf: init.as_ref().chars().collect(),
             pos: 0,
         }
     }
     fn write(&mut self, s: impl AsRef<str>) -> i64 {
-        let st = s.as_ref();
-        let n = st.chars().count() as i64;
-        if self.pos >= self.buf.len() {
-            self.buf.push_str(st);
-            self.pos = self.buf.len();
-        } else {
-            self.buf.insert_str(self.pos, st);
-            self.pos += st.len();
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
         }
-        n
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
     }
     fn getvalue(&self) -> String {
-        self.buf.clone()
+        self.buf.iter().collect()
     }
     fn read(&mut self) -> String {
-        let out = self.buf[self.pos..].to_string();
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
         self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
         if pos < 0 {
             __xlate_raise("ValueError", "negative seek position".to_string());
         }
-        self.pos = (pos as usize).min(self.buf.len());
+        self.pos = pos as usize;
         self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
     }
 }
 #[derive(Clone, Debug, Default)]
@@ -167,19 +209,69 @@ impl __XlateBytesIO {
         Self { buf: init, pos: 0 }
     }
     fn write(&mut self, b: &[u8]) -> i64 {
-        self.buf.extend_from_slice(b);
-        self.pos = self.buf.len();
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
         b.len() as i64
     }
     fn getvalue(&self) -> Vec<u8> {
         self.buf.clone()
     }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
     fn seek(&mut self, pos: i64) -> i64 {
         if pos < 0 {
             __xlate_raise("ValueError", "negative seek position".to_string());
         }
-        self.pos = (pos as usize).min(self.buf.len());
+        self.pos = pos as usize;
         self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
     }
 }
 

@@ -11,6 +11,47 @@
 //! 氏名はメンションではなくプレーンテキスト（core/general/user_names.py の
 //! 方針）。描画は純関数で、render_cached の LRU で再描画を抑える。
 
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
+}
+
 // from __future__ import annotations (compile-time only)
 
 // UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/support/person_analysis/render.py:17:0)
@@ -51,11 +92,29 @@ pub const HISTOGRAM_H: i64 = 168;
 
 pub const PARTNER_ROW_H: i64 = 76;
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct PartnerRow {
     pub name: String,
     pub user_id: Option<i64>,
     pub sent: i64,
     pub received: i64,
+}
+impl std::fmt::Display for PartnerRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "PartnerRow(")?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "user_id={:?}", self.user_id)?;
+        write!(__f, ", ")?;
+        write!(__f, "sent={}", self.sent)?;
+        write!(__f, ", ")?;
+        write!(__f, "received={}", self.received)?;
+        write!(__f, ")")
+    }
 }
 impl PartnerRow {
     pub fn new(name: String, user_id: Option<i64>, sent: i64, received: i64) -> Self {
@@ -68,6 +127,7 @@ impl PartnerRow {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct PersonCard {
     pub name: String,
     pub username: String,
@@ -78,6 +138,37 @@ pub struct PersonCard {
     pub sent: i64,
     pub pagerank: f64,
     pub betweenness: Option<f64>,
+}
+impl std::fmt::Display for PersonCard {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "PersonCard(")?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "username='{}'",
+            self.username.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "user_id={:?}", self.user_id)?;
+        write!(__f, ", ")?;
+        write!(__f, "cluster_label={:?}", self.cluster_label)?;
+        write!(__f, ", ")?;
+        write!(__f, "cluster_size={}", self.cluster_size)?;
+        write!(__f, ", ")?;
+        write!(__f, "received={}", self.received)?;
+        write!(__f, ", ")?;
+        write!(__f, "sent={}", self.sent)?;
+        write!(__f, ", ")?;
+        write!(__f, "pagerank={}", __xlate_fmt_f64(self.pagerank))?;
+        write!(__f, ", ")?;
+        write!(__f, "betweenness={:?}", self.betweenness)?;
+        write!(__f, ")")
+    }
 }
 impl PersonCard {
     pub fn new(

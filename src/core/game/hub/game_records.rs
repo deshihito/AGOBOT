@@ -120,7 +120,7 @@ pub fn flash_setting_key(count: i64, digits: i64, interval: f64) -> String {
 pub fn shared() -> GameRecordsStore {
     // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/game_records.py:601:4)
     if _shared.is_none() {
-        let mut _shared = GameRecordsStore::new();
+        let mut _shared = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     _shared
 }

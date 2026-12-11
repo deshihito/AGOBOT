@@ -50,6 +50,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -69,6 +71,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -189,9 +192,19 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): ROOMS (core/vc/globalvc/textlink.py:29:0)
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct TextLink {
     pub guild_id: i64,
     pub channel_id: i64,
+}
+impl std::fmt::Display for TextLink {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "TextLink(")?;
+        write!(__f, "guild_id={}", self.guild_id)?;
+        write!(__f, ", ")?;
+        write!(__f, "channel_id={}", self.channel_id)?;
+        write!(__f, ")")
+    }
 }
 impl TextLink {
     pub fn new(guild_id: i64, channel_id: i64) -> Self {

@@ -22,14 +22,19 @@ pub fn office_name(code: Option<String>) -> Option<String> {
     if !(code.is_some()) {
         return None;
     }
-    Some(OFFICE_NAMES.get(format!("{}", code)))
+    Some(OFFICE_NAMES.get(code.as_deref().unwrap_or("None").to_string()))
 }
 
 pub fn resolve_area(query: Option<String>) -> Option<String> {
     if !(query.is_some()) {
         return None;
     }
-    let mut text = format!("{}", query).trim().to_string();
+    let mut text = query
+        .as_deref()
+        .unwrap_or("None")
+        .to_string()
+        .trim()
+        .to_string();
     if OFFICE_NAMES.contains(&text) {
         return Some(text);
     }

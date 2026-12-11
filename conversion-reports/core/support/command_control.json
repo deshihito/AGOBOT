@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 94,
- "full": 72,
+ "full": 71,
  "partial": 9,
  "unsupported": [
   {
@@ -83,6 +83,12 @@
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "core/support/command_control.py:163:19",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

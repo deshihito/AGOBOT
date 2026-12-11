@@ -74,6 +74,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -93,6 +95,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -234,7 +237,7 @@ pub fn share_percent(count: i64, total: i64) -> f64 {
 pub fn get_store() -> UsageStatsStore {
     // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/usage_stats/usage_stats.py:255:4)
     if _default_store.is_none() {
-        let mut _default_store = UsageStatsStore::new();
+        let mut _default_store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     _default_store
 }

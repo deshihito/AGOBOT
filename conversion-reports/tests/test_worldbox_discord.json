@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 861,
- "full": 724,
+ "full": 722,
  "partial": 68,
  "unsupported": [
   {
@@ -229,6 +229,12 @@
    "reason": "keyword arguments are not supported"
   },
   {
+   "src": "tests/test_worldbox_discord.py:157:45",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
    "src": "tests/test_worldbox_discord.py:157:23",
    "node": "MethodCall",
    "rule": null,
@@ -335,6 +341,12 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:196:45",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_worldbox_discord.py:196:23",

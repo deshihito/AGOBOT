@@ -60,6 +60,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -79,6 +81,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -408,9 +411,7 @@ pub fn test_handle_message_appends_to_board() {
         serde_json::to_string(&vec![]).unwrap(),
     )]);
     let (mut worker, mut kvs) = make_worker();
-    if !(__xlate_block_on(worker.handle_message(snapshot())) == true) {
-        __xlate_raise("AssertionError", String::new());
-    }
+    if !(__xlate_block_on(worker.handle_message(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))) == true) { __xlate_raise("AssertionError", String::new()); }
     let mut entries =
         serde_json::from_str::<serde_json::Value>(&kvs["board"].records[format!("union:{}", GID)])
             .unwrap();
@@ -519,9 +520,7 @@ pub fn test_handle_message_no_link() {
         serde_json::to_string(&vec![]).unwrap(),
     )]);
     let (mut worker, mut kvs) = make_worker();
-    if !(__xlate_block_on(worker.handle_message(snapshot())) == false) {
-        __xlate_raise("AssertionError", String::new());
-    }
+    if !(__xlate_block_on(worker.handle_message(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))) == false) { __xlate_raise("AssertionError", String::new()); }
 }
 
 // UNIMPLEMENTED: class SlowBoardKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_discord.py:199:0)

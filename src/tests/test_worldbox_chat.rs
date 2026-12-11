@@ -62,6 +62,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -81,6 +83,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -137,9 +140,7 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_worldbox_chat.py:30:0)
 
 pub fn test_parse_valid_and_invalid() {
-    if !(chat.parse_outbox_entry(entry()).is_some()) {
-        __xlate_raise("AssertionError", String::new());
-    }
+    if !(chat.parse_outbox_entry(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).is_some()) { __xlate_raise("AssertionError", String::new()); }
     if !(chat.parse_outbox_entry(entry()).is_none()) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -160,7 +161,9 @@ pub fn test_parse_valid_and_invalid() {
 pub fn test_poll_sends_and_deletes() {
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:56:4)
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
+    let mut kv = FakeKV::new(
+        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
+    );
     let mut worker = chat.WorldBoxChatWorker();
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 1) {
@@ -176,7 +179,9 @@ pub fn test_poll_sends_and_deletes() {
 
 pub fn test_poll_keeps_failed_for_retry() {
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:69:4)
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
+    let mut kv = FakeKV::new(
+        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
+    );
     let mut worker = chat.WorldBoxChatWorker();
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 0) {
@@ -234,7 +239,9 @@ pub fn test_poll_kv_failure_returns_zero() {
 pub fn test_poll_claims_before_send() {
     let mut seen = serde_json::json!({});
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:113:4)
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
+    let mut kv = FakeKV::new(
+        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
+    );
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 1) {
         __xlate_raise("AssertionError", String::new());
@@ -274,7 +281,9 @@ pub fn test_poll_no_resend_when_delete_fails() {
     // UNIMPLEMENTED: class DeleteFailsKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:128:4)
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:134:4)
-    let mut kv = DeleteFailsKV(serde_json::json!({ "m1": entry() }));
+    let mut kv = DeleteFailsKV(
+        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
+    );
     let mut worker = chat.WorldBoxChatWorker();
     __xlate_block_on(worker.poll_once());
     if !(sent == vec!["こんにちは".to_string()]) {
@@ -336,7 +345,9 @@ pub fn test_poll_skips_fresh_claim_from_other_worker() {
 pub fn test_poll_releases_claim_on_send_failure() {
     let mut calls = HashMap::from([("n", 0)]);
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:184:4)
-    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
+    let mut kv = FakeKV::new(
+        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
+    );
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
@@ -362,7 +373,9 @@ pub fn test_poll_claim_lost_race_skips_send() {
     // UNIMPLEMENTED: class RaceLostKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:202:4)
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:210:4)
-    let mut kv = RaceLostKV(serde_json::json!({ "m1": entry() }));
+    let mut kv = RaceLostKV(
+        serde_json::json!({ "m1": todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") }),
+    );
     let mut worker = chat.WorldBoxChatWorker();
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());

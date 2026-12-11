@@ -160,7 +160,7 @@ pub fn is_ranked(game: String) -> bool {
 pub fn shared() -> PartyRanking {
     // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/party_ranking.py:183:4)
     if _shared.is_none() {
-        let mut _shared = PartyRanking::new();
+        let mut _shared = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     _shared
 }

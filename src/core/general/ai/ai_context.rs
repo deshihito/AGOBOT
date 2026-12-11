@@ -54,6 +54,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -73,6 +75,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -220,10 +223,30 @@ pub const _TRAILING: &str = ".,;:!?、。，．！？]}";
 
 // UNIMPLEMENTED: class LinkFetchError: inheritance from Exception is not supported in v1 (core/general/ai/ai_context.py:63:0)
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct ContextOptions {
     pub prompt: String,
     pub history: i64,
     pub read_links: bool,
+}
+impl std::fmt::Display for ContextOptions {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "ContextOptions(")?;
+        write!(
+            __f,
+            "prompt='{}'",
+            self.prompt.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "history={}", self.history)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "read_links={}",
+            if self.read_links { "True" } else { "False" }
+        )?;
+        write!(__f, ")")
+    }
 }
 impl ContextOptions {
     pub fn new(prompt: String, history: i64, read_links: bool) -> Self {
@@ -235,6 +258,7 @@ impl ContextOptions {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct LinkResult {
     pub url: String,
     pub final_url: String,
@@ -242,6 +266,43 @@ pub struct LinkResult {
     pub text: String,
     pub error: Option<String>,
     pub truncated: bool,
+}
+impl std::fmt::Display for LinkResult {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "LinkResult(")?;
+        write!(
+            __f,
+            "url='{}'",
+            self.url.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "final_url='{}'",
+            self.final_url.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "title='{}'",
+            self.title.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "text='{}'",
+            self.text.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "error={:?}", self.error)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "truncated={}",
+            if self.truncated { "True" } else { "False" }
+        )?;
+        write!(__f, ")")
+    }
 }
 impl LinkResult {
     pub fn new(
@@ -263,10 +324,30 @@ impl LinkResult {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct ContextResult {
     pub text: String,
     pub history_count: i64,
     pub reply_included: bool,
+}
+impl std::fmt::Display for ContextResult {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "ContextResult(")?;
+        write!(
+            __f,
+            "text='{}'",
+            self.text.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "history_count={}", self.history_count)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "reply_included={}",
+            if self.reply_included { "True" } else { "False" }
+        )?;
+        write!(__f, ")")
+    }
 }
 impl ContextResult {
     pub fn new(text: String, history_count: i64, reply_included: bool) -> Self {

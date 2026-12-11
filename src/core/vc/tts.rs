@@ -63,6 +63,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -82,6 +84,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -112,6 +115,46 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
         __xlate_raise("IndexError", "string index out of range".to_string());
     }
     __chars[__i as usize].to_string()
+}
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -238,9 +281,19 @@ pub const TTS_ENGINE_SARASHINA: &str = "sarashina";
 
 // UNIMPLEMENTED: class TTSError: inheritance from Exception is not supported in v1 (core/vc/tts.py:74:0)
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct TTSSettings {
     pub pitch: f64,
     pub speed: f64,
+}
+impl std::fmt::Display for TTSSettings {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "TTSSettings(")?;
+        write!(__f, "pitch={}", __xlate_fmt_f64(self.pitch))?;
+        write!(__f, ", ")?;
+        write!(__f, "speed={}", __xlate_fmt_f64(self.speed))?;
+        write!(__f, ")")
+    }
 }
 impl TTSSettings {
     pub fn new(pitch: f64, speed: f64) -> Self {

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 64,
- "full": 42,
+ "full": 41,
  "partial": 6,
  "unsupported": [
   {
@@ -101,6 +101,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:315:21",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

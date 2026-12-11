@@ -52,6 +52,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -71,6 +73,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -135,8 +138,7 @@ impl __XlateMt19937 {
         mt[0] = 0x80000000u32;
         Self { mt, index: 624 }
     }
-    fn from_i64(seed: i64) -> Self {
-        let mut v: u128 = seed.unsigned_abs() as u128;
+    fn from_u128(mut v: u128) -> Self {
         let mut key = Vec::new();
         while v > 0 {
             key.push((v & 0xffffffff) as u32);
@@ -146,6 +148,9 @@ impl __XlateMt19937 {
             key.push(0);
         }
         Self::from_seed_words(&key)
+    }
+    fn from_i64(seed: i64) -> Self {
+        Self::from_u128(seed.unsigned_abs() as u128)
     }
     fn genrand_u32(&mut self) -> u32 {
         const MAG01: [u32; 2] = [0u32, 0x9908b0dfu32];
@@ -175,29 +180,34 @@ impl __XlateMt19937 {
         let b = (self.genrand_u32() >> 6) as f64;
         (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
     }
-    fn getrandbits_u64(&mut self, mut k: u32) -> u64 {
+    fn getrandbits_u128(&mut self, mut k: u32) -> u128 {
         if k == 0 {
             return 0;
         }
-        if k <= 32 {
-            return (self.genrand_u32() >> (32 - k)) as u64;
+        let mut res: u128 = 0;
+        let mut shift: u32 = 0;
+        while k > 32 {
+            res |= (self.genrand_u32() as u128) << shift;
+            shift += 32;
+            k -= 32;
         }
-        let lo = self.genrand_u32() as u64;
-        k -= 32;
-        let hi = (self.genrand_u32() >> (32 - k)) as u64;
-        lo | (hi << 32)
+        res |= ((self.genrand_u32() >> (32 - k)) as u128) << shift;
+        res
     }
-    fn randbelow(&mut self, n: u64) -> u64 {
+    fn randbelow_u128(&mut self, n: u128) -> u128 {
         if n <= 1 {
             return 0;
         }
-        let k = 64 - n.leading_zeros();
+        let k = 128 - n.leading_zeros();
         loop {
-            let r = self.getrandbits_u64(k);
+            let r = self.getrandbits_u128(k);
             if r < n {
                 return r;
             }
         }
+    }
+    fn randbelow(&mut self, n: u64) -> u64 {
+        self.randbelow_u128(n as u128) as u64
     }
 }
 fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
@@ -213,6 +223,9 @@ fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
 fn __xlate_rand_seed(seed: i64) {
     *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed);
 }
+fn __xlate_rand_seed_u128(seed: u128) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed);
+}
 fn __xlate_rand_random() -> f64 {
     __xlate_rng().lock().unwrap().genrand_res53()
 }
@@ -223,8 +236,9 @@ fn __xlate_rand_randint(a: i64, b: i64) -> i64 {
     if a > b {
         __xlate_raise("ValueError", "empty range for randrange()".to_string());
     }
-    let span = (b as i128 - a as i128 + 1) as u64;
-    a + __xlate_rng().lock().unwrap().randbelow(span) as i64
+    let span: u128 = (b as i128 - a as i128 + 1) as u128;
+    let r = __xlate_rng().lock().unwrap().randbelow_u128(span);
+    (a as i128 + r as i128) as i64
 }
 fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
     if step == 0 {
@@ -238,7 +252,8 @@ fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
     } else {
         __xlate_raise("ValueError", "empty range for randrange()".to_string());
     };
-    start + step * (__xlate_rng().lock().unwrap().randbelow(n as u64) as i64)
+    let r = __xlate_rng().lock().unwrap().randbelow_u128(n as u128);
+    (start as i128 + (step as i128) * (r as i128)) as i64
 }
 fn __xlate_rand_choice<T: Clone>(xs: &[T]) -> T {
     if xs.is_empty() {

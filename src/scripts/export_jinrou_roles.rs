@@ -64,6 +64,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -83,6 +85,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -157,7 +160,7 @@ pub fn load_use_slug(path: Path) -> bool {
 // UNIMPLEMENTED: function `render_ts` has unannotated parameter(s): roles (scripts/export_jinrou_roles.py:89:0)
 
 pub fn __py_main(argv: Vec<String>) -> i64 {
-    let mut roles = build_roles();
+    let mut roles = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     let mut ts = render_ts(roles);
     if argv.contains(&"--check") {
         let mut current = if OUT_TS.exists() {
@@ -241,7 +244,7 @@ pub fn main() {
             .join("games")
             .join("jinrou-roles.ts");
         let mut IMG_DIR = ROOT.join("web").join("public").join("img").join("jinrou");
-        let mut USE_SLUG = load_use_slug();
+        let mut USE_SLUG = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         std::process::exit(__py_main(__xlate_index(
             &std::env::args().collect::<Vec<String>>(),
             todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,

@@ -50,6 +50,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -69,6 +71,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -218,6 +221,7 @@ pub use crate::core::vc::globalvc::common::STALE_VC_GRACE_SECONDS;
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): theme_day, theme_for (core/vc/globalvc/rooms.py:30:0)
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct RoomConfig {
     pub name: String,
     pub owner_id: i64,
@@ -231,6 +235,71 @@ pub struct RoomConfig {
     pub theme_auto: bool,
     pub text_chat: bool,
     pub language: String,
+}
+impl std::fmt::Display for RoomConfig {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "RoomConfig(")?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "owner_id={}", self.owner_id)?;
+        write!(__f, ", ")?;
+        write!(__f, "owner_guild_id={}", self.owner_guild_id)?;
+        write!(__f, ", ")?;
+        write!(__f, "max_servers={}", self.max_servers)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "private={}",
+            if self.private { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "password='{}'",
+            self.password.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "description='{}'",
+            self.description.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "permanent={}",
+            if self.permanent { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "theme='{}'",
+            self.theme.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "theme_auto={}",
+            if self.theme_auto { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "text_chat={}",
+            if self.text_chat { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "language='{}'",
+            self.language.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
 }
 impl RoomConfig {
     pub fn new(

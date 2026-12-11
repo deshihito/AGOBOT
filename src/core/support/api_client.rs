@@ -56,6 +56,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -75,6 +77,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -152,7 +155,14 @@ impl __XlateLock {
 pub const API_NOT_CONFIGURED_MESSAGE: &str =
     "BOT_API_BASE_URL または BOT_API_KEY が設定されていません";
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct APIResponse {}
+impl std::fmt::Display for APIResponse {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "APIResponse(")?;
+        write!(__f, ")")
+    }
+}
 impl APIResponse {
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/api_client.py:26:4)
 }

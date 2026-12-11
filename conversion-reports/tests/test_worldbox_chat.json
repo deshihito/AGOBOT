@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 510,
- "full": 433,
+ "full": 426,
  "partial": 4,
  "unsupported": [
   {
@@ -17,6 +17,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_worldbox_chat.py:45:35",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_worldbox_chat.py:45:11",
@@ -79,6 +85,12 @@
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
   },
   {
+   "src": "tests/test_worldbox_chat.py:60:23",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
    "src": "tests/test_worldbox_chat.py:61:13",
    "node": "Call",
    "rule": null,
@@ -101,6 +113,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
+  },
+  {
+   "src": "tests/test_worldbox_chat.py:72:23",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_worldbox_chat.py:73:13",
@@ -181,6 +199,12 @@
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
   },
   {
+   "src": "tests/test_worldbox_chat.py:117:23",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
    "src": "tests/test_worldbox_chat.py:118:13",
    "node": "Call",
    "rule": null,
@@ -215,6 +239,12 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `DeleteFailsKV` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_worldbox_chat.py:138:30",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_worldbox_chat.py:139:13",
@@ -307,6 +337,12 @@
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
   },
   {
+   "src": "tests/test_worldbox_chat.py:188:23",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
    "src": "tests/test_worldbox_chat.py:189:13",
    "node": "Call",
    "rule": null,
@@ -359,6 +395,12 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `RaceLostKV` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_worldbox_chat.py:214:27",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_worldbox_chat.py:215:13",

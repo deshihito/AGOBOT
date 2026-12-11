@@ -13,6 +13,47 @@
 
 use std::collections::HashMap;
 
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
+}
+
 // from __future__ import annotations (compile-time only)
 
 // import collections (mapped)
@@ -143,6 +184,7 @@ pub fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
         .collect()
 }
 
+#[derive(Clone, Debug, PartialEq)]
 pub struct PersonMetrics {
     pub sent: i64,
     pub received: i64,
@@ -150,6 +192,23 @@ pub struct PersonMetrics {
     pub betweenness: Option<f64>,
     pub cluster_label: Option<String>,
     pub cluster_size: i64,
+}
+impl std::fmt::Display for PersonMetrics {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "PersonMetrics(")?;
+        write!(__f, "sent={}", self.sent)?;
+        write!(__f, ", ")?;
+        write!(__f, "received={}", self.received)?;
+        write!(__f, ", ")?;
+        write!(__f, "pagerank={}", __xlate_fmt_f64(self.pagerank))?;
+        write!(__f, ", ")?;
+        write!(__f, "betweenness={:?}", self.betweenness)?;
+        write!(__f, ", ")?;
+        write!(__f, "cluster_label={:?}", self.cluster_label)?;
+        write!(__f, ", ")?;
+        write!(__f, "cluster_size={}", self.cluster_size)?;
+        write!(__f, ")")
+    }
 }
 impl PersonMetrics {
     pub fn new(
@@ -173,8 +232,8 @@ impl PersonMetrics {
 }
 
 pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMetrics {
-    let mut ranks = pagerank(edges);
-    let mut centrality = betweenness(edges);
+    let mut ranks = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    let mut centrality = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     let mut clusters = components(edges);
     let (mut label, mut size) = clusters.get(&user_id).cloned().unwrap_or(((), 0));
     PersonMetrics::new()

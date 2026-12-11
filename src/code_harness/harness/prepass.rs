@@ -68,6 +68,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
         "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
@@ -87,6 +89,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" {
             return true;
         }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -128,7 +131,7 @@ pub const MAX_MAP_CHARS: i64 = 6000;
 pub const _MAX_COUNT_BYTES: i64 = 2000000;
 
 pub fn _git_files(root: Path) -> Option<Vec<String>> {
-    // UNIMPLEMENTED: except handler for unmodeled exception `subprocess.SubprocessError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/prepass.py:27:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope (code-harness/harness/prepass.py:27:4)
     if proc.returncode != 0 {
         return None;
     }

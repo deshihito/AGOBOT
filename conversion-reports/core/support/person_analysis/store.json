@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 71,
- "full": 47,
+ "full": 46,
  "partial": 8,
  "unsupported": [
   {
@@ -59,6 +59,12 @@
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:205:25",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/person_analysis/store.py:211:4",
